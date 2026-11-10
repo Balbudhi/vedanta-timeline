@@ -253,6 +253,31 @@ What is dropped:
 | Claude runner: paid extra usage, or Codex only | The account refused the first Claude call |
 | Admit the Mahābhārata (no redistribution licence) to the library, or keep it local | It is git-ignored |
 
+## 8.5 Current milestone (set 2026-11-10, evening)
+
+**Goal.** The staged pipeline translates Bhagavad-Gītā 7.1–7.12 as the rulebook intends, and is shown to be
+better than giving the model the text alone.
+
+**Done when every check below passes, measured on the run records:**
+1. **Quality.** Two independent blind judges rank the staged lines above the text-only lines (experiment arm
+   A) on fidelity and on English, over 7.1–7.12.
+2. **The owner's decisions hold.** No line breaks an owner row of `term_policy.json` (manas stays manas), and
+   code enforces this.
+3. **The order holds.** No commentary or commentator reading reaches stages 1–5. Every stage-6 change is tied
+   to the reading it adds.
+4. **The checks run.** Every rulebook W3 check is implemented and passes on every final line. Every accepted
+   review edit is present in the final line.
+5. **No contamination.** No prompt carries an answer for a verse under test.
+6. **Each stage earns its place.** Every source layer kept in the session improves the lines in a with/without
+   comparison on 7.1–7.3. Tokens per verse are measured and reported.
+7. **The word studies.** The studies of the Gītā's names meet the description standard in the studies audit
+   (audit2/studies/REPORT.md): correct occurrences, glosses aligned by word, full naming passages, and a
+   description in four parts. The glossary drafts pass the repository's v2 validator.
+
+**Failures being fixed.** They are recorded in the four audits of 2026-11-10 (scratchpad `audit2/`:
+project, session, sources, studies). Each is assigned to one workstream and is closed only by a test that
+reproduces it and passes.
+
 ## 9. Roadmap
 
 The owner confirmed the goals and the method on 2026-11-10. The work runs in waves; a wave starts when the
