@@ -34,11 +34,21 @@ def test_unknown_rule_raises():
         S.rulebook_rules(["U99"], RULEBOOK)
 
 
-def test_position_only_in_stage_one():
-    p1 = S.build_prompt(1, ["7.1"], {"x": 1}, RULEBOOK)
-    p2 = S.build_prompt(2, ["7.1"], {"x": 1}, RULEBOOK)
-    assert "## 0. Position" in p1 and "## 0. Position" not in p2
-    assert "STAGE 1 OF 6" in p1 and "STAGE 2 OF 6" in p2
+def test_every_stage_is_self_contained_with_the_witness_free_position():
+    for k in range(1, 7):
+        p = S.build_prompt(k, ["7.1"], {"x": 1}, RULEBOOK)
+        assert "## 0. Position" in p and f"STAGE {k} OF 6" in p
+        assert "Abhinavagupta" not in p.split("RULES FOR THIS STAGE")[0]
+
+
+def test_earlier_commitments_reach_later_stages_as_a_digest():
+    ans = {1: {"verses": [{"locus": "7.1", "construal": "C", "words": [], "forks": [], "extra": "X"}]},
+           3: {"words": [{"locus": "7.1", "i": 0, "active": ["a"], "study": "s", "admitted": ["big"]}]}}
+    d = S.digest(ans, 3)
+    assert d["stage1_text_and_grammar"][0] == {"locus": "7.1", "construal": "C", "words": [], "forks": []}
+    assert "admitted" not in d["stage3_lexical_texts"][0]
+    p = S.build_prompt(4, ["7.1"], {}, RULEBOOK, committed=d)
+    assert "WHAT YOU HAVE COMMITTED" in p and '"construal": "C"' in p
 
 
 def test_commentary_rules_only_at_stage_six():
@@ -84,7 +94,7 @@ def contract_answer(stage):
     return json.dumps({key: []})
 
 
-def test_run_passage_resumes_one_conversation_and_orders_material(tmp_path, monkeypatch):
+def test_run_passage_fresh_calls_in_order_with_commentary_last(tmp_path, monkeypatch):
     monkeypatch.setattr(S, "RUNS", tmp_path)
     monkeypatch.setattr(S, "ROOT", tmp_path)
     seen, reviews = [], []
@@ -102,7 +112,7 @@ def test_run_passage_resumes_one_conversation_and_orders_material(tmp_path, monk
     assert reviews == [None]                    # the reviewer is a fresh conversation, not the writer's
     assert json.loads((tmp_path / "internal/gita_pipeline/library/lines.json").read_text()) == {"7.1": "L5"}
     assert [s[0] for s in seen] == [1, 2, 3, 4, 5, 6]
-    assert seen[0][1] is None and all(t == "T1" for _, t, _ in seen[1:])      # one conversation
+    assert all(t is None for _, t, _ in seen)                                     # every stage a fresh call
     assert [c for _, _, c in seen] == [False] * 5 + [True]                       # commentary only at stage 6
     assert prov.calls == [1, 2, 3, 4, 5, 6]
     assert rec["commentary_changes"] == []
@@ -192,3 +202,8 @@ def test_compound_members_skips_prefixes():
         def split_compound(self, s):
             return ("sa", "vijñāna")
     assert S.compound_members(LX(), {"analysis": {"stem": "savijñāna"}}, "savijñāna") == ["vijñāna"]
+
+
+def test_several_lines_in_line_are_rejected():
+    final = {"verses": [{"locus": "7.1", "line": "A.\nB.", "slotted": "{0:A.}\n{0:B.}"}]}
+    assert any("several lines" in e for e in S.line_checks(["7.1"], final, {"7.1": [0]}))

@@ -253,9 +253,7 @@ sense at once. The tradition reads the text this way:
 
 ## 4. The workflow (rules W)
 
-**W1.** One passage is a group of consecutive verses read together: one model session, in stages. Code shows
-each stage's material only after the model has committed the previous stage's answer. Each committed answer
-is kept.
+**W1.** A passage (consecutive verses read together) goes through six stages in order. Each stage is a fresh call: it carries this rulebook's position, the stage's rules, what the model committed at the earlier stages (in digest form) and this stage's material. Code shows each stage's material only after the previous stage's answer is committed and saved, so a later source (above all the commentaries) cannot shape an earlier understanding. Each verse gets one line; a second line only for a construal fork the line cannot hold (U9).
 
 | Stage | The model sees | The model commits |
 |---|---|---|

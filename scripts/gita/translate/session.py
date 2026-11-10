@@ -65,11 +65,14 @@ CONTRACTS = {
         '"senses_for_english":[{"words":"<2-6 plain English words>","pos":"noun|verb|adjective|adverb|participle","heads":[""],"known":[""]}]}]}',
         ["words"]),
     4: ('{"words":[{"locus":"","i":0,"settled":[""],"usage_basis":""}]}', ["words"]),
-    5: ('{"verses":[{"locus":"","line":"","slotted":"<{0:english} {1:english} ...>",'
+    5: ('{"verses":[{"locus":"","line":"<one line>","slotted":"<{0:english} {1:english} ...>",'
+        '"second":null,'
         '"decisions":[{"lemma":"","rendering":"","kind":"translate|formation|keep","carries":[""],'
-        '"loses":[""],"why":""}]}]}', ["verses"]),
+        '"loses":[""],"why":""}]}]}  (second, only for a construal fork the line cannot hold: '
+        '{"line":"","slotted":"","fork":"<which fork>"})', ["verses"]),
     6: ('{"verses":[{"locus":"","readings":[{"unit":"","reading":"","who":[""],'
-        '"status":"held|added|doctrinal","basis":""}],"line":"","slotted":""}]}', ["verses"]),
+        '"status":"held|added|doctrinal","basis":"","how":"in the line|second line|-"}],"line":"<one line>",'
+        '"slotted":"","second":null}]}', ["verses"]),
 }
 
 
@@ -398,15 +401,43 @@ def parse_answer_keys(raw: str, keys: list[str]) -> tuple[dict | None, list[str]
     return d, [f"missing or non-list key {k!r}" for k in keys if not isinstance(d.get(k), list)]
 
 
-def build_prompt(stage: int, loci: list[str], material: dict, rule_text: str | None = None) -> str:
+DIGEST_FIELDS = {1: ("verses", ("locus", "construal", "words", "forks")),
+                 2: ("words", ("locus", "i", "from_parts", "image")),
+                 3: ("words", ("locus", "i", "active", "english_can_carry_all", "study")),
+                 4: ("words", ("locus", "i", "settled")),
+                 5: ("verses", ("locus", "line", "slotted", "second", "decisions"))}
+
+
+def digest(ans: dict, upto: int) -> dict:
+    """What the model committed at stages 1..upto, reduced to the fields later stages build on. Each stage is a
+    fresh call: the earlier stages' material is not sent again, only these commitments (rulebook W1)."""
+    out = {}
+    for k in range(1, upto + 1):
+        if k in ans and k in DIGEST_FIELDS:
+            key, fields = DIGEST_FIELDS[k]
+            out[f"stage{k}_{STAGE_NAMES[k].replace(' ', '_')}"] = [{f: x.get(f) for f in fields if f in x}
+                                                               for x in (ans[k] or {}).get(key, [])]
+    return out
+
+
+ONE_LINE = ("Each verse has ONE line. A second line is allowed only for a construal fork that changes the English "
+            "and that one line cannot hold (U9), at most one per verse, in `second`. Never put several lines in "
+            "`line`; never list variants.")
+
+
+def build_prompt(stage: int, loci: list[str], material: dict, rule_text: str | None = None,
+                 committed: dict | None = None) -> str:
     rules = rulebook_rules(STAGE_RULES[stage], rule_text)
-    head = (rulebook_position(rule_text, witnesses=False) + "\n\n" if stage == 1 else "")
+    head = rulebook_position(rule_text, witnesses=False) + "\n\n"
+    mine = (f"WHAT YOU HAVE COMMITTED AT THE EARLIER STAGES:\n{json.dumps(committed, ensure_ascii=False)}\n\n"
+            if committed else "")
     return (f"{head}STAGE {stage} OF 6: {STAGE_NAMES[stage]}. Passage {loci[0]}–{loci[-1]}.\n"
-            f"Work only from what you have been shown so far. Commit your answer for this stage; later stages will "
-            f"show you further sources, and you may revise an earlier answer only with a reason drawn from them.\n\n"
-            f"RULES FOR THIS STAGE (from the rulebook, verbatim):\n{rules}\n\n"
-            f"MATERIAL:\n{json.dumps(material, ensure_ascii=False, indent=0)}\n\n"
-            f"Return only this JSON:\n{CONTRACTS[stage][0]}")
+            f"Work only from what you are shown. You may revise an earlier commitment only with a reason drawn from "
+            f"this stage's material.\n\n"
+            f"RULES FOR THIS STAGE (from the rulebook, verbatim):\n{rules}\n\n{mine}"
+            f"MATERIAL FOR THIS STAGE:\n{json.dumps(material, ensure_ascii=False, indent=0)}\n\n"
+            + (ONE_LINE + "\n\n" if stage in (5, 6) else "")
+            + f"Return only this JSON:\n{CONTRACTS[stage][0]}")
 
 
 def commentary_changes(s5: dict, s6: dict) -> list[dict]:
@@ -432,6 +463,13 @@ def line_checks(loci: list[str], final: dict, grammar_words: dict) -> list[str]:
     errs = []
     for v in (final or {}).get("verses", []):
         loc = v.get("locus")
+        if "\n" in (v.get("line") or "").strip():
+            errs.append(f"{loc}: several lines in `line`; one line, and at most one second line (U9)")
+        sec = v.get("second")
+        if isinstance(sec, dict) and sec.get("line"):
+            bare2 = re.sub(r"\{\d+:([^{}]*)\}", r"\1", sec.get("slotted") or "")
+            if " ".join(bare2.split()) != " ".join(sec["line"].split()):
+                errs.append(f"{loc}: the second line's slotted form does not equal it")
         slots = [int(x) for x in re.findall(r"\{(\d+):", v.get("slotted") or "")]
         want = set(grammar_words.get(loc, []))
         missing = sorted(want - set(slots))
@@ -490,17 +528,17 @@ def run_passage(loci: list[str], run: str, provider, call=codex_call, dry: bool 
         material = {1: lambda: provider.stage1(loci), 2: lambda: provider.stage2(loci, ans.get(1)),
                     3: lambda: provider.stage3(loci, ans.get(1)), 4: lambda: provider.stage4(loci, ans.get(3)),
                     5: lambda: provider.stage5(loci, ans.get(3)), 6: lambda: provider.stage6(loci)}[k]()
-        prompt = build_prompt(k, loci, material)
+        prompt = build_prompt(k, loci, material, committed=digest(ans, k - 1))
         (outdir / f"stage{k}.prompt.txt").write_text(prompt, encoding="utf-8")
         st = {"stage": k, "prompt_chars": len(prompt)}
         if dry:
             rec["stages"].append(st)
             continue
-        raw, thread, usage, secs = call(prompt, thread, work)
+        raw, tid, usage, secs = call(prompt, None, work)          # a fresh call per stage
         d, errs = parse_answer(raw, k)
         if errs:
-            raw, thread, u2, s2 = call("Your answer did not meet the contract: " + "; ".join(errs)
-                                       + ". Return only the JSON for this stage.", thread, work)
+            raw, tid, u2, s2 = call("Your answer did not meet the contract: " + "; ".join(errs)
+                                    + ". Return only the JSON for this stage.", tid, work)
             d, errs = parse_answer(raw, k)
             usage = {x: usage.get(x, 0) + u2.get(x, 0) for x in ("input_tokens", "cached_input_tokens", "output_tokens")}
             secs += s2
@@ -528,7 +566,10 @@ def run_passage(loci: list[str], run: str, provider, call=codex_call, dry: bool 
                    "you reject with its reason. Keep everything else as it is.\n"
                    f"CODE: {json.dumps(rec['code_errors'], ensure_ascii=False)}\nREVIEW: {json.dumps(blocking, ensure_ascii=False)}\n"
                    'Return only JSON: {"verses":[{"locus":"","line":"","slotted":""}],"answers":[{"finding":0,"accepted":true,"why":""}]}')
-            raw, thread, fu, fs = call(fix, thread, work)
+            fix = (f"You wrote these lines for Bhagavad-Gītā {loci[0]}–{loci[-1]}. RULES:\n"
+                   f"{rulebook_rules(STAGE_RULES[5], None)}\n\nWHAT YOU COMMITTED:\n{json.dumps(digest(ans, 4), ensure_ascii=False)}\n\n"
+                   f"THE LINES:\n{json.dumps(final, ensure_ascii=False)}\n\n{ONE_LINE}\n\n" + fix)
+            raw, thread, fu, fs = call(fix, None, work)
             revised, ferr = parse_answer_keys(raw, ["verses"])
             rec["revision"] = {"answer": revised, "errors": ferr, "usage": fu, "seconds": fs}
             if revised and not ferr:

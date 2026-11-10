@@ -252,11 +252,16 @@ landed. A rewritten entry replaces the old one only after review, and the reader
 
 ## 4. The staged session
 
-- `session.py` runs one passage through the six stages of rulebook W1 with `codex exec`, continuing the same
-  conversation with `codex exec resume <id>`.
-  - Stage k's prompt holds that stage's rules from the rulebook verbatim and its records.
-  - The model's commitment (JSON) is saved before stage k+1 is sent.
-  - Tokens and time are recorded per stage.
+- `session.py` runs one passage through the six stages of rulebook W1. Each stage is a fresh `codex exec`
+  call that carries:
+  - the rulebook's position, without the commentators' readings;
+  - the stage's rules, verbatim;
+  - a digest of the earlier commitments;
+  - the stage's records.
+
+  A first design that continued one conversation with `codex exec resume` re-sent every earlier stage's
+  material on each turn: about 4.1M input tokens for 7.1–7.3, measured 2026-11-10. It was replaced. Each
+  commitment (JSON) is saved before the next stage is built; tokens and time are recorded per stage.
 - The stage-5 and stage-6 lines are compared by code; any change that is not a recorded addition is
   flagged (rulebook W2).
 - Then come the code checks (W3), the fresh review and one revision (W4), the library update (W5), and,
