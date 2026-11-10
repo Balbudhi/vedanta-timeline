@@ -1063,10 +1063,9 @@ def check_unit(out: dict, card: dict) -> list[str]:
     alt = out.get("alternative")
     if alt and "lines" in out:
         for loc, line in (alt.get("lines") or {}).items():
-            a, b = term_key(line), term_key((out.get("lines") or {}).get(loc, ""))
-            if a and a == b:
-                errs.append(f"{loc}: the second line uses the same words as the first, only reordered; one line holds both "
-                            "readings (§6.5): drop the second line, or give it only where the English words differ")
+            if same_line(line, (out.get("lines") or {}).get(loc, "")):
+                errs.append(f"{loc}: the second line is the first line again; one line holds both readings (§6.5): "
+                            "drop it, or give the wording that differs")
     if alt and "lines" in out:  # the second line is checked by every rule the first is (§6.5)
         over = {(w.get("locus"), w.get("i")): w for w in alt.get("words") or []}
         alt_out = {"lines": alt.get("lines") or {}, "slotted": alt.get("slotted") or {},
@@ -1241,18 +1240,25 @@ def translate_unit(unit: list[str], cons: dict, pos: dict, ents: dict, outdir: P
         return rec
 
 
+def same_line(a: str, b: str) -> bool:
+    """The same English line: the same words in the same order, case and punctuation aside. Word order and
+    function words carry relation forks in English ('my supreme light' / 'that supreme light … is mine'),
+    so a second line differing only in them is a different reading, never a duplicate."""
+    w = lambda t: re.findall(r"[a-zāīūṛṝḷṅñṭḍṇśṣṃḥ'’-]+", (t or "").lower())
+    return bool(w(a)) and w(a) == w(b)
+
+
 def drop_alternative(out: dict | None, card: dict, final: bool = False) -> tuple[dict | None, list[dict]]:
-    """Exact work done by code, not asked of the model (§6.5): a second line using the first line's words,
-    only reordered, is removed for that verse; at the last round, a second line still failing the code
+    """Exact work done by code, not asked of the model (§6.5): a second line identical to the first
+    (same_line) is removed for that verse; at the last round, a second line still failing the code
     checks is removed whole (the first line stands; the fork stays on the record and the decision sheet).
     Returns the answer and what was removed."""
     alt = (out or {}).get("alternative")
     if not alt or "lines" not in out:
         return out, []
     lines = dict(alt.get("lines") or {})
-    dropped = [{"locus": loc, "line": l, "why": "same words as the first line, only reordered"}
-               for loc, l in lines.items()
-               if term_key(l) and term_key(l) == term_key((out.get("lines") or {}).get(loc, ""))]
+    dropped = [{"locus": loc, "line": l, "why": "identical to the first line"}
+               for loc, l in lines.items() if same_line(l, (out.get("lines") or {}).get(loc, ""))]
     for d in dropped:
         lines.pop(d["locus"])
     out = {**out, "alternative": {**alt, "lines": lines}} if lines else {k: v for k, v in out.items() if k != "alternative"}
@@ -1584,7 +1590,7 @@ def sheet_rows(recs: list[dict], decisions: dict | None = None) -> list[dict]:
                 rows.append({"locus": loc, "i": None, "english": line, "literal": "", "issue": f"second line ({alt.get('fork')})",
                              "why": ""})
         for d in r.get("dropped_alternatives") or []:   # a reading with its own English that failed the checks
-            if "reordered" not in d["why"]:
+            if d["why"] != "identical to the first line":
                 rows.append({"locus": d["locus"], "i": None, "english": d["line"], "literal": "",
                              "issue": f"second line dropped by code ({d.get('fork')})", "why": d["why"]})
     for lemma, d in (decisions or {}).items():

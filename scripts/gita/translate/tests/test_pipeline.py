@@ -571,13 +571,17 @@ class ReviewLoop(unittest.TestCase):
         self.mock = mock
 
     def test_drop_alternative(self):
-        out = {"lines": {"1.1": "a b c", "1.2": "d e f"},
-               "alternative": {"lines": {"1.1": "c b a", "1.2": "d e g"}, "fork": "relation"}}
+        out = {"lines": {"1.1": "A b, c.", "1.2": "d e f"},
+               "alternative": {"lines": {"1.1": "a b c", "1.2": "d e g"}, "fork": "relation"}}
         got, dropped = P.drop_alternative(out, {})
-        self.assertEqual(got["alternative"]["lines"], {"1.2": "d e g"})          # only the reorder goes
+        self.assertEqual(got["alternative"]["lines"], {"1.2": "d e g"})          # only the identical line goes
         self.assertEqual([d["locus"] for d in dropped], ["1.1"])
         self.assertEqual(dropped[0]["fork"], "relation")
-        only = {"lines": {"1.1": "a b c"}, "alternative": {"lines": {"1.1": "b a c"}}}
+        # a relation fork English shows by order and function words is a different reading (ch15-v9 15.6)
+        mine = {"lines": {"15.6": "that is my supreme light, having reached which they do not turn back."},
+                "alternative": {"lines": {"15.6": "that supreme light, having reached which they do not turn back, is mine."}}}
+        self.assertEqual(P.drop_alternative(mine, {}), (mine, []))
+        only = {"lines": {"1.1": "a b c"}, "alternative": {"lines": {"1.1": "a b c"}}}
         got, dropped = P.drop_alternative(only, {})
         self.assertNotIn("alternative", got)
         self.assertEqual(P.drop_alternative({"lines": {"1.1": "x"}}, {}), ({"lines": {"1.1": "x"}}, []))

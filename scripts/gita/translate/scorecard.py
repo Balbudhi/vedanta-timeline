@@ -6,7 +6,7 @@ records, so each iteration is judged by numbers, not by impression.
 
 Sections: parse (accepted, engine vs manual analyses, forks), card (coverage audit errors), meaning
 (errors left, literal grounded in texts), English (candidates per word, how the chosen word was found,
-kinds a–e, uncommon words and formations), lines (second lines, reorder-only second lines, mean line
+kinds a–e, uncommon words and formations), lines (second lines, second lines identical to the first, mean line
 score when line_score.py is present), checks (code errors and S1/S2 findings left), cost (calls, wall
 time). With --publish, the chapter builder's error count from a publish.py dry run.
 """
@@ -71,7 +71,7 @@ def translate_stats(run: str) -> dict:
         alt = o.get("alternative")
         if alt:
             alts += 1
-            reorder += any(P.term_key(l) == P.term_key((o.get("lines") or {}).get(loc, ""))
+            reorder += any(P.same_line(l, (o.get("lines") or {}).get(loc, ""))
                            for loc, l in (alt.get("lines") or {}).items())
         cw = {(v["locus"], w["i"]): w for v in (r.get("card") or {}).get("verses", []) for w in v["words"]}
         for w in o.get("words", []):
@@ -99,7 +99,7 @@ def translate_stats(run: str) -> dict:
            "meaning": {"literals": lits, "grounded_in_texts": grounded, "units_with_errors_left": meaning_left},
            "english": {"mean_candidates": round(sum(n_cands) / max(1, len(n_cands)), 1), "found_by": dict(found),
                        "kinds": dict(kinds), "uncommon_words": uncommon, "formations": formations},
-           "lines": {"verses": len(lines), "second_lines": alts, "reorder_only_second_lines": reorder},
+           "lines": {"verses": len(lines), "second_lines": alts, "identical_second_lines": reorder},
            "checks": {"units_with_code_errors": code_left, "units_with_S1_S2": review_left,
                       "review_findings_all_rounds": dict(sev)}}
     try:
