@@ -140,6 +140,10 @@ word means and how it means it.
 
 ## 1. Understanding the Sanskrit (rules U)
 
+*Examples in «guillemets» are for people only. Code strips them from every rule it sends to a model,
+because they come from verses under test.*
+
+
 - **U1. Order.** Establish the text in this order:
   1. grammar;
   2. morpheme meanings;
@@ -168,11 +172,11 @@ word means and how it means it.
   - Never take a meaning from a Sanskrit–English dictionary.
 - **U5. Usage.** Where a sense is in doubt, test it against the Gītā and the Mahābhārata (above all the
   Mokṣadharma and the Anugītā), and against the Upaniṣads the Gītā echoes. Rare words, names, disputed
-  words and fixed pairs (jñāna-vijñāna) are always tested.
+  words and fixed pairs «(jñāna-vijñāna)» are always tested.
 - **U6. Every sense active here.** List every sense that is active in this place, not one. A word that
   means several things at once keeps all of them:
-  - a name that is also a meaning (śaśin: the moon, and the hare-bearer);
-  - a word that says two things (puṇya gandha: pure fragrance, and merit);
+  - a name that is also a meaning «(śaśin: the moon, and the hare-bearer)»;
+  - a word that says two things «(puṇya gandha: pure fragrance, and merit)»;
   - a term of the text's own system.
 - **U7. Your own knowledge.** You know Sanskrit; use that knowledge. Each sense names the source that gives
   it. Where your reading goes beyond every source, say so.
@@ -209,15 +213,15 @@ word means and how it means it.
 4. A formation of real English words: privative (un-, -less), abstract (-ness, -ings), agent (-er),
    possessive (N-bearing, N-marked, N-rich), or a transparent compound. It must be properly formed on a
    productive pattern, not ugly, intelligible in the line on first hearing, one thing and not two, and add
-   nothing. Examples that pass: unbewildered, uncleavable, becomings, hare-bearing moon, radiance-rich fire.
+   nothing. Examples that pass: unbewildered, uncleavable«, becomings, hare-bearing moon, radiance-rich fire».
 5. The Sanskrit kept, in IAST.
 
 - **R2. Translate, form, or bring the Sanskrit into English.**
   - **Translate.** Most words are translated, when an English word or a short, very good phrase carries
     every active sense.
   - **Form.** When none does, form an English word that does (R1.4). A name that is also a live meaning
-    (śaśin, vibhāvasu, āditya) is rendered by a formation that holds both ("hare-bearing moon"), or else
-    kept. A name whose derivation is all it says is translated by that derivation (pārtha, "son of Pṛthā").
+    «(śaśin, vibhāvasu, āditya)» is rendered by a formation that holds both «("hare-bearing moon")», or else
+    kept. A name whose derivation is all it says is translated by that derivation «(pārtha, "son of Pṛthā")».
   - **Bring the Sanskrit into English.** Do this when the concept does not exist in English, or when the
     nearest English word carries other ideas with it ("soul" for ātman brings a theology, "duty" for dharma
     drops most of dharma). The text's own system terms are the usual case (manas, buddhi, prakṛti, guṇa,
@@ -234,14 +238,14 @@ word means and how it means it.
   over on first hearing ("take to heart" means grieve; "stay" means a visit), unless the line makes the
   intended sense plain.
 - **R7. No etymology, gloss or exegesis in the line.**
-  - Put no derivation the context does not activate ("Manu's human descendants" for manuṣya).
+  - Put no derivation the context does not activate «("Manu's human descendants" for manuṣya)».
   - Use no parentheses.
   - Give no explanation of a term in the line.
 
   The card explains; the line renders.
 - **R8. No hybrids.** Never join a Sanskrit and an English element ("self-Maya", "Deva-nature").
 - **R9. Figures and echoes.** Keep the original's figures, its name-meanings, and its repeated roots where
-  English allows ("without remainder … remains" for aśeṣataḥ … avaśiṣyate), even where every published
+  English allows «("without remainder … remains" for aśeṣataḥ … avaśiṣyate)», even where every published
   translation drops them.
 - **R10. Grammar carried.** Keep each feature in the English:
   - case force;
@@ -258,10 +262,10 @@ word means and how it means it.
 
 - **R11. Names and epithets.** Every proper name and epithet is rendered by what it says, as part of the
   line:
-  - "Dhṛtarāṣṭra" is "he who holds the kingdom", or the name together with that meaning, where the line
+  «- "Dhṛtarāṣṭra" is "he who holds the kingdom", or the name together with that meaning, where the line
     allows;
-  - "the sons of Pāṇḍu" are "the sons of the Pale One";
-  - a vocative carries its meaning: "O son of Kuntī", "O mighty-armed", "O scorcher of foes".
+  - "the sons of Pāṇḍu" are "the sons of the Pale One";»
+  - a vocative carries its meaning «: "O son of Kuntī", "O mighty-armed", "O scorcher of foes"».
 
   The name itself is printed with its meaning where the reader needs it to follow the story. The choice
   between the two forms is a library row per name, decided by the owner. The card gives the derivation, the
