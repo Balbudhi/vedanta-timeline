@@ -1,0 +1,304 @@
+#!/usr/bin/env python3
+"""The staged session (docs/GITA_RULEBOOK.md W1; docs/GITA_PIPELINE_SPEC.md §4): one passage, one model
+conversation, six stages. Code shows each stage's material only after the model has committed the previous
+stage's answer, so later sources (above all the commentaries) cannot bias earlier understanding.
+
+    python3 session.py RUN 7.1 7.2 [--dry]      run (or, with --dry, only assemble and save) every stage's prompt
+
+Specification
+-------------
+run_passage(loci, run, provider, call=codex_call) -> dict
+  Input: consecutive loci (one passage), a run name, a RecordProvider (the source layer), a call function.
+  For stage k = 1..6: prompt_k = rules_k (verbatim from the rulebook; stage 1 also gets §0) + material_k
+  (from the provider and the earlier commitments) + the stage's JSON contract. The answer is parsed,
+  validated against the contract and saved before stage k+1 is built. Stage 1 starts a conversation;
+  stages 2-6 resume it.
+  Output: {"loci", "stages": [{"stage", "prompt_chars", "answer", "errors", "usage", "seconds"}],
+           "commentary_changes": [...]} saved to internal/gita_pipeline/run/RUN/session/<first>-<last>/.
+  Invariants: no stage's prompt contains material of a later stage (commentary text appears only in stage 6);
+  every commitment is on disk before the next prompt is built; stage-6 lines may differ from stage-5 lines
+  only where a reading was marked "added" (W2) - other changes are reported as faults.
+  Failure: an unparsable or invalid answer gets one correction turn in the same conversation; if it is still
+  invalid the passage stops at that stage with the errors recorded (no silent continuation).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+RULEBOOK = ROOT / "docs/GITA_RULEBOOK.md"
+RUNS = ROOT / "internal/gita_pipeline/run"
+MODEL = os.environ.get("GITA_MODEL", "gpt-6-astra")
+EFFORT = os.environ.get("GITA_EFFORT", "high")
+CODEX_HOME = os.environ.get("GITA_CODEX_HOME", str(Path.home() / ".codex-gita"))
+
+# rulebook rules per stage (rule ids are the bold prefixes in the rulebook)
+STAGE_RULES = {
+    1: ["U1", "U2", "U9", "R11"],
+    2: ["U3"],
+    3: ["U4", "U6", "U7", "U10"],
+    4: ["U5"],
+    5: ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10", "R11",
+        "L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "L10"],
+    6: ["U8", "U9"],
+}
+STAGE_NAMES = {1: "text and grammar", 2: "morpheme meanings", 3: "lexical texts", 4: "usage",
+               5: "English and the line", 6: "commentaries as witnesses"}
+
+CONTRACTS = {
+    1: ('{"verses":[{"locus":"","construal":"<who does what to whom, in plain words>",'
+        '"words":[{"i":0,"form":"","accept":true,"challenge":null,"role":"<relation to its head>"}],'
+        '"forks":[{"words":[0],"readings":["",""],"warrant":""}]}]}', ["verses"]),
+    2: ('{"words":[{"locus":"","i":0,"from_parts":"<what the word says, built from root and affixes>",'
+        '"image":null}]}', ["words"]),
+    3: ('{"words":[{"locus":"","i":0,"admitted":[{"sense":"","source":""}],"active":[{"sense":"","source":""}],'
+        '"english_can_carry_all":true,"study":"<what the word is, in plain words>","needs_usage":false,'
+        '"senses_for_english":[{"words":"<2-6 plain English words>","pos":"","heads":[""],"known":[""]}]}]}',
+        ["words"]),
+    4: ('{"words":[{"locus":"","i":0,"settled":[""],"usage_basis":""}]}', ["words"]),
+    5: ('{"verses":[{"locus":"","line":"","slotted":"<{0:english} {1:english} ...>",'
+        '"decisions":[{"lemma":"","rendering":"","kind":"translate|formation|keep","carries":[""],'
+        '"loses":[""],"why":""}]}]}', ["verses"]),
+    6: ('{"verses":[{"locus":"","readings":[{"unit":"","reading":"","who":[""],'
+        '"status":"held|added|doctrinal","basis":""}],"line":"","slotted":""}]}', ["verses"]),
+}
+
+
+# ------------------------------------------------------------------ rulebook
+def rulebook_rules(ids: list[str], text: str | None = None) -> str:
+    """The rulebook's rules with these ids, verbatim, in rulebook order. A rule is the bullet that starts
+    `**ID.` (optionally as a bullet) and runs to the next rule bullet or heading. Raises KeyError for an id the rulebook lacks."""
+    text = text if text is not None else RULEBOOK.read_text(encoding="utf-8")
+    rules = {}
+    for m in re.finditer(r"^(?:- )?\*\*([URLCWJ]\d+)\.(.*?)(?=^(?:- )?\*\*[URLCWJ]\d+\.|^#{1,3} |\Z)", text, re.S | re.M):
+        rules[m.group(1)] = ("**" + m.group(1) + "." + m.group(2)).rstrip()
+    missing = [i for i in ids if i not in rules]
+    if missing:
+        raise KeyError(f"rulebook has no rule {missing}")
+    order = list(rules)
+    return "\n".join(rules[i] for i in sorted(ids, key=order.index))
+
+
+def rulebook_position(text: str | None = None) -> str:
+    text = text if text is not None else RULEBOOK.read_text(encoding="utf-8")
+    a = text.index("## 0.")
+    b = text.index("## 1.")
+    return text[a:b].strip()
+
+
+# ------------------------------------------------------------------ records
+class RecordProvider:
+    """The source layer seen by the session (scripts/gita/sources/*). Each method returns JSON-serialisable
+    records for one stage; none of stages 1-5 may return commentary text."""
+
+    def __init__(self):
+        sys.path.insert(0, str(HERE.parent / "sources"))
+        import grammar, lexical, usage, english, commentary  # noqa: E401  (wave-1 modules)
+        self.g, self.lx, self.us, self.en, self.cm = grammar, lexical, usage, english, commentary
+        self.library = Library()
+
+    def stage1(self, loci):
+        verses = [self.g.verse_grammar(l) for l in loci]
+        lemmas = {w.get("analysis", {}).get("stem") for v in verses for w in v["words"]}
+        return {"verses": verses, "library": self.library.rows(lemmas), "chapter_so_far": chapter_context(loci)}
+
+    def stage2(self, loci, s1):
+        out = []
+        for l in loci:
+            for w in self.g.verse_grammar(l)["words"]:
+                root = (w.get("analysis") or {}).get("root") or {}
+                if root.get("dp"):
+                    out.append({"locus": l, "i": w["i"], "root": self.lx.root_record(root["dp"]),
+                                "affixes": (w.get("decode") or {}).get("affix_meanings")})
+        return {"words": out}
+
+    def stage3(self, loci, s1):
+        out = []
+        for l in loci:
+            for w in self.g.verse_grammar(l)["words"]:
+                a = w.get("analysis") or {}
+                if a.get("stem") and not self.library.has(a["stem"]):
+                    out.append({"locus": l, "i": w["i"], "record": self.lx.lexical_record(a["stem"], a.get("members"))})
+        return {"words": out}
+
+    def stage4(self, loci, s3):
+        want = {(x["locus"], x["i"]) for x in (s3 or {}).get("words", []) if x.get("needs_usage")}
+        out = []
+        for l in loci:
+            for w in self.g.verse_grammar(l)["words"]:
+                a = w.get("analysis") or {}
+                if (l, w["i"]) in want and a.get("stem"):
+                    out.append({"locus": l, "i": w["i"], "sheet": self.us.usage_sheet(a["stem"], a.get("members"))})
+        return {"words": out, "parallels": {l: self.us.gita_parallels(l) for l in loci}}
+
+    def stage5(self, loci, s3):
+        opts = []
+        for x in (s3 or {}).get("words", []):
+            for sn in x.get("senses_for_english") or []:
+                opts.append({"locus": x["locus"], "i": x["i"], "options": self.en.options(
+                    {"senses": [{"words": sn["words"], "pos": sn.get("pos"), "heads": sn.get("heads") or []}],
+                     "remembered": sn.get("known") or []})})
+        echoes = {l: self.en.root_echoes(self.g.verse_grammar(l)["words"]) for l in loci}
+        return {"options": opts, "root_echoes": echoes}
+
+    def stage6(self, loci):
+        return {"witnesses": {l: self.cm.verse_witnesses(l) for l in loci}}
+
+
+class Library:
+    """Decisions with precedents: owner rows (data/glossary/term_policy.json), seed rows, provisional rows
+    (internal/gita_pipeline/library/library.json)."""
+
+    def __init__(self):
+        import pipeline as P  # term_rows reads term_policy + seeds
+        self._rows = P.term_rows
+        p = ROOT / "internal/gita_pipeline/library/library.json"
+        self.provisional = json.loads(p.read_text()) if p.exists() else {}
+
+    def has(self, lemma: str) -> bool:
+        return bool(self._rows(lemma) or self.provisional.get(lemma))
+
+    def rows(self, lemmas) -> dict:
+        return {l: (self._rows(l) or []) + (self.provisional.get(l) or []) for l in lemmas if l and self.has(l)}
+
+
+def chapter_context(loci: list[str]) -> dict:
+    """The Sanskrit of the chapter so far and our English for it (from the library of lines, when present)."""
+    import compile as C
+    ch, v = loci[0].split(".")
+    prev = [f"{ch}.{i}" for i in range(1, int(v))]
+    lines_p = ROOT / "internal/gita_pipeline/library/lines.json"
+    lines = json.loads(lines_p.read_text()) if lines_p.exists() else {}
+    return {"sanskrit": {l: C.verse_packet(l)["iast"] for l in prev}, "english": {l: lines[l] for l in prev if l in lines}}
+
+
+# ------------------------------------------------------------------ model calls
+def codex_call(prompt: str, thread: str | None, workdir: Path) -> tuple[str, str | None, dict, float]:
+    """One turn: a new conversation (thread None) or a resumed one. Returns (raw answer, thread id, usage, s)."""
+    t = time.time()
+    with tempfile.TemporaryDirectory() as d:
+        out = Path(d) / "out.txt"
+        if thread is None:
+            cmd = ["codex", "exec", "--skip-git-repo-check", "-s", "read-only", "-C", str(workdir), "-m", MODEL,
+                   "-c", f"model_reasoning_effort={EFFORT}", "-c", "project_doc_max_bytes=0", "--json", "-o", str(out), prompt]
+        else:
+            cmd = ["codex", "exec", "resume", thread, "--skip-git-repo-check", "-m", MODEL,
+                   "-c", f"model_reasoning_effort={EFFORT}", "--json", "-o", str(out), prompt]
+        r = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                           env={**os.environ, "CODEX_HOME": CODEX_HOME}, timeout=3600)
+        raw = out.read_text(encoding="utf-8") if out.exists() else ""
+    tid = thread
+    usage = {"input_tokens": 0, "cached_input_tokens": 0, "output_tokens": 0}
+    for line in r.stdout.splitlines():
+        try:
+            j = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if j.get("type") == "thread.started":
+            tid = j.get("thread_id") or tid
+        if j.get("type") == "turn.completed":
+            for k in usage:
+                usage[k] += (j.get("usage") or {}).get(k, 0)
+    if not raw:
+        usage["error"] = f"codex exit {r.returncode}: {r.stderr[-300:]}"
+    return raw, tid, usage, round(time.time() - t, 1)
+
+
+def parse_answer(raw: str, stage: int) -> tuple[dict | None, list[str]]:
+    """The answer's JSON object and its contract errors (top-level keys present and lists)."""
+    m = re.search(r"\{.*\}", raw or "", re.S)
+    if not m:
+        return None, ["no JSON object in the answer"]
+    try:
+        d = json.loads(m.group(0))
+    except json.JSONDecodeError as e:
+        return None, [f"invalid JSON: {e}"]
+    errs = [f"missing or non-list key {k!r}" for k in CONTRACTS[stage][1] if not isinstance(d.get(k), list)]
+    return d, errs
+
+
+def build_prompt(stage: int, loci: list[str], material: dict, rule_text: str | None = None) -> str:
+    rules = rulebook_rules(STAGE_RULES[stage], rule_text)
+    head = (rulebook_position(rule_text) + "\n\n" if stage == 1 else "")
+    return (f"{head}STAGE {stage} OF 6: {STAGE_NAMES[stage]}. Passage {loci[0]}–{loci[-1]}.\n"
+            f"Work only from what you have been shown so far. Commit your answer for this stage; later stages will "
+            f"show you further sources, and you may revise an earlier answer only with a reason drawn from them.\n\n"
+            f"RULES FOR THIS STAGE (from the rulebook, verbatim):\n{rules}\n\n"
+            f"MATERIAL:\n{json.dumps(material, ensure_ascii=False, indent=0)}\n\n"
+            f"Return only this JSON:\n{CONTRACTS[stage][0]}")
+
+
+def commentary_changes(s5: dict, s6: dict) -> list[dict]:
+    """W2: lines that changed at stage 6 without a reading marked 'added' for that verse."""
+    before = {v["locus"]: v.get("line", "") for v in (s5 or {}).get("verses", [])}
+    out = []
+    for v in (s6 or {}).get("verses", []):
+        added = [r for r in v.get("readings", []) if r.get("status") == "added"]
+        if v.get("line", "") != before.get(v["locus"], "") and not added:
+            out.append({"locus": v["locus"], "before": before.get(v["locus"]), "after": v.get("line"),
+                        "fault": "line changed at the commentary stage with no reading added (W2)"})
+    return out
+
+
+def run_passage(loci: list[str], run: str, provider, call=codex_call, dry: bool = False) -> dict:
+    outdir = RUNS / run / "session" / f"{loci[0]}-{loci[-1]}"
+    outdir.mkdir(parents=True, exist_ok=True)
+    work = Path(tempfile.mkdtemp())          # an empty folder: the model reads nothing but the prompts
+    rec = {"loci": loci, "stages": [], "commentary_changes": []}
+    thread, ans = None, {}
+    for k in range(1, 7):
+        material = {1: lambda: provider.stage1(loci), 2: lambda: provider.stage2(loci, ans.get(1)),
+                    3: lambda: provider.stage3(loci, ans.get(1)), 4: lambda: provider.stage4(loci, ans.get(3)),
+                    5: lambda: provider.stage5(loci, ans.get(3)), 6: lambda: provider.stage6(loci)}[k]()
+        prompt = build_prompt(k, loci, material)
+        (outdir / f"stage{k}.prompt.txt").write_text(prompt, encoding="utf-8")
+        st = {"stage": k, "prompt_chars": len(prompt)}
+        if dry:
+            rec["stages"].append(st)
+            continue
+        raw, thread, usage, secs = call(prompt, thread, work)
+        d, errs = parse_answer(raw, k)
+        if errs:
+            raw, thread, u2, s2 = call("Your answer did not meet the contract: " + "; ".join(errs)
+                                       + ". Return only the JSON for this stage.", thread, work)
+            d, errs = parse_answer(raw, k)
+            usage = {x: usage.get(x, 0) + u2.get(x, 0) for x in ("input_tokens", "cached_input_tokens", "output_tokens")}
+            secs += s2
+        (outdir / f"stage{k}.answer.txt").write_text(raw, encoding="utf-8")
+        st.update({"answer": d, "errors": errs, "usage": usage, "seconds": secs})
+        rec["stages"].append(st)
+        (outdir / "record.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
+        if errs:
+            break
+        ans[k] = d
+    if 5 in ans and 6 in ans:
+        rec["commentary_changes"] = commentary_changes(ans[5], ans[6])
+    rec["thread"] = thread
+    (outdir / "record.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
+    return rec
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("run")
+    ap.add_argument("loci", nargs="+")
+    ap.add_argument("--dry", action="store_true")
+    a = ap.parse_args()
+    sys.path.insert(0, str(HERE))
+    rec = run_passage(a.loci, a.run, RecordProvider(), dry=a.dry)
+    print(json.dumps({"stages": [{k: s.get(k) for k in ("stage", "prompt_chars", "errors", "usage", "seconds")}
+                                 for s in rec["stages"]], "commentary_changes": rec["commentary_changes"]}, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
