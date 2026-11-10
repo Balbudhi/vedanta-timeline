@@ -1,6 +1,7 @@
 """Tests for session.py, the staged session (rulebook W1). Expected values come from the rulebook text and
 the session's specification, not from the code's output."""
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -126,3 +127,24 @@ def test_dry_run_builds_every_prompt_without_calls(tmp_path, monkeypatch):
     rec = S.run_passage(["7.1", "7.2"], "r", FakeProvider(), call=call, dry=True)
     assert [s["stage"] for s in rec["stages"]] == [1, 2, 3, 4, 5, 6]
     assert (tmp_path / "r/session/7.1-7.2/stage6.prompt.txt").read_text().count("COMMENTARY-TEXT") == 1
+
+
+def test_stage_one_position_carries_no_commentator_reading():
+    pos = S.rulebook_position(RULEBOOK, witnesses=False)
+    assert "## 0. Position" in pos and "Yāska" in pos          # the grounds stay
+    assert not re.search(r"Abhinavagupta|Madhva|Śaṅkara|Rāmānuja", pos)  # no commentator reading before stage 6
+    assert S.WITNESS.search(S.rulebook_position(RULEBOOK))      # the full position has them (stage 6 context)
+
+
+def test_stage1_view_drops_commentary_warrants_and_bulk():
+    v = {"locus": "7.1", "text": "t", "words": [
+        {"i": 0, "form": "a", "pada": "a", "status": "fork", "forks": [
+            {"reading": "r1", "warrant": "gita/gita word list agrees", "analysis": {"stem": "a", "kind": "subanta"}},
+            {"reading": "r2", "warrant": "3.2.126 lakṣaṇahetvoḥ kriyāyāḥ", "analysis": {"stem": "a"}}],
+         "decode": {"steps": [{"sutra": "4.1.2", "text": "sup", "kashika": "path:1", "sk": "path:2", "result": "a+su"}]},
+         "dispositions": {"g-1": "dropped"}, "sources": ["commentator: X"]}]}
+    out = S.stage1_view(v)
+    w = out["words"][0]
+    assert [o["warrant"] for o in w["options"]] == ["admitted by the grammar", "3.2.126 lakṣaṇahetvoḥ kriyāyāḥ"]
+    assert "kashika" not in json.dumps(out) and "dispositions" not in w and "sources" not in w
+    assert out["split"] == ["a"]

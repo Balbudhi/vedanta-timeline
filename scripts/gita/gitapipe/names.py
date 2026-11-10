@@ -144,7 +144,10 @@ def gana(v) -> int | None:
         return next((n for n, nm in GANA_NAMES.items() if C.latin_key(nm) == k), None)
 
 
-def affix_name(a: str | None) -> str | None:
+def affix_name(a: str | dict | None) -> str | None:
+    """Canonical affix name of a kṛt/taddhita field: a name, or the engine's dict {'name', ...}."""
+    if isinstance(a, dict):
+        a = a.get("name")
     if not a:
         return None
     s = unicodedata.normalize("NFC", str(a)).strip()

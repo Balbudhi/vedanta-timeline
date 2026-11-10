@@ -88,11 +88,24 @@ def rulebook_rules(ids: list[str], text: str | None = None) -> str:
     return "\n".join(rules[i] for i in sorted(ids, key=order.index))
 
 
-def rulebook_position(text: str | None = None) -> str:
+def rulebook_position(text: str | None = None, witnesses: bool = True) -> str:
+    """Rulebook §0. With witnesses=False (stages 1-5), the bullets that report a commentator's reading are
+    left out, with any lines that continue them, so no commentary reaches the model before stage 6 (U1)."""
     text = text if text is not None else RULEBOOK.read_text(encoding="utf-8")
     a = text.index("## 0.")
     b = text.index("## 1.")
-    return text[a:b].strip()
+    sec = text[a:b].strip()
+    if witnesses:
+        return sec
+    out, skip = [], False
+    for line in sec.split("\n"):
+        if line.lstrip().startswith("- "):
+            skip = bool(WITNESS.search(line))
+        elif not line.startswith(" "):
+            skip = False
+        if not skip:
+            out.append(line)
+    return "\n".join(out)
 
 
 # ------------------------------------------------------------------ records
@@ -101,33 +114,35 @@ class RecordProvider:
     records for one stage; none of stages 1-5 may return commentary text."""
 
     def __init__(self):
-        sys.path.insert(0, str(HERE.parent / "sources"))
-        import grammar, lexical, usage, english, commentary  # noqa: E401  (wave-1 modules)
-        self.g, self.lx, self.us, self.en, self.cm = grammar, lexical, usage, english, commentary
+        self.g, self.lx, self.us, self.cm, self.en = (load_source(n) for n in
+                                                      ("grammar", "lexical", "usage", "commentary", "english"))
         self.library = Library()
 
     def stage1(self, loci):
         verses = [self.g.verse_grammar(l) for l in loci]
-        lemmas = {w.get("analysis", {}).get("stem") for v in verses for w in v["words"]}
-        return {"verses": verses, "library": self.library.rows(lemmas), "chapter_so_far": chapter_context(loci)}
+        lemmas = {st for v in verses for w in v["words"] for st, _ in readings(w)}
+        return {"verses": [stage1_view(v) for v in verses], "library": self.library.rows(lemmas),
+                "chapter_so_far": chapter_context(loci)}
 
     def stage2(self, loci, s1):
-        out = []
+        out, seen = [], set()
         for l in loci:
             for w in self.g.verse_grammar(l)["words"]:
-                root = (w.get("analysis") or {}).get("root") or {}
-                if root.get("dp"):
-                    out.append({"locus": l, "i": w["i"], "root": self.lx.root_record(root["dp"]),
-                                "affixes": (w.get("decode") or {}).get("affix_meanings")})
+                for _, root in readings(w):
+                    if root and root.get("dp") and (root["dp"], tuple(root.get("upasargas") or ())) not in seen:
+                        seen.add((root["dp"], tuple(root.get("upasargas") or ())))
+                        out.append({"locus": l, "i": w["i"], "root": self.lx.root_record(root["dp"], root.get("upasargas") or ()),
+                                    "affixes": (w.get("decode") or {}).get("affix_meanings")})
         return {"words": out}
 
     def stage3(self, loci, s1):
-        out = []
+        out, seen = [], set()
         for l in loci:
             for w in self.g.verse_grammar(l)["words"]:
-                a = w.get("analysis") or {}
-                if a.get("stem") and not self.library.has(a["stem"]):
-                    out.append({"locus": l, "i": w["i"], "record": self.lx.lexical_record(a["stem"], a.get("members"))})
+                for st, _ in readings(w):
+                    if st and st not in seen and not self.library.has(st):
+                        seen.add(st)
+                        out.append({"locus": l, "i": w["i"], "lemma": st, "record": self.lx.lexical_record(st)})
         return {"words": out}
 
     def stage4(self, loci, s3):
@@ -135,9 +150,10 @@ class RecordProvider:
         out = []
         for l in loci:
             for w in self.g.verse_grammar(l)["words"]:
-                a = w.get("analysis") or {}
-                if (l, w["i"]) in want and a.get("stem"):
-                    out.append({"locus": l, "i": w["i"], "sheet": self.us.usage_sheet(a["stem"], a.get("members"))})
+                if (l, w["i"]) in want:
+                    for st, _ in readings(w):
+                        if st:
+                            out.append({"locus": l, "i": w["i"], "lemma": st, "sheet": self.us.usage_sheet(st)})
         return {"words": out, "parallels": {l: self.us.gita_parallels(l) for l in loci}}
 
     def stage5(self, loci, s3):
@@ -152,6 +168,81 @@ class RecordProvider:
 
     def stage6(self, loci):
         return {"witnesses": {l: self.cm.verse_witnesses(l) for l in loci}}
+
+
+WITNESS = re.compile(r"(?i)commentat|gita/gita|gloss|śaṅkara|rāmānuja|madhva|madhusūdan|madhusudan|śrīdhara|sridhara|"
+                     r"abhinav|jayat[iī]rth|deśika|desika|vallabh|nīlakaṇṭh|neelkanth|dhanpati|dhanapati|ānandagiri|anandgiri|"
+                     r"puruṣottam|purushottam|viśvanāth|baladev|bhāskara")
+
+
+def _analysis_view(a: dict | None) -> dict | None:
+    if not isinstance(a, dict):
+        return None
+    r = a.get("root") if isinstance(a.get("root"), dict) else None
+    keep = {k: a.get(k) for k in ("kind", "stem", "vibhakti", "vacana", "linga", "linga_options", "lakara", "purusha",
+                                  "voice", "prayoga", "krt", "taddhita", "members", "avyaya") if a.get(k) not in (None, [], False)}
+    if r:
+        keep["root"] = {k: r.get(k) for k in ("dhatu", "gana_name", "dp", "artha", "upasargas", "sanadi") if r.get(k)}
+    return keep
+
+
+def stage1_view(v: dict) -> dict:
+    """The grammar record as stage 1 shows it: the split, each word's checked analysis or its fork options with
+    grammatical warrants, and the decode as (sūtra, text) pairs with the affix-meaning sūtras. No commentator
+    and no gloss appears (rulebook U1, W1): warrants that rest on the commentaries are left out here and come
+    back at stage 6 as readings."""
+    words = []
+    for w in v["words"]:
+        d = w.get("decode") or {}
+        item = {"i": w["i"], "form": w.get("form"), "pada": w.get("pada"), "status": w.get("status")}
+        if w.get("analysis"):
+            item["analysis"] = _analysis_view(w["analysis"])
+        forks = []
+        for o in w.get("forks") or []:
+            if not isinstance(o, dict):
+                continue
+            warrant = o.get("warrant") or ""
+            forks.append({"reading": o.get("reading"), "analysis": _analysis_view(o.get("analysis")),
+                          "warrant": "admitted by the grammar" if WITNESS.search(warrant) else warrant})
+        if forks:
+            item["options"] = forks
+        steps = [{"sutra": x.get("sutra"), "text": x.get("text"), "result": x.get("result")} for x in d.get("steps") or []]
+        if steps:
+            item["derivation"] = steps
+        means = [{k: x.get(k) for k in ("affix", "sutra", "text") if x.get(k)} for x in d.get("affix_meanings") or []]
+        if means:
+            item["affix_meanings"] = means
+        words.append(item)
+    return {"locus": v["locus"], "text": v.get("text"), "split": [w.get("pada") for w in v["words"]], "words": words}
+
+
+def readings(w: dict) -> list[tuple[str | None, dict | None]]:
+    """(stem, root) of a grammar-record word: its checked analysis, or every fork option's analysis."""
+    cands = [w.get("analysis")] if w.get("analysis") else [o.get("analysis") for o in w.get("forks") or [] if isinstance(o, dict)]
+    out = []
+    for a in cands:
+        if isinstance(a, dict):
+            r = a.get("root") if isinstance(a.get("root"), dict) else None
+            if (a.get("stem"), (r or {}).get("dp")) not in [(x, (y or {}).get("dp")) for x, y in out]:
+                out.append((a.get("stem"), r))
+    return out
+
+
+def load_source(name: str):
+    """A module of scripts/gita/sources under a private name (sources_<name>), so it cannot shadow or be shadowed
+    by a same-named module elsewhere on the path (translate/english.py, prakriya's grammar.py)."""
+    import importlib.util
+    key = f"sources_{name}"
+    if key in sys.modules:
+        return sys.modules[key]
+    src = HERE.parent / "sources"
+    if str(src) not in sys.path:
+        sys.path.append(str(src))          # after translate/: plain `import english` keeps meaning translate/english.py
+    spec = importlib.util.spec_from_file_location(key, src / f"{name}.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[key] = mod
+    spec.loader.exec_module(mod)
+    return mod
 
 
 class Library:
@@ -228,7 +319,7 @@ def parse_answer(raw: str, stage: int) -> tuple[dict | None, list[str]]:
 
 def build_prompt(stage: int, loci: list[str], material: dict, rule_text: str | None = None) -> str:
     rules = rulebook_rules(STAGE_RULES[stage], rule_text)
-    head = (rulebook_position(rule_text) + "\n\n" if stage == 1 else "")
+    head = (rulebook_position(rule_text, witnesses=False) + "\n\n" if stage == 1 else "")
     return (f"{head}STAGE {stage} OF 6: {STAGE_NAMES[stage]}. Passage {loci[0]}–{loci[-1]}.\n"
             f"Work only from what you have been shown so far. Commit your answer for this stage; later stages will "
             f"show you further sources, and you may revise an earlier answer only with a reason drawn from them.\n\n"

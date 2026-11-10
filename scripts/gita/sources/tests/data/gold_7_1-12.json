@@ -1,0 +1,3463 @@
+{
+"about": "Gold pada split and analysis for BhG 7.1-7.12, worked out from the grammar by the grammar study (scratchpad study/grammar/gold.py, REPORT.md section 2). kinds: subanta, krdanta, tinanta, avyaya, samasa, taddhitanta; keys: pada spellings that count as this pada.",
+"verses": {
+"7.1": [
+{
+"form": "mayi",
+"keys": [
+"mayi"
+],
+"kinds": [
+"subanta"
+],
+"stem": "asmad",
+"root": null,
+"vib": "saptamī",
+"vac": "ekavacana",
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "āsaktamanāḥ",
+"keys": [
+"āsaktamanāḥ"
+],
+"kinds": [
+"subanta",
+"samasa"
+],
+"stem": "āsaktamanas",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "pārtha",
+"keys": [
+"pārtha"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "pārtha",
+"root": null,
+"vib": "sambodhana",
+"vac": "ekavacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "yogam",
+"keys": [
+"yogam"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "yoga",
+"root": null,
+"vib": "dvitīyā",
+"vac": "ekavacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "yuñjan",
+"keys": [
+"yuñjan"
+],
+"kinds": [
+"krdanta"
+],
+"stem": "yuñjat",
+"root": "yuj",
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": "śatṛ",
+"note": ""
+},
+{
+"form": "madāśrayaḥ",
+"keys": [
+"madāśrayaḥ",
+"mat-āśrayaḥ",
+"matāśrayaḥ",
+"mad-āśrayaḥ"
+],
+"kinds": [
+"subanta",
+"samasa"
+],
+"stem": null,
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": "bahuvrīhi mad-āśraya"
+},
+{
+"form": "asaṃśayam",
+"keys": [
+"asaṃśayam"
+],
+"kinds": [
+"subanta",
+"samasa",
+"avyaya"
+],
+"stem": "asaṃśaya",
+"root": null,
+"vib": "dvitīyā",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": "kriyāviśeṣaṇa; avyaya reading also accepted"
+},
+{
+"form": "samagram",
+"keys": [
+"samagram"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "samagra",
+"root": null,
+"vib": "dvitīyā",
+"vac": "ekavacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "mām",
+"keys": [
+"mām"
+],
+"kinds": [
+"subanta"
+],
+"stem": "asmad",
+"root": null,
+"vib": "dvitīyā",
+"vac": "ekavacana",
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "yathā",
+"keys": [
+"yathā"
+],
+"kinds": [
+"avyaya"
+],
+"stem": "yathā",
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "jñāsyasi",
+"keys": [
+"jñāsyasi"
+],
+"kinds": [
+"tinanta"
+],
+"stem": null,
+"root": "jñā",
+"vib": null,
+"vac": "ekavacana",
+"lin": null,
+"lak": "lṛṭ",
+"pur": "madhyama",
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "tat",
+"keys": [
+"tat"
+],
+"kinds": [
+"subanta"
+],
+"stem": "tad",
+"root": null,
+"vib": "dvitīyā",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "śṛṇu",
+"keys": [
+"śṛṇu"
+],
+"kinds": [
+"tinanta"
+],
+"stem": null,
+"root": "śru",
+"vib": null,
+"vac": "ekavacana",
+"lin": null,
+"lak": "loṭ",
+"pur": "madhyama",
+"pray": null,
+"krt": null,
+"note": ""
+}
+],
+"7.2": [
+{
+"form": "jñānam",
+"keys": [
+"jñānam"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "jñāna",
+"root": null,
+"vib": "dvitīyā",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "te",
+"keys": [
+"te"
+],
+"kinds": [
+"subanta"
+],
+"stem": "yuṣmad",
+"root": null,
+"vib": "caturthī",
+"vac": "ekavacana",
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "aham",
+"keys": [
+"aham"
+],
+"kinds": [
+"subanta"
+],
+"stem": "asmad",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "savijñānam",
+"keys": [
+"savijñānam"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "savijñāna",
+"root": null,
+"vib": "dvitīyā",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "idam",
+"keys": [
+"idam"
+],
+"kinds": [
+"subanta"
+],
+"stem": "idam",
+"root": null,
+"vib": "dvitīyā",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "vakṣyāmi",
+"keys": [
+"vakṣyāmi"
+],
+"kinds": [
+"tinanta"
+],
+"stem": null,
+"root": "vac",
+"vib": null,
+"vac": "ekavacana",
+"lin": null,
+"lak": "lṛṭ",
+"pur": "uttama",
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "aśeṣataḥ",
+"keys": [
+"aśeṣataḥ"
+],
+"kinds": [
+"avyaya"
+],
+"stem": "aśeṣatas",
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "yat",
+"keys": [
+"yat"
+],
+"kinds": [
+"subanta"
+],
+"stem": "yad",
+"root": null,
+"vib": "dvitīyā",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "jñātvā",
+"keys": [
+"jñātvā"
+],
+"kinds": [
+"krdanta",
+"avyaya"
+],
+"stem": "jñātvā",
+"root": "jñā",
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": "ktvā",
+"note": ""
+},
+{
+"form": "na",
+"keys": [
+"na",
+"neha"
+],
+"kinds": [
+"avyaya"
+],
+"stem": "na",
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "iha",
+"keys": [
+"iha",
+"neha"
+],
+"kinds": [
+"avyaya"
+],
+"stem": "iha",
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "bhūyaḥ",
+"keys": [
+"bhūyaḥ"
+],
+"kinds": [
+"avyaya",
+"subanta"
+],
+"stem": "bhūyas",
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "anyat",
+"keys": [
+"anyat"
+],
+"kinds": [
+"subanta"
+],
+"stem": "anya",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "jñātavyam",
+"keys": [
+"jñātavyam"
+],
+"kinds": [
+"krdanta"
+],
+"stem": "jñātavya",
+"root": "jñā",
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": "tavya",
+"note": ""
+},
+{
+"form": "avaśiṣyate",
+"keys": [
+"avaśiṣyate"
+],
+"kinds": [
+"tinanta"
+],
+"stem": null,
+"root": "śiṣ",
+"vib": null,
+"vac": "ekavacana",
+"lin": null,
+"lak": "laṭ",
+"pur": "prathama",
+"pray": "karmaṇi",
+"krt": null,
+"note": ""
+}
+],
+"7.3": [
+{
+"form": "manuṣyāṇām",
+"keys": [
+"manuṣyāṇām"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "manuṣya",
+"root": null,
+"vib": "ṣaṣṭhī",
+"vac": "bahuvacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "sahasreṣu",
+"keys": [
+"sahasreṣu"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "sahasra",
+"root": null,
+"vib": "saptamī",
+"vac": "bahuvacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "kaḥ",
+"keys": [
+"kaḥ"
+],
+"kinds": [
+"subanta"
+],
+"stem": "kim",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "cit",
+"keys": [
+"cit",
+"cid",
+"kaścit"
+],
+"kinds": [
+"avyaya"
+],
+"stem": null,
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "yatati",
+"keys": [
+"yatati"
+],
+"kinds": [
+"tinanta"
+],
+"stem": null,
+"root": "yat",
+"vib": null,
+"vac": "ekavacana",
+"lin": null,
+"lak": "laṭ",
+"pur": "prathama",
+"pray": null,
+"krt": null,
+"note": "ārṣa parasmaipada of ātmanepadin √yat"
+},
+{
+"form": "siddhaye",
+"keys": [
+"siddhaye"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "siddhi",
+"root": null,
+"vib": "caturthī",
+"vac": "ekavacana",
+"lin": "strīliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "yatatām",
+"keys": [
+"yatatām"
+],
+"kinds": [
+"krdanta"
+],
+"stem": "yatat",
+"root": "yat",
+"vib": "ṣaṣṭhī",
+"vac": "bahuvacana",
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": "śatṛ",
+"note": "ārṣa śatṛ"
+},
+{
+"form": "api",
+"keys": [
+"api"
+],
+"kinds": [
+"avyaya"
+],
+"stem": "api",
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "siddhānām",
+"keys": [
+"siddhānām"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "siddha",
+"root": null,
+"vib": "ṣaṣṭhī",
+"vac": "bahuvacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "kaḥ",
+"keys": [
+"kaḥ"
+],
+"kinds": [
+"subanta"
+],
+"stem": "kim",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "cit",
+"keys": [
+"cit",
+"cin",
+"kaścit"
+],
+"kinds": [
+"avyaya"
+],
+"stem": null,
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "mām",
+"keys": [
+"mām"
+],
+"kinds": [
+"subanta"
+],
+"stem": "asmad",
+"root": null,
+"vib": "dvitīyā",
+"vac": "ekavacana",
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "vetti",
+"keys": [
+"vetti"
+],
+"kinds": [
+"tinanta"
+],
+"stem": null,
+"root": "vid",
+"vib": null,
+"vac": "ekavacana",
+"lin": null,
+"lak": "laṭ",
+"pur": "prathama",
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "tattvataḥ",
+"keys": [
+"tattvataḥ"
+],
+"kinds": [
+"avyaya"
+],
+"stem": "tattvatas",
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+}
+],
+"7.4": [
+{
+"form": "bhūmiḥ",
+"keys": [
+"bhūmiḥ"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "bhūmi",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "strīliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "āpaḥ",
+"keys": [
+"āpaḥ"
+],
+"kinds": [
+"subanta"
+],
+"stem": "ap",
+"root": null,
+"vib": "prathamā",
+"vac": "bahuvacana",
+"lin": "strīliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "analaḥ",
+"keys": [
+"analaḥ"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "anala",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "vāyuḥ",
+"keys": [
+"vāyuḥ"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "vāyu",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "kham",
+"keys": [
+"kham"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "kha",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "manaḥ",
+"keys": [
+"manaḥ"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "manas",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "buddhiḥ",
+"keys": [
+"buddhiḥ"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "buddhi",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "strīliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "eva",
+"keys": [
+"eva"
+],
+"kinds": [
+"avyaya"
+],
+"stem": "eva",
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "ca",
+"keys": [
+"ca"
+],
+"kinds": [
+"avyaya"
+],
+"stem": "ca",
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "ahaṃkāraḥ",
+"keys": [
+"ahaṃkāraḥ",
+"ahankāraḥ"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "ahaṃkāra",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "iti",
+"keys": [
+"iti",
+"itīyam"
+],
+"kinds": [
+"avyaya"
+],
+"stem": "iti",
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "iyam",
+"keys": [
+"iyam",
+"itīyam"
+],
+"kinds": [
+"subanta"
+],
+"stem": "idam",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "strīliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "me",
+"keys": [
+"me"
+],
+"kinds": [
+"subanta"
+],
+"stem": "asmad",
+"root": null,
+"vib": "ṣaṣṭhī",
+"vac": "ekavacana",
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "bhinnā",
+"keys": [
+"bhinnā"
+],
+"kinds": [
+"krdanta",
+"subanta"
+],
+"stem": "bhinna",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "strīliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "prakṛtiḥ",
+"keys": [
+"prakṛtiḥ"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "prakṛti",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "strīliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "aṣṭadhā",
+"keys": [
+"aṣṭadhā"
+],
+"kinds": [
+"avyaya",
+"taddhitanta"
+],
+"stem": "aṣṭadhā",
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+}
+],
+"7.5": [
+{
+"form": "aparā",
+"keys": [
+"aparā",
+"apareyam"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "apara",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "strīliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "iyam",
+"keys": [
+"iyam",
+"apareyam"
+],
+"kinds": [
+"subanta"
+],
+"stem": "idam",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "strīliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "itaḥ",
+"keys": [
+"itaḥ"
+],
+"kinds": [
+"avyaya"
+],
+"stem": "itas",
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "tu",
+"keys": [
+"tu"
+],
+"kinds": [
+"avyaya"
+],
+"stem": "tu",
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "anyām",
+"keys": [
+"anyām"
+],
+"kinds": [
+"subanta"
+],
+"stem": "anya",
+"root": null,
+"vib": "dvitīyā",
+"vac": "ekavacana",
+"lin": "strīliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "prakṛtim",
+"keys": [
+"prakṛtim"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "prakṛti",
+"root": null,
+"vib": "dvitīyā",
+"vac": "ekavacana",
+"lin": "strīliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "viddhi",
+"keys": [
+"viddhi"
+],
+"kinds": [
+"tinanta"
+],
+"stem": null,
+"root": "vid",
+"vib": null,
+"vac": "ekavacana",
+"lin": null,
+"lak": "loṭ",
+"pur": "madhyama",
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "me",
+"keys": [
+"me"
+],
+"kinds": [
+"subanta"
+],
+"stem": "asmad",
+"root": null,
+"vib": "ṣaṣṭhī",
+"vac": "ekavacana",
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "parām",
+"keys": [
+"parām"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "para",
+"root": null,
+"vib": "dvitīyā",
+"vac": "ekavacana",
+"lin": "strīliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "jīvabhūtām",
+"keys": [
+"jīvabhūtām",
+"jīva-bhūtām"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "jīvabhūta",
+"root": null,
+"vib": "dvitīyā",
+"vac": "ekavacana",
+"lin": "strīliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "mahābāho",
+"keys": [
+"mahābāho",
+"mahā-bāho",
+"mahābāhaḥ"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "mahābāhu",
+"root": null,
+"vib": "sambodhana",
+"vac": "ekavacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "yayā",
+"keys": [
+"yayā",
+"yaya"
+],
+"kinds": [
+"subanta"
+],
+"stem": "yad",
+"root": null,
+"vib": "tṛtīyā",
+"vac": "ekavacana",
+"lin": "strīliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "idam",
+"keys": [
+"idam"
+],
+"kinds": [
+"subanta"
+],
+"stem": "idam",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "dhāryate",
+"keys": [
+"dhāryate"
+],
+"kinds": [
+"tinanta"
+],
+"stem": null,
+"root": "dhṛ",
+"vib": null,
+"vac": "ekavacana",
+"lin": null,
+"lak": "laṭ",
+"pur": "prathama",
+"pray": "karmaṇi",
+"krt": null,
+"note": ""
+},
+{
+"form": "jagat",
+"keys": [
+"jagat"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "jagat",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+}
+],
+"7.6": [
+{
+"form": "etadyonīni",
+"keys": [
+"etadyonīni"
+],
+"kinds": [
+"subanta",
+"samasa"
+],
+"stem": "etadyoni",
+"root": null,
+"vib": "prathamā",
+"vac": "bahuvacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "bhūtāni",
+"keys": [
+"bhūtāni"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "bhūta",
+"root": null,
+"vib": "prathamā",
+"vac": "bahuvacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "sarvāṇi",
+"keys": [
+"sarvāṇi"
+],
+"kinds": [
+"subanta"
+],
+"stem": "sarva",
+"root": null,
+"vib": "prathamā",
+"vac": "bahuvacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "iti",
+"keys": [
+"iti"
+],
+"kinds": [
+"avyaya"
+],
+"stem": "iti",
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "upadhāraya",
+"keys": [
+"upadhāraya"
+],
+"kinds": [
+"tinanta"
+],
+"stem": null,
+"root": "dhṛ",
+"vib": null,
+"vac": "ekavacana",
+"lin": null,
+"lak": "loṭ",
+"pur": "madhyama",
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "aham",
+"keys": [
+"aham"
+],
+"kinds": [
+"subanta"
+],
+"stem": "asmad",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "kṛtsnasya",
+"keys": [
+"kṛtsnasya"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "kṛtsna",
+"root": null,
+"vib": "ṣaṣṭhī",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "jagataḥ",
+"keys": [
+"jagataḥ"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "jagat",
+"root": null,
+"vib": "ṣaṣṭhī",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "prabhavaḥ",
+"keys": [
+"prabhavaḥ"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "prabhava",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "pralayaḥ",
+"keys": [
+"pralayaḥ"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "pralaya",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "tathā",
+"keys": [
+"tathā"
+],
+"kinds": [
+"avyaya"
+],
+"stem": "tathā",
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+}
+],
+"7.7": [
+{
+"form": "mattaḥ",
+"keys": [
+"mattaḥ"
+],
+"kinds": [
+"subanta",
+"avyaya"
+],
+"stem": null,
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": "asmad + tasil (pañcamī sense)"
+},
+{
+"form": "parataram",
+"keys": [
+"parataram"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "paratara",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "na",
+"keys": [
+"na"
+],
+"kinds": [
+"avyaya"
+],
+"stem": "na",
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "anyat",
+"keys": [
+"anyat"
+],
+"kinds": [
+"subanta"
+],
+"stem": "anya",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "kim",
+"keys": [
+"kim"
+],
+"kinds": [
+"subanta"
+],
+"stem": "kim",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "cit",
+"keys": [
+"cit",
+"cid",
+"kiñcit"
+],
+"kinds": [
+"avyaya"
+],
+"stem": null,
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "asti",
+"keys": [
+"asti"
+],
+"kinds": [
+"tinanta"
+],
+"stem": null,
+"root": "as",
+"vib": null,
+"vac": "ekavacana",
+"lin": null,
+"lak": "laṭ",
+"pur": "prathama",
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "dhanaṃjaya",
+"keys": [
+"dhanaṃjaya",
+"dhanañjaya"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "dhanaṃjaya",
+"root": null,
+"vib": "sambodhana",
+"vac": "ekavacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "mayi",
+"keys": [
+"mayi"
+],
+"kinds": [
+"subanta"
+],
+"stem": "asmad",
+"root": null,
+"vib": "saptamī",
+"vac": "ekavacana",
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "sarvam",
+"keys": [
+"sarvam"
+],
+"kinds": [
+"subanta"
+],
+"stem": "sarva",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "idam",
+"keys": [
+"idam"
+],
+"kinds": [
+"subanta"
+],
+"stem": "idam",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "protam",
+"keys": [
+"protam"
+],
+"kinds": [
+"krdanta",
+"subanta"
+],
+"stem": "prota",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "sūtre",
+"keys": [
+"sūtre"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "sūtra",
+"root": null,
+"vib": "saptamī",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "maṇigaṇāḥ",
+"keys": [
+"maṇigaṇāḥ",
+"maṇi-gaṇāḥ"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "maṇigaṇa",
+"root": null,
+"vib": "prathamā",
+"vac": "bahuvacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "iva",
+"keys": [
+"iva"
+],
+"kinds": [
+"avyaya"
+],
+"stem": "iva",
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+}
+],
+"7.8": [
+{
+"form": "rasaḥ",
+"keys": [
+"rasaḥ"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "rasa",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "aham",
+"keys": [
+"aham"
+],
+"kinds": [
+"subanta"
+],
+"stem": "asmad",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "apsu",
+"keys": [
+"apsu"
+],
+"kinds": [
+"subanta"
+],
+"stem": "ap",
+"root": null,
+"vib": "saptamī",
+"vac": "bahuvacana",
+"lin": "strīliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "kaunteya",
+"keys": [
+"kaunteya"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "kaunteya",
+"root": null,
+"vib": "sambodhana",
+"vac": "ekavacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "prabhā",
+"keys": [
+"prabhā",
+"prabha"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "prabhā",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "strīliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "asmi",
+"keys": [
+"asmi"
+],
+"kinds": [
+"tinanta"
+],
+"stem": null,
+"root": "as",
+"vib": null,
+"vac": "ekavacana",
+"lin": null,
+"lak": "laṭ",
+"pur": "uttama",
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "śaśisūryayoḥ",
+"keys": [
+"śaśisūryayoḥ",
+"śaśi-sūryayoḥ"
+],
+"kinds": [
+"subanta",
+"samasa"
+],
+"stem": null,
+"root": null,
+"vib": "ṣaṣṭhī",
+"vac": "dvivacana",
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "praṇavaḥ",
+"keys": [
+"praṇavaḥ"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "praṇava",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "sarvavedeṣu",
+"keys": [
+"sarvavedeṣu"
+],
+"kinds": [
+"subanta",
+"samasa"
+],
+"stem": "sarvaveda",
+"root": null,
+"vib": "saptamī",
+"vac": "bahuvacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "śabdaḥ",
+"keys": [
+"śabdaḥ"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "śabda",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "khe",
+"keys": [
+"khe"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "kha",
+"root": null,
+"vib": "saptamī",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "pauruṣam",
+"keys": [
+"pauruṣam"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "pauruṣa",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "nṛṣu",
+"keys": [
+"nṛṣu"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "nṛ",
+"root": null,
+"vib": "saptamī",
+"vac": "bahuvacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+}
+],
+"7.9": [
+{
+"form": "puṇyaḥ",
+"keys": [
+"puṇyaḥ"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "puṇya",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "gandhaḥ",
+"keys": [
+"gandhaḥ"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "gandha",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "pṛthivyām",
+"keys": [
+"pṛthivyām"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "pṛthivī",
+"root": null,
+"vib": "saptamī",
+"vac": "ekavacana",
+"lin": "strīliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "ca",
+"keys": [
+"ca"
+],
+"kinds": [
+"avyaya"
+],
+"stem": "ca",
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "tejaḥ",
+"keys": [
+"tejaḥ"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "tejas",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "ca",
+"keys": [
+"ca"
+],
+"kinds": [
+"avyaya"
+],
+"stem": "ca",
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "asmi",
+"keys": [
+"asmi"
+],
+"kinds": [
+"tinanta"
+],
+"stem": null,
+"root": "as",
+"vib": null,
+"vac": "ekavacana",
+"lin": null,
+"lak": "laṭ",
+"pur": "uttama",
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "vibhāvasau",
+"keys": [
+"vibhāvasau"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "vibhāvasu",
+"root": null,
+"vib": "saptamī",
+"vac": "ekavacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "jīvanam",
+"keys": [
+"jīvanam"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "jīvana",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "sarvabhūteṣu",
+"keys": [
+"sarvabhūteṣu"
+],
+"kinds": [
+"subanta",
+"samasa"
+],
+"stem": "sarvabhūta",
+"root": null,
+"vib": "saptamī",
+"vac": "bahuvacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "tapaḥ",
+"keys": [
+"tapaḥ"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "tapas",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "ca",
+"keys": [
+"ca"
+],
+"kinds": [
+"avyaya"
+],
+"stem": "ca",
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "asmi",
+"keys": [
+"asmi"
+],
+"kinds": [
+"tinanta"
+],
+"stem": null,
+"root": "as",
+"vib": null,
+"vac": "ekavacana",
+"lin": null,
+"lak": "laṭ",
+"pur": "uttama",
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "tapasviṣu",
+"keys": [
+"tapasviṣu"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "tapasvin",
+"root": null,
+"vib": "saptamī",
+"vac": "bahuvacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+}
+],
+"7.10": [
+{
+"form": "bījam",
+"keys": [
+"bījam"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "bīja",
+"root": null,
+"vib": "dvitīyā",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "mām",
+"keys": [
+"mām"
+],
+"kinds": [
+"subanta"
+],
+"stem": "asmad",
+"root": null,
+"vib": "dvitīyā",
+"vac": "ekavacana",
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "sarvabhūtānām",
+"keys": [
+"sarva-bhūtānām",
+"sarvabhūtānām"
+],
+"kinds": [
+"subanta",
+"samasa"
+],
+"stem": "sarvabhūta",
+"root": null,
+"vib": "ṣaṣṭhī",
+"vac": "bahuvacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "viddhi",
+"keys": [
+"viddhi"
+],
+"kinds": [
+"tinanta"
+],
+"stem": null,
+"root": "vid",
+"vib": null,
+"vac": "ekavacana",
+"lin": null,
+"lak": "loṭ",
+"pur": "madhyama",
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "pārtha",
+"keys": [
+"pārtha"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "pārtha",
+"root": null,
+"vib": "sambodhana",
+"vac": "ekavacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "sanātanam",
+"keys": [
+"sanātanam"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "sanātana",
+"root": null,
+"vib": "dvitīyā",
+"vac": "ekavacana",
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "buddhiḥ",
+"keys": [
+"buddhiḥ"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "buddhi",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "strīliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "buddhimatām",
+"keys": [
+"buddhi-matām",
+"buddhimatām"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "buddhimat",
+"root": null,
+"vib": "ṣaṣṭhī",
+"vac": "bahuvacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "asmi",
+"keys": [
+"asmi"
+],
+"kinds": [
+"tinanta"
+],
+"stem": null,
+"root": "as",
+"vib": null,
+"vac": "ekavacana",
+"lin": null,
+"lak": "laṭ",
+"pur": "uttama",
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "tejaḥ",
+"keys": [
+"tejaḥ"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "tejas",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "tejasvinām",
+"keys": [
+"tejasvinām"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "tejasvin",
+"root": null,
+"vib": "ṣaṣṭhī",
+"vac": "bahuvacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "aham",
+"keys": [
+"aham"
+],
+"kinds": [
+"subanta"
+],
+"stem": "asmad",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+}
+],
+"7.11": [
+{
+"form": "balam",
+"keys": [
+"balam"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "bala",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "balavatām",
+"keys": [
+"balavatām",
+"bala-vatām"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "balavat",
+"root": null,
+"vib": "ṣaṣṭhī",
+"vac": "bahuvacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "ca",
+"keys": [
+"ca",
+"cāham"
+],
+"kinds": [
+"avyaya"
+],
+"stem": "ca",
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "aham",
+"keys": [
+"aham",
+"cāham"
+],
+"kinds": [
+"subanta"
+],
+"stem": "asmad",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "kāmarāgavivarjitam",
+"keys": [
+"kāmarāgavivarjitam"
+],
+"kinds": [
+"subanta",
+"samasa",
+"krdanta"
+],
+"stem": "kāmarāgavivarjita",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "dharmāviruddhaḥ",
+"keys": [
+"dharmāviruddhaḥ",
+"dharma-aviruddhaḥ"
+],
+"kinds": [
+"subanta",
+"samasa"
+],
+"stem": null,
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "bhūteṣu",
+"keys": [
+"bhūteṣu"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "bhūta",
+"root": null,
+"vib": "saptamī",
+"vac": "bahuvacana",
+"lin": "napuṃsakaliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "kāmaḥ",
+"keys": [
+"kāmaḥ"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "kāma",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "asmi",
+"keys": [
+"asmi"
+],
+"kinds": [
+"tinanta"
+],
+"stem": null,
+"root": "as",
+"vib": null,
+"vac": "ekavacana",
+"lin": null,
+"lak": "laṭ",
+"pur": "uttama",
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "bharatarṣabha",
+"keys": [
+"bharatarṣabha",
+"bharata-ṛṣabha"
+],
+"kinds": [
+"subanta",
+"samasa"
+],
+"stem": null,
+"root": null,
+"vib": "sambodhana",
+"vac": "ekavacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+}
+],
+"7.12": [
+{
+"form": "ye",
+"keys": [
+"ye"
+],
+"kinds": [
+"subanta"
+],
+"stem": "yad",
+"root": null,
+"vib": "prathamā",
+"vac": "bahuvacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "ca",
+"keys": [
+"ca"
+],
+"kinds": [
+"avyaya"
+],
+"stem": "ca",
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "eva",
+"keys": [
+"eva"
+],
+"kinds": [
+"avyaya"
+],
+"stem": "eva",
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "sāttvikāḥ",
+"keys": [
+"sāttvikāḥ",
+"sāttvikā"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "sāttvika",
+"root": null,
+"vib": "prathamā",
+"vac": "bahuvacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "bhāvāḥ",
+"keys": [
+"bhāvāḥ",
+"bhāvā"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "bhāva",
+"root": null,
+"vib": "prathamā",
+"vac": "bahuvacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "rājasāḥ",
+"keys": [
+"rājasāḥ"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "rājasa",
+"root": null,
+"vib": "prathamā",
+"vac": "bahuvacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "tāmasāḥ",
+"keys": [
+"tāmasāḥ"
+],
+"kinds": [
+"subanta",
+"krdanta",
+"samasa",
+"taddhitanta"
+],
+"stem": "tāmasa",
+"root": null,
+"vib": "prathamā",
+"vac": "bahuvacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "ca",
+"keys": [
+"ca"
+],
+"kinds": [
+"avyaya"
+],
+"stem": "ca",
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "ye",
+"keys": [
+"ye"
+],
+"kinds": [
+"subanta"
+],
+"stem": "yad",
+"root": null,
+"vib": "prathamā",
+"vac": "bahuvacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "mattaḥ",
+"keys": [
+"mattaḥ"
+],
+"kinds": [
+"subanta",
+"avyaya"
+],
+"stem": null,
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "eva",
+"keys": [
+"eva"
+],
+"kinds": [
+"avyaya"
+],
+"stem": "eva",
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "iti",
+"keys": [
+"iti"
+],
+"kinds": [
+"avyaya"
+],
+"stem": "iti",
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "tān",
+"keys": [
+"tān"
+],
+"kinds": [
+"subanta"
+],
+"stem": "tad",
+"root": null,
+"vib": "dvitīyā",
+"vac": "bahuvacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "viddhi",
+"keys": [
+"viddhi"
+],
+"kinds": [
+"tinanta"
+],
+"stem": null,
+"root": "vid",
+"vib": null,
+"vac": "ekavacana",
+"lin": null,
+"lak": "loṭ",
+"pur": "madhyama",
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "na",
+"keys": [
+"na"
+],
+"kinds": [
+"avyaya"
+],
+"stem": "na",
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "tu",
+"keys": [
+"tu"
+],
+"kinds": [
+"avyaya"
+],
+"stem": "tu",
+"root": null,
+"vib": null,
+"vac": null,
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "aham",
+"keys": [
+"aham"
+],
+"kinds": [
+"subanta"
+],
+"stem": "asmad",
+"root": null,
+"vib": "prathamā",
+"vac": "ekavacana",
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "teṣu",
+"keys": [
+"teṣu"
+],
+"kinds": [
+"subanta"
+],
+"stem": "tad",
+"root": null,
+"vib": "saptamī",
+"vac": "bahuvacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "te",
+"keys": [
+"te"
+],
+"kinds": [
+"subanta"
+],
+"stem": "tad",
+"root": null,
+"vib": "prathamā",
+"vac": "bahuvacana",
+"lin": "puṃliṅga",
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+},
+{
+"form": "mayi",
+"keys": [
+"mayi"
+],
+"kinds": [
+"subanta"
+],
+"stem": "asmad",
+"root": null,
+"vib": "saptamī",
+"vac": "ekavacana",
+"lin": null,
+"lak": null,
+"pur": null,
+"pray": null,
+"krt": null,
+"note": ""
+}
+]
+}
+}
