@@ -62,7 +62,7 @@ CONTRACTS = {
         '"image":null}]}', ["words"]),
     3: ('{"words":[{"locus":"","i":0,"admitted":[{"sense":"","source":""}],"active":[{"sense":"","source":""}],'
         '"english_can_carry_all":true,"study":"<what the word is, in plain words>","needs_usage":false,'
-        '"senses_for_english":[{"words":"<2-6 plain English words>","pos":"","heads":[""],"known":[""]}]}]}',
+        '"senses_for_english":[{"words":"<2-6 plain English words>","pos":"noun|verb|adjective|adverb|participle","heads":[""],"known":[""]}]}]}',
         ["words"]),
     4: ('{"words":[{"locus":"","i":0,"settled":[""],"usage_basis":""}]}', ["words"]),
     5: ('{"verses":[{"locus":"","line":"","slotted":"<{0:english} {1:english} ...>",'
@@ -159,14 +159,41 @@ class RecordProvider:
         return {"words": out, "parallels": {l: self.us.gita_parallels(l) for l in loci}}
 
     def stage5(self, loci, s3):
-        opts = []
+        """English options for every sense stage 3 asked English for (english.options contract: locus C.V#i,
+        lemma, description, senses with an open-class pos), and the verse's root echoes. A request the
+        English layer rejects is recorded with its reason, never dropped silently."""
+        words = {(l, w["i"]): w for l in loci for w in self.g.verse_grammar(l)["words"]}
+        opts, refused = [], []
         for x in (s3 or {}).get("words", []):
+            w = words.get((x.get("locus"), x.get("i")))
+            if not w:
+                continue
+            st, root = (readings(w) or [(None, None)])[0]
+            lemma = st or (root or {}).get("dhatu") or w.get("pada") or w.get("form")
             for sn in x.get("senses_for_english") or []:
-                opts.append({"locus": x["locus"], "i": x["i"], "options": self.en.options(
-                    {"senses": [{"words": sn["words"], "pos": sn.get("pos"), "heads": sn.get("heads") or []}],
-                     "remembered": sn.get("known") or []})})
-        echoes = {l: self.en.root_echoes(self.g.verse_grammar(l)["words"]) for l in loci}
-        return {"options": opts, "root_echoes": echoes}
+                pos = open_pos(sn.get("pos"))
+                if pos is None:
+                    refused.append({"locus": x["locus"], "i": x["i"], "why": f"closed class ({sn.get('pos')}): no English word to find"})
+                    continue
+                req = {"locus": f"{x['locus']}#{x['i']}", "lemma": lemma, "form": w.get("pada") or w.get("form"),
+                       "description": sn.get("words") or "", "senses": [{"words": sn.get("words") or "", "pos": pos}],
+                       "remembered": [r for r in (sn.get("known") or []) if r][:8]}
+                if root and plain_root(root):
+                    req["root"] = plain_root(root)
+                try:
+                    opts.append({"locus": x["locus"], "i": x["i"], "options": self.en.options(req)})
+                except ValueError as e:
+                    refused.append({"locus": x["locus"], "i": x["i"], "request": req, "why": str(e)})
+        echoes = {}
+        for l in loci:
+            vw = [{"i": w["i"], "form": w.get("pada") or w.get("form"), "roots": [plain_root(r) for _, r in readings(w) if r and plain_root(r)]}
+                  for w in self.g.verse_grammar(l)["words"]]
+            vw = [x for x in vw if x["roots"] and x["form"]]
+            try:
+                echoes[l] = self.en.root_echoes(vw) if vw else []
+            except ValueError as e:
+                echoes[l] = {"error": str(e)}
+        return {"options": opts, "refused": refused, "root_echoes": echoes}
 
     def stage6(self, loci):
         return {"witnesses": {l: self.cm.verse_witnesses(l) for l in loci}}
@@ -216,6 +243,27 @@ def stage1_view(v: dict) -> dict:
             item["affix_meanings"] = means
         words.append(item)
     return {"locus": v["locus"], "text": v.get("text"), "split": [w.get("pada") for w in v["words"]], "words": words}
+
+
+def open_pos(pos: str | None) -> str | None:
+    """The model's part-of-speech wording mapped to english.options' open classes; None for a closed class."""
+    t = (pos or "").lower()
+    for keys, cls in ((("particip",), "participle"), (("adverb",), "adverb"),
+                      (("adjectiv", "possessive", "attributive", "gerundive"), "adjective"), (("verb",), "verb"),
+                      (("noun", "vocative", "name", "substantive", "compound"), "noun")):
+        if any(k in t for k in keys):
+            return cls
+    return None
+
+
+def plain_root(r: dict) -> str | None:
+    """The root in plain IAST (jñā, yuj), without the Dhātupāṭha's markers (yujam̐, yujim̐r, yatīm̐, śiṣḷ~): the
+    record's plain `root` when it has one, else the marked form with nasal and it-markers removed."""
+    if r.get("root") and not re.search(r"[~̐ँ]", r["root"]):
+        return r["root"]
+    x = re.sub(r"[~̐ँ]", "", r.get("dhatu") or r.get("root") or "")
+    x = re.sub(r"(imr|ir|īm|im|am|um|ḷ|ī)$", "", x)
+    return x or None
 
 
 def compound_members(lx, w: dict, stem: str) -> list[str]:

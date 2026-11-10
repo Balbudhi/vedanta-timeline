@@ -172,3 +172,23 @@ def test_library_update_keeps_precedents(tmp_path, monkeypatch):
                      [{"lemma": "āśraya", "rendering": "stay", "kind": "translate", "why": "w"}])
     lib = json.loads((tmp_path / "internal/gita_pipeline/library/library.json").read_text())
     assert lib["āśraya"][0]["loci"] == ["7.1", "7.9"] and lib["āśraya"][0]["status"] == "provisional"
+
+
+def test_open_pos_maps_free_wording_to_open_classes():
+    assert S.open_pos("participial phrase expressing means") == "participle"
+    assert S.open_pos("possessive adjective phrase") == "adjective"
+    assert S.open_pos("vocative noun phrase") == "noun"
+    assert S.open_pos("passive gerundive phrase") == "adjective"
+    assert S.open_pos("demonstrative determiner phrase") is None
+
+
+def test_plain_root_strips_dhatupatha_markers():
+    assert [S.plain_root({"dhatu": d}) for d in ("yujim̐r", "yujam̐", "śiṣḷ~", "yatīm̐")] == ["yuj", "yuj", "śiṣ", "yat"]
+    assert S.plain_root({"root": "jñā", "dhatu": "jñā"}) == "jñā"
+
+
+def test_compound_members_skips_prefixes():
+    class LX:
+        def split_compound(self, s):
+            return ("sa", "vijñāna")
+    assert S.compound_members(LX(), {"analysis": {"stem": "savijñāna"}}, "savijñāna") == ["vijñāna"]
