@@ -82,7 +82,7 @@ that the studies built.
 
 **Output.** The grammar record (worked example: yuñjan, in `study/grammar/REPORT.md` §5).
 
-**Status.** Engine and kit exist. Fixes to build. Prototypes: `sutra_index.json` and `meaning_index.json`.
+**Status (2026-11-10).** Built: `scripts/gita/sources/grammar.py`, with the sūtra index in `grammar_sutras.py`. Being fixed, from the audit: forks that differ only by case or gender; ungrammatical options; wrong "checked" splits (mahābāho); compound members.
 
 ### 2.2 Lexical texts (`study/lexical`, `survey/meaning`)
 
@@ -115,7 +115,7 @@ that the studies built.
 
 **Output.** The lexical record (worked example: puṇya, in `study/lexical/REPORT.md` §4).
 
-**Status.** Prototype lookup in `survey/meaning/work/proto_index.py`, and an XML parser in `dv_xml.py`.
+**Status (2026-11-10).** Built: `scripts/gita/sources/lexical.py`. Being fixed, from the audit: the tattva headword; long Vācaspatya entries; the Śabdakalpadruma head field; compound member splits; full entry text and naming passages.
 
 ### 2.3 Usage (`study/usage`, `survey/corpora`)
 
@@ -146,7 +146,7 @@ are cached.
 
 **Output.** The usage sheet (worked example: vibhāvasu, in `study/usage/REPORT.md`).
 
-**Status.** Prototype index. Sheets still to build.
+**Status (2026-11-10).** Built: `scripts/gita/sources/usage.py` and sheets for every lemma. Being fixed, from the audit: participle and short-stem matching; compound members; a compact session sheet.
 
 ### 2.4 Commentaries (`study/commentaries`, `survey/doctrine`)
 
@@ -174,7 +174,7 @@ are cached.
 **Output.** The commentary-witness-v2 record (worked example: savijñānam, in
 `study/commentaries/REPORT.md` §6).
 
-**Status.** Prototype `verse_index.json` and `term_index.json` (`survey/doctrine/`).
+**Status (2026-11-10).** Built: `scripts/gita/sources/commentary.py`. Being fixed, from the audit: glosses cut at the commentator's markers; alignment of glosses by word, not position. The reading lists (B6) are not built.
 
 ### 2.5 English (`study/english`)
 
@@ -198,7 +198,7 @@ are cached.
 
 **Output.** The English options record (worked example: madāśrayaḥ, in `study/english/REPORT.md` §5).
 
-**Status.** The tools exist; the fixes are to build.
+**Status (2026-11-10).** Built: `scripts/gita/sources/english.py`. Being fixed, from the audit: junk in real session requests; formations and root-echo pairs actually delivered.
 
 ## 3. Records (one standard format, IAST, every quotation with its source path)
 

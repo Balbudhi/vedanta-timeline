@@ -6,7 +6,7 @@
 How Sanskrit is translated and presented on this site. This is the **norm going
 forward** for every Sanskrit text we render — mūla (root text) *and* commentary.
 
-**Authority (amended 2026-11-09).** This document is the **single governing
+**Authority (amended 2026-11-09; for the Gītā, see the note above: the rulebook governs).** This document is the **single governing
 standard** for every Sanskrit reader on the site. Its preserve-or-translate
 decision table is `data/glossary/term_policy.json` (§8): the table holds the decided rows; this
 document holds the rules by which rows are made and applied. Project plans (for the

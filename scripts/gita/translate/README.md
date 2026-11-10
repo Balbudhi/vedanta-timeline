@@ -1,24 +1,40 @@
 # scripts/gita/translate — the Gītā translation code
 
-This folder holds the code that translates the Bhagavad-Gītā word by word: a parse stage, a
-translate stage, a consistency stage (a chapter or the whole book), the owner's decision sheet and
-the bridge to the site builder. Code gathers the evidence and enforces every
-rule that can be checked mechanically; a model makes the judgements, one bounded card per call.
+Here is where things stand in the code.
+- **Goals:** in the plan, [docs/GITA_FULL_TRANSLATION_PLAN.md](../../../docs/GITA_FULL_TRANSLATION_PLAN.md).
+  §8.5 is the current milestone and its checks.
+- **Rules:** in [docs/GITA_RULEBOOK.md](../../../docs/GITA_RULEBOOK.md).
+- **Engineering:** in [docs/GITA_PIPELINE_SPEC.md](../../../docs/GITA_PIPELINE_SPEC.md).
 
-The goal, the translation method and the project status are in
-[docs/GITA_FULL_TRANSLATION_PLAN.md](../../../docs/GITA_FULL_TRANSLATION_PLAN.md). The rules are in
-[docs/SANSKRIT_TRANSLATION_STANDARD.md](../../../docs/SANSKRIT_TRANSLATION_STANDARD.md) and
-[docs/gita_briefs/ENGLISH_CRAFT.md](../../../docs/gita_briefs/ENGLISH_CRAFT.md). This file
-describes the code as it is (read from the source, 2026-11-10). The owner rejected this design on
-2026-11-10. Its replacement (narrow, read, find English, write, check, review, library, published
-translations) is specified in the plan's §3–§4, and the plan's §6.1 says which modules carry over.
+## The current pipeline (2026-11-10)
+
+| File | Role |
+|---|---|
+| `../sources/grammar.py`, `grammar_sutras.py` | Per verse: one checked analysis per word, or a fork when the readings differ in meaning. The decode comes with its sūtras, Kāśikā, SK and LSK |
+| `../sources/lexical.py` | Root records (Dhātupāṭha, Dhātuvṛttis, homonyms) and lexical records (derivations, kośa and SKD/VCP senses, naming passages) |
+| `../sources/usage.py` | The Mahābhārata index and usage sheets; the Gītā's parallels |
+| `../sources/commentary.py` | 15 Gītā commentaries, one IAST copy each, aligned to verses; word glosses |
+| `../sources/english.py` | English options per sense: the matching definition, the modern first sense, formations, root-echo pairs |
+| `session.py` | The staged session (rulebook W1–W5). Six stages per passage, each a fresh call. Code checks, a fresh review, one revision, the library |
+| `study.py` | A word's study: an assembled, sourced record plus a model-written description that code checks |
+| `glossary_entry.py` | A study as a glossary draft under editorial contract v2 |
+
+The defects the 2026-11-10 audits found are being fixed. The milestone in plan §8.5 says when this
+pipeline counts as working.
+
+## The older pipeline (kept until the milestone passes)
+
+The third design is `drive.py` (the parse), `pipeline.py` (translate, consistency, sheet), `book.py`, the
+`prompts/` and `prompts3/` prompts, `publish.py` and `blindcheck.py`. The owner rejected it on 2026-11-10.
+`publish.py` and `blindcheck.py` still read only its `translate/` records, so they need an adapter for the
+session's records. The table below describes those modules as they are.
 
 ## Modules
 
 | File | Status | Role |
 |---|---|---|
-| `drive.py` | current | Parse runner: author → code check → independent review → revise, up to `GITA_MAX_ROUNDS` (3) rounds; the parse is tool-free and read-only |
-| `pipeline.py` | current | `translate`, `consistency` (one run or several: the book) and `sheet` stages; the code checks; `preflight` of the English tools |
+| `drive.py` | older pipeline | Parse runner: author → code check → independent review → revise, up to `GITA_MAX_ROUNDS` (3) rounds; the parse is tool-free and read-only |
+| `pipeline.py` | older pipeline | `translate`, `consistency` (one run or several: the book) and `sheet` stages; the code checks; `preflight` of the English tools |
 | `sanskrit_card.py` | current | The M1–M5 Sanskrit card for one word at one place, in the owner's order, with every source's status and an independent coverage `audit` |
 | `affix_meanings.json` | current | The meaning sūtras of each kṛt and taddhita affix, lakāra, prayoga, sanādi suffix and case (every citation tested against the clean Aṣṭādhyāyī) |
 | `english_select.py` | current | English candidates (step 2): per-sense search by part of speech, thesaurus, archaic/literary and root-echo channels; every candidate scored on its matching definition and kept only above a calibrated threshold (ch15 sample: junk 7.1%, recall 97.0%) |
@@ -28,8 +44,8 @@ translations) is specified in the plan's §3–§4, and the plan's §6.1 says wh
 | `eval_candidates.py` | current (evaluation only) | Junk rate and recall of the English candidates on a private labelled sample |
 | `mbh_usage.py` | current | Mahābhārata usage of a word: the grammar engine's paradigm matched against the BORI critical text |
 | `runner.py` | current | One model call through Codex or Claude (`GITA_RUNNER`), tool-free |
-| `book.py` | current | The whole book: parse, translate and sheet per chapter, then one consistency pass over all chapters |
-| `publish.py` | current | Run records → the chapter builder's input (fail-closed; see Publication bridge) |
+| `book.py` | older pipeline | The whole book: parse, translate and sheet per chapter, then one consistency pass over all chapters |
+| `publish.py` | older pipeline | Run records → the chapter builder's input (fail-closed; see Publication bridge) |
 | `compile.py` | `verse_packet`, `commentary`, `construe_input`, `units`: current; `families`, `family_input`, `unit_input`: retired | Builds the parse card (grammar first, commentaries last) and the sentence units |
 | `check.py` | `construe`, `verse`, `forbidden_reads` and word lists: current; `lexicon`: retired | Exact checks on job outputs |
 | `evidence.py` | current (as a library) | Lemmas from the parse, and the section builders `sanskrit_card.py` uses (Dhātupāṭha and Dhātuvṛtti windows, kośa hits, SKD/VCP entries, occurrences, Gītā usage) |
@@ -37,11 +53,11 @@ translations) is specified in the plan's §3–§4, and the plan's §6.1 says wh
 | `english_roots.py` | current | English words sharing a Sanskrit root through Proto-Indo-European, or carrying its image (`by_sanskrit`) |
 | `english_bench.py` | current | English workbench: semantic search, word profiles, phrase frequency, line metrics, `index_state` |
 | `compare.py` | current (evaluation only) | Content-word overlap of each line with a local reference translation |
-| `blindcheck.py` | current (`pipeline.py blind`) | The blind check of standard §9: after the line exists, one tool-free call per unit (`prompts3/blindcheck.md`) compares it privately with up to six published translations; findings (mistranslation, missed construal with its fork kind, better word, defended) each cite the card's Sanskrit basis; code classifies each better word as a pipeline gap (judgement or retrieval), a standing decision, or not attested; `revisions(run)` gives the review loop S1 parse / S2 choice findings without secondary text; outputs only under the git-ignored `run/RUN/blindcheck/` |
+| `blindcheck.py` | older pipeline (`pipeline.py blind`); reads the private store, now with 7 translations including Armstrong | The blind check of standard §9: after the line exists, one tool-free call per unit (`prompts3/blindcheck.md`) compares it privately with up to six published translations; findings (mistranslation, missed construal with its fork kind, better word, defended) each cite the card's Sanskrit basis; code classifies each better word as a pipeline gap (judgement or retrieval), a standing decision, or not attested; `revisions(run)` gives the review loop S1 parse / S2 choice findings without secondary text; outputs only under the git-ignored `run/RUN/blindcheck/` |
 | `tool.py` | retired with the agentic stages | The agents' command surface; the parse no longer uses it |
 | `seed_terms.json` | current | The plan's seed term decisions (54 rows: 27 preserve, 27 translate); binding unless a translation records a challenge |
-| `prompts3/` | current | `meaning`, `translate`, `review`, `consistency` prompts for `pipeline.py` |
-| `prompts/` | current | `construe.md`, `review_construe.md`, `revise.md`: the prompts for `drive.py` |
+| `prompts3/` | older pipeline | `meaning`, `translate`, `review`, `consistency` prompts for `pipeline.py` |
+| `prompts/` | older pipeline | `construe.md`, `review_construe.md`, `revise.md`: the prompts for `drive.py` |
 | `tests/` | current | `test_check`, `test_english_roots`, `test_english`, `test_evidence`, `test_pipeline`, `test_sanskrit_card`, `test_runner_book`, `test_publish` (230 passing, 3 expected failures, 2026-11-10) |
 
 ## Dependencies outside this repository

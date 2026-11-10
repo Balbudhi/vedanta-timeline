@@ -4,8 +4,8 @@
 
 
 Status (amended 2026-11-09, 2026-11-10): the current English procedure of the Gītā translation. It
-is governed by [`../SANSKRIT_TRANSLATION_STANDARD.md`](../SANSKRIT_TRANSLATION_STANDARD.md);
-where the two differ, the standard governs. In the pipeline of the plan (§3 of
+is governed by the rulebook first and then by [`../SANSKRIT_TRANSLATION_STANDARD.md`](../SANSKRIT_TRANSLATION_STANDARD.md).
+In the pipeline of the plan (§3 of
 `../GITA_FULL_TRANSLATION_PLAN.md`, being built 2026-11-10), step 1 is the passage's read call
 on Sanskrit evidence that code assembles in the owner's order (decode, morpheme meanings, lexical
 texts, usage, commentaries last); code performs step 2 (the dictionary search by the model's
