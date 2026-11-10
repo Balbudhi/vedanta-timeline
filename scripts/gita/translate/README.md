@@ -263,12 +263,11 @@ under `unfinished` on the shard and each verse, and sets `schema_version` to
 checks on DIR without writing anything. It never writes beside producer shards, reviews or a packet
 it did not write, so it cannot mix with chapter 12's hand-made files.
 
-Measured 2026-11-09 (`--allow-unfinished --check` into a scratch directory; both runs predate the
-`slotted` lines and candidate loci): neither run can be published. `ch15-heldout`: 737 reasons
-before the builder; 2,707 builder errors (B4 2,106 candidates without loci; CARD 450; B17 72; VERSE
-60; B11 6; B9 6; B5 2; REVIEW 2; POLICY 1; B1, B12 one each). Of 279 cards, the 141 with an engine
-analysis carry verified grammar and evidence; the 138 with a manual analysis have no `affix`, no
-morpheme `parts`, and their roots no gaṇa or pada. `ch12-qual`: 586 reasons; 1,178 builder errors
-(151 of 236 cards analysed). Not fillable from any run: the verse `sense` and `grammar`, five
-consulted secondaries (the §9 blind check, an owner decision), the review's `complete`, the
-term-policy hash, and grammar for manually analysed words.
+Measured 2026-11-09 (`--allow-unfinished --check` into a scratch directory). `ch15-v5` (a run with
+`slotted` lines, candidate loci, `analysis_id`, the meaning card and verse summaries): 116 builder
+errors — VERSE 20 (five consulted secondaries: the §9 blind check, an owner decision), CARD 87
+(82 wording candidates absent, 4 roots whose Dhātupāṭha entry cannot be chosen, 1 pronoun without
+pieces), B17 4 (the same roots), REVIEW 2 (`complete` has no source; open S1 findings), B1, B12 and
+POLICY one each. The older runs `ch15-heldout` (2,402) and `ch12-qual` (949) lack slots, loci and
+verse summaries. Not fillable from any run: five consulted secondaries, the review's `complete`, the
+term-policy hash, and a root whose Dhātupāṭha entry neither the parse nor the meaning step names.

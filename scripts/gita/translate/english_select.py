@@ -5,8 +5,21 @@ ENGLISH_CRAFT §2 steps 2–4). The model sees only the options that pass.
     select(sense, root=None, k=6) -> [{word, pos, definition, source, locus, score, why, found_by,
                                        zipf, stress, origin, register}]
 
-sense = {"senses": [{"words": "<2–4 plain English words>", "pos": "noun|verb|adj|adv|participle|…"}, …],
+sense = {"senses": [{"words": "<2–4 plain English words>", "pos": "noun|verb|adjective|adverb|participle|…",
+                     "heads": ["<dictionary headword>", …] (optional)}, …],
          "image": "<root image>" | None, "remembered": [str], "search": str (used when "senses" is absent)}
+
+The senses are read as the meaning call writes them (variants()): articles, conjunctions and
+auxiliaries dropped ("the moon", "been conquered"); light verbs read through to the noun's verb ("have
+knowledge of" → know, "give nourishment" → nourish; the noun itself only searched); "free from X" a
+negation of X, while "do not X" for a verb is X (the line carries the negation); "one who X" its
+attested agent noun; "X one" the adjective; -ly adverbs dropped; "X and Y" both; the head noun of
+"tree leaves" (the modifier of a generic head: "hearing faculty"); the verb of "reached the sun".
+Closed-class senses ("and also"/particle) have no English word to find. Each remembered word is a
+further query and context, and its normalised words and negations are candidates; `heads` are the
+sense's own words. A remembered word or head that is itself in the dictionaries and whose definition
+fits the sense in context passes whatever its score (the recall floor; never a bad register, an
+obsolete sense of a common word or the opposite of the sense).
 
 Generation (every channel feeds one pool; how a word was found is not evidence that it fits):
   meaning    the semantic index (english_bench: 872k definitions, qwen3-embedding), per sense, restricted
@@ -48,9 +61,10 @@ Multiword candidates must be dictionary headwords and occur in books (Google Ngr
 THRESHOLD a candidate is dropped (fewer options is better than junk); inflections of a shown word are
 merged; a verb shown for a participle sense is given as the participle.
 
-Measured on 99 hand-labelled ch15 content words (eval_candidates.py; 2026-11-10): junk 7.1% and
-recall 97.0% with 3.6 shown per word, against 51.8%, 87.9% and 10.0 for pipeline.candidates; about
-0.3 s a word once the index is loaded (about 3 s for the first call).
+Measured (eval_candidates.py, 2026-11-10) on the meaning call's own output for ch15-v5: every content
+word and compound member, 294 inputs, exactly as the pipeline passes them; dev half for fitting and
+the threshold, test half held out. See the report printed by `eval_candidates.py run`. About 0.25 s
+an input once the index is loaded (about 3 s for the first call).
 """
 from __future__ import annotations
 
@@ -108,7 +122,7 @@ def pos_code(raw: str | None) -> int:
         return N
     if p in ("v", "verb") or p.startswith("v.") or p.startswith("v "):
         return V
-    if p in ("a", "s", "adj", "adj.") or p.startswith("a.") or p.startswith("p. p") or p.startswith("p. a") \
+    if p in ("a", "s", "adj", "adj.", "num", "det") or p.startswith("a.") or p.startswith("p. p") or p.startswith("p. a") \
             or p.startswith("p.a") or p.startswith("p. pr"):
         return A
     if p in ("r", "adv") or p.startswith("adv"):
@@ -247,15 +261,218 @@ def strip_wrappers(text: str) -> str:
     return t2 or t
 
 
+CLOSED_POS = {"particle", "pronoun", "conjunction", "preposition", "prep", "conj", "det", "determiner",
+              "interjection", "indeclinable"}
+DET = r"(?:the|a|an|this|that|these|those|its|his|her|their|my|our|your|some|any|such)"
+LEAD = re.compile(r"^(?:(?:and|also|or|but|nor|in|by|with|as|through|from|among|to|at|on|for|than)\s+|"
+                  + DET + r"\s+)+")
+AUX = re.compile(r"^(?:(?:been|being|become|becomes|became|becoming|is|are|was|were|be|am|will|shall)\s+)+")
+LIGHT = re.compile(r"^(?:have|has|having|had|give|gives|giving|gave|given|make|makes|making|made|take|takes|"
+                   r"taking|taken|took|keep|keeps|keeping|kept|get|gets|getting|got|hold|holds|holding|held|"
+                   r"feel|feels|feeling|felt|do|does|doing|did)\s+(?:" + DET + r"\s+)?(.+)$")
+NEG_LEAD = re.compile(r"^(?:do not|does not|did not|not|never|no|without|free (?:of|from)|lacking|devoid of|"
+                      r"absence of|negation of|bereft of|void of)\s+(.+)$")
+AGENT_PAT = re.compile(r"^(?:one|someone|he|she|the one|a person|person|something|that|those)\s+"
+                       r"(?:who|that|which)\s+(.+)$")
+TAIL = re.compile(r"\s+(?:of|to|for|in|on|with|as|by|from|among)\s*$")
+GENERIC = {"faculty", "faculties", "organ", "organs", "part", "parts", "thing", "things", "kind", "sort", "state",
+           "act", "quality", "power", "powers", "means", "matter"}
+PARTICLES = {"away", "up", "out", "off", "in", "on", "back", "down", "over", "forth", "about", "around"}
+NOUN_SUFFIX = (("ledge", ""), ("ment", ""), ("ence", "e"), ("ance", "e"), ("ation", "e"), ("ation", ""),
+               ("ion", "e"), ("ion", ""), ("ure", "e"), ("al", ""), ("ing", ""), ("ing", "e"))
+
+
+def _clean(t: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z'\- ]", " ", (t or "").lower())).strip()
+
+
+def _known(w: str) -> bool:
+    m = _meta()["by_hw"]
+    return w in m or any(lem in m for lem in lemmas_of(w))
+
+
+def _has_pos(w: str, code: int) -> bool:
+    m = _meta()
+    for hw in (w, *lemmas_of(w)):
+        rows = m["by_hw"].get(hw)
+        if rows is not None and np.any(m["pos"][rows] == code):
+            return True
+    return False
+
+
+def _deadverb(t: str) -> str:
+    """Drop -ly adverbs ("thoroughly bewildered", "perceive mentally", "widely known")."""
+    out = []
+    for w in t.split():
+        if len(w) >= 6 and w.endswith("ly") and not _has_pos(w, A) and any(
+                _known(b) for b in (w[:-2], w[:-3] + "y", w[:-2] + "e", w[:-1])):
+            continue
+        out.append(w)
+    return " ".join(out) or t
+
+
+def verbs_of(noun: str) -> list[str]:
+    """Verbs a noun is made from ('knowledge' → know, 'nourishment' → nourish, 'residence' → reside)."""
+    out = [lem for lem in lemmas_of(noun) if _has_pos(lem, V)]
+    for suf, add in NOUN_SUFFIX:
+        if noun.endswith(suf) and len(noun) - len(suf) >= 3:
+            v = noun[: -len(suf)] + add
+            if _has_pos(v, V):
+                out.append(v)
+    if not out and _has_pos(noun, V):    # 'experience' is its own verb; 'effort', 'knowledge' are not
+        try:
+            from lemminflect import getAllInflections
+            if getAllInflections(noun, upos="VERB"):
+                out = [noun]
+        except Exception:  # noqa: BLE001
+            pass
+    return list(dict.fromkeys(out))
+
+
+def agents_of(verb: str) -> list[str]:
+    """Attested agent nouns of a verb ('know' → knower, 'make' → maker, 'rule' → ruler)."""
+    cands = {verb + "er", verb + "r", verb + verb[-1] + "er", verb[:-1] + "ier" if verb.endswith("y") else verb + "er"}
+    return [c for c in sorted(cands) if _has_pos(c, N)]
+
+
+def variants(words: str, pos: str) -> list[dict]:
+    """The sense as the meaning call wrote it, plus normalised readings, each a scoring row
+    {words, pos, neg, own}: articles, conjunctions and auxiliaries dropped ("the moon" → moon,
+    "been conquered" → conquered); light verbs read through to their noun and its verb ("have knowledge
+    of" → knowledge, know); "free from X" a negation of X (for a verb, "do not X" is X: the line
+    carries the negation); "one who X" its attested agent noun; "X one" the adjective X; -ly adverbs
+    dropped; "X and Y" both; the head noun of "tree leaves", "shining light". `own`: the row is the
+    sense itself, so a candidate equal to it is the sense's own word."""
+    pos = (pos or "").lower().strip()
+    rows: list[dict] = []
+
+    def add(text, p, neg=None, own=True, gen=False):
+        text = text.strip()
+        if text and not any(r["words"] == text and r["pos"] == p for r in rows):
+            rows.append({"words": text, "pos": p, "neg": neg, "own": own and not gen, "gen": gen})
+
+    t0 = _clean(words)
+    if not t0:
+        return rows
+    neg0 = None
+    mm = NEG_LEAD.match(t0)
+    if mm and pos not in ("verb",):
+        neg0 = mm.group(1)
+    elif not mm:
+        neg0 = _neg_base(t0)
+    add(t0, pos, neg0)
+
+    def walk(t, p, depth=0):
+        if depth > 3 or not t:
+            return
+        t = TAIL.sub("", LEAD.sub("", t)).strip()
+        t = re.sub(r"\s+in number$", "", t)
+        m = NEG_LEAD.match(t)
+        if m:
+            core = m.group(1)
+            if p == "verb":            # "do not perceive": the candidates are for perceive
+                walk(core, p, depth + 1)
+            else:
+                add(t, p, core)
+            return
+        m = LIGHT.match(t)
+        causative = m and re.match(r"^(?:make|makes|making|made)\s", t) and " " not in m.group(1) \
+            and len(t.split()) == 2 and _has_pos(m.group(1), V) and not m.group(1).endswith(("ed", "en"))
+        # ("makes shine" is causative; "making an effort", with a determiner, is a light verb)
+        if m and not causative and m.group(1).split()[0] not in PARTICLES and _known(m.group(1).split()[0]):
+            rest = TAIL.sub("", m.group(1)).strip()
+            first = rest.split()[0]
+            if p in ("verb", "participle") and " " not in rest and _has_pos(rest, N) \
+                    and not rest.endswith(("ed", "en", "ing")):
+                for v in verbs_of(rest):      # "have knowledge" → know, "give nourishment" → nourish
+                    add(v, "verb")
+                add(rest, "noun", gen=True)   # searched and read as context, not offered for a verb
+                return
+            if p in ("verb", "participle") and rest.endswith(("ed", "en")) and " " not in rest:
+                for lem in lemmas_of(rest):    # "keep supported" → support
+                    if _has_pos(lem, V):
+                        add(lem, "verb")
+            walk(rest, p, depth + 1)
+            return
+        t2 = AUX.sub("", t).strip()
+        if t2 != t:
+            return walk(t2, p, depth + 1)
+        m = AGENT_PAT.match(t)
+        if m:
+            v = m.group(1).split()[0]
+            for lem in (v, *lemmas_of(v)):
+                for a in agents_of(lem):
+                    add(a, "noun")
+            return
+        t3 = _deadverb(t)
+        if t3 != t:
+            return walk(t3, p, depth + 1)
+        parts = [x.strip() for x in re.split(r"\s+(?:and|or)\s+|,", t) if x.strip()]
+        if len(parts) > 1:
+            for x in parts:
+                walk(x, p, depth + 1)
+            return
+        ws = t.split()
+        if len(ws) >= 2 and ws[-1] in ("one", "ones", "thing", "things"):
+            add(" ".join(ws[:-1]), "adj")      # "perishable one"
+            return
+        add(t, p)
+        if " of " in t or " among " in t:      # "knower of the Vedas" → knower (generation and context)
+            head = re.split(r"\s+(?:of|among)\s+", t)[0]
+            add(head, p, own=bool(re.search(r"(?:er|or|ist)$", head)))
+        elif len(ws) in (2, 3) and p == "noun" and ws[-1] not in ("place", "places", "time", "way"):
+            if ws[-1] in GENERIC:               # "hearing faculty" → hearing (not 'faculties')
+                add(" ".join(ws[:-1]), "noun")
+            else:
+                add(ws[-1], "noun")             # "tree leaves" → leaves, "shining light" → light
+        elif len(ws) >= 2 and p in ("verb", "participle") and _has_pos(ws[0], V) and ws[1] not in PARTICLES \
+                and not LIGHT.match(t):
+            add(ws[0], p)                        # "reached the sun" → reached; not "come" for "come back"
+
+    walk(t0, pos)
+    return rows[:8]
+
+
 def _senses(sense: dict) -> list[dict]:
+    """Scoring rows for the senses (closed-class senses such as "and also" have no English word to
+    find), with `codes` (parts of speech admitted), `neg` (what a negated sense negates) and `own`
+    (the forms that count as the sense's own words). A sense's optional `heads` (dictionary-style
+    English headwords) are own rows too."""
     out = []
     for s in sense.get("senses") or []:
         w = (s.get("words") or "").strip()
-        if w:
-            out.append({"words": w, "pos": (s.get("pos") or "").lower().strip()})
-    if not out and sense.get("search"):
-        out.append({"words": sense["search"].strip(), "pos": ""})
-    return out
+        pos = (s.get("pos") or "").lower().strip()
+        if pos in CLOSED_POS:
+            continue
+        rows = variants(w, pos) if w else []
+        for h in s.get("heads") or []:
+            h = _clean(h)
+            if h and not any(r["words"] == h for r in rows):
+                rows.append({"words": h, "pos": pos, "neg": _neg_base(h), "own": True, "head": True})
+        out += rows
+    if not out and sense.get("search") and not sense.get("senses"):
+        out = variants(sense["search"], "")
+    seen, rows = set(), []
+    for r in out:
+        if (r["words"], r["pos"]) in seen:
+            continue
+        seen.add((r["words"], r["pos"]))
+        r["codes"] = _codes(r["pos"])
+        r.setdefault("gen", False)
+        r["own_forms"] = (_parts(r["words"]) | {lem for x in _parts(r["words"]) for lem in lemmas_of(x)
+                                                if regular_form(x, lem)}) if r["own"] else set()
+        rows.append(r)
+    return rows[:10]
+
+
+def _remembered(sense: dict) -> list[str]:
+    out = []
+    for w in (sense.get("remembered") or [])[:8]:
+        t = _clean(strip_wrappers(w))
+        t = LEAD.sub("", t).strip()
+        if t and len(t.split()) <= 4 and t not in ("and", "as", "thus", "also", "not"):
+            out.append(t)
+    return list(dict.fromkeys(out))
 
 
 def _codes(pos: str) -> frozenset:
@@ -266,14 +483,16 @@ def negated(text: str) -> bool:
     return bool(NEG_HEAD.match(text.strip())) or bool(re.search(r"\b(?:not|never|without)\b", text, re.I))
 
 
-def contexts(qs: np.ndarray) -> np.ndarray:
-    """Each sense's query blended with the other senses in proportion to how close they are: senses
-    that paraphrase one meaning ("course"; "flow of activity") disambiguate each other, unrelated
-    senses of one word ("maker"; "end of the Vedas") leave each other alone."""
-    sim = qs @ qs.T
+def contexts(qs: np.ndarray, extra: np.ndarray | None = None) -> np.ndarray:
+    """Each sense's query blended with the other senses (and the remembered words, `extra`) in
+    proportion to how close they are: queries that paraphrase one meaning ("course"; "flow of
+    activity"; remembered "radiance" for "shining light") disambiguate each other, unrelated senses of
+    one word ("maker"; "end of the Vedas") leave each other alone."""
+    allq = qs if extra is None or not len(extra) else np.vstack([qs, extra])
+    sim = qs @ allq.T
     w = np.clip((sim - 0.35) / 0.65, 0.0, 1.0)
-    np.fill_diagonal(w, 1.0)
-    c = w @ qs
+    w[np.arange(len(qs)), np.arange(len(qs))] = 1.0
+    c = w @ allq
     return c / (np.linalg.norm(c, axis=1, keepdims=True) + 1e-9)
 
 
@@ -329,10 +548,25 @@ SRC_CODE = {"oewn2025": 0, "webster1913": 1, "wiktionary": 2, "gcide": 3}
 _FALLBACK: dict[str, Defs | None] = {}
 
 
+def regular_form(form: str, lemma: str) -> bool:
+    """A form lemminflect knows for the lemma ('released' of release); not a stray spelling the
+    inflection table carries ('reache', 'taked', 'goe')."""
+    try:
+        from lemminflect import getAllInflections
+        known = getAllInflections(lemma)
+    except Exception:  # noqa: BLE001
+        return True
+    if known:
+        return any(form in fs for fs in known.values())
+    stem = lemma[:-1] if lemma.endswith("e") else lemma   # a word lemminflect lacks ('vedas', 'befreed')
+    return form in (lemma + "s", lemma + "es", lemma + "d", lemma + "ed", stem + "ing", stem + "ed")
+
+
 def word_defs(word: str) -> Defs | None:
-    """The word's definitions from the index (or its lemma's), else from the fallback store."""
+    """The word's definitions from the index (or, for a regular inflection, its lemma's), else from
+    the fallback store."""
     m = _meta()
-    for hw, via in ((word, False), *((lem, True) for lem in lemmas_of(word))):
+    for hw, via in ((word, False), *((lem, True) for lem in lemmas_of(word) if regular_form(word, lem))):
         rows = m["by_hw"].get(hw)
         if rows is not None and len(rows):
             return Defs(word, hw, m["mat"][rows], m["pos"][rows], m["bits"][rows], m["src"][rows], m["did"][rows],
@@ -351,7 +585,7 @@ def prefetch(words: list[str], limit: int = 40) -> None:
     db = _db()
     found: dict[str, list] = {}
     for w in want:
-        for hw, via in ((w, False), *((lem, True) for lem in lemmas_of(w))):
+        for hw, via in ((w, False), *((lem, True) for lem in lemmas_of(w) if regular_form(w, lem))):
             rs = db.execute("select id, pos, source, tags, definition from defs where hw=? and source in "
                             "('oewn2025','webster1913','wiktionary','gcide') order by id limit 16", (hw,)).fetchall()
             rs = [r for r in rs if r[4] and len(r[4]) >= 8 and not B.FORM_OF.match(r[4])]
@@ -475,25 +709,34 @@ def _thesaurus(seeds: list[tuple[str, np.ndarray, frozenset]]) -> dict[str, set[
     return out
 
 
-def _channels(senses, qs, ctx_q, img_q, sense: dict, root: str | None):
+def _channels(senses, qs, ctx_q, img_q, sense: dict, root: str | None, rem_q=None):
     """The pool: word → {channel: detail}."""
     m = _meta()
     pool: dict[str, dict] = defaultdict(dict)
-    scores = m["mat"] @ np.concatenate([qs, img_q[None, :]] if img_q is not None else [qs]).T  # (rows, n)
+    allq = [qs] + ([img_q[None, :]] if img_q is not None else []) + ([rem_q] if rem_q is not None and len(rem_q) else [])
+    scores = m["mat"] @ np.concatenate(allq).T  # (rows, senses + image + remembered)
     tops = []
     for j, s in enumerate(senses):
-        codes = _codes(s["pos"])
-        hits = _top_words(scores[:, j], _pos_mask(codes), 30)
+        codes = s["codes"]
+        hits = _top_words(scores[:, j], _pos_mask(codes), 30 if s["own"] else 12)
         tops.append(hits[0][1] if hits else 0.0)
         for w, sc in hits:
             pool[w].setdefault("meaning", round(sc, 3))
         for w, sc in _top_words(scores[:, j], _rare_mask(codes), 10):
             pool[w].setdefault("rare", round(sc, 3))
     if img_q is not None:
-        codes = frozenset().union(*[_codes(s["pos"]) for s in senses])
-        for w, sc in _top_words(scores[:, -1], _pos_mask(codes), 12):
+        codes = frozenset().union(*[s["codes"] for s in senses])
+        for w, sc in _top_words(scores[:, len(senses)], _pos_mask(codes), 12):
             pool[w].setdefault("image", round(sc, 3))
+    if rem_q is not None and len(rem_q):  # each remembered word is a query too
+        codes = frozenset().union(*[s["codes"] for s in senses])
+        base = len(senses) + (1 if img_q is not None else 0)
+        for r in range(len(rem_q)):
+            for w, sc in _top_words(scores[:, base + r], _pos_mask(codes), 8):
+                pool[w].setdefault("meaning", round(sc, 3))
     for s in senses:  # the sense's own words and their lemmas are always judged
+        if s.get("head"):
+            pool[s["words"]].setdefault("heads", s["words"])
         for h in _heads(s["words"]):
             for w in (h, *lemmas_of(h)):
                 pool[w].setdefault("meaning", None)
@@ -501,7 +744,7 @@ def _channels(senses, qs, ctx_q, img_q, sense: dict, root: str | None):
     seeds = []
     best = sorted(((w, d["meaning"]) for w, d in pool.items() if d.get("meaning")), key=lambda x: -x[1])[:3]
     for j, s in enumerate(senses):
-        codes = _codes(s["pos"])
+        codes = s["codes"]
         heads = [h for h in _heads(s["words"]) if h in m["by_hw"]]
         qj = ctx_q[j]
         for h in dict.fromkeys(heads + [w for w, _ in best]):
@@ -517,10 +760,16 @@ def _channels(senses, qs, ctx_q, img_q, sense: dict, root: str | None):
         import english_roots as er
         for r in er.by_sanskrit(root, limit=15):
             pool[r["word"].lower()].setdefault("root-echo", f"{r['link']}: {r.get('via', '')}"[:90])
-    for w in (sense.get("remembered") or [])[:8]:
-        t = strip_wrappers(w).lower()
-        if t:
-            pool[t].setdefault("remembered", w)
+    pos0 = next((s["pos"] for s in senses if not s.get("gen")), "")
+    for t in _remembered(sense):
+        pool[t].setdefault("remembered", t)
+        if " " in t:  # "free from desire" → desireless; "has knowledge of" → know
+            for r in variants(t, pos0)[1:]:
+                if r["neg"]:
+                    for w in negations(r["neg"]):
+                        pool[w].setdefault("remembered", t)
+                elif " " not in r["words"] and not r.get("gen"):
+                    pool[r["words"]].setdefault("remembered", t)
     return pool, tops
 
 
@@ -553,7 +802,7 @@ def _parts(words: str) -> set[str]:
     """The sense as written, split only at commas, 'or' and slashes ("sense of touch" stays whole),
     with the lemmas of single words ("is called" → called, call)."""
     out = {strip_wrappers(p.strip().lower()) for p in re.split(r",|;|\bor\b|/", words) if p.strip()}
-    return out | {lem for p in out if " " not in p for lem in lemmas_of(p)}
+    return out | {lem for p in out if " " not in p for lem in lemmas_of(p) if regular_form(p, lem)}
 
 
 def _head_set(senses, qs, ctx_q) -> dict:
@@ -568,7 +817,7 @@ def _head_set(senses, qs, ctx_q) -> dict:
                 if t not in _STOP and len(t) > 2:
                     tokens.add(t)
                     tokens.update(lemmas_of(t))
-        codes = _codes(s["pos"])
+        codes = s["codes"]
         qj = ctx_q[j]
         for h in list(words):
             for hw in (h, *lemmas_of(h)):
@@ -615,20 +864,20 @@ quality act being kind sort part""".split())
 
 # ---------------------------------------------------------------- scoring
 # Logistic weights over the features of feats(); fitted on the dev half of the ch15 sample
-# (eval_candidates.py pool, then fit) and fixed here. THRESHOLD is the cut on the probability, chosen
-# on the dev half (junk 5.0%, recall 97.8%) and checked on the held-out half (8.9%, 96.3%).
-WEIGHTS = {"bias": -9.83, "rel": 8.21, "ctx": 2.0, "thes": 0.67, "thes_list": 0.79, "chan": 0.15,
-           "defref": 1.05, "low_freq": -0.53, "rare_tag": 0.82, "obsolete": -0.55, "mishear": -2.26,
-           "phrase": -0.33, "echo": 4.63, "own": 2.85}
+# (eval_candidates.py pool, then fit; ch15-v5 sample, 1736 labelled rows) and fixed here. THRESHOLD is
+# the cut on the probability, chosen on the dev half (junk 10.0%, recall 94.0%, empty lists 4.3%).
+WEIGHTS = {"bias": -4.24, "rel": -0.25, "ctx": 6.31, "thes": 0.49, "thes_list": 0.54, "chan": 0.36,
+           "defref": 0.57, "low_freq": -0.4, "rare_tag": -0.51, "obsolete": 0.16, "mishear": -2.66,
+           "phrase": -0.26, "echo": 0.38, "own": 1.55}
 # Not fitted (fixed by design, because the labelled pool cannot estimate them without bias): a bad
 # register or a technical domain is never shown; a multiword candidate that only contains a sense word
 # ("nose job" for "nose") is a narrower thing; the root image is a bonus among words that already fit;
 # an old sense of a common word is misheard (ENGLISH_CRAFT step 4).
 FIXED = {"bad": -20.0, "domain": -3.0, "contains_head": -1.5, "image": 2.0, "old_sense": -3.0}
-THRESHOLD = 0.85
+THRESHOLD = 0.81
 
 
-NEG_FIT = 0.55  # a negated sense: the negative word's base (or its definition) must be about what is negated
+NEG_FIT = 0.45  # a negated sense: the negative word's base (or its definition) must be about what is negated
 
 
 def feats(word: str, info: dict, senses, qs, tops, img_q, neg_q, ctx_q, heads) -> dict | None:
@@ -640,12 +889,15 @@ def feats(word: str, info: dict, senses, qs, tops, img_q, neg_q, ctx_q, heads) -
     base = negative_word(word)
     best = None
     for j, s in enumerate(senses):
-        codes = _codes(s["pos"])
+        if s.get("gen"):
+            continue
+        codes = s["codes"]
         ok = d.having(codes)
         if not len(ok):
             continue
         sims = d.vec[ok] @ qs[j]
-        k = int(np.argmax(sims))
+        # a sense in a bad register ('moon' "broadly, informal") gives way to a clean one nearly as close
+        k = int(np.argmax(sims - 0.06 * ((d.bits[ok] & np.uint32(BAD_MASK)) != 0)))
         sim, i = float(sims[k]), int(ok[k])
         if neg_q is not None and neg_q[j] is not None:
             # "not deluded": only a negative word (un-/-less/non- on a base, or a definition that
@@ -684,8 +936,10 @@ def feats(word: str, info: dict, senses, qs, tops, img_q, neg_q, ctx_q, heads) -
          "low_freq": 0.0, "rare_tag": 0.0, "obsolete": 0.0, "bad": 0.0, "domain": 0.0, "mishear": 0.0,
          "phrase": float(phrase), "image": 0.0,
          "remembered": float("remembered" in info),
-         "own": float(bool({word, *lemmas_of(word)} & _parts(senses[j]["words"]))
-                      or _negates_core(base, neg_q is not None and negs_of(senses[j]["words"])))}
+         "own": float(any(len(d.having(r["codes"])) and (bool({word, *(x for x in lemmas_of(word) if regular_form(word, x))}
+                                                               & r["own_forms"])
+                                                       or (r["own"] and _negates_core(base, r["neg"])))
+                          for r in senses))}
     rare_ok = bool(bits & RARE_MASK)
     f["rare_tag"] = float(rare_ok)
     f["obsolete"] = float(bool(bits & OBSOLETE))
@@ -722,6 +976,19 @@ def feats(word: str, info: dict, senses, qs, tops, img_q, neg_q, ctx_q, heads) -
     f["_tags"] = tag_names(bits, SHOWN_TAGS)
     f["_pos"] = int(d.pos[row])
     return f
+
+
+FLOOR_CTX = 0.55
+
+
+def floor(word: str, info: dict, f: dict) -> bool:
+    """The recall floor: a remembered word or a given headword that is itself in the dictionaries,
+    whose definition of the sense's part of speech fits the sense in context, in a good register and
+    not the opposite of the sense, is never dropped for scoring low (the obvious word: radiance or
+    light for "shining light", leaves, moon, imperishable, know)."""
+    if not (set(info) & {"remembered", "heads"}) or f["_antonym"] or f["bad"] or f["old_sense"]:
+        return False
+    return f["ctx"] >= FLOOR_CTX
 
 
 def prob(f: dict, w: dict = WEIGHTS) -> float:
@@ -792,21 +1059,23 @@ def select(sense: dict, root: str | None = None, k: int = 6, debug: bool = False
     if not senses:
         return []
     texts = [s["words"] for s in senses]
-    negs = [neg_core(t) if negated(t) else _neg_base(t) for t in texts]
+    negs = [s["neg"] for s in senses]
     img = (sense.get("image") or "").strip() or None
-    qtexts = texts + [n for n in negs if n] + ([img] if img else [])
-    qv = _embed(qtexts, query=True)
+    rem = _remembered(sense)
+    nn = sum(1 for n in negs if n)
+    qv = _embed(texts + [n for n in negs if n] + ([img] if img else []) + rem, query=True)
     qs = qv[:len(texts)]
-    ctx_q = contexts(qs)
-    it = iter(qv[len(texts):len(texts) + sum(1 for n in negs if n)])
-    neg_q = [next(it) if n else None for n in negs] if any(negs) else None
-    img_q = qv[-1] if img else None
-    pool, tops = _channels(senses, qs, ctx_q, img_q, sense, root)
+    it = iter(qv[len(texts):len(texts) + nn])
+    neg_q = [next(it) if n else None for n in negs] if nn else None
+    img_q = qv[len(texts) + nn] if img else None
+    rem_q = qv[len(texts) + nn + (1 if img else 0):]
+    ctx_q = contexts(qs, rem_q)
+    pool, tops = _channels(senses, qs, ctx_q, img_q, sense, root, rem_q)
     for n in negs:
         if n:
             for w in negations(n):
                 pool[w].setdefault("negation", n)
-    prefetch([w for w, info in pool.items() if set(info) & {"reverse", "remembered", "negation", "root-echo"}
+    prefetch([w for w, info in pool.items() if set(info) & {"reverse", "remembered", "heads", "negation", "root-echo"}
               or "synset" in info.get("thesaurus", [])])
     heads = _head_set(senses, qs, ctx_q)
     scored = []
@@ -817,6 +1086,9 @@ def select(sense: dict, root: str | None = None, k: int = 6, debug: bool = False
         if f is None:
             continue
         p = 0.0 if f["_antonym"] else prob(f)
+        f["floor"] = floor(w, info, f)
+        if f["floor"]:
+            p = max(p, THRESHOLD + 0.001)
         scored.append((p, w, info, f))
     scored.sort(key=lambda x: -x[0])
     if debug:
@@ -843,12 +1115,12 @@ def select(sense: dict, root: str | None = None, k: int = 6, debug: bool = False
         s = senses[f["_sense"]]
         src, loc = locus_of(f["_did"])
         pr = B.profile(w)
-        found = next(c for c in ("meaning", "thesaurus", "rare", "image", "reverse", "negation", "root-echo",
+        found = next(c for c in ("meaning", "thesaurus", "rare", "image", "reverse", "negation", "heads", "root-echo",
                                  "remembered") if c in info)
         res.append({"word": _form(w, s["pos"], f["_pos"], s["words"]),
                     "pos": POS_NAME[f["_pos"]], "definition": f["_def"][:160], "source": src,
                     "locus": loc, "score": round(p, 3), "why": _why(w, info, f, senses),
-                    "found_by": "meaning" if found in ("reverse", "negation") else found,
+                    "found_by": "meaning" if found in ("reverse", "negation", "heads") else found,
                     "zipf": pr.get("zipf"), "stress": pr.get("stress"), "origin": pr.get("origin"),
                     "register": (f["_tags"][0] if f["_tags"] else None)})
     return res

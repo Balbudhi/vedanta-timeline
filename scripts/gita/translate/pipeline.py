@@ -407,7 +407,7 @@ def translate_card(card: dict, senses: dict) -> dict:
         for w in v["words"]:
             d = {k: x for k, x in w.items() if k not in SANSKRIT_ONLY}
             sn = senses.get((v["locus"], w["i"])) or {}
-            for k in ("literal", "analysis", "image", "readings"):
+            for k in ("literal", "analysis", "image", "readings", "senses"):
                 if sn.get(k):
                     d[k] = sn[k]
             owner_rows = [r for r in w.get("standing") or [] if not r.get("seed")]
@@ -779,11 +779,13 @@ def trace_errors(tag: str, text: str, c: dict, w: dict) -> list[str]:
     sources += [e for r in c.get("standing") or [] for e in (r.get("english") or []) + [r.get("keep") or ""]]
     sources += [m.get("english") or "" for m in w.get("parts") or []]
     sources += [x.get("form") or "" for x in c.get("constructions") or []]
+    sources += [x for sn in c.get("senses") or [] for x in [sn.get("words") or "", *(sn.get("heads") or [])]]
     if not (c.get("candidates") or c.get("literal") or c.get("standing") or c.get("constructions")):
         return []
     pool = " ".join(sources)
     bad = [t for t in tokens(text) if t not in EN_FUNCTION and t not in TRACE_FREE
-           and not re.search(r"[āīūṛṝḷṅñṭḍṇśṣḥṃ]", t) and not renders(pool, t)]
+           and not re.search(r"[āīūṛṝḷṅñṭḍṇśṣḥṃ]", t)
+           and not all(renders(pool, x) for x in t.split("-") if x and x not in EN_FUNCTION)]  # a formation: by its parts
     return [f"{tag}: {bad} in '{text}' come from neither its English candidates nor its literal meaning — "
             "a commentator's reading or an addition (§7.2–§7.3)"] if bad else []
 

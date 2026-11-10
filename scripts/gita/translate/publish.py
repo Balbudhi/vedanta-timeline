@@ -37,7 +37,20 @@ Mapping (run record → builder card, standard §3.1–§3.2):
              affix, parts (morpheme pieces) when the translation gave none, morph when the card has none,
              evidence: the Dhātupāṭha record and each samāsa/vibhakti/pratyaya sūtra (Aṣṭādhyāyī 2–5) of a
              derivation that reproduces the form, quoted from its line once the line is checked to be that
-             sūtra. A manual analysis has no engine record: its fields stay absent;
+             sūtra;
+           by the source each word has (word_grammar): a sandhi-joined token the parse split → per-pada
+             fields labelled by pada and `sandhi` (the pipeline's "two words joined by sandhi" is not a
+             compound); a manual analysis → morph from the parse's gram, root from the meaning card's
+             Dhātupāṭha entries (the one entry, or the one the meaning step's grounds name), the parse's
+             kṛt/taddhita and the gram's lakāra and case with their meaning sūtras (affix_meanings.json);
+           class evidence from the Gaṇapāṭha: an indeclinable listed in cādi/prādi → "avyaya (nipāta)",
+             1.4.57/1.4.58 and 1.1.37; in svarādi → 1.1.37; a stem in sarvādi → sarvanāma, 1.1.27 (each
+             list line and sūtra line quoted; nothing claimed for a stem no list holds); an indeclinable's
+             parts = the word itself with its English; a compound's evidence adds the samāsa sūtras its
+             type names; a pada printed with an avagraha is given with the elided a restored;
+           form_note ← output why, when the affix is a kta/ktavatu/ktvā/lyap and the why explains the form;
+           text written for the pipeline (why, relation) with pipeline vocabulary (the builder's B9
+             patterns) is kept out of public fields, in the card's private `pipeline`;
            term/terms ← the card's standing term-policy rows (never seed rows);
            wording {sense_description, candidates, chosen, why} (content words) ← meaning literal,
              card candidates (locus = the first of define()'s `loci` in new runs, source = the dictionary
@@ -188,6 +201,179 @@ def analysis_for(locus: str, cw: dict, pw: dict | None) -> tuple[dict | None, di
     return a, d, gram, None
 
 
+def dp_by_base(base: str) -> tuple[str, dict] | None:
+    """(locus, record) of the Dhātupāṭha entry numbered `base` (e.g. 01.0030)."""
+    dp_record("dhatupatha.json#0")                          # loads the table
+    rec = next((r for r in _DP.values() if r.get("baseindex") == base), None)
+    return (f"{DHATUPATHA.relative_to(PRAKRIYA)}#{rec['i']}", rec) if rec else None
+
+
+def root_from_card(card_root: str | None, m2_roots: list[str], grounds: list[str]) -> tuple[dict, list[str]]:
+    """Root fields for a word the grammar engine did not analyse, from the meaning card's Dhātupāṭha
+    entries for the root (M2_morphemes.root, "aupadeśika (N gaṇa, DP NN.NNNN): artha"): the one entry, or,
+    when there are several, the one whose DP number the meaning step's grounds name."""
+    if not card_root or not m2_roots:
+        return {}, ([f"{card_root}: no Dhātupāṭha entry on the meaning card"] if card_root else [])
+    nums = [m.group(1) for x in m2_roots for m in [re.search(r"DP (\d+\.\d+)", x)] if m]
+    if len(nums) > 1:
+        named = [n for n in nums if any(n in g for g in grounds)]
+        if len(named) != 1:
+            return {}, [f"{card_root}: {len(nums)} Dhātupāṭha entries ({', '.join(nums)}) and the meaning step's grounds "
+                        f"name {len(named)} of them"]
+        nums = named
+    hit = dp_by_base(nums[0]) if nums else None
+    if not hit:
+        return {}, [f"{card_root}: Dhātupāṭha {nums[:1]} not found in dhatupatha.json"]
+    locus, rec = hit
+    root = card_root.split(" ")[0].lstrip("√")
+    gana, pada, artha = int(rec["gana"]), rec["pada"], _iast(rec["artha"])
+    return {"root": f"√{root} ({GANA_NAMES[gana]}, {gana}{pada}, '{artha}')", "root_id": locus, "rootGloss": artha,
+            "evidence": [{"claim": f"√{root}: Dhātupāṭha {rec['baseindex']} {_iast(rec['aupadeshik'])}, {GANA_NAMES[gana]} "
+                                   f"{gana}{pada}, '{artha}'" + (" (the entry the meaning step's grounds name)" if len(m2_roots) > 1 else ""),
+                          "locus": locus, "quote": f"{rec['aupadeshik']} {pada} {rec['artha']}", "kind": "dhatupatha"}]}, []
+
+
+def manual_fields(cw: dict, man: dict, sanskrit: dict, grounds: list[str]) -> tuple[dict, list[str]]:
+    """Fields of a word the parse analysed by hand (no grammar-engine record): morph from the parse's
+    gram; root from the meaning card (root_from_card); the parse's kṛt or taddhita and the lakāra and
+    case the gram names, each with the sūtras affix_meanings.json gives for its meaning (the table the
+    meaning card's M2 affixes come from; for a manual analysis the card leaves the kṛt out, so it is
+    looked up here by the parse's name); class evidence from the Gaṇapāṭha."""
+    S = store()
+    notes: list[str] = []
+    gram = cw.get("grammar") or man.get("gram")
+    out: dict = {"morph": gram} if gram else {}
+    rf, rn = root_from_card(cw.get("root") or man.get("root"), (sanskrit.get("M2_morphemes") or {}).get("root") or [], grounds)
+    out.update(rf)
+    notes += rn
+    ev = list(out.pop("evidence", []))
+    pieces = [{"form": f"{u}-", "gloss": "upasarga"} for u in cw.get("upasargas") or []]
+    if out.get("root"):
+        pieces.append({"form": out["root"].split(" ")[0], "gloss": out["rootGloss"]})
+    tad = man.get("taddhita")
+    if isinstance(tad, dict) and tad.get("prakṛti"):
+        pieces.append({"form": tad["prakṛti"], "gloss": "prātipadika"})
+    elif not out.get("root") and man.get("stem") and (man.get("krt") or tad) and "+" not in man["stem"]:
+        pieces.append({"form": man["stem"], "gloss": "prātipadika"})
+    pseudo = {}
+    for kind in ("krt", "taddhita"):
+        v = man.get(kind)
+        name = v.get("name") if isinstance(v, dict) else v
+        if name:
+            pseudo[kind] = {"name": name}
+    names = []
+    for x in (S.affix_meanings(pseudo, gram) if S else []):
+        label = {"kṛt": "kṛt", "taddhita": "taddhita", "lakāra": None, "prayoga": None, "vibhakti": None}.get(x["kind"])
+        if x["kind"] in ("kṛt", "taddhita"):
+            names.append(f"{x['affix']} ({label})")
+            artha = next((y["artha"] for y in x["sutras"] if y.get("artha")), None)
+            pieces.append({"form": x["affix"], "gloss": artha or label})
+        elif x["kind"] == "lakāra":
+            names.append(x["affix"])
+        elif x["kind"] == "vibhakti":
+            names.append(f"{x['affix']} (sup)")
+        for y in x["sutras"]:
+            e, why = sutra_evidence(y["sutra"], f"{y['sutra']} states a meaning of {x['affix']} ({x['kind']})")
+            (ev.append(e) if e else notes.append(why))
+    if names:
+        out["affix"] = "; ".join(names)
+    avyaya = "avyaya" in (man.get("kind") or "") or re.split(r"[;,]", gram or "")[0].strip() == "avyaya"
+    label, cev, cnotes = class_evidence(man.get("stem") or cw.get("lemma"), avyaya)
+    ev += cev
+    notes += cnotes
+    if avyaya:
+        out["avyaya"] = True
+        out["morph"] = with_class(gram, label)
+        out.setdefault("affix", "avyaya")
+    elif label == "sarvanāma" and out.get("morph") and "sarvanāma" not in out["morph"]:
+        out["morph"] += " (sarvanāma)"
+    if len(pieces) > 1:
+        out["parts"] = pieces
+    if ev:
+        out["evidence"] = ev
+    if not out.get("affix") and not avyaya:
+        notes.append("the parse names no kṛt or taddhita and the engine has no record: affix not filled")
+    return out, notes
+
+
+def padas_fields(locus: str, cw: dict, man: dict, sanskrit: dict, grounds: list[str]) -> tuple[dict, list[str]]:
+    """A sandhi-joined token the parse split into padas: each pada by its own source (its analysis_id,
+    or its own manual gram), labelled by pada; `sandhi` names the padas. A kṛt or taddhita the parse
+    gives for the whole token belongs to its one root-bearing pada; only that pada gives root fields."""
+    padas = man["padas"]
+    rooted = [pd for pd in padas if pd.get("root") or (pd.get("manual") or {}).get("root")]
+    morph, affix, pieces, ev, notes, out = [], [], [], [], [], {}
+    for pd in padas:
+        name = pd.get("pada") or "?"
+        own = {**pd, **(pd.get("manual") or {})}            # a pada's analysis is on it, or nested in `manual`
+        pcw = {"form": name, "analysis_id": pd.get("analysis_id"), "grammar": own.get("gram"), "root": own.get("root"),
+               "lemma": own.get("stem"), "upasargas": own.get("upasargas") or [], "class": pd.get("word_class")}
+        pman = {**own, **({k: man.get(k) for k in ("krt", "taddhita") if man.get(k)} if rooted == [pd] else {})}
+        f, n = single_fields(locus, pcw, None, pman, sanskrit if pcw["root"] else {}, grounds)
+        notes += [f"pada {name}: {x}" for x in n]
+        if pcw["root"]:
+            out.update({k: f[k] for k in ("root", "root_id", "rootGloss") if f.get(k)})
+        if f.get("morph"):
+            morph.append(f"{name}: {f['morph']}")
+        if f.get("affix"):
+            affix.append(f"{name}: {f['affix']}")
+        pieces += f.get("parts") or ([{"form": name, "gloss": f["morph"]}] if f.get("morph") else [])
+        ev += f.get("evidence") or []
+    out.update({k: v for k, v in (("morph", "; ".join(morph)), ("affix", "; ".join(affix)), ("parts", pieces), ("evidence", ev)) if v})
+    out["sandhi"] = " + ".join(pd.get("pada") or "?" for pd in padas)
+    return out, notes
+
+
+def single_fields(locus: str, cw: dict, pw: dict | None, man: dict, sanskrit: dict, grounds: list[str]) -> tuple[dict, list[str]]:
+    """One word (or pada) by the source the run holds: a grammar-engine analysis, else the parse's
+    manual analysis; a root the engine does not give comes from the meaning card."""
+    a, d, gram, why = analysis_for(locus, cw, pw)
+    if a:
+        f, n = grammar_fields(a, d, cw.get("grammar") or gram, cw.get("root"))
+        if cw.get("root") and not f.get("root") and not (a.get("dhatu") or {}):
+            rf, rn = root_from_card(cw["root"], (sanskrit.get("M2_morphemes") or {}).get("root") or [], grounds)
+            f.update({k: v for k, v in rf.items() if k != "evidence"})
+            f["evidence"] = rf.get("evidence", []) + f.get("evidence", [])
+            n += rn
+        return f, n
+    if man:
+        f, n = manual_fields(cw, man, sanskrit, grounds)
+        if "sandhi" in (man.get("kind") or ""):
+            f["sandhi"] = man.get("stem")
+        return f, n
+    return ({"morph": gram} if gram else {}), [why]
+
+
+SUTRA_NO = re.compile(r"\b([1-8]\.[1-4]\.\d{1,3})\b")
+
+
+def compound_evidence(comp: dict) -> tuple[list[dict], list[str]]:
+    """The samāsa sūtras (2.1–2.2) the parse's compound type names, each quoted from its line."""
+    ev, notes = [], []
+    for code in dict.fromkeys(SUTRA_NO.findall(comp.get("type") or "")):
+        if SAMASA_SUTRA.match(code):
+            e, why = sutra_evidence(code, f"{code}, named by the parse for the compound type: {comp['type']}")
+            (ev.append(e) if e else notes.append(why))
+    return ev, notes
+
+
+def word_grammar(locus: str, cw: dict, pw: dict | None, sanskrit: dict, grounds: list[str]) -> tuple[dict, list[str]]:
+    """Builder fields for one card word. The parse's padas are used when it split a sandhi-joined token
+    (a manual analysis of kind sandhi, or none); when it rejected the split and analysed the whole
+    token, its manual analysis is the word's."""
+    man = ((pw or {}).get("manual") or {}) if (pw or {}).get("form") == cw.get("form") else {}
+    if man.get("padas") and not cw.get("analysis_id") and "sandhi" in (man.get("kind") or "sandhi"):
+        f, n = padas_fields(locus, cw, man, sanskrit, grounds)
+    else:
+        f, n = single_fields(locus, cw, pw, man, sanskrit, grounds)
+    comp = cw.get("compound")
+    if comp and comp.get("type") != SANDHI_JOIN:
+        ce, cn = compound_evidence(comp)
+        f["evidence"] = (f.get("evidence") or []) + ce
+        n += cn
+    return f, n
+
+
 def _iast(deva: str) -> str:
     from indic_transliteration import sanscript
     return sanscript.transliterate(deva or "", sanscript.DEVANAGARI, sanscript.IAST)
@@ -223,6 +409,112 @@ def source_line(locus: str) -> str | None:
         _LINES[p] = p.read_text(encoding="utf-8").split("\n") if p.is_file() else []
     n = int(m.group(2))
     return _LINES[p][n - 1].strip() if 1 <= n <= len(_LINES[p]) else None
+
+
+GANAPATHA_TXT = PRAKRIYA / "sources/primary/panini/ganapatha/ganapatha_upstream_clean.txt"
+GANAPATHA_JSON = PRAKRIYA / "sources/raw/panini/lexica/ganapatha.json"
+GANA_NAMES = {1: "bhvādi", 2: "adādi", 3: "juhotyādi", 4: "divādi", 5: "svādi", 6: "tudādi", 7: "rudhādi", 8: "tanādi",
+              9: "kryādi", 10: "curādi"}                           # build_gita_chapter_reader.GANA_NAMES
+GANA_SUTRAS = ("1.1.27", "1.1.37", "1.4.57", "1.4.58")             # sarvādi, svarādi, cādi, prādi
+_GANAS: list = []
+
+
+def ganas() -> list[dict]:
+    """The Gaṇapāṭha lists that 1.1.27, 1.1.37, 1.4.57 and 1.4.58 name: [{sutra, name, locus, members}],
+    members as (IAST key, Devanāgarī item, line) from the clean text, line by line."""
+    if not _GANAS and GANAPATHA_TXT.is_file() and GANAPATHA_JSON.is_file():
+        data = json.loads(GANAPATHA_JSON.read_text(encoding="utf-8"))
+        named = {e["name"]: e["sutra"] for e in data.get("data", data) if e.get("sutra") in GANA_SUTRAS}
+        lines = GANAPATHA_TXT.read_text(encoding="utf-8").split("\n")
+        for n, ln in enumerate(lines[:-1]):
+            if ln.strip() in named:
+                items = [x.strip(" ॥") for x in lines[n + 1].split("।") if x.strip(" ॥")]
+                _GANAS.append({"sutra": named[ln.strip()], "name": _iast(ln.strip()), "line": lines[n + 1],
+                               "locus": f"{GANAPATHA_TXT.relative_to(PRAKRIYA)}:{n + 2}", "items": items})
+    return _GANAS
+
+
+def _it_free(item_iast: str) -> str:
+    """An item with a final it-letter ñ or ṅ dropped (nañ → na, māṅ → mā; 1.3.3 halantyam)."""
+    return re.sub(r"[ñṅ]$", "", item_iast)
+
+
+def gana_hits(stem: str | None) -> list[dict]:
+    """The gaṇas of GANA_SUTRAS that list `stem`, each with the quoted item and its neighbours."""
+    if not stem:
+        return []
+    key = _letters(stem)
+    out = []
+    for g in ganas():
+        for k, item in enumerate(g["items"]):
+            it = _iast(item)
+            if key and key in (_letters(it), _letters(_it_free(it))):
+                quote = " । ".join(g["items"][max(0, k - 1): k + 2])
+                if quote in g["line"]:
+                    out.append({**g, "item": item, "quote": quote})
+                break
+    return out
+
+
+def sutra_evidence(code: str, claim: str) -> tuple[dict | None, str | None]:
+    """Evidence citing an Aṣṭādhyāyī sūtra: its clean line (lookup.sutra_lookup's locus), quoted once
+    the line is checked to be the sūtra's text."""
+    S = store()
+    try:
+        r = S.L.sutra_lookup(code) if S else None
+    except (SystemExit, ValueError, KeyError) as e:
+        return None, f"sūtra {code}: lookup failed ({e})"
+    if not r:
+        return None, f"sūtra {code}: no lookup"
+    line = source_line(r.get("ashtadhyayi") or "")
+    if not line or _letters(line) != _letters(r.get("ashtadhyayi_text") or ""):
+        return None, f"sūtra {code}: the line at {r.get('ashtadhyayi')} is not that sūtra's text; not cited"
+    return {"claim": claim, "locus": r["ashtadhyayi"], "quote": line, "sutra": code, "kind": "sutra"}, None
+
+
+def class_evidence(stem: str | None, avyaya: bool) -> tuple[str | None, list[dict], list[str]]:
+    """(morph label, evidence, notes) from Gaṇapāṭha membership: an indeclinable in cādi or prādi is a
+    nipāta (1.4.57, 1.4.58) and so avyaya (1.1.37); one in svarādi is avyaya (1.1.37); a stem in
+    sarvādi is a sarvanāma (1.1.27). Nothing is claimed for a stem no list holds."""
+    hits = {h["sutra"]: h for h in gana_hits(stem)}
+    ev, notes, label = [], [], None
+    plan = []
+    if avyaya:
+        nip = hits.get("1.4.57") or hits.get("1.4.58")
+        if nip:
+            label = "avyaya (nipāta)"
+            plan = [(nip, nip["sutra"], f"{stem}: listed in {nip['name']}, so a nipāta when it does not denote a thing"),
+                    (None, "1.1.37", f"{stem}: a nipāta, so avyaya")]
+        elif hits.get("1.1.37"):
+            label = "avyaya (svarādi)"
+            plan = [(hits["1.1.37"], "1.1.37", f"{stem}: listed in svarādi, so avyaya")]
+        else:
+            label = "avyaya"
+    elif hits.get("1.1.27"):
+        label = "sarvanāma"
+        plan = [(hits["1.1.27"], "1.1.27", f"{stem}: listed in sarvādi, so a sarvanāma")]
+    for g, code, claim in plan:
+        if g:
+            ev.append({"claim": f"{stem} in the Gaṇapāṭha list {g['name']}", "locus": g["locus"], "quote": g["quote"],
+                       "kind": "ganapatha"})
+        e, why = sutra_evidence(code, claim)
+        (ev.append(e) if e else notes.append(why))
+    return label, ev, notes
+
+
+def with_class(gram: str | None, label: str | None) -> str | None:
+    """An indeclinable's morph: the class label (avyaya (nipāta) …) in place of a gram's bare leading
+    "avyaya", the rest of the gram kept."""
+    if not gram:
+        return label
+    head, _, rest = gram.partition(";")
+    return f"{label};{rest}" if label and head.strip() == "avyaya" and rest else (label if label and gram.strip() == "avyaya" else gram)
+
+
+def morph_of(a: dict) -> str | None:
+    """The inflection the engine analysis states, when the packet gives no gram."""
+    keys = ("lakara", "prayoga", "purusha", "vacana", "pada") if a.get("lakara") else ("vibhakti", "vacana", "linga")
+    return " ".join(a[k] for k in keys if a.get(k)) or None
 
 
 def grammar_fields(a: dict, d: dict | None, gram: str | None, card_root: str | None) -> tuple[dict, list[str]]:
@@ -262,8 +554,8 @@ def grammar_fields(a: dict, d: dict | None, gram: str | None, card_root: str | N
         pieces.append({"form": f"√{root}", "gloss": out.get("rootGloss") or "dhātu"})
     elif (a.get("taddhita") or {}).get("base"):
         pieces.append({"form": a["taddhita"]["base"], "gloss": "prātipadika"})
-    elif a.get("stem"):
-        pieces.append({"form": a["stem"], "gloss": "avyaya" if a.get("avyaya") else "prātipadika"})
+    elif a.get("stem") and not a.get("avyaya"):
+        pieces.append({"form": a["stem"], "gloss": "prātipadika"})
     names = ["avyaya"] if a.get("avyaya") else []
     for s in dh.get("sanadi") or []:
         names.append(f"{s} (sanādi)")
@@ -286,8 +578,17 @@ def grammar_fields(a: dict, d: dict | None, gram: str | None, card_root: str | N
         out["affix"] = "; ".join(names)
     if len(pieces) > 1 or (pieces and dh):
         out["parts"] = pieces
-    if gram:
-        out["morph"] = gram
+    avyaya = bool(a.get("avyaya") or a.get("kind") == "avyaya")
+    label, cev, cnotes = class_evidence(a.get("stem"), avyaya)
+    notes += cnotes
+    morph = with_class(gram, label) if avyaya else (gram or morph_of(a))
+    if label == "sarvanāma" and morph and "sarvanāma" not in morph:
+        morph = f"{morph} (sarvanāma)"
+    if morph:
+        out["morph"] = morph
+    if avyaya:
+        out["avyaya"] = True                     # card() gives the word itself as its one piece
+    ev += cev
     if d and d.get("matches"):
         seen = set()
         for s in d.get("steps") or []:
@@ -569,6 +870,7 @@ def meaning_block(mw: dict | None, ow: dict, locus: str) -> dict | None:
     return out
 
 
+SANDHI_JOIN = "two words joined by sandhi"         # pipeline.unit_card's compound type for a sandhi token
 DICTIONARY_IN_LOCUS = re.compile(r"webster|gcide|wordnet|oewn|wiktionary|kaikki|century|roget|moby", re.I)
 
 
@@ -597,26 +899,59 @@ def candidate(c) -> dict:
     return out
 
 
+AVAGRAHA = re.compile(r"^['’ऽ]")
+FORM_EXPLAINED = re.compile(r"particip|absolutive|gerund|\bkta\b|\bktvā\b|\blyap\b|§\s*7\.9\b", re.I)
+FORM_AFFIX = re.compile(r"\b(?:kta|ktavatu|ktvā|lyap)\b")
+_VOCAB: list = []
+
+
+def internal_vocabulary(text: str) -> str | None:
+    """The builder's public-text rule (B9, standard §3.4): the name of the pipeline term `text` uses."""
+    if not _VOCAB:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import build_gita_chapter_reader as B
+        _VOCAB.extend(B.PIPELINE_PATTERNS)
+    return next((name for name, pat in _VOCAB if pat.search(text or "")), None)
+
+
 def card(cw: dict, ow: dict | None, mw: dict | None, locus: str, gram: dict | None = None) -> dict:
     """One builder card. `gram` holds the fields grammar_fields() filled from the analysis store; the
-    translation's own `parts` (a compound's members with their English) take precedence."""
+    translation's own `parts` (a compound's members with their English) take precedence. A pada printed
+    with an avagraha is given as its pada form (the elided initial a restored; `sandhi` says so). Text
+    written for the pipeline (the translator's `why`, the parse's relation) goes into a public field
+    only when it uses no pipeline vocabulary; otherwise it is kept in the card's private `pipeline`."""
     ow, gram = ow or {}, gram or {}
-    w: dict = {"i": cw["i"], "iast": cw.get("form"), "deva": devanagari(cw.get("form") or ""),
+    form = cw.get("form") or ""
+    pada = AVAGRAHA.sub("a", form)
+    w: dict = {"i": cw["i"], "iast": pada, "deva": devanagari(pada),
                "gloss": (ow.get("english") or "").strip() or None, "stem": cw.get("lemma"),
                "root": cw.get("root"), "morph": cw.get("grammar"), "word_class": cw.get("class")}
+    withheld = {}
     rel, head = cw.get("relation"), cw.get("depends_on")
     if rel:
-        w["karaka"] = f"{rel} → {head}" if head else rel
-    for k in ("root", "root_id", "rootGloss", "affix", "evidence"):
+        karaka = f"{rel} → {head}" if head else rel
+        if internal_vocabulary(karaka):
+            withheld["karaka"] = karaka
+        else:
+            w["karaka"] = karaka
+    for k in ("root", "root_id", "rootGloss", "affix", "evidence", "sandhi"):
         if gram.get(k):
             w[k] = gram[k]
+    if pada != form:
+        w["sandhi"] = (w["sandhi"] + "; " if w.get("sandhi") else "") + \
+            f"printed {form}: the initial a is elided after a final e or o (avagraha)"
     if not w.get("morph") and gram.get("morph"):
         w["morph"] = gram["morph"]
     if ow.get("parts"):
         w["parts"] = [{"form": p.get("stem"), "gloss": p.get("english")} for p in ow["parts"] if isinstance(p, dict)]
     elif gram.get("parts"):
         w["parts"] = gram["parts"]
+    elif gram.get("avyaya") and w.get("gloss"):
+        w["parts"] = [{"form": w["iast"], "gloss": w["gloss"]}]      # an indeclinable: the word itself, its English
     comp = cw.get("compound")
+    if comp and comp.get("type") == SANDHI_JOIN:                      # the pipeline's mark for padas joined by
+        comp = None                                                   # sandhi: not a samāsa (no vigraha exists)
+        w.setdefault("sandhi", " + ".join(m.get("stem") or "?" for m in cw["compound"].get("members") or []))
     if comp:
         w["compound"] = {"type": comp.get("type"), "vigraha": comp.get("analysis"),
                          "members": [m.get("stem") for m in comp.get("members") or []]}
@@ -631,13 +966,34 @@ def card(cw: dict, ow: dict | None, mw: dict | None, locus: str, gram: dict | No
                         "candidates": [candidate(c) for c in cw.get("candidates") or []],
                         "chosen": w["gloss"], "why": (ow.get("why") or "").strip() or None}
     m = meaning_block(mw, ow, locus)
+    if m and m.get("why") and internal_vocabulary(m["why"]):
+        withheld["meaning.why"] = m.pop("why")
     if m:
         w["meaning"] = m
+    why = (ow.get("why") or "").strip()
+    if why and FORM_AFFIX.search(f"{w.get('affix', '')} {w.get('morph', '')}") and FORM_EXPLAINED.search(why):
+        w["form_note"] = why                          # the translator's account of the form (apparatus only)
     w["pipeline"] = {k: ow.get(k) for k in ("kind", "found_by", "carried", "lost", "challenge") if k in ow}
+    if withheld:
+        w["pipeline"]["withheld_from_public_text"] = withheld
     return {k: v for k, v in w.items() if v is not None}
 
 
 # ---------------------------------------------------------------- what the builder requires
+def verse_fields(rec: dict, loc: str) -> dict:
+    """The verse's `sense` and `grammar` from the meaning step's verse summary (absent in older runs)."""
+    vs = next((v for v in (rec.get("meaning") or {}).get("verses") or [] if v.get("locus") == loc), None)
+    if not vs:
+        return {}
+    out = {}
+    if (vs.get("sense") or "").strip():
+        out["sense"] = vs["sense"].strip()
+    g = {k: (vs.get(src) or "").strip() for k, src in (("karakaSummary", "karaka_summary"), ("verbalModality", "verbal_modality"))}
+    if all(g.values()):
+        out["grammar"] = g
+    return out
+
+
 def builder_gaps(v: dict) -> list[str]:
     """Fields build_gita_chapter_reader requires that are absent: check_verse (sense, english,
     words, grammar, deviations, ≥5 secondaries_consulted) and check_card (iast, deva, gloss, parts,
@@ -777,9 +1133,11 @@ def convert(run: str, chapter: int, runs: Path = RUNS, packets: Path = PACKETS) 
             unfinished[loc].append(f"[{i}] {form[i]}: its English '{ow[i]['english']}' occurs more than once in the "
                                    "line and the record does not say which occurrence is this word's")
         words, grammar_notes = [], {}
+        mcard = {w["i"]: w.get("sanskrit") or {} for v in (rec.get("meaning_card") or {}).get("verses") or []
+                 if v.get("locus") == loc for w in v.get("words") or []}
         for cw in cards:
-            a, d, gram, why = analysis_for(loc, cw, parsed.get((loc, cw["i"])))
-            fields, notes = grammar_fields(a, d, gram, cw.get("root")) if a else ({"morph": gram} if gram else {}, [why])
+            fields, notes = word_grammar(loc, cw, parsed.get((loc, cw["i"])), mcard.get(cw["i"]) or {},
+                                         [str(g) for g in (mw.get(cw["i"]) or {}).get("grounds") or []])
             if notes:
                 grammar_notes[cw["i"]] = notes
             words.append(card(cw, ow.get(cw["i"]), mw.get(cw["i"]), loc, fields))
@@ -797,6 +1155,7 @@ def convert(run: str, chapter: int, runs: Path = RUNS, packets: Path = PACKETS) 
         v = {"locus": loc, "speaker": pv.get("speaker"), "meter": (pv.get("meter") or {}).get("name") if isinstance(pv.get("meter"), dict) else pv.get("meter"),
              "iast": pv["iast"], "devanagari": pv["devanagari"], "english": slots.english, "words": words,
              "forks": forks, "deviations": [],
+             **verse_fields(rec, loc),
              "pipeline": {"unit": name, "record_sha256": _sha(run_dir / "translate" / name),
                           "slots_from": "slotted line" if slotted else "located by publish.py",
                           "unplaced_words": slots.unplaced, "placed_by_sanskrit_order": slots.by_order,

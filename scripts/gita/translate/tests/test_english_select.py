@@ -150,3 +150,58 @@ def test_output_shape_and_threshold():
         assert len(r["definition"]) <= 160
         assert r["found_by"] in ("meaning", "thesaurus", "rare", "root-echo", "image", "remembered")
     assert [r["score"] for r in res] == sorted((r["score"] for r in res), reverse=True)
+
+
+# ---------------------------------------------------------------- the meaning call's real senses (ch15-v5)
+def test_variants_normalise_descriptive_senses():
+    def rows(words, pos):
+        return {(r["words"], r["pos"]) for r in S.variants(words, pos) if r["own"]}
+    assert ("moon", "noun") in rows("the moon", "noun")
+    assert ("leaves", "noun") in rows("tree leaves", "noun")
+    assert ("light", "noun") in rows("shining light", "noun")
+    assert ("know", "verb") in rows("have knowledge of", "verb")
+    assert ("nourish", "verb") in rows("give nourishment", "verb")
+    assert ("perceive", "verb") in rows("do not perceive", "verb")      # the line carries the negation
+    assert ("perishable", "adj") in rows("perishable one", "noun")
+    assert ("bewildered", "participle") in rows("thoroughly bewildered", "participle")
+    assert {("whole", "adjective"), ("complete", "adjective")} <= rows("whole and complete", "adjective")
+    assert ("hearing", "noun") in rows("hearing faculty", "noun")      # a generic head gives way
+    assert not any(w == "faculty" for w, _ in rows("hearing faculty", "noun"))
+    assert ("come", "verb") not in rows("come back", "verb")           # a phrasal verb is not its verb
+    assert ("shine", "verb") not in rows("makes shine", "verb")        # causative, not "shine"
+    neg = [r for r in S.variants("free from decay", "adjective") if r["neg"]]
+    assert neg and neg[0]["neg"] == "decay"
+
+
+def test_light_verb_noun_is_not_offered_for_a_verb():
+    r = {x["words"]: x for x in S.variants("give nourishment", "verb")}
+    assert r["nourishment"]["gen"] and not r["nourishment"]["own"]
+
+
+@live
+@pytest.mark.parametrize("sense,want", [
+    ({"senses": [{"words": "shining light", "pos": "noun"}], "remembered": ["radiance", "light", "brilliance", "splendour"]},
+     {"radiance", "light"}),
+    ({"senses": [{"words": "tree leaves", "pos": "noun"}], "remembered": ["leaves", "foliage"]}, {"leaves", "leaf"}),
+    ({"senses": [{"words": "the moon", "pos": "noun"}]}, {"moon"}),
+    ({"senses": [{"words": "free from decay", "pos": "adjective"}],
+      "remembered": ["imperishable", "undecaying", "unfailing", "without decay"]}, {"imperishable", "undecaying"}),
+    ({"senses": [{"words": "have knowledge of", "pos": "verb"}], "remembered": ["knows", "understands", "has knowledge of"]},
+     {"know"}),
+])
+def test_live_real_senses_are_not_starved(sense, want):
+    ws = set(words(S.select(sense)))
+    assert want & ws, ws
+
+
+@live
+def test_live_heads_are_used_and_optional():
+    base = {"senses": [{"words": "strength as means", "pos": "noun"}]}
+    with_heads = {"senses": [{"words": "strength as means", "pos": "noun", "heads": ["might", "vigour"]}]}
+    assert {"might", "vigour", "vigor"} & set(words(S.select(with_heads)))
+    assert isinstance(S.select(base), list)
+
+
+@live
+def test_live_closed_class_sense_has_no_candidates():
+    assert S.select({"senses": [{"words": "and also", "pos": "particle"}]}) == []

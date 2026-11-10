@@ -362,6 +362,141 @@ class Grammar(unittest.TestCase):
         self.assertIn("the engine's root √chid differs from the card's √bhid", notes)
 
 
+ANALYSES = P.ROOT / "internal/gita_pipeline/packets/analyses.sqlite"
+GANAPATHA_PRESENT = P.GANAPATHA_TXT.is_file() and P.GANAPATHA_JSON.is_file()
+
+
+@unittest.skipUnless(GANAPATHA_PRESENT and P.DHATUPATHA.is_file(), "prakriya library absent")
+class ClassAndManual(unittest.TestCase):
+    """Indeclinables and pronouns from the Gaṇapāṭha; manual analyses from the parse and the meaning card."""
+
+    def kinds(self, ev):
+        return [(e["kind"], e.get("sutra")) for e in ev]
+
+    def test_nipata_from_cadi_with_it_letter(self):           # na is listed as nañ
+        label, ev, notes = P.class_evidence("na", True)
+        self.assertEqual((label, notes), ("avyaya (nipāta)", []))
+        self.assertEqual(self.kinds(ev), [("ganapatha", None), ("sutra", "1.4.57"), ("sutra", "1.1.37")])
+        self.assertIn("नञ्", ev[0]["quote"])
+        self.assertIn(ev[0]["quote"], P.source_line(ev[0]["locus"]))
+
+    def test_prādi_particle_and_unlisted_indeclinable(self):
+        self.assertEqual(self.kinds(P.class_evidence("api", True)[1])[1], ("sutra", "1.4.58"))
+        self.assertEqual(P.class_evidence("iha", True)[:2], ("avyaya", []))   # a taddhita avyaya: no gaṇa claim
+
+    def test_sarvanama(self):
+        label, ev, _ = P.class_evidence("yad", False)
+        self.assertEqual((label, self.kinds(ev)), ("sarvanāma", [("ganapatha", None), ("sutra", "1.1.27")]))
+        self.assertEqual(P.class_evidence("deva", False)[:2], (None, []))
+
+    def test_builder_verifies_gana_and_sutra_evidence(self):
+        ev = P.class_evidence("na", True)[1] + P.class_evidence("yad", False)[1]
+        ctx = B.Ctx(chapter=CH, root=P.ROOT)
+        B.check_evidence(ctx, "class", ev)
+        self.assertEqual(ctx.report.errors, [])
+
+    def test_morph_of_engine_analysis(self):
+        self.assertEqual(P.morph_of({"vibhakti": "prathamā", "vacana": "ekavacana", "linga": "puṃliṅga"}),
+                         "prathamā ekavacana puṃliṅga")
+        self.assertEqual(P.morph_of({"lakara": "laṭ", "prayoga": "kartari", "purusha": "prathama", "vacana": "bahuvacana",
+                                     "pada": "parasmaipada", "vibhakti": "x"}), "laṭ kartari prathama bahuvacana parasmaipada")
+
+    def test_avyaya_analysis_and_card(self):
+        a = {"kind": "avyaya", "stem": "na", "avyaya": True, "ending": {"type": "sup", "name": "su", "sutra": "4.1.2", "luk": "2.4.82"}}
+        f, _ = P.grammar_fields(a, None, None, None)
+        self.assertEqual((f["morph"], f["avyaya"]), ("avyaya (nipāta)", True))
+        self.assertNotIn("parts", f)
+        w = P.card({"i": 0, "form": "na", "lemma": "na", "class": "particle"}, {"english": "not"}, None, "99.1", f)
+        self.assertEqual(w["parts"], [{"form": "na", "gloss": "not"}])    # the word itself, with its English
+
+    YAT = ["yatī~ (1 bhvādi, DP 01.0030): prayatne", "yata~ (10 curādi, DP 10.0261): nikāropaskārayoḥ"]
+
+    def test_manual_kṛt_with_root_named_by_grounds(self):
+        man = {"kind": "krdanta", "stem": "yatat", "root": "√yat", "gram": "laṭ kartari śatṛ, prathamā bahuvacana puṃliṅga",
+               "krt": "śatṛ", "taddhita": None}
+        cw = {"form": "yatanto", "root": "√yat", "grammar": None, "upasargas": []}
+        f, notes = P.manual_fields(cw, man, {"M2_morphemes": {"root": self.YAT}}, ["Dhātupāṭha 01.0030 prayatne"])
+        self.assertEqual(notes, [])
+        self.assertEqual((f["root"], f["root_id"], f["rootGloss"]),
+                         ("√yat (bhvādi, 1A, 'prayatne')", "sources/raw/panini/lexica/dhatupatha.json#1010030", "prayatne"))
+        self.assertTrue(f["affix"].startswith("śatṛ (kṛt)"))
+        self.assertEqual(f["parts"][:2], [{"form": "√yat", "gloss": "prayatne"},
+                                          {"form": "śatṛ", "gloss": "vartamāne (laṭ-sthāne), kartari"}])
+        self.assertEqual(self.kinds(f["evidence"])[:2], [("dhatupatha", None), ("sutra", "3.2.124")])
+        ctx = B.Ctx(chapter=CH, root=P.ROOT)
+        B.check_evidence(ctx, "yatanto", f["evidence"])
+        B.check_root(ctx, "yatanto", f)
+        self.assertEqual(ctx.report.errors, [])
+
+    def test_several_roots_without_a_naming_ground_stay_unfilled(self):
+        man = {"kind": "krdanta", "root": "√yat", "gram": "prathamā", "krt": "śatṛ"}
+        f, notes = P.manual_fields({"form": "yatanto", "root": "√yat"}, man, {"M2_morphemes": {"root": self.YAT}}, ["Amarakośa"])
+        self.assertNotIn("root_id", f)
+        self.assertIn("√yat: 2 Dhātupāṭha entries (01.0030, 10.0261) and the meaning step's grounds name 0 of them", notes)
+
+    def test_rejected_padas_use_the_whole_token(self):
+        pw = {"form": "bhārata", "manual": {"kind": "taddhitānta-subanta", "stem": "bhārata",   # no gram: resolve() then
+                                            "taddhita": {"name": "aṇ", "prakṛti": "bharata"},   # cannot match a packet analysis
+                                            "padas": [{"pada": "bha", "gram": "Rejected segmentation fragment"}]}}
+        f, _ = P.word_grammar("15.19", {"form": "bhārata", "class": "name"}, pw, {}, [])
+        self.assertNotIn("sandhi", f)
+        self.assertEqual(f["parts"][0], {"form": "bharata", "gloss": "prātipadika"})
+        self.assertTrue(f["affix"].startswith("aṇ (taddhita)"))
+
+    def test_padas_with_their_own_manual(self):
+        pw = {"form": "cāhaṃ", "manual": {"kind": "sandhi", "stem": "ca + asmad", "gram": "avyaya + prathamā ekavacana", "padas": [
+            {"pada": "ca", "manual": {"kind": "avyaya", "stem": "ca", "gram": "avyaya; samuccayārtha"}},
+            {"pada": "aham", "manual": {"stem": "asmad", "gram": "prathamā ekavacana"}}]}}
+        f, _ = P.word_grammar("15.15", {"form": "cāhaṃ", "class": "pronoun"}, pw, {}, [])
+        self.assertEqual((f["sandhi"], f["affix"]), ("ca + aham", "ca: avyaya; aham: prathamā (sup)"))
+        self.assertEqual(f["morph"], "ca: avyaya (nipāta); samuccayārtha; aham: prathamā ekavacana (sarvanāma)")
+        self.assertEqual([e.get("sutra") for e in f["evidence"] if e["kind"] == "sutra"][:4], ["1.4.57", "1.1.37", "2.3.46", "1.1.27"])
+
+    @unittest.skipUnless(ANALYSES.is_file(), "analysis store absent")
+    def test_padas_with_engine_analyses(self):
+        pw = {"form": "asyeha", "manual": {"padas": [{"pada": "asya", "analysis_id": "g-f4925d7a9c80f2f7", "stem": "idam"},
+                                                      {"pada": "iha", "analysis_id": "g-ea3655bb9c5467b0", "stem": "iha"}]}}
+        f, _ = P.word_grammar("15.3", {"form": "asyeha", "class": "pronoun"}, pw, {}, [])
+        self.assertEqual(f["sandhi"], "asya + iha")
+        self.assertTrue(f["morph"].startswith("asya: ṣaṣṭhī ekavacana") and f["morph"].endswith("iha: avyaya"))
+
+    def test_compound_evidence_from_the_parse_type(self):
+        ev, notes = P.compound_evidence({"type": "bahuvrīhi (2.2.24 anekam anyapadārthe); 4.1.2"})
+        self.assertEqual(([e["sutra"] for e in ev], notes), (["2.2.24"], []))    # samāsa sūtras only
+
+
+class CardText(unittest.TestCase):
+    def card(self, **kw):
+        cw = {"i": 0, "form": kw.pop("form", "sthitaṃ"), "lemma": "sthita", "class": "content", "relation": kw.pop("relation", "kartṛ")}
+        return P.card(cw, {"english": "standing", "why": kw.pop("why", "")}, {"literal": "stood"}, "99.1", kw.pop("gram", {}))
+
+    def test_avagraha_restored_to_the_pada(self):
+        w = self.card(form="'py")
+        self.assertEqual((w["iast"], w["deva"]), ("apy", "अप्य्"))
+        self.assertEqual(w["sandhi"], "printed 'py: the initial a is elided after a final e or o (avagraha)")
+
+    def test_internal_vocabulary_is_kept_out_of_public_text(self):
+        w = self.card(why="Adopts the reviewer's correction.", relation="karman; recorded in forks")
+        self.assertNotIn("why", w["meaning"])
+        self.assertNotIn("karaka", w)
+        self.assertEqual(w["pipeline"]["withheld_from_public_text"],
+                         {"karaka": "karman; recorded in forks", "meaning.why": "Adopts the reviewer's correction."})
+        self.assertEqual(self.card(why="Keeps the image.")["meaning"]["why"], "Keeps the image.")
+
+    def test_form_note_from_a_why_that_explains_the_form(self):
+        why = "'Standing' renders the active intransitive past participle as a state."
+        self.assertEqual(self.card(why=why, gram={"affix": "kta (kṛt)"})["form_note"], why)
+        self.assertNotIn("form_note", self.card(why="Plain word.", gram={"affix": "kta (kṛt)"}))
+        self.assertNotIn("form_note", self.card(why=why, gram={"affix": "ac (kṛt)"}))
+
+    def test_sandhi_join_is_not_a_compound(self):
+        cw = {"i": 0, "form": "cāgnau", "lemma": "agni", "class": "content",
+              "compound": {"type": P.SANDHI_JOIN, "analysis": None, "members": [{"stem": "ca"}, {"stem": "agni"}]}}
+        w = P.card(cw, {"english": "and in fire"}, None, "99.1", {})
+        self.assertNotIn("compound", w)
+        self.assertEqual(w["sandhi"], "ca + agni")
+
+
 class Refusals(Fixture):
     def test_unit_problems(self):
         self.assertEqual(P.unit_problems(unit_3()), [])

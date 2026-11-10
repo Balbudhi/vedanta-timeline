@@ -1,27 +1,32 @@
 #!/usr/bin/env python3
-"""Evaluation of the English candidate lists (plan §7.1 T1): OLD (pipeline.candidates, as shown on
-the ch15-v4 cards) against NEW (english_select.select), on a hand-labelled sample of chapter-15
-content words.
+"""Evaluation of the English candidate lists (plan §7.1 T1): OLD (the lists on a run's cards) against
+NEW (english_select.select), on hand-labelled chapter-15 content words.
 
-    PY eval_candidates.py build --labels LABELS.txt [--run ch15-v4]   # sample from the run + hand labels
-    PY eval_candidates.py run   [--split dev|test|all] [--k 6]         # metrics, OLD vs NEW; unlabelled words
-    PY eval_candidates.py pool  [--split dev] [--top 25]               # scored pool, for labelling and fitting
-    PY eval_candidates.py fit   [--split dev]                          # logistic weights from labelled pool rows
+    PY eval_candidates.py build-run [--run ch15-v5]                   # the real sample: every content word
+                                                                      # and compound member of a run, with
+                                                                      # select()'s input exactly as the pipeline
+                                                                      # passes it (pipeline.select_words)
+    PY eval_candidates.py [--sample F] run  [--split dev|test|all] [--show]   # metrics, OLD vs NEW
+    PY eval_candidates.py [--sample F] pool [--split dev] [--top 25]  # scored pool, for labelling and fitting
+    PY eval_candidates.py [--sample F] fit  [--split dev]             # logistic weights from labelled pool rows
+    PY eval_candidates.py build --labels LABELS.txt [--run ch15-v4]   # the first sample (hand-written senses)
 
-The sample (private, git-ignored) is internal/gita_pipeline/eval/ch15_sample.json. Per word: the
-run's meaning output (literal, search, image, remembered), the root, the senses with part of speech
-derived by hand from the literal meaning, the OLD candidates, and the labels: `acceptable` (a right
-English word for the sense), `plausible` (other reasonable renderings) and `junk`. Labels are judged
+Samples (private, git-ignored) under internal/gita_pipeline/eval/: ch15v5_sample.json (default; the
+meaning call's own senses and remembered words from ch15-v5, 2026-11-10) and ch15_sample.json (ch15-v4,
+senses written by hand). Per item: `input` (the dict select() receives), `root`, `k` (6 for a word, 4
+for a compound member, as the pipeline asks), `old` (the run card's list), and the labels:
+`acceptable` (a right English word for the sense), `plausible` (other reasonable renderings) and `junk`;
+`none` marks an item with no English word to find (a particle such as ca or nañ). Labels are judged
 from the Sanskrit meaning and the English dictionaries (a private reference translation may be read as
 one witness for recall; it never enters production code). A shown candidate is matched to the labels
 exactly first, then by lemma; one that matches nothing is reported as unlabelled, and metrics are only
 final when none is.
 
-Metrics: junk rate = junk shown / shown (all words pooled); recall = words with an acceptable word
-shown / words; mean shown; uncommon plausible words shown (single words below Zipf 3.0, the same
+Metrics: junk rate = junk shown / shown (all items pooled); recall = items with an acceptable word
+shown / items that have one; empty = items that have an acceptable word but got no list; mean shown; uncommon plausible words shown (single words below Zipf 3.0, the same
 measure for both lists; NEW also reports its plausible words whose matched sense is register-tagged);
-NEW latency per word. The sample is split by a hash of the word's id into dev (used to tune the
-scorer) and test (held out), and both are reported.
+NEW latency per item. The sample is split by a hash of the input (identical inputs fall on one side)
+into dev (used to tune the scorer) and test (held out), and both are reported.
 """
 from __future__ import annotations
 
@@ -39,7 +44,9 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 ROOT = HERE.parents[2]
 EVAL = ROOT / "internal/gita_pipeline/eval"
-SAMPLE = EVAL / "ch15_sample.json"
+SAMPLE = EVAL / "ch15v5_sample.json"
+V4_SAMPLE = EVAL / "ch15_sample.json"
+CLOSED = {"particle", "pronoun", "conjunction", "preposition", "interjection", "indeclinable"}
 RUNS = ROOT / "internal/gita_pipeline/run"
 RARE_TAGS = {"archaic", "obsolete", "rare", "literary", "poetic", "dated", "biblical"}
 
@@ -92,13 +99,71 @@ def build(labels: Path, run: str) -> Path:
     return SAMPLE
 
 
-def split_of(wid: str) -> str:
-    return "dev" if int(hashlib.md5(wid.encode()).hexdigest(), 16) % 2 == 0 else "test"
+def _content(meaning: dict) -> bool:
+    return any((s.get("pos") or "") not in CLOSED for s in meaning.get("senses") or [])
+
+
+def build_run(run: str) -> Path:
+    """The real sample: every content word of the run (input {senses, image, remembered, search}, its
+    root, k 6) and every compound member (input {senses, remembered}, no root, k 4), exactly as
+    pipeline.select_words passes them. Labels already given are kept (by id); new items are seeded from
+    the first sample's labels for the same place, else for the same lemma."""
+    recs = _records(run)
+    prev = {it["id"]: it for it in json.loads(SAMPLE.read_text(encoding="utf-8"))["items"]} if SAMPLE.exists() else {}
+    v4 = json.loads(V4_SAMPLE.read_text(encoding="utf-8"))["items"] if V4_SAMPLE.exists() else []
+    v4_id = {it["id"]: it for it in v4}
+    v4_lemma: dict[str, list] = {}
+    for it in v4:
+        v4_lemma.setdefault(it["lemma"], []).append(it)
+    items = []
+
+    def seed(iid, lemma):
+        if iid in prev:
+            return {k: prev[iid].get(k, []) for k in ("acceptable", "plausible", "junk")} | {"none": prev[iid].get("none", False)}
+        src = [v4_id[iid]] if iid in v4_id else v4_lemma.get(lemma, [])
+        return {k: sorted({x for it in src for x in it[k]}) for k in ("acceptable", "plausible", "junk")} | {"none": False}
+
+    for wid, r in sorted(recs.items()):
+        c, m = r["card"], r["meaning"]
+        if c.get("class") != "content" or not m:
+            continue
+        inp = {"senses": m.get("senses") or [], "image": m.get("image"), "remembered": m.get("remembered") or [],
+               "search": m.get("search") or ""}
+        it = {"id": wid, "kind": "word", "lemma": c.get("lemma"), "literal": m.get("literal"), "input": inp,
+              "root": c.get("root"), "k": 6, "old": [x["word"] for x in c.get("candidates") or []], **seed(wid, c.get("lemma"))}
+        it["none"] = it["none"] or not _content(m)
+        items.append(it)
+        for i, mem in enumerate(m.get("members") or []):
+            inp = {"senses": mem.get("senses") or [], "remembered": mem.get("remembered") or []}
+            mid = f"{wid}/m{i}"
+            it = {"id": mid, "kind": "member", "lemma": mem.get("stem"), "literal": m.get("literal"), "input": inp,
+                  "root": None, "k": 4, "old": None, **seed(mid, mem.get("stem"))}
+            it["none"] = it["none"] or not _content(mem)
+            items.append(it)
+    for it in items:
+        it["key"] = json.dumps([it["input"], it["root"], it["k"]], sort_keys=True, ensure_ascii=False)
+    SAMPLE.write_text(json.dumps({"run": run, "built": time.strftime("%Y-%m-%d"), "items": items},
+                                 ensure_ascii=False, indent=1), encoding="utf-8")
+    return SAMPLE
+
+
+def split_of(key: str) -> str:
+    return "dev" if int(hashlib.md5(key.encode()).hexdigest(), 16) % 2 == 0 else "test"
+
+
+def _normalise(it: dict) -> dict:
+    """A first-sample item (hand senses) in the real sample's shape."""
+    if "input" not in it:
+        it["input"] = {"senses": it["senses"], "image": it.get("image"), "remembered": it.get("remembered")}
+        it.setdefault("k", 6)
+        it.setdefault("key", it["id"])
+        it.setdefault("none", False)
+    return it
 
 
 def load(split: str) -> list[dict]:
-    items = json.loads(SAMPLE.read_text(encoding="utf-8"))["items"]
-    return [it for it in items if split == "all" or split_of(it["id"]) == split]
+    items = [_normalise(it) for it in json.loads(SAMPLE.read_text(encoding="utf-8"))["items"]]
+    return [it for it in items if split == "all" or split_of(it["key"]) == split]
 
 
 # ---------------------------------------------------------------- matching
@@ -143,57 +208,64 @@ def _rare(word: str) -> bool:
     return " " not in word and zipf_frequency(word, "en") < 3.0
 
 
-def metrics(lists: dict[str, list[str]], items: list[dict]) -> dict:
-    shown = junk = unl = hit = 0
-    rare, missing, unlabelled, junk_words = [], [], [], []
+def metrics(lists: dict[str, list[str] | None], items: list[dict]) -> dict:
+    items = [it for it in items if lists.get(it["id"]) is not None]
+    shown = junk = unl = hit = empty = 0
+    rare, missing, unlabelled, junk_words, empties = [], [], [], [], []
+    has = [it for it in items if not it.get("none") and it["acceptable"]]
     for it in items:
         ws = lists[it["id"]]
         cls = [judge(w, it) for w in ws]
         shown += len(ws)
         junk += cls.count("junk")
         unl += cls.count("unlabelled")
-        if "acceptable" in cls:
+        if it.get("none") or not it["acceptable"]:
+            pass
+        elif "acceptable" in cls:
             hit += 1
         else:
             missing.append(it["id"])
+            if not ws:
+                empty += 1
+                empties.append(it["id"])
         unlabelled += [(it["id"], w) for w, c in zip(ws, cls) if c == "unlabelled"]
         junk_words += [(it["id"], w) for w, c in zip(ws, cls) if c == "junk"]
         rare += [w for w, c in zip(ws, cls) if c in ("acceptable", "plausible") and _rare(w)]
-    n = len(items)
-    return {"words": n, "shown": shown, "mean_shown": round(shown / n, 2) if n else 0,
+    n, nh = len(items), len(has)
+    return {"words": n, "with_word": nh, "shown": shown, "mean_shown": round(shown / n, 2) if n else 0,
             "junk_rate": round(junk / shown, 3) if shown else 0.0, "junk": junk,
-            "recall": round(hit / n, 3) if n else 0.0, "recall_hits": hit,
+            "recall": round(hit / nh, 3) if nh else 0.0, "recall_hits": hit,
+            "empty_rate": round(empty / nh, 3) if nh else 0.0, "empty": empties,
             "rare_plausible_shown": len(rare), "rare_words": sorted(set(rare)),
             "unlabelled": unlabelled, "junk_words": junk_words, "no_acceptable": missing}
 
 
-def new_lists(items: list[dict], k: int) -> tuple[dict, dict, list[float]]:
+def new_lists(items: list[dict]) -> tuple[dict, dict, list[float]]:
     import english_select as S
     out, full, times = {}, {}, []
     S.select({"senses": [{"words": "warm up", "pos": "verb"}]})  # load the index once, outside the timing
     for it in items:
         t = time.time()
-        res = S.select({"senses": it["senses"], "image": it.get("image"), "remembered": it.get("remembered")},
-                       root=it.get("root"), k=k)
+        res = S.select(it["input"], root=it.get("root"), k=it.get("k", 6))
         times.append(time.time() - t)
         out[it["id"]] = [r["word"] for r in res]
         full[it["id"]] = res
     return out, full, times
 
 
-def run(split: str, k: int) -> dict:
+def run(split: str) -> dict:
     items = load(split)
     old = {it["id"]: it["old"] for it in items}
-    new, full, times = new_lists(items, k)
+    new, full, times = new_lists(items)
     tagged = sorted({r["word"] for it in items for r in full[it["id"]]
                      if r.get("register") in RARE_TAGS and judge(r["word"], it) != "junk"})
-    rep = {"split": split, "k": k, "OLD": metrics(old, items), "NEW": metrics(new, items),
+    rep = {"split": split, "sample": SAMPLE.name, "OLD": metrics(old, items), "NEW": metrics(new, items),
            "NEW_register_tagged_plausible": tagged,
            "latency_s": {"mean": round(statistics.mean(times), 2), "median": round(statistics.median(times), 2),
                          "max": round(max(times), 2)},
            "new_lists": full}
     EVAL.mkdir(parents=True, exist_ok=True)
-    (EVAL / f"report-{split}.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
+    (EVAL / f"report-{SAMPLE.stem}-{split}.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
     return rep
 
 
@@ -202,13 +274,12 @@ def pool(split: str, top: int) -> list[dict]:
     import english_select as S
     out = []
     for it in load(split):
-        rows = S.select({"senses": it["senses"], "image": it.get("image"), "remembered": it.get("remembered")},
-                        root=it.get("root"), debug=True)
+        rows = S.select(it["input"], root=it.get("root"), debug=True)
         for r in rows[:top]:
             r["id"] = it["id"]
             r["label"] = judge(r["word"], it)
             out.append(r)
-    (EVAL / f"pool-{split}.json").write_text(json.dumps(out, ensure_ascii=False, indent=0, default=str),
+    (EVAL / f"pool-{SAMPLE.stem}-{split}.json").write_text(json.dumps(out, ensure_ascii=False, indent=0, default=str),
                                               encoding="utf-8")
     return out
 
@@ -219,7 +290,7 @@ def fit(split: str, lam: float = 1.0) -> dict:
     reported on the original scale. Unlabelled, antonym, bad-register and technical rows are skipped."""
     import numpy as np
     import english_select as S
-    rows = json.loads((EVAL / f"pool-{split}.json").read_text(encoding="utf-8"))
+    rows = json.loads((EVAL / f"pool-{SAMPLE.stem}-{split}.json").read_text(encoding="utf-8"))
     keys = [k for k in S.WEIGHTS if k != "bias" and k not in S.FIXED]
     data = [r for r in rows if r["label"] != "unlabelled" and not r["_antonym"] and not (r["bad"] or r["domain"])]
     off = np.array([sum(v * float(r[k]) for k, v in S.FIXED.items()) for r in data])  # fixed terms
@@ -250,14 +321,17 @@ def fit(split: str, lam: float = 1.0) -> dict:
 
 
 def main(argv: list[str]) -> int:
+    global SAMPLE
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--sample", type=Path, help="sample file (default ch15v5_sample.json under the eval folder)")
     sub = ap.add_subparsers(dest="cmd", required=True)
+    br = sub.add_parser("build-run")
+    br.add_argument("--run", default="ch15-v5")
     b = sub.add_parser("build")
     b.add_argument("--labels", type=Path, required=True)
     b.add_argument("--run", default="ch15-v4")
     r = sub.add_parser("run")
     r.add_argument("--split", default="all", choices=["dev", "test", "all"])
-    r.add_argument("--k", type=int, default=6)
     r.add_argument("--show", action="store_true", help="print each word's NEW list")
     p = sub.add_parser("pool")
     p.add_argument("--split", default="dev", choices=["dev", "test", "all"])
@@ -265,25 +339,33 @@ def main(argv: list[str]) -> int:
     f = sub.add_parser("fit")
     f.add_argument("--split", default="dev", choices=["dev", "test", "all"])
     a = ap.parse_args(argv)
-    if a.cmd == "build":
+    if a.sample:
+        SAMPLE = a.sample if a.sample.is_absolute() else EVAL / a.sample
+    if a.cmd == "build-run":
+        print(build_run(a.run))
+    elif a.cmd == "build":
+        SAMPLE = V4_SAMPLE
         print(build(a.labels, a.run))
     elif a.cmd == "run":
-        rep = run(a.split, a.k)
+        rep = run(a.split)
         for side in ("OLD", "NEW"):
             m = rep[side]
-            print(f"{side}: words {m['words']}  shown {m['shown']} (mean {m['mean_shown']})  junk {m['junk_rate']:.1%} "
-                  f"({m['junk']})  recall {m['recall']:.1%} ({m['recall_hits']})  uncommon plausible shown "
+            print(f"{side}: items {m['words']} (with an English word {m['with_word']})  shown {m['shown']} "
+                  f"(mean {m['mean_shown']})  junk {m['junk_rate']:.1%} ({m['junk']})  recall {m['recall']:.1%} "
+                  f"({m['recall_hits']})  empty {m['empty_rate']:.1%} ({len(m['empty'])})  uncommon plausible "
                   f"{m['rare_plausible_shown']}  unlabelled {len(m['unlabelled'])}")
         print("NEW latency per word (s):", rep["latency_s"])
         print("NEW unlabelled:", rep["NEW"]["unlabelled"])
         print("NEW junk:", rep["NEW"]["junk_words"])
         print("NEW no acceptable:", rep["NEW"]["no_acceptable"])
+        print("NEW empty:", rep["NEW"]["empty"])
         print("NEW uncommon words:", rep["NEW"]["rare_words"])
         print("NEW register-tagged (archaic, literary …) plausible words:", rep["NEW_register_tagged_plausible"])
         if a.show:
             items = {it["id"]: it for it in load(a.split)}
             for wid, res in rep["new_lists"].items():
-                print(wid, items[wid]["senses"][0]["words"], "::",
+                ss = "; ".join(x.get("words", "") for x in items[wid]["input"]["senses"])
+                print(wid, ss, "::",
                       " | ".join(f"{x['word']}[{judge(x['word'], items[wid])[0]}]{x['score']}" for x in res))
     elif a.cmd == "pool":
         rows = pool(a.split, a.top)

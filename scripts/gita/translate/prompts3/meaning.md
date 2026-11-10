@@ -34,8 +34,9 @@ For every word (particles and pronouns included) write, kept apart:
 - ANALYSIS: the grammatical form that must surface in English (case force, voice, agent suffix,
   participle, mood, negation scope, quantifier), one sentence.
 - SENSES: the sense used here as 2–4 plain English words with its part of speech in English (what the
-  English rendering must be: a participle "released", a noun "release"); two entries only if the word
-  carries two senses at once here.
+  English rendering must be: a participle "released", a noun "release"), and "heads": 1–3 single
+  English words a dictionary would list for exactly that sense ("light", "radiance"; "leaf"; "moon";
+  "imperishable"; "know"); two entries only if the word carries two senses at once here.
 LITERAL and SENSES hold nothing the word does not say: not what it refers to (hṛṣīkeśa is "lord of the
 senses", not "Kṛṣṇa"), not what it implies (sthitaprajña is "one whose wisdom stands firm", not "the
 liberated sage"). The line is made from them.
@@ -72,9 +73,11 @@ Return only this JSON:
             "here": "<what the commentators say it refers to or implies here, with who>" | null,
             "image": null | "<the root image this occurrence activates, ≤5 words>",
             "senses": [{"words": "<2–4 plain English words naming the sense used here>",
-                        "pos": "noun|verb|adjective|adverb|participle|pronoun|particle"}],
+                        "pos": "noun|verb|adjective|adverb|participle|pronoun|particle",
+                        "heads": ["<1–3 dictionary headwords for exactly this sense>"]}],
             "search": "<the core meaning in ≤6 plain English words>",
             "members": null | [{"stem": "<member>", "negative": true|false,
-                                "senses": [{"words": "<2–4 plain English words>", "pos": "..."}]}],
+                                "senses": [{"words": "<2–4 plain English words>", "pos": "...",
+                                            "heads": ["<1–3 headwords>"]}]}],
             "readings": null | [{"sense": "...", "who": "<texts or commentators>"}],
             "remembered": ["<English candidate>", ...]}]}
