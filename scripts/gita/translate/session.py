@@ -329,6 +329,17 @@ def parse_answer(raw: str, stage: int) -> tuple[dict | None, list[str]]:
     return d, errs
 
 
+def parse_answer_keys(raw: str, keys: list[str]) -> tuple[dict | None, list[str]]:
+    m = re.search(r"\{.*\}", raw or "", re.S)
+    if not m:
+        return None, ["no JSON object in the answer"]
+    try:
+        d = json.loads(m.group(0))
+    except json.JSONDecodeError as e:
+        return None, [f"invalid JSON: {e}"]
+    return d, [f"missing or non-list key {k!r}" for k in keys if not isinstance(d.get(k), list)]
+
+
 def build_prompt(stage: int, loci: list[str], material: dict, rule_text: str | None = None) -> str:
     rules = rulebook_rules(STAGE_RULES[stage], rule_text)
     head = (rulebook_position(rule_text, witnesses=False) + "\n\n" if stage == 1 else "")
@@ -350,6 +361,65 @@ def commentary_changes(s5: dict, s6: dict) -> list[dict]:
             out.append({"locus": v["locus"], "before": before.get(v["locus"]), "after": v.get("line"),
                         "fault": "line changed at the commentary stage with no reading added (W2)"})
     return out
+
+
+REVIEW_CONTRACT = ('{"findings":[{"severity":"S1|S2|S3","locus":"","words":[0],"rule":"<rule id>","says":"",'
+                   '"edit":{"old":"<exact text in the line>","new":""}}],'
+                   '"scores":[{"locus":"","fidelity":1,"english":1}]}')
+
+
+def line_checks(loci: list[str], final: dict, grammar_words: dict) -> list[str]:
+    """Rulebook W3 (exact checks): every word of the verse placed once in `slotted`, the slots joined equal the
+    line, and no Sanskrit hybrid. grammar_words: {locus: [i, ...]}."""
+    errs = []
+    for v in (final or {}).get("verses", []):
+        loc = v.get("locus")
+        slots = [int(x) for x in re.findall(r"\{(\d+):", v.get("slotted") or "")]
+        want = set(grammar_words.get(loc, []))
+        missing = sorted(want - set(slots))
+        if missing:
+            errs.append(f"{loc}: words {missing} have no place in the line (L1)")
+        bare = re.sub(r"\{\d+:([^{}]*)\}", r"\1", v.get("slotted") or "")
+        if " ".join(bare.split()) != " ".join((v.get("line") or "").split()):
+            errs.append(f"{loc}: the slotted line does not equal the line")
+        if re.search(r"\b[A-Za-zāīūṛṝḷṅñṭḍṇśṣḥṃ]+-(?=[a-z])", v.get("line") or "") and re.search(r"[āīūṛṝḷṅñṭḍṇśṣḥṃ][a-z]*-[a-z]+", v.get("line") or ""):
+            errs.append(f"{loc}: a Sanskrit–English hybrid compound (R8)")
+    return errs
+
+
+def review_prompt(loci, s1, s3, final, rule_text=None) -> str:
+    rules = rulebook_rules(["J1", "J2", "J3"], rule_text)
+    full = rulebook_rules(sorted(set(sum(STAGE_RULES.values(), [])), key=lambda x: (x[0], int(x[1:]))), rule_text)
+    return (f"You are a fresh reviewer of a word-by-word translation of Bhagavad-Gītā {loci[0]}–{loci[-1]}. You have not "
+            f"seen the writer's reasons. Judge the lines against the Sanskrit and read them aloud.\n\n"
+            f"THE RULES THE LINES MUST MEET:\n{full}\n\nHOW TO JUDGE:\n{rules}\n\n"
+            f"THE SANSKRIT AS CONSTRUED:\n{json.dumps(s1, ensure_ascii=False)}\n\n"
+            f"EACH WORD'S ACTIVE SENSES:\n{json.dumps(s3, ensure_ascii=False)}\n\n"
+            f"THE LINES:\n{json.dumps(final, ensure_ascii=False)}\n\nReturn only this JSON:\n{REVIEW_CONTRACT}")
+
+
+def update_library(loci: list[str], final: dict, decisions: list[dict]) -> None:
+    """Rulebook W5: new decisions become provisional rows with their place; the lines enter the line library
+    (the chapter-so-far context of later passages)."""
+    lib_dir = ROOT / "internal/gita_pipeline/library"
+    lib_dir.mkdir(parents=True, exist_ok=True)
+    lp, ln = lib_dir / "library.json", lib_dir / "lines.json"
+    lib = json.loads(lp.read_text()) if lp.exists() else {}
+    lines = json.loads(ln.read_text()) if ln.exists() else {}
+    for d in decisions or []:
+        lem = d.get("lemma")
+        if not lem:
+            continue
+        rows = lib.setdefault(lem, [])
+        row = next((r for r in rows if r.get("rendering") == d.get("rendering")), None)
+        if row:
+            row["loci"] = sorted(set(row.get("loci", []) + loci))
+        else:
+            rows.append({**d, "status": "provisional", "loci": loci})
+    for v in (final or {}).get("verses", []):
+        lines[v["locus"]] = v.get("line")
+    lp.write_text(json.dumps(lib, ensure_ascii=False, indent=1), encoding="utf-8")
+    ln.write_text(json.dumps(lines, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def run_passage(loci: list[str], run: str, provider, call=codex_call, dry: bool = False) -> dict:
@@ -385,6 +455,31 @@ def run_passage(loci: list[str], run: str, provider, call=codex_call, dry: bool 
         ans[k] = d
     if 5 in ans and 6 in ans:
         rec["commentary_changes"] = commentary_changes(ans[5], ans[6])
+        gw = {l: [w["i"] for w in provider.g.verse_grammar(l)["words"]] for l in loci} if hasattr(provider, "g") else {}
+        final = ans[6]
+        rec["code_errors"] = line_checks(loci, final, gw)
+        # W4: a fresh reviewer (new conversation), then one revision by the writer in its own conversation
+        rp = review_prompt(loci, ans.get(1), ans.get(3), final)
+        (outdir / "review.prompt.txt").write_text(rp, encoding="utf-8")
+        raw, _, ru, rs = call(rp, None, work)
+        review, rerr = parse_answer_keys(raw, ["findings"])
+        rec["review"] = {"answer": review, "errors": rerr, "usage": ru, "seconds": rs}
+        blocking = [f for f in (review or {}).get("findings", []) if f.get("severity") in ("S1", "S2")]
+        if blocking or rec["code_errors"]:
+            fix = ("REVISION. A fresh reviewer and the code checks found these. Apply each edit you accept; answer each "
+                   "you reject with its reason. Keep everything else as it is.\n"
+                   f"CODE: {json.dumps(rec['code_errors'], ensure_ascii=False)}\nREVIEW: {json.dumps(blocking, ensure_ascii=False)}\n"
+                   'Return only JSON: {"verses":[{"locus":"","line":"","slotted":""}],"answers":[{"finding":0,"accepted":true,"why":""}]}')
+            raw, thread, fu, fs = call(fix, thread, work)
+            revised, ferr = parse_answer_keys(raw, ["verses"])
+            rec["revision"] = {"answer": revised, "errors": ferr, "usage": fu, "seconds": fs}
+            if revised and not ferr:
+                final = {"verses": [{**v, **next((r for r in revised["verses"] if r.get("locus") == v["locus"]), {})}
+                                    for v in final.get("verses", [])]}
+                rec["code_errors_after"] = line_checks(loci, final, gw)
+        rec["final"] = final
+        decisions = [d for v in (ans[5] or {}).get("verses", []) for d in v.get("decisions") or []]
+        update_library(loci, final, decisions)
     rec["thread"] = thread
     (outdir / "record.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
     return rec

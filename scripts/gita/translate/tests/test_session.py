@@ -78,23 +78,29 @@ class FakeProvider:
 def contract_answer(stage):
     key = S.CONTRACTS[stage][1][0]
     if stage == 5:
-        return json.dumps({"verses": [{"locus": "7.1", "line": "L5"}]})
+        return json.dumps({"verses": [{"locus": "7.1", "line": "L5", "slotted": "L5"}]})
     if stage == 6:
-        return json.dumps({"verses": [{"locus": "7.1", "line": "L5", "readings": []}]})
+        return json.dumps({"verses": [{"locus": "7.1", "line": "L5", "slotted": "L5", "readings": []}]})
     return json.dumps({key: []})
 
 
 def test_run_passage_resumes_one_conversation_and_orders_material(tmp_path, monkeypatch):
     monkeypatch.setattr(S, "RUNS", tmp_path)
-    seen = []
+    monkeypatch.setattr(S, "ROOT", tmp_path)
+    seen, reviews = [], []
 
     def call(prompt, thread, work):
+        if prompt.startswith("You are a fresh reviewer"):
+            reviews.append(thread)
+            return '{"findings": [], "scores": []}', "R1", {}, 0.1
         k = int(prompt.split("STAGE ")[1].split(" ")[0])
         seen.append((k, thread, "COMMENTARY-TEXT" in prompt))
         return contract_answer(k), "T1", {"input_tokens": 1, "cached_input_tokens": 0, "output_tokens": 1}, 0.1
 
     prov = FakeProvider()
     rec = S.run_passage(["7.1"], "r", prov, call=call)
+    assert reviews == [None]                    # the reviewer is a fresh conversation, not the writer's
+    assert json.loads((tmp_path / "internal/gita_pipeline/library/lines.json").read_text()) == {"7.1": "L5"}
     assert [s[0] for s in seen] == [1, 2, 3, 4, 5, 6]
     assert seen[0][1] is None and all(t == "T1" for _, t, _ in seen[1:])      # one conversation
     assert [c for _, _, c in seen] == [False] * 5 + [True]                       # commentary only at stage 6
@@ -148,3 +154,21 @@ def test_stage1_view_drops_commentary_warrants_and_bulk():
     assert [o["warrant"] for o in w["options"]] == ["admitted by the grammar", "3.2.126 lakṣaṇahetvoḥ kriyāyāḥ"]
     assert "kashika" not in json.dumps(out) and "dispositions" not in w and "sources" not in w
     assert out["split"] == ["a"]
+
+
+def test_line_checks_coverage_and_slot_equality():
+    final = {"verses": [{"locus": "7.1", "line": "Hear that.", "slotted": "{12:Hear} {11:that}."}]}
+    errs = S.line_checks(["7.1"], final, {"7.1": [11, 12, 13]})
+    assert errs == ["7.1: words [13] have no place in the line (L1)"]
+    final["verses"][0]["line"] = "Hear this."
+    assert any("does not equal" in e for e in S.line_checks(["7.1"], final, {"7.1": [11, 12]}))
+
+
+def test_library_update_keeps_precedents(tmp_path, monkeypatch):
+    monkeypatch.setattr(S, "ROOT", tmp_path)
+    S.update_library(["7.1"], {"verses": [{"locus": "7.1", "line": "x"}]},
+                     [{"lemma": "āśraya", "rendering": "stay", "kind": "translate", "why": "w"}])
+    S.update_library(["7.9"], {"verses": [{"locus": "7.9", "line": "y"}]},
+                     [{"lemma": "āśraya", "rendering": "stay", "kind": "translate", "why": "w"}])
+    lib = json.loads((tmp_path / "internal/gita_pipeline/library/library.json").read_text())
+    assert lib["āśraya"][0]["loci"] == ["7.1", "7.9"] and lib["āśraya"][0]["status"] == "provisional"
