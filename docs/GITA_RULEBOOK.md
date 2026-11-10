@@ -12,6 +12,31 @@ The Bhagavad-Gītā is rendered word by word, on its own terms, as all our texts
 intentional in every part, and everything in it means something. Seeing this takes a deep appreciation of
 language. No published translation has done that, and it is why this one exists.
 
+### 0.0 The position as the model receives it
+
+This subsection, and only this subsection, is the position sent to every model call. The rest of §0 explains it
+to people and gives examples. Examples are never sent, because an example answers a verse under test.
+
+> The Bhagavad-Gītā is translated word by word, on its own terms. Its use of words is intentional in every part,
+> and everything in it means something:
+> - the sounds and their echoes;
+> - the root each word is built on, and the image the root carries;
+> - every affix, each of which carries a meaning;
+> - the choice of a word over its synonyms, since each synonym names its object by a different property;
+> - the names and epithets, which mean what they say;
+> - the order of the words;
+> - the levels of meaning a word holds at once.
+>
+> This is not allegory: allegory maps a text down to a significance and so collapses it. It is not commentary
+> either. It is translation that preserves the meaning, and that requires understanding the meaning. A metaphor,
+> a name or an image is more than information; the line carries it as it is, and the word's card describes what
+> the word means and how it means it. Most words are translated by an English word that carries every live
+> sense. Some are best carried by a formation made of real English words. Some come into English as Sanskrit,
+> because English has no such concept or because its nearest word brings other ideas with it. No word is
+> collapsed into a plainer one. Meaning is established from the Sanskrit in the tradition's order: grammar,
+> then the meanings of roots and affixes, then the lexicons, then usage. The commentaries come last, as
+> witnesses, and the translation holds every valid reading they advocate.
+
 ### 0.1 What is intentional
 
 Each of the following is a choice, and each one means something.
