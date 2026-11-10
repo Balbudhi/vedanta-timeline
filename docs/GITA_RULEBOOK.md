@@ -6,65 +6,103 @@ requirements, Sri Aurobindo's writings on language and translation, the [standar
 and [ENGLISH_CRAFT](gita_briefs/ENGLISH_CRAFT.md). Those two documents hold the reasons and the evidence;
 this one holds the rules. Where they differ, this rulebook governs once approved. The whole draft awaits the owner's confirmation.*
 
-## 0. Position
+## 0. Position: the intentional use of words
 
 The Bhagavad-Gītā is rendered word by word, on its own terms, as all our texts are. Its use of words is
-intentional throughout:
-- the choice of each word over its synonyms;
-- the root it is built on and the affixes that shape it;
-- its sounds, its echoes and its order.
+intentional in every part, and everything in it means something. Seeing this takes a deep appreciation of
+language. No published translation has done that, and it is why this one exists.
 
-Nothing in it is idle. To collapse any of this is the error this translation exists to avoid. That does not
-mean the words cannot be translated. Most can be, by the right English word. Some are best carried by a
-formation made of real English. Some are brought into English as Sanskrit, because the concept does not
-exist in English, or because the nearest English word carries other ideas with it.
+### 0.1 What is intentional
 
-This is the owner's position. It is also the tradition's own account of language, and Sri Aurobindo's:
-- **Nirukta: every word carries meaning.** Kautsa held that the mantras are meaningless; Yāska answers
-  that they are meaningful, since their words are the words of the language (*arthavantaḥ
-  śabdasāmānyāt*, Nirukta 1, `nirukta_wikisource_13_chapters_clean.txt:146`).
-- **Nirukta: the derivation is always sought, with meaning as the guide.** Nouns come from verbs
-  (Śākaṭāyana, `:108`). The derivation is never abandoned: *arthanityaḥ parīkṣeta … na tv eva na nirbrūyāt*
-  (`:199–200`).
-- **Mīmāṃsā: the words of a sacred text are meant.** Against the view that recited words are not meant
-  (*avivakṣitavacanā mantrāḥ*), Jaimini holds that a mantra's sentence-meaning is meant like any other
-  (*aviśiṣṭas tu vākyārthaḥ*, Mīmāṃsāsūtra 1.2.40). Even praise and blame (*arthavāda*) have their purpose
-  (1.2.7) (`mimamsa/madhava_jaimini_nyaya_mala.txt:603, 688`).
-- **The grammarians: word and meaning are bound together.** For Patañjali the relation of word and meaning
-  is given, not made: *siddhe śabdārthasambandhe* (Mahābhāṣya, Paspaśā, `mahabhashya_wikisource_clean.txt:138`).
-  He also says that a single word, rightly known and rightly used, grants what one desires: *ekaḥ śabdaḥ
-  samyag jñātaḥ … suprayuktaḥ* (`:29588`).
-- **The grammarians: what fixes a word's sense.** For Bhartṛhari, word and meaning are one, and a word's
-  sense is fixed by its context. He lists the factors: association, dissociation, companionship, opposition,
-  purpose, topic, mark, another word's proximity, capacity, propriety, place, time, gender, accent
-  (Vākyapadīya 2.315–316).
-- **Poetics: suggestion is part of meaning.** A word means directly (*abhidhā*), by transfer (*lakṣaṇā*)
-  and by suggestion (*vyañjanā*). For Ānandavardhana, suggestion is the soul of poetry, and the Mahābhārata
-  as a whole intends liberation (Dhvanyāloka 4, `anandavardhana_dhvanyaloka_gretil.txt:2174`). A word is
-  taken figuratively only when its primary sense fails in context (*mukhyārthabādhe*, Kāvyaprakāśa 2,
-  `mammata_kavyaprakasa_gretil.txt:594`).
-- **Nyāya: how the meaning of a word is learned.** In order: grammar, comparison, the lexicon, a reliable
-  statement, usage, the rest of the sentence, explanation, and the proximity of a known word (the
-  *śaktigraha* verse, `annambhatta_tarka_sangraha_comm.txt:3628`). That is the classical form of our order
-  (U1).
+Each of the following is a choice, and each one means something.
+
+**The sounds.** The phonemes and their patterns; the metre; one word's echo in another. *aśeṣataḥ* and
+*avaśiṣyate* in 7.2 sound one root twice.
+
+**The root.** A noun is built on an action. "Nouns come from verbs" is the Niruktakāras' teaching (Nirukta
+1.12, with Śākaṭāyana). The root's action and its image live in every word built on it, and words of one
+root across the text form a network the text means: √yuj in *yoga*, *yukta*, *yuñjan*.
+
+**The affixes and the form.** Pāṇini introduces every affix *in a meaning*, so case, voice, mood, number,
+participle and compound type each say something.
+
+**The choice of word among synonyms.** Synonyms are not equivalents. A thing has many properties, and a
+name names it by one of them. Yāska answers the objection that anything that travels would then be called a
+horse: of the things that do the same action, some receive the name and others do not (*samānakarmaṇāṃ
+nāmadheyapratilambham ekeṣāṃ naikeṣām*, Nirukta 1.14). The poet's choice of synonym is therefore the choice
+of a property:
+- *śaśin* names the moon by the hare it bears, not by its gladdening light (*candra*);
+- *vibhāvasu* names fire by the radiance that is its wealth.
+
+**The names.** A name means. *Pāṇḍu* is "the Pale, the White". *Arjuna* is "the White, the Bright". The
+Amarakośa lists both among its words for white (1.5.342–343: *… dhavalo 'rjunaḥ | hariṇaḥ pāṇḍuraḥ
+pāṇḍur…*). *Dhṛtarāṣṭra* is "he by whom the kingdom is held"; *Saṃjaya* is "the wholly victorious";
+*Kuru* is from √kṛ, "the doers". The text sets the Pale One's sons against the sons of the one who holds the
+kingdom.
+
+**The epithets and the order.** Which epithet a speaker uses at a given moment (kaunteya, pārtha, mahābāho,
+paraṃtapa, bhārata) is a choice for that moment; commentators explain it, verse by verse. The order of the
+words is a choice too.
+
+**The levels of meaning.** One word can carry the plain sense, an inner (*adhyātma*) sense and a cosmic
+sense at once. The tradition reads the text this way:
+- Madhva says the Bhārata's meaning is threefold (*bhāratārthas tridhā proktaḥ*, Mahābhāratatātparyanirṇaya
+  2.129–131).
+- Abhinavagupta, on Gītā 1.1, reports the reading that the Kurus are the instruments (*kurūṇāṃ karaṇānām*)
+  and that their field is the body. The meeting armies are the inner pairs: attachment and dispassion,
+  anger and forbearance. Dhṛtarāṣṭra's people are intentions made of ignorance, the Pāṇḍavas are made of
+  knowledge, and *pāṇḍuḥ śuddhaḥ*, Pāṇḍu is the pure.
+- The Kaṭha Upaniṣad gives the chariot as the body, with the self as its rider (*ātmānaṃ rathinaṃ viddhi
+  śarīraṃ ratham eva tu*, 1.3.3).
+- Ānandavardhana reads the whole Mahābhārata as intending liberation (Dhvanyāloka 4).
+
+### 0.2 Why this is the tradition's own view
+
+- **Every word carries meaning (Yāska).** Kautsa held that the mantras are meaningless. Yāska answers that
+  they are meaningful, since their words are the words of the language (*arthavantaḥ śabdasāmānyāt*). The
+  derivation is always sought, with meaning as the guide (*arthanityaḥ parīkṣeta … na tv eva na nirbrūyāt*).
+- **The words of a sacred text are meant (Jaimini).** Against the view that recited words are not meant,
+  Jaimini holds that a mantra's sentence-meaning is meant like any other (*aviśiṣṭas tu vākyārthaḥ*,
+  Mīmāṃsāsūtra 1.2.40). Even praise and blame have their purpose (1.2.7).
+- **Word and meaning are bound (Patañjali).** Their relation is given, not made (*siddhe
+  śabdārthasambandhe*). One word rightly known and rightly used grants what one desires (*ekaḥ śabdaḥ
+  samyag jñātaḥ … suprayuktaḥ*).
+- **Context fixes the sense (Bhartṛhari).** Word and meaning are one, and a word's sense is fixed by its
+  context: association, opposition, topic, a neighbouring word, place, time, gender, accent (Vākyapadīya
+  2.315–316).
+- **Suggestion is meaning (Ānandavardhana and Mammaṭa).** A word means directly, by transfer and by
+  suggestion, and suggestion is the soul of poetry. A word is taken figuratively only when its primary sense
+  fails (*mukhyārthabādhe*, Kāvyaprakāśa 2).
+- **How a word's meaning is learned (Nyāya).** In this order: grammar, the lexicon, usage, context, and
+  explanation last. That is our order (U1).
 - **Sri Aurobindo.**
   - The highest speech carries "infinitely more than the mere surface sense".
-  - The root's image is evidence about the Sanskrit.
-  - Double meanings are kept.
-  - Figures cannot be suppressed in translation.
-  - A system term is kept when the English words "are not real equivalents".
-  - Coinage is right when "properly formed and not ugly or unintelligible".
+  - The old word keeps a living image: "the Sanscrit word for wolf means radically 'tearing'".
+  - Double meanings are kept, and figures cannot be suppressed.
+  - A system term is kept when English words "are not real equivalents".
+  - A coinage is right when "properly formed and not ugly or unintelligible".
 
-**What follows for the work:**
-1. **A word is understood whole, not looked up.** Its definition in a kośa is one witness. Understanding the
-   word means knowing its form (root, affixes, sound), its senses across the lexicon, its usage in the Gītā
-   and the epic, and how each tradition understands it: the grammarians, Yāska, the darśanas, the
-   commentators. That understanding is written once, in the word's study in the library, and reused (U10).
-2. **Every sense the context activates is kept** (U6), while a primary sense is never replaced by a
-   figurative one unless the primary sense fails (U2).
-3. **Suggestion is carried by the choice of word, not by explaining it.** The English word must suggest as
-   the Sanskrit does; the line never spells the suggestion out (R7).
-4. **Sounds, echoes and order are part of what is meant** (R9, L5).
+### 0.3 What follows for the work
+
+1. **Understand before rendering.** A word is understood whole: its sound, root, affixes, the property it
+   names, its senses in the lexicon, its usage, and how each tradition reads it. A definition is one
+   witness, not the understanding. The understanding is written once, as the word's study (U10), and
+   travels with the word.
+2. **Carry in the line every meaning that is live in the place.** A name says what it names by: "the sons
+   of the Pale One", "the hare-bearing moon". An epithet says what it calls the hearer (R11). A root the
+   text repeats is repeated in English. A level of meaning the text holds at once is held by a word that
+   holds it, not by an explanation (R7).
+3. **Translate most words; never collapse one.**
+   - Most words are translated, when an English word carries every live sense.
+   - Some are formed from real English.
+   - Some come into English as Sanskrit, because English has no such concept, or because its nearest word
+     carries other ideas.
+4. **What the line cannot hold, the card holds.** That covers the full derivation, every level of meaning,
+   and every reading with its witnesses. The cards, pop-ups and write-ups of every Sanskrit term are part of
+   the translation, and they are held to the same standard (§6).
+5. **Every reading must be grounded.** It needs a source: the language itself (derivation, kośa, usage) or a
+   named reader in the tradition. Nothing is generated from free association. The tradition already reads
+   the text this deeply, and our work is to find and carry what it finds.
 
 ## 1. Understanding the Sanskrit (rules U)
 
@@ -184,6 +222,17 @@ This is the owner's position. It is also the tradition's own account of language
 
   Supply a function word only where English needs it, and never a content word.
 
+- **R11. Names and epithets.** Every proper name and epithet is rendered by what it says, as part of the
+  line:
+  - "Dhṛtarāṣṭra" is "he who holds the kingdom", or the name together with that meaning, where the line
+    allows;
+  - "the sons of Pāṇḍu" are "the sons of the Pale One";
+  - a vocative carries its meaning: "O son of Kuntī", "O mighty-armed", "O scorcher of foes".
+
+  The name itself is printed with its meaning where the reader needs it to follow the story. The choice
+  between the two forms is a library row per name, decided by the owner. The card gives the derivation, the
+  kośa entry and the readings.
+
 ## 3. Writing the line (rules L)
 
 - **L1.** The line is lossless: every word of the verse has its place, and everything in the line comes from
@@ -247,3 +296,23 @@ is kept.
 - **J3.** A line is accepted with no S1 and no S2 left open, or with each remaining one sent to the owner with
   both sides.
 - **J4.** In an experiment, versions are compared blind, by two independent judges.
+
+## 6. The word's study and its card: pop-ups and write-ups (rules C)
+
+- **C1.** Every Sanskrit word in the Gītā has a card, and every Sanskrit term used or relevant in it has a
+  glossary entry, the pop-up the reader opens. Both are part of the translation.
+- **C2.** A card or entry gives, in this order:
+  - what the word says, in plain English;
+  - its form: root and affixes, with what each means;
+  - the property it names, and its traditional derivation (*nirvacana*), with its source;
+  - its senses in the lexicon;
+  - its use in the Gītā and the epic;
+  - its levels of meaning, each with the reader who holds it: grammarian, Yāska, commentator, darśana;
+  - why our English is what it is.
+- **C3.** Every statement has a source. Readings are attributed, never asserted as ours, and never
+  generated.
+- **C4.** Every existing glossary entry that concerns a Gītā term is rewritten to this standard. That
+  includes the tradition's own derivation where the entry now gives only Indo-European etymology (*agni*:
+  Yāska's *agraṇīḥ*). The missing entries are written.
+- **C5.** The card never restates the line, and the line never depends on the card. The card shows the
+  reader the depth the line was made from.
