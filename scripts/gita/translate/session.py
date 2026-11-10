@@ -202,9 +202,7 @@ class RecordProvider:
         return {"options": opts, "refused": refused, "root_echoes": echoes}
 
     def stage6(self, loci):
-        lemmas = {st for l in loci for w in self.g.verse_grammar(l)["words"] for st, _ in readings(w) if st}
-        return {"witnesses": {l: self.cm.verse_witnesses(l) for l in loci},
-                "sri_aurobindo": aurobindo_readings(lemmas)}
+        return {"witnesses": {l: self.cm.verse_witnesses(l) for l in loci}}
 
 
 WITNESS = re.compile(r"(?i)commentat|gita/gita|gloss|śaṅkara|rāmānuja|madhva|madhusūdan|madhusudan|śrīdhara|sridhara|"
