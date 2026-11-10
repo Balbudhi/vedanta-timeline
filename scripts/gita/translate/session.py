@@ -61,8 +61,7 @@ CONTRACTS = {
     2: ('{"words":[{"locus":"","i":0,"from_parts":"<what the word says, built from root and affixes>",'
         '"image":null}]}', ["words"]),
     3: ('{"words":[{"locus":"","i":0,"admitted":[{"sense":"","source":""}],"active":[{"sense":"","source":""}],'
-        '"english_can_carry_all":true,"study":"<what the word is, in plain words>","needs_usage":false,'
-        '"senses_for_english":[{"words":"<2-6 plain English words>","pos":"noun|verb|adjective|adverb|participle","heads":[""],"known":[""]}]}]}',
+        '"english_can_carry_all":true,"study":"<what the word is, in plain words>","needs_usage":false}]}',
         ["words"]),
     4: ('{"words":[{"locus":"","i":0,"settled":[""],"usage_basis":""}]}', ["words"]),
     5: ('{"verses":[{"locus":"","line":"<one line>","slotted":"<{0:english} {1:english} ...>",'
@@ -88,30 +87,27 @@ def rulebook_rules(ids: list[str], text: str | None = None) -> str:
     if missing:
         raise KeyError(f"rulebook has no rule {missing}")
     order = list(rules)
-    return "\n".join(rules[i] for i in sorted(ids, key=order.index))
+    return strip_examples("\n".join(rules[i] for i in sorted(ids, key=order.index)))
+
+
+def strip_examples(text: str) -> str:
+    """Remove every «…» span: examples for people, drawn from verses under test, never sent to a model."""
+    return re.sub(r"[ \t]*«[^»]*»", "", text, flags=re.S)
 
 
 WORD_READING = re.compile(r"Aditi|ādity|Abhinav")   # a reading of a particular word: stage 6, not the position
 
 
 def rulebook_position(text: str | None = None, witnesses: bool = True) -> str:
-    """Rulebook §0. With witnesses=False (stages 1-5), the bullets that report a commentator's reading are
-    left out, with any lines that continue them, so no commentary reaches the model before stage 6 (U1)."""
+    """Rulebook §0.0, the position as the model receives it: the quoted block only, with no examples, so no
+    verse under test is answered and no commentator is named. The same text at every stage (`witnesses` is
+    kept for callers; §0.0 holds no witness either way)."""
     text = text if text is not None else RULEBOOK.read_text(encoding="utf-8")
-    a = text.index("## 0.")
-    b = text.index("## 1.")
-    sec = text[a:b].strip()
-    if witnesses:
-        return sec
-    out, skip = [], False
-    for line in sec.split("\n"):
-        if line.lstrip().startswith("- "):
-            skip = bool(WITNESS.search(line) or WORD_READING.search(line))
-        elif not line.startswith(" "):
-            skip = False
-        if not skip and not WITNESS.search(line) and not WORD_READING.search(line):
-            out.append(line)
-    return "\n".join(out)
+    a = text.index("### 0.0")
+    b = text.index("### 0.1", a)
+    quoted = [l[1:].lstrip() if l.startswith(">") else None for l in text[a:b].split("\n")]
+    body = "\n".join(l for l in quoted if l is not None).strip()
+    return "POSITION (the rulebook's §0.0):\n" + strip_examples(body)
 
 
 # ------------------------------------------------------------------ records
@@ -120,8 +116,7 @@ class RecordProvider:
     records for one stage; none of stages 1-5 may return commentary text."""
 
     def __init__(self):
-        self.g, self.lx, self.us, self.cm, self.en = (load_source(n) for n in
-                                                      ("grammar", "lexical", "usage", "commentary", "english"))
+        self.g, self.lx, self.us, self.cm = (load_source(n) for n in ("grammar", "lexical", "usage", "commentary"))
         self.library = Library()
 
     def stage1(self, loci):
@@ -142,16 +137,31 @@ class RecordProvider:
         return {"words": out}
 
     def stage3(self, loci, s1):
-        out, seen = [], set()
+        """The lexical record of every content word and compound member, in the shape stage3_record gives.
+        Pronouns and particles (closed classes) are named, not looked up: their dictionary entries are long
+        lists of every use the particle has anywhere, which the writer already knows and which bury the words
+        that matter. A word with an owner row is still looked up: the row fixes its English, not its meaning."""
+        out, closed, seen = [], [], set()
         for l in loci:
             for w in self.g.verse_grammar(l)["words"]:
+                kept = []
                 for st, _ in readings(w):
-                    if st and st not in seen and not self.library.has(st):
-                        seen.add(st)
-                        mem = compound_members(self.lx, w, st)
-                        out.append({"locus": l, "i": w["i"], "lemma": st, "members": mem,
-                                    "record": self.lx.lexical_record(st, members=mem or None)})
-        return {"words": out}
+                    # a fork option that is the same stem cut short (āsaktamana beside āsaktamanas) is not a word
+                    if not st or st in seen or any(k.startswith(st) and len(k) - len(st) <= 2 for k in kept):
+                        continue
+                    kept.append(st)
+                    seen.add(st)
+                    if st in CLOSED_CLASS:
+                        closed.append({"locus": l, "i": w["i"], "lemma": st})
+                        continue
+                    mem = compound_members(self.lx, w, st)
+                    rec = stage3_record(self.lx.lexical_record(st, members=mem or None))
+                    if rec.get("no_entry") and st.endswith("tas") and len(st) > 5:   # -tas adverb (5.4.44): its base
+                        base = stage3_record(self.lx.lexical_record(st[:-3]))
+                        if not base.get("no_entry"):
+                            rec = {"lemma": st, "formed_with_tas_from": base}
+                    out.append({"locus": l, "i": w["i"], "lemma": st, "members": mem, "record": rec})
+        return {"words": out, "closed_class_not_looked_up": closed}
 
     def stage4(self, loci, s3):
         want = {(x["locus"], x["i"]) for x in (s3 or {}).get("words", []) if x.get("needs_usage")}
@@ -165,41 +175,25 @@ class RecordProvider:
         return {"words": out, "parallels": {l: self.us.gita_parallels(l) for l in loci}}
 
     def stage5(self, loci, s3):
-        """English options for every sense stage 3 asked English for (english.options contract: locus C.V#i,
-        lemma, description, senses with an open-class pos), and the verse's root echoes. A request the
-        English layer rejects is recorded with its reason, never dropped silently."""
-        words = {(l, w["i"]): w for l in loci for w in self.g.verse_grammar(l)["words"]}
-        opts, refused = [], []
-        for x in (s3 or {}).get("words", []):
-            w = words.get((x.get("locus"), x.get("i")))
-            if not w:
-                continue
-            st, root = (readings(w) or [(None, None)])[0]
-            lemma = st or (root or {}).get("dhatu") or w.get("pada") or w.get("form")
-            for sn in x.get("senses_for_english") or []:
-                pos = open_pos(sn.get("pos"))
-                if pos is None:
-                    refused.append({"locus": x["locus"], "i": x["i"], "why": f"closed class ({sn.get('pos')}): no English word to find"})
-                    continue
-                req = {"locus": f"{x['locus']}#{x['i']}", "lemma": lemma, "form": w.get("pada") or w.get("form"),
-                       "description": sn.get("words") or "", "senses": [{"words": sn.get("words") or "", "pos": pos}],
-                       "remembered": [r for r in (sn.get("known") or []) if r][:8]}
-                if root and plain_root(root):
-                    req["root"] = plain_root(root)
-                try:
-                    opts.append({"locus": x["locus"], "i": x["i"], "options": self.en.options(req)})
-                except ValueError as e:
-                    refused.append({"locus": x["locus"], "i": x["i"], "request": req, "why": str(e)})
-        echoes = {}
+        """What the writer needs beyond its own commitments: the verse text; the decisions that bind it (owner
+        rows, seeds and the library's precedents) for every word and every compound member; and the words of
+        each verse built on the same root (an echo the line should carry where English allows, R6). The
+        English is the writer's own choice: no candidate list is sent."""
+        words, lemmas, echoes = [], set(), {}
         for l in loci:
-            vw = [{"i": w["i"], "form": w.get("pada") or w.get("form"), "roots": [plain_root(r) for _, r in readings(w) if r and plain_root(r)]}
-                  for w in self.g.verse_grammar(l)["words"]]
-            vw = [x for x in vw if x["roots"] and x["form"]]
-            try:
-                echoes[l] = self.en.root_echoes(vw) if vw else []
-            except ValueError as e:
-                echoes[l] = {"error": str(e)}
-        return {"options": opts, "refused": refused, "root_echoes": echoes}
+            by_root = {}
+            for w in self.g.verse_grammar(l)["words"]:
+                for st, root in readings(w):
+                    if st:
+                        lemmas.add(st)
+                        lemmas.update(compound_members(self.lx, w, st))
+                    r = plain_root(root) if root else None
+                    if r:
+                        by_root.setdefault(r, []).append({"i": w["i"], "form": w.get("pada") or w.get("form")})
+            echoes[l] = [{"root": r, "words": ws} for r, ws in by_root.items()
+                         if len({x["i"] for x in ws}) > 1]
+        return {"verses": {l: verse_text(l) for l in loci}, "binding_decisions": self.library.rows(lemmas),
+                "root_echoes": echoes}
 
     def stage6(self, loci):
         return {"witnesses": {l: self.cm.verse_witnesses(l) for l in loci}}
@@ -251,15 +245,6 @@ def stage1_view(v: dict) -> dict:
     return {"locus": v["locus"], "text": v.get("text"), "split": [w.get("pada") for w in v["words"]], "words": words}
 
 
-def open_pos(pos: str | None) -> str | None:
-    """The model's part-of-speech wording mapped to english.options' open classes; None for a closed class."""
-    t = (pos or "").lower()
-    for keys, cls in ((("particip",), "participle"), (("adverb",), "adverb"),
-                      (("adjectiv", "possessive", "attributive", "gerundive"), "adjective"), (("verb",), "verb"),
-                      (("noun", "vocative", "name", "substantive", "compound"), "noun")):
-        if any(k in t for k in keys):
-            return cls
-    return None
 
 
 def plain_root(r: dict) -> str | None:
@@ -272,12 +257,52 @@ def plain_root(r: dict) -> str | None:
     return x or None
 
 
+# Closed classes, by the grammar's own lists: the sarvādi pronouns (Aṣṭādhyāyī 1.1.27 with the gaṇapāṭha) and
+# the cādi particles (1.4.57) that occur in the Gītā. Their meaning comes from the grammar, not a lexicon.
+CLOSED_CLASS = frozenset("""
+asmad yuṣmad tad yad etad idam adas kim bhavat sarva viśva ubha ubhaya anya anyatara itara katara katama
+eka dvi tva sva para pūrva apara avara dakṣiṇa uttara adhara nema sama sima
+ca vā ha aha eva evam nūnam śaśvat yugapat bhūyas sūpat kūpat kuvit net cet caṇ kaccit yatra kutra
+naha hanta mākim nakim māṅ mā na nañ yāvat tāvat tvai dvai nvai rai śrauṣaṭ vauṣaṭ svāhā svadhā vaṣaṭ
+tum tathā khalu kila atho atha suṣṭhu sma a iti hi tu api cid cit cana u uta vai nu kim ādi yathā iha
+""".split())
+UPASARGA = frozenset("pra parā apa sam anu ava nis nir dus dur vi ā ni adhi api ati su ud abhi prati pari upa "
+                     "a an sa saha".split())
+
+
 def compound_members(lx, w: dict, stem: str) -> list[str]:
-    """The members of a compound word: the grammar record's members, else the lexical layer's split; members of
-    one or two letters (sa-, vi-, a-) are prefixes or particles whose records are noise, and are left out."""
+    """The members of a compound word that carry meaning of their own: the grammar record's members, else the
+    lexical layer's split, without prefixes (sam-, vi-, sa-, a-) and pronoun forms (mat-, tvat-), which the
+    grammar already explains and whose dictionary records are noise."""
     a = w.get("analysis") if isinstance(w.get("analysis"), dict) else {}
-    mem = list(a.get("members") or []) or list(lx.split_compound(stem) or [])
-    return [m for m in mem if len(m) > 2 and m != stem]
+    mem = list(a.get("members") or w.get("members") or [])
+    if not mem and a.get("kind") not in ("krdanta", "tinanta", "avyaya"):   # a kṛt form or particle is not a compound
+        mem = list(lx.split_compound(stem) or [])
+    pron = CLOSED_CLASS | {"mat", "mad", "tvat", "tvad", "asmat", "yuṣmat"}
+    return [m for m in mem if len(m) > 2 and m != stem and m not in UPASARGA and m not in pron]
+
+
+STAGE3_KEEP = ("lemma", "devanagari", "derivations", "senses", "naming", "members")
+
+
+def stage3_record(rec: dict) -> dict:
+    """A lexical record as stage 3 reads it: derivations, senses, naming passages and members' records, with
+    nothing empty and no bookkeeping (schema, exclusions, reasons a field is empty, guessed roots; the roots
+    come from the grammar at stage 2). A record with no entry says so in one line."""
+    out = {}
+    for k in STAGE3_KEEP:
+        v = rec.get(k)
+        if isinstance(v, dict) and k == "senses":
+            v = {src: xs for src, xs in v.items() if xs}
+        if k == "members" and isinstance(v, (list, dict)):
+            items = v.items() if isinstance(v, dict) else enumerate(v)
+            v = {(m.get("lemma") if isinstance(m, dict) else k2): stage3_record(m) if isinstance(m, dict) else m
+                 for k2, m in items}
+        if v:
+            out[k] = v
+    if not (out.get("senses") or out.get("derivations")):
+        out["no_entry"] = True
+    return out
 
 
 def readings(w: dict) -> list[tuple[str | None, dict | None]]:
@@ -324,13 +349,6 @@ def cached_usage(us, lemma: str) -> dict:
 AUROBINDO = ROOT / "internal/gita_pipeline/sources/aurobindo/term_index.json"
 
 
-def aurobindo_readings(lemmas) -> dict:
-    """Sri Aurobindo's readings of these terms (survey/aurobindo term index: work, file:line locus, quote of at most
-    40 words, reading): an attributed witness, shown with the commentaries at stage 6 and in the word studies."""
-    if not AUROBINDO.exists():
-        return {}
-    idx = json.loads(AUROBINDO.read_text(encoding="utf-8"))
-    return {l: idx[l] for l in lemmas if l in idx}
 
 
 class Library:
@@ -348,6 +366,11 @@ class Library:
 
     def rows(self, lemmas) -> dict:
         return {l: (self._rows(l) or []) + (self.provisional.get(l) or []) for l in lemmas if l and self.has(l)}
+
+
+def verse_text(locus: str) -> str:
+    import compile as C
+    return C.verse_packet(locus)["iast"]
 
 
 def chapter_context(loci: list[str]) -> dict:
