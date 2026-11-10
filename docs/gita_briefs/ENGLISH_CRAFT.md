@@ -1,5 +1,8 @@
 # English craft: exact and beautiful English for the word-by-word Gītā
 
+*Note (2026-11-10): for the Gītā, the operative rules are [the rulebook](../GITA_RULEBOOK.md), distilled from this procedure, the standard and the owner's requirements; this document keeps Sri Aurobindo's criteria with their sources and the calibration. Where they differ, the rulebook governs.*
+
+
 Status (amended 2026-11-09, 2026-11-10): the current English procedure of the Gītā translation. It
 is governed by [`../SANSKRIT_TRANSLATION_STANDARD.md`](../SANSKRIT_TRANSLATION_STANDARD.md);
 where the two differ, the standard governs. In the pipeline of the plan (§3 of

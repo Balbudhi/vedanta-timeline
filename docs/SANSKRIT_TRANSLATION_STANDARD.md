@@ -1,5 +1,8 @@
 # Sanskrit translation standard
 
+*Note (2026-11-10): for the Gītā, the operative rules are [the rulebook](GITA_RULEBOOK.md) (`docs/GITA_RULEBOOK.md`), distilled from this document and the owner's requirements; this document keeps the reasons and the evidence. Where they differ, the rulebook governs.*
+
+
 How Sanskrit is translated and presented on this site. This is the **norm going
 forward** for every Sanskrit text we render — mūla (root text) *and* commentary.
 

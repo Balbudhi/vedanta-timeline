@@ -255,21 +255,24 @@ What is dropped:
 
 ## 9. Roadmap
 
-| # | Step | Done when |
+The owner confirmed the goals and the method on 2026-11-10. The work runs in waves; a wave starts when the
+one before it has passed its tests.
+
+| Wave | Work | Done when |
 |---|---|---|
-| 1 | The owner reviews the spec and the 7.1–7.2 walkthrough (`internal/gita_pipeline/walkthrough/7.1-7.2.md`, private) | The owner agrees, or says what changes |
-| 2 | Step 1 (narrow) as a pure function, with rules N1–N9 | Over the accepted ch12 and ch15 parses no rule drops a chosen analysis; questions per verse are counted |
-| 3 | Step 2a evidence filters E1–E5 | The 7.1–7.2 junk (root homonyms, other headwords' entries) is gone; no source with a real entry is lost |
-| 4 | The library: owner rows, seed rows and the published chapters' slot English as precedents; term-table patterns anchored | Every 7.1–7.2 word with a precedent gets its row |
-| 5 | Steps 2–6 on chapter 7, passage by passage, read with the owner as we go | The owner reads the lines |
-| 6 | Steps 7–8 on chapter 7 | Chapter 7 is consistent and continuous; differences report |
-| 7 | The remaining chapters, in order | 700 verses; the owner's reading, chapter by chapter |
-| 8 | Audio for all chapters | Every verse timed; manifests `verified` |
+| 1 (running) | The source layer, built in parallel: grammar (B1), commentaries (B2), lexical texts and roots (B3), usage (B4), English options (B5), each a module in `scripts/gita/sources/` with its records for the whole Gītā | Each meets the test in the spec's §5 |
+| 1 (running) | The staged session (B7) | Runs a passage through the six stages and keeps every commitment |
+| 2 | Reading lists per verse (B6); the word study for every Gītā lemma and name (rulebook U10), with name-meanings and grounded inner readings attributed to their sources | Every lemma of chapter 7 and chapter 1 has a study |
+| 2 | The glossary: every entry concerning a Gītā term rewritten to rulebook §6, and the missing entries written | Gītā terms all covered; each statement sourced |
+| 3 | Experiment: the staged session against the text-only run, on 7.1–7.12 and then 1.1–1.20 (where the names matter most), with blind judges and the commentary-influence measure | The owner reads the lines |
+| 4 | Chapter 7, then the book, chapters in order | The owner's reading, chapter by chapter |
+| 5 | Publication and audio | Every chapter live, recitation verified |
 
 ## 10. Map
 
 | Document | Role |
 |---|---|
+| [`GITA_RULEBOOK.md`](GITA_RULEBOOK.md) | The position and the rules: understanding, rendering, the line, the workflow, judging, cards; given to the model verbatim |
 | [`GITA_PIPELINE_SPEC.md`](GITA_PIPELINE_SPEC.md) | The engineering specification of the pipeline |
 | [`SANSKRIT_TRANSLATION_STANDARD.md`](SANSKRIT_TRANSLATION_STANDARD.md) | The rules: reader, schema, grammar, meaning layer, forks, line rules, preserve or translate, other translations |
 | [`gita_briefs/ENGLISH_CRAFT.md`](gita_briefs/ENGLISH_CRAFT.md) | Sri Aurobindo's criteria and the word-choice procedure |
