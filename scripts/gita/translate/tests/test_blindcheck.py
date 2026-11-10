@@ -81,9 +81,9 @@ class Secondaries(unittest.TestCase):
         self.assertEqual(got[-1]["who"], "Sri Aurobindo (compiled by A. Roy, 1938)")
         self.assertEqual(got[-1]["text"], "It is an eternal portion of Me.")
 
-    def test_more_than_six_are_cut(self):
+    def test_more_than_the_cap_are_cut(self):
         v = {"15.7": [{"author": f"T{k}", "text": "t"} for k in range(8)]}
-        self.assertEqual(len(B.secondaries("15.7", store(self.tmp, verses=v))), 6)
+        self.assertEqual(len(B.secondaries("15.7", store(self.tmp, verses=v))), B.MAX_SECONDARIES)
 
     def test_chapter_13_has_no_roy_split(self):
         """Roy numbers the vulgate's 35 verses of chapter 13; BORI has 34."""

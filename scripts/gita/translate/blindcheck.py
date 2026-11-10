@@ -58,7 +58,7 @@ sys.path.insert(0, str(HERE))
 import pipeline as P  # noqa: E402
 
 SECONDARIES = P.ROOT / "internal/gita_pipeline/secondaries"
-MAX_SECONDARIES = 6
+MAX_SECONDARIES = 7
 KINDS = ("mistranslation", "missed_construal", "better_word", "defended")
 VERDICTS = ("ours stands", "revise ours", "add fork")
 ERRORS = ("adds", "drops", "grammar", "choice")
