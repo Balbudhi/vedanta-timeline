@@ -274,6 +274,7 @@ one before it has passed its tests.
 |---|---|
 | [`GITA_RULEBOOK.md`](GITA_RULEBOOK.md) | The position and the rules: understanding, rendering, the line, the workflow, judging, cards; given to the model verbatim |
 | [`GITA_PIPELINE_SPEC.md`](GITA_PIPELINE_SPEC.md) | The engineering specification of the pipeline |
+| [`GITA_SITE_DESIGN.md`](GITA_SITE_DESIGN.md) | The design of the new Gītā website: chapter bar, article, audio-synced scroller with lock, word cards, glossary pop-ups; build order and open questions |
 | [`SANSKRIT_TRANSLATION_STANDARD.md`](SANSKRIT_TRANSLATION_STANDARD.md) | The rules: reader, schema, grammar, meaning layer, forks, line rules, preserve or translate, other translations |
 | [`gita_briefs/ENGLISH_CRAFT.md`](gita_briefs/ENGLISH_CRAFT.md) | Sri Aurobindo's criteria and the word-choice procedure |
 | [`AUDIO_ALIGNMENT_STANDARD.md`](AUDIO_ALIGNMENT_STANDARD.md) | Audio timing |
