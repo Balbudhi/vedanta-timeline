@@ -133,23 +133,134 @@ class Card(unittest.TestCase):
         self.assertTrue(any("Vaijayantī" in x for x in S.audit(e, c)))
 
 
+HAVE_LIBRARY = E.M.INDEX_DB.exists() and (E.L.KOSHA_DIR / "vcp.json").exists()
+GO = {"stem": "go", "root": None, "upasargas": [], "verbal": False}
+
+
+@unittest.skipUnless(HAVE_LIBRARY, "kit index or Cologne SKD/VCP not present")
+class Senses(unittest.TestCase):
+    """Short lemmas and polysemy (plan §7.1 T3). Expected readings are taken from the source texts:
+    VCP गो numbers 22 senses, the 14th 'भुवि स्त्री'; SKD गौः [गो] (स्त्री) lists 'भूः' and 'माता';
+    Nirukta 4.1 'गौरिति पृथिव्या नामधेयम्'; Nighaṇṭu 1.1 opens the earth names with 'गौः';
+    Amara 3.3.376 is go's nānārtha verse ('… दिङ्नेत्रघृणिभूजले … गौर्')."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.m3, cls.st = S.lexical(GO)
+        cls.card = {"M3_lexical_texts": cls.m3, "sources": {s: "x" for s in S.SOURCES} | cls.st}
+
+    def test_citation_forms(self):
+        self.assertEqual(E.nominatives("go"), ["gOH"])
+        self.assertEqual(E.citation_forms("go", "kosha"), ["gOH", "gAvaH"])
+        self.assertEqual(set(E.citation_forms("go", "nirukta")), {"gOH", "gAvaH", "gAm", "gavAm", "gOriti"})
+        self.assertIn("vAk", E.nominatives("vāc"))
+        self.assertIn("AtmA", E.nominatives("ātman"))
+        self.assertIn("candramAH", E.nominatives("candramas"))
+
+    def test_short_lemma_gets_its_kosha_entries(self):
+        """go (key 'go' alone found no Amarakośa, Nighaṇṭu or SKD entry) is found through gauḥ / gaur."""
+        amara = [h[2]["label"] for h in E._exact_hits("go", "kosha", "amarakosha")]
+        self.assertTrue(any(l.startswith("Amara 3.3.376") for l in amara), amara)
+        nigh = [h[2]["label"] for h in E._exact_hits("go", "nirukta", "nighantu")]
+        self.assertTrue({"Nighaṇṭu 1.1", "Nighaṇṭu 1.5", "Nighaṇṭu 2.11"} <= set(nigh), nigh)  # gauḥ, gāvaḥ, gavām
+        self.assertIn("गौः", E.headwords(GO))
+        self.assertIn("आत्मा", E.headwords({"stem": "ātman"}))                                   # SKD आत्मा, [न्]
+        self.assertTrue(self.st["Amarakośa"].startswith("shown"))
+        self.assertTrue(self.st["Śabdakalpadruma"].startswith("shown 4"))                      # four गौः records
+
+    def test_short_key_is_whole_token_only(self):
+        """A 2-letter key never matches inside a longer token (dhī is not in dīrgha)."""
+        for h in E._exact_hits("dhī", "kosha"):
+            self.assertIn(h[3], {E.M.fold(t) for t in h[2]["slp"].split()})
+
+    def test_gam_has_the_earth_sense_from_several_texts(self):
+        """15.13 gām: the earth sense reaches the card from at least two texts."""
+        m3 = self.m3
+        nir = {x["where"]: x["text"] for x in m3["nirukta_nighantu"]}
+        dic = {x["where"]: x["text"] for x in m3["dictionaries"]}
+        amara = [x for x in m3["koshas"] if x["work"] == "Amarakośa"]
+        earth = {"Nirukta": "gauriti pṛthivyā nāmadheyam" in nir.get("Nirukta 4.1", ""),
+                 "Nighaṇṭu": nir.get("Nighaṇṭu 1.1", "").startswith("gauḥ"),
+                 "Amarakośa": any("bhūjale" in x["text"] for x in amara),
+                 "Vācaspatya": "14 bhuvi" in dic.get("vcp#17984", ""),
+                 "Śabdakalpadruma": "bhūḥ" in dic.get("skd#11493", "")}
+        self.assertGreaterEqual(sum(earth.values()), 2, earth)
+        self.assertEqual(S.sense_errors(GO, self.card), [])
+
+    def test_vcp_sense_list_extracted_not_cut(self):
+        raw = next(e for e in E.L.kosha_lookup("गो", ["vcp"]) if e["headword"] == "गो")["text"]
+        self.assertNotIn("14 bhuvi", E.kosha_text(raw, 640))                  # the old card: first 640 characters
+        t = E.kosha_senses(raw, "vcp", 1500)
+        self.assertEqual([n for n, _, _ in E.sense_numbers(E.iast(E._strip_quotes(raw)))], list(range(1, 23)))
+        for n, sense in ((2, "raśmau"), (5, "svarge"), (13, "vāci"), (14, "bhuvi"), (22, "indriye")):
+            self.assertIn(f"{n} {sense}", t)
+        self.assertFalse(t.endswith("…"))
+        self.assertLess(len(t), 900)                                         # quotations and explanations dropped
+
+    def test_unclosed_quotation_does_not_swallow_senses(self):
+        """VCP गो has a quotation without its closing mark; senses 2–8 used to vanish with it."""
+        raw = next(e for e in E.L.kosha_lookup("गो", ["vcp"]) if e["headword"] == "गो")["text"]
+        self.assertIn("raśmau", E.kosha_text(raw, 6000))
+
+    def test_skd_senses_survive_an_unclosed_example_group(self):
+        """SKD गौः (स्त्री): '(यथा, रघुः … “…” * ॥' has no ')'; the senses after it stay."""
+        raw = next(e for e in E.L.kosha_lookup("गौः", ["skd"]) if e["locus"].endswith("#11493"))["text"]
+        t = E.skd_senses(raw)
+        for sense in ("cakṣuḥ", "bhūḥ", "jale", "mātā", "iti medinī"):
+            self.assertIn(sense, t)
+        self.assertNotIn("dudoha", t)                                           # the Raghuvaṃśa quotation
+
+    def test_nanartha_verse_shown_beside_other_amara_hits(self):
+        amara = [x["where"] for x in self.m3["koshas"] if x["work"] == "Amarakośa"]
+        self.assertTrue(any(w.startswith("Amara 3.3.376") for w in amara), amara)
+
+    def test_audit_reports_a_missing_sense_list(self):
+        card = json.loads(json.dumps(self.card))
+        card["M3_lexical_texts"]["koshas"] = [x for x in card["M3_lexical_texts"]["koshas"]
+                                              if not x["where"].startswith("Amara 3.3.376")]
+        for x in card["M3_lexical_texts"]["dictionaries"]:
+            if x["where"] == "vcp#17984":
+                x["text"] = E._cut(x["text"], 300)
+        errs = S.sense_errors(GO, card)
+        self.assertTrue(any("nānārtha verse Amara 3.3.376" in e for e in errs), errs)
+        self.assertTrue(any("vcp#17984 senses" in e and "22]" in e for e in errs), errs)
+        card["M3_lexical_texts"]["dictionaries"] = [x for x in card["M3_lexical_texts"]["dictionaries"]
+                                                    if x["where"] != "skd#11493"]
+        self.assertTrue(any("skd#11493 not on the card" in e for e in S.sense_errors(GO, card)))
+
+
 class MeaningChecks(unittest.TestCase):
     CARD = {"verses": [{"locus": "1.1", "words": [
         {"i": 0, "form": "x", "class": "content", "sanskrit": {"M2_morphemes": {"root": ["ṣṭhā: gatinivṛttau"]},
                                                               "M3_lexical_texts": {}}},
         {"i": 1, "form": "ca", "class": "particle"}]}]}
 
+    VERSES = [{"locus": "1.1", "sense": "He stands.", "karaka_summary": "He is the agent of standing.",
+               "verbal_modality": "present, active, third person singular"}]
+
     def test_missing_literal(self):
-        self.assertEqual(P.meaning_errors({"words": []}, self.CARD), ["1.1 word 0 (x): no literal meaning"])
+        self.assertEqual(P.meaning_errors({"verses": self.VERSES, "words": []}, self.CARD),
+                         ["1.1 word 0 (x): no literal meaning"])
+
+    def test_verse_fields_required_and_public(self):
+        e = P.meaning_errors({"words": []}, self.CARD)
+        self.assertTrue({"1.1: no verse sense", "1.1: no verse karaka_summary", "1.1: no verse verbal_modality"} <= set(e))
+        v = [{**self.VERSES[0], "sense": "As the CARD says, he stands."}]
+        self.assertTrue(any("public text" in x for x in P.meaning_errors({"verses": v, "words": []}, self.CARD)))
+
+    def test_public_text_in_literal(self):
+        m = {"verses": self.VERSES, "words": [{"locus": "1.1", "i": 0, "literal": "standing (relation fork)",
+                                               "grounds": ["DP 01.1077"]}]}
+        self.assertTrue(any("fork" in x for x in P.meaning_errors(m, self.CARD)))
 
     def test_commentary_only_grounds(self):
-        m = {"words": [{"locus": "1.1", "i": 0, "literal": "standing", "grounds": ["Śaṅkara"]}]}
+        m = {"verses": self.VERSES, "words": [{"locus": "1.1", "i": 0, "literal": "standing", "grounds": ["Śaṅkara"]}]}
         self.assertTrue(P.meaning_errors(m, self.CARD))
         m["words"][0]["grounds"] = ["DP 01.1077 gatinivṛttau", "Śaṅkara"]
         self.assertEqual(P.meaning_errors(m, self.CARD), [])
 
     def test_unresolved_is_allowed(self):
-        m = {"words": [{"locus": "1.1", "i": 0, "literal": "unresolved"}]}
+        m = {"verses": self.VERSES, "words": [{"locus": "1.1", "i": 0, "literal": "unresolved"}]}
         self.assertEqual(P.meaning_errors(m, self.CARD), [])
 
     def test_meaning_view_is_sanskrit_only(self):

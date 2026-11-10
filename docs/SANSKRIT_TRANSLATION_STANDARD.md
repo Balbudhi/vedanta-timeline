@@ -787,15 +787,16 @@ For every content word the wording record holds two candidates:
 never a reason by itself, to choose or to reject. The record states which was chosen
 and why; where the plainest word is also the richest, the record says so.
 
-**Formations.** A formation is admissible only when no attested word or short phrase
-is adequate after the whole dictionary stack has been searched (ENGLISH_CRAFT §2
-step 2). It records its parts with each part's sense and source, the relation between
+**Formations** *(amended 2026-11-10)*. A formation is admissible when no attested word,
+and no short, exact phrase of two or three words, is adequate after the whole dictionary
+stack has been searched (ENGLISH_CRAFT §2 steps 2–3); a longer phrase or a clause does not
+pre-empt it, and the two are compared on sound, intelligibility and accuracy in the line. It records its parts with each part's sense and source, the relation between
 them, a plain paraphrase and the line it must read in; it is never labelled attested; it is
 rejected if it adds an image, agency or claim the Sanskrit lacks. Good formations are
 short, transparent and read as English. It is built only from whole real English words
 by a productive English pattern named with two attested models; it passes the tests of
-ENGLISH_CRAFT §2 step 3d; it is not a blend of word fragments or a Sanskrit–English
-hybrid; and a line holds at most one. The reviewer judges the whole formation, not its
+ENGLISH_CRAFT §2 step 3d; it is not a blend unless each part stays recognisable, nor a
+Sanskrit–English hybrid; and a line holds at most one. The reviewer judges the whole formation, not its
 parts.
 
 **Worked examples** (chapter 12):

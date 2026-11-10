@@ -348,6 +348,45 @@ def preflight(allow_partial: bool = False) -> dict:
     return state
 
 
+def select_words(sn: dict, root: str | None, k: int = 6) -> list[dict]:
+    """ENGLISH_CRAFT step 2 by code (english_select.py): words found by the sense, scored and filtered
+    so that only good candidates reach the card, each with its matching definition and reasons."""
+    import english_select
+    sense = {"senses": sn.get("senses") or [], "image": sn.get("image"), "remembered": sn.get("remembered") or [],
+             "search": sn.get("search") or ""}
+    with _SELECT:
+        return english_select.select(sense, root, k=k)
+
+
+_SELECT = threading.BoundedSemaphore(int(os.environ.get("GITA_SELECT_THREADS", "4")))
+
+
+def constructions(w: dict, sn: dict) -> list[dict]:
+    """ENGLISH_CRAFT step 3b–3d by code (formations.py): for a compound or a privative word, the best
+    existing word, the best short phrase and the best formation built from the members' English, each
+    with its pattern, models and paraphrase, set side by side for the translator to compare."""
+    comp = w.get("compound") or {}
+    members = sn.get("members") or []
+    if not comp or not members:
+        return []
+    import formations as F
+    rel = F.relation_of(comp.get("type"))
+    if not rel:
+        return []
+    role = F.case_role(comp.get("type"))
+    ms = []
+    for i, m in enumerate(members):
+        words = [c["word"] for c in select_words({"senses": m.get("senses") or [], "remembered": m.get("remembered") or []},
+                                                 None, k=4)]
+        if not words:
+            return []
+        ms.append({"stem": m.get("stem"), "words": words, "pos": ((m.get("senses") or [{}])[0]).get("pos") or "noun",
+                   "negative": bool(m.get("negative")), **({"role": role} if role and i < len(members) - 1 else {})})
+    return [{k: x for k, x in f.items() if k in ("form", "kind", "label", "pattern", "models", "paraphrase", "words", "why",
+                                                 "attested")}
+            for f in F.formations(ms, rel, k=3)]
+
+
 SANSKRIT_ONLY = ("sanskrit", "member_sanskrit")
 ENGLISH_KEYS = ("standing", "english_case")  # owner decisions and case hints in English: not on the Sanskrit-only card
 
@@ -368,12 +407,15 @@ def translate_card(card: dict, senses: dict) -> dict:
         for w in v["words"]:
             d = {k: x for k, x in w.items() if k not in SANSKRIT_ONLY}
             sn = senses.get((v["locus"], w["i"])) or {}
-            for k in ("literal", "image", "readings"):
+            for k in ("literal", "analysis", "image", "readings"):
                 if sn.get(k):
                     d[k] = sn[k]
             owner_rows = [r for r in w.get("standing") or [] if not r.get("seed")]
             if w.get("class") not in CLOSED and not owner_rows and sn:  # a seed row may be challenged: give candidates
-                d["candidates"] = candidates(sn, (w.get("root") or "").split(" ")[0] or None)
+                d["candidates"] = select_words(sn, (w.get("root") or "").split(" ")[0] or None)
+                cons = constructions(w, sn)
+                if cons:
+                    d["constructions"] = cons
             words.append(d)
         verses.append({**v, "words": words})
     return {**card, "verses": verses}
@@ -394,6 +436,23 @@ TEXT_GROUNDS = re.compile(r"\b(DP|Dhātupāṭha|Mādhavīya|Kṣīrataraṅgi�
                           r"Gītā|grammar|Aṣṭādhyāyī)\b|\b\d\.\d{1,2}\.\d{1,3}\b|\b\d{1,2}\.\d{1,2}[a-f]?\b", re.I)
 
 
+@functools.lru_cache(maxsize=1)
+def public_patterns() -> list:
+    """The chapter builder's public-text rule (B9) plus this pipeline's own words (the card, its M1–M5
+    sections): literal meanings, commentators' notes and readings are published on the word cards."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("chapter_builder", ROOT / "scripts/build_gita_chapter_reader.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod  # dataclasses need the module registered
+    spec.loader.exec_module(mod)
+    return list(mod.PIPELINE_PATTERNS) + [("card", re.compile(r"\bCARD\b|\bthe card\b|\bM[1-5]\b|\bstep[- ]1\b", re.I))]
+
+
+def public_errors(tag: str, text: str) -> list[str]:
+    return [f"{tag}: '{m.group(0)}' ({name}) in public text — say it in plain words" for name, rx in public_patterns()
+            for m in [rx.search(text or "")] if m]
+
+
 def meaning_errors(m: dict | None, card: dict) -> list[str]:
     """Step 1 checked by code: every content word has a literal meaning and grounds; a literal grounded only
     in commentaries is an error when the texts (M2, M3) have an entry for the word."""
@@ -401,6 +460,14 @@ def meaning_errors(m: dict | None, card: dict) -> list[str]:
         return ["no answer"]
     got = {(w.get("locus"), w.get("i")): w for w in m.get("words") or []}
     errs = []
+    vs = {v.get("locus"): v for v in m.get("verses") or []}
+    for v in card["verses"]:
+        x = vs.get(v["locus"]) or {}
+        for k in ("sense", "karaka_summary", "verbal_modality"):
+            if not (x.get(k) or "").strip():
+                errs.append(f"{v['locus']}: no verse {k}")
+            else:
+                errs += public_errors(f"{v['locus']} {k}", x[k])
     for v in card["verses"]:
         for w in v["words"]:
             if w.get("class") not in ("content", "name") and not w.get("compound"):
@@ -410,6 +477,8 @@ def meaning_errors(m: dict | None, card: dict) -> list[str]:
             if not a or not (a.get("literal") or "").strip():
                 errs.append(f"{tag}: no literal meaning")
                 continue
+            errs += public_errors(f"{tag} literal", a.get("literal") or "") + public_errors(f"{tag} here", a.get("here") or "")
+            errs += [e for r in a.get("readings") or [] for e in public_errors(f"{tag} reading", r.get("sense") or "")]
             if a["literal"].strip().lower() == "unresolved":
                 continue
             grounds = a.get("grounds") or []
@@ -598,7 +667,7 @@ def check_unit(out: dict, card: dict) -> list[str]:
         if w.get("carried") is False and not (w.get("lost") or "").strip():
             errs.append(f"{tag}: carried is false but 'lost' does not say what is not carried")
         if w.get("found_by") == "remembered" and c.get("class") not in CLOSED:
-            found = [x["word"] for x in c.get("candidates") or [] if not x["found_by"].startswith(("remembered", "root"))]
+            found = [x["word"] for x in c.get("candidates") or [] if x.get("found_by") != "remembered"]
             if found and not any(re.search(rf"\b{re.escape(x.lower())}\b", (w.get("why") or "").lower()) for x in found):
                 errs.append(f"{tag}: '{text}' is a remembered word; 'why' must name the retrieved candidate it beats "
                             f"(one of {found[:6]}) and say why (step 2: English is found by meaning)")
@@ -611,6 +680,12 @@ def check_unit(out: dict, card: dict) -> list[str]:
         if "\n" in (w.get("english") or "").strip():
             errs.append(f"{w.get('locus')} word {w.get('i')}: one English rendering per word and line, not several")
     alt = out.get("alternative")
+    if alt and "lines" in out:
+        for loc, line in (alt.get("lines") or {}).items():
+            a, b = term_key(line), term_key((out.get("lines") or {}).get(loc, ""))
+            if a and a == b:
+                errs.append(f"{loc}: the second line uses the same words as the first, only reordered; one line holds both "
+                            "readings (§6.5): drop the second line, or give it only where the English words differ")
     if alt and "lines" in out:  # the second line is checked by every rule the first is (§6.5)
         over = {(w.get("locus"), w.get("i")): w for w in alt.get("words") or []}
         alt_out = {"lines": alt.get("lines") or {}, "slotted": alt.get("slotted") or {},
@@ -640,17 +715,56 @@ def measured(out: dict) -> dict:
     """The line pass, measured by code, for the reviewer (ENGLISH_CRAFT L1–L9)."""
     import english_bench as B
     res = {}
+    import line_score
     for loc, line in (out.get("lines") or {}).items():
         m = B.line_metrics(line)
         m["grammar"] = grammar(line)
+        sc = line_score.score(line, None, (out.get("_repeats") or {}).get(loc))
+        m["line_score"] = {"total": round(sc["total"], 3), "flags": sc["flags"]}
         res[loc] = m
     return res
+
+
+def repeats(out: dict, card: dict) -> dict[str, list[list[str]]]:
+    """Per verse, the English of words that share a Sanskrit root: they should echo (line pass L4)."""
+    by: dict = {}
+    eng = {(w.get("locus"), w.get("i")): w.get("english") for w in out.get("words", [])}
+    for v in card["verses"]:
+        for w in v["words"]:
+            r = (w.get("root") or "").split(" ")[0]
+            if r and eng.get((v["locus"], w["i"])):
+                by.setdefault(v["locus"], {}).setdefault(r, []).append(eng[(v["locus"], w["i"])])
+    return {loc: [g for g in roots.values() if len(g) > 1] for loc, roots in by.items()}
+
+
+def version_of(out: dict, v: dict) -> dict:
+    """A full answer from a translator's alternative version: its lines, slotted lines and the words it
+    renders differently; every other word as in the main answer."""
+    over = {(w.get("locus"), w.get("i")): w for w in v.get("words") or []}
+    return {**{k: x for k, x in out.items() if k != "versions"}, "lines": v.get("lines") or {}, "slotted": v.get("slotted") or {},
+            "words": [over.get((w.get("locus"), w.get("i")), w) for w in out.get("words", [])]}
+
+
+def choose_versions(out: dict, card: dict, keep: int = 2) -> list[tuple[dict, list[str], float]]:
+    """The translator's main answer and its alternative versions, each checked by code and scored for
+    sound (line_score); the best `keep`, fewest code errors first, then highest score."""
+    import line_score
+    rows = []
+    for cand in [out] + [version_of(out, v) for v in out.get("versions") or []]:
+        cand = {k: x for k, x in cand.items() if k != "versions"}
+        reps = repeats(cand, card)
+        errs = check_unit(cand, card)
+        sc = [line_score.score(l, None, reps.get(loc))["total"] for loc, l in (cand.get("lines") or {}).items()]
+        rows.append((cand, errs, sum(sc) / max(1, len(sc))))
+    rows.sort(key=lambda r: (len(r[1]), -r[2]))
+    return rows[:keep]
 
 
 INTERROGATIVE = re.compile(r"\b(kim|ke|kā|kaḥ|ko|kau|kva|katham|kasmāt|kena|kasya|kutaḥ|kutas|kadā|kiyat)\b")
 
 
-TRACE_FREE = {"and", "or", "nor", "as", "than", "above", "beyond", "then", "so", "too", "also", "not", "no", "one", "ones", "whose", "whom", "his",
+TRACE_FREE = {"after", "before", "while", "upon", "once",  # the absolutive's and participles' time relation (3.4.21 pūrvakāle)
+              "and", "or", "nor", "as", "than", "above", "beyond", "then", "so", "too", "also", "not", "no", "one", "ones", "whose", "whom", "his",
               "her", "them", "they", "him", "this", "these", "those", "what", "being", "having", "made", "been"}
 
 
@@ -664,7 +778,8 @@ def trace_errors(tag: str, text: str, c: dict, w: dict) -> list[str]:
     sources = [x["word"] for x in c.get("candidates") or []] + [c.get("literal") or "", c.get("FIXED") or ""]
     sources += [e for r in c.get("standing") or [] for e in (r.get("english") or []) + [r.get("keep") or ""]]
     sources += [m.get("english") or "" for m in w.get("parts") or []]
-    if not (c.get("candidates") or c.get("literal") or c.get("standing")):
+    sources += [x.get("form") or "" for x in c.get("constructions") or []]
+    if not (c.get("candidates") or c.get("literal") or c.get("standing") or c.get("constructions")):
         return []
     pool = " ".join(sources)
     bad = [t for t in tokens(text) if t not in EN_FUNCTION and t not in TRACE_FREE
@@ -767,17 +882,36 @@ def _translate_unit(unit: list[str], cons: dict, pos: dict, ents: dict, outdir: 
     rec["coverage_errors"] = [e for v in scard["verses"] for w in v["words"] for e in (w.get("sanskrit") or {}).get("coverage_errors", [])]
     rec["meaning"] = m
     rec["meaning_card"] = meaning_view(scard)  # exactly what the meaning call was given
-    out, st = call("translate", card)  # steps 3–6 and the line pass
+    out, st = call("translate", card)  # steps 3–6 and the line pass, with alternative versions
     rec["calls"].append(st)
     prior = None
+    first_rv = None
     for rnd in range(MAX_REVISIONS + 1):
+        if rnd == 0 and out and out.get("versions"):
+            ranked = choose_versions(out, card)
+            rec["versions"] = [{"answer": a, "code_errors": e, "line_score": round(sc, 3)} for a, e, sc in ranked]
+            if len(ranked) > 1:  # the reviewer chooses between the two best, sense first, then sound
+                vs = {"A": ranked[0][0], "B": ranked[1][0]}
+                rv, st = call("review", {**card, "SANSKRIT_MEANING": roots, "COMMENTATORS_HERE": here, "VERSIONS": vs,
+                                         "MEASURED": {k: measured({**a, "_repeats": repeats(a, card)}) for k, a in vs.items()},
+                                         "CODE_ERRORS": {"A": ranked[0][1], "B": ranked[1][1]}})
+                rec["calls"].append(st)
+                pick = (rv or {}).get("choice") if (rv or {}).get("choice") in ("A", "B") else "A"
+                out = vs[pick]
+                rec["chosen_version"] = pick
+                first_rv = rv  # its findings are the review of the chosen version
+            else:
+                out = ranked[0][0]
         errs = check_unit(out, card)
         extra = "" if prior is None else ("\n\nRE-REVIEW. The answer was revised after these findings: "
                                           + json.dumps(prior["review"], ensure_ascii=False)
                                           + "\nReport any that are not fixed, and any new error.")
-        rv, st = call("review", {**card, "SANSKRIT_MEANING": roots, "COMMENTATORS_HERE": here, "ANSWER": out,
-                                 "MEASURED": measured(out or {})}, extra)
-        rec["calls"].append(st)
+        if first_rv is not None:
+            rv, first_rv = first_rv, None
+        else:
+            rv, st = call("review", {**card, "SANSKRIT_MEANING": roots, "COMMENTATORS_HERE": here, "ANSWER": out,
+                                     "MEASURED": measured({**(out or {}), "_repeats": repeats(out or {}, card)})}, extra)
+            rec["calls"].append(st)
         allf = [f for f in (rv or {}).get("findings", []) if f.get("kind")]
         findings = [f for f in allf if f.get("severity") in ("S1", "S2")]  # S3 is taste: recorded, not forced
         rec["rounds"].append({"answer": out, "code_errors": errs, "review": findings, "taste": [f for f in allf if f not in findings]})
@@ -993,6 +1127,39 @@ def summary(recs: list[dict], t: float) -> dict:
             "review_left": {"-".join(r["unit"]): r["review"] for r in recs if r["review"]}}
 
 
+def parse_findings(run: str) -> dict[str, list[dict]]:
+    """locus -> the translation reviewer's open S1/S2 findings of kind "parse" (last round)."""
+    out: dict = {}
+    for f in sorted((RUNS / run / "translate").glob("*.json")):
+        if f.name.startswith("_"):
+            continue
+        r = json.loads(f.read_text())
+        for x in r.get("review") or []:
+            if x.get("kind") == "parse" and x.get("severity") in ("S1", "S2"):
+                loc = re.match(r"\d+\.\d+", str(x.get("locus") or "")) or None
+                for unit_loc in ([loc.group(0)] if loc else r["unit"]):
+                    out.setdefault(unit_loc, []).append({"id": f"T{len(out.get(unit_loc, [])) + 1}", "severity": x["severity"],
+                                                         "says": x.get("says"), "fix": x.get("fix"), "quote": x.get("quote"),
+                                                         "from": "translation review"})
+    return out
+
+
+def reparse(run: str, jobs: int) -> dict:
+    """Parse findings from the translation review go back to the parse; accepted re-parses are then
+    re-translated (their units only)."""
+    import drive
+    found = parse_findings(run)
+    with ThreadPoolExecutor(min(jobs, max(1, len(found)))) as ex:
+        recs = dict(zip(found, ex.map(lambda loc: drive.reparse(RUNS / run / "construe" / loc, found[loc]), found)))
+    accepted = [loc for loc, r in recs.items() if r.get("accepted")]
+    cons, pos, ents, units = load(run)
+    redo = [u for u in units if set(u) & set(accepted)]
+    outdir = RUNS / run / "translate"
+    with ThreadPoolExecutor(jobs) as ex:
+        list(ex.map(lambda u: translate_unit(u, cons, pos, ents, outdir), redo))
+    return {"verses_sent_back": sorted(found), "reparsed_accepted": sorted(accepted), "units_retranslated": len(redo)}
+
+
 def consistency(runs: list[str], jobs: int) -> dict:
     """The consistency pass over one chapter's run or, given several runs, the whole book: conflicting
     groups across every run are decided once, and the units that break a decision are re-translated in
@@ -1048,7 +1215,7 @@ def consistency(runs: list[str], jobs: int) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["translate", "consistency", "sheet"])
+    ap.add_argument("stage", choices=["translate", "consistency", "sheet", "reparse"])
     ap.add_argument("--run", required=True, nargs="+", help="one run; consistency and sheet take several (the book)")
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--jobs", type=int, default=24)
@@ -1059,8 +1226,11 @@ def main() -> int:
         for run in a.run:
             print(sheet(run))
         return 0
-    if a.stage == "translate" and len(a.run) != 1:
-        raise SystemExit("translate takes one run")
+    if a.stage in ("translate", "reparse") and len(a.run) != 1:
+        raise SystemExit(f"{a.stage} takes one run")
+    if a.stage == "reparse":
+        print(json.dumps(reparse(a.run[0], a.jobs), ensure_ascii=False))
+        return 0
     t = time.time()
     tools = preflight(a.allow_partial_tools)
     if a.stage == "translate":

@@ -38,6 +38,9 @@ Sanskrit–English dictionary or the Dhātupāṭha's ``artha_english``):
   headword is its root (also the Dhātupāṭha aupadeśika without anubandhas: काक्षिँ -> काक्ष); the text
   is the root entry's paragraph for these upasargas (VCP ``pari--upa--``, SKD ``(upa)``) up to the
   next paragraph, else the root entries' heads.
+  Amara and Nirukta whole tokens include the stem's citation forms (citation_forms: gauḥ, gāvaḥ, gām,
+  gaur iti for go); SKD headwords include its nominative singular (गौः, आत्मा, वाक्). With
+  ``senses=True`` (sanskrit_card) a record's text is its sense list (kosha_senses).
 * ``nirukta`` N1…: Nirukta / Nighaṇṭu units with the lemma as a whole token (same rule as Amara),
   nirvacana (``… kasmāt``) first, ≤ 3, ≤ 180 characters.
 * ``occurrences`` O1…: every place of the lemma in scope with the verse and, per commentator, one
@@ -97,7 +100,7 @@ WHO = {"Shankaracharya": "Śaṅkara", "Ramanujacharya": "Rāmānuja", "Madhavac
        "Madhusudan Saraswati": "Madhusūdana", "Purushottamji": "Puruṣottama",
        "Vallabhacharya": "Vallabha", "Sridhara Swami": "Śrīdhara", "Jayatritha": "Jayatīrtha",
        "Abhinavgupta": "Abhinavagupta", "Vedantadeshikacharya Venkatanatha": "Vedāntadeśika"}
-CAPS = {"vrtti": 3, "vrtti_text": 160, "amara": 2, "kosha_per_dict": 3, "kosha_text": 600,
+CAPS = {"vrtti": 3, "vrtti_text": 160, "amara": 2, "kosha_per_dict": 3, "kosha_text": 600, "skd_senses": 600,
         "nirukta": 3, "nirukta_text": 180, "clause": 160}
 ELSEWHERE_LINES = 16
 VOWELS = "aāiīuūṛṝḷeo"
@@ -395,6 +398,109 @@ def spellings(stem: str) -> list[str]:
     return list(dict.fromkeys([stem, homo, anus]))
 
 
+# ------------------------------------------------------------------ citation forms (short and irregular stems)
+_SLP_VOWELS = "aAiIuUfFxXeEoO"
+
+
+def nominatives(stem: str) -> list[str]:
+    """SLP1 nominative singular forms under which kośas and SKD headwords cite a nominal stem: -o → -auḥ
+    (gauḥ), -au → -auḥ (nauḥ), -ai → -āḥ (rāḥ), div/dyu/dyo → dyauḥ, -as → -aḥ and -āḥ (manaḥ, candramāḥ),
+    -an → -ā (ātmā), -in → -ī, -vat/-mat → -vān/-mān, -at → -an, -ṛ → -ā, a consonant stem by its final
+    (vāk, rāṭ/ṛtvik, dik/viṭ, dviṭ, suhṛt, kakup, gīḥ/pūḥ, pumān), another vowel stem + ḥ (śrīḥ, bhūḥ)."""
+    s = M.to_slp(stem)
+    if not s:
+        return []
+    out: list[str] = []
+    if s in ("div", "dyu", "dyo"):
+        out.append("dyOH")
+    if s == "pums":
+        out.append("pumAn")
+    last = s[-1]
+    if last == "o":
+        out.append(s[:-1] + "OH")
+    elif last == "O":
+        out.append(s + "H")
+    elif last == "E":
+        out.append(s[:-1] + "AH")
+    elif last in "aiuIUA":
+        out.append(s + "H" if last != "A" else s)
+    elif last == "f":
+        out.append(s[:-1] + "A")
+    elif s.endswith("as"):
+        out += [s[:-1] + "H", s[:-2] + "AH"]
+    elif s.endswith(("is", "us")):
+        out.append(s[:-1] + "H")
+    elif s.endswith(("vat", "mat")):
+        out.append(s[:-2] + "An")
+    elif s.endswith("at"):
+        out.append(s[:-1] + "n")
+    elif s.endswith("an"):
+        out.append(s[:-2] + "A")
+    elif s.endswith("in"):
+        out.append(s[:-2] + "I")
+    elif last == "c":
+        out.append(s[:-1] + "k")
+    elif last in "jS":
+        out += [s[:-1] + "k", s[:-1] + "w"]
+    elif last in "zh":
+        out.append(s[:-1] + "w")
+    elif last in "dD":
+        out.append(s[:-1] + "t")
+    elif last in "bB":
+        out.append(s[:-1] + "p")
+    elif last == "r" and len(s) > 1 and s[-2] in "iuIU":
+        out.append(s[:-2] + {"i": "I", "u": "U"}.get(s[-2], s[-2]) + "H")
+    elif last == "r":
+        out.append(s[:-1] + "H")
+    return [x for x in dict.fromkeys(out) if x != s]
+
+
+def _short_forms(s: str) -> list[str]:
+    """Nominative plural, accusative singular and genitive plural of a monosyllabic stem (SLP1), whose
+    paradigm departs from the stem: gāvaḥ, gām, gavām; nāvaḥ; śriyaḥ; bhuvaḥ; vācaḥ, vācam, vācām."""
+    if s in ("div", "dyu", "dyo"):
+        return ["divaH", "divam", "dyAm", "divAm"]
+    last, head = s[-1], s[:-1]
+    if last == "o":
+        return [head + "AvaH", head + "Am", head + "avAm"]
+    if last == "O":
+        return [head + "AvaH", head + "Avam", head + "AvAm"]
+    if last == "E":
+        return [head + "AyaH", head + "Ayam", head + "AyAm"]
+    if last == "I":
+        return [head + "iyaH", head + "iyam", head + "iyAm"]
+    if last == "U":
+        return [head + "uvaH", head + "uvam", head + "uvAm"]
+    if last not in _SLP_VOWELS:
+        return [s + "aH", s + "am", s + "Am"]
+    return []
+
+
+def citation_forms(stem: str, section: str = "kosha") -> list[str]:
+    """SLP1 forms, besides the stem, whose whole-token occurrence in a lexical text is an entry for the
+    stem: the nominative singular (kośa synonym lists and nānārtha heads cite it: gauḥ, vāk, candramāḥ);
+    for a monosyllabic stem also the nominative plural (Nighaṇṭu 1.5 gāvaḥ, rays) and, in the Nirukta and
+    Nighaṇṭu, the accusative singular and genitive plural (gām; 'iti gavām', Nighaṇṭu 2.11). In the
+    Nirukta a nirvacana names the word with iti, joined in writing after -iḥ/-uḥ/-auḥ: gaur iti (Nirukta
+    4.1 गौरिति पृथिव्या नामधेयम्), agnir iti; that token is a form too. Lookups use the kit's folded index
+    keys and accept whole tokens only: a 2-letter key (gO, gA) never matches inside a longer token."""
+    s = M.to_slp(stem)
+    out = nominatives(stem)
+    if sum(1 for ch in s if ch in _SLP_VOWELS) == 1:
+        short = _short_forms(s)
+        out += short[:1] if section == "kosha" else short
+    if section != "kosha":
+        out += [n[:-1] + "riti" for n in list(out) if n.endswith("H") and n[-2:-1] in "iuIUeEoO"]
+    return [x for x in dict.fromkeys(out) if x != s]
+
+
+def _posting_hits(key: str, section: str) -> list[tuple]:
+    """Units of the kit's index with a whole token folding to `key` (the kit's own '=' rule, read
+    directly so that keys of forms other than the stem's citation form can be asked for)."""
+    q = "SELECT u.* FROM post p JOIN units u ON u.uid = p.uid WHERE p.key = ? AND u.section = ?"
+    return [(0, "=", r, key) for r in M._db().execute(q, (key, section))]
+
+
 def _citation_root(aupadesika: str) -> str:
     """Dhātupāṭha aupadeśika -> the SKD/VCP root headword: काक्षिँ -> काक्ष, विजिँर् -> विज,
     ओँविजीँ -> विज, प्रीङ् -> प्री."""
@@ -543,12 +649,22 @@ def _exact_hits(lemma: str, section: str, work: str | None = None):
 
 
 def _exact_hits_one(lemma: str, section: str, work: str | None):
+    """'=' hits of the stem's own keys and of its citation forms (gauḥ, gāvaḥ, gām for go); failing
+    those, joined hits of keys of ≥ 3 letters (a shorter key inside a token is a coincidence: dhī in
+    dīrgha)."""
     slp = M.to_slp(lemma)
-    keys = [k for k in M.lemma_keys(slp) if len(k) >= 3]
+    own = M.lemma_keys(slp)
+    forms = citation_forms(lemma, section)
+    keys = [k for k in dict.fromkeys(own + [k for f in forms for k in M.lemma_keys(f)]) if len(k) >= 3]
     hits = [h for h in M._hits(slp, section) if work is None or h[2]["work"] == work]
-    eq = [h for h in hits if h[0] == 0]
+    eq = {h[2]["uid"]: h for h in hits if h[0] == 0}       # own keys first, then the forms in order
+    for key in dict.fromkeys(M.fold(f) for f in forms):
+        if key not in own:
+            for h in sorted(_posting_hits(key, section), key=lambda h: h[2]["uid"]):
+                if (work is None or h[2]["work"] == work) and h[2]["uid"] not in eq:
+                    eq[h[2]["uid"]] = h
     if eq:
-        return eq
+        return list(eq.values())
 
     def starts(r) -> bool:
         return any(t.startswith(k) and M._inflected_residue(k, t[len(k):len(k) + 2])
@@ -591,7 +707,8 @@ _DEVA_UPA = {"ud": ["उद्", "उत्"], "nis": ["निर्", "नि�
 
 
 def headwords(entry: dict) -> list[str]:
-    """Devanāgarī headword spellings: the stem, its citation forms, SKD's r-doubling."""
+    """Devanāgarī headword spellings: the stem, its citation forms, SKD's r-doubling, and the nominative
+    singular SKD uses as headword (गौः [गो], आत्मा [न्], चन्द्रमाः, वाक् [च्])."""
     out = []
     for sp in spellings(entry["stem"]):
         out += [v for v in M.headword_variants(sp) if v not in out]
@@ -606,6 +723,8 @@ def headwords(entry: dict) -> list[str]:
         extra.append(s[:-2] + "I")
     if s.endswith("f"):
         extra.append(s[:-1] + "A")
+    for sp in spellings(stem):
+        extra += nominatives(sp)
     for x in extra:
         d = M.slp_to_deva(x)
         if d not in out:
@@ -618,15 +737,134 @@ _CITATION = re.compile(r"yathā\s*(?:,|--|$)|^yathā\b|adhyāy|khaṇḍe|purā�
 _INLINE_REF = re.compile(r"(?:[^\s|()]+0\s+)+(?:\d+\s*[,.]?\s*)+(?:a0)?")
 
 
+def _strip_quotes(text: str) -> str:
+    """Quotations removed innermost first, so an unclosed “ (frequent in the Cologne texts) costs one
+    character, not the text up to the next quotation's ”."""
+    t = text
+    for _ in range(4):
+        t2 = re.sub(r"“[^“”]*”|‘[^‘’]*’|\"[^\"“”]*\"", " ", t)
+        if t2 == t:
+            break
+        t = t2
+    return re.sub(r"[“”‘’\"]", " ", t)
+
+
 def kosha_text(text: str, limit: int) -> str:
     """A Cologne SKD/VCP record reduced to its glosses: quotations and inline references (bhā0 sa0 1 a0)
     dropped, then every '|'-segment that is only a citation (yathā, …, chapter, purāṇa and khaṇḍa
     references) dropped; ≤ limit characters."""
-    t = re.sub(r"“[^”]*”|\"[^\"]*\"|[“”]", " ", text)
+    t = _strip_quotes(text)
     t = _INLINE_REF.sub(" ", iast(t))
     segs = [x.strip(" ,-()") for x in re.split(r"\s*\|+\s*", t)]
     keep = [x for x in segs if x and not _CITATION.search(x)]
     return _cut(re.sub(r"\s+", " ", " | ".join(keep)).strip(), limit)
+
+
+# Senses. A Vācaspatya record numbers its senses ("१ स्वनामख्याते पशुभेदे … ५ स्वर्गे … मेदि० … १४ भुवि
+# स्त्री"); a Śabdakalpadruma record lists them as short segments with the kośa it follows ("स्वर्गः ।
+# रश्मिः । वज्रः । इति मेदिनी"), etymologies and quotations in parentheses, encyclopedic matter after
+# "॥ * ॥". The extract keeps the senses and the kośa citations and drops the rest.
+_SENSE_NUM = re.compile(r"(?:(?<=^)|(?<=[\s|(]))(\d{1,2})\s+(?=[^\W\d_])")
+_SENSE_STOP = re.compile(r"tvāt|tvācca|tvena|^tasy|tasya$|^yathā|^ityukte|^iti$|^uktaṃ$")
+_LEX_CITE = re.compile(r"^(?:medi|amara|viśva|hema|trikā|rājani|bhānudī|jaṭā|śabdara|dharaṇi|halā|nighaṇṭu|ratnamā"
+                       r"|śabdaca|hārā|vaija|yādava|ajaya|rabhasa|śāśvata|bharata|ekākṣara|kecit|rudra|vopa)")
+# A kośa named as a sense's authority ('iti medinī', 'ityamaraḥ', 'ityamaraṭīkāyāṃ bhānudīkṣitaḥ').
+KOSHA_CITATION = re.compile(r"(?:iti |ity)(?:medin|amara|viśva|hema|trikāṇḍa|rāja-?nirgh|bhānudī|jaṭā|śabda-?ratnā|dharaṇ"
+                            r"|halāyudh|nighaṇṭ|vedanighaṇṭ|ratnamā|śabda-?candr|hārāva|vaijayant|yādava|ajaya|rabhas|śāśvat"
+                            r"|bharat|ekākṣar|abhidhāna|purūṣottam|puruṣottam|dvirūpa|nānārtha|keśava|kecit)")
+_XREF = re.compile(r"\S+śabde\s*(?:\d+\s*)?(?:pṛ0\s*|pṛṣṭhādau\s*)?(?:dṛśyam|draṣṭavyam|vivṛtiḥ)?")
+
+
+def sense_numbers(text_iast: str) -> list[tuple[int, int, int]]:
+    """[(n, start, end)] of the numbered senses 1, 2, … of a Vācaspatya record (IAST, quotations removed):
+    each number a token followed by a word (not a reference like '3 | 62'); the next number is the
+    nearest of n+1 … n+3 (the Cologne text drops a numeral now and then). [] unless 1 and 2 are found."""
+    marks = [(int(m.group(1)), m.start(), m.end()) for m in _SENSE_NUM.finditer(text_iast)]
+    out, cur, pos = [], 0, -1
+    for n, a, b in marks:
+        if a > pos and cur < n <= cur + 3 and (cur or n == 1) and (not out or a - out[-1][2] < 1500):
+            out.append((n, a, b))
+            cur, pos = n, a
+    return out if len(out) >= 2 else []
+
+
+def _sense_words(seg: str) -> str:
+    """One numbered sense, compact: its words up to the explanation (…tvāt, tasya, a quotation's yathā),
+    ≤ 6 words, then the kośa it cites."""
+    first = re.split(r"\|", _XREF.sub(" ", seg), maxsplit=1)[0]
+    toks = first.split()
+    keep = []
+    for t in toks:
+        if _SENSE_STOP.search(t) or len(keep) >= 6:
+            break
+        keep.append(t)
+    cites = [t for t in toks[len(keep):] if _LEX_CITE.match(t)]
+    return " ".join(keep + cites).strip(" ,;")
+
+
+def vcp_senses(text: str) -> str | None:
+    """A Vācaspatya record's head (headword, gender, derivation) and its numbered senses, or None when it
+    has no numbered list."""
+    t = re.sub(r"(?<=[^\W\d_])-(?=[^\W\d_])", "", iast(_strip_quotes(text)))     # line-break hyphens
+    nums = sense_numbers(t)
+    if not nums:
+        return None
+    head_end = t.find("|")
+    head = t[: head_end if 0 <= head_end < nums[0][1] else nums[0][1]].strip()
+    pre = t[head_end + 1: nums[0][1]].strip() if 0 <= head_end < nums[0][1] else ""
+    parts = [_cut(head, 90)]
+    if pre and len(pre.split()) <= 4 and "--" not in pre:
+        parts.append(pre)
+    for i, (n, a, b) in enumerate(nums):
+        end = nums[i + 1][1] if i + 1 < len(nums) else len(t)
+        parts.append(f"{n} {_sense_words(t[b:end])}")
+    return " ".join(parts)
+
+
+def _drop_parens(text: str) -> str:
+    t = text
+    for _ in range(6):
+        t2 = re.sub(r"\([^()]*\)", " ", t)
+        if t2 == t:
+            break
+        t = t2
+    return t
+
+
+# An SKD example group "(यथा, रघुः । १ । २६ । “…” * ॥" often lacks its ")": the quotation ends it.
+_SKD_EXAMPLE = re.compile(r"\(\s*यथा[^()“”]{0,200}“[^“”]*”\s*(?:\*\s*॥\s*)?\)?")
+
+
+def skd_senses(text: str) -> str:
+    """A Śabdakalpadruma record's senses: example groups, quotations and parentheses (etymology) removed;
+    the encyclopedic part after '॥ * ॥' dropped; the gloss segments kept up to the last kośa citation
+    ('iti medinī'; the first three segments when the record cites none), a segment of more than six
+    words cut to its first four."""
+    t = _drop_parens(_strip_quotes(_SKD_EXAMPLE.sub(" । ", text)))
+    t = re.split(r"\*\s*॥", t, maxsplit=1)[0]
+    t = _INLINE_REF.sub(" ", iast(t))
+    segs = [re.sub(r"\(.*$", "", x).strip(" ,-()*[]") for x in re.split(r"\s*\|+\s*", t)]
+    last_cite = max((i for i, x in enumerate(segs) if KOSHA_CITATION.match(x)), default=None)
+    out = []
+    for i, seg in enumerate(segs):
+        if (last_cite is None and len(out) >= 3) or (last_cite is not None and i > last_cite):
+            break
+        if len(seg) <= 2 or _CITATION.search(seg) or re.fullmatch(r"[\d\s.,;:]+", seg):
+            continue
+        w = seg.split()
+        out.append(seg if len(w) <= 6 else " ".join(w[:4]) + " …")
+    return re.sub(r"\s+", " ", " | ".join(out)).strip()
+
+
+def kosha_senses(text: str, dict_name: str, limit: int) -> str:
+    """The senses of an SKD/VCP record (vcp_senses, skd_senses), ≤ limit characters; a VCP record
+    without a numbered list falls back to kosha_text."""
+    if dict_name == "vcp":
+        v = vcp_senses(text)
+        return _cut(v, limit) if v else kosha_text(text, limit)
+    if dict_name == "skd":
+        return _cut(skd_senses(text), min(limit, CAPS["skd_senses"]))
+    return kosha_text(text, limit)
 
 
 _UPA_DEVA = "|".join(sorted({re.escape(d) for u in UPASARGAS for d in
@@ -647,7 +885,11 @@ def _upa_markers(ups: list[str]) -> list[re.Pattern]:
     return pats
 
 
-def kosha_section(entry: dict, lim: int = CAPS["kosha_text"]) -> list[dict]:
+def kosha_section(entry: dict, lim: int = CAPS["kosha_text"], senses: bool = False,
+                  per_dict: int = CAPS["kosha_per_dict"]) -> list[dict]:
+    """SKD/VCP records of the lemma (see the module docstring), ≤ per_dict per dictionary. With `senses`
+    (the M1–M5 card) a nominal lemma's own records come first with their sense lists (kosha_senses), then
+    any root (dhātu) record of the same spelling, cut to half of CAPS kosha_text."""
     out = []
     if entry.get("verbal"):
         root = entry["root"].lstrip("√")
@@ -686,10 +928,14 @@ def kosha_section(entry: dict, lim: int = CAPS["kosha_text"]) -> list[dict]:
                 if e["locus"] not in seen and e["headword"] == v:
                     seen.add(e["locus"])
                     rows.append(e)
-        for e in rows[: CAPS["kosha_per_dict"]]:
+        verb = {e["locus"] for e in rows if _VERB_ENTRY.search(e["text"][:160])}
+        if senses:   # the word's own records first; a root's record (its artha) after, cut short
+            rows = [e for e in rows if e["locus"] not in verb] + [e for e in rows if e["locus"] in verb]
+        for e in rows[:per_dict]:
+            text = (kosha_text(e["text"], CAPS["kosha_text"] // 2) if e["locus"] in verb else
+                    kosha_senses(e["text"], name, lim)) if senses else kosha_text(e["text"], lim)
             out.append({"id": f"K{len(out) + 1}", "dict": name, "headword": iast(e["headword"]),
-                        "locus": f"{name}#{e['locus'].rsplit('#', 1)[1]}",
-                        "text": kosha_text(e["text"], lim)})
+                        "locus": f"{name}#{e['locus'].rsplit('#', 1)[1]}", "text": text})
     return out
 
 

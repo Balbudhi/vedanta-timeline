@@ -19,6 +19,11 @@ describes the code as it is (read from the source, 2026-11-10).
 | `pipeline.py` | current | `translate`, `consistency` (one run or several: the book) and `sheet` stages; the code checks; `preflight` of the English tools |
 | `sanskrit_card.py` | current | The M1–M5 Sanskrit card for one word at one place, in the owner's order, with every source's status and an independent coverage `audit` |
 | `affix_meanings.json` | current | The meaning sūtras of each kṛt and taddhita affix, lakāra, prayoga, sanādi suffix and case (every citation tested against the clean Aṣṭādhyāyī) |
+| `english_select.py` | current | English candidates (step 2): per-sense search by part of speech, thesaurus, archaic/literary and root-echo channels; every candidate scored on its matching definition and kept only above a calibrated threshold (ch15 sample: junk 7.1%, recall 97.0%) |
+| `formations.py` | current | Step 3b–3d by code: the best existing word, short phrase and formation for a compound or negated word, from the members' English by productive English patterns, with attestation, two models, collision and sound tests |
+| `line_score.py` | current | The line pass measured: length against the Sanskrit, clause-end weight, rhythm, "of"-chains, relatives and passives, sibilants, register, dashes, kept root echoes; ranks a line's versions |
+| `scorecard.py` | current | Every stage of a run measured (plan §7.1); `--publish N` adds the builder's error count |
+| `eval_candidates.py` | current (evaluation only) | Junk rate and recall of the English candidates on a private labelled sample |
 | `mbh_usage.py` | current | Mahābhārata usage of a word: the grammar engine's paradigm matched against the BORI critical text |
 | `runner.py` | current | One model call through Codex or Claude (`GITA_RUNNER`), tool-free |
 | `book.py` | current | The whole book: parse, translate and sheet per chapter, then one consistency pass over all chapters |

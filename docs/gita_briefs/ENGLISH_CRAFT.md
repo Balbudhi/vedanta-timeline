@@ -1,6 +1,6 @@
 # English craft: exact and beautiful English for the word-by-word Gītā
 
-Status (amended 2026-11-09): the current English procedure of the Gītā translation. It
+Status (amended 2026-11-09, 2026-11-10): the current English procedure of the Gītā translation. It
 is governed by [`../SANSKRIT_TRANSLATION_STANDARD.md`](../SANSKRIT_TRANSLATION_STANDARD.md);
 where the two differ, the standard governs. The translation pipeline
 (`scripts/gita/translate/pipeline.py`) sends the five principles of §5 and §2 steps 3–6
@@ -332,31 +332,40 @@ It is affectation if any of these hold:
 - the line needs the card to parse;
 - a common word is equally exact and sounds as well (LPA 23454).
 
-**c. Two real words, a short phrase, or a hyphenated pair.** This is Aurobindo's "two
-words instead of one or a phrase" (HMF 795) and the owner's procedure of joining two
-real words, with or without a hyphen. English has constructions that hold Sanskrit compounds
-without new words, and these come before any formation:
+**c. A short, exact phrase: two or three real words, or a hyphenated pair.** This is
+Aurobindo's "two words instead of one or a phrase" (HMF 795) and the owner's procedure of
+joining two real words, with or without a hyphen. A phrase comes before a formation only when
+it is short and very good: exact, natural on first hearing, and no longer than the words it
+renders need (owner, 2026-11-10). A clause ("those from whom pride and delusion have
+departed") is a gloss, not a rendering: it does not qualify here, and the formation (d) or a
+rare word (b) is sought instead. English constructions that hold Sanskrit compounds without
+new words:
 - adjective + "of" + noun for a bahuvrīhi: "steady of thought", "pure of heart";
 - the absolute construction: "his trembling gone";
 - the Saxon genitive: "action's fruit";
 - *-less* or *un-* on an attested base: "houseless".
 
-**d. A formation (the "Joycean" compound).** Use one only when no word or short phrase
-holds the two or three concepts at once. It must pass all of the following:
+**d. A formation (the "Joycean" compound), compared with the phrase.** When no exact word
+exists and no short, very good phrase holds the two or three concepts at once, build the best
+formation and set it beside the best phrase. The owner's procedure decides between them:
+"neither familiarity nor brevity decides"; sound, intelligibility and accuracy in the actual
+sentence do; unfamiliarity or absence as a dictionary headword is not itself a defect. The
+formation must pass all of the following (Sri Aurobindo's tests of a coinage):
 1. **Not already attested.** Search the stack, including Wiktionary, for the compound
    and for the agent noun of the verb. "Upbearer" is attested (KAIKKI:756277#s0), as
    standard §7.17 now records; an earlier version of the standard called it a formation.
 2. **Properly formed** (LPA 23944). It follows a productive English pattern, and two
    attested models of the pattern are named. Examples: X-going like "seagoing";
-   agent -er on an attested verb; noun–noun with the head last; *-less* or *un-*. It is
-   built of **whole real English words**: no blends of word-fragments, no Sanskrit–English
-   hybrids (standard §7.16).
+   agent -er on an attested verb; noun–noun with the head last; *-less* or *un-*; the
+   possessive "-ed" of a bahuvrīhi ("steady-minded"). It is built of **real English words
+   and affixes**; a blend (the owner's procedure allows one) only when each part stays
+   recognisable on first hearing; no Sanskrit–English hybrids (standard §7.16).
 3. **Not ugly** (LPA 10640, "eternitudes" → sneeze). Say it aloud. It must not collide
    with an existing sense: "mineless" already means "Without mines", KAIKKI:698283#s0.
 4. **Intelligible on first hearing**, without the card (LPA 23944; the owner's
    procedure tests intelligibility in the actual sentence).
 5. **One thing, not two.** It fuses what the Sanskrit compound fuses ("halo-moon", LPA
-   8588). If a phrase says the same, use the phrase.
+   8588). If a short phrase says the same as well, use the phrase.
 6. **Adds nothing.** No image, agency or relation the Sanskrit lacks. Attested parts do
    not make the whole attested (bhakti RULES).
 7. **Compared in a record.** Record it next to its ordinary English paraphrase and its
@@ -899,8 +908,9 @@ English-craft procedure, governed by the standard.
    prose is the right medium for exact translation (FP 5824–5826). End-weight, dispersed
    sounds, and the original's figures kept.
 4. **Compounds of real words, yes; Joyce's invented language, no.** A formation must be
-   properly formed, not ugly, intelligible, and must say one thing a phrase cannot (LPA
-   23944, 8588). Prose is held stricter than verse (LPA 23634). Real words joined
+   properly formed, not ugly, intelligible, and say one thing; a phrase is preferred only
+   when it is short and exact, and a clause never beats a good formation (LPA 23944, 8588;
+   owner, 2026-11-10). Prose is held stricter than verse (LPA 23634). Real words joined
    transparently satisfy both the owner's procedure and Aurobindo.
 5. **A bare exact rendering first, beauty inside it.** Begin from the exact rendering
    (HMF 762). Keep the original's figures and double senses (LPA 23743; HMF 806–808).

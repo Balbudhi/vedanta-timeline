@@ -5,7 +5,8 @@
     word_card(entry, locus, word)  -> {"M1_decode", "M2_morphemes", "M3_lexical_texts", "M4_usage",
                                        "M5_commentaries_last", "sources"}
     member_card(entry)             -> M2 and M3 only (a compound member; its commentary is the compound's)
-    audit(entry, card)             -> [error], every source with an entry for the lemma is on the card
+    audit(entry, card)             -> [error], every source with an entry for the lemma is on the card, and
+                                      every sense list (nānārtha verse, SKD/VCP senses) whole
 
     python3 -I sanskrit_card.py RUN LOCUS I     print one card (RUN holds construe/<locus>/output.json)
 
@@ -28,9 +29,20 @@ affix, lakāra, prayoga, sanādi suffix and case the sūtras that state its mean
 M3 lexical texts. Every kośa (Amarakośa, Amaraviveka, Halāyudha, Vaijayantī, Yādavakośa,
 Ākhyātacandrikā), the Nirukta and Nighaṇṭu, and the Śabdakalpadruma and Vācaspatya: entries in which
 the lemma is a whole word (or begins a sandhi-joined token with a case ending), ≤ 2 per work, ≤ 320
-characters around the word. A verb's Ākhyātacandrikā group comes through its root. Hits where the
-lemma is only part of another word (a compound member, a derivative) are not entries; their number is
-recorded per work.
+characters around the word. A whole word is the stem or one of its citation forms
+(evidence.citation_forms: the nominative singular, gauḥ, vāk, candramāḥ; for a monosyllabic stem the
+nominative plural, and in the Nirukta/Nighaṇṭu the accusative singular, genitive plural and the
+nirvacana token 'gaur iti'); a key of two letters matches whole tokens only. Every sense the texts give
+reaches the card: each homonym-section verse holding the lemma (HOMONYM: Amarakośa 3.3 nānārtha,
+Halāyudha's anekārtha kāṇḍa, the Vaijayantī's kāṇḍas by syllables; an Amaraviveka unit commenting on
+such an Amarakośa verse) is shown, ≤ 3, beside the 2 best other hits; every Nighaṇṭu synonym group
+holding the word (each is one sense), ≤ 8, with the group's name; the Nirukta's nirvacana first; every
+SKD/VCP record of the lemma (headword = stem, citation form or SKD's nominative headword गौः [गो]), ≤ 6
+per dictionary, as its sense list (evidence.kosha_senses: the VCP numbered senses with the kośa each
+cites, the SKD gloss segments to its last kośa citation; quotations, etymologies and encyclopedic
+matter dropped), a root's record of the same spelling after it, cut short. A verb's Ākhyātacandrikā
+group comes through its root. Hits where the lemma is only part of another word (a compound member, a
+derivative) are not entries; their number is recorded per work. Caps reached are recorded ("shown N of M").
 
 M4 usage. Number of places in the Gītā (this verse included) and up to six other lines, standalone uses
 first; the rest by locus. In the Mahābhārata (BORI critical text): the number of verse-lines using the
@@ -42,7 +54,9 @@ identical clauses merged. Witnesses: they choose among senses M1–M4 allow and 
 sources. Every source of the inventory with its status: "shown N", "no entry", "not applicable" (no
 root, a verb in a nominal kośa), "partial matches only (N)", "not in the library". Nothing is left
 out unrecorded. audit() recomputes the kit's exact kośa and Nirukta hits independently and reports
-any work with an entry that the card does not show.
+any work with an entry that the card does not show; sense_errors() reports a missing Amarakośa nānārtha
+verse, an SKD record (found through its headword bracket, independently of evidence.headwords) or VCP
+record not shown without a recorded cap, a VCP sense number or an SKD kośa citation cut off.
 
 The card is Sanskrit only: no English translation, no Sanskrit–English dictionary (Monier-Williams,
 Apte, PW are never read here), no reader renderings. Tests: tests/test_sanskrit_card.py.
@@ -73,7 +87,11 @@ DHATUVRTTIS = {"Mādhavīya": "Mādhavīya Dhātuvṛtti", "Kṣīrataraṅgiṇ
                "Dhātupradīpa": "Dhātupradīpa", "Daiva": "Daiva with Puruṣakāra"}
 SOURCES = (["Dhātupāṭha", *DHATUVRTTIS.values(), "Aṣṭādhyāyī meaning sūtras", *KOSHAS.values(), *NIRUKTA.values(),
             *DICTS.values(), "Gītā usage", "Mahābhārata usage", "Commentaries"])
-CAP = {"per_work": 2, "text": 320, "vrtti": 6, "usage_lines": 6}
+CAP = {"per_work": 2, "text": 320, "vrtti": 6, "usage_lines": 6, "homonym": 3, "nighantu": 8, "dict_records": 6,
+       "senses": 1500}
+# Homonym (nānārtha) sections, whose verses list a word's senses: Amarakośa 3.3, Halāyudha's fifth kāṇḍa,
+# the Vaijayantī's kāṇḍas by syllable count and its anekārtha chapter.
+HOMONYM = re.compile(r"नानार्थ|अनेकार्थ|अक्षरकाण्ड")
 VIBHAKTI = ("prathamā", "dvitīyā", "tṛtīyā", "caturthī", "pañcamī", "ṣaṣṭhī", "saptamī", "sambodhana")
 PRATYAYA_CHAPTERS = re.compile(r"^(3|4|5)\.")
 
@@ -298,10 +316,11 @@ def _lexical(stem: str, root: str | None, verbal: bool) -> tuple[dict, dict]:
     sec: dict = {}
     st: dict = {}
     kosha = {} if verbal else _work_hits(stem, "kosha")
+    hom_words = _homonym_words(kosha.get("amarakosha", ([], 0))[0])
     for work, name in KOSHAS.items():
         ex, partial = kosha.get(work, ([], 0))
         items = [{"work": name, "where": _label(r), "text": E._cut(E.iast(M._window(r["text"], needle, CAP["text"])), CAP["text"])}
-                 for _, _, r, needle in ex[:CAP["per_work"]]]
+                 for _, _, r, needle in _kosha_pick(ex, hom_words)]
         if work == "akhyata_chandrika" and root and verbal:
             items += [{"work": name, "where": "via the root", "text": _strip_label(x["text"])}
                       for x in _kit_akhyata(root)[:CAP["per_work"]]]
@@ -315,18 +334,52 @@ def _lexical(stem: str, root: str | None, verbal: bool) -> tuple[dict, dict]:
     nir = {} if verbal else _work_hits(stem, "nirukta")
     for work, name in NIRUKTA.items():
         ex, partial = nir.get(work, ([], 0))
-        ex = sorted(ex, key=lambda h: " kasmA" not in " " + h[2]["slp"].split(M.to_slp(stem), 1)[-1][:12])
-        items = [{"work": name, "where": h[2]["label"], "text": E._cut(E.iast(M._window(h[2]["text"], h[3], CAP["text"])), CAP["text"])}
-                 for h in ex[:CAP["per_work"]]]
+        ex = sorted(ex, key=lambda h: not (h[3].endswith("riti") or   # nirvacana first: gaur iti …, … kasmāt
+                                           " kasmA" in " " + h[2]["slp"].split(M.to_slp(stem), 1)[-1][:12]))
+        if work == "nighantu":   # each synonym group is one sense of the word: all of them, compactly
+            items = [{"work": name, "where": h[2]["label"], "text": _nighantu_text(h[2]["text"], h[3])}
+                     for h in sorted(ex, key=lambda h: h[2]["uid"])[:CAP["nighantu"]]]
+        else:
+            items = [{"work": name, "where": h[2]["label"],
+                      "text": E._cut(E.iast(M._window(h[2]["text"], h[3], CAP["text"])), CAP["text"])}
+                     for h in ex[:CAP["per_work"]]]
         sec.setdefault("nirukta_nighantu", []).extend(items)
         st[name] = (f"shown {len(items)}" + (f" of {len(ex)}" if len(ex) > len(items) else "")) if items else \
             (f"partial matches only ({partial})" if partial else ("not applicable (a verb)" if verbal else "no entry"))
-    ks = E.kosha_section({"stem": stem, "root": f"√{root}" if root else None, "upasargas": [], "verbal": verbal}, CAP["text"] * 2)
+    ks = E.kosha_section({"stem": stem, "root": f"√{root}" if root else None, "upasargas": [], "verbal": verbal},
+                         CAP["senses"], senses=True, per_dict=99)
     for d, name in DICTS.items():
-        items = [{"work": name, "headword": k["headword"], "text": k["text"]} for k in ks if k["dict"] == d][:CAP["per_work"]]
+        recs = [k for k in ks if k["dict"] == d]
+        items = [{"work": name, "headword": k["headword"], "where": k["locus"], "text": k["text"]}
+                 for k in recs[:CAP["dict_records"]]]
         sec.setdefault("dictionaries", []).extend(items)
-        st[name] = f"shown {len(items)}" if items else "no entry"
+        st[name] = (f"shown {len(items)}" + (f" of {len(recs)}" if len(recs) > len(items) else "")) if items else "no entry"
     return {k: v for k, v in sec.items() if v}, st
+
+
+def _homonym_words(amara_hits: list) -> frozenset:
+    """Words (≥ 6 letters) of the Amarakośa nānārtha verses that hold the lemma: a commentary unit
+    (Amaraviveka) sharing two of them comments on that verse."""
+    return frozenset(t for h in amara_hits if HOMONYM.search(h[2]["label"]) for t in h[2]["slp"].split() if len(t) >= 6)
+
+
+def is_homonym(row, hom_words: frozenset = frozenset()) -> bool:
+    return bool(HOMONYM.search(row["label"])) or len(set(row["slp"].split()) & hom_words) >= 2
+
+
+def _kosha_pick(ex: list, hom_words: frozenset = frozenset()) -> list:
+    """A kośa's hits to show: every homonym-section verse (≤ CAP homonym; it lists the word's senses), then
+    the best other hits up to CAP per_work."""
+    hom = [h for h in ex if is_homonym(h[2], hom_words)][:CAP["homonym"]]
+    return hom + [h for h in ex if h not in hom][:CAP["per_work"]]
+
+
+def _nighantu_text(text: str, needle: str) -> str:
+    """A Nighaṇṭu group: the window around the word and the group's name ('— gotrā iti pṛthivyāḥ')."""
+    win = E._cut(E.iast(M._window(text, needle, 120)), 120)
+    names = re.findall(r"—[^\[।]*?इति\s+([^\s\[।,]+)", text) or re.findall(r"इति\s+([^\s\[।,]+)", text)
+    name = f"iti {E.iast(names[0])}" if names else ""
+    return win if not name or name in win else f"{win.rstrip(' …')} … {name}"
 
 
 def lexical(entry: dict) -> tuple[dict, dict]:
@@ -335,7 +388,8 @@ def lexical(entry: dict) -> tuple[dict, dict]:
         sec, st = _lexical(entry["stem"], root, True)
         # a verbal lemma's SKD/VCP entry is its root's paragraph for these upasargas
         ks = E.kosha_section(entry, CAP["text"] * 2)
-        sec = {**sec, "dictionaries": [{"work": DICTS[k["dict"]], "headword": k["headword"], "text": k["text"]} for k in ks]}
+        sec = {**sec, "dictionaries": [{"work": DICTS[k["dict"]], "headword": k["headword"], "where": k["locus"],
+                                        "text": k["text"]} for k in ks]}
         st = {**st, **{name: (f"shown {sum(1 for k in ks if k['dict'] == d)}" if any(k["dict"] == d for k in ks) else "no entry")
                        for d, name in DICTS.items()}}
         return {k: v for k, v in sec.items() if v}, st
@@ -405,7 +459,7 @@ def audit(entry: dict, card: dict) -> list[str]:
     names = {**KOSHAS, **NIRUKTA}
     errs += [f"{entry['stem']}: the kit has {names[w]} entries for it but the card shows none"
              for w in sorted(_entry_works(entry["stem"])) if names.get(w) and names[w] not in shown]
-    return errs
+    return errs + sense_errors(entry, card)
 
 
 @functools.lru_cache(maxsize=4096)
@@ -419,7 +473,80 @@ def _entry_works(stem: str) -> frozenset:
                 if rank == 0 or any(t.startswith(k) and M._inflected_residue(k, t[len(k):len(k) + 2])
                                     for t in r["slp"].split() for k in keys):
                     works.add(r["work"])
+            for f in E.citation_forms(sp, section):       # gauḥ, gāvaḥ, gām, gaur iti for go
+                works |= {h[2]["work"] for h in E._posting_hits(M.fold(f), section)}
     return frozenset(works)
+
+
+def sense_errors(entry: dict, card: dict) -> list[str]:
+    """Every sense list the texts give for a nominal lemma is on the card: each Amarakośa nānārtha verse
+    holding the lemma as a word (≤ CAP homonym); each SKD record whose headword bracket names the stem
+    (गौः [गो], आत्मा [न्]) and each VCP record headed by the stem, unless the dictionary's status records a
+    cap ('shown N of M'); every number of a shown VCP record's numbered senses; every kośa citation
+    ('iti medinī') of a shown SKD record's sense part. Root (dhātu) records are the root's evidence."""
+    stem = entry["stem"]
+    if entry.get("verbal"):
+        return []
+    m3, st = card.get("M3_lexical_texts", {}), card.get("sources", {})
+    errs = []
+    kosha_where = {x["where"] for x in m3.get("koshas", [])}
+    nan = [h for h in E._exact_hits(stem, "kosha", "amarakosha") if h[0] == 0 and HOMONYM.search(h[2]["label"])]
+    errs += [f"{stem}: Amarakośa nānārtha verse {_label(h[2])} not on the card"
+             for h in nan[:CAP["homonym"]] if _label(h[2]) not in kosha_where]
+    shown = {x["where"]: x["text"] for x in m3.get("dictionaries", [])}
+    variants = {v for sp in E.spellings(stem) for v in M.headword_variants(sp)}
+    for name, work in DICTS.items():
+        data = L.kosha(name)
+        if name == "skd":
+            ids = {i for v in variants for i in _skd_stems().get(v, [])}
+        else:
+            ids = {i for v in variants for i in str(data["words"].get(v, "")).split(",") if i}
+        ids = {i for i in ids if i in data["text"] and not E._VERB_ENTRY.search(_record(data, i)[:160])}
+        for i in sorted(ids, key=int):
+            where = f"{name}#{i}"
+            if where not in shown:
+                if " of " not in st.get(work, ""):
+                    errs.append(f"{stem}: {work} record {where} not on the card")
+                continue
+            raw = _record(data, i)
+            if name == "vcp":
+                nums = E.sense_numbers(E.iast(E._strip_quotes(raw)))
+                lost = [n for n, _, _ in nums if not re.search(rf"(?<![\w.]){n} ", shown[where])]
+                if lost:
+                    errs.append(f"{stem}: {work} {where} senses {lost} of 1–{nums[-1][0]} not on the card")
+            else:
+                segs = re.split(r" \| ", E.skd_senses(raw))
+                lost = [c for c in segs if E.KOSHA_CITATION.match(c) and c not in shown[where]]
+                if lost:
+                    errs.append(f"{stem}: {work} {where} sense part cut (lost citations {lost})")
+    return errs
+
+
+def _record(data: dict, i: str) -> str:
+    rec = data["text"][i]
+    return str(rec[0] if isinstance(rec, list) else rec)
+
+
+@functools.lru_cache(maxsize=1)
+def _skd_stems() -> dict[str, list[str]]:
+    """SKD record ids by the stem the headword bracket gives (independent of evidence.headwords): the whole
+    stem ('गौः, [गो]') or its final ('आत्मा, [न्]' आत्मन्; 'मनः, [स्]' मनस्; 'गरीयान्, [स्]' गरीयस्;
+    'ऊर्म्मिमान्, [त्]' ऊर्म्मिमत्; 'पित्सन्, [त्]' पित्सत्; 'चक्री, [न्]' चक्रिन्; 'नेता, [ऋ]' नेतृ)."""
+    out: dict[str, list[str]] = {}
+    data = L.kosha("skd")
+    for i in data["text"]:
+        m = re.match(r"^([^,\s]{1,40}),\s*\[([^\]]+)\]", _record(data, i))
+        if not m:
+            continue
+        head, br = m.group(1), m.group(2).strip(" ,")
+        rules = [(br[:1] == head[:1], br), (br == "न्" and head.endswith("ा"), head[:-1] + "न्"),
+                 (br == "न्" and head.endswith("ी"), head[:-1] + "िन्"), (br == "स्" and head.endswith("ः"), head[:-1] + "स्"),
+                 (br == "स्" and head.endswith("ान्"), head[:-3] + "स्"), (br == "त्" and head.endswith("ान्"), head[:-3] + "त्"),
+                 (br == "त्" and head.endswith("न्"), head[:-2] + "त्"), (br == "ऋ" and head.endswith("ा"), head[:-1] + "ृ")]
+        stem = next((x for ok, x in rules if ok), None)
+        if stem:
+            out.setdefault(stem, []).append(i)
+    return out
 
 
 def main(argv: list[str]) -> None:

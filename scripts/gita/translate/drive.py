@@ -143,6 +143,23 @@ def run_job(job: Path, author: str, checker, review: bool, reviewer: str = "revi
     return rec
 
 
+def reparse(job: Path, findings: list[dict]) -> dict:
+    """Send a verse back to the parse with findings raised downstream (the translation reviewer's
+    kind "parse" findings): the author revises against them, then the usual check and grammar review
+    loop runs on the revision. Returns the job record."""
+    (job / "review.json").write_text(json.dumps({"code": [], "findings": findings}, ensure_ascii=False, indent=1),
+                                     encoding="utf-8")
+    inp = json.loads((job / "input.json").read_text(encoding="utf-8"))
+    out, _ = codex(job, prompt("revise", None), "output", "reparse", "read-only")
+    if out:
+        (job / "output.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    os.environ["GITA_REUSE_OUTPUT"] = "1"
+    try:
+        return run_job(job, "construe", lambda o: check.construe(o, inp), True, "review_construe")
+    finally:
+        os.environ.pop("GITA_REUSE_OUTPUT", None)
+
+
 def loci(ch: int) -> list[str]:
     return [f"{ch}.{v}" for v in range(1, CHAPTER_LENGTHS[ch - 1] + 1)]
 

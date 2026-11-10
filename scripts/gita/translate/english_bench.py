@@ -227,9 +227,15 @@ def stress(word: str) -> str | None:
     return None
 
 
-@functools.lru_cache(maxsize=1)
+_TL = threading.local()
+
+
 def _etym() -> sqlite3.Connection | None:
-    return con(ETYM) if ETYM.exists() else None
+    """One connection per thread: a sqlite connection shared across the pipeline's worker threads
+    failed with 'bad parameter or other API misuse' (ch15-v4, unit 15.14)."""
+    if not hasattr(_TL, "etym"):
+        _TL.etym = con(ETYM) if ETYM.exists() else None
+    return _TL.etym
 
 
 def origin(word: str) -> str | None:

@@ -149,7 +149,7 @@ rows or case hints):
 |---|---|
 | M1 decode | The chosen analysis, prakṛti (root with gaṇa, Dhātupāṭha number and artha, or stem), affixes, derivation steps of the pratyaya chapters with sūtras, compound type and vigraha |
 | M2 morphemes | Dhātupāṭha entries; Dhātuvṛtti windows, 2 per work, from the Mādhavīya, Kṣīrataraṅgiṇī, Dhātupradīpa and Daiva; the meaning sūtras (with text) of every kṛt/taddhita affix, lakāra, prayoga, sanādi suffix and case |
-| M3 lexical texts | Amarakośa, Amaraviveka, Halāyudha, Vaijayantī, Yādavakośa, Ākhyātacandrikā (verbs, through the root), Nirukta, Nighaṇṭu, Śabdakalpadruma, Vācaspatya: entries where the lemma is a word, ≤2 per work, ≤320 characters |
+| M3 lexical texts | Amarakośa, Amaraviveka, Halāyudha, Vaijayantī, Yādavakośa, Ākhyātacandrikā (verbs, through the root), Nirukta, Nighaṇṭu, Śabdakalpadruma, Vācaspatya: entries where the lemma is a word (short stems matched by their citation forms: go by gauḥ, gām), ≤2 per work plus up to 3 homonym (nānārtha) verses, all Nighaṇṭu groups (≤8); for SKD/VCP each record's full sense list (≤6 records per dictionary) instead of its opening |
 | M4 usage | Gītā places and up to six other lines; Mahābhārata: lines using the word in any form the grammar generates, by parvan, three examples |
 | M5 commentaries, last | Each commentator's clause on the word in this verse |
 | sources | The status of all 19 sources: shown, no entry, partial matches only, not applicable |
@@ -272,14 +272,41 @@ are rows of `term_policy.json`. Undecided: vijñāna, kṣetrajña, yoga in the 
 
 ## 7. Roadmap (dependency order, no dates)
 
+### 7.1 Current iteration (2026-11-10): great English from good evidence
+
+**Goal.** Every stage hands the next only good material, so the model's job is a judgement between
+good options: clean, sense-matched English words (rare ones included), tested formations and short
+phrases side by side, lines chosen for sound as well as sense. Measured on chapter 15 against a
+scorecard, then validated on an unseen chapter (13 or 14) before chapter 12 and the book.
+
+**Scorecard (targets).** Candidate junk rate (hand-labelled sample) ≤ 10%; the right word among the
+candidates for ≥ 80% of sampled words; every source with an entry on the card (audit) and every
+sense of polysemous words; kinds b and d used where they win (each with its recorded comparison);
+second lines only where the English meaning differs; code errors and S1/S2 findings left: 0; ch15
+builds through `publish.py`.
+
+| # | Task | Owner | Files | Done when |
+|---|---|---|---|---|
+| T1 ✓ | English candidate engine: per-sense queries with part of speech; generate (reverse dictionary, semantic search, thesaurus expansion, archaic/literary senses, root cognates); score (POS-matched definition similarity, frequency, register, root echo with a live current sense, image match, mishearing risk); calibrated threshold; ≤ 6 candidates with the matched definition and reasons | agent | `english_select.py`, `eval_candidates.py`, tests | Junk ≤ 10%, recall ≥ 80% on the ch15 sample |
+| T2 ✓ | Formation generator: compounds, negations and derivations from members' English by productive patterns (un-X, X-less, noun-adjective, bahuvrīhi -ed, Saxon genitive, absolute, short "X of Y"); attestation, two models, collision, sound, book frequency | agent | `formations.py`, tests | Formations offered for ch15's compounds pass ENGLISH_CRAFT step 3d by code |
+| T3 ✓ | Sanskrit card: short lemmas (go); every sense of polysemous words (Amarakośa nānārtha, SKD/VCP numbered senses) | agent | `sanskrit_card.py`, `evidence.py`, tests | 15.13 gām has the earth sense on its card; audit clean |
+| T4 ✓ | Line scoring: length against the Sanskrit, stress at clause ends, sibilant clusters, "of"-chains, Saxon/Latinate balance, repeated roots kept | agent | `line_score.py`, tests | Ranks a set of good and bad lines in the expected order |
+| T5 ✓ | ENGLISH_CRAFT step 3 restored to the owner's rule: word (rare included) → short exact phrase → formation vs phrase compared → Sanskrit | lead | `ENGLISH_CRAFT.md` | Text and prompt agree |
+| T6 | Integration: meaning output gives senses in ≤ 4 words + POS; T1/T2 candidates on the translate card; several line versions ranked by T4 and judged; taste findings acted on when fidelity holds | lead | `pipeline.py`, `prompts3/` | ch15 re-run meets the scorecard |
+| T7 | Second lines only when the English meaning differs; forks recorded with what changes; review parse findings send the verse back to the parse | lead | `pipeline.py`, `drive.py`, `check.py`, prompts | Measured on the re-run |
+| T8 | Check false positives (affix meanings "after", "one"); public-text cleanliness (no pipeline vocabulary); verse sense and grammar summary for the builder | lead | `pipeline.py`, `publish.py` | ch15 builds |
+| T9 | Scorecard script; iterate ch15; validate on an unseen chapter | lead | `scorecard.py` | Targets met on both |
+
+Measured so far (2026-11-10): T1 junk 51.8% → 7.1%, recall 87.9% → 97.0% (99 labelled ch15 words; held-out half 8.9% / 96.3%); T2 a good option for 28 of ch15's 41 compound and privative words, weak for 9, none for 4; T3 15.13 gām carries the earth sense from five texts, audit 0 on ch12 and ch15; T4 93.5% pairwise accuracy held out, but length alone gives 85.2% and word choice is invisible to it, so it ranks versions for a model's judgement and never decides alone. Baseline scorecard: run `ch15-v4`.
+
+### 7.2 After the iteration
+
 | # | Step | Depends on | Done when |
 |---|---|---|---|
-| 1 | Re-run ch15 (and ch12) with the one-fork rule; measure literal-meaning leaks | — | Second lines only at grammatical forks; review findings counted |
-| 2 | Owner decisions for publication (§6.2) | owner | Builder rules settled |
-| 3 | Verse-level sense and grammar summary; publish ch15 through `publish.py` | 1, 2 | ch15 builds fail-closed from pipeline output |
-| 4 | Full-book run (`book.py --chapters 1-18`) | 3 | 700 verses translated and checked; book-wide consistency |
-| 5 | Owner taste review; changes fed back as rows and rules | 4 | Owner sign-off per chapter |
-| 6 | Audio for all chapters on the chosen source; owner listening | recitation decision | Every verse timed; manifests `verified` |
+| 1 | Owner decisions for publication (§6.2) | owner | Builder rules settled |
+| 2 | Full-book run (`book.py --chapters 1-18`) | 7.1, 1 | 700 verses translated and checked; book-wide consistency |
+| 3 | Owner taste review; changes fed back as rows and rules | 2 | Owner sign-off per chapter |
+| 4 | Audio for all chapters on the chosen source; owner listening | recitation decision | Every verse timed; manifests `verified` |
 
 ## 8. Map
 
