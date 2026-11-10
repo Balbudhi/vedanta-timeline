@@ -214,6 +214,42 @@ are cached.
 A word already in the library arrives at stage 1 as its row, and its other records are skipped unless the
 model reports a different sense here.
 
+### 3.1 The word's study and its glossary entry (rulebook U10, §6)
+
+**The study.** One study per lemma, plus one per proper name or epithet. It is the understanding that travels
+with the word through the book. Code assembles every sourced part. A model writes only the synthesis, and
+every statement in it cites a part.
+
+```
+study {lemma, kind: word|name|epithet|system-term,
+  form:        {root, dp, artha, affixes:[{affix, sutra, meaning}]}                    # grammar + lexical
+  names_by:    [{property, derivation, source}]       # the nirvacana: what property the word names it by
+  senses:      [{sense, source}]                       # kośa synonym sets, nānārtha, SKD/VCP numbered
+  usage:       {gita_places, epic_summary, contrasts:[locus], parallels:[locus]}         # usage sheet
+  levels:      [{level: plain|inner|cosmic|doctrinal, reading, who, locus}]   # commentators and darśanas, attributed
+  what_it_is:  "<plain words: the word understood, citing the parts above>"             # model, sourced
+  rendering:   {line_english, kind, why}                                                # library row
+  open:        [questions for the owner]}
+```
+
+Example: for *pāṇḍu*, `names_by` holds whiteness (Amarakośa 1.5.342–343; SKD: white mixed with yellow), and
+`levels` holds Abhinavagupta's *pāṇḍuḥ śuddhaḥ* (on 1.1).
+
+**Build order.** First the names and epithets of the Gītā; then its system terms; then the lemmas of
+chapters 7 and 1; then the rest, chapter by chapter, as the translation reaches them.
+
+**The glossary entry.** It is generated from the study under `editorial_contract: "v2"` of
+[EDITORIAL_DATA_STANDARD](EDITORIAL_DATA_STANDARD.md) §8:
+- a plain-language opening;
+- the derivation (`derivations`);
+- `exposition_sections`, whose claims each carry their citation and evidence level;
+- `legacy_coverage`, which records which old fields are kept, revised or dropped.
+
+The 88 existing entries that concern Gītā lemmas are rewritten this way; examples are *karma*, *yoga*,
+*ātman*, *jñāna*, *buddhi* and *brahman*. The Gītā terms with no entry get new ones (pārtha, arjuna, yajña,
+avyaya, deva, loka, phala, veda …), with the full list taken from the corrected lemma set once B1 has
+landed. A rewritten entry replaces the old one only after review, and the reader shows only reviewed claims.
+
 ## 4. The staged session
 
 - `session.py` runs one passage through the six stages of rulebook W1 with `codex exec`, continuing the same
