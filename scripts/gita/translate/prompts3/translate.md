@@ -39,6 +39,12 @@ tools found; record your reasons in "why".
 ==== SANSKRIT_TRANSLATION_STANDARD.md §8.1 and §8.5 — which words stay Sanskrit ====
 {{STANDARD_8}}
 
+For every word with CONSTRUCTIONS or an uncommon exact candidate, make the owner's comparison: the
+exact word (rare ones included) first; a phrase only when it is short (≤3 words) and exact; otherwise the
+formation, when it passes step 3d. A clause ("those from whom pride and delusion have departed") is a
+gloss, not a rendering. If you keep a longer phrase, name in "why" the construction you compared and what
+it loses — code checks this.
+
 Write the best answer, and also up to two VERSIONS that make different choices where the card gives
 real options: a formation or an uncommon exact word where the main answer has a phrase, or the reverse;
 a different order or construction for the line's sound. Each version is complete in its lines and

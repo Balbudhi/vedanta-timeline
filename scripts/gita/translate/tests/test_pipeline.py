@@ -285,3 +285,24 @@ class ConstructionFilters(unittest.TestCase):
         self.assertTrue(P.loses_negation(sn, "attachment's weapon"))
         self.assertFalse(P.loses_negation(sn, "the weapon of nonattachment"))
         self.assertFalse(P.loses_negation({"literal": "conquered the fault of clinging"}, "clinging's fault conquered"))
+
+
+class FormationComparison(unittest.TestCase):
+    def test_fused_member_is_rendered(self):
+        comp = {"type": "nañ-tatpuruṣa", "analysis": "", "members": [{"stem": "a", "class": "particle"},
+                                                                   {"stem": "mūḍha", "class": "content"}]}
+        c = card([W(0, "amūḍhāḥ", compound=comp)])
+        e = P.check_unit(out("the undeluded", [(0, "the undeluded", {"kind": "a", "parts": [
+            {"stem": "a", "english": "un-"}, {"stem": "mūḍha", "english": "deluded"}]})]), c)
+        self.assertFalse([x for x in e if "is given as" in x], e)
+
+    def test_long_phrase_must_answer_the_formation(self):
+        c = card([W(0, "nirmānamohāḥ", constructions=[{"form": "unproud"}])])
+        e = P.check_unit(out("whose pride and delusion have departed", [(0, "whose pride and delusion have departed",
+                                                                         {"kind": "c"})]), c)
+        self.assertTrue(any("the card offers" in x for x in e), e)
+        e = P.check_unit(out("whose pride and delusion have departed", [(0, "whose pride and delusion have departed",
+                                                                         {"kind": "c", "why": "'unproud' loses delusion"})]), c)
+        self.assertFalse([x for x in e if "the card offers" in x], e)
+        e = P.check_unit(out("unproud", [(0, "unproud", {"kind": "b"})]), c)
+        self.assertFalse([x for x in e if "the card offers" in x], e)

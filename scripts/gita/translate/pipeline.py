@@ -180,6 +180,22 @@ def renders(text: str, option: str) -> bool:
     return all(hit(n) for n in need)
 
 
+def fused_in(text: str, part: str) -> bool:
+    """A member's English fused inside one word of a formation: "un-" in "undeluded", "deluded" in
+    "undeluded", "knowledge" in "knowledge-eyed", "-less" in "decayless". Without this the member check
+    rejected exactly the formations ENGLISH_CRAFT step 3d asks for (ch15-v7)."""
+    p = part.strip().lower().strip("-")
+    if not p:
+        return False
+    toks = [t for t in tokens(text)]
+    if part.strip().endswith("-"):  # a prefix: un-, non-, in-
+        return any(t.startswith(p) and len(t) > len(p) + 2 for t in toks)
+    if part.strip().startswith("-"):  # a suffix: -less, -ful, -ed
+        return any(t.endswith(p) and len(t) > len(p) + 2 for t in toks)
+    stems = {p, en_stem(p)}
+    return any(len(x) >= 3 and x in t and t != x for t in toks for x in stems)
+
+
 def keeps(text: str, iast: str) -> bool:
     """The Sanskrit term is kept in the English (inflected the English way: bhaktas, yogins)."""
     k = fold(iast)
@@ -692,7 +708,8 @@ def check_unit(out: dict, card: dict) -> list[str]:
                 if m["stem"] not in stems:
                     errs.append(f"{tag}: compound member {m['stem']} has no entry in parts")
             for m in parts:
-                if m.get("english") and not renders(text, m["english"]) and not keeps(text, m["english"]):
+                if m.get("english") and not renders(text, m["english"]) and not keeps(text, m["english"]) \
+                        and not fused_in(text, m["english"]):
                     errs.append(f"{tag}: member {m.get('stem')} is given as '{m['english']}' but that is not in '{text}'")
             for m in c["compound"]["members"]:
                 part = next((x for x in parts if x.get("stem") == m.get("stem")), None)
@@ -714,6 +731,14 @@ def check_unit(out: dict, card: dict) -> list[str]:
                         "the Sanskrit (kind e), or say in 'why' why neither serves")
         if w.get("carried") is False and not (w.get("lost") or "").strip():
             errs.append(f"{tag}: carried is false but 'lost' does not say what is not carried")
+        cons = [x.get("form") for x in c.get("constructions") or [] if x.get("form")]
+        if cons and not any(renders(text, f) or f.lower() in text.lower() for f in cons):
+            n_words = len([t for t in tokens(text) if t not in ("the", "a", "an")])
+            named = any(f.lower() in (w.get("why") or "").lower() for f in cons)
+            if n_words > 3 and not named:
+                errs.append(f"{tag}: '{text}' is a phrase of {n_words} words; the card offers {cons}: use one, or say in "
+                            "'why' which you compared and what it loses (ENGLISH_CRAFT step 3c–3d: a phrase precedes a "
+                            "formation only when short and exact)")
         if w.get("found_by") == "remembered" and c.get("class") not in CLOSED:
             found = [x["word"] for x in c.get("candidates") or [] if x.get("found_by") != "remembered"]
             if found and not any(re.search(rf"\b{re.escape(x.lower())}\b", (w.get("why") or "").lower()) for x in found):
