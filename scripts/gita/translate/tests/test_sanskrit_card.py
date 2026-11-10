@@ -47,6 +47,43 @@ class AffixTable(unittest.TestCase):
         got = S.affix_meanings({"krt": {"name": "nosuch"}}, None)
         self.assertEqual(got, [{"affix": "nosuch", "kind": "kṛt", "sutras": []}])
 
+    def test_affixes_seen_in_chapters_12_and_15_have_rows(self):
+        """gha (loka, pada), varac (īśvara), manin (dhāman): the engine's chosen analyses; asun, ghinuṇ, ha,
+        taddhita ac: the parses' manual records."""
+        for table, name in (("krt", "gha"), ("krt", "varac"), ("krt", "manin"), ("krt", "asun"), ("krt", "ghinuṇ"),
+                            ("krt", "uṇ"), ("taddhita", "ac"), ("taddhita", "ha")):
+            self.assertTrue(S.AFFIXES[table].get(name), f"{table}.{name}")
+
+    def test_manual_analysis_affixes(self):
+        """A manual analysis: the kṛt from the record's field, the case after ';' (utkrāmantaṃ), the affixes
+        named in the gram (pari + mṛg + ṇic + tavya), a taddhita given as {name} (cottamaḥ)."""
+        got = {x["affix"]: x["kind"] for x in S.affix_meanings(None, "laṭ kartari śatṛ; dvitīyā ekavacana puṃliṅga",
+                                                                {"krt": "śatṛ"}, True)}
+        self.assertEqual(got, {"śatṛ": "kṛt", "laṭ": "lakāra", "kartari": "prayoga", "dvitīyā": "vibhakti"})
+        got = {x["affix"]: x["kind"] for x in S.affix_meanings(
+            None, "prathamā ekavacana napuṃsakaliṅga; pari + mṛg + ṇic + tavya", {"krt": {"name": "tavya"}}, True)}
+        self.assertEqual(got, {"ṇic": "sanādi", "tavya": "kṛt", "prathamā": "vibhakti"})
+        got = {x["affix"]: x["kind"] for x in S.affix_meanings(None, "prathamā ekavacana puṃliṅga; ud + tamap",
+                                                                {"taddhita": {"name": "tamap", "base": "ud"}})}
+        self.assertEqual(got, {"tamap": "taddhita", "prathamā": "vibhakti"})
+        got = {x["affix"]: x["kind"] for x in S.affix_meanings(None, "dvitīyā ekavacana puṃliṅga; ādi + yat", {})}
+        self.assertEqual(got["yat"], "taddhita")                         # no root: the taddhita yat
+        got = {x["affix"]: [s["sutra"] for s in x["sutras"]] for x in S.affix_meanings(
+            None, "ktvānta", {"krt": "uttarapade tyaj + ghañ"}, True)}
+        self.assertIn("3.3.18", got["ghañ"])
+
+    def test_kashika_gloss(self):
+        """The Kāśikā's paraphrase sentence: 3.2.102 'sa niṣṭhāsaṃjñakaḥ pratyayo bhūte bhavati'; 3.3.118 opens
+        with the anuvṛtti note 'karaṇādhikaraṇayor ity eva', kept before the paraphrase."""
+        k = S.kashika_gloss("3.2.102")
+        self.assertIn("bhūte bhavati", k)
+        k = S.kashika_gloss("3.3.118")
+        self.assertTrue(k.startswith("karaṇādhikaraṇayorityeva"), k)
+        self.assertIn("ghaḥ pratyayo bhavati", k)
+        self.assertLessEqual(len(S.kashika_gloss("3.3.1")), S.CAP["kashika"] + 1)
+        row = S._meanings("krt", "kta")[0]
+        self.assertEqual(set(row), {"sutra", "text", "artha", "kashika"})
+
 
 class Derivation(unittest.TestCase):
     def test_pratyaya_steps_only(self):
@@ -227,6 +264,141 @@ class Senses(unittest.TestCase):
         card["M3_lexical_texts"]["dictionaries"] = [x for x in card["M3_lexical_texts"]["dictionaries"]
                                                     if x["where"] != "skd#11493"]
         self.assertTrue(any("skd#11493 not on the card" in e for e in S.sense_errors(GO, card)))
+
+
+@unittest.skipUnless(HAVE_LIBRARY, "kit index or Cologne SKD/VCP not present")
+class InflectedEntries(unittest.TestCase):
+    """GAP 7 of the 2026-11-09 audit. Expected entries read from the texts: Amarakośa 2.4.20 heads
+    aśvattha's synonyms 'aśvatthe' (locative); Halāyudha 180 '… budhair oṣadhayaḥ smṛtāḥ'; Halāyudha 723
+    '… dyumnam ojaḥ …'."""
+
+    def test_declension(self):
+        """Case forms by stem type, checked against the grammar: aśvatthe, ātmanā, rājñā, karmaṇā, kartṝṇām,
+        kurvantaḥ (no ṇatva before t), bhagavān, śreyān, oṣadhayaḥ, vāci; a monosyllabic vowel stem is left
+        to its citation forms."""
+        forms = {s: set(E.declension(s)) for s in ("aśvattha", "ātman", "rājan", "karman", "kartṛ", "kurvat",
+                                                   "bhagavat", "śreyas", "oṣadhi", "vāc", "go")}
+        for s, f in (("aśvattha", "aSvatTe"), ("ātman", "AtmanA"), ("rājan", "rAjYA"), ("karman", "karmaRA"),
+                     ("kartṛ", "kartFRAm"), ("kurvat", "kurvantaH"), ("bhagavat", "BagavAn"), ("śreyas", "SreyAn"),
+                     ("oṣadhi", "ozaDayaH"), ("vāc", "vAci")):
+            self.assertIn(f, forms[s], s)
+        self.assertNotIn("kurvaRtaH", forms["kurvat"])
+        self.assertEqual(forms["go"], set())
+
+    def test_oblique_whole_token_is_an_entry(self):
+        hits = E._exact_hits("aśvattha", "kosha", "amarakosha", inflected=True)
+        self.assertTrue(any(h[1] == "=infl" and h[3] == "aSvatTe" and "2.4.139" in h[2]["label"] for h in hits), hits)
+        self.assertEqual(E._exact_hits("aśvattha", "kosha", "amarakosha"), [])      # the old rule found none
+
+    def test_joined_end_is_an_entry_per_work(self):
+        hal = E._exact_hits("oṣadhi", "kosha", "halayudha", inflected=True)
+        self.assertTrue(any(h[1] == "joined-end" and "v.180" in h[2]["label"] for h in hal), hal)
+        hal = E._exact_hits("ojas", "kosha", "halayudha", inflected=True)
+        self.assertTrue(any(h[1] == "joined-end" and "v.723" in h[2]["label"] for h in hal), hal)
+        amara = E._exact_hits("ojas", "kosha", "amarakosha", inflected=True)
+        self.assertEqual(amara[0][1], "=")                                           # the whole token first
+        self.assertFalse(any("kAmbojAH" in h[2]["slp"] and h[1] == "joined-end" for h in amara))
+
+    def test_join_boundary(self):
+        """Only a sound a separate word ends in joins two words; a compound's member does not."""
+        for prefix, rest, ok in (("dyumnam", "ojaH", True), ("nABer", "UrDvam", True), ("kInAd", "UrDvam", True),
+                                 ("buDEr", "ozaDayaH", True), ("kAmb", "ojAH", False), ("sar", "ojam", False),
+                                 ("pakza", "mUlam", False), ("satrARy", "UrDvam", False)):
+            self.assertEqual(E._end_joined_ok(prefix, rest), ok, (prefix, rest))
+
+    def test_homograph_forms_are_not_keys(self):
+        """kṛte is an SKD/VCP headword (and kṛta's form): never an entry for kṛt; two-letter keys never."""
+        self.assertNotIn("kfte", E.inflected_keys("kṛt"))
+        self.assertTrue(all(len(k) >= 4 for k in E.inflected_keys("hṛd")))
+
+    def test_card_shows_the_audit_entries_and_the_audit_checks_them(self):
+        m3, st = S.lexical({"stem": "aśvattha", "root": None, "upasargas": [], "verbal": False})
+        self.assertTrue(any(x["work"] == "Amarakośa" and "aśvatthe" in x["text"] for x in m3["koshas"]))
+        m3, st = S.lexical({"stem": "ojas", "root": None, "upasargas": [], "verbal": False})
+        self.assertTrue(any(x["work"] == "Halāyudha" and "dyumnamojaḥ" in x["text"] for x in m3["koshas"]))
+        self.assertIn("amarakosha", S._entry_works("aśvattha"))
+
+    def test_skd_etymology_kept(self):
+        """SKD अश्वत्थः: '(… श्वोऽपि स्थास्यतीति विश्वासानर्हत्वाच्च मायामयः संसारवृक्षः …)', the reading the verse turns on."""
+        raw = next(e for e in E.L.kosha_lookup("अश्वत्थः", ["skd"]))["text"]
+        et = E.skd_etymology(raw)
+        self.assertIn("śvo'pi sthāsyatīti viśvāsānarhatvācca māyāmayaḥ saṃsāravṛkṣaḥ", et)
+        self.assertLessEqual(len(et), E.CAPS["etym"] + 1)
+        t = E.kosha_senses(raw, "skd", 1500)
+        self.assertTrue(t.startswith("aśvatthaḥ, puṃ, (aśvatthaṃ"), t[:60])
+        self.assertIn("ityamaraḥ", t)                                              # the senses still follow
+        self.assertIsNone(E.skd_etymology("गौः, स्त्री, (स्त्री) भूः ।"))              # a bare gender mark is not one
+
+
+@unittest.skipUnless(HAVE_LIBRARY, "kit index or Cologne SKD/VCP not present")
+class DerivedWords(unittest.TestCase):
+    """GAP 10: a derived word without entries is looked up through its base and root."""
+
+    def test_bases(self):
+        self.assertEqual(S.bases({"stem": "vimūḍha", "root": "√muh", "upasargas": ["vi"]})[:1], ["mūḍha"])
+        self.assertEqual(S.bases({"stem": "sampratiṣṭhā", "root": "√sthā", "upasargas": ["sam", "prati"]})[:1],
+                         ["pratiṣṭhā"])
+        self.assertIn("ūhana", S.bases({"stem": "apohana", "root": "√ūh", "upasargas": ["apa"]}))
+        self.assertEqual(S.bases({"stem": "samāyukta", "root": "√yuj", "upasargas": ["sam", "ā"]}), ["āyukta", "yukta"])
+        self.assertEqual(S.bases({"stem": "guhyatama", "root": "√guh"}, {"taddhita": {"name": "tamap", "base": "guhya"}}),
+                         ["guhya"])
+
+    def test_via_the_base_and_the_root(self):
+        m3, st = S.lexical({"stem": "vimūḍha", "root": "√muh", "upasargas": ["vi"], "verbal": False, "kinds": []})
+        self.assertTrue(all(x.get("via") == "via the base mūḍha" for x in m3["dictionaries"]))
+        self.assertTrue(any(x["work"] == "Ākhyātacandrikā" and x["where"] == "via the root" for x in m3["koshas"]))
+        self.assertIn("via the base mūḍha", st["Vācaspatya"])
+
+    def test_lyap_form_reads_its_roots_paragraph(self):
+        """adhiṣṭhāya (ktvā → lyap): VCP ष्ठा '… । अधि + आधारतयावस्थितौ अक० ।'."""
+        m3, st = S.lexical({"stem": "adhiṣṭhāya", "root": "√sthā", "upasargas": ["adhi"], "verbal": False,
+                            "kinds": ["kṛdanta", "ktvā"]})
+        self.assertTrue(any(x["work"] == "Vācaspatya" and x["text"].startswith("adhi + ādhāratayāvasthitau")
+                            for x in m3["dictionaries"]), m3.get("dictionaries"))
+        self.assertTrue(st["Amarakośa"].startswith("not applicable"))
+
+
+class Unadi(unittest.TestCase):
+    """Uṇādi 1.1 kṛvāpājimisvadisādhyaśūbhya uṇ ('vātīti vāyuḥ'), 4.191 ubjer bale balopaś ca ('ojaḥ'),
+    1.137 … man ('somaḥ'); 3.9's '। गुणः ।' names an operation, not a word; sūrya is Aṣṭādhyāyī 3.1.114."""
+
+    @unittest.skipUnless(S.UNADI.exists(), "Uṇādisūtra not in the library")
+    def test_named_by_the_vrtti(self):
+        self.assertTrue(S.unadi("vāyu")[0]["sutra"].startswith("Uṇādi 1.1 "))
+        self.assertTrue(S.unadi("ojas")[0]["sutra"].startswith("Uṇādi 4.191 "))
+        self.assertTrue(S.unadi("soma")[0]["sutra"].startswith("Uṇādi 1.137 "))
+        self.assertEqual(S.unadi("guṇa"), ())
+        self.assertEqual(S.unadi("sūrya"), ())
+
+    @unittest.skipUnless(S.UNADI.exists(), "Uṇādisūtra not in the library")
+    def test_only_for_words_the_astadhyayi_does_not_derive(self):
+        e = {"stem": "tejas", "verbal": False}
+        rows, st = S._unadi_for(e, {}, [{"affix": "asun", "kind": "kṛt", "sutras": []}])
+        self.assertTrue(rows and rows[0]["sutra"].startswith("Uṇādi 4.188 "))       # sarvadhātubhyo 'sun
+        rows, st = S._unadi_for(e, {}, [{"affix": "kta", "kind": "kṛt", "sutras": []}])
+        self.assertEqual((rows, st), ([], "not applicable (derived by the Aṣṭādhyāyī)"))
+
+
+@unittest.skipUnless(HAVE_DATA, "pipeline packets not present")
+class CaseUses(unittest.TestCase):
+    """Special case uses detected from the verse: 15.18 akṣarād … uttamaḥ (2.3.42), 12.13 sarvabhūtānāṃ
+    adveṣṭā (2.3.65), 12.15 lokān nodvijate (1.4.25), 12.2 śraddhayā parayopetāḥ (2.3.19)."""
+
+    def uses(self, locus, i, vib):
+        return [u["sutra"] for u in S.case_uses(locus, {"relation": {"head": i}}, None, None, vib)]
+
+    def test_detected(self):
+        self.assertEqual(self.uses("15.18", 6, "pañcamī"), ["2.3.42"])      # head cottamaḥ
+        self.assertIn("2.3.65", self.uses("12.13", 0, "ṣaṣṭhī"))            # head adveṣṭā
+        self.assertEqual(self.uses("12.15", 4, "pañcamī"), ["1.4.25"])      # head nodvijate
+        self.assertEqual(self.uses("12.2", 8, "tṛtīyā"), ["2.3.19"])        # head parayopetāḥ
+        self.assertEqual(self.uses("15.18", 6, "dvitīyā"), [])               # no special use of this case
+
+    def test_rows_carry_text_condition_and_kashika(self):
+        u = S.case_uses("15.18", {"relation": {"head": 6}}, None, None, "pañcamī")[0]
+        self.assertEqual(u["text"], "pañcamī vibhakte")
+        self.assertIn("cottamaḥ", u["if"])
+        self.assertTrue(u["kashika"])
 
 
 class MeaningChecks(unittest.TestCase):

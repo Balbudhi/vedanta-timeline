@@ -210,3 +210,125 @@ def test_threads():
     with ThreadPoolExecutor(8) as ex:
         results = list(ex.map(lambda _: [c["form"] for c in F.formations(members, "nan", 3)], range(16)))
     assert all(r == results[0] for r in results) and "undeluded" in results[0]
+
+
+# ---------------------------------------------------------------- nested members and negation (ch15-v8 audit)
+NEG_FORM = __import__("re").compile(r"\b(?:non\w*|un\w+|im\w+|in\w+|\w+less|not|without|free)\b|\bdetachment\b")
+SASTRA = {"stem": "śastra", "words": ["weapon"], "pos": "noun"}
+
+
+def test_nested_nan_in_karmadharaya_keeps_the_negation():
+    """a-saṅga-śastra: the particle negates saṅga only; every offered form keeps the negation, and the
+    weapon is not negated. 'nonattachment' is a Wiktionary headword ('Lack of attachment')."""
+    members = [{"stem": "a", "words": [], "pos": "particle", "negative": True},
+               {"stem": "saṅga", "words": ["attachment"], "pos": "noun"}, SASTRA]
+    cands = F.candidates(members, "karmadharaya")
+    forms = by_form(cands)
+    assert "weapon of nonattachment" in forms and "nonattachment's weapon" in forms
+    assert "attachment's weapon" not in forms and "weapon of the attachment" not in forms
+    assert all(NEG_FORM.search(c["form"]) for c in cands)
+    assert not any("drops" in (c["rejected"] or "") for c in cands)
+    assert all(c["paraphrase"] == "weapon that is nonattachment" for c in cands)
+
+
+def test_member_carrying_its_own_negation():
+    """asaṅga passed as one negated member: English that already negates is used as given ('detachment'
+    for a stem that is itself the privative word), never negated again ('detachmentless')."""
+    members = [{"stem": "asaṅga", "words": ["detachment", "nonattachment"], "pos": "noun", "negative": True}, SASTRA]
+    forms = by_form(F.candidates(members, "karmadharaya"))
+    for f in ("detachment's weapon", "weapon of detachment", "detachment-weapon", "weapon of nonattachment"):
+        assert f in forms and not forms[f]["rejected"], f
+    assert not [f for f in forms if "nonnon" in f or "less" in f]
+    positive = [{"stem": "saṅga", "words": ["attachment"], "pos": "noun", "negative": True}, SASTRA]
+    assert "weapon of nonattachment" in by_form(F.candidates(positive, "karmadharaya"))
+
+
+def test_negative_looking_word_of_a_negated_member_is_not_the_rendering():
+    """a-kṣara with kṣara = 'impermanent': 'impermanent' is kṣara, not a-kṣara; 'imperishable' (an
+    attested in- word, Wiktionary 'Not perishable') is offered."""
+    members = [NEG, {"stem": "kṣara", "words": ["perishable", "impermanent"], "pos": "adjective"}]
+    forms = by_form(F.formations(members, "nan", 6))
+    assert "impermanent" not in forms and "unimpermanent" not in forms
+    assert forms["imperishable"]["kind"] == "attested"
+
+
+def test_three_member_upapada_renders_every_member():
+    """veda-anta-kṛt: the modifiers form 'the Veda's end'; 'Vedanta' is the joined stems' English headword."""
+    members = [{"stem": "veda", "words": ["Veda"], "pos": "noun"}, {"stem": "anta", "words": ["end"], "pos": "noun"},
+               {"stem": "kṛt", "words": ["maker"], "pos": "noun"}]
+    cands = F.candidates(members, "upapada")
+    forms = by_form(cands)
+    assert not any("drops" in (c["rejected"] or "") for c in cands)
+    assert "maker of Vedanta" in by_form(F.formations(members, "upapada", 3))
+    assert "maker of the Veda's end" in forms and not forms["maker of the Veda's end"]["rejected"]
+    assert "hybrid" in forms["veda-end-maker"]["rejected"]
+
+
+def test_number_and_kind_bahuvrihi():
+    """catur-vidha: 'fourfold' (an attested -fold word) and 'of four kinds' (the plural after a number)."""
+    members = [{"stem": "catur", "words": ["four"], "pos": "adjective"},
+               {"stem": "vidhā", "words": ["kind", "sort"], "pos": "noun"}]
+    forms = by_form(F.formations(members, "bahuvrihi", 3))
+    assert forms["fourfold"]["pattern"] == "N-fold" and forms["fourfold"]["kind"] == "attested"
+    assert "of four kinds" in forms
+    other = [{"stem": "catur", "words": ["four"], "pos": "adj"}, {"stem": "mukha", "words": ["face"], "pos": "noun"}]
+    assert "fourfold" not in by_form(F.candidates(other, "bahuvrihi"))      # -fold is only for kind/part heads
+
+
+def test_dvandva_modifier_with_participle_head():
+    """prāṇa-apāna-samāyukta: both breaths are 'breath' -> 'breath-joined' renders all three members;
+    with different English and the internal dvandva named, the phrase coordinates them."""
+    same = [{"stem": "prāṇa", "words": ["breath"], "pos": "noun", "role": "by"},
+            {"stem": "apāna", "words": ["breath"], "pos": "noun", "role": "by"},
+            {"stem": "samāyukta", "words": ["joined"], "pos": "participle"}]
+    forms = by_form(F.candidates(same, "kta-tatpurusa"))
+    assert not forms["breath-joined"]["rejected"] and "joined with breaths" in forms
+    diff = [{"stem": "sukha", "words": ["pleasure"], "pos": "noun", "role": "by"},
+            {"stem": "duḥkha", "words": ["pain"], "pos": "noun", "role": "by"},
+            {"stem": "yukta", "words": ["joined"], "pos": "participle"}]
+    typ = "tṛtīyā-tatpuruṣa (2.1.32), containing an itaretara-dvandva"
+    forms = by_form(F.candidates(diff, "kta-tatpurusa", typ))
+    assert "joined with pleasure and pain" in forms and not forms["joined with pleasure and pain"]["rejected"]
+
+
+def test_internal_dvandva_attribute_in_bahuvrihi():
+    members = [{"stem": "sukha", "words": ["pleasure"], "pos": "noun"}, {"stem": "duḥkha", "words": ["pain"], "pos": "noun"},
+               {"stem": "saṃjñā", "words": ["name"], "pos": "noun"}]
+    typ = "bahuvrīhi (2.2.24 anekam anyapadārthe), with internal dvandva"
+    assert "named pleasure and pain" in by_form(F.candidates(members, "bahuvrihi", typ))
+
+
+@pytest.mark.parametrize("short, long", [("adj", "adjective"), ("adv", "adverb")])
+def test_long_pos_names_accepted(short, long):
+    mk = lambda p: [{"stem": "ūrdhva", "words": ["high"], "pos": p}, {"stem": "mūla", "words": ["root"], "pos": "noun"}]  # noqa: E731
+    a = [c["form"] for c in F.formations(mk(short), "bahuvrihi", 5)]
+    assert a and a == [c["form"] for c in F.formations(mk(long), "bahuvrihi", 5)]
+
+
+# ---------------------------------------------------------------- articles and number
+def test_articles_and_number():
+    veda = [{"stem": "veda", "words": ["Veda"], "pos": "noun", "role": "object"},
+            {"stem": "vid", "words": ["knower"], "pos": "noun"}]
+    assert {"knowing the Veda", "knower of the Veda"} <= set(by_form(F.candidates(veda, "upapada")))
+    assert F.the("Krishna") == "" and F.the("Vedanta") == ""            # names that are not one of a class
+    soul = [{"stem": "jīva", "words": ["soul"], "pos": "noun"}, {"stem": "bhūta", "words": ["become"], "pos": "participle"}]
+    assert "become a soul" in by_form(F.candidates(soul, "karmadharaya"))
+    fold = [{"stem": "loka", "words": ["worlds"], "pos": "noun", "role": "of"},
+            {"stem": "traya", "words": ["threefold"], "pos": "noun"}]
+    forms = by_form(F.candidates(fold, "tatpurusa"))
+    assert "threefold world" in forms and "threefold worlds" not in forms
+    triad = [{"stem": "loka", "words": ["world"], "pos": "noun", "role": "of"},
+             {"stem": "traya", "words": ["triad"], "pos": "noun"}]
+    forms = by_form(F.candidates(triad, "tatpurusa"))
+    assert "three worlds" in forms and "triad of worlds" in forms and "triad of the world" not in forms
+    sun = [{"stem": "āditya", "words": ["sun"], "pos": "noun", "role": "to"},
+           {"stem": "gata", "words": ["reached", "gone"], "pos": "participle"}]
+    forms = by_form(F.candidates(sun, "kta-tatpurusa"))
+    assert "reached the sun" in forms and "reached to the sun" not in forms and "gone to the sun" in forms
+    arrived = [{"stem": "āditya", "words": ["sun"], "pos": "noun", "role": "to"},
+               {"stem": "gata", "words": ["arrived"], "pos": "participle"}]
+    assert "arrived at the sun" in by_form(F.candidates(arrived, "kta-tatpurusa"))      # 'arrive at': a headword
+    place = [{"stem": "prakṛti", "words": ["nature"], "pos": "noun", "role": "in"},
+             {"stem": "stha", "words": ["situated"], "pos": "adjective"}]
+    forms = by_form(F.candidates(place, "upapada"))
+    assert "situated in nature" in forms and "situating in nature" not in forms

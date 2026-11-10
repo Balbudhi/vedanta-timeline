@@ -2,8 +2,8 @@
 """Formation candidates for one Sanskrit compound or derived word, each compared with short phrases
 (plan §7.1 T2; ENGLISH_CRAFT §2 step 3c–3d; standard §7.16–§7.17; bhakti RULES on coinage).
 
-    formations(members, relation, k=3) -> [candidate, ...]   ≤ k, best first, none rejected
-    candidates(members, relation)       -> every candidate built, rejected ones included (`rejected`)
+    formations(members, relation, k=3, compound_type=None) -> [candidate, ...]   ≤ k, best first, none rejected
+    candidates(members, relation, compound_type=None)       -> every candidate built, rejected ones included
     relation_of(compound_type)          -> relation for a construal's compound.type string
     case_role(compound_type)            -> the English preposition a case-named tatpuruṣa implies
 
@@ -15,16 +15,32 @@ members, in Sanskrit order:
             picks the pattern family; each word's dictionary part of speech decides where that word
             can stand: a noun member offers its nouns to N-less and its pure adjectives and
             participles ("proud", "wasting") to un-; an adjective member's words go to un-, ADJ-N-ed …
-  pos       noun | adj | participle | verb | adv | particle.
+  pos       noun | adj | participle | verb | adv | particle; the long names the meaning step writes
+            ("adjective", "adverb", "pronoun", "numeral" …) are accepted (POS_ALIASES).
   negative  a privative. A member with no words (nañ, a-, nir-) negates the next member when that is a
-            participle or adjective (a-kṛta-ātman), otherwise every following noun (nir-māna-moha). A
-            negative member WITH words ("ceased") is a privative predicate (vinivṛtta-kāma): the
-            following nouns are what is absent, and the participle can head an absolute phrase.
+            participle or adjective (a-kṛta-ātman), otherwise, in a bahuvrīhi or a nañ word, every
+            following noun (nir-māna-moha); in a tatpuruṣa, karmadhāraya or upapada only the next member
+            (a-saṅga-śastra: the weapon is not negated). A negative member WITH words is one of:
+            - a negated member whose English already carries the negation ("nonattachment",
+              "imperishable"), or whose stem is itself the privative word (a-saṅga, nir-mama): the
+              words are used as given;
+            - a negated noun whose English is the positive sense ("attachment"): negated by attested
+              words only ("nonattachment", "unattachment": non-/un- headwords and words a dictionary
+              defines as "lack of attachment");
+            - a privative predicate ("ceased", vinivṛtta-kāma): a participle whose following nouns are
+              what is absent; the participle can head an absolute phrase.
   role      optional: the modifier's relation to the head — "of", "by", "with", "through", "in", "on",
             "to", "from", "object" (upapada), "as" (apposition), "and" (coordinated with the previous).
   gloss     optional: words naming the member's sense, used only when testing an existing word's sense.
 
 relation: bahuvrihi | tatpurusa | kta-tatpurusa | karmadharaya | dvandva | upapada | nan | derivative.
+
+Nested members (three or more). The modifiers before the head of a tatpuruṣa, karmadhāraya or upapada
+form one noun phrase: coordinated ("breath and breath" -> "breath", prāṇa-apāna-samāyukta) when the
+compound_type names an internal dvandva, a member has role "and", or the members' English is the same
+word; otherwise a genitive chain (veda-anta-kṛt: "the Veda's end", "Vedanta" when the joined stems are
+an English headword). In a bahuvrīhi an internal dvandva joins the first two content members
+(sukha-duḥkha-saṃjñā: "named pleasure and pain"). compound_type is the construal's compound.type string.
 
 A candidate: {form, kind, pattern, parts, models, attested, collision, syllables, stress, words,
 paraphrase, score, why}. kind: "attested" (the whole form is an existing word in this sense: kind a/b of
@@ -70,6 +86,16 @@ import english_bench as bench  # noqa: E402
 
 SOURCES = ("wiktionary", "oewn2025", "webster1913", "gcide", "wordnet3.1")
 NEG_STEMS = {"a", "an", "nan", "nir", "nis", "nih"}
+PRIVATIVE_PREFIXES = ("an", "a", "nir", "nis", "niḥ", "vi")   # a stem that is itself the privative word (a-saṅga)
+POS_ALIASES = {"adjective": "adj", "adverb": "adv", "pronoun": "noun", "numeral": "adj", "number": "adj",
+               "cardinal": "adj", "ordinal": "adj", "past participle": "participle", "present participle": "participle",
+               "gerundive": "participle", "conjunction": "particle", "indeclinable": "particle",
+               "preposition": "particle", "prefix": "particle", "interjection": "particle", "n": "noun", "a": "adj"}
+NUMBERS = ("two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "hundred", "thousand")
+# English -fold makes "of N kinds or parts" (Webster 'fourfold division'; Wiktionary fourfold 'comprised of four
+# individual members'): a number + a head member meaning kind/part (catur-vidha) is "fourfold".
+FOLD_HEADS = {"kind", "sort", "type", "variety", "form", "part", "way", "manner", "fold", "division", "class", "mode"}
+FOLD_DEF = "-fold: of N kinds or parts (fourfold division: Webster; comprised of four members: Wiktionary)"
 SANSKRIT_ORIGINS = {"Sanskrit", "Pali", "Prakrit", "Hindi", "Vedic Sanskrit", "Classical Sanskrit"}
 TECH_TAGS = ("computing", "mathematics", "physics", "chemistry", "biology", "medicine", "law",
              "philosophy", "linguistics", "electronics", "finance", "sports", "military")
@@ -84,20 +110,24 @@ MODEL_STOP = {"would", "could", "should", "be", "make", "do", "so", "well", "mus
 # relation -> {pattern: prior}. A pattern absent here is never built for the relation: its English reading
 # would add or change a relation the Sanskrit lacks (ENGLISH_CRAFT 3d tests 5–6).
 PATTERNS: dict[str, dict[str, float]] = {
-    "nan": {"un-ADJ": 1.0, "N-less": 0.95, "non-N": 0.6, "not ADJ": 1.0, "free of N": 0.9, "without N": 0.85},
-    "bahuvrihi": {"un-ADJ": 1.0, "N-less": 1.0, "non-N": 0.5, "not ADJ": 0.9, "free of N": 0.95, "without N": 0.85,
+    "nan": {"un-ADJ": 1.0, "in-ADJ": 1.0, "word": 1.0, "N-less": 0.95, "non-N": 0.6, "not ADJ": 1.0, "free of N": 0.9,
+            "without N": 0.85},
+    "bahuvrihi": {"un-ADJ": 1.0, "in-ADJ": 1.0, "word": 1.0, "N-less": 1.0, "non-N": 0.5, "not ADJ": 0.9,
+                  "free of N": 0.95, "without N": 0.85,
                   "ADJ-N-ed": 1.0, "N-N-ed": 0.95, "ADJ of N": 1.0, "of ADJ N": 0.9, "absolute": 1.0,
-                  "N-ed ADV": 1.05, "N-ed N": 1.0, "with N for N": 0.85},
+                  "N-ed ADV": 1.05, "N-ed N": 1.0, "with N for N": 0.85, "N-fold": 1.0},
     "tatpurusa": {"N-N": 0.75, "N's N": 1.0, "N of N": 0.95, "ADJ N": 1.0, "ADJ of N": 0.9, "N-ADJ": 0.9,
                   "ADJ PREP N": 0.95},
-    "kta-tatpurusa": {"N-PART": 1.0, "PART PREP N": 1.0},
+    "kta-tatpurusa": {"N-PART": 1.0, "PART PREP N": 1.0, "PART N": 1.0},
     "karmadharaya": {"ADJ N": 1.0, "N-N": 0.8, "N's N": 0.9, "N of N": 0.95, "PART N": 0.9},
-    "upapada": {"N-VERB-er": 0.9, "N-VERB-ing": 1.0, "agent of N": 1.0, "VERB-ing PREP N": 0.95, "VERB-ing N": 0.85},
+    "upapada": {"N-VERB-er": 0.9, "N-VERB-ing": 1.0, "agent of N": 1.0, "VERB-ing PREP N": 0.95, "VERB-ing N": 0.85,
+                "ADJ PREP N": 0.95},
     "dvandva": {"N and N": 1.0, "N-N": 0.6},
-    "derivative": {"un-ADJ": 1.0, "N-less": 0.95, "non-N": 0.6, "not ADJ": 1.0, "free of N": 0.9, "without N": 0.85},
+    "derivative": {"un-ADJ": 1.0, "in-ADJ": 1.0, "word": 1.0, "N-less": 0.95, "non-N": 0.6, "not ADJ": 1.0,
+                   "free of N": 0.9, "without N": 0.85},
 }
-RESULT_POS = {"un-ADJ": "adj", "N-less": "adj", "ADJ-N-ed": "adj", "N-N-ed": "adj", "N-PART": "adj",
-              "N-VERB-ing": "adj", "N-ADJ": "adj", "non-N": "noun", "N-N": "noun", "N-VERB-er": "noun"}
+RESULT_POS = {"un-ADJ": "adj", "in-ADJ": "adj", "N-less": "adj", "ADJ-N-ed": "adj", "N-N-ed": "adj", "N-PART": "adj",
+              "N-VERB-ing": "adj", "N-ADJ": "adj", "non-N": "noun", "N-N": "noun", "N-VERB-er": "noun", "N-fold": "adj"}
 # English constructions the standard names as not devices (§7.16; ENGLISH_CRAFT 3c), cited as models.
 CONSTRUCTION_MODELS = {"ADJ of N": ["steady of thought", "pure of heart"], "absolute": ["his trembling gone"],
                        "N's N": ["action's fruit"]}
@@ -205,9 +235,15 @@ _NO_ARTICLE = {"all", "everything", "each", "both", "none", "nothing", "somethin
 @functools.lru_cache(maxsize=8192)
 def the(noun: str) -> str:
     """'the ' before a singular count noun in a phrase slot ('gone to the sun', 'constant in the self');
-    nothing before a plural, a mass noun ('nature', 'knowledge'), a pronoun or several words."""
+    nothing before a plural, a mass noun ('nature', 'knowledge'), a pronoun or several words. A capitalised
+    name takes 'the' only when Wiktionary defines it as one of a class ('Veda: Any of a large body of
+    texts' -> 'knower of the Veda'; 'Krishna: A deity …' and 'Vedanta: A Hindu system …' take none)."""
     w = noun.lower()
-    if " " in w or noun[:1].isupper() or plural(w) or w in _NO_ARTICLE or "noun" not in pos_of(w):
+    if noun[:1].isupper() and " " not in w:
+        r = _con().execute("select definition from defs where hw=? and source='wiktionary' and pos in ('name', 'noun') "
+                           "order by id limit 1", (w,)).fetchone()
+        return "the " if r and re.match(r"\W*any of\b", r[0] or "", re.I) else ""
+    if " " in w or plural(w) or w in _NO_ARTICLE or "noun" not in pos_of(w):
         return ""
     r = _con().execute("select tags from defs where hw=? and source='wiktionary' and pos='noun' order by id limit 1",
                        (w,)).fetchone()
@@ -215,8 +251,118 @@ def the(noun: str) -> str:
     return "" if "uncountable" in tags and not re.search(r"(?<!un)countable", tags) else "the "
 
 
+def a_(noun: str) -> str:
+    """'a ' / 'an ' where the() gives 'the ' (a singular count noun): 'become a soul', 'become an animal'."""
+    if the(noun) != "the " or noun[:1].isupper():
+        return ""
+    import pronouncing
+    p = pronouncing.phones_for_word(noun.lower())
+    vowel = p[0][0] in "AEIOU" if p else noun[:1].lower() in "aeiou"
+    return "an " if vowel else "a "
+
+
+@functools.lru_cache(maxsize=4096)
+def plural_of(noun: str) -> str:
+    """The attested plural of a singular count noun ('kind' -> 'kinds'); the word itself otherwise."""
+    import lemminflect
+    w = noun.lower()
+    if " " in w or plural(w) or not _single(w):
+        return noun
+    for f in lemminflect.getInflection(w, "NNS") or ():
+        if f != w and (plural(f) or attested(f)):
+            return f
+    return noun
+
+
+@functools.lru_cache(maxsize=4096)
+def singular_of(noun: str) -> str:
+    import lemminflect
+    w = noun.lower()
+    if not plural(w):
+        return noun
+    return next(iter(lemminflect.getLemma(w, "NOUN") or ()), noun)
+
+
+@functools.lru_cache(maxsize=4096)
+def transitive(verb: str) -> bool:
+    """The verb has transitive Wiktionary senses at least half as many as intransitive ones ('reach' 9:4,
+    'attain' 6:9 -> 'reached the sun'; 'arrive' 1:6, 'go' 11:46, 'come' 1:18 take a preposition)."""
+    rows = [set((r[0] or "").split(",")) for r in _con().execute(
+        "select tags from defs where hw=? and source='wiktionary' and pos='verb'", (verb.lower(),))]
+    tr, intr = sum("transitive" in t for t in rows), sum("intransitive" in t for t in rows)
+    return tr >= 2 and 2 * tr >= intr
+
+
+@functools.lru_cache(maxsize=4096)
+def goal_preposition(verb: str) -> str:
+    """The preposition of goal a dictionary attests with the verb ('arrive at', 'go to', 'fall into'); 'to'."""
+    for p in ("to", "at", "into"):
+        f = f"{verb.lower()} {p}"
+        if _con().execute("select 1 from defs where hw=? union select 1 from phrases where lower(phrase)=? limit 1",
+                          (f, f)).fetchone():
+            return p
+    return "to"
+
+
+@functools.lru_cache(maxsize=4096)
+def collective_number(noun: str) -> str | None:
+    """The number in a collective noun's first definition ('triad: A grouping of three' -> 'three')."""
+    for _s, pos, _t, d in _defs(noun)[:2]:
+        m = re.match(r"\W*(?:a |an )?(?:group|grouping|set|union|collection|combination|body|aggregate)"
+                     r"\s+of\s+(%s)\b" % "|".join(NUMBERS), d, re.I)
+        if m and "noun" in _norm_pos(pos):
+            return m.group(1).lower()
+    return None
+
+
 def attested(word: str) -> bool:
     return word.lower() in _lexicon()
+
+
+_NEG_DEF = re.compile(r"^\W*(?:not|lack|lacking|absence|without|free from|freedom from|devoid|"
+                      r"the (?:quality|state|condition) of being (?:un|non|in|im|dis)\w+)\b", re.I)
+
+
+@functools.lru_cache(maxsize=8192)
+def negative_english(word: str) -> bool:
+    """The English word itself carries a negation: non-X / X-less on an attested base, or a first
+    definition that negates ('imperishable: Not perishable'; 'unattachment: The quality of being unattached')."""
+    w = word.lower()
+    if " " in w:
+        return bool(re.match(r"(?:not|without|free (?:of|from)|non)\b", w))
+    m = re.fullmatch(r"non-?([a-z]{3,})|([a-z]{3,})less(?:ness|ly)?", w)
+    if m and attested(m.group(1) or m.group(2)):
+        return True
+    firsts = [d for d in _defs(w) if d[0] in ("wiktionary", "oewn2025")][:2]
+    return bool(firsts) and bool(_NEG_DEF.match(firsts[0][3]))
+
+
+@functools.lru_cache(maxsize=4096)
+def negations(word: str, pos: str = "noun") -> tuple[str, ...]:
+    """Attested words that negate `word` in its sense, never made ones: for a noun, non-/un- headwords and
+    words a dictionary defines as 'lack of N' / 'absence of N' / 'freedom from N' ('attachment' ->
+    'nonattachment', 'unattachment'); for an adjective, un-/in-/im-/il-/ir- headwords defined 'not ADJ'."""
+    w = word.lower()
+    if not _single(w):
+        return ()
+    out: list[str] = []
+    if pos == "noun":
+        for f in ("non" + w, "non-" + w, "un" + w):
+            if attested(f) and "noun" in pos_of(f) and negative_english(f):
+                out.append(f)
+        q = " OR ".join(f'"{p} {w}"' for p in ("lack of", "absence of", "freedom from"))
+        for hw, d in _con().execute("select d.hw, d.definition from defs_fts f join defs d on d.id = f.rowid "
+                                    "where defs_fts match ? limit 40", (f"definition:({q})",)):
+            hw = (hw or "").lower()
+            if (_single(hw) and hw not in out and hw != w and "noun" in pos_of(hw)
+                    and re.search(r"(?:^|;\s*)\W*(?:the )?(?:lack|absence|freedom) (?:of|from) %s\b" % re.escape(w), d, re.I)):
+                out.append(hw)
+    else:
+        for pre in ("un", "in", "im", "il", "ir"):
+            f = pre + w
+            if attested(f) and "adj" in pos_of(f) and any(re.match(r"\W*not\b", d[3], re.I) for d in _defs(f)[:3]):
+                out.append(f)
+    return tuple(out)
 
 
 @functools.lru_cache(maxsize=8192)
@@ -409,6 +555,8 @@ def models(pattern: str, x: str, y: str = "", form: str = "") -> tuple[str, ...]
              and verb_lemma(b) and "noun" in pos_of(w)]
     elif pattern == "N-ADJ":
         c = [(0 if b == y else 1, w) for a, b, w in sh["hy"] if _cat(a, "noun!") and _cat(b, "adj!") and "adj" in pos_of(w)]
+    elif pattern == "N-fold":
+        c = [(0, w) for w in _lexicon() if re.fullmatch(r"(?:%s)fold" % "|".join(NUMBERS), w)]
     elif pattern == "N-N":
         c = [(0 if b == y else 1, w) for a, b, w in sh["hy"] if _cat(a, "noun!") and _cat(b, "noun!") and "noun" in pos_of(w)]
     return tuple(_rank(c, form, pattern))
@@ -477,6 +625,9 @@ def _stems(text: str) -> set[str]:
         out.add(porter(w))
         if w.startswith("un") and len(w) > 5:          # 'Undecaying' also covers 'decay'
             out.add(porter(w[2:]))
+        for pre in ("non", "im", "in", "dis"):         # 'imperishable' covers 'perishable'
+            if w.startswith(pre) and len(w) - len(pre) >= 4 and attested(w[len(pre):]):
+                out.add(porter(w[len(pre):]))
         if w.endswith("less") and len(w) > 6:
             out.add(porter(w[:-4]))
     return out
@@ -563,28 +714,63 @@ def _single(w: str) -> bool:
     return bool(re.fullmatch(r"[A-Za-z]+", w))
 
 
-def _normalize(members: list[dict]) -> list[dict]:
-    """Drop bare privative particles, marking what they negate."""
+def pos_name(pos: str | None) -> str:
+    """The member category: the meaning step's long names folded to the short ones ('adjective' -> 'adj')."""
+    p = (pos or "noun").strip().lower()
+    return POS_ALIASES.get(p, p)
+
+
+def _whole_privative(stem: str) -> bool:
+    """The member's stem is itself a privative word (a-saṅga, nir-mama), not a bare particle."""
+    s = unicodedata.normalize("NFC", stem or "").lower()
+    return any(s.startswith(p) and len(s) - len(p) >= 3 for p in PRIVATIVE_PREFIXES)
+
+
+def _normalize(members: list[dict], relation: str = "bahuvrihi") -> list[dict]:
+    """Drop bare privative particles, marking what they negate: in a bahuvrīhi or a nañ word every following
+    noun up to a participle or adjective; in a tatpuruṣa, karmadhāraya or upapada the next member only."""
     out: list[dict] = []
     pending = False
+    scope_one = relation in ("tatpurusa", "karmadharaya", "kta-tatpurusa", "upapada", "dvandva")
     for m in members:
         words = [w.strip() for w in (m.get("words") or []) if w and w.strip()]
+        pos = pos_name(m.get("pos"))
         particle = (m.get("negative") or _fold(m.get("stem") or "") in NEG_STEMS) and not words
         if particle:
             pending = True
             continue
-        g = {"stem": m.get("stem") or "", "words": words, "pos": m.get("pos") or "noun",
-             "negative": bool(m.get("negative")), "role": m.get("role"), "gloss": m.get("gloss") or "",
-             "predicate": bool(m.get("negative")) and bool(words) and (m.get("pos") in ("participle", "verb", "adj"))}
+        neg = bool(m.get("negative"))
+        carried = neg and bool(words) and (any(negative_english(w) for w in words) or
+                                           (pos == "noun" and _whole_privative(m.get("stem") or "")))
+        g = {"stem": m.get("stem") or "", "words": words, "pos": pos,
+             "negative": neg, "role": m.get("role"), "gloss": m.get("gloss") or "",
+             "predicate": neg and bool(words) and not carried and pos in ("participle", "verb", "adj"),
+             "carried": carried}
         if pending and not g["predicate"]:
             g["negative"] = True
-            if g["pos"] in ("participle", "adj", "verb"):
-                pending = False              # a-kṛta-ātman: the particle negates the participle only
+            if g["pos"] in ("participle", "adj", "verb") or scope_one:
+                pending = False              # a-kṛta-ātman, a-saṅga-śastra: the particle negates one member
         if g["predicate"]:
             g["negative"] = False
             pending = True                   # vinivṛtta-kāma: the desires are what is absent
         out.append(g)
     return out
+
+
+def _negated(m: dict, n: int = 4) -> list[str]:
+    """English for a negated member. A member that carries its own negation (negative with words): its
+    words that already negate as given, then the attested negations of the others, then (a stem that is
+    itself the privative word) the rest as given. A member negated by a particle: the attested negations
+    of its words only — its English is the positive sense, even when it looks negative ('impermanent' for
+    kṣara: a-kṣara is not 'impermanent')."""
+    out: list[str] = []
+    for w in m["words"]:
+        if m.get("carried") and negative_english(w):
+            out.append(w)
+            continue
+        found = negations(w, "noun" if m["pos"] == "noun" else "adj")
+        out += found if found else ([w] if m.get("carried") else [])
+    return list(dict.fromkeys(out))[:n]
 
 
 def _w(m: dict, cats: set[str], n: int = 4, exclude: set[str] = frozenset()) -> list[str]:
@@ -597,7 +783,10 @@ def _nouns(m: dict, n: int = 3) -> list[str]:
 
 
 def _stems_first(m: dict, n: int = 3) -> list[str]:
-    """Nouns for a compound's first element: singular ('man-made', not 'men-made')."""
+    """Nouns for a compound's first element: singular ('man-made', not 'men-made'); a collapsed nested
+    modifier names its own ('_firsts': 'breath' for prāṇa-apāna, 'veda-end' for veda-anta)."""
+    if "_firsts" in m:
+        return m["_firsts"][:n]
     return [w for w in _nouns(m, 6) if not plural(w)][:n]
 
 
@@ -611,9 +800,9 @@ def _adjectival(m: dict) -> list[str]:
     member: its adjectives and participles. For a noun member: pure adjectives ('proud') and
     participles ('wasting'), then the -ing of a pure verb given ('perish' -> 'perishing')."""
     if m["pos"] in ("adj", "participle", "adv"):
-        return _w(m, {"adj", "pp", "prp"}, 5)
-    out = [w for w in m["words"] if _single(w) and ({"pp", "prp"} & pos_of(w)
-                                                    or ("adj" in pos_of(w) and not {"noun", "verb"} & pos_of(w)))]
+        return [w for w in _w(m, {"adj", "pp", "prp"}, 5) if not negative_english(w)]   # not 'unimpermanent'
+    out = [w for w in m["words"] if _single(w) and not negative_english(w)
+           and ({"pp", "prp"} & pos_of(w) or ("adj" in pos_of(w) and not {"noun", "verb"} & pos_of(w)))]
     for w in m["words"]:
         if _single(w) and "verb" in pos_of(w) and not {"noun", "adj"} & pos_of(w):
             p = present_participle(w.lower())
@@ -634,11 +823,20 @@ def _privatives(ms: list[dict]) -> list[dict]:
     per: list[list[dict]] = []
     for i, m in neg:
         opts = []
+        for w in _negated(m) if m.get("carried") else []:   # the member's English already negates: 'imperishable'
+            if _single(w):
+                opts.append(_cand("word", w.lower(), [w.lower()], [w.lower()], {i: [w]}))
+        if m.get("carried"):                      # never negate it again ('detachmentless')
+            per.append(opts)
+            continue
         for a in _adjectival(m):
             opts.append(_cand("un-ADJ", "un" + a.lower(), ["un", a.lower()], [a.lower()], {i: [a]},
                               aspect="prp" in pos_of(a) and m["pos"] == "participle"))
+            for f in negations(a.lower(), "adj"):  # only attested in-/im- words: in- is not productive
+                if not f.startswith("un"):
+                    opts.append(_cand("in-ADJ", f, [f], [f], {i: [a]}))
         if m["pos"] == "noun":
-            for n in _nouns(m):
+            for n in [x for x in _nouns(m) if not negative_english(x)]:
                 opts.append(_cand("N-less", n.lower() + "less", [n.lower(), "less"], [n.lower()], {i: [n]}))
                 opts.append(_cand("non-N", "non" + n.lower(), ["non", n.lower()], [n.lower()], {i: [n]}))
         per.append(opts)
@@ -650,7 +848,8 @@ def _privatives(ms: list[dict]) -> list[dict]:
                 out.append(_cand(f"{a['pattern']} and {b['pattern']}", f"{a['form']} and {b['form']}",
                                  a["tokens"] + ["and"] + b["tokens"], a["parts"] + b["parts"],
                                  {**a["used"], **b["used"]}, coordinated=[a, b]))
-    nouns = [(i, [w for w in m["words"] if "noun" in pos_of(w.split()[-1])][:2]) for i, m in neg if m["pos"] == "noun"]
+    nouns = [(i, [w for w in m["words"] if "noun" in pos_of(w.split()[-1])][:2]) for i, m in neg
+             if m["pos"] == "noun" and not m.get("carried")]
     if nouns and len(nouns) == len(neg) and all(ns for _i, ns in nouns):
         for pick in range(2):
             heads = [ns[min(pick, len(ns) - 1)] for _i, ns in nouns]
@@ -658,7 +857,7 @@ def _privatives(ms: list[dict]) -> list[dict]:
             used = {i: [h] for (i, _ns), h in zip(nouns, heads)}
             out.append(_cand("free of N", f"free of {body}", ["free", "of"] + body.split(), [], used, phrase=True))
             out.append(_cand("without N", f"without {body}", ["without"] + body.split(), [], used, phrase=True))
-    if len(neg) == 1 and neg[0][1]["pos"] in ("adj", "participle"):
+    if len(neg) == 1 and neg[0][1]["pos"] in ("adj", "participle") and not neg[0][1].get("carried"):
         i, m = neg[0]
         for a in _w(m, {"adj", "pp"}, 2):
             out.append(_cand("not ADJ", f"not {a}", ["not", a], [], {i: [a]}, phrase=True))
@@ -698,7 +897,9 @@ def _bahuvrihi(ms: list[dict]) -> list[dict]:
         attr_nouns = [" and ".join(_phr(m, 1)[0] for m in ms[:n_attr])]
     else:
         attr_nouns = _nouns(attr) if nominal else []
-    if attr["negative"]:
+    if attr.get("carried"):
+        adjs, advs, nums = _w(attr, {"adj", "pp"}, 3), [], []
+    elif attr["negative"]:
         adjs = ["un" + a.lower() for a in _w(attr, {"adj", "pp"}, 3)]
         advs, nums = [], []
     elif attr["pos"] in ("adj", "participle", "adv") or attr["predicate"]:
@@ -723,6 +924,13 @@ def _bahuvrihi(ms: list[dict]) -> list[dict]:
                 if _single(an) and not plural(an):
                     out.append(_cand("N-N-ed", f"{an.lower()}-{ed}", [an.lower(), ed], [an.lower(), ed],
                                      {ai: [an], hi: [n, ed]}, x=an.lower(), y=ed))
+    # N-fold: a number and a head meaning kind or part (catur-vidha: "fourfold"); attested words only
+    if len(heads) == 1 and nums:
+        for n in [w for w in heads[0]["words"] if _single(w) and singular_of(w).lower() in FOLD_HEADS][:1]:
+            for a in nums:
+                f = a.lower() + "fold"
+                if a.lower() != "one" and attested(f):
+                    out.append(_cand("N-fold", f, [f], [f], {ai: [a], hi: [n]}, construction_def=FOLD_DEF))
     # phrases
     for np_, used, has_det in nps[:4]:
         det = 0 if has_det else 1                       # an absolute needs "its/his/their" in the line
@@ -733,9 +941,10 @@ def _bahuvrihi(ms: list[dict]) -> list[dict]:
             for a in adjs[:3]:
                 out.append(_cand("ADJ of N", f"{a} of {np_}", [a, "of"] + np_.split(), [], {**used, ai: [a]}, phrase=True))
                 out.append(_cand("of ADJ N", f"of {a} {np_}", ["of", a] + np_.split(), [], {**used, ai: [a]}, phrase=True))
-        for a in nums:
-            if np_.endswith("s") or a.lower() == "one":
-                out.append(_cand("of ADJ N", f"of {a} {np_}", ["of", a] + np_.split(), [], {**used, ai: [a]}, phrase=True))
+        for a in nums:                                              # catur-vidha: "of four kinds"
+            pl = np_ if a.lower() == "one" or np_.endswith("s") or not _single(np_) else plural_of(np_)
+            if pl.endswith("s") or a.lower() == "one":
+                out.append(_cand("of ADJ N", f"of {a} {pl}", ["of", a] + pl.split(), [], {**used, ai: [a]}, phrase=True))
         if len(heads) == 1 and _single(np_):
             ed = possessive_ed(np_)
             for a in advs[:4] if ed else []:
@@ -769,8 +978,16 @@ def _tatpurusa(ms: list[dict], relation: str) -> list[dict]:
                 out.append(_cand("N-N", f"{x.lower()}-{n.lower()}", [x.lower(), n.lower()], [x.lower(), n.lower()],
                                  {mi: [x], hi: [n]}, x=x.lower(), y=n.lower()))
         for n in head_n:
+            num = collective_number(n) if _single(n) else None      # loka-traya: 'triad' is a group of three
             for x in _phr(mod):
-                if not chiefly(x.split()[-1], "adj"):
+                nested = "'s " in x                                    # "the Veda's end": its own determiner
+                if num and _single(x):
+                    pl = plural_of(singular_of(x))
+                    out.append(_cand("N of N", f"{n} of {pl}", [n, "of", pl], [], {mi: [x], hi: [n]}, phrase=True))
+                    out.append(_cand("ADJ N", f"{num} {pl}", [num, pl], [], {mi: [x], hi: [n]}, phrase=True,
+                                     note=f"'{num}' is the number '{n}' names ({_short(_defs(n)[0][3], 40)})"))
+                    continue
+                if not chiefly(x.split()[-1], "adj") and not nested:
                     g = x + ("'" if x.endswith("s") else "'s")
                     out.append(_cand("N's N", f"{g} {n}", g.split() + [n], [], {mi: [x], hi: [n]}, phrase=True))
                 out.append(_cand("N of N", f"{n} of {the(x)}{x}", [n, "of"] + x.split(), [], {mi: [x], hi: [n]},
@@ -779,8 +996,12 @@ def _tatpurusa(ms: list[dict], relation: str) -> list[dict]:
                 out.append(_cand("ADJ N", f"{a} {n}", [a, n], [], {mi: [a], hi: [n]}, phrase=True))
         for q in head_q:                                                    # loka-traya: "three worlds"
             for x in _phr(mod):
-                if "num" in pos_of(q) and q.lower() != "one" and not x.endswith("s"):
-                    continue
+                if "num" in pos_of(q) and q.lower() != "one":
+                    x = plural_of(x)
+                    if not x.endswith("s"):
+                        continue
+                elif q.lower().endswith("fold"):                            # "threefold world", not "worlds"
+                    x = singular_of(x)
                 out.append(_cand("ADJ N", f"{q} {x}", [q] + x.split(), [], {mi: [x], hi: [q]}, phrase=True))
     elif mod["pos"] in ("adj", "participle") and head["pos"] == "noun":       # parama-ātman, sarva-bhāva
         for a in _w(mod, {"adj", "pp"}, 3):
@@ -789,17 +1010,22 @@ def _tatpurusa(ms: list[dict], relation: str) -> list[dict]:
     elif head["pos"] == "participle" and relation == "karmadharaya":          # jīva-bhūta: become a soul
         for p in _w(head, {"pp", "verb"}, 2):
             for x in _phr(mod):
-                out.append(_cand("PART N", f"{p} {x}", [p] + x.split(), [], {mi: [x], hi: [p]}, phrase=True))
+                out.append(_cand("PART N", f"{p} {a_(x)}{x}", [p] + x.split(), [], {mi: [x], hi: [p]}, phrase=True))
     elif head["pos"] == "adj" and mod["pos"] == "noun":
         if role == "of":                                                       # loka-traya, puruṣa-uttama
             for a in _w(head, {"adj", "num"}, 3, exclude={"pp", "prp"}):
                 for x in _phr(mod):
                     num = "num" in pos_of(a)
-                    if num and not x.endswith("s") and a.lower() != "one":
-                        continue
+                    if num and a.lower() != "one":
+                        x = plural_of(x)
+                        if not x.endswith("s"):
+                            continue
+                    elif a.lower().endswith("fold"):
+                        x = singular_of(x)
                     out.append(_cand("ADJ N", f"{a} {x}", [a] + x.split(), [], {mi: [x], hi: [a]}, phrase=True))
-                    if not num and (x.endswith("s")):
-                        out.append(_cand("ADJ of N", f"{a} of {x}", [a, "of"] + x.split(), [], {mi: [x], hi: [a]},
+                    xs = plural_of(x)                                   # puruṣa-uttama: "highest of persons"
+                    if not num and xs.endswith("s"):
+                        out.append(_cand("ADJ of N", f"{a} of {xs}", [a, "of"] + xs.split(), [], {mi: [x], hi: [a]},
                                          phrase=True))
         else:                                                                  # adhyātma-nitya: constant in the self
             for a in _w(head, {"adj"}, 3, exclude={"pp", "prp"}):
@@ -831,9 +1057,19 @@ def _kta(ms: list[dict]) -> list[dict]:
             if role not in PART_ROLES:
                 c["reject"] = f"English N-PART reads '{x}' as agent, means or place, not '{role}' (adds a relation)"
             out.append(c)
+        v = verb_lemma(p)
         for x in _phr(mod):
-            out.append(_cand("PART PREP N", f"{p} {role} {the(x)}{x}", [p, role] + x.split(), [], {mi: [x], hi: [p]},
-                             phrase=True))
+            if role == "to" and v and transitive(v):                  # āditya-gata: "reached the sun", not "reached to"
+                out.append(_cand("PART N", f"{p} {the(x)}{x}", [p] + x.split(), [], {mi: [x], hi: [p]}, phrase=True))
+                continue
+            # the instrumental (tṛtīyā) reads as agent or as accompaniment: "joined by" / "joined with";
+            # the accusative of goal takes the verb's attested preposition ("arrived at", "gone to")
+            roles = [role] + (["with"] if role == "by" else [])
+            if role == "to" and v:
+                roles = [goal_preposition(v)]
+            for k, r in enumerate(roles):
+                out.append(_cand("PART PREP N", f"{p} {r} {the(x)}{x}", [p, r] + x.split(), [], {mi: [x], hi: [p]},
+                                 phrase=True, order=k))
     return out
 
 
@@ -846,17 +1082,30 @@ def _upapada(ms: list[dict]) -> list[dict]:
     mi, hi = len(ms) - 2, len(ms) - 1
     mod, head = ms[mi], ms[hi]
     role = mod.get("role") or "object"
-    verbs = list(dict.fromkeys(v for v in (verb_lemma(w) for w in head["words"] if _single(w)) if v))[:3]
-    xs = [w for w in mod["words"] if _single(w) and {"noun", "pron", "det"} & pos_of(w) and not plural(w)][:3]
+    # a past participle or adjective given for the head stays one ('situated in nature'): its -ing form
+    # would change the voice ('situating')
+    stative = [w for w in head["words"] if _single(w) and ("pp" in pos_of(w) or "adj" in pos_of(w))
+               and "prp" not in pos_of(w) and not w.lower().endswith("ing") and "verb" not in pos_of(w)
+               and not re.search(r"(?:er|or)$", w.lower())]
+    verbs = list(dict.fromkeys(v for v in (verb_lemma(w) for w in head["words"] if _single(w) and w not in stative)
+                               if v))[:3]
+    xs = mod.get("_firsts") if "_firsts" in mod else \
+        [w for w in mod["words"] if _single(w) and {"noun", "pron", "det"} & pos_of(w) and not plural(w)][:3]
+    if role != "object":
+        for a in stative[:2]:
+            for x in _phr(mod):
+                out.append(_cand("ADJ PREP N", f"{a} {role} {the(x)}{x}", [a, role] + x.split(), [], {mi: [x], hi: [a]},
+                                 phrase=True))
     for v in verbs:
         ing, er = present_participle(v), agent_noun(v)
         for x in xs:
+            first = x.lower().split("-")                    # a nested first element: 'veda-end'
             if ing:
-                out.append(_cand("N-VERB-ing", f"{x.lower()}-{ing}", [x.lower(), ing], [x.lower(), ing],
-                                 {mi: [x], hi: [ing]}, x=x.lower(), y=ing))
+                out.append(_cand("N-VERB-ing", f"{x.lower()}-{ing}", first + [ing], first + [ing],
+                                 {mi: [x], hi: [ing]}, x=first[-1], y=ing))
             if er and role == "object":
-                out.append(_cand("N-VERB-er", f"{x.lower()}-{er}", [x.lower(), er], [x.lower(), er],
-                                 {mi: [x], hi: [er]}, x=x.lower(), y=er))
+                out.append(_cand("N-VERB-er", f"{x.lower()}-{er}", first + [er], first + [er],
+                                 {mi: [x], hi: [er]}, x=first[-1], y=er))
         for x in _phr(mod):
             if role == "object":
                 if er:
@@ -913,7 +1162,11 @@ def paraphrase(ms: list[dict], relation: str) -> str:
     if relation == "upapada":
         v = next((verb_lemma(x) for x in head["words"] if _single(x) and verb_lemma(x)), w(head))
         role = mod.get("role") or "object"
-        return f"one who {v}s {w(mod)}" if role == "object" else f"{present_participle(v) or v} {role} {w(mod)}"
+        if role == "object":
+            import lemminflect
+            vz = next(iter(lemminflect.getInflection(v, "VBZ") or ()), v + "s") if _single(v) else v
+            return f"one who {vz} {the(w(mod))}{w(mod)}"
+        return f"{present_participle(v) or v} {role} {the(w(mod))}{w(mod)}"
     if relation == "kta-tatpurusa":
         return f"{w(head)} {mod.get('role') or 'by'} {w(mod)}"
     if relation == "karmadharaya":
@@ -964,12 +1217,14 @@ def _evaluate(c: dict, ms: list[dict], stems: set[str], prior: float) -> dict:
         elif h:
             why.append(f"keeps a Sanskrit word: {h}")
     if not phrase and not reject:
-        for p in c["parts"]:
+        for p in (x for part in c["parts"] for x in part.split("-")):
             if not attested(p):
                 reject = f"'{p}' is not a real English word"
     # 1 + 3. attested? in this sense? collision?
     ex = {"attested": False, "collision": None, "dominant": None, "tech": None, "def": None}
-    if sub:
+    if c.get("construction_def"):                # the English construction fixes the sense (N-fold)
+        ex = {**ex, "attested": attested(form), "def": c["construction_def"]}
+    elif sub:
         exs = [existing(s["form"], _groups(ms, s["used"]), RESULT_POS.get(s["pattern"])) for s in sub]
         ex = {"attested": all(e["attested"] and not e["collision"] for e in exs),
               "collision": next((f"{s['form']}: {e['collision']}" for s, e in zip(sub, exs) if e["collision"]), None),
@@ -1031,14 +1286,16 @@ def _evaluate(c: dict, ms: list[dict], stems: set[str], prior: float) -> dict:
     if re.search(r"\bunun|\bnonnon", form):
         score -= 0.25
         why.append("'un-un' stammers")
-    # 4. intelligibility: every content part a common word
-    content = [t.replace("'s", "") for t in (c["parts"] or c["tokens"]) if t.lower() not in GLUE]
-    zmin = min((zipf(t) for t in content), default=0.0)
+    # 4. intelligibility: every content part a common word; an attested non-/un- word is heard through its
+    # base ('nonattachment', Zipf 0, is understood as 'attachment' negated)
+    content = [x for t in (c["parts"] or c["tokens"]) for x in t.replace("'s", "").split("-") if x.lower() not in GLUE]
+    zmin = min((_heard(t) for t in content), default=0.0)
     score += 0.08 * max(-2.0, min(0.0, zmin - 3.0))     # rare parts cost; commonness earns nothing (gloam rule)
     if zmin < 2.5:
         why.append(f"a rare part (Zipf {zmin})")
     if not phrase and not ex["attested"] and zmin < 1.5:
         reject = reject or f"unintelligible on first hearing: a part is rare (Zipf {zmin})"
+    score -= 0.04 * c.get("order", 0)
     # the caller's order: each member's words come best first
     for i, ws in c["used"].items():
         order = [x.lower() for x in ms[i]["words"]]
@@ -1072,6 +1329,98 @@ def _evaluate(c: dict, ms: list[dict], stems: set[str], prior: float) -> dict:
     return {"form": form, "kind": kind, "pattern": pattern, "parts": c["parts"], "models": mods,
             "attested": bool(ex["attested"]), "collision": ex["collision"], "syllables": syl, "stress": s["stress"],
             "words": nwords, "score": round(score, 3), "why": why, "rejected": reject}
+
+
+def _structure(ms: list[dict], compound_type: str | None) -> str:
+    """How the members before the head join: 'coord' (an internal dvandva) or 'chain' (an internal
+    tatpuruṣa: the Veda's end). From the construal's compound.type when it names the internal analysis;
+    else a member with role 'and', or the same English for every modifier (prāṇa, apāna: 'breath'), is a
+    coordination — a genitive chain of a word with itself is not English; else a chain."""
+    mods = ms[:-1]
+    if any(m.get("role") == "and" for m in mods[1:]):
+        return "coord"
+    t = _fold(compound_type or "")
+    h = _head_analysis(compound_type)
+    rest = t[t.find(h) + len(h):] if h and h in t else t
+    if "dvandva" in rest:
+        return "coord"
+    if re.search(r"tatpurusa|karmadharaya", rest):
+        return "chain"
+    firsts = [(m["words"] or [m["stem"]])[0].lower() for m in mods]
+    return "coord" if len(set(firsts)) == 1 and len(firsts) > 1 else "chain"
+
+
+def _joined(stems: list[str]) -> str | None:
+    """The joined stems as an English headword (veda + anta -> 'Vedanta'), vowels merged by sandhi."""
+    a, b = (_fold(s).strip("-") for s in stems)
+    for f in (a + b, a[:-1] + b if a[-1:] in "aeiou" and b[:1] in "aeiou" else None):
+        if f and attested(f) and "noun" in pos_of(f):
+            r = _con().execute("select headword from defs where hw=? order by headword limit 1", (f,)).fetchone()
+            return (r[0] if r else f)
+    return None
+
+
+def _collapse(ms: list[dict], structure: str) -> tuple[list[dict], dict] | None:
+    """The modifiers before the head as one virtual member (its words are noun phrases), so that the
+    two-member generators apply: a negated member by its negated English (a-saṅga: 'nonattachment'),
+    two members coordinated ('breath', 'pleasure and pain') or chained ("the Veda's end", 'Vedanta').
+    Returns ([virtual, head], {phrase: {member index: [English]}}) or None when nothing is to collapse."""
+    mods, head = ms[:-1], ms[-1]
+    idx = list(range(len(mods)))
+    used: dict[str, dict[int, list[str]]] = {}
+    firsts: list[str] = []
+    fused: dict[str, dict[int, list[str]]] = {}     # formation first elements -> the members they render
+    if len(mods) == 1:
+        m = mods[0]
+        if not m["negative"]:
+            return None
+        words = _negated(m)
+        for w in words:
+            used[w] = {0: [w]}
+        pos = m["pos"]
+        firsts = [w for w in words if _single(w) and "noun" in pos_of(w) and not plural(w)][:3]
+    elif len(mods) == 2:
+        lists = [(_negated(m) if m["negative"] else m["words"])[:2] for m in mods]
+        if not all(lists):
+            return None
+        pos = "noun"
+        if structure == "coord":
+            for pick in range(2):
+                parts = [ls[min(pick, len(ls) - 1)] for ls in lists]
+                if len(set(p.lower() for p in parts)) == 1:     # the same English for both: one word, and its plural
+                    for w in dict.fromkeys([parts[0], plural_of(parts[0])]):
+                        used[w] = {i: [parts[0]] for i in idx}
+                    if _single(parts[0]):
+                        firsts.append(parts[0])
+                else:
+                    used[" and ".join(parts)] = {i: [p] for i, p in zip(idx, parts)}
+        else:
+            for x in lists[0]:
+                for y in lists[1]:
+                    used[f"{the(x)}{x}{chr(39) if x.endswith('s') else chr(39) + 's'} {y}"] = {0: [x], 1: [y]}
+                    if _single(x) and _single(y) and not plural(x):
+                        firsts.append(f"{x.lower()}-{y.lower()}")
+                        fused[firsts[-1]] = {0: [x], 1: [y]}
+            j = _joined([m["stem"] for m in mods])
+            if j:
+                used[j] = {0: [j], 1: [j]}
+                firsts.append(j.lower())
+                fused[j.lower()] = {0: [j], 1: [j]}
+    else:
+        return None
+    vm = {"stem": "-".join(m["stem"] for m in mods), "words": list(dict.fromkeys(used)), "pos": pos,
+          "negative": False, "role": next((m.get("role") for m in mods if m.get("role") not in (None, "and")), None),
+          "gloss": " ".join(m["gloss"] for m in mods), "predicate": False, "_firsts": list(dict.fromkeys(firsts))[:3]}
+    return [vm, head], {**fused, **used}
+
+
+def _heard(t: str) -> float:
+    """Zipf of a part as heard: an attested non-X / unX / in-X word by its base X when that is commoner."""
+    z = zipf(t)
+    m = re.fullmatch(r"(?:non-?|un|in|im)([a-z]{3,})", t.lower())
+    if m and attested(t) and attested(m.group(1)) and negative_english(t):
+        z = max(z, zipf(m.group(1)))
+    return z
 
 
 def _head_analysis(compound_type: str | None) -> str:
@@ -1111,30 +1460,51 @@ def case_role(compound_type: str | None) -> str | None:
     return None
 
 
-def candidates(members: list[dict], relation: str) -> list[dict]:
+def candidates(members: list[dict], relation: str, compound_type: str | None = None) -> list[dict]:
     """Every candidate built for the compound, scored, best first; rejected ones carry `rejected`."""
-    ms = _normalize(members)
+    rel = relation if relation in PATTERNS else "tatpurusa"
+    ms = _normalize(members, rel)
     if not ms:
         return []
-    rel = relation if relation in PATTERNS else "tatpurusa"
+    gen, used_map = ms, None
+    if rel in ("tatpurusa", "karmadharaya", "kta-tatpurusa", "upapada") and len(ms) >= 2:
+        col = _collapse(ms, _structure(ms, compound_type))
+        if col:
+            gen, used_map = col
+    elif rel == "bahuvrihi" and len([m for m in ms if not m["negative"]]) >= 3 and \
+            _structure(ms, compound_type) == "coord" and ms[1].get("role") is None:
+        ms[1] = {**ms[1], "role": "and"}             # sukha-duḥkha-saṃjñā: the internal dvandva is the attribute
+        gen = ms
     if rel in ("nan", "derivative"):
-        raw = _privatives(ms)
+        raw = _privatives(gen)
     elif rel == "bahuvrihi":
-        raw = _bahuvrihi(ms)
+        raw = _bahuvrihi(gen)
     elif rel == "kta-tatpurusa":
-        raw = _kta(ms)
+        raw = _kta(gen)
     elif rel == "upapada":
-        raw = _upapada(ms)
+        raw = _upapada(gen)
     elif rel == "dvandva":
-        raw = _dvandva(ms)
+        raw = _dvandva(gen)
     else:
-        raw = _tatpurusa(ms, rel)
+        raw = _tatpurusa(gen, rel)
+    if used_map is not None:                          # back to the real members
+        hi = len(ms) - 1
+        for c in raw:
+            out: dict[int, list[str]] = {}
+            for k, ws in c["used"].items():
+                if k == 1:
+                    out.setdefault(hi, []).extend(ws)
+                    continue
+                for w in ws:
+                    for i, en in (used_map.get(w) or {i: [w] for i in range(hi)}).items():
+                        out.setdefault(i, []).extend(en)
+            c["used"] = out
     stems = set()
     for m in members:
         f = _fold(m.get("stem") or "")
         if len(f) >= 3:
             stems |= {f, f[:-1]} if len(f) >= 5 else {f}      # guṇa ~ guna, veda ~ ved-
-    para = paraphrase(ms, rel)
+    para = paraphrase(gen, rel)
     out, seen = [], set()
     for c in raw:
         if c["form"] in seen:
@@ -1154,10 +1524,10 @@ def candidates(members: list[dict], relation: str) -> list[dict]:
 FLOOR = 0.75   # a formation scoring below this is not put on the card just to fill a slot
 
 
-def formations(members: list[dict], relation: str, k: int = 3) -> list[dict]:
+def formations(members: list[dict], relation: str, k: int = 3, compound_type: str | None = None) -> list[dict]:
     """≤ k candidates, best first, none rejected. When both exist, the best formation (or existing
     word) and the best phrase are both in the list, so the comparison is always on the card."""
-    ok = [c for c in candidates(members, relation) if not c["rejected"]
+    ok = [c for c in candidates(members, relation, compound_type) if not c["rejected"]
           and (c["kind"] != "formation" or c["score"] >= FLOOR)]
     top = ok[:k]
     if k >= 2:

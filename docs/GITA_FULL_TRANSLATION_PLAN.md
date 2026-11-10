@@ -297,6 +297,11 @@ builds through `publish.py`.
 | T8 | Check false positives (affix meanings "after", "one"); public-text cleanliness (no pipeline vocabulary); verse sense and grammar summary for the builder | lead | `pipeline.py`, `publish.py` | ch15 builds |
 | T9 | Scorecard script; iterate ch15; validate on an unseen chapter | lead | `scorecard.py` | Targets met on both |
 
+| T10 | Structural gaps from the ch15 audit: grammar from the analysis store (91 cards had none); sandhi tokens split into padas with their own cards, candidates and constructions (30 tokens); parse card offers the analyses of every split (16 words); member term rows no longer block a compound's options (10); POS names (7) | agent | `pipeline.py`, `compile.py`, `check.py` | Audit counts at 0 |
+| T11 | Source gaps from the audit: inflected kośa entries (aśvattha, oṣadhi, ojas), SKD etymology kept, Mahābhārata counts corrected (hṛd 0 → ≈111), manual affixes, derived words via their base, affix rows and case-use sūtras, Kāśikā gloss on sūtras, Uṇādi where reliable | agent | `sanskrit_card.py`, `evidence.py`, `mbh_usage.py`, `affix_meanings.json` | Audit counts at 0 |
+| T12 | Formation gaps: nested negation, three-member compounds, "fourfold", articles | agent | `formations.py` | Options for the audit's 22 compounds without any |
+| T13 | Blind check against published translations after the line (standard §9; owner, 2026-11-10): mistranslation, missed construal, better word; a better word the pipeline never offered is logged as a pipeline gap | agent | `blindcheck.py`, `prompts3/blindcheck.md` | Run on ch15; findings resolved or defended |
+
 Measured so far (2026-11-10): T1 junk 51.8% → 7.1%, recall 87.9% → 97.0% (99 labelled ch15 words; held-out half 8.9% / 96.3%); T2 a good option for 28 of ch15's 41 compound and privative words, weak for 9, none for 4; T3 15.13 gām carries the earth sense from five texts, audit 0 on ch12 and ch15; T4 93.5% pairwise accuracy held out, but length alone gives 85.2% and word choice is invisible to it, so it ranks versions for a model's judgement and never decides alone. Baseline scorecard: run `ch15-v4`.
 
 ### 7.2 After the iteration

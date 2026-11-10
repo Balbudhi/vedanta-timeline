@@ -35,6 +35,7 @@ describes the code as it is (read from the source, 2026-11-10).
 | `english_roots.py` | current | English words sharing a Sanskrit root through Proto-Indo-European, or carrying its image (`by_sanskrit`) |
 | `english_bench.py` | current | English workbench: semantic search, word profiles, phrase frequency, line metrics, `index_state` |
 | `compare.py` | current (evaluation only) | Content-word overlap of each line with a local reference translation |
+| `blindcheck.py` | current (not yet called by `pipeline.py`) | The blind check of standard §9: after the line exists, one tool-free call per unit (`prompts3/blindcheck.md`) compares it privately with up to six published translations; findings (mistranslation, missed construal with its fork kind, better word, defended) each cite the card's Sanskrit basis; code classifies each better word as a pipeline gap (judgement or retrieval), a standing decision, or not attested; `revisions(run)` gives the review loop S1 parse / S2 choice findings without secondary text; outputs only under the git-ignored `run/RUN/blindcheck/` |
 | `tool.py` | retired with the agentic stages | The agents' command surface; the parse no longer uses it |
 | `seed_terms.json` | current | The plan's seed term decisions (54 rows: 27 preserve, 27 translate); binding unless a translation records a challenge |
 | `prompts3/` | current | `meaning`, `translate`, `review`, `consistency` prompts for `pipeline.py` |
@@ -117,9 +118,11 @@ JAVA_HOME=/opt/homebrew/opt/openjdk@21 $PY -m pytest scripts/gita/translate/test
 
 1. **Parse** (`drive.py construe`), tool-free and read-only. The card (`compile.construe_input`)
    gives, in this order: the BORI verse; for each token the grammar engine's candidate analyses of
-   each of its padas (tokens are mapped to padas through the packet's `bori_token`, so a
-   sandhi-joined token has several), the top 8 with their derivation (prakṛti + pratyaya with
-   sūtras) and up to 40 further analyses without; the neighbouring verses; and last every
+   each of its forms (`token_forms`: the primary split's padas, mapped through the packet's
+   `bori_token`, so a sandhi-joined token has several; then the token itself and its pausal form;
+   then the padas of every other candidate split, listed as `other_splits`), deduplicated, each
+   form's top 8 with their derivation (prakṛti + pratyaya with sūtras) and up to 40 further analyses
+   without, indeclinables first; the neighbouring verses; and last every
    commentary passage (14–16, from 13 commentators). Output per word: analysis id (or a manual
    analysis with the reason every candidate fails), stem, root, upasargas, class, compound,
    relation; referents, supplied words, forks, `continues_into_next`. Reviewed for grammar. Only
@@ -131,8 +134,13 @@ JAVA_HOME=/opt/homebrew/opt/openjdk@21 $PY -m pytest scripts/gita/translate/test
       sūtras of every affix and case), M3 lexical texts (Amarakośa, Amaraviveka, Halāyudha,
       Vaijayantī, Yādavakośa, Ākhyātacandrikā, Nirukta, Nighaṇṭu, Śabdakalpadruma, Vācaspatya),
       M4 usage (Gītā places and lines; Mahābhārata count, by parvan, examples), M5 the commentators'
-      clauses at this verse, and every source's status. Compound members carry M2 and M3.
-      `audit` checks that every kośa or Nirukta work with an entry is shown.
+      clauses at this verse, and every source's status. Compound members carry M2 and M3. The
+      grammar is the chosen analysis's, read from the analysis store by `analysis_id`
+      (`sanskrit_card.resolve`), with its kṛt or taddhita as `affix`. Closed-class words that carry
+      content (`evidence.CONTENT_CLOSED`: adhas, tatas, bhūyas, evam, sarva, anya, māmaka …) are
+      treated as content words. A sandhi-joined token lists its `padas`, each a word of its own:
+      lemma (with its upasargas), grammar, relation, and for a content pada its own M1–M5 card and its
+      members' cards. `audit` checks that every kośa or Nirukta work with an entry is shown.
    2. Model call `meaning` on the Sanskrit-only view (no English term rows, no English case hints):
       per word the literal meaning with its grounds, what commentators say it refers to here, the
       root image, readings, a search phrase and remembered English words. Code checks that each
@@ -141,6 +149,10 @@ JAVA_HOME=/opt/homebrew/opt/openjdk@21 $PY -m pytest scripts/gita/translate/test
    3. Code finds up to 12 English candidates per word: semantic search, image search and the reverse
       dictionary first, then remembered words (≤4), then root words (≤2); each with its matching and
       modern senses, dictionary loci, frequency, stress, origin and, for phrases, book frequency.
+      A sandhi-joined token's candidates are found per content pada, from the meaning step's member
+      for that pada (`pipeline.pada_senses`), each marked with its `pada`. Candidates and
+      constructions are withheld only where an owner row names the word itself; a member's row fixes
+      that member's English in the constructions.
    4. Model call `translate`: the prompt carries ENGLISH_CRAFT's five principles and steps 3–6, the
       standard's §7.1–§7.17, §8.1 and §8.5, verbatim from the files at run time. Returns the line,
       the slotted line (each word's English at its place), per word the English, kind (a–e),
@@ -159,7 +171,8 @@ Parse (`check.construe`, `check.forbidden_reads`):
 - Every word has a construal.
 - `analysis_id` is one of the word's candidates, or a manual analysis is given.
 - The word class is valid; a stem is present; a root is a bare `√X`.
-- A sandhi-joined token without one analysis gives one entry per pada.
+- A sandhi-joined token without one analysis gives one entry per pada (of the primary split, or of
+  one of its `other_splits`).
 - Each fork kind is valid; `continues_into_next` is a boolean.
 - The agent touched no forbidden path and ran no command outside its folder or the tool.
 
@@ -195,18 +208,18 @@ Translate (`pipeline.check_unit`, `pipeline.line_errors`, `pipeline.slot_errors`
 
 ## Known defects
 
-- The Gītā-usage lines (`evidence.elsewhere_section`) can include a different word that the grammar
-  engine also analyses with this stem (aśvatthāmā under aśvattha).
-- `mbh_usage` counts whole words only: compound members and words fused by vowel sandhi (caiva) are
-  not counted; homographs the grammar's lexicon knows are excluded and counted, others are not.
-  Four lemmas of chapters 12 and 15 get no paradigm (āviś, ādhā, samādhā, saṃmūḍha).
-- Manually analysed words (40 of 261 in the chapter 15 parse of 2026-11-09) have no derivation.
-- The consistency decisions are not written to `data/glossary/term_policy.json`; that table is the
-  owner's, and only owner-approved rows go into it.
+Measured on chapter 15 (2026-11-10, after the audit fixes T10–T13 of the plan):
+- Mahābhārata usage: whole words only (compound members and vowel-fused words are not counted); a form
+  shared with another common word is counted and marked "shared" (kṛt: 25 certain + 1,066 shared); āśaya's
+  lines are mostly āśayā; no counts by sense.
+- Kośa lookup leaves out forms that are themselves other headwords (jagatī, rasanā, muktā …): 5 lemma–work
+  pairs in ch15, 10 in ch12.
+- Case uses (2.3.42, 2.3.65 …) are detected by code from the relation's head and worded as possibilities;
+  2.3.65 on an ownership genitive is a known false positive.
+- 13 ch15 cards (all compounds) carry no lexical entry of their own; their members carry the evidence.
+- Two content padas (yataḥ, mattaḥ) and a few closed-class words get no English candidates.
+- The blind check varies run to run (17–23 missed construals on the same chapter): one run is a sample.
 - `GITA_JOB_LOG`, `tool.py` and `check.lexicon` serve only the retired agentic stages.
-- Publication: see the bridge section below for what the builder still requires.
-
-The plan's [§5](../../../docs/GITA_FULL_TRANSLATION_PLAN.md#5-gaps) lists the gaps and their state.
 
 ## Outputs
 

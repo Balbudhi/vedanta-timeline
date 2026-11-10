@@ -109,7 +109,10 @@ def fold(s: str) -> str:
 
 def term_rows(lemma: str) -> list[dict]:
     """The owner's standing decisions for a lemma (term_policy.json); where the owner's table has none,
-    the plan's seed decisions (§4), marked seed: binding unless the translator records a challenge."""
+    the plan's seed decisions (§4), marked seed: binding unless the translator records a challenge. An empty
+    lemma has none (the default pattern '^$' would match it)."""
+    if not lemma:
+        return []
     return _rows(lemma, TERM_POLICY) or [dict(r, seed=True) for r in _rows(lemma, SEED_TERMS)]
 
 
@@ -204,17 +207,80 @@ def keeps(text: str, iast: str) -> bool:
 
 # ---------------------------------------------------------------- card
 def lemma_map(cons: list[dict]) -> tuple[dict, dict]:
-    """(locus, i) -> {word: lemma, members: [lemma]}; lemma -> evidence entry. Same normalisation as
-    the evidence layer (pari-upa-ās -> paryupās)."""
+    """(locus, i) -> {word: lemma, members: [lemma], padas: {pada: lemma}, pada_members: {pada: [lemma]}};
+    lemma -> evidence entry. Same normalisation as the evidence layer (pari-upa-ās -> paryupās). A place
+    is a word's, a member's or a pada's by its own mark (evidence marks member places and pada places),
+    never by the lemma's kinds elsewhere: ātman, a member of one compound, is the word itself at 15.11,
+    not its member. A sandhi-joined token's word is its main pada's lemma (main_pada); each pada keeps
+    its own lemma (upalabh for tathopalabhyate, not the last pada only)."""
     import evidence
     ents = evidence.lemmas_from_construals(cons)
     pos: dict = {}
     for stem, e in ents.items():
-        member = "member" in (e.get("kinds") or [])
         for p in e["places"]:
-            d = pos.setdefault((p["locus"], p["i"]), {"word": None, "members": []})
-            (d["members"].append(stem) if member else d.__setitem__("word", stem))
+            d = pos.setdefault((p["locus"], p["i"]), {"word": None, "members": [], "padas": {}, "pada_members": {}})
+            if p.get("member"):
+                (d["pada_members"].setdefault(p["pada"], []) if p.get("pada") else d["members"]).append(stem)
+            elif p.get("pada"):
+                d["padas"][p["pada"]] = stem
+            else:
+                d["word"] = stem
+    for c in cons:
+        for w in c["words"]:
+            d = pos.get((c["locus"], w["i"]))
+            if d and d["word"] is None and d["padas"]:
+                main = main_pada([{**x, "lemma": d["padas"].get(x["pada"])} for x in sandhi_padas(w)], ents)
+                d["word"] = main["lemma"] if main else None
     return pos, ents
+
+
+SANDHI_JOIN = "two words joined by sandhi"
+
+
+def has_card(lemma: str | None, cls: str | None) -> bool:
+    """A word or pada gets the M1–M5 Sanskrit card: a content word or name, or a closed-class word that
+    carries content (evidence.CONTENT_CLOSED: adhas, tatas, sarva, anya, māmaka …). True particles
+    (ca, eva, hi, na …) and the personal and demonstrative pronouns do not."""
+    import evidence
+    return cls in ("content", "name") or (lemma or "").strip("-") in evidence.CONTENT_CLOSED
+
+
+def gets_candidates(lemma: str | None, cls: str | None) -> bool:
+    """English candidates are found for every word outside the closed classes, and for a closed-class
+    word that carries content (evidence.CONTENT_CLOSED)."""
+    import evidence
+    return cls not in CLOSED or (lemma or "").strip("-") in evidence.CONTENT_CLOSED
+
+
+def sandhi_padas(w: dict) -> list[dict]:
+    """The padas of a sandhi-joined token, each read from its own fields or its nested `manual` (older
+    runs write `manual.parts` with `form`; a stem 'ca + api' without padas is split on ' + '), as
+    [{pada, stem, class, analysis_id, root, upasargas, gram, krt, taddhita, compound, members, relation}];
+    [] for any other word. `pada` is the key evidence records on the pada's places."""
+    man = w.get("manual") or {}
+    given = man.get("padas") or man.get("parts")
+    if not given and " + " in (w.get("stem") or ""):
+        given = [{"stem": x.strip(), "word_class": w.get("word_class")} for x in w["stem"].split(" + ")]
+    out = []
+    for p in given or []:
+        if not isinstance(p, dict):
+            continue
+        own = {**p, **(p.get("manual") or {})}
+        rel = own.get("relation")
+        out.append({"pada": p.get("pada") or p.get("form") or own.get("stem"), "stem": own.get("stem"),
+                    "class": p.get("word_class") or own.get("word_class") or "content", "analysis_id": p.get("analysis_id"),
+                    "root": own.get("root"), "upasargas": list(own.get("upasargas") or []), "gram": own.get("gram"),
+                    "krt": own.get("krt"), "taddhita": own.get("taddhita"), "compound": own.get("compound"),
+                    "members": own.get("members"), "relation": rel if isinstance(rel, dict) else None})
+    return out
+
+
+def main_pada(padas: list[dict], ents: dict) -> dict | None:
+    """The pada that stands for a sandhi-joined token where one lemma is needed (the token's lemma, its
+    `sanskrit` card, the consistency pass): the one content pada with a root, else the last content pada."""
+    content = [p for p in padas if p.get("lemma") and has_card(p["lemma"], p.get("class"))]
+    rooted = [p for p in content if p.get("root") or (ents.get(p["lemma"]) or {}).get("root")]
+    return rooted[0] if len(rooted) == 1 else (content[-1] if content else None)
 
 
 _ROOTS_CACHE: dict = {}
@@ -377,10 +443,18 @@ def select_words(sn: dict, root: str | None, k: int = 6) -> list[dict]:
 _SELECT = threading.BoundedSemaphore(int(os.environ.get("GITA_SELECT_THREADS", "4")))
 
 
-def constructions(w: dict, sn: dict) -> list[dict]:
+# The meaning prompt's parts of speech -> formations.py's (noun | adj | participle | verb | adv | particle);
+# "adjective" and "adverb" had matched nothing there, and 7 of chapter 15's compounds lost their constructions.
+FORMATION_POS = {"noun": "noun", "verb": "verb", "participle": "participle", "adjective": "adj", "adj": "adj",
+                 "adverb": "adv", "adv": "adv", "particle": "particle", "conjunction": "particle", "pronoun": "adj",
+                 "numeral": "adj", "determiner": "adj"}
+
+
+def constructions(w: dict, sn: dict, fixed: dict[str, list[str]] | None = None) -> list[dict]:
     """ENGLISH_CRAFT step 3b–3d by code (formations.py): for a compound or a privative word, the best
     existing word, the best short phrase and the best formation built from the members' English, each
-    with its pattern, models and paraphrase, set side by side for the translator to compare."""
+    with its pattern, models and paraphrase, set side by side for the translator to compare. `fixed`
+    maps a member stem to its standing English (member_words): that member is built from those words."""
     comp = w.get("compound") or {}
     members = sn.get("members") or []
     if not comp or not members:
@@ -392,18 +466,21 @@ def constructions(w: dict, sn: dict) -> list[dict]:
     role = F.case_role(comp.get("type"))
     ms = []
     for i, m in enumerate(members):
-        pos = ((m.get("senses") or [{}])[0]).get("pos") or "noun"
+        raw = ((m.get("senses") or [{}])[0]).get("pos") or "noun"
+        pos = FORMATION_POS.get(raw.strip().lower(), "noun")
         neg = bool(m.get("negative")) or (m.get("stem") or "").strip("-") in NEGATIVE
-        if pos in ("particle", "conjunction") and not neg:
+        if pos == "particle" and not neg:
             continue  # a joining particle (ca) is not a member of the formation
-        heads = [h for sn_ in m.get("senses") or [] for h in sn_.get("heads") or [] if h and " " not in h.strip()]
-        found = [c["word"] for c in select_words({"senses": m.get("senses") or [], "remembered": m.get("remembered") or []},
-                                                 None, k=4)] if pos != "particle" else []
-        # the meaning step's own headwords first (the plain word for the sense), then the retrieved ones,
-        # each kept only if the candidate engine also admits it or it is the step-1 headword
-        # the members' words: the step-1 headwords for exactly this sense, else the single best retrieved word;
-        # wider lists ("kingdom", "liquor", "knife") made unusable formations (ch15-v6)
-        words = [] if neg else (list(dict.fromkeys(heads))[:2] or found[:1])
+        standing = next((ws for st, ws in (fixed or {}).items() if ws and _same_stem(st, m.get("stem"))), None)
+        if standing and not neg:
+            words = standing[:2]
+        else:
+            heads = [h for sn_ in m.get("senses") or [] for h in sn_.get("heads") or [] if h and " " not in h.strip()]
+            found = [c["word"] for c in select_words({"senses": m.get("senses") or [], "remembered": m.get("remembered") or []},
+                                                     None, k=4)] if not neg and not heads else []
+            # the members' words: the step-1 headwords for exactly this sense, else the single best retrieved word;
+            # wider lists ("kingdom", "liquor", "knife") made unusable formations (ch15-v6)
+            words = [] if neg else (list(dict.fromkeys(heads))[:2] or found[:1])
         if not words and not neg:
             return []  # a content member with no English word: no formation can be built from it
         ms.append({"stem": m.get("stem"), "words": words, "pos": pos, "negative": neg,  # a privative passes its negation
@@ -412,11 +489,18 @@ def constructions(w: dict, sn: dict) -> list[dict]:
         return []
     return [{k: x for k, x in f.items() if k in ("form", "kind", "label", "pattern", "models", "paraphrase", "words", "why",
                                                  "attested")}
-            for f in F.formations(ms, rel, k=6) if not ugly(f.get("form") or "") and not too_long(f)
-            and not loses_negation(sn, f.get("form") or "")][:3]
+            for f in F.formations(ms, rel, k=6, compound_type=comp.get("type")) if not ugly(f.get("form") or "") and not too_long(f)
+            and not loses_negation(sn, f.get("form") or "") and not hybrid(f.get("form") or "")][:3]
 
 
-NEG_CUE = re.compile(r"\b(not|no|non|without|lacking|free (?:of|from)|absence|un\w+|in\w*less|\w+less)\b|\bnon-", re.I)
+def hybrid(form: str) -> bool:
+    """A Sanskrit–English hyphenated hybrid (§7.16: 'guṇa-born'), which line_errors rejects in a line."""
+    return any(any(re.search(r"[āīūṛṝḷṅñṭḍṇśṣḥṃ]", x) for x in t.split("-"))
+               and not all(re.search(r"[āīūṛṝḷṅñṭḍṇśṣḥṃ]", x) for x in t.split("-"))
+               for t in re.findall(r"[\w’']+(?:-[\w’']+)+", form))
+
+
+NEG_CUE = re.compile(r"\b(not|no|non|never|without|lacking|free (?:of|from)|devoid of|absence of|absent)\b|\bnon-", re.I)
 NEG_FORM = re.compile(r"\b(not|no|non\w*|without|free (?:of|from)|un\w+|in\w+|im\w+|dis\w+|\w+less)\b|\bnon-", re.I)
 
 
@@ -432,7 +516,7 @@ def loses_negation(sn: dict, form: str) -> bool:
 def too_long(f: dict) -> bool:
     """A phrase competes with a formation only when short (owner, 2026-11-10): more than three content-bearing
     words is a gloss, not a rendering."""
-    words = [w for w in re.findall(r"[\w'’-]+", f.get("form") or "") if w.lower() not in ("the", "a", "an")]
+    words = [t for t in tokens(f.get("form") or "") if t not in EN_FUNCTION and t not in ("and", "or", "nor", "but")]
     return len(words) > 3
 
 
@@ -457,14 +541,131 @@ ENGLISH_KEYS = ("standing", "english_case")  # owner decisions and case hints in
 
 def meaning_view(card: dict) -> dict:
     """The card for step 1 (the meaning call): Sanskrit only, so the owner's English decisions and case
-    hints are removed; every word keeps its grammar and its M1–M5 Sanskrit card."""
-    return {**card, "verses": [{**v, "words": [{k: x for k, x in w.items() if k not in ENGLISH_KEYS} for w in v["words"]]}
-                               for v in card["verses"]]}
+    hints are removed (from padas too); every word keeps its grammar and its M1–M5 Sanskrit card. The pada
+    whose card is the token's `sanskrit` says so (`sanskrit_is_word`) instead of repeating it."""
+    def pada(x: dict, w: dict) -> dict:
+        y = {k: v for k, v in x.items() if k not in ENGLISH_KEYS}
+        if y.get("sanskrit") and y["sanskrit"] == w.get("sanskrit"):
+            y.pop("sanskrit")
+            y["sanskrit_is_word"] = True
+        return y
+
+    def word(w: dict) -> dict:
+        d = {k: x for k, x in w.items() if k not in ENGLISH_KEYS}
+        if w.get("padas"):
+            d["padas"] = [pada(x, w) for x in w["padas"]]
+        return d
+    return {**card, "verses": [{**v, "words": [word(w) for w in v["words"]]} for v in card["verses"]]}
+
+
+def _key(s: str | None) -> str:
+    return re.sub(r"[^a-z]", "", fold(s or ""))
+
+
+def _same_stem(a: str | None, b: str | None) -> bool:
+    """Two stems name one word: equal without diacritics or hyphens, or one the other's n-stem (karma,
+    karman)."""
+    x, y = _key(a), _key(b)
+    return bool(x) and bool(y) and (x == y or (abs(len(x) - len(y)) == 1 and (x.startswith(y) or y.startswith(x))
+                                               and min(len(x), len(y)) >= 3))
+
+
+def pada_senses(padas: list[dict], sn: dict) -> list[dict]:
+    """The step-1 sense of each pada of a sandhi-joined token, from the meaning output's `members` of the
+    token aligned to the padas in order: a member is a pada's when its stem is the pada's stem or lemma,
+    with or without the pada's upasargas (upa-labh for the pada labh); members that are no pada's (manas,
+    ṣaṣṭha) belong, in order, to the pada they spell (manaḥṣaṣṭhāni), a compound whose `members` they
+    are. Without members, a token with one content pada gives that pada the token's own sense."""
+    def exact(m: dict, x: dict) -> bool:
+        ups = "".join(_key(u) for u in x.get("upasargas") or [])
+        names = {_key(x.get("stem")), _key(x.get("lemma")), _key(x.get("pada"))} - {""}
+        k = _key(m.get("stem"))
+        return bool(k) and (k in names or any(k == ups + n for n in names))
+    n = len(padas)
+    got: list[list[tuple[dict, bool]]] = [[] for _ in padas]
+    j = 0
+    for m in sn.get("members") or []:
+        hit = next((t for t in range(j, n) if exact(m, padas[t])), None)
+        if hit is not None:
+            j = hit
+            got[j].append((m, True))
+            continue
+        if any(e for _, e in got[j]) and j + 1 < n:
+            j += 1
+        got[j].append((m, False))
+    content = [t for t, x in enumerate(padas) if x.get("lemma") and gets_candidates(x["lemma"], x.get("class"))]
+    out = []
+    for t, x in enumerate(padas):
+        ms = [m for m, _ in got[t]]
+        if len(ms) == 1:
+            s = {"stem": ms[0].get("stem"), "senses": ms[0].get("senses") or [], "negative": bool(ms[0].get("negative"))}
+        elif ms:
+            s = {"stem": x.get("stem"), "senses": [y for m in ms for y in m.get("senses") or []], "members": ms}
+        elif content == [t] and sn.get("senses"):
+            s = {"stem": x.get("stem"), "senses": sn["senses"]}
+        else:
+            s = {}
+        if s and content == [t]:
+            s.update({k: sn[k] for k in ("image", "remembered") if sn.get(k)})
+        if s:
+            s["search"] = " ".join(y.get("words") or "" for y in s["senses"]).strip()
+            s["literal"] = "; ".join(y.get("words") or "" for y in s["senses"])
+        out.append(s)
+    return out
+
+
+def _base_form(word: str) -> bool:
+    """The word is a dictionary form of itself ('world', 'longing'), not an inflection ('worlds', 'longs')."""
+    try:
+        from lemminflect import getAllLemmas
+    except ImportError:
+        return True
+    ls = getAllLemmas(word)
+    return not ls or word in {x for v in ls.values() for x in v}
+
+
+def member_words(w: dict) -> dict[str, list[str]]:
+    """Member stem -> the member's standing English (owner rows and plan seeds that name the member): a
+    translate row's single words in their dictionary form ('world' from 'the world'; 'worlds', 'longs'
+    only when no other is given), a preserve row's kept Sanskrit; the constructions are built with these
+    instead of the member's retrieved words."""
+    out: dict[str, list[str]] = {}
+    for r in w.get("standing") or []:
+        m = r.get("member")
+        if not m:
+            continue
+        if r.get("policy") == "translate":
+            ws = [re.sub(r"^(the|a|an) ", "", e.strip().lower()) for e in r.get("english") or []]
+            ws = [x for x in ws if x and " " not in x]
+            ws = [x for x in ws if _base_form(x)] or ws
+        else:
+            ws = [r.get("keep")] if r.get("keep") else []
+        out[m] = list(dict.fromkeys(out.get(m, []) + ws))
+    return out
+
+
+OPEN_POS = {"pronoun": "adjective", "determiner": "adjective", "particle": "adverb", "conjunction": "adverb"}
+
+
+def open_senses(sn: dict, lemma: str | None) -> dict:
+    """A closed-class word that carries content (evidence.CONTENT_CLOSED) is searched as the open class it
+    works as here (sarva 'all' an adjective, atas 'hence' an adverb): english_select finds no English for
+    a sense the meaning step tags pronoun or particle. Other words' senses are unchanged."""
+    import evidence
+    if (lemma or "").strip("-") not in evidence.CONTENT_CLOSED:
+        return sn
+    return {**sn, "senses": [{**x, "pos": OPEN_POS.get((x.get("pos") or "").strip().lower(), x.get("pos"))}
+                             for x in sn.get("senses") or []]}
 
 
 def translate_card(card: dict, senses: dict) -> dict:
     """The card for steps 3–6: grammar, the step-1 sense, the step-2 English candidates with their
-    definitions, standing decisions. The Sanskrit evidence has done its work in step 1."""
+    definitions, standing decisions. The Sanskrit evidence has done its work in step 1. Candidates and
+    constructions are withheld only where an owner row names the word itself (a member's row fixes that
+    member's words in the constructions instead). A sandhi-joined token's padas are presented as its
+    parts, each with its own sense (pada_senses) and, for a pada that is a compound, its constructions;
+    the token's `candidates` are its content padas' candidates, each marked with its `pada` (the
+    pada's stem, as in `parts`)."""
     verses = []
     for v in card["verses"]:
         words = []
@@ -474,15 +675,41 @@ def translate_card(card: dict, senses: dict) -> dict:
             for k in ("literal", "analysis", "image", "readings", "senses"):
                 if sn.get(k):
                     d[k] = sn[k]
-            owner_rows = [r for r in w.get("standing") or [] if not r.get("seed")]
-            if w.get("class") not in CLOSED and not owner_rows and sn:  # a seed row may be challenged: give candidates
-                d["candidates"] = select_words(sn, (w.get("root") or "").split(" ")[0] or None)
-                cons = constructions(w, sn)
+            own_rows = [r for r in w.get("standing") or [] if not r.get("seed") and not r.get("member")]
+            if w.get("padas"):
+                d["padas"], cands = _pada_evidence(w, sn)
+                if cands is not None:
+                    d["candidates"] = cands
+            elif gets_candidates(w.get("lemma"), w.get("class")) and not own_rows and sn:  # a seed row may be challenged
+                d["candidates"] = select_words(open_senses(sn, w.get("lemma")), (w.get("root") or "").split(" ")[0] or None)
+                cons = constructions(w, sn, member_words(w))
                 if cons:
                     d["constructions"] = cons
             words.append(d)
         verses.append({**v, "words": words})
     return {**card, "verses": verses}
+
+
+def _pada_evidence(w: dict, sn: dict) -> tuple[list[dict], list[dict] | None]:
+    """(the padas for the translate card, the token's candidates or None): per content pada without an
+    owner row of its own, select_words on its sense and its root; constructions for a pada that is a
+    compound with members in the sense."""
+    rows = w.get("standing") or []
+    out, cands, any_cands = [], [], False
+    for x, s in zip(w["padas"], pada_senses(w["padas"], sn)):
+        y = {k: v for k, v in x.items() if k not in SANSKRIT_ONLY}
+        if s.get("senses"):
+            y["senses"] = s["senses"]
+        own = [r for r in rows if r.get("member") == x.get("stem") and not r.get("seed")]
+        if x.get("lemma") and gets_candidates(x["lemma"], x.get("class")) and not own and s.get("senses"):
+            any_cands = True
+            cands += [{**cd, "pada": x.get("stem")}
+                      for cd in select_words(open_senses(s, x["lemma"]), (x.get("root") or "").split(" ")[0] or None)]
+            cons = constructions(x, s, {}) if s.get("members") else []
+            if cons:
+                y["constructions"] = cons
+        out.append(y)
+    return out, (cands if any_cands else None)
 
 
 def sanskrit_summary(card: dict) -> dict:
@@ -557,13 +784,26 @@ def meaning_errors(m: dict | None, card: dict) -> list[str]:
     return errs
 
 
+def _name(x) -> str | None:
+    return x.get("name") if isinstance(x, dict) else (x if isinstance(x, str) and x.strip() else None)
+
+
+def grammar_of(locus: str, w: dict) -> tuple[str | None, str | None]:
+    """(grammar, affix) of the chosen analysis: the analysis store's record by analysis_id with its gram
+    built from its own fields (sanskrit_card.resolve; the verse packet is only the fallback), else the
+    manual analysis's own gram; the affix names its kṛt and taddhita ('kṛt kta', 'taddhita tva'). Keyed
+    by the token's sandhi spelling in the packet's top 8, 91 of chapter 15's words had no grammar and
+    lost their case hint (dvaṃdvair with vimukta: 'from')."""
+    import sanskrit_card as S
+    with _LOOKUP:
+        a, _, gram = S.resolve(locus, w)
+    src = a or (w.get("manual") or {})
+    affix = "; ".join(f"{label} {n}" for k, label in (("krt", "kṛt"), ("taddhita", "taddhita")) for n in [_name(src.get(k))] if n)
+    return gram, affix or None
+
+
 def gram_of(locus: str, w: dict) -> str | None:
-    if w.get("manual"):
-        return (w["manual"] or {}).get("gram")
-    for a in C.verse_packet(locus)["forms"].get(w["form"], {}).get("analyses", []):
-        if a.get("id") == w.get("analysis_id"):
-            return a.get("gram")
-    return None
+    return grammar_of(locus, w)[0]
 
 
 RELEASE = ("mukta", "vimukta", "vinirmukta", "rahita", "hīna", "vihīna", "varjita", "vivarjita", "viyukta", "apeta", "vigata", "śūnya")
@@ -592,7 +832,61 @@ def case_rule(grammar: str | None, head: str | None) -> str | None:
     return None
 
 
+def _head_lemma(loc: str, c: dict, pos: dict, rel: dict) -> str | None:
+    h = rel.get("head")
+    if not isinstance(h, int):
+        return None
+    return (pos.get((loc, h)) or {}).get("word") or next((x.get("stem") for x in c["words"] if x["i"] == h), None)
+
+
+def _compound(comp: dict, members: list[dict]) -> dict:
+    return {"type": comp.get("type") or SANDHI_JOIN, "analysis": comp.get("vigraha"),
+            "members": [{"stem": m.get("stem"), "class": m.get("word_class"), "grammar": m.get("gram"),
+                         "morphemes": max(1, len(m.get("members") or [])) + len(m.get("upasargas") or [])} for m in members]}
+
+
+def pada_card(loc: str, c: dict, pd: dict, p: dict, pos: dict, ents: dict, forms: dict) -> dict:
+    """One pada of a sandhi-joined token as a word of its own: lemma, class, analysis, root and upasargas
+    (its own, else its lemma's: upa-√labh), grammar and affix (grammar_of on the pada), relation and case
+    hint, its compound structure, and for a content pada (has_card) its own M1–M5 card and its compound
+    members' M2–M3 cards."""
+    lemma = (p.get("padas") or {}).get(pd["pada"])
+    ups = pd["upasargas"] or list((ents.get(lemma) or {}).get("upasargas") or [])
+    word = {"form": pd["pada"], "analysis_id": pd["analysis_id"], "stem": pd["stem"], "root": pd["root"], "upasargas": ups,
+            "compound": pd["compound"], "word_class": pd["class"],
+            "manual": None if pd["analysis_id"] else {k: pd[k] for k in ("gram", "stem", "root", "krt", "taddhita") if pd.get(k)}}
+    gram, affix = grammar_of(loc, word)
+    rel = pd.get("relation") or {}
+    x = {"pada": pd["pada"], "stem": pd["stem"], "lemma": lemma or pd["stem"], "class": pd["class"],
+         "analysis_id": pd["analysis_id"], "root": pd["root"], "upasargas": ups or None, "grammar": gram}
+    if affix:
+        x["affix"] = affix
+    if rel:
+        x["depends_on"] = forms.get(rel.get("head")) if isinstance(rel.get("head"), int) else rel.get("head")
+        x["relation"] = rel.get("role")
+    rule = case_rule(gram, _head_lemma(loc, c, pos, rel))
+    if rule:
+        x["english_case"] = rule
+    if pd.get("compound") or pd.get("members"):
+        x["compound"] = _compound(pd.get("compound") or {"type": "compound"}, pd.get("members") or [])
+    if lemma and has_card(lemma, pd["class"]):
+        ev = sanskrit_at(ents.get(lemma), loc, word)
+        if ev:
+            x["sanskrit"] = ev
+        ms = (p.get("pada_members") or {}).get(pd["pada"]) or []
+        if ms:
+            x["member_sanskrit"] = {m: member_at(ents.get(m)) for m in ms}
+    return {k: v for k, v in x.items() if v is not None}
+
+
 def unit_card(unit: list[str], cons: dict, pos: dict, ents: dict, fixed: dict | None = None) -> dict:
+    """The unit's card for step 1 (meaning_view) and, through translate_card, steps 3–6. Per word: lemma,
+    class, analysis, root, grammar and affix (grammar_of), relation, English case hint, compound
+    structure, the M1–M5 Sanskrit card of a word that carries content (has_card) and M2–M3 of its
+    content members, standing decisions and fixed renderings. A sandhi-joined token lists its `padas`,
+    each a word of its own (pada_card); its compound members are the padas (so `parts` are checked per
+    pada), its `sanskrit` is its main pada's card (main_pada), and its standing rows are its padas'
+    rows, each marked with the pada's stem as member."""
     fixed = fixed or {}
     verses = []
     for loc in unit:
@@ -600,33 +894,43 @@ def unit_card(unit: list[str], cons: dict, pos: dict, ents: dict, fixed: dict | 
         forms = {x["i"]: x["form"] for x in c["words"]}
         words = []
         for w in c["words"]:
-            p = pos.get((loc, w["i"]), {"word": None, "members": []})
-            lemma = p["word"] or w.get("stem")
+            p = pos.get((loc, w["i"])) or {}
+            lemma = p.get("word") or w.get("stem")
             rel = w.get("relation") or {}
-            head_lemma = (pos.get((loc, rel.get("head")), {}).get("word") or next((x.get("stem") for x in c["words"] if x["i"] == rel.get("head")), None)) \
-                if isinstance(rel.get("head"), int) else None
+            gram, affix = grammar_of(loc, w)
             d = {"i": w["i"], "form": w["form"], "lemma": lemma, "class": w.get("word_class"), "analysis_id": w.get("analysis_id"),
-                 "root": w.get("root"), "upasargas": w.get("upasargas") or None, "grammar": gram_of(loc, w),
+                 "root": w.get("root"), "upasargas": w.get("upasargas") or None, "grammar": gram,
                  "depends_on": forms.get(rel.get("head")) if isinstance(rel.get("head"), int) else rel.get("head"),
                  "relation": rel.get("role")}
-            rule = case_rule(d["grammar"], head_lemma)
+            if affix:
+                d["affix"] = affix
+            rule = case_rule(gram, _head_lemma(loc, c, pos, rel))
             if rule:
                 d["english_case"] = rule
-            sandhi = (w.get("manual") or {}).get("padas") or (w.get("manual") or {}).get("parts")
-            if w.get("compound") or sandhi:
-                comp = w.get("compound") or {}
-                parts = sandhi or w.get("members") or []
-                d["compound"] = {"type": comp.get("type") or "two words joined by sandhi", "analysis": comp.get("vigraha"),
-                                 "members": [{"stem": m.get("stem"), "class": m.get("word_class"), "grammar": m.get("gram"),
-                                              "morphemes": max(1, len(m.get("members") or [])) + len(m.get("upasargas") or [])}
-                                             for m in parts]}
-            if w.get("word_class") in ("content", "name") or d.get("compound"):
-                ev = sanskrit_at(ents.get(lemma), loc, w)
-                if ev:
-                    d["sanskrit"] = ev
-                if d.get("compound"):
-                    d["member_sanskrit"] = {m: member_at(ents.get(m)) for m in p["members"]}
-            rows = term_rows(lemma or "") + [dict(r, member=m) for m in p["members"] for r in term_rows(m)]
+            padas = sandhi_padas(w)
+            rows = []
+            if padas:
+                ps = [pada_card(loc, c, pd, p, pos, ents, forms) for pd in padas]
+                d["compound"] = {"type": SANDHI_JOIN, "analysis": None,
+                                 "members": [{"stem": x.get("stem"), "class": x.get("class"), "grammar": x.get("grammar"),
+                                              "morphemes": max(1, len((x.get("compound") or {}).get("members") or []))
+                                              + len(x.get("upasargas") or [])} for x in ps]}
+                main = next((x for x in ps if x.get("lemma") == lemma and x.get("sanskrit")), None)
+                if main:
+                    d["sanskrit"] = main["sanskrit"]
+                d["padas"] = ps
+                rows = [dict(r, member=x.get("stem")) for x in ps if x.get("lemma") and has_card(x["lemma"], x.get("class"))
+                        for r in term_rows(x["lemma"])]
+            else:
+                if w.get("compound"):
+                    d["compound"] = _compound(w["compound"], w.get("members") or [])
+                if has_card(lemma, w.get("word_class")) or d.get("compound"):
+                    ev = sanskrit_at(ents.get(lemma), loc, w)
+                    if ev:
+                        d["sanskrit"] = ev
+                    if d.get("compound"):
+                        d["member_sanskrit"] = {m: member_at(ents.get(m)) for m in p.get("members") or []}
+                rows = term_rows(lemma or "") + [dict(r, member=m) for m in p.get("members") or [] for r in term_rows(m)]
             if rows:
                 d["standing"] = rows
             if fixed.get((lemma, loc)):
@@ -722,6 +1026,10 @@ def check_unit(out: dict, card: dict) -> list[str]:
             errs.append(f"{tag}: kind e keeps the Sanskrit, but '{text}' is not the word {c.get('lemma')}")
         if kind != "e" and not c.get("standing") and not attested(text):
             errs.append(f"{tag}: '{text}' contains a word the English dictionaries do not have (step 3: real English words only)")
+        if kind == "b" and not any(renders(text, x["word"]) for x in c.get("candidates") or []):
+            errs.append(f"{tag}: '{text}' is given as an uncommon word (kind b) but is not among the candidates code "
+                        "checked for sense and register (step 3b: a technical or scholastic word is out; choose from the "
+                        "candidates or a plain word)")
         if kind == "d" and len(w.get("models") or []) < 2:
             errs.append(f"{tag}: formation '{text}' needs two attested models of its pattern (step 3d.2)")
         if c.get("FIXED") and not (renders(text, c["FIXED"]) or keeps(text, c["FIXED"])):
@@ -933,32 +1241,9 @@ def translate_unit(unit: list[str], cons: dict, pos: dict, ents: dict, outdir: P
         return rec
 
 
-def _translate_unit(unit: list[str], cons: dict, pos: dict, ents: dict, outdir: Path, fixed: dict | None = None) -> dict:
-    scard = unit_card(unit, cons, pos, ents, fixed)
-    rec = {"unit": unit, "calls": [], "rounds": []}
-    prev = outdir / f"{'-'.join(unit)}.json"
-    m = json.loads(prev.read_text()).get("meaning") if (fixed and prev.exists()) else None
-    if m is None:
-        m, st = call("meaning", meaning_view(scard))  # step 1: Sanskrit sources only, in the owner's order
-        rec["calls"].append(st)
-        merrs = meaning_errors(m, scard)
-        if merrs:  # one correction round: every content word meant, and meant from the texts
-            m2, st = call("meaning", meaning_view(scard), "\n\nCORRECTION. Code found these errors in your answer "
-                          "PREVIOUS; fix each and return the full JSON again.\nPREVIOUS: " + json.dumps(m, ensure_ascii=False)
-                          + "\nERRORS: " + json.dumps(merrs, ensure_ascii=False))
-            rec["calls"].append(st)
-            m = m2 or m
-        rec["meaning_errors"] = meaning_errors(m, scard)
-    senses = {(w.get("locus"), w.get("i")): w for w in (m or {}).get("words", [])}
-    card = translate_card(scard, senses)  # step 2: English found and defined by code
-    here = {f"{k[0]}:{k[1]}": v.get("here") for k, v in senses.items() if v.get("here")}
-    roots = {f"{v['locus']}:{w['i']}": sanskrit_summary(w["sanskrit"]) for v in scard["verses"] for w in v["words"]
-             if sanskrit_summary(w.get("sanskrit") or {})}
-    rec["coverage_errors"] = [e for v in scard["verses"] for w in v["words"] for e in (w.get("sanskrit") or {}).get("coverage_errors", [])]
-    rec["meaning"] = m
-    rec["meaning_card"] = meaning_view(scard)  # exactly what the meaning call was given
-    out, st = call("translate", card)  # steps 3–6 and the line pass, with alternative versions
-    rec["calls"].append(st)
+def _rounds(rec: dict, card: dict, roots: dict, here: dict, out: dict | None, seeded: bool = False) -> None:
+    """Choose among the translator's versions (first round), then review → revise, at most MAX_REVISIONS
+    times; appends to rec["rounds"]."""
     prior = None
     first_rv = None
     for rnd in range(MAX_REVISIONS + 1):
@@ -1000,6 +1285,88 @@ def _translate_unit(unit: list[str], cons: dict, pos: dict, ents: dict, outdir: 
         out2, st = call("translate", card, extra)
         rec["calls"].append(st)
         out = out2 or out
+
+
+def revise_unit(path: Path, findings: list[dict], source: str) -> dict:
+    """One revision of a finished unit against outside findings (the blind check), then the usual review
+    loop. The translator decides each finding on the Sanskrit: adopt when its basis holds, else decline
+    with the reason in "declined"."""
+    rec = json.loads(path.read_text(encoding="utf-8"))
+    card, out = rec["card"], rec.get("output") or {}
+    senses = {(w.get("locus"), w.get("i")): w for w in (rec.get("meaning") or {}).get("words", [])}
+    here = {f"{k[0]}:{k[1]}": v.get("here") for k, v in senses.items() if v.get("here")}
+    roots = {f"{v['locus']}:{w['i']}": sanskrit_summary(w["sanskrit"]) for v in (rec.get("meaning_card") or {}).get("verses", [])
+             for w in v["words"] if sanskrit_summary(w.get("sanskrit") or {})}
+    extra = ("\n\nREVISION. Your answer PREVIOUS is final as far as our own checks go. " + source + " raised the FINDINGS. "
+             "Decide each on the Sanskrit (the card's grammar and lexical evidence), never because another translation "
+             "says so: adopt it when its basis holds; otherwise keep yours and list it in \"declined\" with the reason. "
+             "Return the full JSON again.\nPREVIOUS: " + json.dumps(out, ensure_ascii=False)
+             + "\nERRORS: " + json.dumps(check_unit(out, card), ensure_ascii=False)
+             + "\nFINDINGS: " + json.dumps(findings, ensure_ascii=False))
+    out2, st = call("translate", card, extra)
+    rec["calls"].append(st)
+    rec.setdefault("outside_findings", []).append({"source": source, "findings": findings})
+    rec["rounds"] = rec.get("rounds") or []
+    _rounds(rec, card, roots, here, {k: x for k, x in (out2 or out).items() if k != "versions"})
+    last = rec["rounds"][-1]
+    rec.update({"output": last["answer"], "code_errors": last["code_errors"], "review": last["review"]})
+    path.write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
+    return rec
+
+
+def blind(run: str, jobs: int) -> dict:
+    """The blind check (blindcheck.py, standard §9) after translation and consistency: published translations,
+    privately, for mistranslations, missed construals and better English. Grammatical findings go back to the
+    parse (reparse); the rest to one revision of the unit; better words the pipeline never offered are logged
+    by blindcheck.py as pipeline gaps."""
+    import blindcheck as BC
+    summary = BC.blindcheck(run, jobs)
+    revs = BC.revisions(run)
+    d = RUNS / run / "translate"
+    to_parse = {u: [f for f in fs if f.get("kind") == "parse"] for u, fs in revs.items()}
+    for u, fs in to_parse.items():  # parse findings join the unit's review so reparse() sends them back
+        if fs:
+            p = d / f"{u}.json"
+            rec = json.loads(p.read_text(encoding="utf-8"))
+            rec["review"] = (rec.get("review") or []) + fs
+            p.write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
+    other = {u: [f for f in fs if f.get("kind") != "parse"] for u, fs in revs.items()}
+    other = {u: fs for u, fs in other.items() if fs}
+    with ThreadPoolExecutor(jobs) as ex:
+        list(ex.map(lambda u: revise_unit(d / f"{u}.json", other[u], "A blind comparison with published translations"),
+                    other))
+    rp = reparse(run, jobs) if any(to_parse.values()) else {}
+    return {"blindcheck": summary, "units_revised": len(other), "sent_to_parse": {u: len(f) for u, f in to_parse.items() if f},
+            "reparse": rp}
+
+
+def _translate_unit(unit: list[str], cons: dict, pos: dict, ents: dict, outdir: Path, fixed: dict | None = None) -> dict:
+    scard = unit_card(unit, cons, pos, ents, fixed)
+    rec = {"unit": unit, "calls": [], "rounds": []}
+    prev = outdir / f"{'-'.join(unit)}.json"
+    m = json.loads(prev.read_text()).get("meaning") if (fixed and prev.exists()) else None
+    if m is None:
+        m, st = call("meaning", meaning_view(scard))  # step 1: Sanskrit sources only, in the owner's order
+        rec["calls"].append(st)
+        merrs = meaning_errors(m, scard)
+        if merrs:  # one correction round: every content word meant, and meant from the texts
+            m2, st = call("meaning", meaning_view(scard), "\n\nCORRECTION. Code found these errors in your answer "
+                          "PREVIOUS; fix each and return the full JSON again.\nPREVIOUS: " + json.dumps(m, ensure_ascii=False)
+                          + "\nERRORS: " + json.dumps(merrs, ensure_ascii=False))
+            rec["calls"].append(st)
+            m = m2 or m
+        rec["meaning_errors"] = meaning_errors(m, scard)
+    senses = {(w.get("locus"), w.get("i")): w for w in (m or {}).get("words", [])}
+    card = translate_card(scard, senses)  # step 2: English found and defined by code
+    here = {f"{k[0]}:{k[1]}": v.get("here") for k, v in senses.items() if v.get("here")}
+    roots = {f"{v['locus']}:{w['i']}": sanskrit_summary(w["sanskrit"]) for v in scard["verses"] for w in v["words"]
+             if sanskrit_summary(w.get("sanskrit") or {})}
+    rec["coverage_errors"] = [e for v in scard["verses"] for w in v["words"] for e in (w.get("sanskrit") or {}).get("coverage_errors", [])]
+    rec["meaning"] = m
+    rec["meaning_card"] = meaning_view(scard)  # exactly what the meaning call was given
+    out, st = call("translate", card)  # steps 3–6 and the line pass, with alternative versions
+    rec["calls"].append(st)
+    _rounds(rec, card, roots, here, out)
     last = rec["rounds"][-1]
     rec.update({"card": card, "output": last["answer"], "code_errors": last["code_errors"], "review": last["review"]})
     (outdir / f"{'-'.join(unit)}.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -1290,7 +1657,7 @@ def consistency(runs: list[str], jobs: int) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["translate", "consistency", "sheet", "reparse"])
+    ap.add_argument("stage", choices=["translate", "consistency", "sheet", "reparse", "blind"])
     ap.add_argument("--run", required=True, nargs="+", help="one run; consistency and sheet take several (the book)")
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--jobs", type=int, default=24)
@@ -1301,10 +1668,13 @@ def main() -> int:
         for run in a.run:
             print(sheet(run))
         return 0
-    if a.stage in ("translate", "reparse") and len(a.run) != 1:
+    if a.stage in ("translate", "reparse", "blind") and len(a.run) != 1:
         raise SystemExit(f"{a.stage} takes one run")
     if a.stage == "reparse":
         print(json.dumps(reparse(a.run[0], a.jobs), ensure_ascii=False))
+        return 0
+    if a.stage == "blind":
+        print(json.dumps(blind(a.run[0], a.jobs), ensure_ascii=False, default=str)[:4000])
         return 0
     t = time.time()
     tools = preflight(a.allow_partial_tools)

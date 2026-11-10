@@ -89,7 +89,8 @@ SYNTH = [
 
 def test_lemmas_skip_function_words_and_fold_verbs():
     lem = E.lemmas_from_construals(SYNTH)
-    assert "evam" not in lem and "yad" not in lem and "nañ" not in lem
+    assert "yad" not in lem and "nañ" not in lem
+    assert "evam" in lem                     # a closed-class word that carries content (CONTENT_CLOSED) is a lemma
     # one verbal lemma for 'pari-upa-ās' and for 'ās' + [pari, upa]
     assert lem["paryupās"]["places"] == [{"locus": "12.1", "i": 3, "form": "paryupāsate"},
                                          {"locus": "12.3", "i": 5, "form": "paryupāsate"}]

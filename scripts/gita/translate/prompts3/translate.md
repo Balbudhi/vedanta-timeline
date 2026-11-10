@@ -39,6 +39,9 @@ tools found; record your reasons in "why".
 ==== SANSKRIT_TRANSLATION_STANDARD.md §8.1 and §8.5 — which words stay Sanskrit ====
 {{STANDARD_8}}
 
+A token that joins two words by sandhi lists its PADAS, each with its own grammar, meaning and evidence;
+its candidates are marked with the pada they belong to; give "parts" with one entry per pada.
+
 For every word with CONSTRUCTIONS or an uncommon exact candidate, make the owner's comparison: the
 exact word (rare ones included) first; a phrase only when it is short (≤3 words) and exact; otherwise the
 formation, when it passes step 3d. A clause ("those from whom pride and delusion have departed") is a

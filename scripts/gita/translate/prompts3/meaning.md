@@ -17,7 +17,8 @@ and how) and its compound structure, and under "sanskrit" the evidence in the or
   sources              every source with its status (shown, no entry, partial matches only, not in the
                        library). A source marked "no entry" has nothing to say; do not invent it.
 
-Compound members have their own M2 and M3 under "member_sanskrit".
+Compound members have their own M2 and M3 under "member_sanskrit". A token that joins two words by sandhi
+lists its "padas", each with its own grammar and Sanskrit card: give each pada as a member.
 
 Work in that order. Build the meaning from M1 and M2 (what the root and each affix mean), find the senses
 the word admits in M3, choose the sense used here with M4 and the context of the sentence, and only
