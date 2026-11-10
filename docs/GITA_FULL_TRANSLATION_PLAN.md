@@ -10,8 +10,9 @@ the current state and the roadmap.
 This document links to those and does not restate them. Superseded designs and briefs are in
 [`docs/history/gita/`](history/gita/).
 
-*Rewritten 2026-11-10 after the owner rejected the third pipeline design (see §7). §3 describes the
-pipeline being built. §6 describes the code that exists today.*
+*Rewritten 2026-11-10 after the owner rejected the third pipeline design (see §7). The pipeline being
+built is specified in [`GITA_PIPELINE_SPEC.md`](GITA_PIPELINE_SPEC.md). §6 describes the code that
+exists today.*
 
 ## 1. Goal
 
@@ -29,70 +30,62 @@ The translation is made by smart models, chosen on purpose because they know San
 They work inside a pipeline that the owner can run with Codex, ChatGPT or Claude. Code does everything
 exact and keeps the record. The model reads, judges and writes.
 
-## 2. Objectives
+## 2. The owner's goals
 
-### 2.1 The translation
+These are the owner's goals as stated, with their entries in the private requirements register
+(`docs/gita_briefs/REQUIREMENTS_REGISTER.md`). Nothing is added to them. Numbers the pipeline measures
+(tokens, time, calls) are facts reported against these goals, not goals of their own.
 
-| # | Objective | What it means | How it is checked |
-|---|---|---|---|
-| Q1 | **Lossless in the line** | Every word's meaning, signification and grammatical form (case force, voice, mood, number, negation, particles) is in the English line itself. No notes layer. | Code: every word has its place in the line. Review: no dropped or collapsed sense. |
-| Q2 | **Nothing rich is collapsed** | The text's words are intentional. A word carrying several meanings at once keeps all of them: āditya is the sun and the son of Aditi. Such a word is kept in Sanskrit, or rendered by a formation that holds every meaning. It is translated only where English really carries the whole of it (§4.2). | Every decision records the senses active in context and which of them the rendering carries. |
-| Q3 | **Reads well** | Exact, rhythmic, cadenced prose in Sri Aurobindo's sense: the exact and illuminating word, end-weight, figures kept, one register, and lines that parse on first hearing. | The reviewer reads the lines aloud. Then the owner reads them. |
-| Q4 | **Continuity** | A passage reads as one movement. A chapter keeps one voice, and the book keeps one voice. | Passages are written whole. Each chapter's English is read once as a whole (§3, step 7). |
-| Q5 | **Consistent** | The same word in the same sense gets the same English (or stays the same kept Sanskrit) across the book, held by the library (§4). A change of sense is deliberate and recorded. | Code checks every word against its library row. A deviation needs a recorded reason. |
-| Q6 | **Grounded** | Meaning comes from Sanskrit: decode, morpheme meanings, lexical texts, usage, then commentaries as witnesses (standard §6.4). The model's own knowledge of Sanskrit is used, and the sources confirm or correct it. English comes from monolingual English dictionaries. | Each decision names its sources. |
+**The translation.**
+1. **The definitive word-by-word Gītā**, the best by the owner's measure, following Sri Aurobindo
+   and the owner in the use of English and the way of translating (R4, R121).
+2. **Lossless in the line.** Every meaning, signification and grammatical feature is carried by the
+   line itself; there is no notes layer (R5, R118).
+3. **Never collapse a richer word.** The text's choices are intentional (R16). A word that means
+   several things at once (āditya: the sun and Aditi's son) is kept in Sanskrit or rendered by a
+   Joycean formation of real English, unless English in context carries the whole. This is decided
+   word by word; some words can be translated (R25, R31, R125, R126).
+4. **It reads well.** Rhythm and grammar in Sri Aurobindo's sense; meaning first, but never clunky or
+   confusing; the full resources of English (R13, R15, R28, R38, T1).
+5. **Continuity and consistency** in a passage, a chapter and the whole book (R127).
+6. **Meaning from Sanskrit, in the owner's order**: decode, then morpheme meanings, then lexical
+   texts, then usage (Gītā and Mahābhārata), then commentaries last as witnesses. Never through
+   Sanskrit–English dictionaries (R119, R120, R21). The model may use what it knows of Sanskrit (R130).
+7. **Our English is our own**, made without published translations. They come after our line, to
+   check and defend it (R42, R51, R131, M8).
 
-### 2.2 The pipeline
-
-| # | Objective | Target (to be measured on chapter 15, then on an unseen chapter) |
-|---|---|---|
-| P1 | **Models do the judgement; code does the rest** | Code covers splitting, morphology, derivations, evidence lookup, dictionary search, attestation, coverage and consistency checks, the library and publication. The model handles reading, choosing, writing and reviewing. |
-| P2 | **Few calls with good input** | About four model calls per passage of about 8 verses. Everything goes inline in the prompt; there is no file reading by agents. |
-| P3 | **Tokens** | At most about 20k tokens per verse all-in, about 15M for the book. Measured in v10: about 1.15M per verse. |
-| P4 | **Time** | One chapter in 15 minutes or less (passages in parallel). The book in about five hours with chapters in order, less once the library lets chapters run in parallel. |
-| P5 | **Gets cheaper as it goes** | Words already in the library need no evidence and no search. Measured on the BORI packets, if chapters are taken in order, the share of word occurrences whose lemma was seen in an earlier chapter is: chapter 2 54%, chapter 7 71%, chapter 12 76%, chapter 18 80%. 609 lemmas cover 69% of the 9,121 occurrences. |
-| P6 | **Easy** | One command per chapter, resumable. Every prompt is self-contained. Any capable model can run it through `runner.py`. |
+**The pipeline.**
+8. **Smart models translate and write; code does everything else** it can do exactly (R98, R129).
+9. **Minimise tokens and time; performance-optimised; as easy as possible** (R129). Fast, cheap and
+   parallel.
+10. **A library that builds up**: each decision (English or kept Sanskrit) with its precedent and
+    reason, so later chapters are easier and consistent (R128).
+11. **Runnable by the owner with Codex, ChatGPT or Claude** (R112, R113).
+12. **Published on vedanta.eeshan.xyz with a synced recitation**; the owner reads it and the feedback
+    flows back (R114, R115).
 
 ## 3. The pipeline
 
-One passage is about 5–10 consecutive verses that belong together; a sentence never crosses a passage
-boundary. In the table, a model step marked ✱ is a model call; everything else is code.
+The engineering specification is [`GITA_PIPELINE_SPEC.md`](GITA_PIPELINE_SPEC.md). It gives the
+division of labour between code and model, the data types, and every step's input, output,
+procedure, invariants, failure handling, the reason it sits where it does, and its status, with
+Bhagavad-Gītā 7.1–7.2 as the running example. In short, per passage of consecutive verses:
 
-| # | Step | Code | Model | Input | Output |
-|---|---|---|---|---|---|
-| 0 | **Prepare** (once for the book; built) | BORI text and token split. Every grammar-engine analysis with its derivation and sūtras. Per lemma, the Sanskrit evidence: Dhātupāṭha and Dhātuvṛttis, affix meanings, kośas, Nirukta/Nighaṇṭu, SKD/VCP, Gītā concordance, Mahābhārata counts. Per verse, the commentaries aligned. The English dictionary index. | — | sources | `internal/gita_pipeline/packets/` |
-| 1 | **Narrow** | Removes analyses that agreement, sandhi and the verse rule out. Attaches eva, ca, api and hi to the word they follow, by position. Fixes the compound analyses the grammar decides. Keeps only the real ambiguities. | — | packets | per verse: the settled analyses and the open questions |
-| 2 | **Read** ✱ | Validates the answer: one analysis per word, relations agree, every new lemma has its senses. | One call per passage. It decides each open question from the grammar, then reads the commentaries as witnesses and records real forks. For each word **not yet in the library**: the senses active here (all of them), with sources; whether English could carry them all; and English words it knows for them. | narrowed analyses; the compact evidence for new lemmas only; the commentaries, last | construal per verse, forks, senses per new word |
-| 3 | **Find English** | For each new sense: searches the dictionaries by the model's sense description and the root's image; verifies the model's own words (attested in that sense, modern first sense, register); builds formations for compounds and negations from attested parts. About 12 options, each with its definition. | — | senses from step 2 | options per new word |
-| 4 | **Write** ✱ | — | One call per passage. Writes the lines as one passage, continuing from the previous passage's English. Each word has its place. It follows the library rows (stated deviations allowed). For each new word it chooses English, a phrase, a formation or the kept Sanskrit, with the senses carried and the reason. Uses ENGLISH_CRAFT's line pass. | construal; per word its library row, or its senses and options; the previous lines; the distilled standard and craft (a fixed, cached prefix) | lines with word places; decisions for new words |
-| 5 | **Check** | Every word placed. Library rows followed or deviation reasoned. English attested, or a formation from attested parts. Mood, voice, negation and interrogatives present. Measured line facts (length, clause ends, "of"-chains, sibilants, repetitions) are reported as information, never as a veto. | — | step 4 | errors (hard) and facts (soft) |
-| 6 | **Review and revise** ✱✱ | Re-checks every revised line. | A fresh reviewer reads the passage against the Sanskrit and aloud. It reports what is lost or collapsed, a wrong construal or sense, and English that does not read well or break continuity, each as a concrete edit. The writer applies the edits in one call. Only changed lines are reviewed again. At most two cycles; anything left goes to the owner sheet. | step 4 plus the facts | final lines |
-| 7 | **Library and chapter** | New decisions become library rows (provisional, with locus and reason). Where two passages decided the same new lemma differently, one call per lemma decides with every place in view, and code rewrites only those word places. ✱ Once per chapter, a reading of the chapter's English as a whole for continuity and voice, returning edits. | as stated | all passages | the library updated; the chapter's lines |
-| 8 | **Published translations** ✱ | Loads the six private published translations of each verse. | One call per passage. It reports what we lost that they carry, construals we missed, and a better word that passes our own standard. It defends what is ours. | final lines plus the translations | edits back into step 6 for the lines concerned; the owner's differences report (private) |
-| 9 | **Owner sheet and publish** | The owner sheet lists new kept Sanskrit, formations, deviations and challenged rows. Builds the article, cards and audio. | — | all | the chapter page |
+| # | Step | Who |
+|---|---|---|
+| 0 | Prepare: text, analyses, derivations, Sanskrit evidence, commentaries, English index (built) | code |
+| 1 | Narrow: remove the analyses the grammar rules out; only real questions remain | code |
+| 2 | Read: construal, forks, and every active sense of each word not in the library | model |
+| 3 | Find English: dictionary options for each new sense; check the model's own words | code |
+| 4 | Write: the passage as prose; decisions for new words; library rows followed | model |
+| 5 | Check: exact checks only | code |
+| 6 | Review and revise | model (2 calls) |
+| 7 | Library update; conflicts between passages; one reading of the chapter for continuity | code + model |
+| 8 | Published translations: losses, missed construals, better words; our choices defended | model |
+| 9 | Owner sheet and publish | code |
 
-**Parallelism.** Within a chapter, passages are drafted in parallel (steps 1–6), so a chapter takes
-the time of its slowest passage. Step 7 then makes the library consistent and the chapter continuous,
-and step 8 runs per passage in parallel. Chapters go in order at first, so each one starts from the
-library the earlier ones built (P5). Once the library covers most lemmas, the remaining chapters can
-run in parallel. Step 7's per-lemma reconciliation keeps them consistent; what that costs in evidence
-and calls is measured before we rely on it.
-
-**Where the commentaries enter.**
-- In step 2, after the grammar, to choose among admissible senses and construals and to record forks.
-- On the word cards.
-
-They never put a commentator's application into the line.
-
-**Where the published translations enter.** Only in step 8, after our line exists. They are a check: a
-loss, a missed construal, a better word. They are never the source of a line (owner M8; standard §9).
-They stay private and are never republished.
-
-**How the line reads well.** The model writes the passage whole, as prose, with the previous passage in
-view and Sri Aurobindo's criteria in its prompt.
-- The reviewer reads it aloud and returns rewrites.
-- The chapter reading in step 7 checks the whole movement.
-- Code measures facts, but it never chooses words and never vetoes a supported fix.
+**Where the commentaries enter:** step 2, after the grammar and the texts, as witnesses. **Where the
+published translations enter:** step 8 only, after our line exists.
 
 ## 4. The library
 
@@ -114,7 +107,7 @@ Each row records:
 - the loci where it was used, and its status: owner, seed or provisional.
 
 A word in the library comes to the writer as its row, a few lines long, instead of a card of evidence.
-That is why the pipeline gets cheaper and more consistent as the book grows (P5).
+That is how later chapters become easier and consistent (goal 10). Measured on the BORI packets: of the Gītā's 9,121 word occurrences (3,027 lemmas), the share whose lemma already occurred in an earlier chapter is 54% in chapter 2, 71% in chapter 7, 76% in chapter 12 and 80% in chapter 18.
 
 ### 4.2 Translate, form or keep: the richness test
 
@@ -264,19 +257,20 @@ What is dropped:
 
 | # | Step | Done when |
 |---|---|---|
-| 1 | The owner agrees to this plan | — |
-| 2 | Steps 1–2 (narrow, read), measured on chapter 15 against the third design's parse | Tokens per verse are at most a tenth of today's; the 15.9 eva and the chapter-15 particle cases are right; no morphology regressions |
-| 3 | The library format, loaded from term_policy, the seeds and the published readers | Every chapter-15 lemma with a precedent gets its row |
-| 4 | Steps 3–6 on chapter 15 | The owner reads the 20 lines; P2–P4 are measured |
-| 5 | Steps 7–8 | Chapter 15 is consistent and continuous; the differences report exists |
-| 6 | An unseen chapter (13 or 14) | Same checks, with no prompt or rule tuned to chapter 15 |
-| 7 | The book, chapters in parallel | 700 verses; the owner's reading, chapter by chapter |
+| 1 | The owner reviews the spec and the 7.1–7.2 walkthrough (`internal/gita_pipeline/walkthrough/7.1-7.2.md`, private) | The owner agrees, or says what changes |
+| 2 | Step 1 (narrow) as a pure function, with rules N1–N9 | Over the accepted ch12 and ch15 parses no rule drops a chosen analysis; questions per verse are counted |
+| 3 | Step 2a evidence filters E1–E5 | The 7.1–7.2 junk (root homonyms, other headwords' entries) is gone; no source with a real entry is lost |
+| 4 | The library: owner rows, seed rows and the published chapters' slot English as precedents; term-table patterns anchored | Every 7.1–7.2 word with a precedent gets its row |
+| 5 | Steps 2–6 on chapter 7, passage by passage, read with the owner as we go | The owner reads the lines |
+| 6 | Steps 7–8 on chapter 7 | Chapter 7 is consistent and continuous; differences report |
+| 7 | The remaining chapters, in order | 700 verses; the owner's reading, chapter by chapter |
 | 8 | Audio for all chapters | Every verse timed; manifests `verified` |
 
 ## 10. Map
 
 | Document | Role |
 |---|---|
+| [`GITA_PIPELINE_SPEC.md`](GITA_PIPELINE_SPEC.md) | The engineering specification of the pipeline |
 | [`SANSKRIT_TRANSLATION_STANDARD.md`](SANSKRIT_TRANSLATION_STANDARD.md) | The rules: reader, schema, grammar, meaning layer, forks, line rules, preserve or translate, other translations |
 | [`gita_briefs/ENGLISH_CRAFT.md`](gita_briefs/ENGLISH_CRAFT.md) | Sri Aurobindo's criteria and the word-choice procedure |
 | [`AUDIO_ALIGNMENT_STANDARD.md`](AUDIO_ALIGNMENT_STANDARD.md) | Audio timing |
