@@ -1,0 +1,1066 @@
+{
+ "_note": "Gold for B5 (spec §2.5). The 15 hard words of the English study (study/english, 7.1-7.12), with the sense inputs the study ran (run_select.py) and per-word labels. accept = a right English word or phrase for an active sense of the description (it may carry only part of the sense); junk = a wrong word for the sense. Labels written 2026-11-10 by the B5 builder from the study's notes (labels.json 'right_word_found') and the dictionaries, over the union of every word the old tools showed (select, select with remembered words, semantic find) and the remembered words, BEFORE the new module was run; words labelled after seeing the new module's output are listed under 'labelled_after' so they can be reviewed separately. Self-review only; no independent labeller. wrong_sense: a definition shown for the word that matches this pattern is the wrong sense (the study's 11 wrong-sense displays) and counts as junk.",
+ "words": {
+  "asesatah": {
+   "locus": "7.2#6",
+   "lemma": "aśeṣatas",
+   "form": "aśeṣataḥ",
+   "senses": [
+    {
+     "words": "without remainder",
+     "pos": "adverb"
+    },
+    {
+     "words": "completely",
+     "pos": "adverb"
+    }
+   ],
+   "root": "śiṣ",
+   "image": "leaving no remainder",
+   "remembered": [
+    "wholly",
+    "utterly",
+    "fully",
+    "entirely"
+   ],
+   "description": "leaving no remainder, completely",
+   "construction": {
+    "members": [
+     {
+      "stem": "a",
+      "words": [],
+      "pos": "particle",
+      "negative": true
+     },
+     {
+      "stem": "śeṣa",
+      "words": [
+       "remainder",
+       "remnant",
+       "residue"
+      ],
+      "pos": "noun"
+     }
+    ],
+    "relation": "nan"
+   },
+   "accept": [
+    "fully",
+    "completely",
+    "utterly",
+    "altogether",
+    "entirely",
+    "wholly",
+    "totally",
+    "thoroughly",
+    "perfectly",
+    "without remainder",
+    "in full",
+    "remainderless"
+   ],
+   "junk": [
+    "whole",
+    "downright",
+    "outright",
+    "evenly",
+    "remainder",
+    "full",
+    "residue",
+    "evenly divisible",
+    "out",
+    "residual",
+    "indivisible",
+    "finish off",
+    "over and done with",
+    "balance",
+    "completeness",
+    "indivisible by",
+    "left"
+   ]
+  },
+  "asraya": {
+   "locus": "7.1#5",
+   "lemma": "āśraya",
+   "form": "madāśrayaḥ",
+   "senses": [
+    {
+     "words": "refuge",
+     "pos": "noun"
+    },
+    {
+     "words": "support",
+     "pos": "noun"
+    },
+    {
+     "words": "that on which one rests or depends",
+     "pos": "noun"
+    }
+   ],
+   "root": "śri",
+   "image": "leaning on, resorting to",
+   "remembered": [
+    "stay",
+    "mainstay",
+    "resort",
+    "recourse",
+    "prop"
+   ],
+   "description": "that on which one leans or depends for support and refuge",
+   "accept": [
+    "refuge",
+    "resort",
+    "recourse",
+    "support",
+    "stay",
+    "mainstay",
+    "prop",
+    "shelter",
+    "sanctuary",
+    "asylum",
+    "harbor",
+    "harbour",
+    "haven",
+    "reliance",
+    "dependence",
+    "retreat",
+    "stronghold",
+    "anchor",
+    "sheet anchor",
+    "buttress",
+    "pillar",
+    "bulwark",
+    "fastness",
+    "base",
+    "upholder",
+    "supporter",
+    "protection",
+    "stand-by",
+    "standby"
+   ],
+   "junk": [
+    "rest",
+    "backing",
+    "dependent",
+    "stand",
+    "standing",
+    "rest on",
+    "lean",
+    "on the strength of",
+    "lean on",
+    "incumbent",
+    "lean against",
+    "back",
+    "hinge"
+   ],
+   "wrong_sense": {
+    "support": "money|financ|necessities",
+    "backing": "financ",
+    "stay": "anchorage|vessel|corset|whalebone|rope|judicial|postpone|garment",
+    "resort": "recreation|hotel|vacation",
+    "prop": "theat|stage|propeller|aircraft",
+    "base": "military|chemi|baseball|numer"
+   }
+  },
+  "avasisyate": {
+   "locus": "7.2#14",
+   "lemma": "avaśiṣ",
+   "form": "avaśiṣyate",
+   "senses": [
+    {
+     "words": "remains",
+     "pos": "verb"
+    },
+    {
+     "words": "is left over",
+     "pos": "verb"
+    }
+   ],
+   "root": "śiṣ",
+   "image": "left as remainder",
+   "remembered": [
+    "remain",
+    "be left"
+   ],
+   "description": "is left over as a remainder",
+   "accept": [
+    "remain",
+    "remains",
+    "be left",
+    "be left over",
+    "beleave",
+    "left",
+    "is left",
+    "is left over",
+    "survive"
+   ],
+   "junk": [
+    "stay",
+    "last",
+    "rest",
+    "remainder",
+    "abide",
+    "keep",
+    "endure",
+    "persevere",
+    "continue",
+    "residue",
+    "leftover",
+    "residual",
+    "residuum",
+    "odd",
+    "balance",
+    "remnant",
+    "leave over",
+    "leftovers",
+    "end",
+    "remainer"
+   ]
+  },
+  "bhava": {
+   "locus": "7.12#4",
+   "lemma": "bhāva",
+   "form": "bhāvāḥ",
+   "senses": [
+    {
+     "words": "state of being",
+     "pos": "noun"
+    },
+    {
+     "words": "becoming",
+     "pos": "noun"
+    },
+    {
+     "words": "disposition",
+     "pos": "noun"
+    }
+   ],
+   "root": "bhū",
+   "image": "becoming",
+   "remembered": [
+    "becoming",
+    "state",
+    "mode",
+    "condition"
+   ],
+   "description": "a state of being or becoming",
+   "accept": [
+    "becoming",
+    "state",
+    "condition",
+    "state of being",
+    "being",
+    "mode",
+    "existence",
+    "disposition",
+    "becomings",
+    "mode of being"
+   ],
+   "junk": [
+    "status",
+    "disposal",
+    "formation",
+    "shape",
+    "become",
+    "come into being",
+    "come in",
+    "go",
+    "change",
+    "becomingly",
+    "entity",
+    "get",
+    "unbecoming",
+    "find oneself"
+   ],
+   "wrong_sense": {
+    "state": "political|government|nation|territor",
+    "becoming": "attractive|suitable|befitting"
+   }
+  },
+  "dharmaviruddha": {
+   "locus": "7.11#5",
+   "lemma": "dharmāviruddha",
+   "form": "dharmāviruddhaḥ",
+   "senses": [
+    {
+     "words": "not contrary to right",
+     "pos": "adjective"
+    },
+    {
+     "words": "consistent with law",
+     "pos": "adjective"
+    }
+   ],
+   "root": "rudh",
+   "image": "not obstructed",
+   "remembered": [
+    "lawful",
+    "righteous",
+    "consonant",
+    "unopposed"
+   ],
+   "description": "not opposed to what is right",
+   "construction": {
+    "members": [
+     {
+      "stem": "dharma",
+      "words": [
+       "right",
+       "law",
+       "dharma"
+      ],
+      "pos": "noun"
+     },
+     {
+      "stem": "a",
+      "words": [],
+      "pos": "particle",
+      "negative": true
+     },
+     {
+      "stem": "viruddha",
+      "words": [
+       "contrary",
+       "opposed"
+      ],
+      "pos": "participle"
+     }
+    ],
+    "relation": "tatpurusa"
+   },
+   "accept": [
+    "lawful",
+    "righteous",
+    "consonant",
+    "compatible",
+    "unopposed",
+    "consistent",
+    "conformable",
+    "rightful",
+    "legitimate",
+    "not contrary to right",
+    "agreeable"
+   ],
+   "junk": [
+    "correct",
+    "just",
+    "true",
+    "legal",
+    "right",
+    "righteousness",
+    "orthodox",
+    "go along with",
+    "yes and",
+    "on someone's side",
+    "on one's side",
+    "conformity",
+    "virtuousness",
+    "stand with",
+    "rightness",
+    "given to",
+    "side with"
+   ]
+  },
+  "gandha": {
+   "locus": "7.9#1",
+   "lemma": "gandha",
+   "form": "gandhaḥ",
+   "senses": [
+    {
+     "words": "scent",
+     "pos": "noun"
+    },
+    {
+     "words": "smell",
+     "pos": "noun"
+    }
+   ],
+   "root": null,
+   "image": null,
+   "remembered": [
+    "savour",
+    "odour",
+    "fragrance"
+   ],
+   "description": "the quality perceived by smell",
+   "accept": [
+    "scent",
+    "smell",
+    "odor",
+    "odour",
+    "aroma",
+    "fragrance",
+    "savour",
+    "savor",
+    "perfume",
+    "redolence",
+    "smell"
+   ],
+   "junk": [
+    "nosegay",
+    "snuff",
+    "smelling",
+    "smell test",
+    "olfactory property",
+    "sense of smell",
+    "pleasant-smelling",
+    "smeller",
+    "olfactory",
+    "olfactory perception"
+   ]
+  },
+  "jivabhuta": {
+   "locus": "7.5#9",
+   "lemma": "jīvabhūta",
+   "form": "jīvabhūtām",
+   "senses": [
+    {
+     "words": "having become life",
+     "pos": "adjective"
+    },
+    {
+     "words": "existing as the living being",
+     "pos": "adjective"
+    }
+   ],
+   "root": "jīv",
+   "image": "being alive",
+   "remembered": [
+    "living",
+    "animate",
+    "life-giving"
+   ],
+   "description": "existing as the living being, the life-element",
+   "accept": [
+    "alive",
+    "living",
+    "animate",
+    "existent",
+    "breathing",
+    "life",
+    "live",
+    "quick"
+   ],
+   "junk": [
+    "lively",
+    "extant",
+    "lifelike",
+    "vital",
+    "life-giving",
+    "living thing",
+    "live body",
+    "life-bearing",
+    "life force",
+    "liveness",
+    "living substance",
+    "double life",
+    "life-sustaining",
+    "lifey",
+    "private life",
+    "life and limb",
+    "lifeform"
+   ],
+   "wrong_sense": {
+    "living": "in use|livelihood|income"
+   }
+  },
+  "kamaragavivarjita": {
+   "locus": "7.11#4",
+   "lemma": "kāmarāgavivarjita",
+   "form": "kāmarāgavivarjitam",
+   "senses": [
+    {
+     "words": "free from desire and passion",
+     "pos": "adjective"
+    },
+    {
+     "words": "without longing and attachment",
+     "pos": "adjective"
+    }
+   ],
+   "root": "vṛj",
+   "image": "set aside, avoided",
+   "remembered": [
+    "desireless",
+    "passionless",
+    "dispassionate"
+   ],
+   "description": "free from desire and passionate attachment",
+   "construction": {
+    "members": [
+     {
+      "stem": "kāma",
+      "words": [
+       "desire",
+       "longing"
+      ],
+      "pos": "noun"
+     },
+     {
+      "stem": "rāga",
+      "words": [
+       "passion",
+       "attachment"
+      ],
+      "pos": "noun",
+      "role": "and"
+     },
+     {
+      "stem": "vivarjita",
+      "words": [
+       "rid",
+       "free",
+       "devoid"
+      ],
+      "pos": "participle",
+      "negative": true
+     }
+    ],
+    "relation": "kta-tatpurusa",
+    "compound_type": "tṛtīyā-tatpuruṣa; internal dvandva"
+   },
+   "accept": [
+    "desireless",
+    "passionless",
+    "dispassionate",
+    "unattached",
+    "detached",
+    "nonattached",
+    "free from desire",
+    "desire-free",
+    "passion-free",
+    "undesiring",
+    "unpassionate",
+    "passion-free",
+    "free of desire and passion",
+    "rid of desire and passion",
+    "without desire and passion"
+   ],
+   "junk": [
+    "platonic",
+    "disinterestedness",
+    "pure",
+    "disinterest",
+    "set against",
+    "passion",
+    "free love",
+    "love",
+    "fancy-free",
+    "desire",
+    "free",
+    "physical attraction",
+    "rid by desire and passion",
+    "rid with desire and passion"
+   ]
+  },
+  "paurusa": {
+   "locus": "7.8#11",
+   "lemma": "pauruṣa",
+   "form": "pauruṣam",
+   "senses": [
+    {
+     "words": "manliness",
+     "pos": "noun"
+    },
+    {
+     "words": "human strength and courage",
+     "pos": "noun"
+    },
+    {
+     "words": "virility",
+     "pos": "noun"
+    }
+   ],
+   "root": null,
+   "image": null,
+   "remembered": [
+    "manhood",
+    "manliness",
+    "virility",
+    "prowess",
+    "manfulness"
+   ],
+   "description": "the quality of a man: human strength, courage, potency",
+   "accept": [
+    "manliness",
+    "virility",
+    "manhood",
+    "prowess",
+    "manfulness",
+    "masculinity",
+    "courage",
+    "strength",
+    "valor",
+    "valour",
+    "fortitude",
+    "potency",
+    "potence",
+    "bravery",
+    "boldness",
+    "vigour",
+    "vigor",
+    "mettle",
+    "power",
+    "boldhead",
+    "manship",
+    "virtue",
+    "hardihood",
+    "spunk"
+   ],
+   "junk": [
+    "force",
+    "intensity",
+    "toughness",
+    "potent",
+    "masculine",
+    "what someone is made of",
+    "man",
+    "ellen",
+    "mensch",
+    "powerful",
+    "strongful",
+    "strong"
+   ],
+   "wrong_sense": {
+    "fortitude": "^physical strength"
+   }
+  },
+  "prakrti": {
+   "locus": "7.4#14",
+   "lemma": "prakṛti",
+   "form": "prakṛtiḥ",
+   "senses": [
+    {
+     "words": "nature",
+     "pos": "noun"
+    },
+    {
+     "words": "original source of things",
+     "pos": "noun"
+    },
+    {
+     "words": "material cause",
+     "pos": "noun"
+    }
+   ],
+   "root": "kṛ",
+   "image": "making forth",
+   "remembered": [
+    "nature",
+    "matrix"
+   ],
+   "description": "the originating nature from which things are made",
+   "accept": [
+    "nature",
+    "source",
+    "origin",
+    "matrix",
+    "cause",
+    "principle",
+    "matter",
+    "root",
+    "material",
+    "ground",
+    "womb",
+    "fount",
+    "fountainhead",
+    "wellspring",
+    "spring",
+    "mother",
+    "first cause",
+    "substance",
+    "element"
+   ],
+   "junk": [
+    "original",
+    "primitive",
+    "reason",
+    "originary",
+    "come from",
+    "self-originated",
+    "creating from raw materials",
+    "derivation",
+    "of",
+    "provenance",
+    "derive",
+    "hail",
+    "source material",
+    "raw material",
+    "place of origin"
+   ],
+   "wrong_sense": {
+    "origin": "river|ancestry|coordinate|axes",
+    "cause": "lawsuit|ideal|movement|legal action",
+    "matter": "problem|affair|pus|issue",
+    "source": "journalis|informant|computing|document"
+   }
+  },
+  "punya": {
+   "locus": "7.9#0",
+   "lemma": "puṇya",
+   "form": "puṇyaḥ",
+   "senses": [
+    {
+     "words": "pure",
+     "pos": "adjective"
+    },
+    {
+     "words": "holy",
+     "pos": "adjective"
+    },
+    {
+     "words": "sweet-smelling",
+     "pos": "adjective"
+    }
+   ],
+   "root": "pū",
+   "image": "purifying",
+   "remembered": [
+    "sweet",
+    "hallowed",
+    "holy",
+    "wholesome",
+    "fragrant"
+   ],
+   "description": "pure, holy and pleasant in smell",
+   "accept": [
+    "pure",
+    "holy",
+    "sacred",
+    "hallowed",
+    "sweet",
+    "sweet-smelling",
+    "sweet-scented",
+    "fragrant",
+    "blessed",
+    "sanctified",
+    "wholesome",
+    "pleasant-smelling",
+    "scented",
+    "auspicious",
+    "meritorious",
+    "virtuous",
+    "odorous",
+    "redolent",
+    "sweet-savoured",
+    "balmy",
+    "aromatic",
+    "perfumed",
+    "consecrated"
+   ],
+   "junk": [
+    "divine",
+    "godly",
+    "clean",
+    "single",
+    "odour of sanctity",
+    "sweetness and light",
+    "scent",
+    "fragrance",
+    "perfume",
+    "smell like a rose",
+    "smellies",
+    "aroma"
+   ],
+   "wrong_sense": {
+    "sweet": "sugar|taste|candy|dessert",
+    "clean": "utter|complete|total",
+    "pure": "chemi|unmixed|uncompounded"
+   }
+  },
+  "samagra": {
+   "locus": "7.1#7",
+   "lemma": "samagra",
+   "form": "samagram",
+   "senses": [
+    {
+     "words": "whole",
+     "pos": "adjective"
+    },
+    {
+     "words": "complete in every part",
+     "pos": "adjective"
+    },
+    {
+     "words": "entirely",
+     "pos": "adverb"
+    }
+   ],
+   "root": null,
+   "image": "with all its tips together",
+   "remembered": [
+    "entire",
+    "integral",
+    "entirety",
+    "in full",
+    "wholly"
+   ],
+   "description": "complete in every part, entire, whole",
+   "accept": [
+    "whole",
+    "entire",
+    "entirely",
+    "fully",
+    "full",
+    "complete",
+    "total",
+    "integral",
+    "all",
+    "wholly",
+    "totally",
+    "integrate",
+    "completely",
+    "entirety",
+    "in full",
+    "in every way",
+    "comprehensively",
+    "undivided",
+    "intact",
+    "perfect",
+    "unbroken",
+    "unabridged",
+    "plenary",
+    "unimpaired"
+   ],
+   "junk": [
+    "completeness",
+    "all of",
+    "all-out",
+    "one",
+    "solid"
+   ]
+  },
+  "sasin": {
+   "locus": "7.8#6",
+   "lemma": "śaśin",
+   "form": "śaśisūryayoḥ",
+   "senses": [
+    {
+     "words": "moon",
+     "pos": "noun"
+    },
+    {
+     "words": "bearing a hare",
+     "pos": "adjective"
+    }
+   ],
+   "root": null,
+   "image": "marked with a hare",
+   "remembered": [
+    "moon",
+    "hare"
+   ],
+   "description": "the moon, the one that bears the figure of a hare",
+   "construction": {
+    "members": [
+     {
+      "stem": "śaśa",
+      "words": [
+       "hare"
+      ],
+      "pos": "noun"
+     },
+     {
+      "stem": "in",
+      "words": [],
+      "pos": "suffix",
+      "possessive": true
+     }
+    ],
+    "relation": "derivative",
+    "referent": "moon"
+   },
+   "accept": [
+    "moon",
+    "hare-bearing",
+    "hare-marked",
+    "hare-bearer",
+    "hare-bearing moon",
+    "hare-marked moon",
+    "luna",
+    "the moon"
+   ],
+   "junk": [
+    "moonlight",
+    "moon-round",
+    "hare moon",
+    "harvest moon",
+    "haress",
+    "hilal",
+    "moon ray",
+    "honey moon",
+    "semilunar",
+    "lune",
+    "mock moon",
+    "hunter's moon",
+    "lunate",
+    "worm moon",
+    "moon dog",
+    "hare"
+   ],
+   "wrong_sense": {
+    "moon": "month|satellite of a planet\\b(?!.*earth)|moonlight|crescent-like|tarot|lenormand|hearts"
+   }
+  },
+  "vibhavasu": {
+   "locus": "7.9#7",
+   "lemma": "vibhāvasu",
+   "form": "vibhāvasau",
+   "senses": [
+    {
+     "words": "fire",
+     "pos": "noun"
+    },
+    {
+     "words": "rich in radiance",
+     "pos": "adjective"
+    }
+   ],
+   "root": "bhā",
+   "image": "whose wealth is radiance",
+   "remembered": [
+    "fire",
+    "radiant",
+    "sun"
+   ],
+   "description": "fire, the one whose wealth is radiance",
+   "construction": {
+    "members": [
+     {
+      "stem": "vibhā",
+      "words": [
+       "radiance",
+       "light",
+       "brightness"
+      ],
+      "pos": "noun"
+     },
+     {
+      "stem": "vasu",
+      "words": [
+       "wealth",
+       "riches",
+       "treasure"
+      ],
+      "pos": "noun"
+     }
+    ],
+    "relation": "bahuvrihi",
+    "referent": "fire"
+   },
+   "accept": [
+    "fire",
+    "flame",
+    "radiant",
+    "effulgent",
+    "resplendent",
+    "refulgent",
+    "radiance-rich",
+    "radiance-rich fire",
+    "rich in radiance",
+    "lucent",
+    "luminous",
+    "brilliant",
+    "bright",
+    "shining",
+    "beaming"
+   ],
+   "junk": [
+    "conflagration",
+    "inflammation",
+    "combustion",
+    "firelight",
+    "flare",
+    "incandescence",
+    "flame up",
+    "ball of fire",
+    "lighting",
+    "fiery",
+    "on fire",
+    "fireball",
+    "firing",
+    "burn",
+    "candle flame",
+    "radiance",
+    "sun",
+    "effulgence",
+    "with radiance for wealth"
+   ],
+   "wrong_sense": {
+    "fire": "shoot|discharge|dismiss|employ|ardor|ardour|passion|weapon|gun",
+    "radiant": "vivacity|happiness|emitting radiation"
+   }
+  },
+  "vijnana": {
+   "locus": "7.2#3",
+   "lemma": "vijñāna",
+   "form": "savijñānam",
+   "senses": [
+    {
+     "words": "discriminating knowledge",
+     "pos": "noun"
+    },
+    {
+     "words": "knowledge realized in experience",
+     "pos": "noun"
+    }
+   ],
+   "root": "jñā",
+   "image": "knowing apart, distinguishing",
+   "remembered": [
+    "discernment",
+    "realization",
+    "insight",
+    "gnosis",
+    "understanding"
+   ],
+   "description": "knowledge that discerns particulars, realized in one's own experience",
+   "accept": [
+    "discernment",
+    "realization",
+    "insight",
+    "understanding",
+    "discrimination",
+    "gnosis",
+    "knowledge",
+    "cognition",
+    "experiential knowledge",
+    "wisdom",
+    "comprehension",
+    "realisation",
+    "apprehension",
+    "perception",
+    "acquaintance"
+   ],
+   "junk": [
+    "ken",
+    "information",
+    "learning",
+    "science",
+    "erudition",
+    "know",
+    "self-examining",
+    "experience",
+    "self",
+    "particularization",
+    "find",
+    "self-discovery",
+    "particular",
+    "experientially",
+    "detail",
+    "subjective",
+    "detailing",
+    "self-knowledge",
+    "point taken",
+    "introspective"
+   ],
+   "wrong_sense": {
+    "insight": "consumer|market",
+    "realization": "money|sale|assets|convert"
+   }
+  }
+ },
+ "labelled_after": {},
+ "corrections": [
+  "2026-11-10, after the first run: vibhavasu wrong_sense for 'radiant' dropped the pattern 'heat', which also matched the right sense 'Radiating light and/or heat' (Wiktionary s0); it was meant for 'radiant heat'."
+ ]
+}

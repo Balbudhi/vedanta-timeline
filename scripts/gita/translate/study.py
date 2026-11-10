@@ -53,8 +53,31 @@ def _collect_loci(obj, out: set):
             _collect_loci(x, out)
 
 
-def gita_occurrences(lemma: str, grammar) -> list[dict]:
-    """Every Gītā word whose checked reading (or a fork option) has this stem, with its form and status."""
+def gita_occurrences(lemma: str, grammar, lexical=None) -> list[dict]:
+    """Every Gītā word whose checked reading (or a fork option) has this stem, has it as a compound member, or
+    is derived from it (the lexical record's base candidates: pāṇḍava from pāṇḍu), with its form and status."""
+    import functools
+
+    @functools.lru_cache(maxsize=None)
+    def bases(stem):
+        if lexical is None or not stem:
+            return ()
+        try:
+            return tuple(lexical.lexical_record(stem).get("base_candidates") or ())
+        except Exception:
+            return ()
+
+    def related(a):
+        if not isinstance(a, dict):
+            return None
+        st = a.get("stem")
+        if st == lemma:
+            return "itself"
+        if lemma in (a.get("members") or []):
+            return "member"
+        if st and st.startswith(lemma[:3]) and lemma in bases(st):
+            return "derived"
+        return None
     out = []
     for f in sorted((ROOT / "internal/gita_pipeline/sources/grammar/verses").glob("*.json"),
                     key=lambda p: [int(x) for x in p.stem.split(".")]):
@@ -62,15 +85,17 @@ def gita_occurrences(lemma: str, grammar) -> list[dict]:
         for w in d["words"]:
             a = w.get("analysis") or {}
             opts = [o.get("analysis", o) for o in w.get("forks") or [] if isinstance(o, dict)]
-            if a.get("stem") == lemma or any(isinstance(o, dict) and o.get("stem") == lemma for o in opts):
+            how = related(a) or next((r for r in map(related, opts) if r), None)
+            if how:
                 out.append({"locus": d["locus"], "i": w["i"], "form": w.get("form"), "status": w.get("status"),
+                            "relation": how,
                             "case": " ".join(x for x in (a.get("vibhakti"), a.get("vacana"), a.get("linga")) if x)})
     return out
 
 
 def assemble(lemma: str) -> dict:
     grammar, lexical, usage, commentary = _sources()
-    occ = gita_occurrences(lemma, grammar)
+    occ = gita_occurrences(lemma, grammar, lexical)
     lex = lexical.lexical_record(lemma)
     root = None
     for o in occ:
@@ -79,10 +104,8 @@ def assemble(lemma: str) -> dict:
         if isinstance(r, dict) and r.get("dp"):
             root = lexical.root_record(r["dp"])
             break
-    try:
-        sheet = usage.usage_sheet(lemma)
-    except Exception as e:  # recorded, not hidden
-        sheet = {"missing": f"no usage sheet: {e}"}
+    import session as S
+    sheet = S.cached_usage(usage, lemma)
     glosses = []
     for o in occ:
         w = commentary.verse_witnesses(o["locus"])
@@ -99,6 +122,20 @@ def assemble(lemma: str) -> dict:
     _collect_loci(rec, loci)
     rec["loci"] = sorted(loci)
     return rec
+
+
+def prompt_view(rec: dict) -> dict:
+    """The record as the model reads it: everything sourced, the usage sheet reduced to its counts, partners,
+    collocates, contrasting contexts and parallels (the full sheet stays in the saved study)."""
+    u = rec.get("usage") or {}
+    usage = {k: u.get(k) for k in ("lemma", "contexts", "closest_parallel", "partners", "missing") if u.get(k)}
+    c = (u.get("counts") or {}).get("epic") or {}
+    if c:
+        usage["epic_counts"] = {k: c.get(k) for k in ("tokens", "verses", "by_position")}
+        usage["by_parvan"] = [(p.get("name"), p.get("verses")) for p in c.get("by_parvan") or []]
+    if u.get("collocates"):
+        usage["collocates"] = u["collocates"][:12] if isinstance(u["collocates"], list) else u["collocates"]
+    return {**{k: v for k, v in rec.items() if k not in ("usage", "loci")}, "usage": usage}
 
 
 PROMPT = """You are writing the study of one word of the Bhagavad-Gītā: what the word IS, understood whole.
@@ -154,7 +191,7 @@ def write(lemmas: list[str], call=None) -> dict:
     res = {}
     for lemma in lemmas:
         rec = assemble(lemma)
-        prompt = PROMPT.format(position=position, rules=rules, record=json.dumps(rec, ensure_ascii=False))
+        prompt = PROMPT.format(position=position, rules=rules, record=json.dumps(prompt_view(rec), ensure_ascii=False))
         raw, thread, usage, secs = call(prompt, None, Path("/tmp"))
         study, errs = _parse(raw)
         if study is not None:

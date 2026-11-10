@@ -1,0 +1,442 @@
+{
+ "_note": "Labels added by the B5 builder (self-review, no independent labeller) for words options() shows on the chapter-15 sample (internal/gita_pipeline/eval/ch15v5_sample.json) that the sample's own labels do not cover; nearly all are the meaning call's remembered phrases, which the old select() never showed. Classes as the sample's: acceptable (a right English word or phrase for the sense), plausible, junk. Merged into the sample's labels when measuring (english.ch15_metrics). Split: eval_candidates.split_of; 'dev' was used for tuning, 'test' is held out and was labelled after its one measurement run.",
+ "dev": {
+  "15.10#0": {
+   "acceptable": [
+    "going out"
+   ]
+  },
+  "15.10#5": {
+   "acceptable": [
+    "accompanied by",
+    "endowed with",
+    "joined with"
+   ],
+   "junk": [
+    "qualities",
+    "sense faculties"
+   ]
+  },
+  "15.10#7": {
+   "acceptable": [
+    "not see",
+    "not perceive",
+    "not discern"
+   ]
+  },
+  "15.11#11": {
+   "acceptable": [
+    "without understanding"
+   ]
+  },
+  "15.11#4": {
+   "junk": [
+    "body"
+   ]
+  },
+  "15.11#8": {
+   "plausible": [
+    "minds are untrained"
+   ]
+  },
+  "15.12#12": {
+   "acceptable": [
+    "know to be"
+   ]
+  },
+  "15.12#4": {
+   "plausible": [
+    "lights up"
+   ]
+  },
+  "15.13#12": {
+   "plausible": [
+    "consisting of sap"
+   ],
+   "junk": [
+    "nature is sap",
+    "nature is water",
+    "consisting of water"
+   ]
+  },
+  "15.13#7": {
+   "plausible": [
+    "make grow"
+   ]
+  },
+  "15.14#4": {
+   "acceptable": [
+    "bodily frame"
+   ]
+  },
+  "15.14#5": {
+   "acceptable": [
+    "taken up residence",
+    "lodged in"
+   ],
+   "plausible": [
+    "resorted to"
+   ]
+  },
+  "15.14#6": {
+   "acceptable": [
+    "joined with",
+    "united with",
+    "coupled with"
+   ],
+   "junk": [
+    "vital breath",
+    "downward breath"
+   ]
+  },
+  "15.14#9": {
+   "plausible": [
+    "four kinds"
+   ]
+  },
+  "15.15#3": {
+   "acceptable": [
+    "abiding within"
+   ]
+  },
+  "15.15#9": {
+   "junk": [
+    "means of the vedas"
+   ]
+  },
+  "15.17#10": {
+   "plausible": [
+    "without loss"
+   ]
+  },
+  "15.17#4": {
+   "acceptable": [
+    "highest self"
+   ]
+  },
+  "15.18#1": {
+   "plausible": [
+    "what perishes"
+   ]
+  },
+  "15.18#10": {
+   "plausible": [
+    "vedic scripture"
+   ]
+  },
+  "15.18#4": {
+   "plausible": [
+    "what does not perish"
+   ]
+  },
+  "15.2#12": {
+   "acceptable": [
+    "human world",
+    "world of humans"
+   ]
+  },
+  "15.20#10": {
+   "plausible": [
+    "done what needed doing",
+    "fulfilled one's duties",
+    "one's work done"
+   ]
+  },
+  "15.20#8": {
+   "acceptable": [
+    "possessing understanding"
+   ],
+   "plausible": [
+    "person of understanding"
+   ]
+  },
+  "15.3#13": {
+   "plausible": [
+    "weapon of detachment"
+   ]
+  },
+  "15.4#12": {
+   "acceptable": [
+    "betake myself to",
+    "betake myself"
+   ]
+  },
+  "15.4#2": {
+   "junk": [
+    "searched for"
+   ]
+  },
+  "15.5#2": {
+   "acceptable": [
+    "constant in",
+    "steadfast in",
+    "intent on"
+   ]
+  },
+  "15.5#3": {
+   "plausible": [
+    "desires have ceased",
+    "desires at an end"
+   ]
+  },
+  "15.5#3/m0": {
+   "plausible": [
+    "left off"
+   ]
+  },
+  "15.6#2": {
+   "acceptable": [
+    "causes to shine"
+   ],
+   "plausible": [
+    "lights up"
+   ]
+  },
+  "15.7#4": {
+   "acceptable": [
+    "sense faculties"
+   ],
+   "junk": [
+    "mind as sixth"
+   ]
+  },
+  "15.7#4/m1": {
+   "junk": [
+    "sextan"
+   ]
+  },
+  "15.8#5": {
+   "plausible": [
+    "goes out"
+   ]
+  },
+  "15.8#6/m0": {
+   "junk": [
+    "nimmed"
+   ]
+  },
+  "15.9#9": {
+   "acceptable": [
+    "faculty of thought"
+   ]
+  }
+ },
+ "test": {
+  "15.1#10": {
+   "plausible": [
+    "knowledge of"
+   ]
+  },
+  "15.1#12": {
+   "acceptable": [
+    "knower of the veda",
+    "versed in the veda"
+   ],
+   "plausible": [
+    "knows the veda"
+   ]
+  },
+  "15.1#12/m0": {
+   "junk": [
+    "sutra"
+   ]
+  },
+  "15.1#12/m1": {
+   "junk": [
+    "know-all"
+   ]
+  },
+  "15.1#2": {
+   "junk": [
+    "not lasting till tomorrow"
+   ]
+  },
+  "15.1#4/m1": {
+   "junk": [
+    "leaving",
+    "decease"
+   ]
+  },
+  "15.1#5": {
+   "acceptable": [
+    "vedic texts",
+    "vedic hymns"
+   ]
+  },
+  "15.11#1": {
+   "acceptable": [
+    "practitioners of yoga",
+    "practitioners of concentration"
+   ]
+  },
+  "15.12#1": {
+   "acceptable": [
+    "gone to",
+    "arrived at"
+   ],
+   "plausible": [
+    "present in",
+    "lodged in"
+   ]
+  },
+  "15.12#1/m1": {
+   "acceptable": [
+    "arrived at"
+   ]
+  },
+  "15.13#3": {
+   "plausible": [
+    "existing things"
+   ]
+  },
+  "15.14#8": {
+   "acceptable": [
+    "what is eaten"
+   ]
+  },
+  "15.15#16/m1": {
+   "junk": [
+    "know-it-all"
+   ]
+  },
+  "15.16#11": {
+   "acceptable": [
+    "remaining unchanged"
+   ]
+  },
+  "15.16#12": {
+   "acceptable": [
+    "not perishing"
+   ]
+  },
+  "15.16#13": {
+   "acceptable": [
+    "said to be"
+   ]
+  },
+  "15.16#4": {
+   "acceptable": [
+    "subject to decay"
+   ]
+  },
+  "15.16#8": {
+   "acceptable": [
+    "perishable one"
+   ]
+  },
+  "15.17#5": {
+   "acceptable": [
+    "spoken of as"
+   ],
+   "plausible": [
+    "described as"
+   ]
+  },
+  "15.19#10": {
+   "acceptable": [
+    "one's whole being"
+   ],
+   "plausible": [
+    "every way"
+   ]
+  },
+  "15.19#3": {
+   "acceptable": [
+    "not bewildered"
+   ]
+  },
+  "15.2#10": {
+   "acceptable": [
+    "extended continuously"
+   ]
+  },
+  "15.2#11/m1": {
+   "junk": [
+    "chronic"
+   ]
+  },
+  "15.2#5": {
+   "acceptable": [
+    "grown through",
+    "enlarged by"
+   ]
+  },
+  "15.3#12": {
+   "plausible": [
+    "well-grown roots"
+   ]
+  },
+  "15.3#3": {
+   "junk": [
+    "way"
+   ]
+  },
+  "15.4#15": {
+   "junk": [
+    "issued forth"
+   ]
+  },
+  "15.4#4": {
+   "junk": [
+    "rolled in"
+   ]
+  },
+  "15.5#6": {
+   "acceptable": [
+    "bearing the names"
+   ],
+   "junk": [
+    "connected with"
+   ]
+  },
+  "15.6#14": {
+   "acceptable": [
+    "most excellent"
+   ]
+  },
+  "15.6#9": {
+   "acceptable": [
+    "gone to",
+    "arrived at"
+   ]
+  },
+  "15.7#0": {
+   "junk": [
+    "me alone"
+   ]
+  },
+  "15.7#5": {
+   "acceptable": [
+    "abiding in",
+    "situated in",
+    "resting in",
+    "remaining in"
+   ]
+  },
+  "15.8#7": {
+   "plausible": [
+    "goes on"
+   ]
+  },
+  "15.9#0": {
+   "acceptable": [
+    "faculty of hearing"
+   ]
+  },
+  "15.9#1": {
+   "acceptable": [
+    "faculty of sight"
+   ]
+  },
+  "15.9#8": {
+   "acceptable": [
+    "take one's stand in",
+    "preside over",
+    "take one's stand"
+   ],
+   "junk": [
+    "rely on"
+   ]
+  }
+ }
+}

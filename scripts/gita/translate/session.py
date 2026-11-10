@@ -153,7 +153,7 @@ class RecordProvider:
                 if (l, w["i"]) in want:
                     for st, _ in readings(w):
                         if st:
-                            out.append({"locus": l, "i": w["i"], "lemma": st, "sheet": self.us.usage_sheet(st)})
+                            out.append({"locus": l, "i": w["i"], "lemma": st, "sheet": cached_usage(self.us, st)})
         return {"words": out, "parallels": {l: self.us.gita_parallels(l) for l in loci}}
 
     def stage5(self, loci, s3):
@@ -243,6 +243,18 @@ def load_source(name: str):
     sys.modules[key] = mod
     spec.loader.exec_module(mod)
     return mod
+
+
+def cached_usage(us, lemma: str) -> dict:
+    """The usage sheet built by usage.py build-sheets (internal/gita_pipeline/sources/usage/sheets/), so the
+    session needs no Vidyut at query time; a live query only when no sheet was built."""
+    f = ROOT / "internal/gita_pipeline/sources/usage/sheets" / f"{us._slug(lemma)}.json"
+    if f.exists():
+        return json.loads(f.read_text(encoding="utf-8"))
+    try:
+        return us.usage_sheet(lemma)
+    except Exception as e:                                   # recorded, not hidden
+        return {"lemma": lemma, "missing": f"no usage sheet built and no live query: {e}"}
 
 
 class Library:

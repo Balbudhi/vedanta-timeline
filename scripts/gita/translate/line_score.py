@@ -7,8 +7,17 @@ into one number, and ranks the versions. A model then judges among the top ones:
 checks meaning, so a version that drops or changes a word can outrank a faithful one. Fidelity is
 the slot check's and the reviewer's job (standard §5.1).
 
+    check(line, sanskrit=None, repeats=None) -> {"metrics": {...}, "flags": [...]}   (no total)
     score(line, sanskrit=None, repeats=None) -> {"total": float, "metrics": {...}, "flags": [...]}
     rank(lines, sanskrit=None, repeats=None) -> [(line, score), ...] best first
+
+`check` is what the model's line stage receives (spec §2.5): the measured facts and the flags, without
+the total, whose largest term is length in 43 of 48 lines of the 2026-11-10 English study. `score` and
+`rank` remain for the old pipeline until it is retired. Flag repairs from that study: a stop meeting a
+stop at the onset of an unstressed function word is not a collision ('opposed to'); a gerund used as a
+noun ('the living being'), a conjunction or a subject pronoun before a comma (a vocative, a gapped verb:
+'but, O mighty-armed one, know'; 'I, the tejas …') do not end a clause; a litany ('Earth, waters, fire,
+wind …') is not telegraphese; a word's register is its lemma's ('jewels' is not slang).
 
 `sanskrit` is the verse in IAST (the card's `iast`). Without it, length is measured against the
 shortest version being ranked (rank) or not at all (score). `repeats` lists groups of English words
@@ -290,6 +299,9 @@ def _function(t) -> bool:
         return False
     if w in DEMONSTRATIVES and t.dep_ != "det":
         return False  # a demonstrative pronoun is stressed: "whoever knows THAT"
+    if t.lower_ == "being" and t.tag_ == "VBG" and t.dep_ in ("pobj", "dobj", "nsubj", "nsubjpass", "attr", "appos", "conj") \
+            and any(c.dep_ in ("det", "amod", "compound", "poss") for c in t.children):
+        return False                                          # 'the living being': a noun
     if t.dep_ in ("aux", "auxpass") or (t.lemma_ == "be" and t.tag_.startswith("VB")):
         return True
     return t.tag_ in FUNCTION_TAGS
@@ -381,7 +393,9 @@ def measure(line: str, sk: dict | None = None, repeats: list[list[str]] | None =
         last = ws[-1]
         ends.append(last.text)
         nxt = doc[last.i + 1].text if last.i + 1 < len(doc) else ""
-        interrupted = nxt == "," and last.head.i > last.i  # "those who, …, attend": not a clause end
+        interrupted = nxt == "," and (last.head.i > last.i  # "those who, …, attend": not a clause end
+                                      or last.dep_ == "cc"  # "but, O mighty-armed one, know"
+                                      or (last.tag_ == "PRP" and last.dep_ in ("nsubj", "appos")))  # "I, the tejas"
         object_pronoun = last.tag_ == "PRP" and last.dep_ in ("pobj", "dobj", "dative", "obj")
         if func[last.i] and not interrupted and not object_pronoun:  # "dear to me" is accepted (§3, 12.15)
             weak.append(" ".join(t.text for t in ws[-3:]))
@@ -463,6 +477,15 @@ def measure(line: str, sk: dict | None = None, repeats: list[list[str]] | None =
     # never from dropping function words English needs).
     fr = sum(func.values()) / max(1, n_words)
     m["function_ratio"] = round(fr, 3)
+    # A litany ("Earth, waters, fire, wind, space …") is not telegraphese: its items (segments of at most
+    # three words without a verb, or single words, which the tagger may call verbs: 'waters'; three or
+    # more of them) are left out of the telegraphic measure.
+    items = [seg for seg in _segments(doc) if len(seg) == 1 or (len(seg) <= 3 and not any(t.tag_.startswith(("VB", "MD"))
+                                                                                         for t in seg))]
+    listed = {t.i for seg in items for t in seg} if len(items) >= 3 else set()
+    rest = [t for t in words if t.i not in listed]
+    fr_rest = sum(func[t.i] for t in rest) / max(1, len(rest))
+    m["litany_words"] = len(listed)
     # Condensation made constant is "a mannerism or artifice" (§1.6; LPA 5822–5828): hyphenated
     # formations beyond the first, and any of three or more members.
     hyph = re.findall(r"[\w'’]+(?:-[\w'’]+)+", line)
@@ -470,9 +493,9 @@ def measure(line: str, sk: dict | None = None, repeats: list[list[str]] | None =
     m["hyphen_excess"] = max(0, len(hyph) - 1) + sum(h.count("-") >= 2 for h in hyph)
     if m["hyphen_excess"] >= 2:
         flags.append(f"condensed: {len(hyph)} hyphenated formations ({', '.join(hyph)})")
-    m["telegraphic"] = round(10 * max(0.0, 0.28 - fr), 3)  # tenths below 28% (accepted lines: ≥ 30%)
-    if fr < 0.2 and n_words >= 6:
-        flags.append(f"telegraphic: only {fr:.0%} function words")
+    m["telegraphic"] = round(10 * max(0.0, 0.28 - fr_rest), 3)  # tenths below 28% (accepted lines: ≥ 30%)
+    if fr_rest < 0.2 and len(rest) >= 6:
+        flags.append(f"telegraphic: only {fr_rest:.0%} function words")
 
     # Sound dispersal (L5; LPA 1984–1985, 23689): sibilant clusters and consonant collisions at
     # word boundaries (no pause between the words).
@@ -493,7 +516,7 @@ def measure(line: str, sk: dict | None = None, repeats: list[list[str]] | None =
                 if _is_vowel(p):
                     break
                 onset.append(p)
-            boundaries.append((coda, onset, f"{a.text} {b.text}"))
+            boundaries.append((coda, onset, f"{a.text} {b.text}", func[b.i]))
     # Sibilants per syllable (each consonant belongs to the next vowel's syllable; a word's final
     # consonants to its last), then the most in any five consecutive syllables.
     per_syl: list[int] = []
@@ -512,11 +535,13 @@ def measure(line: str, sk: dict | None = None, repeats: list[list[str]] | None =
             counts = [pending]
         per_syl.extend(counts)
     sib_peak = max((sum(per_syl[k:k + 5]) for k in range(max(1, len(per_syl) - 4))), default=0)
-    contacts = [s for c, o, s in boundaries if c and o and c[-1] in SIBILANTS and o[0] in SIBILANTS]
+    contacts = [s for c, o, s, _weak in boundaries if c and o and c[-1] in SIBILANTS and o[0] in SIBILANTS]
     # Aurobindo's example is stops ("three d's so near together that they collide"): a stop meeting
-    # a stop of the same place, or a pile of five consonants across the boundary.
-    collisions = [s for c, o, s in boundaries if c and o and (
-        (STOP_PLACE.get(c[-1]) and STOP_PLACE.get(c[-1]) == STOP_PLACE.get(o[0]))
+    # a stop of the same place, or a pile of five consonants across the boundary. A stop released into an
+    # unstressed function word ('opposed to', 'and the') runs on in speech and is not counted; a pile of
+    # five is ('distinct from').
+    collisions = [s for c, o, s, weak in boundaries if c and o and (
+        (STOP_PLACE.get(c[-1]) and STOP_PLACE.get(c[-1]) == STOP_PLACE.get(o[0]) and not weak)
         or len(c) + len(o) >= 5)]
     m["sibilant_peak"] = sib_peak
     m["sibilant_excess"] = max(0, sib_peak - 4)  # natural lines in the labelled set: 1–4
@@ -530,10 +555,14 @@ def measure(line: str, sk: dict | None = None, repeats: list[list[str]] | None =
     # Register (L8; LPA 6993, 23454): an archaism and a colloquialism in one line. Stock (§1.4) is
     # measured but carries no rule: Latinate share is reported only.
     content = [t for t in words if not func[t.i] and t.text.isascii() and t.text.isalpha()]
+    def reg(t) -> str | None:  # a marked form by itself ('hath'); otherwise its lemma ('jewels' -> jewel)
+        lem = (t.lemma_ or t.lower_).lower()
+        return register_of(t.lower_) if ARCHAIC_FORMS.match(t.lower_) or t.lower_ in COLLOQUIAL_FORMS \
+            or not lem.isalpha() else register_of(lem)
     elev = [t.text for t in words if t.text.isascii() and (not func[t.i] or ARCHAIC_FORMS.match(t.lower_))
-            and register_of(t.lower_) == "elevated"]
+            and reg(t) == "elevated"]
     coll = [t.text for t in words if t.text.isascii() and (not func[t.i] or t.lower_ in COLLOQUIAL_FORMS)
-            and register_of(t.lower_) == "colloquial"]
+            and reg(t) == "colloquial"]
     m["register_mix"] = int(bool(elev and coll))
     m["register_words"] = {"elevated": elev, "colloquial": coll}
     if elev and coll:
@@ -598,6 +627,15 @@ def features(m: dict) -> dict[str, float]:
 
 def _total(m: dict, weights: dict[str, float] = WEIGHTS) -> float:
     return -sum(weights[k] * v for k, v in features(m).items())
+
+
+def check(line: str, sanskrit: str | None = None, repeats: list[list[str]] | None = None) -> dict:
+    """{"metrics": measurements, "flags": problems a reader can act on}: the line checks without a
+    ranking total (module docstring). Raises ValueError on an empty line."""
+    if not isinstance(line, str) or not line.strip():
+        raise ValueError("check: the line must be a non-empty string")
+    m, flags = measure(line, sanskrit_measures(sanskrit) if sanskrit else None, repeats)
+    return {"metrics": m, "flags": flags}
 
 
 def score(line: str, sanskrit: str | None = None, repeats: list[list[str]] | None = None) -> dict:
@@ -725,17 +763,19 @@ def cross_validate(pairs: list[dict], lam: float = 0.01) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    s = sub.add_parser("score")
-    s.add_argument("line")
-    s.add_argument("--sanskrit")
-    s.add_argument("--repeats", help="JSON list of word groups")
+    for name in ("score", "check"):
+        s = sub.add_parser(name)
+        s.add_argument("line")
+        s.add_argument("--sanskrit")
+        s.add_argument("--repeats", help="JSON list of word groups")
     for name in ("eval", "calibrate"):
         e = sub.add_parser(name)
         e.add_argument("path")
         e.add_argument("--lam", type=float, default=0.01)
     a = ap.parse_args()
-    if a.cmd == "score":
-        print(json.dumps(score(a.line, a.sanskrit, json.loads(a.repeats) if a.repeats else None),
+    if a.cmd in ("score", "check"):
+        fn = score if a.cmd == "score" else check
+        print(json.dumps(fn(a.line, a.sanskrit, json.loads(a.repeats) if a.repeats else None),
                          ensure_ascii=False, indent=1))
         return 0
     pairs = load_pairs(Path(a.path))

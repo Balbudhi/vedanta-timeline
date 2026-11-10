@@ -2,8 +2,8 @@
 """Formation candidates for one Sanskrit compound or derived word, each compared with short phrases
 (plan §7.1 T2; ENGLISH_CRAFT §2 step 3c–3d; standard §7.16–§7.17; bhakti RULES on coinage).
 
-    formations(members, relation, k=3, compound_type=None) -> [candidate, ...]   ≤ k, best first, none rejected
-    candidates(members, relation, compound_type=None)       -> every candidate built, rejected ones included
+    formations(members, relation, k=3, compound_type=None, referent=None) -> [candidate, ...]  ≤ k, best first
+    candidates(members, relation, compound_type=None, referent=None, ngram=True) -> every candidate, rejected included
     relation_of(compound_type)          -> relation for a construal's compound.type string
     case_role(compound_type)            -> the English preposition a case-named tatpuruṣa implies
 
@@ -32,6 +32,13 @@ members, in Sanskrit order:
   role      optional: the modifier's relation to the head — "of", "by", "with", "through", "in", "on",
             "to", "from", "object" (upapada), "as" (apposition), "and" (coordinated with the previous).
   gloss     optional: words naming the member's sense, used only when testing an existing word's sense.
+  possessive  a possessive affix (-in, -mat, -vat …: 5.2.94, 5.2.115) given as a member with no words
+            ({"stem": "in", "pos": "suffix", "possessive": True}): the word means "having N". It yields the
+            possessive formations N-bearing, N-marked, N-rich and the phrase "rich in N" (śaśin: hare-bearing).
+
+referent: optional English noun the word names (śaśin: "moon"; vibhāvasu: "fire"). Every adjectival
+candidate then also carries `with_referent` ("hare-bearing moon", "radiance-rich fire", "fire rich in
+radiance"), so a name that is also a meaning can be rendered whole (rulebook R2).
 
 relation: bahuvrihi | tatpurusa | kta-tatpurusa | karmadharaya | dvandva | upapada | nan | derivative.
 
@@ -70,10 +77,18 @@ ENGLISH_CRAFT §2 step 3d by code:
 Ranking (owner's ruling 2026-11-10, standard §7.17): an existing word in this sense first; a phrase
 before a formation only when it is short (≤ 3 words) and sounds well; a phrase of four or more
 words does not pre-empt a good formation. formations() always shows the best of each kind.
+Phrases are also scored by use and register (2026-11-10, English study: every "with N for N" phrase got
+the same 0.28–0.40, and "sweet savour", about 30× as frequent in books as "pure scent", ranked last):
+their Google Books frequency (`ngram`, english_bench.phrase_freq, cached; NGRAM_WEIGHT per decade
+above NGRAM_REF, unattested -NGRAM_WEIGHT, unknown recorded and not scored) and their register (a
+colloquial word costs). A privative participle head takes its own preposition ("rid of", "free from",
+never the inverted "rid by"); a negated head inside a tatpuruṣa keeps its negation ("not contrary to
+right", "unopposed to right").
 """
 from __future__ import annotations
 
 import functools
+import math
 import re
 import sqlite3
 import sys
@@ -115,22 +130,35 @@ PATTERNS: dict[str, dict[str, float]] = {
     "bahuvrihi": {"un-ADJ": 1.0, "in-ADJ": 1.0, "word": 1.0, "N-less": 1.0, "non-N": 0.5, "not ADJ": 0.9,
                   "free of N": 0.95, "without N": 0.85,
                   "ADJ-N-ed": 1.0, "N-N-ed": 0.95, "ADJ of N": 1.0, "of ADJ N": 0.9, "absolute": 1.0,
-                  "N-ed ADV": 1.05, "N-ed N": 1.0, "with N for N": 0.85, "N-fold": 1.0},
+                  "N-ed ADV": 1.05, "N-ed N": 1.0, "with N for N": 0.85, "N-fold": 1.0,
+                  "N-rich": 1.0, "rich in N": 0.95, "N-marked": 1.0},
     "tatpurusa": {"N-N": 0.75, "N's N": 1.0, "N of N": 0.95, "ADJ N": 1.0, "ADJ of N": 0.9, "N-ADJ": 0.9,
-                  "ADJ PREP N": 0.95},
+                  "ADJ PREP N": 0.95, "not ADJ PREP N": 0.95, "un-ADJ PREP N": 1.0},
     "kta-tatpurusa": {"N-PART": 1.0, "PART PREP N": 1.0, "PART N": 1.0},
     "karmadharaya": {"ADJ N": 1.0, "N-N": 0.8, "N's N": 0.9, "N of N": 0.95, "PART N": 0.9},
     "upapada": {"N-VERB-er": 0.9, "N-VERB-ing": 1.0, "agent of N": 1.0, "VERB-ing PREP N": 0.95, "VERB-ing N": 0.85,
                 "ADJ PREP N": 0.95},
     "dvandva": {"N and N": 1.0, "N-N": 0.6},
     "derivative": {"un-ADJ": 1.0, "in-ADJ": 1.0, "word": 1.0, "N-less": 0.95, "non-N": 0.6, "not ADJ": 1.0,
-                   "free of N": 0.9, "without N": 0.85},
+                   "free of N": 0.9, "without N": 0.85,
+                   "N-bearing": 1.0, "N-marked": 0.95, "N-rich": 0.9, "rich in N": 0.9},
 }
 RESULT_POS = {"un-ADJ": "adj", "in-ADJ": "adj", "N-less": "adj", "ADJ-N-ed": "adj", "N-N-ed": "adj", "N-PART": "adj",
-              "N-VERB-ing": "adj", "N-ADJ": "adj", "non-N": "noun", "N-N": "noun", "N-VERB-er": "noun", "N-fold": "adj"}
+              "N-VERB-ing": "adj", "N-ADJ": "adj", "non-N": "noun", "N-N": "noun", "N-VERB-er": "noun", "N-fold": "adj",
+              "N-bearing": "adj", "N-marked": "adj", "N-rich": "adj"}
+# Possessive formations: the English head word of each pattern (attested models: fruit-bearing, oil-rich …).
+POSSESSIVE_HEADS = {"N-bearing": "bearing", "N-marked": "marked", "N-rich": "rich"}
+POSSESSIVE_AFFIXES = {"in", "ini", "vin", "min", "mat", "vat", "matup", "vatup", "ika", "than"}
+WEALTH = {"wealth", "riches", "treasure", "treasures", "abundance", "fortune", "store"}   # vasu, dhana: N-rich
+MARK = {"mark", "sign", "emblem", "token", "marking", "badge"}                          # aṅka, lakṣaṇa: N-marked
+# Phrase patterns whose result qualifies a noun (they take `referent` after it: "fire rich in radiance").
+ADJ_PHRASES = {"rich in N", "ADJ of N", "free of N", "without N", "not ADJ", "of ADJ N", "with N for N", "N-ed ADV",
+               "PART PREP N", "ADJ PREP N", "not ADJ PREP N", "un-ADJ PREP N", "absolute"}
+PRIVATIVE_PREPS = ("of", "from")                                         # rid of, free from, devoid of
+PREPS = ("to", "with", "from", "of", "in", "by", "on", "for")
 # English constructions the standard names as not devices (§7.16; ENGLISH_CRAFT 3c), cited as models.
 CONSTRUCTION_MODELS = {"ADJ of N": ["steady of thought", "pure of heart"], "absolute": ["his trembling gone"],
-                       "N's N": ["action's fruit"]}
+                       "N's N": ["action's fruit"], "rich in N": ["rich in mercy"]}
 PART_ROLES = {"by", "with", "through", "from", "in", "of"}   # English N-PART reads N as agent, means or place
 
 
@@ -302,6 +330,36 @@ def goal_preposition(verb: str) -> str:
                           (f, f)).fetchone():
             return p
     return "to"
+
+
+@functools.lru_cache(maxsize=4096)
+def adj_preposition(word: str, choices: tuple[str, ...] = PREPS) -> str | None:
+    """The preposition the dictionaries' own definitions use most after this adjective or participle
+    ('contrary to' 550, 'contrary with' 1; 'rid of' 439, 'rid from' 0); None below three uses."""
+    best, n = None, 0
+    for prep in choices:
+        q = f'definition:"{word.lower()} {prep}"'
+        c = _con().execute("select count(*) from defs_fts where defs_fts match ?", (q,)).fetchone()[0]
+        if c > n:
+            best, n = prep, c
+    return best if n >= 3 else None
+
+
+PRIVATIVE_WORDS = {"rid", "free", "devoid", "bereft", "void", "destitute", "deprived", "empty", "quit"}
+
+
+def privative(word: str) -> bool:
+    """The English word names the absence of what follows it ('rid of', 'free from', 'devoid of'). A closed
+    list: a definition test also caught 'dried' ("free of moisture"), whose agent reading is right."""
+    return word.lower() in PRIVATIVE_WORDS
+
+
+def possessive_member(m: dict) -> bool:
+    """A possessive affix given as a member with no words (śaśa + in: śaśin, 'having a hare')."""
+    stem = _fold(m.get("stem") or "").strip("-")
+    return bool(m.get("possessive")) or (not [w for w in m.get("words") or [] if w and w.strip()]
+                                         and pos_name(m.get("pos")) in ("suffix", "affix", "taddhita")
+                                         and stem in POSSESSIVE_AFFIXES)
 
 
 @functools.lru_cache(maxsize=4096)
@@ -559,6 +617,8 @@ def models(pattern: str, x: str, y: str = "", form: str = "") -> tuple[str, ...]
         c = [(0, w) for w in _lexicon() if re.fullmatch(r"(?:%s)fold" % "|".join(NUMBERS), w)]
     elif pattern == "N-N":
         c = [(0 if b == y else 1, w) for a, b, w in sh["hy"] if _cat(a, "noun!") and _cat(b, "noun!") and "noun" in pos_of(w)]
+    elif pattern in POSSESSIVE_HEADS:                  # fruit-bearing, oil-rich, pock-marked
+        c = [(0, w) for a, b, w in sh["hy"] if b == POSSESSIVE_HEADS[pattern] and _cat(a, "noun!") and "adj" in pos_of(w)]
     return tuple(_rank(c, form, pattern))
 
 
@@ -864,6 +924,32 @@ def _privatives(ms: list[dict]) -> list[dict]:
     return out
 
 
+def _possessive_forms(i: int, m: dict, patterns: tuple[str, ...], used_extra: dict | None = None) -> list[dict]:
+    """N-bearing / N-marked / N-rich on a noun member, and the phrase "rich in N" with N-rich."""
+    out = []
+    for pat in patterns:
+        head = POSSESSIVE_HEADS[pat]
+        for n in _stems_first(m):
+            x = n.lower()
+            out.append(_cand(pat, f"{x}-{head}", [x, head], [x, head], {i: [n], **(used_extra or {})}, x=x, y=head))
+        if pat == "N-rich":
+            for n in _phr(m):
+                out.append(_cand("rich in N", f"rich in {n}", ["rich", "in"] + n.split(), [], {i: [n], **(used_extra or {})},
+                                 phrase=True))
+    return out
+
+
+def _possessives(ms: list[dict]) -> list[dict]:
+    """A word with a possessive affix (śaśin 'having a hare', 5.2.115): the possessive formations on its
+    one noun; privative ones too when the noun is negated."""
+    out = _privatives(ms) if any(m["negative"] for m in ms) else []
+    content = [(i, m) for i, m in enumerate(ms) if m["pos"] == "noun" and not m["negative"]]
+    if len(content) == 1 and len(ms) == 1:
+        i, m = content[0]
+        out += _possessive_forms(i, m, ("N-bearing", "N-marked", "N-rich"))
+    return out
+
+
 def _bahuvrihi(ms: list[dict]) -> list[dict]:
     """The attribute is the first member (with any joined to it by 'and'); the possessed part is the
     rest: 'whose eye is knowledge', 'whose sixth is mind', 'whose clinging's fault is conquered'."""
@@ -924,6 +1010,13 @@ def _bahuvrihi(ms: list[dict]) -> list[dict]:
                 if _single(an) and not plural(an):
                     out.append(_cand("N-N-ed", f"{an.lower()}-{ed}", [an.lower(), ed], [an.lower(), ed],
                                      {ai: [an], hi: [n, ed]}, x=an.lower(), y=ed))
+    # vibhā-vasu "whose wealth is radiance": radiance-rich, rich in radiance; śaśa-aṅka "whose mark is a
+    # hare": hare-marked (the head noun is rendered by the possessive head word)
+    if len(heads) == 1 and nominal and n_attr == 1:
+        for pat, keys in (("N-rich", WEALTH), ("N-marked", MARK)):
+            hit = next((w for w in heads[0]["words"] if w.lower() in keys), None)
+            if hit:
+                out += _possessive_forms(ai, attr, (pat,), {hi: [hit]})
     # N-fold: a number and a head meaning kind or part (catur-vidha: "fourfold"); attested words only
     if len(heads) == 1 and nums:
         for n in [w for w in heads[0]["words"] if _single(w) and singular_of(w).lower() in FOLD_HEADS][:1]:
@@ -1011,6 +1104,21 @@ def _tatpurusa(ms: list[dict], relation: str) -> list[dict]:
         for p in _w(head, {"pp", "verb"}, 2):
             for x in _phr(mod):
                 out.append(_cand("PART N", f"{p} {a_(x)}{x}", [p] + x.split(), [], {mi: [x], hi: [p]}, phrase=True))
+    elif head["pos"] in ("adj", "participle") and mod["pos"] == "noun" and (head["negative"] or head["pos"] == "participle"):
+        # dharma-a-viruddha: the negation stays on its head ("not contrary to right", "unopposed to right");
+        # the preposition is the one the adjective takes (contrary to, opposed to), unless a role is given
+        for a in _w(head, {"adj", "pp"}, 3):
+            p = mod.get("role") if mod.get("role") in PREPS else adj_preposition(a) or "to"
+            for x in _phr(mod):
+                np_ = [p] + (the(x) + x).split()
+                if not head["negative"]:
+                    out.append(_cand("ADJ PREP N", f"{a} {' '.join(np_)}", [a] + np_, [], {mi: [x], hi: [a]}, phrase=True))
+                    continue
+                out.append(_cand("not ADJ PREP N", f"not {a} {' '.join(np_)}", ["not", a] + np_, [], {mi: [x], hi: [a]},
+                                 phrase=True))
+                for f in negations(a.lower(), "adj"):
+                    out.append(_cand("un-ADJ PREP N", f"{f} {' '.join(np_)}", [f] + np_, [], {mi: [x], hi: [a]},
+                                     phrase=True))
     elif head["pos"] == "adj" and mod["pos"] == "noun":
         if role == "of":                                                       # loka-traya, puruṣa-uttama
             for a in _w(head, {"adj", "num"}, 3, exclude={"pp", "prp"}):
@@ -1050,6 +1158,16 @@ def _kta(ms: list[dict]) -> list[dict]:
     mi, hi = len(ms) - 2, len(ms) - 1
     mod, head = ms[mi], ms[hi]
     role = mod.get("role") or "by"
+    # vi-varjita, rahita, mukta: what the modifier names is absent; English says "rid of", "free from",
+    # never "rid by" (2026-11-10 English study: "rid by desire and passion" inverted the sense)
+    priv = bool(head.get("predicate")) or any(privative(w) for w in head["words"][:3] if _single(w))
+    if priv:
+        for p in [w for w in head["words"] if _single(w) and ({"adj", "pp"} & pos_of(w))][:3]:
+            prep = adj_preposition(p, PRIVATIVE_PREPS) or "of"
+            for x in _phr(mod):
+                out.append(_cand("PART PREP N", f"{p} {prep} {the(x)}{x}", [p, prep] + x.split(), [], {mi: [x], hi: [p]},
+                                 phrase=True))
+        return out
     for p in _w(head, {"pp"}, 3):
         for x in _stems_first(mod):
             c = _cand("N-PART", f"{x.lower()}-{p.lower()}", [x.lower(), p.lower()], [x.lower(), p.lower()],
@@ -1168,6 +1286,8 @@ def paraphrase(ms: list[dict], relation: str) -> str:
             return f"one who {vz} {the(w(mod))}{w(mod)}"
         return f"{present_participle(v) or v} {role} {the(w(mod))}{w(mod)}"
     if relation == "kta-tatpurusa":
+        if head.get("predicate") or (_single(w(head)) and privative(w(head))):
+            return f"{w(head)} {adj_preposition(w(head), PRIVATIVE_PREPS) or 'of'} {w(mod)}"
         return f"{w(head)} {mod.get('role') or 'by'} {w(mod)}"
     if relation == "karmadharaya":
         if mod["pos"] in ("adj", "participle"):
@@ -1460,9 +1580,15 @@ def case_role(compound_type: str | None) -> str | None:
     return None
 
 
-def candidates(members: list[dict], relation: str, compound_type: str | None = None) -> list[dict]:
-    """Every candidate built for the compound, scored, best first; rejected ones carry `rejected`."""
+def candidates(members: list[dict], relation: str, compound_type: str | None = None, referent: str | None = None,
+               ngram: bool = True) -> list[dict]:
+    """Every candidate built for the compound, scored, best first; rejected ones carry `rejected`.
+    `referent` adds `with_referent` to adjectival candidates; `ngram` scores phrases by book frequency
+    and register (network, cached; off only for offline callers)."""
     rel = relation if relation in PATTERNS else "tatpurusa"
+    possessive = any(possessive_member(m) for m in members)
+    if possessive:
+        members = [m for m in members if not possessive_member(m)]
     ms = _normalize(members, rel)
     if not ms:
         return []
@@ -1475,7 +1601,9 @@ def candidates(members: list[dict], relation: str, compound_type: str | None = N
             _structure(ms, compound_type) == "coord" and ms[1].get("role") is None:
         ms[1] = {**ms[1], "role": "and"}             # sukha-duḥkha-saṃjñā: the internal dvandva is the attribute
         gen = ms
-    if rel in ("nan", "derivative"):
+    if possessive and rel in ("nan", "derivative", "bahuvrihi"):
+        raw = _possessives(gen)
+    elif rel in ("nan", "derivative"):
         raw = _privatives(gen)
     elif rel == "bahuvrihi":
         raw = _bahuvrihi(gen)
@@ -1516,18 +1644,67 @@ def candidates(members: list[dict], relation: str, compound_type: str | None = N
             continue
         e = _evaluate(c, ms, stems, prior)
         e["paraphrase"] = para
+        if referent and (RESULT_POS.get(base) == "adj" or base in ADJ_PHRASES
+                         or (e["kind"] == "attested" and "adj" in pos_of(e["form"]))):
+            e["with_referent"] = f"{referent} {e['form']}" if e["kind"] == "phrase" else f"{e['form']} {referent}"
         out.append(e)
+    if ngram:
+        _use_and_register(out)
     out.sort(key=lambda e: (e["rejected"] is not None, -e["score"]))
     return out
+
+
+NGRAM_WEIGHT = 0.15   # score per decade of book frequency above NGRAM_REF (a phrase never used: -NGRAM_WEIGHT)
+NGRAM_REF = 1e-9      # Google Books mean relative frequency since 1900 ('pure scent' 7.6e-10, 'sweet savour' 2.5e-8)
+COLLOQUIAL_TAGS = {"slang", "informal", "colloquial", "nonstandard"}
+ELEVATED_TAGS = {"archaic", "literary", "poetic", "dated", "biblical"}
+
+
+def phrase_register(form: str) -> str | None:
+    """'colloquial', 'elevated', 'mixed' or None, from the main-sense register tags of the phrase's content
+    words (english_bench.profile)."""
+    tags = set()
+    for t in re.findall(r"[a-z]+", form.lower()):
+        if t in GLUE or t in ARTICLES or len(t) < 3:
+            continue
+        tags |= set(bench.profile(t)["register"])
+    col, ele = bool(tags & COLLOQUIAL_TAGS), bool(tags & ELEVATED_TAGS)
+    return "mixed" if col and ele else "colloquial" if col else "elevated" if ele else None
+
+
+def _use_and_register(out: list[dict]) -> None:
+    """Score the unrejected phrases by their Google Books frequency and their register (module docstring)."""
+    phrases = [c for c in out if c["kind"] == "phrase" and not c["rejected"]]
+    ask = [c["form"] for c in phrases if len(c["form"].split()) <= 5]
+    freqs = bench.phrase_freq(ask) if ask else {}
+    for c in phrases:
+        f = freqs.get(c["form"]) if c["form"] in freqs else None
+        c["ngram"] = f
+        if c["form"] not in freqs:
+            c["why"].append("Ngram: longer than five words, frequency not looked up")
+        elif f is None:
+            c["why"].append("Ngram: lookup failed, frequency unknown (not scored)")
+        elif f <= 0:
+            c["score"] = round(c["score"] - NGRAM_WEIGHT, 3)
+            c["why"].append("Ngram: never in books since 1900")
+        else:
+            c["score"] = round(c["score"] + NGRAM_WEIGHT * max(-1.0, min(3.0, math.log10(f / NGRAM_REF))), 3)
+            c["why"].append(f"Ngram: {f:.2e} in books since 1900")
+        reg = phrase_register(c["form"])
+        c["register"] = reg
+        if reg in ("colloquial", "mixed"):
+            c["score"] = round(c["score"] - 0.3, 3)
+            c["why"].append(f"register: {reg}")
 
 
 FLOOR = 0.75   # a formation scoring below this is not put on the card just to fill a slot
 
 
-def formations(members: list[dict], relation: str, k: int = 3, compound_type: str | None = None) -> list[dict]:
+def formations(members: list[dict], relation: str, k: int = 3, compound_type: str | None = None,
+               referent: str | None = None) -> list[dict]:
     """≤ k candidates, best first, none rejected. When both exist, the best formation (or existing
     word) and the best phrase are both in the list, so the comparison is always on the card."""
-    ok = [c for c in candidates(members, relation, compound_type) if not c["rejected"]
+    ok = [c for c in candidates(members, relation, compound_type, referent) if not c["rejected"]
           and (c["kind"] != "formation" or c["score"] >= FLOOR)]
     top = ok[:k]
     if k >= 2:
