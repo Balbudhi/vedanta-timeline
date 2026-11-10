@@ -142,7 +142,9 @@ class RecordProvider:
                 for st, _ in readings(w):
                     if st and st not in seen and not self.library.has(st):
                         seen.add(st)
-                        out.append({"locus": l, "i": w["i"], "lemma": st, "record": self.lx.lexical_record(st)})
+                        mem = compound_members(self.lx, w, st)
+                        out.append({"locus": l, "i": w["i"], "lemma": st, "members": mem,
+                                    "record": self.lx.lexical_record(st, members=mem or None)})
         return {"words": out}
 
     def stage4(self, loci, s3):
@@ -214,6 +216,14 @@ def stage1_view(v: dict) -> dict:
             item["affix_meanings"] = means
         words.append(item)
     return {"locus": v["locus"], "text": v.get("text"), "split": [w.get("pada") for w in v["words"]], "words": words}
+
+
+def compound_members(lx, w: dict, stem: str) -> list[str]:
+    """The members of a compound word: the grammar record's members, else the lexical layer's split; members of
+    one or two letters (sa-, vi-, a-) are prefixes or particles whose records are noise, and are left out."""
+    a = w.get("analysis") if isinstance(w.get("analysis"), dict) else {}
+    mem = list(a.get("members") or []) or list(lx.split_compound(stem) or [])
+    return [m for m in mem if len(m) > 2 and m != stem]
 
 
 def readings(w: dict) -> list[tuple[str | None, dict | None]]:

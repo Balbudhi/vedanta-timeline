@@ -96,7 +96,9 @@ def gita_occurrences(lemma: str, grammar, lexical=None) -> list[dict]:
 def assemble(lemma: str) -> dict:
     grammar, lexical, usage, commentary = _sources()
     occ = gita_occurrences(lemma, grammar, lexical)
-    lex = lexical.lexical_record(lemma)
+    import session as S
+    mem = [m for m in (lexical.split_compound(lemma) or []) if len(m) > 2 and m != lemma]
+    lex = lexical.lexical_record(lemma, members=mem or None)
     root = None
     for o in occ:
         a = (grammar.verse_grammar(o["locus"])["words"][o["i"]].get("analysis") or {})
