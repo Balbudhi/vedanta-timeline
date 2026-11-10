@@ -278,9 +278,18 @@ class Revisions(unittest.TestCase):
 
     def test_no_revision_for_defended_better_word_stands_or_problems(self):
         self.assertIsNone(B.revision_of(F(kind="defended"), []))
-        self.assertIsNone(B.revision_of(F(verdict="revise ours"), []))  # better words are decided on the merits, not fed back
+        self.assertIsNone(B.revision_of(F(verdict="revise ours"), []))  # a word our card never offered: logged, not fed back
         self.assertIsNone(B.revision_of(F(kind="missed_construal", verdict="ours stands"), []))
         self.assertIsNone(B.revision_of(F(kind="mistranslation", verdict="revise ours", problems=["x"]), []))
+
+    def test_better_word_our_card_offered_goes_back(self):
+        """A better word the translator was offered and passed over is a judgement to redo (S2 choice); the
+        word may be named because our own card offered it."""
+        r = B.revision_of(F(verdict="revise ours", fix="Use eternal.", why="plainer"), ["everlasting", "eternal"])
+        self.assertEqual((r["severity"], r["kind"], r["i"]), ("S2", "choice", 1))
+        self.assertIn("eternal", r["fix"])
+        self.assertNotIn("Tulsidas", r["says"] + r["fix"])
+        self.assertIsNone(B.revision_of(F(verdict="ours stands"), ["eternal"]))
 
     def test_secondary_text_is_redacted(self):
         f = F(kind="mistranslation", verdict="revise ours", theirs="the ancient tree", fix="Say 'ancient tree'.")

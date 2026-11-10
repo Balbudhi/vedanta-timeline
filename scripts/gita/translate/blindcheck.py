@@ -512,7 +512,9 @@ def revision_of(f: dict, offered: list[str] = ()) -> dict | None:
     → S1 of its error kind; a missed grammatical construal (fork_kind split, analysis, compound_type,
     relation, referent; verdict add fork / revise ours) → S1 "parse" (forks are recorded by the parse;
     pipeline.parse_findings sends it back there); a missed sense or doctrine reading (or one without a
-    fork_kind) → S2 "choice": decided as a sense, never a second line (§6.5 reason 5). No secondary's text is carried: `offered`
+    fork_kind) → S2 "choice": decided as a sense, never a second line (§6.5 reason 5); a better word that our
+    card offered and the translator passed over (verdict revise ours) → S2 "choice"; one it never offered is a
+    retrieval gap, logged, not fed back. No secondary's text is carried: `offered`
     (the word's candidates and constructions on our card) are the only English words it may name besides ours."""
     if f.get("problems"):
         return None
@@ -520,11 +522,16 @@ def revision_of(f: dict, offered: list[str] = ()) -> dict | None:
         kind = f.get("error") if f.get("error") in ERRORS else "choice"
     elif f.get("kind") == "missed_construal" and f.get("verdict") in ("revise ours", "add fork"):
         kind = "parse" if f.get("fork_kind") in GRAMMATICAL_FORKS else "choice"
+    elif (f.get("kind") == "better_word" and f.get("verdict") == "revise ours"
+          and any(same_word(o, " ".join(_content(f.get("theirs") or ""))) for o in offered)):
+        kind = "choice"   # our card offered the better word and the translator passed it over: redo the choice
     else:
         return None
-    severity = "S2" if f.get("kind") == "missed_construal" and kind == "choice" else "S1"
+    severity = "S2" if f.get("kind") in ("missed_construal", "better_word") and kind == "choice" else "S1"
     basis = f.get("basis") or ""
     what = ("an admissible construal is missing" if kind == "parse" else
+            "a word the card offered carries the Sanskrit better than the chosen one" + (f": {f['why'].rstrip('. ')}" if f.get("why") else "")
+            if f.get("kind") == "better_word" else
             "an attested sense is missing from the readings; decide it as a sense (§6.4, §6.5: no second line)"
             if f.get("kind") == "missed_construal" else "the rendering does not answer the Sanskrit")
     if f.get("kind") == "missed_construal" and f.get("construal"):
