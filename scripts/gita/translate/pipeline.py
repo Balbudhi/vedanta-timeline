@@ -376,15 +376,63 @@ def constructions(w: dict, sn: dict) -> list[dict]:
     role = F.case_role(comp.get("type"))
     ms = []
     for i, m in enumerate(members):
-        words = [c["word"] for c in select_words({"senses": m.get("senses") or [], "remembered": m.get("remembered") or []},
-                                                 None, k=4)]
-        if not words:
-            return []
-        ms.append({"stem": m.get("stem"), "words": words, "pos": ((m.get("senses") or [{}])[0]).get("pos") or "noun",
-                   "negative": bool(m.get("negative")), **({"role": role} if role and i < len(members) - 1 else {})})
+        pos = ((m.get("senses") or [{}])[0]).get("pos") or "noun"
+        neg = bool(m.get("negative")) or (m.get("stem") or "").strip("-") in NEGATIVE
+        if pos in ("particle", "conjunction") and not neg:
+            continue  # a joining particle (ca) is not a member of the formation
+        heads = [h for sn_ in m.get("senses") or [] for h in sn_.get("heads") or [] if h and " " not in h.strip()]
+        found = [c["word"] for c in select_words({"senses": m.get("senses") or [], "remembered": m.get("remembered") or []},
+                                                 None, k=4)] if pos != "particle" else []
+        # the meaning step's own headwords first (the plain word for the sense), then the retrieved ones,
+        # each kept only if the candidate engine also admits it or it is the step-1 headword
+        # the members' words: the step-1 headwords for exactly this sense, else the single best retrieved word;
+        # wider lists ("kingdom", "liquor", "knife") made unusable formations (ch15-v6)
+        words = [] if neg else (list(dict.fromkeys(heads))[:2] or found[:1])
+        if not words and not neg:
+            return []  # a content member with no English word: no formation can be built from it
+        ms.append({"stem": m.get("stem"), "words": words, "pos": pos, "negative": neg,  # a privative passes its negation
+                   **({"role": role} if role and i < len(members) - 1 else {})})
+    if len([m for m in ms if m["words"] or m["negative"]]) < 2:
+        return []
     return [{k: x for k, x in f.items() if k in ("form", "kind", "label", "pattern", "models", "paraphrase", "words", "why",
                                                  "attested")}
-            for f in F.formations(ms, rel, k=3)]
+            for f in F.formations(ms, rel, k=6) if not ugly(f.get("form") or "") and not too_long(f)
+            and not loses_negation(sn, f.get("form") or "")][:3]
+
+
+NEG_CUE = re.compile(r"\b(not|no|non|without|lacking|free (?:of|from)|absence|un\w+|in\w*less|\w+less)\b|\bnon-", re.I)
+NEG_FORM = re.compile(r"\b(not|no|non\w*|without|free (?:of|from)|un\w+|in\w+|im\w+|dis\w+|\w+less)\b|\bnon-", re.I)
+
+
+def loses_negation(sn: dict, form: str) -> bool:
+    """A form that drops the word's negation (asaṅga-śastra 'weapon of non-attachment' offered as
+    "attachment's weapon"): the step-1 literal or a member's sense negates, the form does not."""
+    neg_meaning = bool(NEG_CUE.search(sn.get("literal") or "")) or any(
+        m.get("negative") or NEG_CUE.search(" ".join(x.get("words") or "" for x in m.get("senses") or []))
+        for m in sn.get("members") or [])
+    return neg_meaning and not NEG_FORM.search(form)
+
+
+def too_long(f: dict) -> bool:
+    """A phrase competes with a formation only when short (owner, 2026-11-10): more than three content-bearing
+    words is a gloss, not a rendering."""
+    words = [w for w in re.findall(r"[\w'’-]+", f.get("form") or "") if w.lower() not in ("the", "a", "an")]
+    return len(words) > 3
+
+
+_STACKED = re.compile(r"(ment|ness|tion|sion|ity|ance|ence|ure)(less|ful|ed|like)\b", re.I)
+
+
+def ugly(form: str) -> bool:
+    """Sri Aurobindo's 'not ugly' test (LPA 10640, "eternitudes"), the parts code can measure: a suffix stacked
+    on an abstract-noun suffix ("bewildermentless"), or "-less"/"-ful" on a base of four or more syllables."""
+    if _STACKED.search(form) or re.search(r"\bun(not|without|no|non)\b", form, re.I):
+        return True
+    for w in re.findall(r"[a-z]+", form.lower()):
+        m = re.match(r"(.+?)(less|ful)$", w)
+        if m and len(re.findall(r"[aeiouy]+", m.group(1))) >= 4:
+            return True
+    return False
 
 
 SANSKRIT_ONLY = ("sanskrit", "member_sanskrit")

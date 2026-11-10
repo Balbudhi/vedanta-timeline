@@ -266,3 +266,22 @@ class Consistency(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ConstructionFilters(unittest.TestCase):
+    def test_ugly(self):
+        self.assertTrue(P.ugly("bewildermentless"))
+        self.assertTrue(P.ugly("decay unnot"))
+        self.assertTrue(P.ugly("insensitivityless"))
+        self.assertFalse(P.ugly("decayless"))
+        self.assertFalse(P.ugly("knowledge-eyed"))
+
+    def test_too_long(self):
+        self.assertTrue(P.too_long({"form": "with mind for faculty of sixth"}))
+        self.assertFalse(P.too_long({"form": "steady of thought"}))
+
+    def test_loses_negation(self):
+        sn = {"literal": "with the weapon of non-attachment", "members": [{"stem": "asaṅga"}, {"stem": "śastra"}]}
+        self.assertTrue(P.loses_negation(sn, "attachment's weapon"))
+        self.assertFalse(P.loses_negation(sn, "the weapon of nonattachment"))
+        self.assertFalse(P.loses_negation({"literal": "conquered the fault of clinging"}, "clinging's fault conquered"))
