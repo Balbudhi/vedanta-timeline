@@ -75,12 +75,32 @@ sense at once. The tradition reads the text this way:
   fails (*mukhyārthabādhe*, Kāvyaprakāśa 2).
 - **How a word's meaning is learned (Nyāya).** In this order: grammar, the lexicon, usage, context, and
   explanation last. That is our order (U1).
-- **Sri Aurobindo.**
+- **Sri Aurobindo on the Veda.**
+  - "In the Veda there are no merely ornamental epithets. Every word is meant to tell, to add something to
+    the sense" (*The Secret of the Veda*, CWSA 15, `cwsa15__cwsa15.txt:2117–2118`).
+  - The names of the gods "are only epithets, significant names, descriptions, not personal appellations"
+    (`:1532–1533`).
+  - The old word "carries within it the memory of its roots": for the Rishi "vrika" "meant the tearer and
+    therefore … a wolf" (`:1480–1489`); and "the Sanscrit word for wolf means radically 'tearing'" (CWSA 14,
+    `:21011–21012`).
+  - Aditi is "the supreme or infinite Consciousness, mother of the gods" (`:3869`). To be her children, the
+    *ādityas*, is to "possess and become the infinities" (`:5687–5688`). The tradition's own derivations
+    agree with the "undivided": Vācaspatya *na dīyate khaṇḍyate bṛhattvāt*, "not cut, because of its
+    vastness". On *āditya*, Yāska gives *ādatte rasān, ādatte bhāsaṃ jyotiṣām*, "it takes up the essences,
+    the light of the lights".
+- **Sri Aurobindo on language and translation in general.**
   - The highest speech carries "infinitely more than the mere surface sense".
-  - The old word keeps a living image: "the Sanscrit word for wolf means radically 'tearing'".
   - Double meanings are kept, and figures cannot be suppressed.
   - A system term is kept when English words "are not real equivalents".
   - A coinage is right when "properly formed and not ugly or unintelligible".
+- **His caution about the Gītā.** He rejects turning the Gītā and the epic into "an allegory of the inner
+  life": that would make its "straightforward philosophical language" "a constant, laborious and somewhat
+  puerile mystification". The Gītā "is written in plain terms", and its setting, "though not symbolical, is
+  certainly typical" (*Essays on the Gita*, CWSA 19, `cwsa19:490–509`).
+
+  Our position holds both views. Every word means what it says, and the line carries it: a name's meaning
+  ("the sons of the Pale One"), an epithet's force, an image. An inner reading of the whole is attributed
+  to its reader (Abhinavagupta's on 1.1) and carried on the card, never imposed on the line.
 
 ### 0.3 What follows for the work
 

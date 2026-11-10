@@ -119,7 +119,8 @@ def assemble(lemma: str) -> dict:
     except Exception as e:
         darsana = {"missing": f"no term passages: {e}"}
     rec = {"lemma": lemma, "gita_occurrences": occ, "root": root, "lexical": lex, "usage": sheet,
-           "commentators": glosses, "darsana": darsana}
+           "commentators": glosses, "darsana": darsana,
+           "sri_aurobindo": S.aurobindo_readings([lemma]).get(lemma, [])}
     loci: set = set()
     _collect_loci(rec, loci)
     rec["loci"] = sorted(loci)

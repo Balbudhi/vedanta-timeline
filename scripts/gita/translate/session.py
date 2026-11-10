@@ -91,6 +91,9 @@ def rulebook_rules(ids: list[str], text: str | None = None) -> str:
     return "\n".join(rules[i] for i in sorted(ids, key=order.index))
 
 
+WORD_READING = re.compile(r"Aditi|ādity|Abhinav")   # a reading of a particular word: stage 6, not the position
+
+
 def rulebook_position(text: str | None = None, witnesses: bool = True) -> str:
     """Rulebook §0. With witnesses=False (stages 1-5), the bullets that report a commentator's reading are
     left out, with any lines that continue them, so no commentary reaches the model before stage 6 (U1)."""
@@ -103,10 +106,10 @@ def rulebook_position(text: str | None = None, witnesses: bool = True) -> str:
     out, skip = [], False
     for line in sec.split("\n"):
         if line.lstrip().startswith("- "):
-            skip = bool(WITNESS.search(line))
+            skip = bool(WITNESS.search(line) or WORD_READING.search(line))
         elif not line.startswith(" "):
             skip = False
-        if not skip:
+        if not skip and not WITNESS.search(line) and not WORD_READING.search(line):
             out.append(line)
     return "\n".join(out)
 
@@ -199,7 +202,9 @@ class RecordProvider:
         return {"options": opts, "refused": refused, "root_echoes": echoes}
 
     def stage6(self, loci):
-        return {"witnesses": {l: self.cm.verse_witnesses(l) for l in loci}}
+        lemmas = {st for l in loci for w in self.g.verse_grammar(l)["words"] for st, _ in readings(w) if st}
+        return {"witnesses": {l: self.cm.verse_witnesses(l) for l in loci},
+                "sri_aurobindo": aurobindo_readings(lemmas)}
 
 
 WITNESS = re.compile(r"(?i)commentat|gita/gita|gloss|śaṅkara|rāmānuja|madhva|madhusūdan|madhusudan|śrīdhara|sridhara|"
@@ -316,6 +321,18 @@ def cached_usage(us, lemma: str) -> dict:
         return us.usage_sheet(lemma)
     except Exception as e:                                   # recorded, not hidden
         return {"lemma": lemma, "missing": f"no usage sheet built and no live query: {e}"}
+
+
+AUROBINDO = ROOT / "internal/gita_pipeline/sources/aurobindo/term_index.json"
+
+
+def aurobindo_readings(lemmas) -> dict:
+    """Sri Aurobindo's readings of these terms (survey/aurobindo term index: work, file:line locus, quote of at most
+    40 words, reading): an attributed witness, shown with the commentaries at stage 6 and in the word studies."""
+    if not AUROBINDO.exists():
+        return {}
+    idx = json.loads(AUROBINDO.read_text(encoding="utf-8"))
+    return {l: idx[l] for l in lemmas if l in idx}
 
 
 class Library:
