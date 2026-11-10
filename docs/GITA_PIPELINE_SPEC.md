@@ -1,412 +1,256 @@
 # The Gītā translation pipeline: engineering specification
 
-*2026-11-10. This is the pipeline the [plan](GITA_FULL_TRANSLATION_PLAN.md) §3 commits to. Each step
-says what exists today and what is still to be built. The examples are real data from Bhagavad-Gītā
-7.1–7.2, a chapter not yet on the site. The full walkthrough of those two verses, including the private
-comparison with published translations, is in `internal/gita_pipeline/walkthrough/7.1-7.2.md`. That
-file is local and git-ignored, because it quotes the published translations at word level.*
+*Rewritten 2026-11-10 after the source studies. It replaces the earlier draft of the same day. The rules the
+pipeline enforces are in [GITA_RULEBOOK.md](GITA_RULEBOOK.md). The goals are in the
+[plan](GITA_FULL_TRANSLATION_PLAN.md) §2. Everything below that is marked "measured" was measured on 2026-11-10;
+"prototype" means working code in the scratchpad that must still be moved into a repository and tested.*
 
-The rules the pipeline applies are in the [standard](SANSKRIT_TRANSLATION_STANDARD.md) and in
-[ENGLISH_CRAFT](gita_briefs/ENGLISH_CRAFT.md). This document says who does what, with which data, in
-which order, and why it is done there.
+## 0. What the studies established
 
-## 1. The division of labour
+On 2026-11-10 we ran an experiment and nine studies. The reports are private (scratchpad
+`/private/tmp/claude-501/-Users-eeshan-Dev-prakriya/d17505e7-cee7-49c2-815a-5183c68df89d/scratchpad/`;
+`study/<area>/REPORT.md` and `survey/<area>/REPORT.md` + `catalogue.json`).
 
-| Done by code (exact, repeatable, cheap) | Done by the model (judgement and writing) |
-|---|---|
-| Splitting and recomposing sandhi; the grammar engine's analyses and derivations | Choosing among the analyses the grammar leaves open |
-| Removing analyses the grammar rules out (agreement, person, lexical gender, particle position) | Construal: who does what, and real alternative readings |
-| Looking up the Sanskrit evidence and filtering it to the right root and headword | What a word means here: every sense active in context, with its source |
-| Looking up the library; serving a known word its decided rendering | Deciding a new word: English, phrase, formation, or kept Sanskrit, and why |
-| Searching the English dictionaries by the model's description of a sense; checking that its own words exist in that sense | Writing the passage as English prose |
-| Hard checks on every line; measured line facts | Reviewing against the Sanskrit and aloud; editing |
-| Applying edits, re-checking, keeping the record, publishing | Reading the chapter as a whole; comparing with published translations |
+- **The model translates well when the material is clean and comes in order. Noise makes it worse.** On
+  7.1–7.12, the same model was given the text and a one-page method (A), or the sources pasted in (I), or a
+  desk with tools (T), or two passes (S). Two blind judges both ranked A first (5 of 12 first places each,
+  mean rank 1.92). The sources as delivered made the English stiffer and kept more needless Sanskrit. A used
+  58k tokens for 12 verses; T used 2.39M; the third design used about 1.15M per verse.
+- **Every source layer was delivered broken** (§2 gives the counts):
+  - the grammar's first split was wrong in 6 of 12 verses;
+  - 54% of the meaning pages were for non-words;
+  - roots were chosen alphabetically;
+  - Madhva sat on the wrong verse in 7 of 12;
+  - the Mahābhārata was searched by whole words only;
+  - 63% of the keyword reverse dictionary's output was junk.
+- **The library holds much more than we used, often already structured:**
+  - headword-keyed kośa data (11,572 + 7,689 + 23,440 entries);
+  - Dhātuvṛtti entries keyed to Dhātupāṭha numbers (about 1,700 per work);
+  - a sūtra index joining the Kāśikā, Siddhāntakaumudī and Laghusiddhāntakaumudī (3,983 sūtras);
+  - two complete commentaries never used (Viśvanātha, Baladeva);
+  - 1,271 quotations of the Gītā in 40 works;
+  - the Upaniṣads the Gītā echoes word for word.
 
-A judgement goes to the model only when code cannot make it exactly. Code never chooses an English
-word and never vetoes a fix the evidence supports. Section 7 records the three earlier designs and why
-this division was chosen over them.
-
-## 2. Data model
-
-All records are JSON, stored locally under `internal/gita_pipeline/run/<run>/` (git-ignored). Types
-use TypeScript-style notation; `?` marks an optional field.
-
-```ts
-type Locus = string                       // "7.1"
-type AnalysisId = string                  // "g-5361473d71f262da" (analyses.sqlite)
-
-// Step 0 (exists: internal/gita_pipeline/packets/verses/<locus>.json)
-interface Analysis { id: AnalysisId; kind: "subanta"|"tinanta"|"krdanta"|"samasa"|"avyaya";
-  stem?: string; root?: string /* "√yuj rudhādi 7 ubhayapada" */; gram?: string /* "prathamā ekavacana puṃliṅga" */;
-  krt?: {name: string}; taddhita?: {name: string}; members?: string[];
-  word_class: "content"|"pronoun"|"particle"|...; derives: boolean; agrees_with_gloss: boolean }
-interface Split { id: string; tokens: string[]; recomposes: boolean;
-  hemistichs: {boundaries: {left: string; right: string; engine_rule: string; sutras: string[]}[]}[] }
-interface Gloss { who: string; locus: string; text: string; match: "exact"|"sandhi" }  // commentator, per token
-
-// Step 1: narrow
-interface Pada { token_i: number; pada_i: number; form: string;
-  candidates: AnalysisId[];               // the analyses that survive the rules
-  settled: boolean;                       // exactly one candidate left
-  dropped: {id: AnalysisId; rule: RuleId; why: string}[] }   // every drop has a rule and a reason
-interface Question { id: string; kind: "split"|"analysis"|"attachment"|"compound"|"root";
-  padas: number[]; options: {label: string; ids?: AnalysisId[]}[] }
-interface Narrowed { locus: Locus; split_id: string; padas: Pada[]; questions: Question[];
-  subject?: {person: 1|2|3; number: "sg"|"du"|"pl"; source: string} }
-
-// Step 2: read (model)
-interface Construal { locus: Locus;
-  padas: {pada_i: number; analysis_id: AnalysisId; head: number|null; role: string;
-          compound?: {type: string; vigraha: string}}[];
-  forks: {kind: "analysis"|"relation"|"attachment"|"sense"; padas: number[];
-          readings: {construal: string; who: string[]}[]; basis: string}[] }
-interface Sense { lemma: string; sense_id: string;
-  description: string;                    // plain English, what the word means here (2–8 words)
-  active: {what: string; source: string /* "Amarakośa 1.5.328" | "DP 07.0014 viśeṣaṇe" | "model" */}[];
-  convention?: string; derivation?: string; image?: string;   // rūḍhi, yoga, the root's live image
-  english_known: string[] }               // words the model knows for it
-
-// The library
-interface Row { lemma: string; sense_id: string; sense: string;
-  policy: "translate"|"form"|"keep"; rendering: string;
-  forms?: {[category: string]: string};   // noun, plural, finite, participle, agent, adverb
-  carries: string[]; loses: {what: string; why: string}[];
-  rejected: {english: string; why: string}[];
-  loci: Locus[]; status: "owner"|"seed"|"provisional"; reason: string }
-
-// Step 3: find English
-interface Option { english: string; kind: "word"|"phrase"|"formation";
-  definition: string; source: string; locus: string;   // the dictionary entry that carries the sense
-  modern_first_sense?: string; register?: string; found_by: "meaning"|"model"|"thesaurus"|"formation" }
-
-// Step 4: write (model)
-interface Line { locus: Locus; text: string;
-  slotted: string;                        // "{0:I} {5:will speak} {1:to you} …", every pada placed
-  new_rows: Row[];                        // decisions for words not in the library
-  deviations: {pada_i: number; row: string; why: string}[];
-  second?: {text: string; slotted: string; fork: number} }   // only for a real construal fork
-
-// Steps 5–8
-interface Finding { severity: "S1"|"S2"|"S3";
-  kind: "lost"|"collapsed"|"construal"|"sense"|"english"|"continuity"|"library";
-  locus: Locus; padas: number[]; says: string;
-  edit?: {old: string; new: string} }     // applied to `slotted` by code
-```
-
-## 3. The steps
-
-Every step below gives its purpose, who does it, input and output, the procedure, the invariants
-(what must be true afterwards), what happens on failure, why the work belongs in this step, and its
-status today.
-
-### Step 0. Prepare (code; exists)
-
-- **Purpose:** turn the text and the source library into records the later steps read, once for the
-  whole book.
-- **Code:** `scripts/gita/build_all_packets.py` (Vidyut 0.4.0 through prakriya `scripts/gita_kit/`),
-  `build_commentary_packets.py`.
-- **Output:**
-  - per verse, `packets/verses/<locus>.json`: the BORI IAST, the Devanāgarī, the tokens, the
-    candidate splits with the sandhi rule and sūtras at each boundary, every analysis of every form,
-    and each token's commentator glosses;
-  - `packets/analyses.sqlite`: the derivations;
-  - the concordance;
-  - per verse, `packets/commentary/<locus>.json`.
-- **Coverage, measured:** 99.48% of the Gītā's 9,121 padas analysed, 99.16% derived back.
-- **Defects seen on 7.1–7.2.** The packet's `primary_split` is wrong in four places. In each case
-  the right padas are among the split candidates:
-
-  | Verse | Token | Primary split gives | Should be |
-  |---|---|---|---|
-  | 7.1 | 5 *madāśrayaḥ* | *mada* + *aśrayaḥ* | *mat* + *āśrayaḥ* (the samāsa analysis g-5361… exists) |
-  | 7.2 | 8 *jñātvā* | *jñātvāḥ*, lemma *jñātva* | the ktvā analysis g-f1c4… of form *jñātvā* |
-  | 7.2 | 9 *neha* | a form of √nah | *na* + *iha*; both forms are in the packet |
-  | 7.2 | 1 *te* | primary lemma *tā* | *yuṣmad* dative/genitive (or *tad* plural) |
-
-- **Remedy:** step 1 chooses the split by rule; nothing downstream uses `primary_split` as truth.
-  How often the primary split is wrong across the book is still to be counted.
-
-### Step 1. Narrow (code; to build)
-
-- **Purpose:** the model receives only the questions the grammar leaves open. In the third design the
-  model read every candidate: 287 analyses for the 13 tokens of 15.9 (553,000 tokens for one verse).
-- **Signature:** `narrow(packet: dict, glosses: dict) -> Narrowed`.
-- **Procedure.** The rules below run in order, and each drop records its rule and reason.
-
-  | Rule | What it does | 7.1–7.2 |
-  |---|---|---|
-  | N1 split | Take the candidate split whose padas all have an analysis and which recomposes to the BORI text by the engine's sandhi rules. Of several, prefer the one whose padas are Gītā words in the concordance. A remaining tie becomes a `split` question. | 7.1 token 5 → *mat* + *āśrayaḥ*. 7.2 → *jñātvā*, *na*, *iha*. |
-  | N2 person | A finite verb fixes the subject's person and number. A 2nd-person imperative with no nominative pronoun gives the subject *tvam*. | 7.1 *śṛṇu* (loṭ 2 sg) and *jñāsyasi* (lṛṭ 2 sg) → subject 2 sg. 7.2 *vakṣyāmi* (lṛṭ 1 sg) agrees with *aham*. |
-  | N3 agreement | A nominative modifier of the subject agrees with it in number, and in gender when the addressee's gender is known from the packet's `speaker_line` (Arjuna). | Removes the plural, feminine and neuter readings of *āsaktamanāḥ*, *madāśrayaḥ* and *yuñjan*. |
-  | N4 vocative | If a form's nominative reading agrees with the clause subject, its sambodhana reading is dropped, unless the stem is a name or epithet. | *yuñjan*: the sambodhana readings go; *pārtha* stays a vocative. |
-  | N5 lexical gender | A noun reading whose gender contradicts the stem's gender is dropped. The gender comes from the Liṅgānuśāsana or kośa, or else from the stem's other Gītā occurrences. (Which source is reliable is still to be verified.) | *yogam*: *yoga* is masculine, so the neuter readings go. |
-  | N6 duplicates | Readings that differ only in the root's gaṇa or derivation path and give the same stem, case and meaning collapse into one. If the gaṇas' Dhātupāṭha meanings differ, it becomes a `root` question for step 2 (a sense question, not a parse question). | *yogam*: √yuj curādi + ṇic, divādi, divādi + ṇic collapse. √yuj divādi *samādhau* against rudhādi *yoge* goes to step 2. *avaśiṣyate*: the √śiṣ gaṇas and √śās go to step 2 with their meanings. |
-  | N7 pronoun gender | *asmad* and *yuṣmad* have no gender, so their gender variants collapse. | *te*: dative/genitive m./f. → one *yuṣmad* reading, plus *tad* plural → an `analysis` question. |
-  | N8 particles | *eva*, *ca*, *api*, *hi*, *tu* and *vā* attach to the word before them (*ca* coordinates that word with its partner). A different attachment can only be a fork in step 2, with its grounds. | — (15.9 *eva* would have stayed on *ghrāṇam*.) |
-
-  An adverb against a case form is not ruled by code. Example: *asaṃśayam*, an avyaya ("without
-  doubt"), against an accusative agreeing with *mām* ("me, undoubted"). It becomes an `analysis`
-  question.
-- **Invariants:**
-  - every pada has at least one candidate;
-  - every dropped analysis has a rule and a reason;
-  - no rule uses a commentary.
-
-  Commentaries come last (owner's order), so the agreement with glosses (`agrees_with_gloss`) is shown
-  to the model and never used to drop anything.
-- **Failure:** a pada left with no candidate means a rule is wrong. The verse is sent to step 2
-  un-narrowed for that pada and the case is logged.
-- **Why here:** these are grammatical facts, and code applies them exactly and for free. Leaving them
-  to the model cost tokens and let a commentator's paraphrase override grammar.
-- **Alternative not taken:** a grammar engine that parses whole sentences. None is available for
-  Sanskrit with the coverage we need, and the rules above handle the cases measured so far.
-
-### Step 2. Read (model, one call per passage; to build)
-
-- **Purpose:** to decide what code cannot: the open questions, the construal, real alternative
-  readings, and, for every word not yet in the library, every sense active in this place.
-- **Passage:** consecutive verses forming one sentence group, about 8 verses. 7.1–7.2 are the opening
-  of one speech, and *tat* in 7.1 points forward to the knowledge of 7.2. Splitting them would hide
-  that.
-- **Input, built by code** (inline in the prompt, no files):
-  1. The verses (IAST), the speaker, the previous passage's verses.
-  2. Per pada: the settled analysis (grammar, stem, root with Dhātupāṭha meaning, derivation), or
-     the open question with its options.
-  3. Per word **not in the library**, compact evidence:
-     - the Dhātupāṭha entries of *its* root only;
-     - the kośa entries where the lemma is a member of the synonym set;
-     - the Nirukta and Nighaṇṭu entries;
-     - the SKD/VCP sense list;
-     - the Gītā usage count and two other lines.
-
-     The filter rules are in step 2a.
-  4. Per word **in the library**: its row (sense and rendering), so the model can say if this place
-     uses a different sense.
-  5. Last, the commentators' glosses for each token (already aligned in the packet).
-- **Output:** `Construal` per verse and `Sense[]` for new words, as JSON.
-- **Prompt:**
-  - the standard's meaning order (§6.4);
-  - the richness test (plan §4.2);
-  - the instruction to use its own knowledge of Sanskrit and to name where it departs from every
-    text;
-  - the output schema.
-- **Code checks on the answer:**
-  - one analysis per pada, from its candidates (or a manual one with a reason);
-  - every head index exists;
-  - every new content word has at least one sense with a source;
-  - a fork names readings and who holds them.
-- **Failure:** on a check error, one correction call with the errors listed. If errors remain, the
-  passage stops and its record says why.
-- **Why here:** construal and sense depend on each other and on the whole passage, so one call reads
-  them together. Library words get no evidence because they are already decided, and that is where
-  the saving comes from. The commentaries come after the grammar and the texts, as witnesses.
-- **Alternatives not taken:**
-  - A separate parse call followed by a separate meaning call. That was the third design: two calls
-    reading overlapping evidence, and the meaning call never saw the construal argument.
-  - One call per verse. It loses the passage, and *tat* → *jñānam* crosses verses.
-
-#### 2a. Evidence filter (code; partly exists in `sanskrit_card.py`, the filters are to build)
-
-| Filter | Rule | 7.1–7.2 example of what it removes |
-|---|---|---|
-| E1 root homonyms | Keep Dhātuvṛtti windows, Ākhyātacandrikā lines and SKD/VCP root entries only for the root the analysis names: the same Dhātupāṭha number, or the same gaṇa and meaning. | *avaśiṣyate* (√śiṣḷ rudhādi 07.0014 *viśeṣaṇe*). The card now shows the bhvādi homonym (Mādhavīya: *śiṣa hiṃsārthāḥ*; SKD *śiṣa vadhe*; Ākhyātacandrikā *hiṃsāyām*), meaning "to kill". Removed. |
-| E2 headword | Keep a kośa verse only when the lemma is one of the words being defined, not a word used inside another word's definition. | *asaṃśaya*. The card shows Amarakośa 3.3 *dvāparau yugasaṃśayau*, which is *dvāpara*'s entry. Removed. Kept: Halāyudha's *addhā … asaṃśaye*. |
-| E3 sense lists whole | A nānārtha verse or an SKD/VCP sense list is kept whole (never cut). | *vijñāna*. Amarakośa 1.5: *mokṣe dhīr jñānam anyatra vijñānaṃ śilpaśāstrayoḥ*. |
-| E4 compounds | A compound with no entry of its own carries its members' evidence under it. | *savijñāna* has no kośa entry; *vijñāna* carries it. |
-| E5 caps | At most 3 kośa entries per work, 4 SKD/VCP senses, 2 usage lines. | — |
-
-### Step 3. Find English (code; exists as `english_select.py` and `formations.py`)
-
-- **Purpose:** for each new sense, the English options a dictionary supports, each with the entry that
-  carries the sense, so the writer chooses from real words and knows what each one says.
-- **Signature:** `find(sense: Sense) -> Option[]`. It calls `english_select.select({"senses": [{"words":
-  description, "pos", "heads"}], "remembered": english_known, "image"}, k=12)`, and for compounds and
-  negations `formations.formations(...)`.
-- **Procedure:**
-  - semantic search over 872,157 definitions from seven dictionaries;
-  - reverse dictionary and thesaurus;
-  - the model's own words, each checked for an entry in this sense and its modern first sense;
-  - formations from the members' English by productive patterns, with attestation and two models
-    each.
-- **Measured on 7.1–7.2 senses** (calls of 0.5–3.5 s):
-  - "a refuge resorted to" → resort, shelter, refuge, sanctuary, asylum, retreat, recourse, bield,
-    haven, harbor, protection, stay;
-  - "discerning knowledge of particulars" → discernment, understanding, comprehension, ken,
-    judgment, knowledge, cognition, grasp, wisdom;
-  - "fastened by clinging" → fastened, attached, tied, fixed, adhering, clung, intent;
-  - "is left over" → remain, stay, rest, last, abide, endure, persevere, continue, beleave, keep,
-    remainder.
-- **Invariants:**
-  - every option has a dictionary entry carrying the sense, or is a formation with attested parts;
-  - the options are information for the writer, never a cage.
-
-  The writer may use a word not on the list. Step 5 then checks that it exists in that sense.
-- **Defects:**
-  - noise such as "beleave", "persevere", "clung" (wrong form);
-  - the model's "rapt" was not returned;
-  - called with a malformed argument (a bare sense instead of `{"senses": [...]}`), it returns an empty
-    list silently. It must raise instead.
-- **Why here:** the dictionary search is exact lookup. In the third design it ran from a one-phrase
-  literal and capped the list at six, so the plain word was often missing (§7). Here it runs from
-  every active sense and the model's own words, and does not bind.
-
-### Step 4. Write (model, one call per passage; to build)
-
-- **Purpose:** the English lines of the passage, as continuous prose, carrying everything.
-- **Input:**
-  - the construal;
-  - per word: its library row, or its senses and options;
-  - code facts:
-    - repeated roots in the passage (7.2: *aśeṣataḥ* and *avaśiṣyate* both from √śiṣ);
-    - the finite verbs with tense, mood, person and voice;
-    - the vocatives;
-  - the previous passage's English lines;
-  - a fixed prefix (cached across calls): the standard's line rules (§7) and the preserve test (§8),
-    and ENGLISH_CRAFT §1–2 with the line pass.
-- **Output:** `Line[]` with `new_rows` for every new word and `deviations` for any library word used
-  otherwise.
-- **The decision for each new word** (ENGLISH_CRAFT step 3, with the richness test, plan §4.2):
-  - an English word or a short, very good phrase that carries every active sense; else
-  - a formation that does (step 3d tests); else
-  - the Sanskrit kept, with the reason and the beaten candidate.
-- **Why one call for words and line together:** a word is chosen for its place in the line. In the
-  second design, deciding words apart from lines produced odd words and translationese. Library words
-  arrive decided, which keeps the book consistent without a later re-translation.
-
-### Step 5. Check (code; parts exist in `pipeline.py`, to be reduced to this list)
-
-**Hard errors** (the line goes back to the writer):
-
-| Check | Exact rule |
-|---|---|
-| H1 coverage | `slotted` with its slots removed equals `text`, and every pada index of the verse occurs once (a pada may share a slot with its compound partner) |
-| H2 library | Each pada with a row uses the row's rendering or one of its `forms`, or has a `deviation` with a reason; an owner row may not be deviated from without going to the owner sheet |
-| H3 kept Sanskrit | A kept word is printed as its own IAST (§7.6) |
-| H4 English exists | Every content word of the line is in the dictionaries, or is a formation of attested parts, or is kept Sanskrit |
-| H5 forms | Each finite verb's English carries its person and number (pronoun or agreement), its tense or mood (future "will", imperative, optative "should/may"), and its voice. A negation in the Sanskrit appears as a negation. A `?` appears only with a Sanskrit interrogative. A vocative takes "O" |
-| H6 second line | Only with a fork from step 2, and it differs from the first |
-
-**Soft facts** (passed to the reviewer, never blocking): length against the Sanskrit, clause-end
-stress, "of"-chains, sibilant clusters, a repeated root kept or lost, LanguageTool notes.
-
-**Why the list is this short:** the third design had about 30 code checks. Several vetoed sound fixes,
-because a word was not among six candidates. One accepted the writer's own notes as evidence. Code
-checks here only what is exact. Meaning and English quality belong to the reviewer.
-
-### Step 6. Review and revise (model, two calls per passage; to build)
-
-- **Reviewer input:**
-  - the passage's Sanskrit, construal and senses;
-  - the lines and their slots;
-  - the soft facts;
-  - the previous passage's lines.
-
-  It does not see the writer's reasons, so it judges the line and not the argument.
-- **Reviewer output:** `Finding[]`, each with severity and a concrete `edit`.
-  - S1: something lost or collapsed, a wrong construal or sense, a broken grammatical form.
-  - S2: English that does not read well, broken continuity, a library row misapplied.
-  - S3: a preference.
-- **Writer revision:** one call. It applies the S1 and S2 edits or answers them with a reason. Code
-  applies each accepted edit to `slotted`, re-runs step 5, and sends only the changed lines back to the
-  reviewer.
-- **Termination:**
-  - at most two cycles;
-  - an S1 left open goes to the owner sheet with both sides;
-  - S3 is recorded and offered to the writer, never forced.
-- **Why a separate reviewer:** the writer cannot hear its own lines fresh, and the owner asked for
-  independent review (R75).
-
-### Step 7. Library and chapter (code, plus model calls; to build)
-
-1. **Library update** (code): every accepted `new_row` becomes a `provisional` row with its locus.
-2. **Conflicts:** two passages of one chapter, run in parallel, may decide the same new
-   (lemma, sense) differently. Code collects them; one model call per conflict decides, with every
-   place in view; code rewrites only those slots and sends the changed lines to step 6's reviewer.
-3. **Chapter reading:** one call per chapter receives the chapter's English alone, in order, and
-   returns edits for continuity and voice. The edits go through step 5.
-4. **Owner change of a row:** code lists every locus that uses it, rewrites the slots, and sends those
-   lines to review.
-
-**Why the library is updated here and not ahead of time:** deciding words out of context was the
-second design's failure. A row is born in a line and travels to later lines as a precedent.
-
-### Step 8. Published translations (model, one call per passage; exists as `blindcheck.py`, to rework)
-
-- **Input:**
-  - our lines and construal;
-  - the six private translations of each verse (`internal/gita_pipeline/secondaries/`);
-  - the Sanskrit evidence for any word in question.
-- **Output:** findings of three kinds:
-  - **lost:** they carry something we do not;
-  - **construal:** a reading we did not record;
-  - **better word:** passes our own standard and carries more.
-
-  Each goes to step 6 as an edit or to the owner sheet. A difference we keep is defended in the
-  private differences report (R49).
-- **What it never does:** a published majority is not evidence that our word is worse. Published
-  translations collapse rich words; ours must not.
-- **Why last:** our line must be made without them (owner M8, R51); then they are a check.
-
-### Step 9. Owner sheet and publish (code; exists, to update to these records)
-
-- **The sheet lists:**
-  - new kept Sanskrit and new formations;
-  - rows that deviate from an owner or seed row;
-  - open S1 findings;
-  - the forks;
-  - the differences report.
-- **Publishing:** `publish.py` → `scripts/build_gita_chapter_reader.py`; the audio follows the plan
-  §6.4.
-
-## 4. Order of work and parallelism
+## 1. Architecture
 
 ```
-for each chapter, in order:                                 # the library grows chapter by chapter
-    passages = segment(chapter)                             # code: sentence groups of about 8 verses
-    parallel over passages:
-        narrow -> read -> find English -> write -> check -> review/revise
-    library update; conflicts; chapter reading              # step 7
-    parallel over passages: published-translation check     # step 8, then step 6 on the edits
-    owner sheet
+source library (code, once)  ->  records per word and verse (code)  ->  staged session per passage (model)
+      clean, one script,            the standard formats of §3               rulebook W1: six stages,
+      indexed by key                                                         each committed before the next
+                                                                                     |
+library of decisions  <-  checks (code) + fresh review (model) + revision  <---------+
+                                                                                     |
+                               published translations, last and private (model)  <--+
 ```
 
-- A run can resume: each step writes its record, and a step whose input record is unchanged is not
-  re-run.
-- Calls go through `runner.py`: Codex by default; Claude when the owner allows.
-- Every call records tokens in and out and its wall time.
+Code does all exact work: splitting, analysis, lookup, cleaning, alignment, indexing, counting, checking.
+The model does the judgement and the writing. The model never searches a raw source. It receives the record
+for each stage, and it can ask for more by key (a word, a root, a verse) through the same index.
 
-## 5. What is measured and reported (facts, not goals)
+## 2. The source library: what each layer needs (measured defect → fix → output)
 
-Per step and per chapter:
-- calls, tokens and wall time;
-- the analyses dropped per rule;
-- the open questions;
-- the share of words served by a library row;
-- the new rows by policy (translate, form, keep);
-- hard errors and open findings;
-- the published-translation findings by kind.
+Each layer becomes one module behind one query function. Each module has tests on the 7.1–7.12 gold data
+that the studies built.
 
-These numbers report what ran. The goals are the owner's (plan §2).
+### 2.1 Grammar (`study/grammar`, `survey/grammar`)
 
-## 6. Open issues found in the 7.1–7.2 walkthrough
+**Measured defects.**
+- **First split.** The correct split is among the engine's candidates for all 168 words of 7.1–7.12. But
+  the first split is wrong in 6 of 12 verses (16 of 168 words), and about 43% of all 700 verses have at
+  least one implausible word in it.
+- **Vocatives always split.** A vocative is always broken into pieces (`grammar.py:1554`): kaunteya 24 of 25
+  times, bhārata 22 of 22.
+- **Junk filter never runs.** The kvip/vic junk filter never fires: `names.affix_name` receives a dict.
+- **Missing readings.** The correct analysis is missing for yatati, yatatām, mattaḥ (only "intoxicated") and
+  śaśisūryayoḥ.
+- **Noise.** Of 3,702 analyses for 162 words, at least 59% are noise. The first analysis shown is right for
+  only 64 of 147 words.
+- **Lost explanations.** `compact_derivation` strips the sūtra text and the Kāśikā. The LSK lookup fails on
+  Devanāgarī digits. The SK explanation is dropped.
 
-1. `primary_split` is wrong in 4 of 27 tokens (step 0 table). Count it across the book.
-2. Lexical gender for N5: the source is not yet chosen and checked.
-3. The term-table patterns are not anchored. `yoga` matches any form containing "yoga" (*yogya*,
-   *viyoga*), and `(^|-)jñān` matches *jñānacakṣus*. Rows must name their forms.
-4. The library needs the published chapters' slot English as precedents. `gita/ch12/verses.js` has
-   it as `english` with `{i:…}` slots: 12.8 "{2:the manas} {0:in me}", 12.1 "{1:ever yoked}". The
-   thematic readers need a parser (their files are not single JSON arrays).
-5. `vijñāna` is a decision for the owner. Amarakośa sets *jñāna* (concerning liberation) against
-   *vijñāna* (the arts and sciences). The commentators and published translators disagree on what it
-   refers to (realization, knowledge of particulars, practice). Under the kūṭastha precedent (standard
-   §8.2) that points to keeping it.
-6. `english_select.select` returns `[]` silently on a malformed argument; it must raise.
+**Fix.**
+1. Rank splits correctly: fix the vocative penalty; rank the gita/gita word list and the forms the
+   commentators write above Vidyut's own segmenter.
+2. Repair the analyses: fix `affix_name`; collapse readings that differ only by gaṇa; drop gender for
+   asmad/yuṣmad; drop kvip/vic readings and vocatives except at a vocative position.
+3. Add readings by rule: the ārṣa parasmaipada, asmad + tasil, and karmakartṛ beside karmaṇi.
+4. Filter by agreement within the verse, and match against the commentators' glosses.
+5. The result is **one checked analysis per word, plus grammatical forks that change the meaning**, each
+   with its warrant.
+6. The decode joins the sūtra index: Kāśikā, SK, LSK and Mahābhāṣya per sūtra, plus the affix and case
+   meaning sūtras (`meaning_index` checked against `affix_meanings.json`).
 
-## 7. Why not the earlier designs
+**Output.** The grammar record (worked example: yuñjan, in `study/grammar/REPORT.md` §5).
 
-| Design | What it did | Why it failed (measured) | What this one keeps |
+**Status.** Engine and kit exist. Fixes to build. Prototypes: `sutra_index.json` and `meaning_index.json`.
+
+### 2.2 Lexical texts (`study/lexical`, `survey/meaning`)
+
+**Measured defects.**
+- 100 of 185 meaning pages for 7.1–7.12 (54%) are for non-words. Āśraya, śaśin and vijñāna have no page.
+- The root is chosen alphabetically (√as over √bhū for 18 words).
+- The kit searches verse text, not headwords: 307 Amara hits for eka, against 5 headword entries.
+- The tokenizer drops the initial a after an avagraha about 4,500 times, so anala loses its entry.
+- Relevance of what is shown: 64% of kośa items, 37% of root-commentary items, 23% of Nirukta/Nighaṇṭu
+  items.
+- MW, Apte and PW take more space on the pages than SKD and VCP.
+
+**Fix.**
+- Build the word list from the accepted split only, plus every compound member and the bases of derived
+  words.
+- Look kośas up by headword in `amara.json`, `halayudha.json` and `yaadavakosha.json` (word, gender,
+  concept, synonyms), plus the nānārtha sections.
+- Key the Dhātuvṛttis by Dhātupāṭha number from the raw XML, and use the root that matches the attested
+  derivation, with homonyms shown and the vṛttis' own reasons for choosing.
+- Add:
+  - the Ākhyātacandrikā JSON (by Dhātupāṭha id);
+  - the Upasargārthacandrikā (prefix + root meanings);
+  - SKD/VCP numbered senses;
+  - the Nirukta and Nighaṇṭu;
+  - Kṣīrasvāmin and Sarvānanda;
+  - Liṅgānuśāsana gender;
+  - the Kāśikā indexed by example word.
+- Cut the Uṇādi file at line 770.
+- Drop MW, AP90, PW and `artha_english` from every path the model sees.
+
+**Output.** The lexical record (worked example: puṇya, in `study/lexical/REPORT.md` §4).
+
+**Status.** Prototype lookup in `survey/meaning/work/proto_index.py`, and an XML parser in `dv_xml.py`.
+
+### 2.3 Usage (`study/usage`, `survey/corpora`)
+
+**Measured defects.**
+- `mbh_usage.py` counts whole words only: āśraya 11 of 176 verses, vijñāna 33 of 119, puṇya 449 of 888.
+- No 7.1–7.12 word had a paradigm.
+- `concordance.json` undercounts: vijñāna 1 of 5 Gītā places, āśraya 0 of 5.
+- Collocates are polluted by refrains.
+- The lemmatised DCS corpus is not on disk.
+
+**Fix.** Use the prototype index (`survey/corpora/code/`), which handles inflected forms, compound members,
+fused sandhi, negation and derived words. It builds in 3.1 s and answers a query in 0.01–0.2 s; 139 of 140
+sampled hits were correct. Build a **usage sheet** per lemma and per compound member:
+- counts by form, position and parvan;
+- compound partners;
+- collocates ranked by G² with refrains collapsed;
+- 5 contrasting contexts and a closest parallel;
+- the Gītā places;
+- flags.
+
+Add the Gītā's parallels:
+- 143 of its 1,400 half-verses recur in the Mahābhārata;
+- the Kaṭha and Śvetāśvatara Upaniṣads repeat Gītā verses (Kaṭha 2.18–19 = Gītā 2.19–20; Śvetāśvatara
+  3.16–17 = Gītā 13.13–14).
+
+For a word with 150 epic verses or fewer, the model labels the sense of every context once, and the labels
+are cached.
+
+**Output.** The usage sheet (worked example: vibhāvasu, in `study/usage/REPORT.md`).
+
+**Status.** Prototype index. Sheets still to build.
+
+### 2.4 Commentaries (`study/commentaries`, `survey/doctrine`)
+
+**Measured defects.**
+- The 16 "commentators" in each packet are 13 works. Śaṅkara, Rāmānuja and Madhva each appear twice, in
+  two scripts, with real variants: at 7.11 one copy reverses a negative.
+- Madhva sits on the right verse in only 5 of 12 (127 closing tags are not parsed).
+- 405 Śaṅkara records carry the next verse's introduction.
+- 835 group comments are repeated on every verse of their range.
+- Word-gloss recall is 67% (kaś cid 0 of 10), and 55% of gloss records are duplicates.
+- Viśvanātha and Baladeva are complete and unused.
+- 778 passages are placeholders.
+
+**Fix.**
+- One IAST copy per work, with the other copy's differences kept as variants.
+- Verse alignment repaired: Madhva's tag pattern; a `covers` field for grouped comments; `avatarana` for
+  introductions; Deśika's 7.1/7.2 split.
+- Viśvanātha, Baladeva and Yāmuna added.
+- Glosses attached by headword markers and by lemma (Vidyut over the commentaries), including compound
+  members and vigrahas.
+- Per verse, a **reading list**: every distinct reading, layered lexical or doctrinal, with who advocates it
+  and who argues against it. A model extracts it once per verse; code removes duplicates; the list is cached.
+- The term index (50 Gītā terms to their defining passages in the darśanas) feeds system terms.
+
+**Output.** The commentary-witness-v2 record (worked example: savijñānam, in
+`study/commentaries/REPORT.md` §6).
+
+**Status.** Prototype `verse_index.json` and `term_index.json` (`survey/doctrine/`).
+
+### 2.5 English (`study/english`)
+
+**Measured defects.**
+- Junk on 15 hard words: keyword reverse lookup 63%, semantic search 42%, `english_select` 23%, plus 11
+  wrong-sense definitions.
+- `define` hides the deciding sense: "stay" as a prop (Milton) is not shown.
+- The recall floor is broken (stay, mainstay and prop were dropped).
+- Formations lack possessive and N-rich patterns; "rid by" inverts the sense.
+- `line_score`'s total mostly measures length.
+- `select()` returns `[]` silently on a malformed argument.
+
+**Fix.**
+- `define` shows the matching sense and the modern first sense, with a mishearing flag.
+- Duplicate dictionaries are removed (GCIDE against Webster, WordNet 3.1 against OEWN), Moby is hidden, and
+  Roget is reduced to its categories.
+- The recall floor is repaired.
+- Formation patterns are added.
+- Root echoes are computed per verse.
+- `line_score` passes on its flags but no total.
+
+**Output.** The English options record (worked example: madāśrayaḥ, in `study/english/REPORT.md` §5).
+
+**Status.** The tools exist; the fixes are to build.
+
+## 3. Records (one standard format, IAST, every quotation with its source path)
+
+| Record | Built for | Sent at stage | Fields |
 |---|---|---|---|
-| 1. Agents with tools (2026-11-08) | Agents read files and ran lookups | 40–90 tool calls and 10–13 minutes per lexicon job; verified guesses instead of finding words; commentators' glosses became senses | The model's judgement in context |
-| 2. Lexicon first (2026-11-09) | Each word decided per lemma, out of context, by a code score over model marks | Odd words, translationese lines, about 650 calls per chapter | The library |
-| 3. One call per sentence, policed by code (2026-11-09/10) | Separate parse, meaning, translate, review and consistency calls; about 30 code checks | One literal per word with referents forbidden ("hare-marked one"); English only from a six-word list ("monocarpic"); a trace check reverting sound fixes; fewest errors beating the better line; a consistency stage re-translating whole units; 23M tokens and 65 minutes for 20 verses | Code doing exact work; the evidence in the owner's order; the dictionaries; the formation tests |
+| grammar | each word of the verse | 1 | form, agreement, decode (root with Dhātupāṭha number; affixes with introducing and meaning sūtras, Kāśikā, SK), forks with warrant |
+| morphemes | each root and affix | 2 | Dhātupāṭha entry; Dhātuvṛtti lines for that root; homonyms with the reason they are set aside; affix and case meaning sūtras |
+| lexical | each new lemma and compound member | 3 | derivations given by the tradition; senses by source (synonym sets, nānārtha, SKD/VCP numbered); reverse senses; what was excluded |
+| usage | words flagged by code or by the model | 4 | the usage sheet |
+| English options | each new sense | 5 | candidates with the matching definition, what a reader hears first, register; constructions; rejected words; root echoes |
+| reading list | each verse | 6 | readings by unit and kind, lexical or doctrinal, with advocates and opponents |
+
+A word already in the library arrives at stage 1 as its row, and its other records are skipped unless the
+model reports a different sense here.
+
+## 4. The staged session
+
+- `session.py` runs one passage through the six stages of rulebook W1 with `codex exec`, continuing the same
+  conversation with `codex exec resume <id>`.
+  - Stage k's prompt holds that stage's rules from the rulebook verbatim and its records.
+  - The model's commitment (JSON) is saved before stage k+1 is sent.
+  - Tokens and time are recorded per stage.
+- The stage-5 and stage-6 lines are compared by code; any change that is not a recorded addition is
+  flagged (rulebook W2).
+- Then come the code checks (W3), the fresh review and one revision (W4), the library update (W5), and,
+  after the chapter, the published-translation check (W6).
+- Passages of a chapter run in parallel. Chapters run in order, so the library grows.
+
+## 5. Build order
+
+| # | Build | Test that decides it | Depends on |
+|---|---|---|---|
+| B1 | Grammar fixes and the checked analysis (§2.1) | On the 7.1–7.12 gold (`study/grammar/tokens_7_1-12.tsv`), the correct split and analysis are chosen for every word or flagged as a fork; no regression on the accepted ch12/ch15 parses; the 700-verse implausible-split count drops | — |
+| B2 | Commentary normalisation and the verse index (§2.4) | Madhva aligned on 12 of 12; no duplicate work; Viśvanātha and Baladeva present; the hand-check set reaches gloss recall ≥ 90% with precision held | — |
+| B3 | Lexical records (§2.2) | On the 221 labelled items, relevance ≥ 90%; anala's Amara entry restored; āśraya, śaśin and vijñāna get records | B1 (lemmas) |
+| B4 | Usage index and sheets (§2.3) | Counts match the prototype; the vibhāvasu sheet matches the worked example | B1 |
+| B5 | English options (§2.5) | Junk ≤ 10% on the 15 labelled words; stay and mainstay found for āśraya; formations for śaśin and vibhāvasu | — |
+| B6 | Reading lists (model, cached) | 7.1–7.12 lists contain every dispute the commentary study quoted | B2 |
+| B7 | `session.py` with the rulebook's stage prompts and the stage-6 comparison | It runs 7.1–7.2 end to end and keeps every commitment | — |
+| B8 | Experiment: staged session against text-only (A) on 7.1–7.12, then on 7.13–7.30 | Two blind judges; commentary influence measured by the stage-6 comparison; the owner reads the lines | B1–B7 |
+
+B1, B2, B5 and B7 touch disjoint files and run in parallel; B3, B4 and B6 follow. The prototypes move out of
+the scratchpad:
+- the source indexes go into prakriya (`scripts/lookup/` and `sources/index/`);
+- the pipeline code goes into vedanta-timeline `scripts/gita/translate/`.
+
+The third design's orchestration (`pipeline.py` translate, consistency, `drive.py`) is retired once B8 passes.
+
+## 6. Decisions for the owner
+
+1. **Approve the rulebook.** Its position (§0) and R2 follow the owner's statement of 2026-11-10: translate, form, or bring the Sanskrit into English, and never collapse.
+2. **Fetching the DCS lemmatised Mahābhārata and Rāmāyaṇa**, and acquiring the GRETIL Rāmāyaṇa and
+   Harivaṃśa.
+3. **A copy of Armstrong's translation**, for the private store.
+4. **vijñāna**: kept (proposed), or a formation.
