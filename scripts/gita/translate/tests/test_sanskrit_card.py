@@ -303,7 +303,11 @@ class InflectedEntries(unittest.TestCase):
         """Only a sound a separate word ends in joins two words; a compound's member does not."""
         for prefix, rest, ok in (("dyumnam", "ojaH", True), ("nABer", "UrDvam", True), ("kInAd", "UrDvam", True),
                                  ("buDEr", "ozaDayaH", True), ("kAmb", "ojAH", False), ("sar", "ojam", False),
-                                 ("pakza", "mUlam", False), ("satrARy", "UrDvam", False)):
+                                 ("pakza", "mUlam", False), ("satrARy", "UrDvam", False),
+                                 # an upasarga (or one with the next word's first consonant) is not a word:
+                                 # upagūhanam, nigūhanam (√guh) and samūhanam are derivatives, not ūhana joined
+                                 ("upag", "Uhanam", False), ("nig", "Uhanam", False), ("sam", "Uhanam", False),
+                                 ("pratyud", "Uhanam", False)):
             self.assertEqual(E._end_joined_ok(prefix, rest), ok, (prefix, rest))
 
     def test_homograph_forms_are_not_keys(self):
@@ -338,10 +342,21 @@ class DerivedWords(unittest.TestCase):
         self.assertEqual(S.bases({"stem": "vimūḍha", "root": "√muh", "upasargas": ["vi"]})[:1], ["mūḍha"])
         self.assertEqual(S.bases({"stem": "sampratiṣṭhā", "root": "√sthā", "upasargas": ["sam", "prati"]})[:1],
                          ["pratiṣṭhā"])
-        self.assertIn("ūhana", S.bases({"stem": "apohana", "root": "√ūh", "upasargas": ["apa"]}))
+        # the sibling action noun keeps the upasarga (apa + √ūh: apohana, apoha) and comes before a peeled base
+        b = S.bases({"stem": "apohana", "root": "√ūh", "upasargas": ["apa"]})
+        self.assertEqual(b[0], "apoha")
+        self.assertIn("ūhana", b)
         self.assertEqual(S.bases({"stem": "samāyukta", "root": "√yuj", "upasargas": ["sam", "ā"]}), ["āyukta", "yukta"])
         self.assertEqual(S.bases({"stem": "guhyatama", "root": "√guh"}, {"taddhita": {"name": "tamap", "base": "guhya"}}),
                          ["guhya"])
+
+    def test_sibling_action_noun(self):
+        """apohana has no entry; the Vācaspatya's apoha (apa + √ūh) gives tyāga, and no word merely ending in
+        -ūhana (upagūhana, nigūhana from √guh) is shown."""
+        m3, st = S.lexical({"stem": "apohana", "root": "√ūh", "upasargas": ["apa"], "verbal": False, "kinds": []})
+        vcp = [x for x in m3["dictionaries"] if x["work"] == "Vācaspatya"]
+        self.assertTrue(vcp and vcp[0].get("via") == "via the base apoha" and "tyāge" in vcp[0]["text"], vcp)
+        self.assertFalse(any("gūhana" in x["text"] for x in m3.get("koshas", [])), m3.get("koshas"))
 
     def test_via_the_base_and_the_root(self):
         m3, st = S.lexical({"stem": "vimūḍha", "root": "√muh", "upasargas": ["vi"], "verbal": False, "kinds": []})

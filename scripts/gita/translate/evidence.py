@@ -655,12 +655,23 @@ def inflected_keys(stem: str) -> frozenset[str]:
     return frozenset(k for k in keys if len(k) >= 4 and k not in own) - _headword_keys() - _mbh_excluded(stem)
 
 
+# upasargas in SLP1 with their sandhi shapes before a vowel (prati -> pratY, anu -> anv); a token prefix made
+# only of these is a prefixed derivative (samūhanam, pratyudūhana), never a separate word
+_UPA_SLP = re.compile("(?:" + "|".join(sorted(
+    {"pra", "parA", "apa", "sam", "anu", "anv", "ava", "nis", "nir", "dus", "dur", "vi", "vy", "A", "ni", "ny",
+     "aDi", "aDy", "api", "ati", "aty", "su", "sv", "ut", "ud", "aBi", "aBy", "prati", "praty", "pari", "pary",
+     "upa"}, key=len, reverse=True)) + ")+")
+
+
 def _end_joined_ok(prefix: str, rest: str) -> bool:
     """Is `prefix` + `rest` a sandhi join of two words rather than a compound? The prefix must end in a
     sound only a separate word ends in: -m before a vowel (dyumnam ojaḥ), the -r of -iḥ/-uḥ/-eḥ/-aiḥ/-oḥ/
     -auḥ (nābher ūrdhvam, budhair oṣadhayaḥ), -d or -g after a vowel before a vowel (kīnād ūrdhvam),
-    anusvāra before a consonant."""
+    anusvāra before a consonant. A prefix of upasargas only, or upasargas and the next word's first
+    consonant, is a derivative (samūhanam; upagūhanam, nigūhanam from √guh), not a separate word."""
     if len(prefix) < 2 or not any(ch in _SLP_VOWELS for ch in prefix):
+        return False
+    if _UPA_SLP.fullmatch(prefix) or _UPA_SLP.fullmatch(prefix[:-1]):  # sam-ūhana, upa-gūhana: a derivative
         return False
     last, first = prefix[-1], rest[0]
     r_final = last == "r" and prefix[-2] in "iIuUeEoO"

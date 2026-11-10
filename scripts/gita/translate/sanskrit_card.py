@@ -593,7 +593,8 @@ _FUSED = {"ā": "aā", "e": "iī", "o": "uū", "ai": "e", "au": "o", "ar": "ṛ"
 
 def bases(entry: dict, analysis: dict | None = None, manual: dict | None = None) -> list[str]:
     """Bases of a derived stem, nearest first: a taddhita's base (analysis or the parse's manual record),
-    then the stem with its upasargas peeled one at a time (sampratiṣṭhā → pratiṣṭhā; apohana → ūhana; the
+    the sibling action noun of a lyuṭ noun with upasargas, which keeps them and so their sense (apohana →
+    apoha: apa + √ūh is removal, √ūh alone reasoning), then the stem with its upasargas peeled one at a time (sampratiṣṭhā → pratiṣṭhā; apohana → ūhana; the
     remainder must rejoin to the stem by evidence.join_upasargas). Bases of < 4 letters and the bare root
     are not bases."""
     stem, root = entry["stem"], (entry.get("root") or "").lstrip("√")
@@ -602,6 +603,8 @@ def bases(entry: dict, analysis: dict | None = None, manual: dict | None = None)
         if isinstance(src, dict):
             out += [src.get(k) for k in ("base", "prakṛti", "prakriti", "prakrti") if src.get(k)]
     ups = _upasargas(entry)
+    if root and ups and stem.endswith(("ana", "aṇa")) and len(stem) > 5:   # lyuṭ -> the bhāva noun in a/ghañ
+        out.append(stem[:-3] + "a")                                         # (apohana -> apoha): upasargas kept
     target = E._norm(stem)
     for k in range(1, len(ups) + 1):      # per peel: the plain remainder if it rejoins, else a fused vowel restored
         rests = [stem[i:] for i in range(1, len(stem))]

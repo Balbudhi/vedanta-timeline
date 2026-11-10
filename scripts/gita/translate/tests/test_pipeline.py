@@ -561,3 +561,72 @@ class ContentBearingClosedClass(unittest.TestCase):
         a, b = card["verses"][0]["words"]
         self.assertEqual(a["candidates"], [{"word": "below"}])
         self.assertNotIn("candidates", b)
+
+
+class ReviewLoop(unittest.TestCase):
+    """Code settles second lines it can settle; a disputed literal goes back to step 1 once."""
+
+    def setUp(self):
+        from unittest import mock
+        self.mock = mock
+
+    def test_drop_alternative(self):
+        out = {"lines": {"1.1": "a b c", "1.2": "d e f"},
+               "alternative": {"lines": {"1.1": "c b a", "1.2": "d e g"}, "fork": "relation"}}
+        got, dropped = P.drop_alternative(out, {})
+        self.assertEqual(got["alternative"]["lines"], {"1.2": "d e g"})          # only the reorder goes
+        self.assertEqual([d["locus"] for d in dropped], ["1.1"])
+        self.assertEqual(dropped[0]["fork"], "relation")
+        only = {"lines": {"1.1": "a b c"}, "alternative": {"lines": {"1.1": "b a c"}}}
+        got, dropped = P.drop_alternative(only, {})
+        self.assertNotIn("alternative", got)
+        self.assertEqual(P.drop_alternative({"lines": {"1.1": "x"}}, {}), ({"lines": {"1.1": "x"}}, []))
+        with self.mock.patch.object(P, "check_unit", return_value=["second line: 1.2: bad"]):
+            got, dropped = P.drop_alternative(out, {}, final=True)
+        self.assertNotIn("alternative", got)
+        self.assertIn("second line: 1.2: bad", dropped[-1]["why"])
+        with self.mock.patch.object(P, "check_unit", return_value=["1.1: a first-line error"]):
+            got, _ = P.drop_alternative(out, {}, final=True)                    # first-line errors keep it
+        self.assertIn("alternative", got)
+
+    def _run(self, reviews, remean):
+        answers = iter([{"lines": {"1.1": f"v{n}"}} for n in range(1, 10)])
+        reviews = iter(reviews)
+        cards = []
+
+        def call(task, card, extra=""):
+            cards.append((task, card.get("tag")))
+            if task == "review":
+                return next(reviews), {"task": task}
+            return next(answers), {"task": task}
+        rec = {"calls": [], "rounds": []}
+        with self.mock.patch.object(P, "call", side_effect=call), \
+                self.mock.patch.object(P, "check_unit", return_value=[]), \
+                self.mock.patch.object(P, "measured", return_value={}), \
+                self.mock.patch.object(P, "repeats", return_value={}):
+            card = P._rounds(rec, {"tag": "old"}, {}, {}, {"lines": {"1.1": "v0"}}, remean=remean)
+        return rec, cards, card
+
+    def test_sense_finding_goes_back_to_step_one_once(self):
+        sense = {"severity": "S2", "kind": "sense", "locus": "1.1", "quote": "x", "says": "Amarakośa: y", "fix": "y"}
+        seen = []
+
+        def remean(fs):
+            seen.append(fs)
+            return {"tag": "new"}, {}, {}
+        rec, cards, card = self._run([{"findings": [sense]}, {"findings": [sense]}, {"findings": []}], remean)
+        self.assertEqual(len(seen), 1)                                   # once per unit
+        self.assertEqual(cards[1], ("translate", "new"))                 # the revision sees the new literal
+        self.assertEqual(card, {"tag": "new"})                           # and the record keeps that card
+
+    def test_declined_remean_keeps_the_card(self):
+        sense = {"severity": "S1", "kind": "sense", "locus": "1.1", "quote": "x", "says": "s", "fix": "f"}
+        rec, cards, card = self._run([{"findings": [sense]}, {"findings": []}], lambda fs: None)
+        self.assertEqual(card, {"tag": "old"})
+        self.assertEqual(cards[1], ("translate", "old"))
+
+    def test_no_remean_for_other_kinds(self):
+        line = {"severity": "S2", "kind": "line", "locus": "1.1", "quote": "x", "says": "s", "fix": "f"}
+        called = []
+        self._run([{"findings": [line]}, {"findings": []}], lambda fs: called.append(fs))
+        self.assertEqual(called, [])

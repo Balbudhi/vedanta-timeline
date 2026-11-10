@@ -30,9 +30,12 @@ collisions at word boundaries, dashes, register-tagged words, syllables, and gra
 A formation or rare word is judged only by steps 3–4; being a formation or rare is never itself a
 finding. Report nothing that is right. Use kind "parse" only for a wrong
 analysis of the Sanskrit (word division, stem, root, affix, case, compound type, relation, referent),
-never for English wording; a "parse" finding sends the verse back to the parse.
+never for English wording; a "parse" finding sends the verse back to the parse. Use kind "sense" only
+when a word's literal meaning in SANSKRIT_MEANING contradicts the texts the card shows for it (name the
+text and the sense it gives, e.g. "Amarakośa 3.2.263: pravāha"); "fix" gives the literal those texts
+support. A "sense" finding sends the word back to step 1; never use it for English wording.
 
 Return only this JSON:
 {"choice": "A" | "B" | null,
- "findings": [{"severity": "S1|S2|S3", "kind": "adds|drops|grammar|parse|device|choice|line|standing",
+ "findings": [{"severity": "S1|S2|S3", "kind": "adds|drops|grammar|parse|sense|device|choice|line|standing",
                "locus": "...", "quote": "...", "says": "...", "fix": "..."}]}

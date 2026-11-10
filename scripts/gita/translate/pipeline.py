@@ -1241,11 +1241,41 @@ def translate_unit(unit: list[str], cons: dict, pos: dict, ents: dict, outdir: P
         return rec
 
 
-def _rounds(rec: dict, card: dict, roots: dict, here: dict, out: dict | None, seeded: bool = False) -> None:
+def drop_alternative(out: dict | None, card: dict, final: bool = False) -> tuple[dict | None, list[dict]]:
+    """Exact work done by code, not asked of the model (§6.5): a second line using the first line's words,
+    only reordered, is removed for that verse; at the last round, a second line still failing the code
+    checks is removed whole (the first line stands; the fork stays on the record and the decision sheet).
+    Returns the answer and what was removed."""
+    alt = (out or {}).get("alternative")
+    if not alt or "lines" not in out:
+        return out, []
+    lines = dict(alt.get("lines") or {})
+    dropped = [{"locus": loc, "line": l, "why": "same words as the first line, only reordered"}
+               for loc, l in lines.items()
+               if term_key(l) and term_key(l) == term_key((out.get("lines") or {}).get(loc, ""))]
+    for d in dropped:
+        lines.pop(d["locus"])
+    out = {**out, "alternative": {**alt, "lines": lines}} if lines else {k: v for k, v in out.items() if k != "alternative"}
+    if final and out.get("alternative"):
+        bad = [e for e in check_unit(out, card) if e.startswith("second line: ")]
+        if bad:
+            dropped += [{"locus": loc, "line": l, "why": "; ".join(bad)} for loc, l in lines.items()]
+            out = {k: v for k, v in out.items() if k != "alternative"}
+    if dropped:
+        for d in dropped:
+            d["fork"] = alt.get("fork")
+    return out, dropped
+
+
+def _rounds(rec: dict, card: dict, roots: dict, here: dict, out: dict | None, seeded: bool = False,
+            remean=None) -> dict:
     """Choose among the translator's versions (first round), then review → revise, at most MAX_REVISIONS
-    times; appends to rec["rounds"]."""
+    times; appends to rec["rounds"]. Second lines code can settle are settled by code (drop_alternative).
+    A finding of kind "sense" (the literal meaning contradicts the card's texts) goes back to step 1 once,
+    through remean(findings) -> (card, roots, here) | None, before the revision. Returns the card in force."""
     prior = None
     first_rv = None
+    remeant = False
     for rnd in range(MAX_REVISIONS + 1):
         if rnd == 0 and out and out.get("versions"):
             ranked = choose_versions(out, card)
@@ -1262,6 +1292,8 @@ def _rounds(rec: dict, card: dict, roots: dict, here: dict, out: dict | None, se
                 first_rv = rv  # its findings are the review of the chosen version
             else:
                 out = ranked[0][0]
+        out, dropped = drop_alternative(out, card)
+        rec.setdefault("dropped_alternatives", []).extend(dropped)
         errs = check_unit(out, card)
         extra = "" if prior is None else ("\n\nRE-REVIEW. The answer was revised after these findings: "
                                           + json.dumps(prior["review"], ensure_ascii=False)
@@ -1274,9 +1306,22 @@ def _rounds(rec: dict, card: dict, roots: dict, here: dict, out: dict | None, se
             rec["calls"].append(st)
         allf = [f for f in (rv or {}).get("findings", []) if f.get("kind")]
         findings = [f for f in allf if f.get("severity") in ("S1", "S2")]  # S3 is taste: recorded, not forced
+        if rnd == MAX_REVISIONS:  # last round: a second line still failing the checks goes; the first stands
+            out, dropped = drop_alternative(out, card, final=True)
+            if dropped:
+                rec["dropped_alternatives"].extend(dropped)
+                errs = check_unit(out, card)
+                findings = [f for f in findings if "second line" not in (f.get("quote", "") + f.get("says", "")).lower()]
         rec["rounds"].append({"answer": out, "code_errors": errs, "review": findings, "taste": [f for f in allf if f not in findings]})
         if (not errs and not findings) or rnd == MAX_REVISIONS:
             break
+        sense = [f for f in findings if f.get("kind") == "sense"]
+        if sense and remean and not remeant:  # the literal itself is disputed: step 1 decides it, once
+            remeant = True
+            new = remean(sense)
+            if new:
+                card, roots, here = new
+                errs = check_unit(out, card)
         prior = {"code": errs, "review": findings}
         extra = ("\n\nREVISION. Your previous answer is PREVIOUS. Code found the ERRORS (each must be fixed) and a "
                  "reviewer the FINDINGS (adopt each unless it breaks the standard; list declined ones with a reason in "
@@ -1285,6 +1330,7 @@ def _rounds(rec: dict, card: dict, roots: dict, here: dict, out: dict | None, se
         out2, st = call("translate", card, extra)
         rec["calls"].append(st)
         out = out2 or out
+    return card
 
 
 def revise_unit(path: Path, findings: list[dict], source: str) -> dict:
@@ -1307,6 +1353,7 @@ def revise_unit(path: Path, findings: list[dict], source: str) -> dict:
     rec["calls"].append(st)
     rec.setdefault("outside_findings", []).append({"source": source, "findings": findings})
     rec["rounds"] = rec.get("rounds") or []
+    rec.setdefault("dropped_alternatives", [])
     _rounds(rec, card, roots, here, {k: x for k, x in (out2 or out).items() if k != "versions"})
     last = rec["rounds"][-1]
     rec.update({"output": last["answer"], "code_errors": last["code_errors"], "review": last["review"]})
@@ -1366,7 +1413,27 @@ def _translate_unit(unit: list[str], cons: dict, pos: dict, ents: dict, outdir: 
     rec["meaning_card"] = meaning_view(scard)  # exactly what the meaning call was given
     out, st = call("translate", card)  # steps 3–6 and the line pass, with alternative versions
     rec["calls"].append(st)
-    _rounds(rec, card, roots, here, out)
+
+    def remean(findings: list[dict]):
+        """Step 1 again for disputed literal meanings: the meaning call decides each finding on the card's
+        texts; kept only if code finds no more errors in it than before."""
+        nonlocal m
+        m2, st = call("meaning", meaning_view(scard), "\n\nREVISION OF STEP 1. A reviewer disputes these literal "
+                      "meanings against the texts on the card (FINDINGS). Decide each on the card's evidence in the "
+                      "order M1–M5: adopt the finding when the texts give that sense; otherwise keep yours and give "
+                      "the reason in \"declined\". Return the full JSON again.\nPREVIOUS: " + json.dumps(m, ensure_ascii=False)
+                      + "\nFINDINGS: " + json.dumps(findings, ensure_ascii=False))
+        rec["calls"].append(st)
+        rec.setdefault("meaning_revisions", []).append({"findings": findings, "declined": (m2 or {}).get("declined")})
+        if not m2 or len(meaning_errors(m2, scard)) > len(meaning_errors(m, scard)):
+            return None
+        m = m2
+        rec["meaning"], rec["meaning_errors"] = m, meaning_errors(m, scard)
+        sn = {(w.get("locus"), w.get("i")): w for w in m.get("words", [])}
+        return (translate_card(scard, sn), roots,
+                {f"{k[0]}:{k[1]}": v.get("here") for k, v in sn.items() if v.get("here")})
+
+    card = _rounds(rec, card, roots, here, out, remean=remean)
     last = rec["rounds"][-1]
     rec.update({"card": card, "output": last["answer"], "code_errors": last["code_errors"], "review": last["review"]})
     (outdir / f"{'-'.join(unit)}.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -1516,6 +1583,10 @@ def sheet_rows(recs: list[dict], decisions: dict | None = None) -> list[dict]:
             for loc, line in (alt.get("lines") or {}).items():
                 rows.append({"locus": loc, "i": None, "english": line, "literal": "", "issue": f"second line ({alt.get('fork')})",
                              "why": ""})
+        for d in r.get("dropped_alternatives") or []:   # a reading with its own English that failed the checks
+            if "reordered" not in d["why"]:
+                rows.append({"locus": d["locus"], "i": None, "english": d["line"], "literal": "",
+                             "issue": f"second line dropped by code ({d.get('fork')})", "why": d["why"]})
     for lemma, d in (decisions or {}).items():
         rows.append({"locus": ", ".join(x["loci"][0] for x in d if x.get("loci")), "i": lemma,
                      "english": " / ".join(x["english"] for x in d), "literal": "", "issue": "consistency decision",
