@@ -26,6 +26,6 @@ Links inside these records point to paths as they were when written; several tar
 
 Two records still serve current code as reference: `scripts/build_gita_chapter_reader.py` cites [GITA_CH12_PIPELINE_AUDIT.md](GITA_CH12_PIPELINE_AUDIT.md) §5.7 (builder checks B1–B18) and [GITA_CARD_MEANING_SCHEMA.md](GITA_CARD_MEANING_SCHEMA.md) as its contract, and `scripts/deploy_gita_chapter.sh` cites the audit's §5.8. Until those docstrings are updated, read the builder's checks there; the governing rules are in the standard.
 
-## Retired, kept at their original paths
+## The job queue's briefs
 
-`docs/gita_briefs/LEXICON_BRIEF.md`, `VERSE_BRIEF.md` and `REVIEW_BRIEF.md` were the agent briefs for the job queue's lexicon, verse and review jobs (2026-11-08). They are superseded like the files above, but stay where they are because the retired queue code (`scripts/gita/gitapipe/common.py`, `scripts/gita/queue.py`) still writes those paths into job records. `PRODUCER_BRIEF.md`, a one-line redirect to `VERSE_BRIEF.md`, was deleted.
+[LEXICON_BRIEF.md](LEXICON_BRIEF.md), [VERSE_BRIEF.md](VERSE_BRIEF.md) and [REVIEW_BRIEF.md](REVIEW_BRIEF.md) were the agent briefs for the job queue's lexicon, verse and review jobs (2026-11-08), moved here from `docs/gita_briefs/` on 2026-11-10; the retired queue code (`scripts/gita/gitapipe/common.py`, `scripts/gita/queue.py`) names these paths. `PRODUCER_BRIEF.md`, a one-line redirect to `VERSE_BRIEF.md`, was deleted. The third design's prompts (`scripts/gita/translate/prompts/` for the retired lexicon and verse stages, `prompts2/` and `run.py` for the lexicon-first design) were deleted on 2026-11-10; git history keeps them.

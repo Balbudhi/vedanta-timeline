@@ -9,13 +9,15 @@ The goal, the translation method and the project status are in
 [docs/GITA_FULL_TRANSLATION_PLAN.md](../../../docs/GITA_FULL_TRANSLATION_PLAN.md). The rules are in
 [docs/SANSKRIT_TRANSLATION_STANDARD.md](../../../docs/SANSKRIT_TRANSLATION_STANDARD.md) and
 [docs/gita_briefs/ENGLISH_CRAFT.md](../../../docs/gita_briefs/ENGLISH_CRAFT.md). This file
-describes the code as it is (read from the source, 2026-11-10).
+describes the code as it is (read from the source, 2026-11-10). The owner rejected this design on
+2026-11-10. Its replacement (narrow, read, find English, write, check, review, library, published
+translations) is specified in the plan's §3–§4, and the plan's §6.1 says which modules carry over.
 
 ## Modules
 
 | File | Status | Role |
 |---|---|---|
-| `drive.py` | `construe`: current; `lexicon`, `verse`: retired | Parse runner: author → code check → independent review → revise, up to `GITA_MAX_ROUNDS` (3) rounds; the parse is tool-free and read-only |
+| `drive.py` | current | Parse runner: author → code check → independent review → revise, up to `GITA_MAX_ROUNDS` (3) rounds; the parse is tool-free and read-only |
 | `pipeline.py` | current | `translate`, `consistency` (one run or several: the book) and `sheet` stages; the code checks; `preflight` of the English tools |
 | `sanskrit_card.py` | current | The M1–M5 Sanskrit card for one word at one place, in the owner's order, with every source's status and an independent coverage `audit` |
 | `affix_meanings.json` | current | The meaning sūtras of each kṛt and taddhita affix, lakāra, prayoga, sanādi suffix and case (every citation tested against the clean Aṣṭādhyāyī) |
@@ -35,12 +37,11 @@ describes the code as it is (read from the source, 2026-11-10).
 | `english_roots.py` | current | English words sharing a Sanskrit root through Proto-Indo-European, or carrying its image (`by_sanskrit`) |
 | `english_bench.py` | current | English workbench: semantic search, word profiles, phrase frequency, line metrics, `index_state` |
 | `compare.py` | current (evaluation only) | Content-word overlap of each line with a local reference translation |
-| `blindcheck.py` | current (not yet called by `pipeline.py`) | The blind check of standard §9: after the line exists, one tool-free call per unit (`prompts3/blindcheck.md`) compares it privately with up to six published translations; findings (mistranslation, missed construal with its fork kind, better word, defended) each cite the card's Sanskrit basis; code classifies each better word as a pipeline gap (judgement or retrieval), a standing decision, or not attested; `revisions(run)` gives the review loop S1 parse / S2 choice findings without secondary text; outputs only under the git-ignored `run/RUN/blindcheck/` |
+| `blindcheck.py` | current (`pipeline.py blind`) | The blind check of standard §9: after the line exists, one tool-free call per unit (`prompts3/blindcheck.md`) compares it privately with up to six published translations; findings (mistranslation, missed construal with its fork kind, better word, defended) each cite the card's Sanskrit basis; code classifies each better word as a pipeline gap (judgement or retrieval), a standing decision, or not attested; `revisions(run)` gives the review loop S1 parse / S2 choice findings without secondary text; outputs only under the git-ignored `run/RUN/blindcheck/` |
 | `tool.py` | retired with the agentic stages | The agents' command surface; the parse no longer uses it |
 | `seed_terms.json` | current | The plan's seed term decisions (54 rows: 27 preserve, 27 translate); binding unless a translation records a challenge |
 | `prompts3/` | current | `meaning`, `translate`, `review`, `consistency` prompts for `pipeline.py` |
-| `prompts/` | `construe.md`, `review_construe.md`, `revise.md`: current; `criteria.md` (appended to the retired stages' prompts), `lexicon.md`, `review_lexicon.md`, `verse.md`, `review.md`: retired | Prompts for `drive.py` |
-| `run.py`, `prompts2/` | retired | The lexicon-first design (see Design history) |
+| `prompts/` | current | `construe.md`, `review_construe.md`, `revise.md`: the prompts for `drive.py` |
 | `tests/` | current | `test_check`, `test_english_roots`, `test_english`, `test_evidence`, `test_pipeline`, `test_sanskrit_card`, `test_runner_book`, `test_publish` (230 passing, 3 expected failures, 2026-11-10) |
 
 ## Dependencies outside this repository
@@ -243,7 +244,10 @@ decided each word per lemma, out of context, by a code score over model marks: i
 words, translationese lines and run-to-run variance, at about 650 calls per chapter, and its
 English was worse than one in-context call per verse. The third, current design decides words and line together in one tool-free call per sentence
 unit, with code checks and a consistency pass; since 2026-11-10 the parse too is tool-free, from a
-grammar-first card, and the meaning call receives the Sanskrit evidence in the owner's order. The retired specifications and their audits are in
+grammar-first card, and the meaning call receives the Sanskrit evidence in the owner's order. Why the
+third design failed, and what the next one keeps from all three, is in the plan's §7. `run.py`,
+`prompts2/` and the retired `drive.py` stages were deleted on 2026-11-10 (git history keeps them). The
+retired specifications and their audits are in
 [docs/history/gita/](../../../docs/history/gita/).
 
 ## Publication bridge (`publish.py`)

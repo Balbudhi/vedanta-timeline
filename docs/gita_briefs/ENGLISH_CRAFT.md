@@ -2,12 +2,13 @@
 
 Status (amended 2026-11-09, 2026-11-10): the current English procedure of the Gītā translation. It
 is governed by [`../SANSKRIT_TRANSLATION_STANDARD.md`](../SANSKRIT_TRANSLATION_STANDARD.md);
-where the two differ, the standard governs. The translation pipeline
-(`scripts/gita/translate/pipeline.py`) sends the five principles of §5 and §2 steps 3–6
-with the line pass to the model verbatim. Step 1 is a separate model call on Sanskrit
-evidence that code assembles in the owner's order (decode, morpheme meanings, lexical texts,
-usage, commentaries last); code performs step 2 (the dictionary search, words found by meaning
-ranked first). §3
+where the two differ, the standard governs. In the pipeline of the plan (§3 of
+`../GITA_FULL_TRANSLATION_PLAN.md`, being built 2026-11-10), step 1 is the passage's read call
+on Sanskrit evidence that code assembles in the owner's order (decode, morpheme meanings, lexical
+texts, usage, commentaries last); code performs step 2 (the dictionary search by the model's
+sense description, and the check of the words it knows); steps 3–6 and the line pass are the
+write call, which receives §5 and §2 verbatim; words already in the library arrive as their
+rows. §3
 calibrates the procedure on ten chapter-12 lines. §4 records the amendments this
 procedure proposed to the earlier briefs and the standard, and their status: some are
 applied provisionally by the lead, pending the owner's confirmation; the rest are open.

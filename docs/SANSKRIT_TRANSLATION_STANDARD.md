@@ -647,14 +647,19 @@ self-governed", not "biddable" (servility). *sneha* is the warm love-bond
 "affection" (Madhusūdana: the bond by which another's loss/gain becomes one's own),
 not the mild "fondness".
 
-### 7.6 Never render one Sanskrit word as a *different* Sanskrit word
+### 7.6 Never render one Sanskrit word as a *different* Sanskrit word; never collapse a richer word *(amended 2026-11-10)*
 A word is rendered either in its **own** IAST or in English — never as a different
 Sanskrit term. Do not print *saṅga* for *sneha*, or *manas* for *cetas*. Distinct
 near-synonyms get **distinct** English words; never collapse two Sanskrit words into
 one (e.g. *sneha* "affection" vs *prīti* "fondness"; *spṛhā* "longing" vs *tṛṣṇā*).
-The table's `reserved_english` records which English word belongs to which lemma. A
-word chosen only because the better one is reserved for another lemma is a finding
-unless the meaning itself supports it; the remedy is a better word, not elimination.
+The point is the richness of each word, not the distinctness of English strings (owner,
+2026-11-10): a word that carries more than another (*āditya* is the sun and Aditi's son;
+*sūrya* the sun) is never rendered by the plainer word's English, and is never kept in
+Sanskrit merely because that English is taken. Two words may share an English word only
+where neither loses anything by it. The table's `reserved_english` records which English
+word belongs to which lemma. A word chosen only because the better one is reserved for
+another lemma is a finding unless the meaning itself supports it; the remedy is a better
+word, not elimination.
 
 ### 7.7 Render the same sense the same way *(amended 2026-11-08)*
 The unit of consistency is the (lemma, sense) pair, not the string. Each pair is
@@ -701,11 +706,17 @@ discovery); where none exists, a recorded formation (§7.17) or a construction d
 as a row (§7.16) — not an improvised calque. A form change for euphony violates §7.2;
 an unavoidable one is explained on the card in reader words.
 
-### 7.10 Epithets and vocatives *(new 2026-11-08)*
-Epithets and names that carry a meaning are translated by their etymology: *pārtha*
-"son of Pṛthā", *dhanaṃjaya* "winner of wealth", *kaunteya* "son of Kuntī",
-*mahābāho* "mighty-armed". A vocative takes "O" with lower case after it ("O son of
-Pṛthā"); the card gives the name and its formation in `parts`.
+### 7.10 Names, epithets and vocatives *(new 2026-11-08; amended 2026-11-10)*
+A name or epithet whose derivation is all it says is translated by that derivation:
+*pārtha* "son of Pṛthā", *dhanaṃjaya* "winner of wealth", *kaunteya* "son of Kuntī",
+*mahābāho* "mighty-armed". A name that is at once a thing's conventional name and a
+live meaning (yogarūḍha: *āditya* the sun and Aditi's son, *śaśāṅka* the moon and the
+hare-marked, *pāvaka* fire and the purifier, *vaiśvānara*, *soma*) is neither collapsed to
+the thing ("sun", "moon", "fire") nor to the derivation ("hare-marked one", "purifier"):
+it is kept in Sanskrit, or rendered by a formation that holds both meanings (owner,
+2026-11-10; the decision is per word and is the owner's row). A vocative takes "O" with
+lower case after it ("O son of Pṛthā"); the card gives the name, every meaning and its
+formation in `parts`.
 
 ### 7.11 One English word for two Sanskrit words *(new 2026-11-08)*
 When one English word renders two Sanskrit words together, it is one multi-index slot
@@ -848,7 +859,7 @@ three** hold:
    in the line, and the card and the glossary explain it (§1, lossless in the line).
 
 If any test fails, the sense is translated with one fixed rendering (and its English
-forms). Two distinct Sanskrit words never share one English word (§7.6). Established
+forms). Two distinct Sanskrit words share one English word only where neither loses anything by it (§7.6). Established
 English forms count as kept: *brahman* → "Brahman", *ātman* → "the self". Use several
 English words when one will not do: two precise English words beat one lossy word and
 beat needlessly keeping the Sanskrit. Don't bloat the reader with Sanskrit English can
@@ -905,9 +916,7 @@ and *bhakta*; *karma* in the law-of-action sense; *kūṭastha* (§8.2). Note *p
 *sthita-prajña* title concept, ≠ buddhi, ≠ jñāna) and *buddhi* (the discriminating
 faculty, kept distinct from manas/prajñā).
 
-**Translate:** *krodha* → anger (emotion words translate; the table has no row yet —
-it is added when a row is made for the lemma; the earlier readers print "krodha" and
-are migrated under §10); *bhaya* → fear; *moha* → delusion; *duḥkha* → sorrow, and
+**Translate:** *bhaya* → fear; *moha* → delusion; *duḥkha* → sorrow, and
 "pain" where it is paired with *sukha* ("pleasure and pain", 12.13, 12.18), "with
 hardship" as the adverbial accusative (12.5); *sukha* → pleasure; *spṛhā* → longing;
 *sneha* → affection; *prīti* → fondness; *vidheya* → governable (§7.5); *jñāna* →
@@ -923,7 +932,9 @@ person → "lay down … in" (12.6; its non-finite form is owner item O12); *ana
 *jñāna-yoga* "the yoga of knowledge", *jñāna-niṣṭhā* "steadfastness in knowledge".
 
 **Open (owner; the plan lists every open decision):** the *karma-phala* rendering
-across chapters 5 and 12; *krodha* where it is paired with *kāma* (3.37).
+across chapters 5 and 12; *krodha*, kept like *kāma* or translated "anger" (the owner,
+2026-11-10, named kāma and krodha among the words that must not be collapsed; the
+earlier readers print "krodha").
 
 **Orthography.** Printed IAST follows the witness: for the Gītā, BORI — *ahaṃkāra*,
 *saṃnyāsa*, *saṃtuṣṭa* (BORI has 10 × *ahaṃkār*, 0 × *ahaṅkār*).
