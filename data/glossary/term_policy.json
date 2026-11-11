@@ -1294,21 +1294,19 @@
       }
     },
     "krodha": {
-      "match": "(^|-)krodh|(^|-)kop",
+      "match": "(^|-)krodh",
       "senses": {
-        "anger": {
-          "policy": "translate",
-          "english": [
-            "anger",
-            "angry"
-          ],
+        "system": {
+          "policy": "preserve",
+          "iast": "krodha",
           "forbidden_english": [
-            "krodha",
+            "anger",
+            "angry",
             "wrath",
             "rage"
           ],
           "glossaryKey": "krodha",
-          "note": "Standard §8.4: English carries krodha without adding or dropping. The three earlier readers still print 'krodha' and are swept under §10."
+          "note": "Owner decision 2026-08-01, reaffirmed 2026-11-10: krodha is kept in Sanskrit, like kāma, and never collapsed to an English word. The card gives its meaning. kopa, a separate word, is not governed by this row."
         }
       }
     }
@@ -1337,6 +1335,12 @@
       "version": "2-ch12-meaning",
       "by": "lead",
       "changes": "parama note: formation per SKD/VCP and 3.2.3."
+    },
+    {
+      "date": "2026-11-11",
+      "version": "2-ch12-meaning",
+      "by": "owner decision 2026-08-01, reaffirmed 2026-11-10",
+      "changes": "krodha → preserve (kept in Sanskrit like kāma; sense id 'system'); 'anger', 'angry', 'wrath', 'rage' forbidden; the match no longer includes kopa. The 2026-11-08 entry 'krodha row added (anger)', made by the lead, was wrong: it contradicted the owner's decision."
     }
   ]
 }

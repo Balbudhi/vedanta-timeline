@@ -4,7 +4,9 @@
 rules for that stage verbatim, and every review judges by them. It is distilled from the owner's
 requirements, Sri Aurobindo's writings on language and translation, the [standard](SANSKRIT_TRANSLATION_STANDARD.md)
 and [ENGLISH_CRAFT](gita_briefs/ENGLISH_CRAFT.md). Those two documents hold the reasons and the evidence;
-this one holds the rules. Where they differ, this rulebook governs once approved. The whole draft awaits the owner's confirmation.*
+this one holds the rules. Where they differ, this rulebook governs once approved. The whole draft awaits the owner's confirmation.
+Amended 2026-11-11 to the owner's decisions of 2026-11-10 and 2026-11-11 and to the pipeline's design v2
+([GITA_PIPELINE_SPEC](GITA_PIPELINE_SPEC.md)): U1, R1.3, R2, R6, R10, R11, the new R12, W1–W4 and J3.*
 
 ## 0. Position: the intentional use of words
 
@@ -122,8 +124,9 @@ word means and how it means it.
    names, its senses in the lexicon, its usage, and how each tradition reads it. A definition is one
    witness, not the understanding. The understanding is written once, as the word's study (U10), and
    travels with the word.
-2. **Carry in the line every meaning that is live in the place.** A name says what it names by: "the sons
-   of the Pale One", "the hare-bearing moon". An epithet says what it calls the hearer (R11). A root the
+2. **Carry in the line every meaning that is live in the place.** A name or epithet is never collapsed: it is
+   kept, formed, or rendered by what it says where that carries the whole ("the sons of the Pale One", "the
+   hare-bearing moon"; R11). A root the
    text repeats is repeated in English. A level of meaning the text holds at once is held by a word that
    holds it, not by an explanation (R7).
 3. **Translate most words; never collapse one.**
@@ -151,8 +154,8 @@ because they come from verses under test.*
   4. usage;
   5. the commentaries.
 
-  Each stage is committed before the next is read (see W). A later stage may change an earlier answer only
-  with a reason drawn from the source it shows.
+  Each layer is answered before the next is used, and the commentaries are read only after the line exists
+  (see W1). A later stage may change an earlier answer only with a reason drawn from the source it shows.
 - **U2. Grammar.**
   - Undo the sandhi and identify each word's form.
   - Give its derivation: root and affixes, with the sūtras that introduce them and the sūtras that state
@@ -209,7 +212,9 @@ because they come from verses under test.*
    ("If it is in the big dictionary, that is sufficient"; "a slight inexactness is better than a laborious
    pedantry.")
 3. A short, very good phrase: two or three real words; adjective + "of" + noun; the absolute construction;
-   the Saxon genitive. A clause is a gloss, not a rendering.
+   the Saxon genitive. A phrase adds no noun or other content word the Sanskrit lacks «("in my true nature"
+   for tattvataḥ adds "my" and "nature")»; an adverb or a construction that carries the word's own form comes
+   first. A clause that explains the word is a gloss, not a rendering.
 4. A formation of real English words: privative (un-, -less), abstract (-ness, -ings), agent (-er),
    possessive (N-bearing, N-marked, N-rich), or a transparent compound. It must be properly formed on a
    productive pattern, not ugly, intelligible in the line on first hearing, one thing and not two, and add
@@ -219,13 +224,12 @@ because they come from verses under test.*
 - **R2. Translate, form, or bring the Sanskrit into English.**
   - **Translate.** Most words are translated, when an English word or a short, very good phrase carries
     every active sense.
-  - **Form.** When none does, form an English word that does (R1.4). A name that is also a live meaning
-    «(śaśin, vibhāvasu, āditya)» is rendered by a formation that holds both «("hare-bearing moon")», or else
-    kept. A name whose derivation is all it says is translated by that derivation «(pārtha, "son of Pṛthā")».
+  - **Form.** When none does, form an English word that does (R1.4). Names and epithets are never collapsed:
+    each is kept, formed, or rendered by its meaning only where that rendering carries the whole (R11).
   - **Bring the Sanskrit into English.** Do this when the concept does not exist in English, or when the
     nearest English word carries other ideas with it ("soul" for ātman brings a theology, "duty" for dharma
     drops most of dharma). The text's own system terms are the usual case (manas, buddhi, prakṛti, guṇa,
-    yoga, dharma, kāma).
+    yoga, dharma, kāma, krodha).
   - **Never leave a word in Sanskrit only because it is hard.** That is a fault, as is collapsing it.
 
 - **R3. Never collapse.** Never render a richer word by a plainer one. Two Sanskrit words may share an English
@@ -234,9 +238,11 @@ because they come from verses under test.*
   grammatical form. Change it only with a recorded reason: a different sense here.
 - **R5. Modern grammar.** Use "you", not "thou", and no -eth or -est verb endings. Archaic content words are
   allowed under R1.2; archaic grammar is not. The original is plain, concentrated speech.
-- **R6. What a reader hears.** Check each word's modern first sense. Reject a word whose current sense takes
-  over on first hearing ("take to heart" means grieve; "stay" means a visit), unless the line makes the
-  intended sense plain.
+- **R6. What a reader hears.** Check each word's senses in the dictionary, above all the first one listed for
+  the part of speech the line uses (code supplies it, R12). Reject a word whose current sense takes over on
+  first hearing «(the noun "stay" is first heard as a visit, not a prop)», unless the line makes the intended
+  sense plain. Where a word or phrase has more than one current sense, the line decides which is heard «("take
+  to heart" is first "take seriously", and also "grieve over")».
 - **R7. No etymology, gloss or exegesis in the line.**
   - Put no derivation the context does not activate «("Manu's human descendants" for manuṣya)».
   - Use no parentheses.
@@ -253,23 +259,37 @@ because they come from verses under test.*
   - person;
   - tense and mood (an optative is "should" or "may"; an imperative is a command);
   - voice (a passive stays passive);
-  - participles and absolutives as such;
+  - participles and absolutives: the English form that carries the Sanskrit relation (time, means, manner,
+    condition, sequence) in English's own constructions, never a calque «("one having known which")»;
   - comparatives with what they are compared to;
   - negation with its scope (under negation a universal is "any");
   - every particle.
 
   Supply a function word only where English needs it, and never a content word.
 
-- **R11. Names and epithets.** Every proper name and epithet is rendered by what it says, as part of the
-  line:
-  «- "Dhṛtarāṣṭra" is "he who holds the kingdom", or the name together with that meaning, where the line
-    allows;
-  - "the sons of Pāṇḍu" are "the sons of the Pale One";»
-  - a vocative carries its meaning «: "O son of Kuntī", "O mighty-armed", "O scorcher of foes"».
+- **R11. Names and epithets.** A name or epithet is never collapsed: not to the thing it names «("moon" for
+  śaśāṅka, "fire" for pāvaka)», and not to a bare derivation that loses the name. For each name, one of:
+  - keep the Sanskrit;
+  - form a word of real English that holds the name and its meaning together (R1.4);
+  - render it by its meaning, only where that rendering carries the whole of what the name says. For a name
+    whose derivation is all it says, the owner judged such a rendering acceptable (owner decision,
+    2026-11-10) «("the sons of the Pale One" for the sons of Pāṇḍu)».
 
-  The name itself is printed with its meaning where the reader needs it to follow the story. The choice
-  between the two forms is a library row per name, decided by the owner. The card gives the derivation, the
-  kośa entry and the readings.
+  A vocative epithet follows the same rule «("O son of Kuntī", "O mighty-armed")». The choice is a library row
+  per name; an owner row binds. The card gives the derivation, the kośa entry and the readings.
+
+- **R12. The English dictionary.** It is indispensable, and it is used as a translator uses one (spec §5):
+  - Before the line, state what you are looking for in each word: the senses, the English form the Sanskrit
+    requires (participle, gerundive, agent noun, passive, comparative …), the root image, the register, and the
+    words, formations and phrases you have in mind.
+  - Code answers by key with the exact entries: senses with their order and ids, register, etymology and PIE
+    root, the attested inflection, frequency, stress. For a Sanskrit root it gives the English family of the same
+    Indo-European root where one is attested. A cognate is a fact you may use when its current sense carries the
+    image (R6); it is never a reason by itself.
+  - Choose, and cite the dictionary sense you rely on. A formation or a kept Sanskrit word lists the English
+    candidates checked and the sense each lacks, each looked up.
+  - The dictionary is never searched by a description of the sense, and it supplies no lists of neighbouring
+    words. An empty result means "not found", not "no such word".
 
 ## 3. Writing the line (rules L)
 
@@ -291,28 +311,34 @@ because they come from verses under test.*
 
 ## 4. The workflow (rules W)
 
-**W1.** A passage (consecutive verses read together) goes through six stages in order. Each stage is a fresh call: it carries this rulebook's position, the stage's rules, what the model committed at the earlier stages (in digest form) and this stage's material. Code shows each stage's material only after the previous stage's answer is committed and saved, so a later source (above all the commentaries) cannot shape an earlier understanding. Each verse gets one line; a second line only for a construal fork the line cannot hold (U9).
+**W1.** A passage (consecutive verses read together) goes through the stages below in order. Stages 1–4 are
+answered in order, section by section, within one understanding call, each section citing only its own layer's
+evidence; this stands pending the pre-registered ablation (spec §8.2), which returns them to separate calls if
+they do better that way. Stage 5 is one writer thread. The commentaries come strictly after the line exists:
+nothing derived from a commentary reaches any earlier stage, the grammar included. Each answer is committed and
+saved before the next stage's material is built. Each verse gets one line; a second line only for a construal
+fork the line cannot hold (U9).
 
 | Stage | The model sees | The model commits |
 |---|---|---|
-| 1 Text | The passage; the chapter so far (Sanskrit and our English); the library rows for its words; the checked analysis of each word, with any grammatical forks | Construal; each word's form and decode, accepted or challenged |
-| 2 Morphemes | For each root, its Dhātupāṭha entry and Dhātuvṛtti lines; for each affix and case, the meaning sūtra with the Kāśikā | Each word's meaning, built from its parts |
-| 3 Lexical texts | Each new word's record from the kośas, Nirukta/Nighaṇṭu, SKD/VCP, with the traditional derivations | The senses admitted, the senses active here, and whether English can carry them all |
-| 4 Usage | Usage sheets for the words that need them: Gītā places, Mahābhārata counts and contrasting contexts, parallels | The senses, settled |
-| 5 English | For each new sense, dictionary options with the matching definition, the modern first sense, register and formations; the verse's root echoes | The rendering of each new word, with its reason; the lines of the passage |
-| 6 Commentaries | The verse's reading list (every reading each commentator advocates, lexical and doctrinal separated) and the cleaned passages | Each reading marked held, added (with its basis) or doctrinal (with its reason); nothing else may change |
+| 1–4 Understand (one call) | The passage; the settled grammar, one line per word, with the residual forks; for each root and affix the Dhātupāṭha entry, the Dhātuvṛtti lines and the meaning sūtra with the Kāśikā; each word's record from the kośas, Nirukta/Nighaṇṭu and SKD/VCP with the traditional derivations; usage sheets for the words that need them; the verse's metre, word order and sound repeats. No English and no commentary | In order: construal and fork choices with their warrant; each word's meaning from its parts; the senses the texts admit; the senses active here, settled by usage; each citing its source |
+| 5 English | The understanding; the settled grammar; the verse's form facts; owner rows and library precedents; then the dictionary entries for the words it named (R12) | First, what it seeks in each word; then the lines, with a decision per word citing the dictionary sense relied on; then its answer to each code finding |
+| 6 Commentaries | The lines and the understanding; per word, the commentary material code selects (construals, vigrahas, disputes, short synonyms) | Each reading marked held, valid but not held, or doctrinal (with its reason); no English |
 
-- **W2.** After stage 6, code compares the lines with stage 5. Any change that is not a recorded addition
-  is a fault.
+- **W2.** A valid reading not held goes back to the writer, who adds it to the line or to a second line. Code
+  checks that every change after stage 6 is tied to a reading it adds.
 - **W3. Code checks every line:**
   - every word placed;
   - library rows followed or deviations reasoned;
   - kept words printed in their own IAST;
-  - English words attested, or formations built from attested parts;
+  - English words looked up, every cited dictionary sense existing, and formations built from attested parts;
+  - every formation or kept word listing the candidates checked (R12);
   - verb forms carried.
 - **W4.** A fresh reviewer, who has not seen the writer's reasons, judges the passage by J. The writer
-  answers in one revision, and code re-checks the changed lines. After two cycles, whatever is still open
-  goes to the owner.
+  answers each finding once, accepting or rejecting it with a reason, and code re-checks the changed lines.
+  An edit that removes something recorded on purpose (a root image, an echo, a cited sense, a reading) must
+  name it. Findings still open are reported with both sides and block promotion to the book library; no
+  stage waits on the owner.
 - **W5.** New decisions enter the library with their place and reason. The owner's changes to a row are
   re-rendered everywhere by code, and the changed lines are reviewed.
 - **W6.** After the chapter is done, the published translations are read last, privately. The check looks for
@@ -329,8 +355,8 @@ because they come from verses under test.*
 
 - **J1.** Each finding names the word, the rule, what is wrong, and a concrete edit.
 - **J2.** Each verse is also scored, from 1 to 5, for fidelity (U, R10) and for English (R, L).
-- **J3.** A line is accepted with no S1 and no S2 left open, or with each remaining one sent to the owner with
-  both sides.
+- **J3.** A line is accepted with no S1 and no S2 left open; each one still open is reported with both sides
+  (W4).
 - **J4.** In an experiment, versions are compared blind, by two independent judges.
 
 ## 6. The word's study and its card: pop-ups and write-ups (rules C)

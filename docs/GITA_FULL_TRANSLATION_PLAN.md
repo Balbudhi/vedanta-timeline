@@ -12,7 +12,8 @@ This document links to those and does not restate them. Superseded designs and b
 
 *Rewritten 2026-11-10 after the owner rejected the third pipeline design (see §7). The pipeline being
 built is specified in [`GITA_PIPELINE_SPEC.md`](GITA_PIPELINE_SPEC.md). §6 describes the code that
-exists today.*
+exists today. Amended 2026-11-11 to the pipeline's design v2 and the owner's decisions (§3, §4.2, §6.1, §8, §8.5
+status, §9).*
 
 ## 1. Goal
 
@@ -68,24 +69,26 @@ These are the owner's goals as stated, with their entries in the private require
 
 The engineering specification is [`GITA_PIPELINE_SPEC.md`](GITA_PIPELINE_SPEC.md). It gives the
 division of labour between code and model, the data types, and every step's input, output,
-procedure, invariants, failure handling, the reason it sits where it does, and its status, with
-Bhagavad-Gītā 7.1–7.2 as the running example. In short, per passage of consecutive verses:
+procedure, invariants, failure handling, checks and tests (design v2, 2026-11-11). In short, per passage of
+consecutive verses:
 
 | # | Step | Who |
 |---|---|---|
-| 0 | Prepare: text, analyses, derivations, Sanskrit evidence, commentaries, English index (built) | code |
-| 1 | Narrow: remove the analyses the grammar rules out; only real questions remain | code |
-| 2 | Read: construal, forks, and every active sense of each word not in the library | model |
-| 3 | Find English: dictionary options for each new sense; check the model's own words | code |
-| 4 | Write: the passage as prose; decisions for new words; library rows followed | model |
-| 5 | Check: exact checks only | code |
-| 6 | Review and revise | model (2 calls) |
-| 7 | Library update; conflicts between passages; one reading of the chapter for continuity | code + model |
-| 8 | Published translations: losses, missed construals, better words; our choices defended | model |
-| 9 | Owner sheet and publish | code |
+| 0 | Prepare: grammar settled by rule (residual forks only), morphemes, Sanskrit lexical texts, usage, the verse's metre, word order and sound repeats; nothing from the commentaries | code |
+| 1 | Understand: construal, forks, every active sense with its source, in the owner's order (one call, pending the pre-registered ablation) | model |
+| 2 | Write, turn A: what the writer is looking for in each word (senses, the English form the Sanskrit requires, root image, register, the words it has in mind) | model |
+| 3 | Dictionary: the words, formations and phrases the writer named, looked up by key, with the English family of the Sanskrit root; never a search by sense description | code |
+| 4 | Write, turns B–C: the lines; each decision cites the dictionary sense it relies on, and a formation or kept word lists the candidates checked; corrections to code's findings | model |
+| 5 | Check: exact checks only, owner rows included | code |
+| 6 | Witnesses: the commentaries; a valid reading the line does not hold goes back to the writer | model |
+| 7 | Review and revise | model (2 calls) + code |
+| 8 | Library update; at chapter end, one consistency pass | code + model |
+| 9 | Published translations, privately: losses, missed construals, better words; our choices defended | model |
+| 10 | Owner sheet and publish | code |
 
-**Where the commentaries enter:** step 2, after the grammar and the texts, as witnesses. **Where the
-published translations enter:** step 8 only, after our line exists.
+**Where the commentaries enter:** step 6, after our line exists, as witnesses; nothing derived from them
+reaches an earlier step, the grammar included. **Where the published translations enter:** step 9 only,
+after the chapter's lines exist.
 
 ## 4. The library
 
@@ -120,8 +123,13 @@ For each (lemma, sense) not yet decided:
    use the formation.
 4. Otherwise, keep the Sanskrit. The card gives every sense.
 
-Names and epithets follow the same test.
-- A name whose derivation is all it says can be carried by English: *pārtha*, "son of Pṛthā".
+A formation or a kept word records the English candidates checked, each looked up in the dictionary, and the
+sense each lacks (rulebook R12).
+
+Names and epithets follow the same test, and none is collapsed (rulebook R11).
+- A name is kept, formed, or rendered by its meaning only where that rendering carries the whole. For a name
+  whose derivation is all it says, such a rendering can (owner decision, 2026-11-10): *pārtha*, "son of
+  Pṛthā".
 - A name that is both a thing's conventional name and a live meaning cannot (yogarūḍha): *āditya* (the
   sun; Aditi's son), *śaśāṅka* (the moon; the hare-marked), *pāvaka* (fire; the purifier),
   *vaiśvānara*, *soma*. Either alone collapses the word. Such a name is kept, or a formation holds both.
@@ -150,14 +158,14 @@ prakriya `docs/research/INTERPRETER_VS_KIT_20261108.md` §3; the lookups are pra
 |---|---|---|
 | Packets: text, analyses, derivations, concordance, commentaries | `scripts/gita/build_all_packets.py`, `build_commentary_packets.py`, `gitapipe/` | Step 0, as is |
 | Grammar engine | prakriya `scripts/gita_kit/grammar.py` (Vidyut 0.4.0): 99.48% of 9,121 padas analysed, 99.16% derived back | Step 0, as is |
-| Sanskrit evidence | `sanskrit_card.py`, `evidence.py`, `affix_meanings.json`, `mbh_usage.py` | Step 2, in a compact form for new lemmas |
-| English dictionaries and search | `english_bench.py`, `english.py`, `english_roots.py`, `english_select.py` | Step 3: search by the model's sense description, and verification of its own words |
-| Formations | `formations.py` | Step 3 |
-| Line facts | `line_score.py` | Step 5, as information |
+| Sanskrit evidence | `sanskrit_card.py`, `evidence.py`, `affix_meanings.json`, `mbh_usage.py` | Step 0, through `scripts/gita/sources/` (spec §3) |
+| English dictionaries and search | `english_bench.py`, `english.py`, `english_roots.py`, `english_select.py` | Replaced at step 3 by `sources/english_facts.py`, lookup by key (spec §5); the old modules are deleted after their consumers migrate |
+| Formations | `formations.py` | Replaced by `formation_record` (spec §5) |
+| Line facts | `line_score.py` | Replaced by the line checks (spec §5) |
 | Model runner | `runner.py` (Codex; Claude) | All model steps |
-| Published-translation check | `blindcheck.py` | Step 8, reworked |
-| Publication | `publish.py` → `scripts/build_gita_chapter_reader.py` | Step 9 |
-| Orchestration | `drive.py construe`, `pipeline.py` | Replaced by steps 1–7 |
+| Published-translation check | `blindcheck.py` | Step 9, reworked |
+| Publication | `publish.py` → `scripts/build_gita_chapter_reader.py` | Step 10, through `publish_session.py` (spec §9) |
+| Orchestration | `drive.py construe`, `pipeline.py`, the six-stage `session.py` | Replaced by `run.py` (spec §7) |
 
 ### 6.2 What the third design did (ch15-v10, 20 verses)
 
@@ -240,12 +248,13 @@ What is dropped:
 - Smart models translate and write. Code does everything exact. Tokens and time are minimised.
 - Published translations: after our line, as a check (M8). The register is
   `docs/gita_briefs/REQUIREMENTS_REGISTER.md` (private).
+- *krodha* is kept in Sanskrit, like *kāma* (owner decision 2026-08-01, reaffirmed 2026-11-10; recorded
+  2026-11-11 as the `term_policy.json` row `krodha.system`).
 
 ### 8.2 Open (owner)
 
 | Decision | Note |
 |---|---|
-| krodha: keep (like kāma) or translate | Standard §8.4 has "anger"; owner 2026-11-10 named kāma and krodha among words that should not be collapsed |
 | The yogarūḍha names in chapter 15: āditya, śaśāṅka, pāvaka, vaiśvānara, soma | Kept, or a formation each (§4.2) |
 | Review of the 54 seed rows (puruṣa, ātman, īśvara …) | They bind provisionally |
 | Recitation source (A, B, C, or a commissioned reciter) | Chapter 12 uses B, provisional |
@@ -295,6 +304,9 @@ Task list (design files are private, in `internal/gita_pipeline/design/`):
 7. A run on 7.1–7.12 that passes checks 1–7, rerun after each fix until it passes.
 8. A report to the owner of what was measured.
 
+Status (2026-11-11): design v2 exists (`DESIGN.md`, after the first critique round), and `GITA_PIPELINE_SPEC.md`,
+the rulebook, the standard, ENGLISH_CRAFT and `term_policy.json` are amended to it.
+
 ## 9. Roadmap
 
 The owner confirmed the goals and the method on 2026-11-10. The work runs in waves; a wave starts when the
@@ -302,11 +314,10 @@ one before it has passed its tests.
 
 | Wave | Work | Done when |
 |---|---|---|
-| 1 (running) | The source layer, built in parallel: grammar (B1), commentaries (B2), lexical texts and roots (B3), usage (B4), English options (B5), each a module in `scripts/gita/sources/` with its records for the whole Gītā | Each meets the test in the spec's §5 |
-| 1 (running) | The staged session (B7) | Runs a passage through the six stages and keeps every commitment |
-| 2 | Reading lists per verse (B6); the word study for every Gītā lemma and name (rulebook U10), with name-meanings and grounded inner readings attributed to their sources | Every lemma of chapter 7 and chapter 1 has a study |
+| 1 (running) | The pipeline of design v2: the source layer in `scripts/gita/sources/` (grammar, morphemes and lexical texts, usage, commentaries, English facts by key), the shared contracts, and `run.py` (spec §2–§7) | Each passes its tests (spec §8.1) |
+| 2 | The commentary material per word for the witness step (spec §6.1); the word study for every Gītā lemma and name (rulebook U10), with name-meanings and grounded inner readings attributed to their sources | Every lemma of chapter 7 and chapter 1 has a study |
 | 2 | The glossary: every entry concerning a Gītā term rewritten to rulebook §6, and the missing entries written | Gītā terms all covered; each statement sourced |
-| 3 | Experiment: the staged session against the text-only run, on 7.1–7.12 and then 1.1–1.20 (where the names matter most), with blind judges and the commentary-influence measure | The owner reads the lines |
+| 3 | The ablation and the milestone: the pipeline against the text-only run on 7.1–7.12 and a held-out passage, 1.1–1.12 (where the names matter most), with blind judges (spec §8.2–§8.3) | The owner reads the lines |
 | 4 | Chapter 7, then the book, chapters in order | The owner's reading, chapter by chapter |
 | 5 | Publication and audio | Every chapter live, recitation verified |
 
