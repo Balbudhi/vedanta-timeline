@@ -1,29 +1,46 @@
 #!/usr/bin/env python3
-"""The staged session (docs/GITA_RULEBOOK.md W1; docs/GITA_PIPELINE_SPEC.md §4): one passage, one model
-conversation, six stages. Code shows each stage's material only after the model has committed the previous
-stage's answer, so later sources (above all the commentaries) cannot bias earlier understanding.
-
-    python3 session.py RUN 7.1 7.2 [--dry]      run (or, with --dry, only assemble and save) every stage's prompt
+"""The passage loop (DESIGN v2 §1, §3-§6; CRITIQUE_2_intent N2, N3, N5, N6): code prepares the Sanskrit, the model
+understands it (M1), the writer declares what it is looking for (M2-A), code answers from the English dictionary,
+the writer writes the line (M2-B), code checks it (M2-C only on hard errors), the witnesses are read (M4), missing
+valid readings go back to the writer (M2-D), a fresh reviewer judges (M5), the writer decides each finding, code
+applies the accepted edits atomically, and the final aligned rendering enters the run's library.
 
 Specification
 -------------
-run_passage(loci, run, provider, call=codex_call) -> dict
-  Input: consecutive loci (one passage), a run name, a RecordProvider (the source layer), a call function.
-  For stage k = 1..6: prompt_k = rules_k (verbatim from the rulebook; stage 1 also gets §0) + material_k
-  (from the provider and the earlier commitments) + the stage's JSON contract. The answer is parsed,
-  validated against the contract and saved before stage k+1 is built. Stage 1 starts a conversation;
-  stages 2-6 resume it.
-  Output: {"loci", "stages": [{"stage", "prompt_chars", "answer", "errors", "usage", "seconds"}],
-           "commentary_changes": [...]} saved to internal/gita_pipeline/run/RUN/session/<first>-<last>/.
-  Invariants: no stage's prompt contains material of a later stage (commentary text appears only in stage 6);
-  every commitment is on disk before the next prompt is built; stage-6 lines may differ from stage-5 lines
-  only where a reading was marked "added" (W2) - other changes are reported as faults.
-  Failure: an unparsable or invalid answer gets one correction turn in the same conversation; if it is still
-  invalid the passage stops at that stage with the errors recorded (no silent continuation).
+run_passage(loci, run, provider, model, *, runs_dir=RUNS, dry=False, retry=False, policy=None) -> Passage
+  Input: consecutive loci; a run name; a provider (see Provider below); a model with
+  call(prompt, thread, meta) -> state.Reply (CodexModel, FileModel, or a test's fake).
+  Calls, in order (each a checkpoint, state.run_call):
+    M1   fresh thread        the four Sanskrit layers; no English, no keep/translate policy, no commentary
+    M1U  M1's thread         only if M1 asked for usage sheets (one follow-up); returns the full M1 answer
+    M2A  fresh writer thread what the writer is looking for, per content word without a fixed precedent
+    M2B  writer thread       code's dictionary answers -> the lines and decisions
+    M2C  writer thread       only on hard errors; at most MAX_FIX rounds; facts shown with them
+    M4   fresh thread        the witnesses (commentary material), readings only, no English
+    M2D  writer thread       only if valid readings are missing from the lines
+    M5R  fresh thread        the review (no commentary text); line-level facts are given to it (N3)
+    M5V  writer thread       one decision per finding, after code looked up the replacement words
+  Then code applies the accepted edits (checks.apply_edits) and re-checks, and writes the run library rows.
+  Order guarantee: no prompt before M4 (M1, M1U, M2A, M2B, M2C, correction turns included) contains any
+  witness material; witness ids/text never reach the writer or the reviewer.
+  Output: a Passage with .record (saved as run/RUN/passages/<pid>/record.json); status is one of
+  committed | blocked | pending (an exported prompt awaits its answer) | dry.
+  Dry: prepares, applies the budget, writes the M1 prompt; no call, no library write.
+  Budgets: M1 material <= M1_BUDGET chars per verse (cut rules on lexical/usage only, each recorded; still over
+  -> blocked with the overrun per layer); the dictionary answer block <= DICT_BUDGET chars per verse.
+
+Provider (the source layer seen by the session; sources/ modules slot in behind it):
+  prepare(loci) -> {"verses": [prepared verse, checks.py], "layers": {grammar|morphemes|lexical|usage: [record]}}
+      every layer record has "locus"; evidence ids are each record's "id" and any {"id"} in an "evidence" list.
+  more_usage(refs) -> [usage record];  witnesses(loci, prepared) -> {"items": [{id, ref | null, kind, ...}]}
+  dictionary_record(word, pos=None, form=None), root_family(sanskrit_root, pos=None, form=None),
+  formation_record(form, parts), phrase_record(text) -> dict with "status"   (sources/english_facts.py)
+  optional: answer_lookups(requests, max_chars) -> str; cut_rules; row_roots() -> {term: [root_id]};
+  chapter_loci(n) -> [locus].
 """
 from __future__ import annotations
 
-import argparse
+import copy
 import json
 import os
 import re
@@ -34,51 +51,44 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+import checks as C  # noqa: E402
+import contracts as K  # noqa: E402
+import library as L  # noqa: E402
+import state as S  # noqa: E402
+
 ROOT = HERE.parents[2]
 RULEBOOK = ROOT / "docs/GITA_RULEBOOK.md"
 RUNS = ROOT / "internal/gita_pipeline/run"
+TERM_POLICY = ROOT / "data/glossary/term_policy.json"
+BOOK_LIBRARY = ROOT / "internal/gita_pipeline/library/book.json"
 MODEL = os.environ.get("GITA_MODEL", "gpt-6-astra")
 EFFORT = os.environ.get("GITA_EFFORT", "high")
 CODEX_HOME = os.environ.get("GITA_CODEX_HOME", str(Path.home() / ".codex-gita"))
 
-# rulebook rules per stage (rule ids are the bold prefixes in the rulebook)
-STAGE_RULES = {
-    1: ["U1", "U2", "U9", "R11"],
-    2: ["U3"],
-    3: ["U4", "U6", "U7", "U10"],
-    4: ["U5"],
-    5: ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10", "R11",
-        "L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "L10"],
-    6: ["U8", "U9"],
-}
-STAGE_NAMES = {1: "text and grammar", 2: "morpheme meanings", 3: "lexical texts", 4: "usage",
-               5: "English and the line", 6: "commentaries as witnesses"}
+M1_BUDGET = 35_000          # chars of M1 material per verse (coordinator, 2026-11-11)
+DICT_BUDGET = 12_000        # chars of dictionary answers per verse
+MAX_FIX = 2                 # M2-C rounds on hard errors
+RULES = {"M1": ["U1", "U2", "U3", "U4", "U5", "U6", "U7", "U9"],
+         "M2": ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10", "R11",
+                "L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "L10"],
+         "M4": ["U8", "U9"],
+         "M5": ["J1", "J2", "J3"]}
 
-CONTRACTS = {
-    1: ('{"verses":[{"locus":"","construal":"<who does what to whom, in plain words>",'
-        '"words":[{"i":0,"form":"","accept":true,"challenge":null,"role":"<relation to its head>"}],'
-        '"forks":[{"words":[0],"readings":["",""],"warrant":""}]}]}', ["verses"]),
-    2: ('{"words":[{"locus":"","i":0,"from_parts":"<what the word says, built from root and affixes>",'
-        '"image":null}]}', ["words"]),
-    3: ('{"words":[{"locus":"","i":0,"admitted":[{"sense":"","source":""}],"active":[{"sense":"","source":""}],'
-        '"english_can_carry_all":true,"study":"<what the word is, in plain words>","needs_usage":false}]}',
-        ["words"]),
-    4: ('{"words":[{"locus":"","i":0,"settled":[""],"usage_basis":""}]}', ["words"]),
-    5: ('{"verses":[{"locus":"","line":"<one line>","slotted":"<{0:english} {1:english} ...>",'
-        '"second":null,'
-        '"decisions":[{"lemma":"","rendering":"","kind":"translate|formation|keep","carries":[""],'
-        '"loses":[""],"why":""}]}]}  (second, only for a construal fork the line cannot hold: '
-        '{"line":"","slotted":"","fork":"<which fork>"})', ["verses"]),
-    6: ('{"verses":[{"locus":"","readings":[{"unit":"","reading":"","who":[""],'
-        '"status":"held|added|doctrinal","basis":"","how":"in the line|second line|-"}],"line":"<one line>",'
-        '"slotted":"","second":null}]}', ["verses"]),
-}
+# commentator names and commentary markers: never in a prompt before M4 (tests use it)
+WITNESS = re.compile(r"(?i)(?<![^\W\d_])(?:commentat|gita/gita|śaṅkara|rāmānuja|madhva|madhusūdan|madhusudan|"
+                     r"śrīdhara|sridhara|abhinav|jayat[iī]rth|deśika|desika|vallabh|nīlakaṇṭh|neelkanth|dhanpati|"
+                     r"dhanapati|ānandagiri|anandgiri|puruṣottam|purushottam|viśvanāth|baladev|bhāskara)")
+# names anchored at a word start: 'aupadesika' (the Dhātupāṭha's upadeśa form) and 'kṣetrajñabhāskaram' (a
+# Mahābhārata usage line) are not witnesses (measured on the real 7.1-7.3 M1 prompts, 2026-11-11)
 
 
-# ------------------------------------------------------------------ rulebook
+# ------------------------------------------------------------------ rulebook (kept names: study.py uses them)
 def rulebook_rules(ids: list[str], text: str | None = None) -> str:
-    """The rulebook's rules with these ids, verbatim, in rulebook order. A rule is the bullet that starts
-    `**ID.` (optionally as a bullet) and runs to the next rule bullet or heading. Raises KeyError for an id the rulebook lacks."""
+    """The rulebook's rules with these ids, verbatim, in rulebook order, examples stripped. KeyError for an id the
+    rulebook lacks."""
     text = text if text is not None else RULEBOOK.read_text(encoding="utf-8")
     rules = {}
     for m in re.finditer(r"^(?:- )?\*\*([URLCWJ]\d+)\.(.*?)(?=^(?:- )?\*\*[URLCWJ]\d+\.|^#{1,3} |\Z)", text, re.S | re.M):
@@ -95,13 +105,8 @@ def strip_examples(text: str) -> str:
     return re.sub(r"[ \t]*«[^»]*»", "", text, flags=re.S)
 
 
-WORD_READING = re.compile(r"Aditi|ādity|Abhinav")   # a reading of a particular word: stage 6, not the position
-
-
 def rulebook_position(text: str | None = None, witnesses: bool = True) -> str:
-    """Rulebook §0.0, the position as the model receives it: the quoted block only, with no examples, so no
-    verse under test is answered and no commentator is named. The same text at every stage (`witnesses` is
-    kept for callers; §0.0 holds no witness either way)."""
+    """Rulebook §0.0 as the model receives it: the quoted block only, with no examples."""
     text = text if text is not None else RULEBOOK.read_text(encoding="utf-8")
     a = text.index("### 0.0")
     b = text.index("### 0.1", a)
@@ -110,171 +115,7 @@ def rulebook_position(text: str | None = None, witnesses: bool = True) -> str:
     return "POSITION (the rulebook's §0.0):\n" + strip_examples(body)
 
 
-# ------------------------------------------------------------------ records
-class RecordProvider:
-    """The source layer seen by the session (scripts/gita/sources/*). Each method returns JSON-serialisable
-    records for one stage; none of stages 1-5 may return commentary text."""
-
-    def __init__(self):
-        self.g, self.lx, self.us, self.cm = (load_source(n) for n in ("grammar", "lexical", "usage", "commentary"))
-        self.library = Library()
-
-    def stage1(self, loci):
-        verses = [self.g.verse_grammar(l) for l in loci]
-        lemmas = {st for v in verses for w in v["words"] for st, _ in readings(w)}
-        return {"verses": [stage1_view(v) for v in verses], "library": self.library.rows(lemmas),
-                "chapter_so_far": chapter_context(loci)}
-
-    def stage2(self, loci, s1):
-        out, seen = [], set()
-        for l in loci:
-            for w in self.g.verse_grammar(l)["words"]:
-                for _, root in readings(w):
-                    if root and root.get("dp") and (root["dp"], tuple(root.get("upasargas") or ())) not in seen:
-                        seen.add((root["dp"], tuple(root.get("upasargas") or ())))
-                        out.append({"locus": l, "i": w["i"], "root": self.lx.root_record(root["dp"], root.get("upasargas") or ()),
-                                    "affixes": (w.get("decode") or {}).get("affix_meanings")})
-        return {"words": out}
-
-    def stage3(self, loci, s1):
-        """The lexical record of every content word and compound member, in the shape stage3_record gives.
-        Pronouns and particles (closed classes) are named, not looked up: their dictionary entries are long
-        lists of every use the particle has anywhere, which the writer already knows and which bury the words
-        that matter. A word with an owner row is still looked up: the row fixes its English, not its meaning."""
-        out, closed, seen = [], [], set()
-        for l in loci:
-            for w in self.g.verse_grammar(l)["words"]:
-                kept = []
-                for st, _ in readings(w):
-                    # a fork option that is the same stem cut short (āsaktamana beside āsaktamanas) is not a word
-                    if not st or st in seen or any(k.startswith(st) and len(k) - len(st) <= 2 for k in kept):
-                        continue
-                    kept.append(st)
-                    seen.add(st)
-                    if st in CLOSED_CLASS:
-                        closed.append({"locus": l, "i": w["i"], "lemma": st})
-                        continue
-                    mem = compound_members(self.lx, w, st)
-                    rec = stage3_record(self.lx.lexical_record(st, members=mem or None))
-                    if rec.get("no_entry") and st.endswith("tas") and len(st) > 5:   # -tas adverb (5.4.44): its base
-                        base = stage3_record(self.lx.lexical_record(st[:-3]))
-                        if not base.get("no_entry"):
-                            rec = {"lemma": st, "formed_with_tas_from": base}
-                    out.append({"locus": l, "i": w["i"], "lemma": st, "members": mem, "record": rec})
-        return {"words": out, "closed_class_not_looked_up": closed}
-
-    def stage4(self, loci, s3):
-        """The compact Mahābhārata usage sheet (usage.session_sheet) of every word stage 3 asked usage for, with
-        its compound members; one copy of each sheet (`key`). Verbs, participles and particles have no sheet:
-        their tokens collide with other forms, and their meaning is the root's (stage 2)."""
-        want = {(x["locus"], x["i"]) for x in (s3 or {}).get("words", []) if x.get("needs_usage")}
-        out, keys = [], set()
-        for l in loci:
-            for w in self.g.verse_grammar(l)["words"]:
-                if (l, w["i"]) not in want:
-                    continue
-                for st, _ in readings(w):
-                    if not st or st in CLOSED_CLASS:
-                        continue
-                    sh = self.us.session_sheet(st, compound_members(self.lx, w, st) or None)
-                    k = sh.get("key") or sh.get("same_as")
-                    if k and k in keys:
-                        sh = {"lemma": st, "same_sheet_as": k}
-                    elif k:
-                        keys.add(k)
-                    out.append({"locus": l, "i": w["i"], "lemma": st, "sheet": sh})
-        return {"words": out, "parallels": {l: self.us.gita_parallels(l) for l in loci}}
-
-    def stage5(self, loci, s3):
-        """What the writer needs beyond its own commitments: the verse text; the decisions that bind it (owner
-        rows, seeds and the library's precedents) for every word and every compound member; and the words of
-        each verse built on the same root (an echo the line should carry where English allows, R6). The
-        English is the writer's own choice: no candidate list is sent."""
-        words, lemmas, echoes = [], set(), {}
-        for l in loci:
-            by_root = {}
-            for w in self.g.verse_grammar(l)["words"]:
-                for st, root in readings(w):
-                    if st:
-                        lemmas.add(st)
-                        lemmas.update(compound_members(self.lx, w, st))
-                    r = plain_root(root) if root else None
-                    if r:
-                        by_root.setdefault(r, []).append({"i": w["i"], "form": w.get("pada") or w.get("form")})
-            echoes[l] = [{"root": r, "words": ws} for r, ws in by_root.items()
-                         if len({x["i"] for x in ws}) > 1]
-        return {"verses": {l: verse_text(l) for l in loci}, "binding_decisions": self.library.rows(lemmas),
-                "root_echoes": echoes}
-
-    def stage6(self, loci):
-        return {"witnesses": {l: self.cm.verse_witnesses(l) for l in loci}}
-
-
-WITNESS = re.compile(r"(?i)commentat|gita/gita|gloss|śaṅkara|rāmānuja|madhva|madhusūdan|madhusudan|śrīdhara|sridhara|"
-                     r"abhinav|jayat[iī]rth|deśika|desika|vallabh|nīlakaṇṭh|neelkanth|dhanpati|dhanapati|ānandagiri|anandgiri|"
-                     r"puruṣottam|purushottam|viśvanāth|baladev|bhāskara")
-
-
-def _analysis_view(a: dict | None) -> dict | None:
-    if not isinstance(a, dict):
-        return None
-    r = a.get("root") if isinstance(a.get("root"), dict) else None
-    keep = {k: a.get(k) for k in ("kind", "stem", "vibhakti", "vacana", "linga", "linga_options", "case_options",
-                                  "lakara", "purusha", "voice", "prayoga", "krt", "taddhita", "members", "avyaya")
-            if a.get(k) not in (None, [], False)}
-    if keep.get("case_options"):        # the same form in other cases the verse does not rule out: the model decides
-        keep["case_note"] = "the form is also these cases; the main case is the grammar's first choice, not settled"
-    if r:
-        keep["root"] = {k: r.get(k) for k in ("dhatu", "gana_name", "dp", "artha", "upasargas", "sanadi") if r.get(k)}
-    return keep
-
-
-def stage1_view(v: dict) -> dict:
-    """The grammar record as stage 1 shows it: the split, each word's checked analysis or its fork options with
-    grammatical warrants, and the decode as (sūtra, text) pairs with the affix-meaning sūtras. No commentator
-    and no gloss appears (rulebook U1, W1): warrants that rest on the commentaries are left out here and come
-    back at stage 6 as readings."""
-    words = []
-    for w in v["words"]:
-        d = w.get("decode") or {}
-        item = {"i": w["i"], "form": w.get("form"), "pada": w.get("pada"), "status": w.get("status")}
-        if w.get("members"):
-            item["members"] = w["members"]
-        if w.get("analysis"):
-            item["analysis"] = _analysis_view(w["analysis"])
-        forks = []
-        for o in w.get("forks") or []:
-            if not isinstance(o, dict):
-                continue
-            warrant = o.get("warrant") or ""
-            forks.append({"reading": o.get("reading"), "analysis": _analysis_view(o.get("analysis")),
-                          "warrant": "admitted by the grammar" if WITNESS.search(warrant) else warrant})
-        if forks:
-            item["options"] = forks
-        steps = [{"sutra": x.get("sutra"), "text": x.get("text"), "result": x.get("result")} for x in d.get("steps") or []]
-        if steps:
-            item["derivation"] = steps
-        means = [{k: x.get(k) for k in ("affix", "sutra", "text") if x.get(k)} for x in d.get("affix_meanings") or []]
-        if means:
-            item["affix_meanings"] = means
-        words.append(item)
-    return {"locus": v["locus"], "text": v.get("text"), "split": [w.get("pada") for w in v["words"]], "words": words}
-
-
-
-
-def plain_root(r: dict) -> str | None:
-    """The root in plain IAST (jñā, yuj), without the Dhātupāṭha's markers (yujam̐, yujim̐r, yatīm̐, śiṣḷ~): the
-    record's plain `root` when it has one, else the marked form with nasal and it-markers removed."""
-    if r.get("root") and not re.search(r"[~̐ँ]", r["root"]):
-        return r["root"]
-    x = re.sub(r"[~̐ँ]", "", r.get("dhatu") or r.get("root") or "")
-    x = re.sub(r"(imr|ir|īm|im|am|um|ḷ|ī)$", "", x)
-    return x or None
-
-
-# Closed classes, by the grammar's own lists: the sarvādi pronouns (Aṣṭādhyāyī 1.1.27 with the gaṇapāṭha) and
-# the cādi particles (1.4.57) that occur in the Gītā. Their meaning comes from the grammar, not a lexicon.
+# ------------------------------------------------------------------ source helpers (kept names)
 CLOSED_CLASS = frozenset("""
 asmad yuṣmad tad yad etad idam adas kim bhavat sarva viśva ubha ubhaya anya anyatara itara katara katama
 eka dvi tva sva para pūrva apara avara dakṣiṇa uttara adhara nema sama sima
@@ -286,60 +127,20 @@ UPASARGA = frozenset("pra parā apa sam anu ava nis nir dus dur vi ā ni adhi ap
                      "a an sa saha".split())
 
 
-def compound_members(lx, w: dict, stem: str) -> list[str]:
-    """The members of a compound word that carry meaning of their own: the grammar record's members, else the
-    lexical layer's split, without prefixes (sam-, vi-, sa-, a-) and pronoun forms (mat-, tvat-), which the
-    grammar already explains and whose dictionary records are noise."""
-    a = w.get("analysis") if isinstance(w.get("analysis"), dict) else {}
-    mem = list(a.get("members") or w.get("members") or [])
-    if not mem and a.get("kind") not in ("krdanta", "tinanta", "avyaya"):   # a kṛt form or particle is not a compound
-        mem = list(lx.split_compound(stem) or [])
-    pron = CLOSED_CLASS | {"mat", "mad", "tvat", "tvad", "asmat", "yuṣmat"}
-    return [m for m in mem if len(m) > 2 and m != stem and m not in UPASARGA and m not in pron]
-
-
-STAGE3_KEEP = ("lemma", "devanagari", "derivations", "senses", "naming", "members")
-
-
-def _entry_view(e):
-    """A dictionary entry without repeated text: a sense's `gloss` when its `text` already contains it, a sense's
-    locus when it is the entry's, and the entry's character count."""
-    if not isinstance(e, dict):
-        return e
-    out = {k: v for k, v in e.items() if k != "full_chars"}
-    if isinstance(out.get("senses"), list):
-        senses = []
-        for x in out["senses"]:
-            if isinstance(x, dict):
-                x = dict(x)
-                g = (x.get("gloss") or "").strip(" (")
-                if g and g in (x.get("text") or ""):
-                    x.pop("gloss")
-                if x.get("locus") == out.get("locus"):
-                    x.pop("locus")
-            senses.append(x)
-        out["senses"] = senses
-    return out
-
-
-def stage3_record(rec: dict) -> dict:
-    """A lexical record as stage 3 reads it: derivations, senses, naming passages and members' records, with
-    nothing empty and no bookkeeping (schema, exclusions, reasons a field is empty, guessed roots; the roots
-    come from the grammar at stage 2). A record with no entry says so in one line."""
-    out = {}
-    for k in STAGE3_KEEP:
-        v = rec.get(k)
-        if isinstance(v, dict) and k == "senses":
-            v = {src: [_entry_view(e) for e in xs] for src, xs in v.items() if xs}
-        if k == "members" and isinstance(v, (list, dict)):
-            items = v.items() if isinstance(v, dict) else enumerate(v)
-            v = {(m.get("lemma") if isinstance(m, dict) else k2): stage3_record(m) if isinstance(m, dict) else m
-                 for k2, m in items}
-        if v:
-            out[k] = v
-    if not (out.get("senses") or out.get("derivations")):
-        out["no_entry"] = True
-    return out
+def load_source(name: str):
+    """A module of scripts/gita/sources under a private name (sources_<name>)."""
+    import importlib.util
+    key = f"sources_{name}"
+    if key in sys.modules:
+        return sys.modules[key]
+    src = HERE.parent / "sources"
+    if str(src) not in sys.path:
+        sys.path.append(str(src))
+    spec = importlib.util.spec_from_file_location(key, src / f"{name}.py")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[key] = mod
+    spec.loader.exec_module(mod)
+    return mod
 
 
 def readings(w: dict) -> list[tuple[str | None, dict | None]]:
@@ -354,72 +155,61 @@ def readings(w: dict) -> list[tuple[str | None, dict | None]]:
     return out
 
 
-def load_source(name: str):
-    """A module of scripts/gita/sources under a private name (sources_<name>), so it cannot shadow or be shadowed
-    by a same-named module elsewhere on the path (translate/english.py, prakriya's grammar.py)."""
-    import importlib.util
-    key = f"sources_{name}"
-    if key in sys.modules:
-        return sys.modules[key]
-    src = HERE.parent / "sources"
-    if str(src) not in sys.path:
-        sys.path.append(str(src))          # after translate/: plain `import english` keeps meaning translate/english.py
-    spec = importlib.util.spec_from_file_location(key, src / f"{name}.py")
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules[key] = mod
-    spec.loader.exec_module(mod)
-    return mod
+def plain_root(r: dict) -> str | None:
+    if r.get("root") and not re.search(r"[~̐ँ]", r["root"]):
+        return r["root"]
+    x = re.sub(r"[~̐ँ]", "", r.get("dhatu") or r.get("root") or "")
+    x = re.sub(r"(imr|ir|īm|im|am|um|ḷ|ī)$", "", x)
+    return x or None
+
+
+def compound_members(lx, w: dict, stem: str) -> list[str]:
+    a = w.get("analysis") if isinstance(w.get("analysis"), dict) else {}
+    mem = list(a.get("members") or w.get("members") or [])
+    if not mem and a.get("kind") not in ("krdanta", "tinanta", "avyaya"):
+        mem = list(lx.split_compound(stem) or [])
+    pron = CLOSED_CLASS | {"mat", "mad", "tvat", "tvad", "asmat", "yuṣmat"}
+    return [m for m in mem if len(m) > 2 and m != stem and m not in UPASARGA and m not in pron]
+
+
+STAGE3_KEEP = ("lemma", "devanagari", "derivations", "senses", "naming", "members")
+
+
+def stage3_record(rec: dict) -> dict:
+    """A lexical record without bookkeeping; a record with no entry says so in one line."""
+    out = {}
+    for k in STAGE3_KEEP:
+        v = rec.get(k)
+        if isinstance(v, dict) and k == "senses":
+            v = {src: xs for src, xs in v.items() if xs}
+        if k == "members" and isinstance(v, (list, dict)):
+            items = v.items() if isinstance(v, dict) else enumerate(v)
+            v = {(m.get("lemma") if isinstance(m, dict) else k2): stage3_record(m) if isinstance(m, dict) else m
+                 for k2, m in items}
+        if v:
+            out[k] = v
+    if not (out.get("senses") or out.get("derivations")):
+        out["no_entry"] = True
+    return out
 
 
 def cached_usage(us, lemma: str) -> dict:
-    """The usage sheet built by usage.py build-sheets (internal/gita_pipeline/sources/usage/sheets/), so the
-    session needs no Vidyut at query time; a live query only when no sheet was built."""
+    """The usage sheet built by usage.py build-sheets, else a live query (recorded when it fails)."""
     f = ROOT / "internal/gita_pipeline/sources/usage/sheets" / f"{us._slug(lemma)}.json"
     if f.exists():
         return json.loads(f.read_text(encoding="utf-8"))
     try:
         return us.usage_sheet(lemma)
-    except Exception as e:                                   # recorded, not hidden
+    except Exception as e:
         return {"lemma": lemma, "missing": f"no usage sheet built and no live query: {e}"}
 
 
-
-
-
-
-class Library:
-    """Decisions with precedents: owner rows (data/glossary/term_policy.json), seed rows, provisional rows
-    (internal/gita_pipeline/library/library.json)."""
-
-    def __init__(self):
-        import pipeline as P  # term_rows reads term_policy + seeds
-        self._rows = P.term_rows
-        p = ROOT / "internal/gita_pipeline/library/library.json"
-        self.provisional = json.loads(p.read_text()) if p.exists() else {}
-
-    def has(self, lemma: str) -> bool:
-        return bool(self._rows(lemma) or self.provisional.get(lemma))
-
-    def rows(self, lemmas) -> dict:
-        return {l: (self._rows(l) or []) + (self.provisional.get(l) or []) for l in lemmas if l and self.has(l)}
-
-
 def verse_text(locus: str) -> str:
-    import compile as C
-    return C.verse_packet(locus)["iast"]
+    import compile as CP
+    return CP.verse_packet(locus)["iast"]
 
 
-def chapter_context(loci: list[str]) -> dict:
-    """The Sanskrit of the chapter so far and our English for it (from the library of lines, when present)."""
-    import compile as C
-    ch, v = loci[0].split(".")
-    prev = [f"{ch}.{i}" for i in range(1, int(v))]
-    lines_p = ROOT / "internal/gita_pipeline/library/lines.json"
-    lines = json.loads(lines_p.read_text()) if lines_p.exists() else {}
-    return {"sanskrit": {l: C.verse_packet(l)["iast"] for l in prev}, "english": {l: lines[l] for l in prev if l in lines}}
-
-
-# ------------------------------------------------------------------ model calls
+# ------------------------------------------------------------------ models
 def codex_call(prompt: str, thread: str | None, workdir: Path) -> tuple[str, str | None, dict, float]:
     """One turn: a new conversation (thread None) or a resumed one. Returns (raw answer, thread id, usage, s)."""
     t = time.time()
@@ -451,225 +241,1050 @@ def codex_call(prompt: str, thread: str | None, workdir: Path) -> tuple[str, str
     return raw, tid, usage, round(time.time() - t, 1)
 
 
-def parse_answer(raw: str, stage: int) -> tuple[dict | None, list[str]]:
-    """The answer's JSON object and its contract errors (top-level keys present and lists)."""
-    m = re.search(r"\{.*\}", raw or "", re.S)
-    if not m:
-        return None, ["no JSON object in the answer"]
-    try:
-        d = json.loads(m.group(0))
-    except json.JSONDecodeError as e:
-        return None, [f"invalid JSON: {e}"]
-    errs = [f"missing or non-list key {k!r}" for k in CONTRACTS[stage][1] if not isinstance(d.get(k), list)]
-    return d, errs
+class CodexModel:
+    """codex_call behind the checkpoint interface. A timeout, or an exit with no answer, is outcome_unknown:
+    the turn may have been paid for, so it is never silently re-sent."""
+
+    def __init__(self, call=codex_call):
+        self._call = call
+        self.work = Path(tempfile.mkdtemp())          # an empty folder: the model reads nothing but the prompt
+
+    def settings(self) -> dict:
+        return {"provider": "codex", "model": MODEL, "effort": EFFORT}
+
+    def call(self, prompt: str, thread: str | None, meta: dict) -> S.Reply:
+        try:
+            raw, tid, usage, secs = self._call(prompt, thread, self.work)
+        except subprocess.TimeoutExpired as e:
+            raise S.OutcomeUnknown(f"timeout: {e}", thread)
+        if not raw and usage.get("error"):
+            raise S.OutcomeUnknown(usage["error"], tid)
+        return S.Reply(raw, tid, usage, secs)
+
+    def reconcile(self, ckpt: dict) -> str | None:
+        return None
 
 
-def parse_answer_keys(raw: str, keys: list[str]) -> tuple[dict | None, list[str]]:
-    m = re.search(r"\{.*\}", raw or "", re.S)
-    if not m:
-        return None, ["no JSON object in the answer"]
-    try:
-        d = json.loads(m.group(0))
-    except json.JSONDecodeError as e:
-        return None, [f"invalid JSON: {e}"]
-    return d, [f"missing or non-list key {k!r}" for k in keys if not isinstance(d.get(k), list)]
+class FileModel:
+    """ChatGPT mode, step-wise (CRITIQUE_2 N6). Without an answer: the next pending prompt is written to DIR
+    (with whether to start a new conversation or continue one) and Pending is raised. With an answer file: it is
+    used for the pending call it was exported for (its request hash must match), then the next prompt is exported."""
+
+    def __init__(self, directory: Path, answer: Path | None = None):
+        self.dir = Path(directory)
+        self.dir.mkdir(parents=True, exist_ok=True)
+        self.answer = Path(answer) if answer else None
+        self.exported = None
+
+    def settings(self) -> dict:
+        return {"provider": "file"}
+
+    def call(self, prompt: str, thread: str | None, meta: dict) -> S.Reply:
+        pend = self.dir / "pending.json"
+        tag = f"{meta.get('passage', 'run')}.{meta['seq']:02d}-{meta['call_id']}.a{meta['attempt']}"
+        req = K.sha256(prompt)
+        if self.answer is not None and pend.exists():
+            p = json.loads(pend.read_text(encoding="utf-8"))
+            if p["request_sha256"] != req:
+                raise S.Blocked(f"{self.answer} answers {p['tag']}, but the pending call is {tag}")
+            raw = self.answer.read_text(encoding="utf-8")
+            self.answer = None
+            pend.rename(self.dir / f"{p['tag']}.done.json")
+            return S.Reply(raw, p["thread"], {}, 0.0)
+        new_thread = thread or f"chat:{tag}"
+        head = ("START A NEW CONVERSATION for this prompt." if thread is None else
+                f"CONTINUE the conversation '{thread}' with this prompt.")
+        name = f"{tag}.prompt.txt"
+        S.write_atomic(self.dir / name, f"{head}\nSave the answer as a file and run: run.py --import <file>\n\n{prompt}")
+        S.write_atomic(pend, json.dumps({"tag": tag, "request_sha256": req, "thread": new_thread, "prompt_file": name},
+                                        ensure_ascii=False, indent=1))
+        self.exported = self.dir / name
+        raise S.Pending(str(self.dir / name))
+
+    def reconcile(self, ckpt: dict) -> str | None:
+        return None
 
 
-DIGEST_FIELDS = {1: ("verses", ("locus", "construal", "words", "forks")),
-                 2: ("words", ("locus", "i", "from_parts", "image")),
-                 3: ("words", ("locus", "i", "active", "english_can_carry_all", "study")),
-                 4: ("words", ("locus", "i", "settled")),
-                 5: ("verses", ("locus", "line", "slotted", "second", "decisions"))}
+# ------------------------------------------------------------------ the real provider (thin; sources/ change behind it)
+def _analysis_view(a: dict | None) -> dict | None:
+    if not isinstance(a, dict):
+        return None
+    r = a.get("root") if isinstance(a.get("root"), dict) else None
+    keep = {k: a.get(k) for k in ("kind", "stem", "vibhakti", "vacana", "linga", "linga_options", "case_options",
+                                  "lakara", "purusha", "voice", "prayoga", "krt", "taddhita", "members", "avyaya")
+            if a.get(k) not in (None, [], False)}
+    if r:
+        keep["root"] = {k: r.get(k) for k in ("dhatu", "gana_name", "dp", "artha", "upasargas", "sanadi") if r.get(k)}
+    return keep
 
 
-def digest(ans: dict, upto: int) -> dict:
-    """What the model committed at stages 1..upto, reduced to the fields later stages build on. Each stage is a
-    fresh call: the earlier stages' material is not sent again, only these commitments (rulebook W1)."""
-    out = {}
-    for k in range(1, upto + 1):
-        if k in ans and k in DIGEST_FIELDS:
-            key, fields = DIGEST_FIELDS[k]
-            out[f"stage{k}_{STAGE_NAMES[k].replace(' ', '_')}"] = [{f: x.get(f) for f in fields if f in x}
-                                                               for x in (ans[k] or {}).get(key, [])]
-    return out
+def grammar_line(a: dict | None) -> str:
+    v = _analysis_view(a) or {}
+    root = v.pop("root", None)
+    s = "; ".join(f"{k} {json.dumps(x, ensure_ascii=False) if not isinstance(x, str) else x}" for k, x in v.items())
+    if root:
+        s += f"; root {root.get('dhatu')} ({root.get('dp')}, {root.get('artha')})"
+        if root.get("upasargas"):
+            s += f" with {'+'.join(root['upasargas'])}"
+    return s
 
 
-ONE_LINE = ("Each verse has ONE line. A second line is allowed only for a construal fork that changes the English "
-            "and that one line cannot hold (U9), at most one per verse, in `second`. Never put several lines in "
-            "`line`; never list variants.")
+def normalize_word(locus: str, w: dict, lx=None) -> dict:
+    """A prepared Word (checks.py) from a grammar-record word."""
+    a = w.get("analysis") if isinstance(w.get("analysis"), dict) else None
+    if a is None:
+        a = next((o.get("analysis") for o in w.get("forks") or [] if isinstance(o, dict) and o.get("analysis")), {}) or {}
+    root = a.get("root") if isinstance(a.get("root"), dict) else None
+    stem = a.get("stem")
+    out = {"ref": K.word_ref(locus, w["i"]), "form": w.get("form"), "pada": w.get("pada"), "stem": stem,
+           "kind": a.get("kind"), "krt": a.get("krt"), "homonym": a.get("homonym"),
+           "root": ({"dp": root.get("dp"), "root": plain_root(root), "upasargas": list(root.get("upasargas") or []),
+                     "sanadi": list(root.get("sanadi") or [])} if root else None),
+           "grammar_line": grammar_line(a) if w.get("analysis") else "fork: see the options"}
+    mem = compound_members(lx, w, stem) if (lx is not None and stem) else list(a.get("members") or [])
+    out["members"] = [{"ref": K.word_ref(locus, w["i"], [k]), "stem": m, "kind": "subanta"} for k, m in enumerate(mem)]
+    return finish_word(out)
 
 
-def build_prompt(stage: int, loci: list[str], material: dict, rule_text: str | None = None,
-                 committed: dict | None = None) -> str:
-    rules = rulebook_rules(STAGE_RULES[stage], rule_text)
-    head = rulebook_position(rule_text, witnesses=False) + "\n\n"
-    mine = (f"WHAT YOU HAVE COMMITTED AT THE EARLIER STAGES:\n{json.dumps(committed, ensure_ascii=False)}\n\n"
-            if committed else "")
-    return (f"{head}STAGE {stage} OF 6: {STAGE_NAMES[stage]}. Passage {loci[0]}–{loci[-1]}.\n"
-            f"Work only from what you are shown. You may revise an earlier commitment only with a reason drawn from "
-            f"this stage's material.\n\n"
-            f"RULES FOR THIS STAGE (from the rulebook, verbatim):\n{rules}\n\n{mine}"
-            f"MATERIAL FOR THIS STAGE:\n{json.dumps(material, ensure_ascii=False, indent=0)}\n\n"
-            + (ONE_LINE + "\n\n" if stage in (5, 6) else "")
-            + f"Return only this JSON:\n{CONTRACTS[stage][0]}")
+def finish_word(w: dict) -> dict:
+    """Identity fields every prepared word carries (library.py): closed, lexeme_id, construction, root_id."""
+    w.setdefault("closed", (w.get("stem") or "") in CLOSED_CLASS)
+    w.setdefault("lexeme_id", L.lexeme_id(w))
+    w.setdefault("construction", L.construction_id(w))
+    w.setdefault("root_id", (w.get("root") or {}).get("dp"))
+    for m in w.get("members") or []:
+        m.setdefault("closed", (m.get("stem") or "") in CLOSED_CLASS)
+        m.setdefault("lexeme_id", L.lexeme_id(m))
+        m.setdefault("construction", L.construction_id(m))
+    return w
 
 
-def commentary_changes(s5: dict, s6: dict) -> list[dict]:
-    """W2: lines that changed at stage 6 without a reading marked 'added' for that verse."""
-    before = {v["locus"]: v.get("line", "") for v in (s5 or {}).get("verses", [])}
-    out = []
-    for v in (s6 or {}).get("verses", []):
-        added = [r for r in v.get("readings", []) if r.get("status") == "added"]
-        if v.get("line", "") != before.get(v["locus"], "") and not added:
-            out.append({"locus": v["locus"], "before": before.get(v["locus"]), "after": v.get("line"),
-                        "fault": "line changed at the commentary stage with no reading added (W2)"})
-    return out
+def form_facts(locus: str, text: str, words: list[dict]) -> dict:
+    """Emphatic positions (verse-initial, verse-final, the first word of the second half) and root echoes."""
+    facts = {"emphatic": [], "echoes": []}
+    if words:
+        facts["emphatic"].append({"ref": words[0]["ref"], "position": "verse_initial"})
+        facts["emphatic"].append({"ref": words[-1]["ref"], "position": "verse_final"})
+    by = {}
+    for w in words:
+        r = (w.get("root") or {}).get("root")
+        if r:
+            by.setdefault(r, []).append(w["ref"])
+    facts["echoes"] = [{"id": f"{locus}:{r}", "root": r, "refs": refs} for r, refs in by.items() if len(refs) > 1]
+    return facts
 
 
-REVIEW_CONTRACT = ('{"findings":[{"severity":"S1|S2|S3","locus":"","words":[0],"rule":"<rule id>","says":"",'
-                   '"edit":{"old":"<exact text in the line>","new":""}}],'
-                   '"scores":[{"locus":"","fidelity":1,"english":1}]}')
+class SourceProvider:
+    """scripts/gita/sources behind the Provider interface. Every source failure is recorded, never hidden."""
+
+    def __init__(self):
+        self.g, self.lx, self.us, self.cm = (load_source(n) for n in ("grammar", "lexical", "usage", "commentary"))
+        self._ef = None
+
+    @property
+    def ef(self):
+        if self._ef is None:
+            self._ef = load_source("english_facts")
+        return self._ef
+
+    def verse_record(self, locus: str) -> dict:
+        f = ROOT / "internal/gita_pipeline/sources/grammar/verses" / f"{locus}.json"
+        return json.loads(f.read_text(encoding="utf-8")) if f.exists() else self.g.verse_grammar(locus)
+
+    def chapter_loci(self, n: int) -> list[str]:
+        d = ROOT / "internal/gita_pipeline/sources/grammar/verses"
+        return sorted((p.stem for p in d.glob(f"{n}.*.json")), key=lambda x: int(x.split(".")[1]))
+
+    @staticmethod
+    def _try(f, *a, **k):
+        try:
+            return f(*a, **k)
+        except Exception as e:                         # recorded as missing, never as "none exists"
+            return {"status": "missing_source", "error": f"{type(e).__name__}: {e}"}
+
+    def prepare(self, loci) -> dict:
+        verses, layers = [], {"grammar": [], "morphemes": [], "lexical": [], "usage": []}
+        for loc in loci:
+            rec = self.verse_record(loc)
+            words = [normalize_word(loc, w, self.lx) for w in rec["words"]]
+            forks = []
+            for w in rec["words"]:
+                opts = [o for o in w.get("forks") or [] if isinstance(o, dict)]
+                if len(opts) > 1:
+                    warrants = [o.get("warrant") or "" for o in opts]
+                    forks.append({"fork_id": f"{loc}#{w['i']}", "ref": K.word_ref(loc, w["i"]),
+                                  "options": [{"option_id": f"{loc}#{w['i']}:{k}", "reading": o.get("reading"),
+                                               "analysis": _analysis_view(o.get("analysis"))} for k, o in enumerate(opts)],
+                                  "why_open": "; ".join(x for x in warrants if x and not WITNESS.search(x)) or None})
+            verses.append({"locus": loc, "text": rec.get("text"), "words": words, "forks": forks,
+                           "form_facts": form_facts(loc, rec.get("text") or "", words)})
+            layers["grammar"].append({"locus": loc, "id": f"gram:{loc}",
+                                      "evidence": [{"id": f"gram:{loc}#{w['ref']['i']}", "work": "grammar",
+                                                    "locator": f"{loc}#{w['ref']['i']}", "text": w["grammar_line"]}
+                                                   for w in words]})
+            seen = set()
+            for w, raw in zip(words, rec["words"]):
+                r = w.get("root")
+                if r and r.get("dp") and (r["dp"], tuple(r["upasargas"])) not in seen:
+                    seen.add((r["dp"], tuple(r["upasargas"])))
+                    layers["morphemes"].append({"locus": loc, "ref": w["ref"], "id": f"morph:{K.ref_str(K.ref_key(w['ref']))}",
+                                                "root": self._try(self.lx.root_record, r["dp"], r["upasargas"]),
+                                                "affixes": (raw.get("decode") or {}).get("affix_meanings")})
+                if w["closed"] or not w.get("stem"):
+                    continue
+                lx = self._try(self.lx.lexical_record, w["stem"], members=[m["stem"] for m in w["members"]] or None)
+                layers["lexical"].append({"locus": loc, "ref": w["ref"], "id": f"lex:{K.ref_str(K.ref_key(w['ref']))}",
+                                          "lemma": w["stem"], "record": stage3_record(lx) if "status" not in lx else lx})
+                flagged = bool(w["members"]) or any(f["ref"]["i"] == w["ref"]["i"] for f in forks)
+                sheet = self._try(self.us.session_sheet, w["stem"], [m["stem"] for m in w["members"]] or None)
+                layers["usage"].append({"locus": loc, "ref": w["ref"], "id": f"use:{K.ref_str(K.ref_key(w['ref']))}",
+                                        "lemma": w["stem"], "flagged": flagged, "sheet": sheet,
+                                        "summary": _usage_summary(sheet)})
+        return {"verses": verses, "layers": layers}
+
+    def more_usage(self, refs) -> list[dict]:
+        out = []
+        for r in refs:
+            rec = self.verse_record(r["locus"])
+            w = normalize_word(r["locus"], rec["words"][r["i"]], self.lx)
+            stem = w["stem"] if not r["member_path"] else w["members"][r["member_path"][0]]["stem"]
+            out.append({"locus": r["locus"], "ref": r, "id": f"use+:{K.ref_str(K.ref_key(r))}", "lemma": stem,
+                        "flagged": True, "sheet": self._try(self.us.session_sheet, stem)})
+        return out
+
+    def witnesses(self, loci, prepared) -> dict:
+        items = []
+        for loc in loci:
+            res = self._try(self.cm.verse_witnesses_selected, loc)
+            for w in res.get("words") or []:
+                for kind in ("vigraha", "construal", "disputes", "synonyms"):
+                    for n, x in enumerate(w.get(kind) or []):
+                        items.append({"id": f"w:{loc}#{w['i']}:{kind}{n}", "ref": K.word_ref(loc, w["i"]),
+                                      "kind": kind, "content": x})
+            for n, x in enumerate(res.get("verse_construal") or []):
+                items.append({"id": f"w:{loc}:verse{n}", "ref": None, "kind": "verse_construal", "content": x})
+            if res.get("status") == "missing_source":
+                items.append({"id": f"w:{loc}:missing", "ref": None, "kind": "missing_source", "content": res["error"]})
+        return {"items": items}
+
+    def dictionary_record(self, word, pos=None, form=None):
+        return self._try(self.ef.dictionary_record, word, pos=pos, form=form)
+
+    def root_family(self, sanskrit_root, pos=None, form=None):
+        return self._try(self.ef.root_family, sanskrit_root, pos=pos, form=form)
+
+    def formation_record(self, form, parts):
+        return self._try(self.ef.formation_record, form, parts)
+
+    def phrase_record(self, text):
+        return self._try(self.ef.phrase_record, text)
+
+    def answer_lookups(self, requests, max_chars):
+        return self._try(self.ef.answer_lookups, requests, max_chars)
+
+    def resolve_sense(self, sense_id):
+        try:
+            return self.ef.resolve_sense(sense_id)
+        except Exception:
+            return None
+
+    @property
+    def FORMS(self):
+        return tuple(getattr(self.ef, "FORMS", FORMS))
 
 
-def line_checks(loci: list[str], final: dict, grammar_words: dict) -> list[str]:
-    """Rulebook W3 (exact checks): every word of the verse placed once in `slotted`, the slots joined equal the
-    line, and no Sanskrit hybrid. grammar_words: {locus: [i, ...]}."""
-    errs = []
-    for v in (final or {}).get("verses", []):
-        loc = v.get("locus")
-        if "\n" in (v.get("line") or "").strip():
-            errs.append(f"{loc}: several lines in `line`; one line, and at most one second line (U9)")
-        sec = v.get("second")
-        if isinstance(sec, dict) and sec.get("line"):
-            bare2 = re.sub(r"\{\d+:([^{}]*)\}", r"\1", sec.get("slotted") or "")
-            if " ".join(bare2.split()) != " ".join(sec["line"].split()):
-                errs.append(f"{loc}: the second line's slotted form does not equal it")
-        slots = [int(x) for x in re.findall(r"\{(\d+):", v.get("slotted") or "")]
-        want = set(grammar_words.get(loc, []))
-        missing = sorted(want - set(slots))
-        if missing:
-            errs.append(f"{loc}: words {missing} have no place in the line (L1)")
-        bare = re.sub(r"\{\d+:([^{}]*)\}", r"\1", v.get("slotted") or "")
-        if " ".join(bare.split()) != " ".join((v.get("line") or "").split()):
-            errs.append(f"{loc}: the slotted line does not equal the line")
-        if re.search(r"\b[A-Za-zāīūṛṝḷṅñṭḍṇśṣḥṃ]+-(?=[a-z])", v.get("line") or "") and re.search(r"[āīūṛṝḷṅñṭḍṇśṣḥṃ][a-z]*-[a-z]+", v.get("line") or ""):
-            errs.append(f"{loc}: a Sanskrit–English hybrid compound (R8)")
-    return errs
+def _usage_summary(sheet: dict) -> str:
+    if not isinstance(sheet, dict):
+        return ""
+    if sheet.get("skipped") or sheet.get("missing") or sheet.get("same_as"):
+        return json.dumps({k: sheet[k] for k in ("kind", "skipped", "missing", "same_as") if k in sheet}, ensure_ascii=False)
+    c = sheet.get("counts")
+    return json.dumps({"counts": c}, ensure_ascii=False)[:300] if c else "sheet available on request"
 
 
-def review_prompt(loci, s1, s3, final, rule_text=None) -> str:
-    rules = rulebook_rules(["J1", "J2", "J3"], rule_text)
-    full = rulebook_rules(sorted(set(sum(STAGE_RULES.values(), [])), key=lambda x: (x[0], int(x[1:]))), rule_text)
-    return (f"You are a fresh reviewer of a word-by-word translation of Bhagavad-Gītā {loci[0]}–{loci[-1]}. You have not "
-            f"seen the writer's reasons. Judge the lines against the Sanskrit and read them aloud.\n\n"
-            f"THE RULES THE LINES MUST MEET:\n{full}\n\nHOW TO JUDGE:\n{rules}\n\n"
-            f"THE SANSKRIT AS CONSTRUED:\n{json.dumps(s1, ensure_ascii=False)}\n\n"
-            f"EACH WORD'S ACTIVE SENSES:\n{json.dumps(s3, ensure_ascii=False)}\n\n"
-            f"THE LINES:\n{json.dumps(final, ensure_ascii=False)}\n\nReturn only this JSON:\n{REVIEW_CONTRACT}")
+# ------------------------------------------------------------------ budgets
+class BudgetError(Exception):
+    def __init__(self, msg, cuts=None, sizes=None):
+        super().__init__(msg)
+        self.cuts, self.sizes = cuts or [], sizes or {}
 
 
-def update_library(loci: list[str], final: dict, decisions: list[dict]) -> None:
-    """Rulebook W5: new decisions become provisional rows with their place; the lines enter the line library
-    (the chapter-so-far context of later passages)."""
-    lib_dir = ROOT / "internal/gita_pipeline/library"
-    lib_dir.mkdir(parents=True, exist_ok=True)
-    lp, ln = lib_dir / "library.json", lib_dir / "lines.json"
-    lib = json.loads(lp.read_text()) if lp.exists() else {}
-    lines = json.loads(ln.read_text()) if ln.exists() else {}
-    for d in decisions or []:
-        lem = d.get("lemma")
-        if not lem:
-            continue
-        rows = lib.setdefault(lem, [])
-        row = next((r for r in rows if r.get("rendering") == d.get("rendering")), None)
-        if row:
-            row["loci"] = sorted(set(row.get("loci", []) + loci))
+def _chars(x) -> int:
+    return len(json.dumps(x, ensure_ascii=False))
+
+
+def cut_usage_to_summaries(records):
+    """Declared rule: full usage sheets only for flagged words; others keep their one-line summary."""
+    return [r if r.get("flagged") else {k: r[k] for k in ("locus", "ref", "id", "lemma", "summary") if k in r}
+            for r in records]
+
+
+def cut_lexical_one_copy(records):
+    """Declared rule: one copy of a lemma's lexical record per passage; later copies point to the first."""
+    first, out = {}, []
+    for r in records:
+        if r.get("lemma") in first:
+            out.append({"locus": r["locus"], "ref": r.get("ref"), "id": r["id"], "same_as": first[r["lemma"]]})
         else:
-            rows.append({**d, "status": "provisional", "loci": loci})
-    for v in (final or {}).get("verses", []):
-        lines[v["locus"]] = v.get("line")
-    lp.write_text(json.dumps(lib, ensure_ascii=False, indent=1), encoding="utf-8")
-    ln.write_text(json.dumps(lines, ensure_ascii=False, indent=1), encoding="utf-8")
+            first[r.get("lemma")] = r["id"]
+            out.append(r)
+    return out
 
 
-def run_passage(loci: list[str], run: str, provider, call=codex_call, dry: bool = False) -> dict:
-    outdir = RUNS / run / "session" / f"{loci[0]}-{loci[-1]}"
-    outdir.mkdir(parents=True, exist_ok=True)
-    work = Path(tempfile.mkdtemp())          # an empty folder: the model reads nothing but the prompts
-    rec = {"loci": loci, "stages": [], "commentary_changes": []}
-    thread, ans = None, {}
-    for k in range(1, 7):
-        material = {1: lambda: provider.stage1(loci), 2: lambda: provider.stage2(loci, ans.get(1)),
-                    3: lambda: provider.stage3(loci, ans.get(1)), 4: lambda: provider.stage4(loci, ans.get(3)),
-                    5: lambda: provider.stage5(loci, ans.get(3)), 6: lambda: provider.stage6(loci)}[k]()
-        prompt = build_prompt(k, loci, material, committed=digest(ans, k - 1))
-        (outdir / f"stage{k}.prompt.txt").write_text(prompt, encoding="utf-8")
-        st = {"stage": k, "prompt_chars": len(prompt)}
-        if dry:
-            rec["stages"].append(st)
-            continue
-        raw, tid, usage, secs = call(prompt, None, work)          # a fresh call per stage
-        d, errs = parse_answer(raw, k)
-        if errs:
-            raw, tid, u2, s2 = call("Your answer did not meet the contract: " + "; ".join(errs)
-                                    + ". Return only the JSON for this stage.", tid, work)
-            d, errs = parse_answer(raw, k)
-            usage = {x: usage.get(x, 0) + u2.get(x, 0) for x in ("input_tokens", "cached_input_tokens", "output_tokens")}
-            secs += s2
-        (outdir / f"stage{k}.answer.txt").write_text(raw, encoding="utf-8")
-        st.update({"answer": d, "errors": errs, "usage": usage, "seconds": secs})
-        rec["stages"].append(st)
-        (outdir / "record.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
-        if errs:
+DEFAULT_CUTS = [("usage", "full usage sheets only for flagged words", cut_usage_to_summaries),
+                ("lexical", "one copy per lemma per passage", cut_lexical_one_copy)]
+
+
+def apply_budget(material: dict, n_verses: int, cuts, budget: int | None = None) -> tuple[dict, list[dict], dict]:
+    """(material, cuts applied, sizes). Grammar and morphemes are never cut. BudgetError names the overrun per layer."""
+    budget = M1_BUDGET if budget is None else budget
+    m = copy.deepcopy(material)
+    applied = []
+    limit = budget * n_verses
+
+    def sizes():
+        return {k: _chars(v) for k, v in m.items()}
+
+    for layer, name, fn in cuts:
+        if sum(sizes().values()) <= limit:
             break
-        ans[k] = d
-    if 5 in ans and 6 in ans:
-        rec["commentary_changes"] = commentary_changes(ans[5], ans[6])
-        gw = {l: [w["i"] for w in provider.g.verse_grammar(l)["words"]] for l in loci} if hasattr(provider, "g") else {}
-        final = ans[6]
-        rec["code_errors"] = line_checks(loci, final, gw)
-        # W4: a fresh reviewer (new conversation), then one revision by the writer in its own conversation
-        rp = review_prompt(loci, ans.get(1), ans.get(3), final)
-        (outdir / "review.prompt.txt").write_text(rp, encoding="utf-8")
-        raw, _, ru, rs = call(rp, None, work)
-        review, rerr = parse_answer_keys(raw, ["findings"])
-        rec["review"] = {"answer": review, "errors": rerr, "usage": ru, "seconds": rs}
-        blocking = [f for f in (review or {}).get("findings", []) if f.get("severity") in ("S1", "S2")]
-        if blocking or rec["code_errors"]:
-            fix = ("REVISION. A fresh reviewer and the code checks found these. Apply each edit you accept; answer each "
-                   "you reject with its reason. Keep everything else as it is.\n"
-                   f"CODE: {json.dumps(rec['code_errors'], ensure_ascii=False)}\nREVIEW: {json.dumps(blocking, ensure_ascii=False)}\n"
-                   'Return only JSON: {"verses":[{"locus":"","line":"","slotted":""}],"answers":[{"finding":0,"accepted":true,"why":""}]}')
-            fix = (f"You wrote these lines for Bhagavad-Gītā {loci[0]}–{loci[-1]}. RULES:\n"
-                   f"{rulebook_rules(STAGE_RULES[5], None)}\n\nWHAT YOU COMMITTED:\n{json.dumps(digest(ans, 4), ensure_ascii=False)}\n\n"
-                   f"THE LINES:\n{json.dumps(final, ensure_ascii=False)}\n\n{ONE_LINE}\n\n" + fix)
-            raw, thread, fu, fs = call(fix, None, work)
-            revised, ferr = parse_answer_keys(raw, ["verses"])
-            rec["revision"] = {"answer": revised, "errors": ferr, "usage": fu, "seconds": fs}
-            if revised and not ferr:
-                final = {"verses": [{**v, **next((r for r in revised["verses"] if r.get("locus") == v["locus"]), {})}
-                                    for v in final.get("verses", [])]}
-                rec["code_errors_after"] = line_checks(loci, final, gw)
-        rec["final"] = final
-        decisions = [d for v in (ans[5] or {}).get("verses", []) for d in v.get("decisions") or []]
-        update_library(loci, final, decisions)
-    rec["thread"] = thread
-    (outdir / "record.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
-    return rec
+        if layer not in ("lexical", "usage"):
+            raise ValueError(f"cut rule {name!r} touches {layer}: only lexical and usage may be cut")
+        before = _chars(m[layer])
+        m[layer] = fn(m[layer])
+        applied.append({"layer": layer, "rule": name, "chars_before": before, "chars_after": _chars(m[layer])})
+    sz = sizes()
+    if sum(sz.values()) > limit:
+        raise BudgetError(f"M1 material is {sum(sz.values())} chars for {n_verses} verse(s), over {limit} "
+                          f"({budget}/verse) after the declared cuts; per layer: {sz}", applied, sz)
+    return m, applied, sz
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("run")
-    ap.add_argument("loci", nargs="+")
-    ap.add_argument("--dry", action="store_true")
-    a = ap.parse_args()
-    sys.path.insert(0, str(HERE))
-    rec = run_passage(a.loci, a.run, RecordProvider(), dry=a.dry)
-    print(json.dumps({"stages": [{k: s.get(k) for k in ("stage", "prompt_chars", "errors", "usage", "seconds")}
-                                 for s in rec["stages"]], "commentary_changes": rec["commentary_changes"]}, indent=1))
-    return 0
+# ------------------------------------------------------------------ prompts
+def _j(x) -> str:
+    return json.dumps(x, ensure_ascii=False, indent=0)
 
 
-if __name__ == "__main__":
-    sys.exit(main())
+def _head(call: str, pid: str, rule_text: str | None) -> str:
+    return f"{rulebook_position(rule_text)}\n\nCALL {call}. Passage {pid}.\n"
+
+
+def prompt_m1(pid, material, sha, rule_text=None) -> str:
+    return (_head("M1 — UNDERSTAND THE SANSKRIT", pid, rule_text) +
+            "You read the Sanskrit on its own terms. Work through the material in the owner's order — grammar, then "
+            "morphemes (root and affix meanings), then the Sanskrit lexical texts, then usage — settling each before the "
+            "next. Every sense you name cites the evidence ids (from the material) that give it; where your reading goes "
+            "beyond every source, say so in its text. Several chosen option ids for a fork mean both readings hold.\n"
+            "Answer every content word (members may be added), every fork, and any open question (a blocking one "
+            "stops the writing). Reuse a known sense id when it is the same sense. Ask for usage sheets in "
+            "usage_requests only if a sense stays in doubt; you get one follow-up.\n\n"
+            f"RULES (from the rulebook, verbatim):\n{rulebook_rules(RULES['M1'], rule_text)}\n\n"
+            f"MATERIAL:\n{_j(material)}\n\n" + K.contract_text("M1", pid, sha, K.M1))
+
+
+def prompt_m1u(pid, sheets, sha) -> str:
+    return (f"CALL M1 (usage follow-up). Passage {pid}. These are the usage sheets you asked for. Return your complete "
+            f"M1 answer again, revised only where this usage gives a reason; usage_requests must be empty.\n\n"
+            f"USAGE:\n{_j(sheets)}\n\n" + K.contract_text("M1", pid, sha, K.M1))
+
+
+def prompt_m2a(pid, material, sha, rule_text=None) -> str:
+    return (_head("M2-A — WHAT YOU ARE LOOKING FOR (the writer; no line yet)", pid, rule_text) +
+            "You will write the English. First, for each word under `declare`, state what you are looking for: the "
+            "active senses (M1's sense ids), the English part of speech (noun, verb, adj, adv) and form the Sanskrit "
+            f"form requires (english_form.form one of {', '.join(FORMS)}, or \"\" for the base form; say a gerundive, "
+            "an agent noun or a passive in the register line), the root image, the "
+            f"register, and the English words you already have in mind (at most {K.MAX_CANDIDATES}), formations "
+            "(with their parts) and phrases. Code will then give you the dictionary entries of exactly those words, the "
+            "English words of the Sanskrit root's family, and attestation of the formations and phrases. Words under "
+            "`decided` already have a binding English (an owner row or a precedent): include one only to depart from "
+            "it, naming new candidates.\n\n"
+            f"RULES (from the rulebook, verbatim):\n{rulebook_rules(RULES['M2'], rule_text)}\n\n"
+            f"MATERIAL:\n{_j(material)}\n\n" + K.contract_text("M2A", pid, sha, K.M2A))
+
+
+LINE_RULES = ("THE LINES. One line per verse, `primary`. `second` is null unless a grammatical fork that M1 resolved "
+              "as both cannot be held in one line: then `second.fork_ids` names it. `slotted` is the line with each "
+              "Sanskrit word's English in a slot {i:english} (i = the word index); English outside slots is only what the "
+              "grammar needs. Every content word has exactly one slot; a particle or pronoun at most one. reading_ids "
+              "list the fork option ids (and later reading ids) each line holds; every chosen option must be held. "
+              "One decision per content word (members may be added): span = the exact slot text; english = the "
+              "headword whose sense you rely on; sense_cited = that sense's id from the dictionary answers "
+              "(translate); a form or keep lists candidates_checked, each with the sense it lacks or the wrong sense "
+              "it brings, citing sense ids.")
+
+
+def prompt_m2b(pid, answers_block, verses_view, sha) -> str:
+    return (f"CALL M2-B — THE LINE. Passage {pid}.\nDICTIONARY ANSWERS (code looked up what you named; 'not found' "
+            f"means not in these dictionaries, never 'no such word'):\n{answers_block}\n\n"
+            f"WORDS OF EACH VERSE (index, form, content or closed):\n{_j(verses_view)}\n\n{LINE_RULES}\n\n"
+            + K.contract_text("M2B", pid, sha, K.M2B))
+
+
+def prompt_m2c(pid, errors, facts, answers_block, sha) -> str:
+    return (f"CALL M2-C — CORRECTION. Passage {pid}. Code checked your lines. Fix every hard error; answer every hard "
+            f"error and fact once (kept or changed, and why). Return the complete verses again.\n"
+            f"HARD ERRORS:\n{_j(errors)}\n\nFACTS:\n{_j(facts)}\n\n"
+            + (f"DICTIONARY RECORDS of words you used that you had not looked up:\n{answers_block}\n\n" if answers_block else "")
+            + LINE_RULES + "\n\n" + K.contract_text("M2C", pid, sha, K.M2C))
+
+
+def prompt_m4(pid, material, sha, rule_text=None) -> str:
+    return (_head("M4 — THE WITNESSES (a fresh reader)", pid, rule_text) +
+            "Our reading is committed: the construal, the forks and the lines are below. Read the witness material "
+            "and, for every reading a witness advocates, decide: held by our line (in_line true), valid and missing "
+            "(in_line false: the grammar and the texts allow it, so the line must admit it; give its validity basis), "
+            "or doctrinal (it stays out). Every witness id is accounted for. A reading of a fork names the fork and "
+            "its option ids. Write no English for the line.\n\n"
+            f"RULES (from the rulebook, verbatim):\n{rulebook_rules(RULES['M4'], rule_text)}\n\n"
+            f"MATERIAL:\n{_j(material)}\n\n" + K.contract_text("M4", pid, sha, K.M4))
+
+
+def prompt_m2d(pid, missing, answers_block, sha) -> str:
+    return (f"CALL M2-D — READINGS TO ADD. Passage {pid}. These readings are valid and not in the lines. Add each to "
+            f"the primary line, or (only a reading of a grammatical fork M1 resolved as both) to a second line, or "
+            f"reject it with the reason. Return the complete verses and one placement per reading.\n"
+            f"READINGS:\n{_j(missing)}\n\n"
+            + (f"DICTIONARY RECORDS:\n{answers_block}\n\n" if answers_block else "")
+            + LINE_RULES + "\n\n" + K.contract_text("M2D", pid, sha, K.M2D))
+
+
+def prompt_m5r(pid, material, sha, rule_text=None) -> str:
+    return (f"You are a fresh reviewer of a word-by-word translation of Bhagavad-Gītā, passage {pid}. You have not seen "
+            f"the writer's thread. Judge the lines against the Sanskrit, the interpretation, the cited dictionary senses "
+            f"and the owner rows, and read them aloud. Each finding names its rule, the evidence ids, and, where you "
+            f"propose a change, an edit against the verse's base_sha256 (old = the current values you change, new = "
+            f"their replacement; new.second null deletes a second line; reason_ids name the finding and anything "
+            f"recorded on purpose the edit removes). Score every verse.\n\n"
+            f"RULES:\n{rulebook_rules(RULES['M2'] + RULES['M5'], rule_text)}\n\n"
+            f"MATERIAL:\n{_j(material)}\n\n" + K.contract_text("M5R", pid, sha, K.M5R))
+
+
+def prompt_m5v(pid, findings, answers_block, sha) -> str:
+    return (f"CALL M5 — REVISION. Passage {pid}. A fresh reviewer found these. Decide each finding exactly once. Code "
+            f"applies the edits of the findings you accept exactly as written, and re-checks everything; you cannot "
+            f"rewrite freely.\nFINDINGS:\n{_j(findings)}\n\n"
+            + (f"DICTIONARY RECORDS of the replacement words:\n{answers_block}\n\n" if answers_block else "")
+            + K.contract_text("M5V", pid, sha, K.M5V))
+
+
+def correction_prompt(stage: str, pid: str, sha: str, errors: list[str]) -> str:
+    return (f"Your answer did not meet the contract of call {stage} (passage {pid}):\n- " + "\n- ".join(errors[:60]) +
+            "\nReturn the corrected complete answer.\n" + K.contract_text(stage, pid, sha, K.SPECS[stage]))
+
+
+# ------------------------------------------------------------------ dictionary lookups
+def compact_record(rec: dict, max_senses: int) -> dict:
+    """Declared fallback when english_facts has no answer_lookups: status and the first senses (id, pos, text)."""
+    if not isinstance(rec, dict):
+        return {"status": "missing_source"}
+    senses = list(C.sense_index(rec).items())
+    out = {"status": rec.get("status")}
+    if senses:
+        out["senses"] = [{"id": sid, "pos": s["pos"], "text": s["text"][:240], **({"tags": s["tags"]} if s["tags"] else {})}
+                         for sid, s in senses[:max_senses]]
+        if len(senses) > max_senses:
+            out["omitted_senses"] = len(senses) - max_senses
+    fam = sorted(C.family_words(rec))
+    if fam:
+        out["words"] = fam[:40]
+    for k in ("etymology", "attested", "inflection", "note"):
+        if k in rec and isinstance(rec[k], (str, bool, int)):
+            out[k] = rec[k] if not isinstance(rec[k], str) else rec[k][:300]
+    return out
+
+
+def lookup(provider, lk: C.Lookups, requests: list[dict]) -> list[dict]:
+    """Retrieve every request not already in `lk`; return the requests that were new."""
+    new = []
+    for q in requests:
+        if q["kind"] == "dictionary":
+            key = f"{q.get('pos') or ''}|{q.get('form') or ''}"
+            slot = lk.dictionary.setdefault(q["word"].lower(), {})
+            if key not in slot:
+                slot[key] = provider.dictionary_record(q["word"], pos=q.get("pos"), form=q.get("form"))
+                new.append(q)
+        elif q["kind"] == "family":
+            if q["ref"] not in lk.family:
+                lk.family[q["ref"]] = provider.root_family(q["root"], pos=q.get("pos"), form=q.get("form"))
+                new.append(q)
+        elif q["kind"] == "formation":
+            if q["form"] not in lk.formation:
+                lk.formation[q["form"]] = provider.formation_record(q["form"], q.get("parts") or [])
+                new.append(q)
+        elif q["kind"] == "phrase":
+            if q["text"] not in lk.phrase:
+                lk.phrase[q["text"]] = provider.phrase_record(q["text"])
+                new.append(q)
+    return new
+
+
+def _grouped(requests: list[dict]) -> list[dict]:
+    """english_facts.answer_lookups requests: one per word {ref, root?, english_form, candidates, formations,
+    phrases}, in first-seen order."""
+    by = {}
+    for q in requests:
+        e = by.setdefault(q.get("ref") or "-", {"ref": q.get("ref") or "-", "english_form": {"pos": None, "form": None},
+                                                "candidates": [], "formations": [], "phrases": []})
+        if q["kind"] == "dictionary":
+            e["candidates"].append(q["word"])
+            if e["english_form"]["pos"] is None and (q.get("pos") or q.get("form")):
+                e["english_form"] = {"pos": q.get("pos"), "form": q.get("form")}
+        elif q["kind"] == "family":
+            e["root"] = q["root"]
+            e["english_form"] = {"pos": q.get("pos"), "form": q.get("form")}
+        elif q["kind"] == "formation":
+            e["formations"].append({"form": q["form"], "parts": q.get("parts") or []})
+        else:
+            e["phrases"].append(q["text"])
+    return list(by.values())
+
+
+def consult(provider, lk: C.Lookups, requests: list[dict], max_chars: int) -> str:
+    """Code answers by key: the requests not yet in `lk` are looked up (english_facts.answer_lookups when the
+    provider has it, one compact deduplicated block; else one call per key and a declared compact fallback),
+    stored in `lk` for the checks, and returned as the block the writer reads (<= max_chars, else BudgetError)."""
+    fresh = [q for q in requests if not _known(lk, q)]
+    if not fresh:
+        return ""
+    f = getattr(provider, "answer_lookups", None)
+    res = f(_grouped(fresh), int(max_chars * 0.9)) if f else None
+    if isinstance(res, dict):
+        for key, rec in (res.get("records") or {}).items():
+            w, pos, form = (key.split("|") + ["", ""])[:3]
+            lk.dictionary.setdefault(w.lower(), {})[f"{pos}|{form}"] = rec
+        for ref, e in (res.get("by_ref") or {}).items():
+            if e.get("family") in (res.get("families") or {}):
+                lk.family[ref] = res["families"][e["family"]]
+        lk.formation.update(res.get("formations") or {})
+        lk.phrase.update(res.get("phrases") or {})
+        block = json.dumps({k: v for k, v in res.items() if k != "chars"}, ensure_ascii=False)
+    else:
+        lookup(provider, lk, fresh)
+        block = None
+        for n in (12, 8, 5, 3, 2, 1):
+            items = []
+            for q in fresh:
+                if q["kind"] == "dictionary":
+                    rec = lk.dictionary.get(q["word"].lower(), {}).get(f"{q.get('pos') or ''}|{q.get('form') or ''}")
+                    items.append({"ref": q.get("ref"), "word": q["word"], "pos": q.get("pos"), "form": q.get("form"),
+                                  **compact_record(rec, n)})
+                elif q["kind"] == "family":
+                    items.append({"ref": q["ref"], "root_family": q["root"], **compact_record(lk.family.get(q["ref"]), n)})
+                elif q["kind"] == "formation":
+                    items.append({"formation": q["form"], "parts": q.get("parts"), **compact_record(lk.formation.get(q["form"]), n)})
+                else:
+                    items.append({"phrase": q["text"], **compact_record(lk.phrase.get(q["text"]), n)})
+            block = json.dumps(items, ensure_ascii=False)
+            if len(block) <= max_chars:
+                break
+    if len(block) > max_chars:
+        raise BudgetError(f"dictionary answers are {len(block)} chars, over {max_chars}")
+    return block
+
+
+def _known(lk: C.Lookups, q: dict) -> bool:
+    if q["kind"] == "dictionary":
+        return f"{q.get('pos') or ''}|{q.get('form') or ''}" in lk.dictionary.get(q["word"].lower(), {})
+    if q["kind"] == "family":
+        return q["ref"] in lk.family
+    if q["kind"] == "formation":
+        return q["form"] in lk.formation
+    return q["text"] in lk.phrase
+
+
+FORMS = ("present_participle", "gerund", "past_participle", "past", "third_singular", "plural", "comparative",
+         "superlative")
+
+
+def english_form(ef: dict, provider=None) -> dict:
+    """The writer's {pos, form} as english_facts keys: 'present participle' -> 'present_participle'; a form
+    english_facts does not know (or the base form) -> None."""
+    forms = getattr(provider, "FORMS", None) or FORMS
+    f = re.sub(r"[\s-]+", "_", (ef.get("form") or "").strip().lower()) or None
+    return {"pos": (ef.get("pos") or "").strip().lower() or None, "form": f if f in forms else None}
+
+
+# ------------------------------------------------------------------ the passage
+class Blocked(Exception):
+    pass
+
+
+def policy_data(policy: dict | None) -> dict:
+    return policy if policy is not None else json.loads(TERM_POLICY.read_text(encoding="utf-8"))
+
+
+def collect_evidence_ids(layers: dict) -> set:
+    ids = set()
+
+    def walk(x, under_evidence=False):
+        if isinstance(x, dict):
+            if under_evidence and isinstance(x.get("id"), str):
+                ids.add(x["id"])
+            for k, v in x.items():
+                walk(v, k == "evidence")
+        elif isinstance(x, list):
+            for v in x:
+                walk(v, under_evidence)
+
+    for recs in layers.values():
+        for r in recs:
+            if isinstance(r.get("id"), str):
+                ids.add(r["id"])
+            walk(r)
+    return ids
+
+
+class KnownIds(set):
+    """Ids a reviewer may cite: the given set, plus any dictionary sense id english_facts resolves."""
+    def __init__(self, ids, sense_info):
+        super().__init__(ids)
+        self._info = sense_info
+
+    def __contains__(self, x):
+        return set.__contains__(self, x) or (isinstance(x, str) and "#" in x and self._info(x) is not None)
+
+
+def locus_key(locus: str) -> tuple:
+    return tuple(int(x) for x in locus.split("."))
+
+
+class Passage:
+    def __init__(self, loci, run, provider, model, *, runs_dir=RUNS, dry=False, retry=False, policy=None,
+                 book_path=None, rule_text=None, reuse_only=False):
+        self.loci, self.run, self.provider, self.model = list(loci), run, provider, model
+        self.pid = f"{self.loci[0]}-{self.loci[-1]}"
+        self.run_dir = Path(runs_dir) / run
+        self.dir = self.run_dir / "passages" / self.pid
+        self.dry, self.retry, self.reuse_only = dry, retry, reuse_only
+        self.policy = policy_data(policy)
+        self.book_path = Path(book_path or BOOK_LIBRARY)
+        self.rule_text = rule_text
+        self.store = S.CallStore(self.dir / "calls")
+        self.seq = 0
+        self.calls = []
+        self.record = {"passage_id": self.pid, "loci": self.loci, "run": run, "status": None}
+        self.states, self.m1, self.m2a, self.readings, self.facts, self.hard = {}, None, None, [], [], []
+        self.lk = C.Lookups()
+        self.writer = None
+        self.required, self.unasked, self.rows = {}, "", []
+
+    # ---------------------------------------------------------- shared pieces
+    def pins(self) -> dict:
+        """The run's pinned policy and book-library snapshot (run/RUN/run.json), written once."""
+        p = self.run_dir / "run.json"
+        if p.exists():
+            pins = json.loads(p.read_text(encoding="utf-8"))
+        else:
+            pins = {"policy_sha256": K.sha256(self.policy), "book_sha256": L.book_sha(self.book_path)}
+            if not self.dry:
+                S.write_atomic(p, json.dumps(pins, indent=1))
+                base = self.run_dir / "library" / "base.json"
+                S.write_atomic(base, json.dumps(L._load(self.book_path), ensure_ascii=False, indent=1))
+        return pins
+
+    def library_rows(self) -> tuple[dict, dict]:
+        base = self.run_dir / "library" / "base.json"
+        book = L._load(base if base.exists() else self.book_path)["rows"]
+        first = locus_key(self.loci[0])                # only passages before this one: a later passage never
+        run_rows = {k: r for k, r in L.RunLibrary(self.run_dir).rows().items()      # invalidates an earlier one
+                    if locus_key(r["occurrence"].split("#")[0]) < first}
+        return book, run_rows
+
+    def call(self, call_id, stage, prompt, sha, ctx, thread):
+        self.seq += 1
+        res = S.run_call(self.store, seq=self.seq, call_id=call_id, stage=stage, prompt=prompt, deps=self.deps(sha, stage),
+                         thread_in=thread, model=self.model, retry=self.retry, meta={"passage": self.pid},
+                         reuse_only=self.reuse_only,
+                         validate=lambda raw: K.validate_answer(raw, stage, self.pid, sha, ctx),
+                         correction=lambda errs: correction_prompt(stage, self.pid, sha, errs))
+        self.calls.append({"seq": self.seq, "call_id": call_id, "stage": stage, "reused": res.reused,
+                           "prompt_chars": len(prompt), **S.usage_total(res.ckpt)})
+        self.store.commit(self.seq)
+        return res.payload, res.thread
+
+    def deps(self, sha, stage) -> dict:
+        d = {"input_sha256": sha, "source_sha256": self.source_sha, "policy_sha256": self.pin["policy_sha256"],
+             "library_sha256": self.library_sha}
+        if stage in ("M4", "M2D", "M5R", "M5V", "M2C") and getattr(self, "witness_sha", None):
+            d["witness_sha256"] = self.witness_sha
+        return d
+
+    def ctx(self, **kw) -> C.Ctx:
+        return C.Ctx(self.prepared, m1=self.m1, owner=self.owner, row_roots=self.row_roots, lookups=self.lk,
+                     precedents=self.fixed, writer_words={K.ref_str(K.ref_key(w["ref"])): w for w in (self.m2a or {}).get("words", [])},
+                     readings=self.readings, required_readings=kw.get("required", getattr(self, "required", {})),
+                     resolve=getattr(self.provider, "resolve_sense", None))
+
+    def refs(self):
+        content, allr = set(), set()
+        for v in self.prepared["verses"]:
+            for w in v["words"]:
+                allr.add(K.ref_str(K.ref_key(w["ref"])))
+                if not w["closed"]:
+                    content.add(K.ref_str(K.ref_key(w["ref"])))
+                for m in w.get("members") or []:
+                    allr.add(K.ref_str(K.ref_key(m["ref"])))
+        return content, allr
+
+    def m1_senses(self) -> dict:
+        return {K.ref_str(K.ref_key(w["ref"])): {s["sense_id"] for s in w["active_senses"]} for w in self.m1["words"]}
+
+    def verse_ctx(self, **extra):
+        content, allr = self.refs()
+        return {"loci": self.loci, "content_refs": content, "all_refs": allr, "senses": self.m1_senses(), **extra}
+
+    def save(self):
+        self.record["final"] = {"verses": [{"locus": loc, "line": st["primary"]["line"], "slotted": st["primary"]["slotted"],
+                                            "second": st["second"], "decisions": st["decisions"],
+                                            "reading_ids": st["primary"]["reading_ids"]}
+                                           for loc, st in self.states.items()]} if self.states else None
+        self.record["cost"] = self.cost()
+        S.write_atomic(self.dir / "record.json", json.dumps(self.record, ensure_ascii=False, indent=1))
+
+    def cost(self) -> dict:
+        tot = {k: sum(c[k] for c in self.calls) for k in ("input_tokens", "cached_input_tokens", "output_tokens")}
+        return {"calls": self.calls, **tot, "model_seconds": round(sum(c["seconds"] for c in self.calls), 1),
+                "prepare_seconds": self.record.get("prepare_seconds"),
+                "end_to_end_seconds": round(time.time() - self.t0, 1)}
+
+    # ---------------------------------------------------------- the loop
+    def run_loop(self):
+        self.t0 = time.time()
+        try:
+            self._run()
+        except S.Pending as e:
+            self.record["status"] = "pending"
+            self.record["pending_prompt"] = str(e)
+        except (S.Blocked, Blocked, BudgetError) as e:
+            self.record["status"] = "blocked"
+            self.record["blocked"] = str(e)
+            if isinstance(e, S.Blocked):
+                self.record["blocked_errors"] = e.errors
+        self.save()
+        return self
+
+    def _run(self):
+        t = time.time()
+        prepared = self.provider.prepare(self.loci)
+        for v in prepared["verses"]:
+            for w in v["words"]:
+                finish_word(w)
+        self.prepared = prepared
+        self.record["prepare_seconds"] = round(time.time() - t, 2)
+        self.pin = self.pins()
+        self.owner = C.owner_rows(self.policy)
+        self.row_roots = self.provider.row_roots() if hasattr(self.provider, "row_roots") else {}
+        book_rows, run_rows = self.library_rows()
+        self.library_sha = K.sha256([book_rows, run_rows])
+        self.source_sha = K.sha256(prepared)
+        self.evidence = collect_evidence_ids(prepared["layers"])
+        self.fixed = {}
+
+        # ---- M1
+        material = {"verses": [{"locus": v["locus"], "text": v["text"],
+                                "words": [{"ref": w["ref"], "form": w["form"], "pada": w["pada"], "grammar": w["grammar_line"],
+                                           "lexeme_id": w["lexeme_id"], "closed": w["closed"],
+                                           "members": [{"ref": m["ref"], "stem": m["stem"]} for m in w.get("members") or []]}
+                                          for w in v["words"]],
+                                "forks": v["forks"], "form_facts": v["form_facts"]} for v in prepared["verses"]],
+                    "grammar_evidence": prepared["layers"].get("grammar", []),
+                    "morphemes": prepared["layers"].get("morphemes", []),
+                    "lexical": prepared["layers"].get("lexical", []),
+                    "usage": prepared["layers"].get("usage", [])}
+        cuts = getattr(self.provider, "cut_rules", None) or DEFAULT_CUTS
+        self.record["budget"] = {"m1_per_verse": M1_BUDGET}
+        try:
+            material, applied, sizes = apply_budget(material, len(self.loci), cuts)
+        except BudgetError as e:
+            self.record["budget"].update({"cuts": e.cuts, "m1_chars_by_layer": e.sizes})
+            raise
+        self.record["budget"].update({"cuts": applied, "m1_chars_by_layer": sizes})
+        lexemes = {w["lexeme_id"] for v in prepared["verses"] for w in v["words"]} | \
+                  {m["lexeme_id"] for v in prepared["verses"] for w in v["words"] for m in w.get("members") or []}
+        known = {}
+        for g in (x for v in prepared["verses"] for x in C.governing(v, self.owner, self.row_roots)):
+            if g["via"] != "same_root":
+                w = C.Ctx(prepared).word_of(g["ref"]) or {}
+                known.setdefault(w.get("lexeme_id"), []).append({"sense_id": g["row"]["sense_id"], "source": "owner row"})
+        for lex, ps in L.precedents(lexemes, book_rows, run_rows).items():
+            for p in ps:
+                for sid in p["sense_id"].split("+"):
+                    known.setdefault(lex, []).append({"sense_id": sid, "text": (p.get("sense_text") or {}).get(sid)})
+        material["known_senses"] = {k: [dict(t) for t in {tuple(sorted(x.items())) for x in v}] for k, v in sorted(known.items())}
+        self.evidence |= collect_evidence_ids({"x": material["usage"]})
+        sha = K.sha256(material)
+        prompt = prompt_m1(self.pid, material, sha, self.rule_text)
+        content, allr = self.refs()
+        forks = {f["fork_id"]: {o["option_id"] for o in f["options"]} for v in prepared["verses"] for f in v["forks"]}
+        m1ctx = {"loci": self.loci, "content_refs": content, "all_refs": allr, "forks": forks, "evidence_ids": self.evidence}
+        if self.dry:
+            S.write_atomic(self.dir / "dry" / "M1.prompt.txt", prompt)
+            self.record["status"] = "dry"
+            self.record["m1_prompt_chars"] = len(prompt)
+            return
+        self.m1, m1_thread = self.call("M1", "M1", prompt, sha, m1ctx, None)
+        if self.m1.get("usage_requests"):
+            sheets = self.provider.more_usage(self.m1["usage_requests"])
+            m1ctx = {**m1ctx, "evidence_ids": self.evidence | collect_evidence_ids({"x": sheets})}
+            self.evidence = m1ctx["evidence_ids"]
+            sha = K.sha256(sheets)
+            self.m1, _ = self.call("M1U", "M1", prompt_m1u(self.pid, sheets, sha), sha, m1ctx, m1_thread)
+        self.record["m1"] = self.m1
+        blocking = [o for o in self.m1["open"] if o["blocking"]]
+        if blocking:
+            raise Blocked(f"M1 left blocking questions: {[o['question'] for o in blocking]}")
+
+        # ---- precedents and owner rows for the writer
+        senses = self.m1_senses()
+        words = {K.ref_str(K.ref_key(w["ref"])): w for v in prepared["verses"] for w in v["words"]}
+        words.update({K.ref_str(K.ref_key(m["ref"])): m for v in prepared["verses"] for w in v["words"] for m in w.get("members") or []})
+        owner_view, decided = [], {}
+        for v in prepared["verses"]:
+            for g in C.governing(v, self.owner, self.row_roots):
+                r = g["row"]
+                owner_view.append({"ref": g["ref"], "via": g["via"], "row_id": r["row_id"], "policy": r["policy"],
+                                   "keep": r["forms"], "english": r["english"], "forbidden": r["forbidden"]})
+                rs = K.ref_str(K.ref_key(g["ref"]))
+                if g["via"] != "same_root" and (r["policy"] == "preserve" or r["english"]):
+                    decided[rs] = {"by": r["row_id"], "english": r["english"][0] if r["english"] else r["forms"][0],
+                                   "how": "translate" if r["policy"] == "translate" else "keep"}
+        for rs in content:
+            w = words[rs]
+            if rs in senses and rs not in decided:
+                fx = L.fixed_precedent(L.key_id(w["lexeme_id"], senses[rs], w["construction"]), book_rows, run_rows)
+                if fx:
+                    self.fixed[rs] = {"english": fx["headword"] or fx["english"], "how": fx["how"],
+                                      "sense_cited": fx["sense_cited"]}
+                    decided[rs] = {"by": "precedent", "english": fx["english"], "how": fx["how"],
+                                   "sense_cited": fx["sense_cited"]}
+        precedent_view = L.precedents(lexemes, book_rows, run_rows)
+
+        # ---- M2-A
+        a_material = {"verses": [{"locus": v["locus"], "text": v["text"],
+                                  "words": [{"ref": w["ref"], "pada": w["pada"], "grammar": w["grammar_line"],
+                                             "closed": w["closed"]} for w in v["words"]],
+                                  "forks": v["forks"], "form_facts": v["form_facts"]} for v in prepared["verses"]],
+                      "understanding": self.m1, "owner_rows": owner_view, "precedents": precedent_view,
+                      "declare": sorted(content - set(decided)), "decided": decided}
+        sha = K.sha256(a_material)
+        actx = {"required_refs": content - set(decided), "allowed_refs": allr, "senses": senses}
+        self.m2a, self.writer = self.call("M2A", "M2A", prompt_m2a(self.pid, a_material, sha, self.rule_text), sha, actx, None)
+
+        # ---- code answers by key (forward lookup only)
+        reqs = []
+        for w in self.m2a["words"]:
+            rs = K.ref_str(K.ref_key(w["ref"]))
+            ef = english_form(w["english_form"], self.provider)
+            fixed_eng = (decided.get(rs) or {}).get("english")
+            for c in w["candidates"]:
+                if fixed_eng and c.lower() == fixed_eng.lower():
+                    continue
+                reqs.append({"kind": "dictionary", "ref": rs, "word": c, **ef})
+            word = words.get(rs) or {}
+            root_key = word.get("root_id") or (word.get("root") or {}).get("root")   # the Dhātupāṭha id: no homonym
+            if root_key and rs not in decided:
+                reqs.append({"kind": "family", "ref": rs, "root": root_key, **ef})
+            reqs += [{"kind": "formation", "ref": rs, "form": f["form"], "parts": f["parts"]} for f in w["formations"]]
+            reqs += [{"kind": "phrase", "ref": rs, "text": p} for p in w["phrases"]]
+        block = consult(self.provider, self.lk, reqs, DICT_BUDGET * len(self.loci))
+        self.record["dictionary_chars"] = len(block)
+        view = [{"locus": v["locus"], "words": [{"i": w["ref"]["i"], "pada": w["pada"], "content": not w["closed"]}
+                                                for w in v["words"]]} for v in prepared["verses"]]
+        sha = K.sha256({"answers": block, "verses": view})
+        b, self.writer = self.call("M2B", "M2B", prompt_m2b(self.pid, block, view, sha), sha, self.verse_ctx(), self.writer)
+        self.take(b)
+        self.fix_loop("B")
+
+        # ---- M4 witnesses (fresh thread; the first prompt that carries commentary material)
+        wit = self.provider.witnesses(self.loci, prepared)
+        self.witness_sha = K.sha256(wit)
+        m4_material = {"verses": [{"locus": v["locus"], "text": v["text"]} for v in prepared["verses"]],
+                       "construal": self.m1["verses"], "forks": [f for v in prepared["verses"] for f in v["forks"]],
+                       "chosen": self.m1["forks"], "lines": self.lines_view(), "witnesses": wit["items"]}
+        sha = K.sha256(m4_material)
+        option_ids = {o for opts in forks.values() for o in opts}
+        m4ctx = {"all_refs": allr, "forks": forks, "witness_ids": [x["id"] for x in wit["items"]], "reserved_ids": option_ids}
+        m4, _ = self.call("M4", "M4", prompt_m4(self.pid, m4_material, sha, self.rule_text), sha, m4ctx, None)
+        self.readings = m4["readings"]
+        self.record["readings"] = [{k: r[k] for k in r if k != "witness_ids"} for r in self.readings]
+        self.record["doctrinal"] = len(m4["doctrinal"])
+        missing = [{k: r[k] for k in ("id", "ref", "fork_id", "option_ids", "validity_basis")}
+                   for r in self.readings if not r["in_line"]]
+        if missing:
+            sha = K.sha256(missing)
+            dctx = self.verse_ctx(missing_readings={r["id"]: r["fork_id"] for r in missing})
+            d, self.writer = self.call("M2D", "M2D", prompt_m2d(self.pid, missing, "", sha), sha, dctx, self.writer)
+            self.required = {p["reading_id"]: ("any" if next(r for r in missing if r["id"] == p["reading_id"])["fork_id"]
+                                               else "primary") for p in d["placements"] if p["placed"] != "rejected"}
+            self.record["placements"] = d["placements"]
+            self.take(d)
+            self.fix_loop("D")
+
+        # ---- M5 review (fresh; no commentary text) and revision
+        ctx = self.ctx()
+        self.facts = C.writer_facts(self.states, ctx)
+        cited = {d["sense_cited"]: ctx.sense_info(d["sense_cited"]) for st in self.states.values()
+                 for d in st["decisions"] if d.get("sense_cited")}
+        r_material = {"verses": [{"locus": v["locus"], "text": v["text"]} for v in prepared["verses"]],
+                      "interpretation": {"construal": self.m1["verses"], "forks": self.m1["forks"], "words": self.m1["words"],
+                                         "readings": self.record["readings"]},
+                      "owner_rows": owner_view, "lines": self.lines_view(with_sha=True), "cited_senses": cited,
+                      "facts": self.facts}
+        sha = K.sha256(r_material)
+        known_ids = (self.evidence | set(self.lk.all_senses()) | ctx.reading_ids() | {f["id"] for f in self.facts} |
+                     {s for w in self.m1["words"] for s in (x["sense_id"] for x in w["active_senses"])})
+        review, _ = self.call("M5R", "M5R", prompt_m5r(self.pid, r_material, sha, self.rule_text), sha,
+                              {"loci": self.loci, "known_ids": KnownIds(known_ids, ctx.sense_info)}, None)
+        self.record["review"] = review
+        findings = review["findings"]
+        if findings:
+            reqs = []
+            for f in findings:
+                for d in ((f.get("edit") or {}).get("new") or {}).get("decisions") or []:
+                    if d["how"] == "translate":
+                        reqs.append({"kind": "dictionary", "ref": K.ref_str(K.ref_key(d["ref"])), "word": d["english"],
+                                     "pos": d["pos"], "form": None})
+                    reqs += [{"kind": "dictionary", "ref": K.ref_str(K.ref_key(d["ref"])), "word": c["word"],
+                              "pos": None, "form": None} for c in d["candidates_checked"]]
+            block = consult(self.provider, self.lk, reqs, DICT_BUDGET * len(self.loci))
+            sha = K.sha256({"findings": findings, "answers": block})
+            rev, self.writer = self.call("M5V", "M5V", prompt_m5v(self.pid, findings, block, sha), sha,
+                                         {"finding_ids": [f["id"] for f in findings]}, self.writer)
+            self.apply_review(findings, rev["decisions"])
+        self.finish()
+
+    def lines_view(self, with_sha=False) -> list:
+        return [{"locus": loc, **K.bundle(st), **({"base_sha256": K.bundle_sha(st)} if with_sha else {})}
+                for loc, st in self.states.items()]
+
+    def take(self, payload):
+        """A writer turn's complete verses become the state; vocabulary it used without asking is looked up now,
+        and those records are shown with the next correction turn."""
+        self.states = {v["locus"]: {"primary": v["primary"], "second": v["second"], "decisions": v["decisions"]}
+                       for v in payload["verses"]}
+        self.unasked = self.lookup_new_vocabulary()
+
+    def lookup_new_vocabulary(self) -> str:
+        """Code looks up vocabulary a writer turn used without having asked for it; the block shows it."""
+        reqs = []
+        for st in self.states.values():
+            for d in st["decisions"]:
+                rs = K.ref_str(K.ref_key(d["ref"]))
+                if d["how"] == "translate" and not self.lk.has_word(d["english"]):
+                    reqs.append({"kind": "dictionary", "ref": rs, "word": d["english"], "pos": d["pos"], "form": None})
+                if d["how"] == "form" and d["english"] not in self.lk.formation:
+                    reqs.append({"kind": "formation", "ref": rs, "form": d["english"], "parts": []})
+                reqs += [{"kind": "dictionary", "ref": rs, "word": c["word"], "pos": None, "form": None}
+                         for c in d["candidates_checked"] if not self.lk.has_word(c["word"])]
+        return consult(self.provider, self.lk, reqs, DICT_BUDGET * len(self.loci))
+
+    def fix_loop(self, after: str):
+        """Turn C: only on hard errors (CRITIQUE_2 N3), with the facts when there are any; at most MAX_FIX rounds;
+        exhausted errors block the passage."""
+        for n in range(1, MAX_FIX + 2):
+            ctx = self.ctx()
+            self.hard = C.hard_errors(self.states, ctx)
+            if not self.hard:
+                return
+            if n > MAX_FIX:
+                self.record["hard_errors"] = self.hard
+                raise Blocked(f"hard errors remain after {MAX_FIX} correction round(s): {[e['msg'] for e in self.hard][:5]}")
+            facts = C.writer_facts(self.states, ctx)
+            block = self.unasked
+            sha = K.sha256({"errors": self.hard, "facts": facts, "answers": block})
+            cctx = self.verse_ctx(answer_ids=[e["id"] for e in self.hard] + [f["id"] for f in facts])
+            c, self.writer = self.call(f"M2C{after}{n}", "M2C", prompt_m2c(self.pid, self.hard, facts, block, sha), sha,
+                                       cctx, self.writer)
+            self.record.setdefault("corrections", []).append({"after": after, "round": n, "errors": len(self.hard),
+                                                              "answers": c["answers"]})
+            self.take(c)
+
+    def apply_review(self, findings, decisions):
+        by = {f["id"]: f for f in findings}
+        edits, open_, declined = [], [], []
+        for d in decisions:
+            f = by[d["finding_id"]]
+            if not d["accepted"]:
+                declined.append({"finding_id": f["id"], "severity": f["severity"], "why": d["why"]})
+            elif f["edit"] is None:
+                if f["severity"] in ("S1", "S2"):
+                    open_.append({"finding_id": f["id"], "why": "accepted, but the finding carries no edit"})
+            else:
+                edits.append({"edit": f["edit"], "finding_id": f["id"]})
+        new, results = C.apply_edits(self.states, edits, self.ctx())
+        self.states = new
+        self.lookup_new_vocabulary()
+        for r in results:
+            if not r["applied"] and by[r["finding_id"]]["severity"] in ("S1", "S2"):
+                open_.append({"finding_id": r["finding_id"], "why": "edit rejected by code", "errors": r["errors"]})
+        self.record["edits"] = results
+        self.record["declined_findings"] = declined
+        self.record["open_findings"] = open_
+
+    def finish(self):
+        ctx = self.ctx()
+        self.hard = C.hard_errors(self.states, ctx)
+        self.facts = C.writer_facts(self.states, ctx)
+        self.record["hard_errors"] = self.hard
+        self.record["facts"] = self.facts
+        rows, refused = L.rows_from_state(self.prepared, self.states, self.m1, self.hard, self.run)
+        self.rows = rows
+        self.record["library"] = {"rows": len(rows), "refused": refused}
+        blocked = bool(self.hard) or bool(self.record.get("open_findings"))
+        self.record["status"] = "blocked" if blocked else "committed"
+        if blocked:
+            self.record["blocked"] = "hard errors or material findings remain open; no library rows written"
+            return
+        L.RunLibrary(self.run_dir).add_passage(self.loci, rows)
+
+
+def run_passage(loci, run, provider, model, **kw) -> Passage:
+    return Passage(loci, run, provider, model, **kw).run_loop()
+
+
+# ------------------------------------------------------------------ chapter-end and book-end consistency
+def prompt_cc(scope, listing, lines, sha) -> str:
+    return (f"CALL CC — CONSISTENCY ({scope}). Each key below (lexeme | sense | construction) is rendered in more than "
+            f"one way, with no recorded difference of sense. For each, decide: unify (give the edits that make the "
+            f"renderings one), or distinct (the senses differ: give the edits that record the different sense ids in "
+            f"the decisions). Edits use the verse bundles and base_sha256 shown; reason_ids name the key and anything "
+            f"recorded on purpose an edit removes.\nKEYS:\n{_j(listing)}\n\nVERSES:\n{_j(lines)}\n\n"
+            + K.contract_text("CC", scope, sha, K.CC))
+
+
+def consistency_pass(scope: str, passages: list[Passage], rows: list[dict], model, store_dir: Path,
+                     retry: bool = False) -> dict:
+    """List keys rendered differently (library.consistency_listing); if any, one call decides; edits go through
+    checks.apply_edits per passage, are re-checked, and the passages' run-library rows are rewritten."""
+    listing = L.consistency_listing(rows)
+    rep = {"scope": scope, "listing": listing, "applied": [], "rejected": []}
+    if not listing:
+        return rep
+    occ_loci = {o.split("#")[0] for k in listing for r in k["renderings"] for o in r["occurrences"]}
+    by_locus = {loc: p for p in passages for loc in p.loci}
+    lines = [{"locus": loc, **K.bundle(by_locus[loc].states[loc]), "base_sha256": K.bundle_sha(by_locus[loc].states[loc])}
+             for loc in sorted(occ_loci, key=locus_key) if loc in by_locus]
+    sha = K.sha256({"listing": listing, "lines": lines})
+    store = S.CallStore(store_dir)
+    res = S.run_call(store, seq=1, call_id="CC", stage="CC", prompt=prompt_cc(scope, listing, lines, sha),
+                     deps={"input_sha256": sha}, thread_in=None, model=model, retry=retry, meta={"passage": scope},
+                     validate=lambda raw: K.validate_answer(raw, "CC", scope, sha,
+                                                            {"key_ids": [k["key_id"] for k in listing],
+                                                             "loci": {x["locus"] for x in lines}}),
+                     correction=lambda errs: correction_prompt("CC", scope, sha, errs))
+    store.commit(1)
+    rep["decisions"] = res.payload["items"]
+    for p in passages:
+        edits = [{"edit": e, "finding_id": it["key_id"]} for it in res.payload["items"] for e in it["edits"]
+                 if e["locus"] in p.loci]
+        if not edits:
+            continue
+        p.states, results = C.apply_edits(p.states, edits, p.ctx())
+        rep["applied"] += [r for r in results if r["applied"]]
+        rep["rejected"] += [r for r in results if not r["applied"]]
+        p.finish()
+        p.record["consistency"] = {"scope": scope, "results": results}
+        p.save()
+    S.write_atomic(store_dir / "report.json", json.dumps(rep, ensure_ascii=False, indent=1))
+    return rep
