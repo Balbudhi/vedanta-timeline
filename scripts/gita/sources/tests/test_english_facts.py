@@ -253,7 +253,7 @@ class Bridge(unittest.TestCase):
                     dps.add((r["root"], r["dp"]))
         have = {(r["root"], r["dp"]) for r in E.load_bridge()["roots"]}
         self.assertEqual(dps - have, set())
-        self.assertGreaterEqual(len(dps), 90)
+        self.assertGreaterEqual(len(dps), 50)   # guards only against an empty or unreadable store; the store changes
 
     def test_row_semantics(self):
         b = E.load_bridge()
@@ -275,6 +275,134 @@ class Bridge(unittest.TestCase):
         self.assertIn("voice", [e["word"] for e in rows[("vac", "02.0058")]["pie"][0]["evidence"]])
         # a wrong-homonym hit is rejected, not used: bight is bhuj 'bend', not bhuj 'enjoy, protect'
         self.assertFalse(rows[("bhuj", "07.0017")]["verified"])
+
+
+def store_root_keys(paths=False):
+    """(root, dp) of every reading the grammar store gives in the 700 verses: analysis.root and the roots inside
+    derivations, forks, variants, compound members and formation; not root_homonyms (Dhātupāṭha homonym lists)
+    nor root_unsupported (roots the store rejected). Read from the store, independently of the bridge."""
+    keys, primary = set(), set()
+
+    def walk(o, skip):
+        if isinstance(o, dict):
+            if not skip and "dp" in o and "root" in o:
+                keys.add((o["root"], o["dp"]))
+            for k, v in o.items():
+                walk(v, skip or k in ("root_homonyms", "root_unsupported"))
+        elif isinstance(o, list):
+            for v in o:
+                walk(v, skip)
+
+    for f in glob.glob(str(GRAMMAR / "*.json")):
+        for w in json.loads(Path(f).read_text(encoding="utf-8"))["words"]:
+            walk(w, False)
+            r = (w.get("analysis") or {}).get("root")
+            if isinstance(r, dict) and r.get("dp"):
+                primary.add((r["root"], r["dp"]))
+    return keys, primary
+
+
+@unittest.skipIf(MISSING, f"sources not built: {MISSING}")
+class WholeGitaBridge(unittest.TestCase):
+    """The bridge for every root the store gives anywhere in the Gītā (2026-11-11.4). Expected words come from the
+    handbooks' etyma checked against etym.db (sqlite: pie table and etymology texts, quoted below), and the
+    must-exclude words are etym.db's own candidates for the same PIE root (pie table) whose sense is not the root's,
+    or shapes of noise (suffix compounds, technical coinages)."""
+    MUST = {  # dp: words that must be in the family (members or closure)
+        "06.0139": ["murder", "mortal", "immortal", "mortality", "moribund", "ambrosia"],   # mṛ 'die', *mer-
+        "01.1151": ["cook", "kitchen", "concoct", "decoction", "dyspepsia"],                # pac 'cook', *pekʷ-
+        "01.1082": ["memory", "remember", "commemorate", "memorial", "rememberer"],        # smṛ, *(s)mer-
+        "08.0001": ["thin", "extend", "tension", "tenuous", "attenuate", "thinness"],       # tan 'stretch', *ten-
+        "01.1074": ["potion", "potable", "imbibe", "beverage"],                              # pā 'drink', *peh₃-
+        "01.0080": ["light", "lea", "lucid", "illuminate"],                                  # lok, loka, *lewk-
+        "03.0010": ["donate", "donor", "dative", "endow", "render", "dowry"],                # dā 'give', *deh₃-
+        "01.0963": ["same", "similar", "simultaneous", "sameness"],                          # sama, *sem-
+        "06.0003": ["teach", "token", "indicate", "teacher"],                                # diś 'show', *deyḱ-
+        "02.0045": ["wind", "weather", "ventilate"],                                         # vā 'blow', *h₂weh₁-
+        "01.1121": ["pure", "purify", "purge", "purity"],                                    # pū 'purify', *pewH-
+        "04.0065": ["foot", "fetter", "pedestrian", "pedal"],                                # pad, *ped-
+        "09.0071": ["grab", "grasp"],                                                        # grah 'seize', *gʰrebʰ-
+        "07.0004": ["relinquish", "relic", "derelict"],                                      # ric 'leave', *leykʷ-
+        "02.0063": ["sweven", "somnolent", "insomnia", "hypnosis"],                          # svap 'sleep', *swep-
+        "10.0466": ["mix", "mixture", "medley", "unmixed"],                                  # miśra, *meyḱ-
+    }
+    NOT = {  # etym.db pie-table words of the same PIE root whose sense is not the root's, plus noise
+        "06.0139": ["mortgage", "amortize", "nightmare", "marsh", "mare", "morbid", "mermaid", "rosemary"],
+        "01.1151": ["apricot", "biscuit", "pumpkin", "melon", "terracotta", "precocious", "quitter", "pepsin", "peptide"],
+        "01.1082": ["polymer", "merit", "demur", "moratorium", "mourn", "memorandum"],
+        "08.0001": ["tennis", "tenant", "tungsten", "tune", "tent", "contain", "sustain", "serotonin", "lieutenant"],
+        "01.1074": ["poison", "symposium", "supper", "sup"],
+        "01.0080": ["laser", "lynx", "lunatic", "leucine", "lunar", "luciferase", "lux"],
+        "03.0010": ["date", "die", "add", "tradition", "treason", "vend", "edit", "mandate", "abandon", "pardon",
+                    "condone", "antidote", "anecdote"],
+        "01.0963": ["handsome", "billion", "firmware", "foursome", "summer", "seem", "some", "assemble", "haploid"],
+        "06.0003": ["judge", "dictionary", "verdict", "toe", "avenge", "preach", "paradigm", "dictate"],
+        "02.0045": ["athlete", "window", "fan", "velodrome", "nirvana", "vent"],
+        "01.1121": ["computer", "deputy", "pity", "dispute", "account", "amputate", "reputation", "pious"],
+        "04.0065": ["octopus", "giraffe", "pioneer", "pawn", "impeccable", "trapeze", "pedigree", "impede", "podium"],
+        "09.0071": ["grave", "groove", "grub", "engrave"],
+        "07.0004": ["loan", "lend", "eclipse", "delinquent"],
+        "02.0063": ["hypnotize", "dicknosis", "somnambulation"],
+        "10.0466": ["meddle", "mash", "smash", "melee", "promiscuous"],
+    }
+
+    def test_every_root_the_store_gives_in_the_whole_gita_has_a_row(self):
+        keys, primary = store_root_keys()
+        have = {(r["root"], r["dp"]) for r in E.load_bridge()["roots"]}
+        self.assertEqual(keys - have, set())
+        self.assertGreaterEqual(len(primary), 300)  # 325 primary keys after the 2026-11-11 rebuild
+        self.assertGreaterEqual(len(keys), 480)     # 499 with derivations, forks, variants, compounds, formation
+
+    def test_required_and_excluded_words(self):
+        for dp, must in self.MUST.items():
+            res = E.root_family(dp, cap=1000)
+            self.assertEqual((res["status"], res["bridge"]), ("ok", "found"), dp)
+            got = set(family_words(res))
+            for w in must:
+                self.assertIn(w, got, f"{dp}: {w}")
+            self.assertFalse(got & set(self.NOT[dp]), (dp, got & set(self.NOT[dp])))
+
+    def test_verified_only_with_sanskrit_evidence(self):
+        rows = {(r["root"], r["dp"]): r for r in E.load_bridge()["roots"]}
+        # etym.db 'sweven' (OE swefn): "Sanskrit स्वप्न (svápna, “sleep; dream”)", PIE *swep-
+        self.assertTrue(rows[("svap", "02.0063")]["verified"])
+        self.assertIn("sweven", [e["word"] for e in rows[("svap", "02.0063")]["pie"][0]["evidence"]])
+        # smṛ: no etym.db entry ties a Sanskrit form of smṛ to *(s)mer- (only the loans Smriti, Smarta): handbooks only
+        self.assertFalse(rows[("smṛ", "01.1082")]["verified"])
+        self.assertIn("handbooks", rows[("smṛ", "01.1082")]["note"])
+        # sama: etym.db 'summer' names Sanskrit samā 'season', another word; the hit is rejected, 'same' kept
+        sam = rows[("sam", "01.0963")]
+        self.assertEqual([e["word"] for e in sam["pie"][0]["evidence"]], ["same"])
+        self.assertTrue(any(x.startswith("summer:") for x in sam["rejected_evidence"]))
+
+    def test_store_root_errors_are_stated_not_bridged(self):
+        # pañca 'five' (13.5, 18.13) is the numeral, not from paci vistāravacane: no family, the note says so
+        res = E.root_family("10.0153")
+        self.assertEqual(res["bridge"], "no_secure_pie")
+        self.assertIn("five", res["note"])
+        # deha (2.13) is given dah 'burn'; the family of dah stays empty, the note names √dih
+        res = E.root_family("01.1146")
+        self.assertEqual((res["bridge"], res.get("members", [])), ("found", []))
+        self.assertIn("√dih", res["note"])
+        # vara 'best' (8.4) given vṛ 'cover': the row keeps vṛ's own etymon and says vara is from vṛ 'choose'
+        self.assertIn("choose", E.root_family("10.0345")["note"])
+
+    def test_homonyms_with_different_etyma_are_ambiguous(self):
+        self.assertEqual(E.root_family("dā")["status"], "ambiguous")      # dā 'give' *deh₃- vs dā 'cut' *deh₂-
+        self.assertEqual(E.root_family("bhuj")["status"], "ambiguous")    # bhuj 'bend' *bʰewgʰ- vs 'enjoy' *bʰewg-
+        self.assertEqual(E.root_family("06.0153")["pie"], "*bʰewgʰ- 'bend'")
+        self.assertIn("bight", family_words(E.root_family("06.0153")))
+        self.assertEqual(E.root_family("vid")["status"], "ok")            # four vid homonyms, one PIE root
+
+    def test_no_proper_noun_or_suffix_noise_in_new_families(self):
+        b = E.load_bridge()
+        new = {r["dp"] for r in b["roots"] if r["status"] == "found" and r.get("source") and
+               r["pie"][0]["id"] in {"pekʷ-", "ten-", "sem-", "deh₃-", "lewk-", "ped-", "pleh₁-", "meh₁-:measure"}}
+        self.assertGreaterEqual(len(new), 8)
+        for dp in sorted(new):
+            for w in family_words(E.root_family(dp, cap=1000)):
+                self.assertTrue(w.islower() and w.isalpha(), (dp, w))
+                self.assertFalse(w.endswith(("ware", "some", "oid", "like", "wise", "nosis")), (dp, w))
 
 
 @unittest.skipIf(MISSING, f"sources not built: {MISSING}")
