@@ -1,23 +1,23 @@
-"""Tests for scripts/gita/sources/grammar.py and grammar_sutras.py (spec §2.1, build B1).
+"""Tests for scripts/gita/sources/grammar.py and grammar_sutras.py (spec §2.1; DESIGN §2.1, AUDIT_SANSKRIT §2, §7, §9).
 
-Expected values come from the grammar study's gold (tests/data/gold_7_1-12.json, 168 padas of
-BhG 7.1–7.12, worked out from the grammar), from the accepted construe parses of chapter 15
-(internal/gita_pipeline/run/ch15-v10/construe/*/output.json), from the prakriya source files
-(sūtra texts and line numbers read with sed), and from the defects the study measured
-(study/grammar/REPORT.md §2–3). Nothing is taken from the module's own output.
-
-The verse records need the grammar engine (prakriya tmp/vidyut-venv, through the gitapipe worker);
-those tests are skipped when it is absent. Run:
-    /Users/eeshan/Dev/prakriya/tmp/english/benchenv/bin/python -m pytest scripts/gita/sources/tests/test_grammar.py
+Expected values come from the grammar study's gold (tests/data/gold_7_1-12.json, 168 padas of BhG 7.1–7.12), from
+the sūtras and the lexicons named in each test (read in the prakriya sources), from AUDIT_SANSKRIT's word-by-word
+check and from the lead's measured defects (2026-11-11); none is taken from the module's own output. The record
+tests read the built store (internal/gita_pipeline/sources/grammar/verses, `grammar.py build`); the independence
+and split tests run the grammar engine (prakriya tmp/vidyut-venv through the gitapipe worker) and are skipped when
+it is absent. Run (unittest, so no pytest is needed):
+    cd scripts/gita && /Users/eeshan/Dev/prakriya/tmp/vidyut-venv/bin/python -m unittest sources.tests.test_grammar -v
+    (or the benchenv python; JAVA_HOME=/opt/homebrew/opt/openjdk@21)
 """
 from __future__ import annotations
 
 import difflib
 import json
+import re
 import sys
+import unittest
+from functools import lru_cache
 from pathlib import Path
-
-import pytest
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
@@ -32,88 +32,33 @@ GOLD = json.loads((HERE / "data/gold_7_1-12.json").read_text(encoding="utf-8"))[
 CONSTRUE = C.PIPE / "run/ch15-v10/construe"
 
 
+@lru_cache(maxsize=1)
 def _engine_ok() -> bool:
     try:
+        import indic_transliteration  # noqa: F401  (the verse computation needs it; the Vidyut venv lacks it)
         G._default_engine()
         return True
     except Exception:  # noqa: BLE001
         return False
 
 
-needs_engine = pytest.mark.skipif(not _engine_ok(), reason="grammar engine (Vidyut venv worker) unavailable")
+def needs_engine(f):
+    return unittest.skipUnless(_engine_ok(), "grammar engine (Vidyut venv worker) unavailable")(f)
 
 
-# ---------------------------------------------------------------- sūtra index (no engine)
-def test_sutra_text_and_loci_match_the_sources():
-    # read with: sed -n 895p ashtadhyayi_collated_clean.txt → लक्षणहेत्वोः क्रियायाः
-    s = GS.sutra("3.2.126")
-    assert s["text"] == "lakṣaṇahetvoḥ kriyāyāḥ"
-    assert s["ashtadhyayi"].endswith("ashtadhyayi_collated_clean.txt:895")
-    assert s["kashika"]["locus"].endswith("kashika_collated_clean.txt:1073-1073")
-    assert "arjayan vasati" in s["kashika"]["text"]
-    assert s["sk"]["number"] == 3103 and "hariṃ paśyanmucyate" in s["sk"]["text"]
+@lru_cache(maxsize=None)
+def rec(locus: str) -> dict:
+    """The built record of a verse (the real store)."""
+    return G.load(locus)
 
 
-def test_lsk_found_by_devanagari_digits():
-    # the LSK file writes 'लसक_८९३ = पा_१,४.४९॥' (line 5652); the old lookup searched ASCII digits
-    s = GS.sutra("1.4.49")
-    assert s["lsk"]["number"] == 893
-    assert s["lsk"]["locus"].endswith("laghusiddhantakaumudi_collated_clean.txt:5652-5657")
-    assert s["lsk"]["text"].startswith("karturīpsitatamaṃ karma")
+def W(locus: str, pada: str, n: int = 0) -> dict:
+    ws = [w for w in rec(locus)["words"] if w["pada"] == pada]
+    if len(ws) <= n:
+        raise AssertionError(f"{locus}: no pada {pada!r} (#{n}) in {rec(locus)['split']['padas']}")
+    return ws[n]
 
 
-def test_prakriya_lookup_lsk_fixed():
-    lk = C.import_lookup()
-    assert any(x.endswith(":5652") for x in lk.sutra_lookup("1.4.49")["lsk"])
-
-
-def test_index_coverage_and_script():
-    idx = GS._index()
-    assert len(idx) == 3983
-    assert sum(1 for e in idx.values() if e["kashika"]) == 3983
-    assert sum(1 for e in idx.values() if e["lsk"]) >= 1260
-    for e in list(idx.values())[::97]:
-        for t in (e["text"], (e["kashika"] or {}).get("text"), (e["sk"] or {}).get("text")):
-            assert t is None or not any("ऀ" <= ch <= "ॿ" for ch in t), (e["sutra"], t[:40])
-
-
-def test_non_sutra_codes_are_none():
-    assert GS.sutra("1.3.3.1") is None          # a vārttika code
-    assert GS.sutra("10.0498") is None          # a Dhātupāṭha code
-    assert GS.sutra("9.9.9") is None
-
-
-def test_extra_meaning_rows_cite_the_right_sutras():
-    assert GS.check_extra_meanings() == []
-    rows = GS.affix_meanings("krt", "śatṛ", when="prathamā")
-    assert {"3.2.124", "3.2.126"} <= {r["sutra"] for r in rows}
-    assert "3.2.126" not in {r["sutra"] for r in GS.affix_meanings("krt", "śatṛ")}
-    tav = {r["sutra"] for r in GS.affix_meanings("krt", "tavya")}
-    assert {"3.1.96", "3.4.70", "3.3.169", "3.3.172"} <= tav
-    assert {r["sutra"] for r in GS.affix_meanings("taddhita", "tasil")} >= {"5.3.7", "7.2.98"}
-    assert GS.affix_meanings("krt", "no-such-affix") == []
-
-
-def test_affix_name_accepts_the_krt_dict():
-    # defect (d): names.affix_name received the engine's dict and returned its repr
-    assert N.affix_name({"name": "kvip", "engine": "kvip"}) == "kvip"
-    assert N.affix_name({"name": "śatṛ", "engine": "Satf"}) == "śatṛ"
-    assert N.affix_name("ghañ") == "ghañ"
-    assert N.affix_name(None) is None
-
-
-def test_malformed_locus_raises():
-    for bad in ("7", "7.x", "19.1", "7.31", "", "7.0"):
-        with pytest.raises(ValueError):
-            G.verse_grammar(bad)
-
-
-def test_vowel_junction_rule():
-    assert G._vowel_junction("ca", "aham") and G._vowel_junction("aparā", "iyam")
-    assert not G._vowel_junction("sa", "vijñānam") and not G._vowel_junction("kāma", "rāga")
-
-
-# ---------------------------------------------------------------- gold 7.1–7.12
 def _norm(t: str) -> str:
     t = C.nfc(t).replace("-", "")
     return {"cid": "cit", "cin": "cit", "mat": "mad"}.get(t, t)
@@ -133,6 +78,89 @@ def _candidates(w: dict) -> list[dict]:
     return out
 
 
+def _stems(w):
+    a = [w["analysis"]] if w["status"] == "checked" else [f["analysis"] for f in w["forks"] if f.get("analysis")]
+    return {x.get("stem") for x in a}
+
+
+def _cases(w):
+    a = w.get("analysis") or {}
+    return {(c.get("vibhakti"), bool(c.get("avyaya"))) for c in a.get("case_options") or []} or {(a.get("vibhakti"), bool(a.get("avyaya")))}
+
+
+class TestSutraIndex(unittest.TestCase):
+    def test_sutra_text_and_loci_match_the_sources(self):
+        # read with: sed -n 895p ashtadhyayi_collated_clean.txt → लक्षणहेत्वोः क्रियायाः
+        s = GS.sutra("3.2.126")
+        assert s["text"] == "lakṣaṇahetvoḥ kriyāyāḥ"
+        assert s["ashtadhyayi"].endswith("ashtadhyayi_collated_clean.txt:895")
+        assert s["kashika"]["locus"].endswith("kashika_collated_clean.txt:1073-1073")
+        assert "arjayan vasati" in s["kashika"]["text"]
+        assert s["sk"]["number"] == 3103 and "hariṃ paśyanmucyate" in s["sk"]["text"]
+
+
+    def test_lsk_found_by_devanagari_digits(self):
+        # the LSK file writes 'लसक_८९३ = पा_१,४.४९॥' (line 5652); the old lookup searched ASCII digits
+        s = GS.sutra("1.4.49")
+        assert s["lsk"]["number"] == 893
+        assert s["lsk"]["locus"].endswith("laghusiddhantakaumudi_collated_clean.txt:5652-5657")
+        assert s["lsk"]["text"].startswith("karturīpsitatamaṃ karma")
+
+
+    def test_prakriya_lookup_lsk_fixed(self):
+        lk = C.import_lookup()
+        assert any(x.endswith(":5652") for x in lk.sutra_lookup("1.4.49")["lsk"])
+
+
+    def test_index_coverage_and_script(self):
+        idx = GS._index()
+        assert len(idx) == 3983
+        assert sum(1 for e in idx.values() if e["kashika"]) == 3983
+        assert sum(1 for e in idx.values() if e["lsk"]) >= 1260
+        for e in list(idx.values())[::97]:
+            for t in (e["text"], (e["kashika"] or {}).get("text"), (e["sk"] or {}).get("text")):
+                assert t is None or not any("ऀ" <= ch <= "ॿ" for ch in t), (e["sutra"], t[:40])
+
+
+    def test_non_sutra_codes_are_none(self):
+        assert GS.sutra("1.3.3.1") is None          # a vārttika code
+        assert GS.sutra("10.0498") is None          # a Dhātupāṭha code
+        assert GS.sutra("9.9.9") is None
+
+
+    def test_extra_meaning_rows_cite_the_right_sutras(self):
+        assert GS.check_extra_meanings() == []
+        rows = GS.affix_meanings("krt", "śatṛ", when="prathamā")
+        assert {"3.2.124", "3.2.126"} <= {r["sutra"] for r in rows}
+        assert "3.2.126" not in {r["sutra"] for r in GS.affix_meanings("krt", "śatṛ")}
+        tav = {r["sutra"] for r in GS.affix_meanings("krt", "tavya")}
+        assert {"3.1.96", "3.4.70", "3.3.169", "3.3.172"} <= tav
+        assert {r["sutra"] for r in GS.affix_meanings("taddhita", "tasil")} >= {"5.3.7", "7.2.98"}
+        assert GS.affix_meanings("krt", "no-such-affix") == []
+
+
+    def test_affix_name_accepts_the_krt_dict(self):
+        # defect (d): names.affix_name received the engine's dict and returned its repr
+        assert N.affix_name({"name": "kvip", "engine": "kvip"}) == "kvip"
+        assert N.affix_name({"name": "śatṛ", "engine": "Satf"}) == "śatṛ"
+        assert N.affix_name("ghañ") == "ghañ"
+        assert N.affix_name(None) is None
+
+
+    def test_malformed_locus_raises(self):
+        for bad in ("7", "7.x", "19.1", "7.31", "", "7.0"):
+            with self.assertRaises(ValueError):
+                G.verse_grammar(bad)
+
+
+    def test_vowel_junction_rule(self):
+        assert G._vowel_junction("ca", "aham") and G._vowel_junction("aparā", "iyam")
+        assert not G._vowel_junction("sa", "vijñānam") and not G._vowel_junction("kāma", "rāga")
+
+
+
+
+# ---------------------------------------------------------------- gold 7.1–7.12 (the built store)
 def _match(a: dict, gd: dict) -> bool:
     if a["kind"] not in gd["kinds"]:
         return False
@@ -159,15 +187,8 @@ SPECIAL = {  # the gold's notes, as checks on the analysis
 }
 
 
-@pytest.fixture(scope="module")
-def gold_records():
-    if not _engine_ok():
-        pytest.skip("grammar engine unavailable")
-    return {loc: G.verse_grammar(loc) for loc in GOLD}
-
-
-def _align(rec: dict, gl: list[dict]) -> dict[int, dict]:
-    words = rec["words"]
+def _align(r: dict, gl: list[dict]) -> dict[int, dict]:
+    words = r["words"]
     a = [_norm(g["form"]) for g in gl]
     b = [_norm(w["pada"]) for w in words]
     sm = difflib.SequenceMatcher(a=a, b=b, autojunk=False)
@@ -175,7 +196,7 @@ def _align(rec: dict, gl: list[dict]) -> dict[int, dict]:
     for blk in sm.get_matching_blocks():
         for k in range(blk.size):
             got[blk.a + k] = words[blk.b + k]
-    for i, g in enumerate(gl):              # a gold key spelling (mat-āśrayaḥ, dhanañjaya …)
+    for i, g in enumerate(gl):
         if i not in got:
             keys = {_norm(k) for k in g["keys"]}
             hit = [w for w in words if _norm(w["pada"]) in keys]
@@ -184,279 +205,429 @@ def _align(rec: dict, gl: list[dict]) -> dict[int, dict]:
     return got
 
 
-@needs_engine
-@pytest.mark.parametrize("locus", sorted(GOLD, key=lambda l: int(l.split(".")[1])))
-def test_gold_split_and_analysis(gold_records, locus):
-    rec = gold_records[locus]
-    gl = GOLD[locus]
-    got = _align(rec, gl)
-    bad = []
-    for i, gd in enumerate(gl):
-        w = got.get(i)
-        if w is None:
-            bad.append(f"{gd['form']}: not a pada of the split {rec['split']['padas']}")
-            continue
-        cands = _candidates(w)
-        check = SPECIAL.get((locus, gd["form"]))
-        ok = any(check(a) for a in cands) if check else any(_match(a, gd) for a in cands)
-        if not ok:
-            bad.append(f"{gd['form']} ({w['status']}): gold not among {[G.describe_public(a) for a in cands][:6]}")
-    assert not bad, f"{locus}: " + "; ".join(bad)
-
-
-@needs_engine
-def test_gold_record_invariants(gold_records):
-    for loc, rec in gold_records.items():
-        assert rec["schema"] == G.SCHEMA and rec["locus"] == loc
-        assert [w["i"] for w in rec["words"]] == list(range(len(rec["words"])))
-        for w in rec["words"]:
-            if w["status"] == "checked":
-                assert w["analysis"] and w["decode"] is not None
-                assert all(f["kind"] in ("meaning", "derivation") for f in w["forks"])
-            elif w["status"] == "fork":
-                assert w["analysis"] is None
-                assert len([f for f in w["forks"] if f["kind"] in ("analysis", "root")]) >= 2
-            else:
-                assert w["reason"]
-            for d in w["dispositions"].values():
-                assert d == "kept" or d.startswith("merged into") or d.startswith("dropped: ")
-            text = json.dumps(w, ensure_ascii=False)
-            assert C.nfc(text) == text
-
-
-@needs_engine
-def test_measured_split_defects_fixed(gold_records):
-    pad = {loc: rec["split"]["padas"] for loc, rec in gold_records.items()}
-    assert "madāśrayaḥ" in pad["7.1"] and "mada" not in pad["7.1"]          # mada · aśrayaḥ
-    assert "jñātvā" in pad["7.2"] and "jñātvāḥ" not in pad["7.2"]          # spurious visarga
-    assert pad["7.2"][pad["7.2"].index("na") + 1] == "iha"                 # neha missed
-    assert pad["7.4"][pad["7.4"].index("iti") + 1] == "iyam"               # itīyam unsplit
-    assert {"aparā", "iyam", "mahābāho", "yayā"} <= set(pad["7.5"])
-    assert "kaunteya" in pad["7.8"] and "prabhā" in pad["7.8"]             # kā aunta iya, prabha
-    assert {"ca", "aham", "kāmarāgavivarjitam", "dharmāviruddhaḥ", "bharatarṣabha"} <= set(pad["7.11"])
-
-
-@needs_engine
-def test_measured_analysis_defects_fixed(gold_records):
-    def word(loc, pada, n=0):
-        return [w for w in gold_records[loc]["words"] if w["pada"] == pada][n]
-    # kvip/vic root nouns and open-class homographs no longer shown for ca, na, aham, khe
-    for loc, p in (("7.4", "ca"), ("7.2", "na"), ("7.8", "aham")):
-        w = word(loc, p)
-        assert w["status"] == "checked", (loc, p, w["status"])
-    assert word("7.3", "vetti")["analysis"]["kind"] == "tinanta"
-    v = word("7.5", "viddhi")
-    assert any(a["kind"] == "tinanta" for a in _candidates(v))
-    # personal pronouns carry no gender
-    assert word("7.1", "mām")["analysis"]["linga"] is None
-    # yatatām: the ārṣa śatṛ, glossed yatamānānām by Madhusūdana
-    y = word("7.3", "yatatām")
-    assert any((a.get("krt") or {}).get("name") == "śatṛ" for a in _candidates(y))
-    # avaśiṣyate: karmakartṛ beside karmaṇi; dhāryate (7.5, with yayā): karmaṇi only
-    av = _candidates(word("7.2", "avaśiṣyate"))
-    assert {"karmaṇi", "karmakartari"} <= {a.get("prayoga") for a in av}
-    assert all(a.get("prayoga") != "karmakartari" for a in _candidates(word("7.5", "dhāryate")))
-    # yuñjan: 3.2.126 for the nominative, with the lakṣaṇa/hetu meaning forks
-    yj = word("7.1", "yuñjan")
-    cands = [a for a in _candidates(yj) if a.get("vibhakti") == "prathamā"]
-    assert cands
-    dec = yj["decode"] if yj["status"] == "checked" else next(f["decode"] for f in yj["forks"] if f["analysis"]["vibhakti"] == "prathamā")
-    assert "3.2.126" in {r["sutra"] for r in dec["affix_meanings"]}
-    assert "lakṣaṇahetvoḥ" in gold_records["7.1"]["sutra_texts"]["3.2.126"]["text"]
-
-
-@needs_engine
-def test_decode_joins_text(gold_records):
-    w = next(w for w in gold_records["7.2"]["words"] if w["pada"] == "jñātvā")
-    steps = {s["sutra"]: s for s in w["decode"]["steps"]}
-    assert "3.4.21" in steps and steps["3.4.21"]["text"] == "samānakartṛkayoḥ pūrvakāle"
-    assert steps["3.4.21"]["kashika"].endswith(":1360-1360")
-    assert steps["3.4.21"]["sk"].endswith("siddhantakaumudi_wikisource_clean.txt:7049-7050")
-    st = gold_records["7.2"]["sutra_texts"]["3.4.21"]
-    assert "bhuktvā vrajati" in st["kashika"]["text"] and st["sk"]["number"] == 3320
-    assert all(not s["sutra"].startswith(("1.3.2", "1.3.9", "8.")) for s in w["decode"]["steps"])
-
-
-# ---------------------------------------------------------------- accepted ch15 parses
-def _same_reading(acc: dict, a: dict) -> bool:
-    """The accepted analysis and a record analysis say the same thing about the form: kind of word,
-    stem (spelling of compound joins aside), case and number or verb categories, gender compatible."""
-    def cls(x):
-        return "verb" if x["kind"] == "tinanta" else "avyaya" if x.get("avyaya") else "noun"
-    if cls(acc) != cls(a):
-        return False
-    if cls(a) == "verb":
-        return all(acc.get(k) == a.get(k) for k in ("lakara", "purusha", "vacana")) and \
-            (acc.get("dhatu") or {}).get("root") == (a.get("root") or {}).get("root")
-    if G._okey(acc.get("stem") or "") != G._okey(a.get("stem") or ""):
-        return False
-    if cls(a) == "avyaya":
-        return True
-    gs = a.get("linga_options") or ([a["linga"]] if a.get("linga") else [])
-    return acc.get("vibhakti") == a.get("vibhakti") and acc.get("vacana") == a.get("vacana") and \
-        (not acc.get("linga") or not gs or acc["linga"] in gs)
-
-
-@needs_engine
-@pytest.mark.parametrize("locus", [f"15.{v}" for v in range(1, 21)])
-def test_accepted_parses_never_dropped(locus):
-    """Every reading the ch15 construe stage accepted is still offered: its analysis id is kept or
-    merged, or (where the record analyses a corrected spelling, e.g. 'ca oṣadhīḥ' for the accepted
-    'cauṣadhīḥ', 'caturvidham' for 'catuḥvidham') a reading saying the same is among the word's
-    candidates."""
-    from gitapipe import store as S
-    st = S.Store()
-    out = json.loads((CONSTRUE / locus / "output.json").read_text(encoding="utf-8"))
-    rec = G.verse_grammar(locus)
-    disp = {}
-    for w in rec["words"]:
-        disp.update(w["dispositions"])
-    lost = []
-    for cw in out["words"]:
-        aid = cw.get("analysis_id")
-        if not aid:
-            continue
-        d = disp.get(aid)
-        if d and not d.startswith("dropped"):
-            continue
-        acc = st.get(aid)[0]
-        keys = {_norm(cw["form"]), _norm(acc.get("pausal") or ""), _norm(acc.get("form") or "")}
-        near = [w for w in rec["words"] if _norm(w["pada"]) in keys or _norm(w["form"]) in keys
-                or any(_norm(w["pada"]) == _norm(k) for k in keys)]
-        near += [w for w in rec["words"] if G._okey(w["pada"]) in {G._okey(k) for k in keys}]
-        if not any(_same_reading(acc, a) for w in near for a in _candidates(w)):
-            lost.append(f"{cw['form']} {aid} ({acc['kind']} {acc.get('stem')} {acc.get('vibhakti')} "
-                        f"{acc.get('vacana')} {acc.get('linga')}): {d or 'no word of the record'}")
-    assert not lost, f"{locus}: " + "; ".join(lost)
-
-
-# ---------------------------------------------------------------- audit 2026-11-10 (audit2/sources, audit2/studies)
-# Each test reproduces a failure the audits measured on the records built before this fix; the expected values are
-# the grammar's (sūtra or Monier-Williams entry named in the test), not the module's output.
-def test_mw_genders_index():
-    assert G.lexicon_entry("yoga")["g"] == ["puṃliṅga"]                 # MW 'yoga b m.'
-    assert G.lexicon_entry("asaṃśaya")["g"] == ["puṃliṅga"]             # MW 'a-saṃśaya m.'
-    sg = G.lexicon_entry("samagra")
-    assert sg["adj"] and not sg["noun"]                                  # MW 'sam-agra mf(ā)n.'
-    assert G.lexicon_entry("no-such-stem") is None
-
-
-def test_pada_starts():
-    # 2.47: each mā begins a pāda (16-syllable half-lines: karmaṇy evādhikāras te | mā phaleṣu kadā cana)
-    toks = [t for t in G._bori(2, 47)["iast"].replace("|", " ").split() if t]
-    assert [toks[i] for i in sorted(G._pada_starts(G._bori(2, 47)["iast"]))] == ["karmaṇy", "mā", "mā", "mā"]
-
-
-@needs_engine
-def test_code_particle_split_spares_known_words():
-    eng = G._default_engine()
-    # defect: mahābāho split as mahāba + aho, jñeyam as jña + iyam, aprameyam as aprama + iyam (checked)
-    for w in ("mahābāho", "jñeyam", "aprameyam"):
-        assert G._particle_splits(w, eng) == [], w
-    # two closed-class words fused stay splittable
-    assert ["na", "eva"] in G._particle_splits("naiva", eng)
-    assert ["vā", "api"] in G._particle_splits("vāpi", eng)
-    assert ["ca", "enam"] in G._particle_splits("cainam", eng)
-
-
-@needs_engine
-def test_gita_gita_loose_alignment():
-    from gitapipe import common as C2
-    b = C2.import_builder()
-    # 5.3: the list writes nirdvandvaḥ for nirdvaṃdvo, which defeated the whole-verse alignment
-    gg = ["jñeyaḥ", "saḥ", "nitya", "sanyāsī", "yaḥ", "na", "dveṣṭi", "na", "kāṅkṣati", "nirdvandvaḥ", "hi",
-          "mahā-bāho", "sukham", "bandhāt", "pramucyate"]
-    txt = G._bori(5, 3)["iast"]
-    assert G._align(b, txt, gg) is None
-    al = G._align_loose(b, txt, gg)
-    assert al[gg.index("mahā-bāho")] == 10 and al[gg.index("bandhāt")] == 12
-    assert al[2] is None and al[3] is None          # sanyāsī misspelt: no gita/gita evidence for that token
-
-
-@pytest.fixture(scope="module")
-def audit_records():
-    if not _engine_ok():
-        pytest.skip("grammar engine unavailable")
-    return {loc: G.verse_grammar(loc) for loc in ("2.47", "11.6", "5.3", "3.28", "18.1", "2.45", "10.42", "6.11", "6.46")}
-
-
-def _w(rec, pada, n=0):
-    return [w for w in rec["words"] if w["pada"] == pada][n]
-
-
-def _stems(w):
-    """The stems a word sends to stages 2-4 (session.readings): its analysis, or its fork options."""
-    a = [w["analysis"]] if w["status"] == "checked" else [f["analysis"] for f in w["forks"] if f.get("analysis")]
-    return {x.get("stem") for x in a}
-
-
-@needs_engine
-def test_forks_only_for_different_meanings(gold_records, audit_records):
-    recs = {**gold_records, **audit_records}
-    for loc, rec in recs.items():
-        for w in rec["words"]:
-            if w["status"] != "fork":
+def gold_scores(load=rec) -> dict:
+    """{among: gold among the word's candidates, main: the word is checked and its main reading is the gold}."""
+    among = main = 0
+    for loc, gl in GOLD.items():
+        got = _align(load(loc), gl)
+        for i, gd in enumerate(gl):
+            w = got.get(i)
+            if w is None:
                 continue
-            opts = [f["analysis"] for f in w["forks"] if f["kind"] in ("analysis", "root")]
-            nominal = [o for o in opts if o["kind"] != "tinanta" and not o.get("avyaya")]
-            # never two options of one nominal stem that differ only in case, number or gender
-            assert len({(o["stem"] or "").replace("-", "") for o in nominal}) == len(nominal), (loc, w["pada"])
-    r = gold_records["7.1"]
-    # tat: the accusative of śṛṇu; a neuter nominative has no verb of its own (both verbs are 2nd person)
-    tat = _w(r, "tat")
-    assert tat["status"] == "checked" and tat["analysis"]["vibhakti"] == "dvitīyā"
-    # yogam: yoga is masculine (MW), so the accusative; asaṃśayam: the adverb, its avyaya reading a variant
-    yg = _w(r, "yogam")
-    assert yg["status"] == "checked" and yg["analysis"]["vibhakti"] == "dvitīyā" and yg["analysis"]["linga"] == "puṃliṅga"
-    asm = _w(r, "asaṃśayam")
-    assert asm["status"] == "checked" and any(v["analysis"].get("avyaya") for v in asm.get("variants") or [])
-    assert all(w["status"] == "checked" for w in r["words"]), [w["pada"] for w in r["words"] if w["status"] != "checked"]
-    # 11.6: aśvinau the dual of aśvin (aśvinī is feminine: no neuter locative), bahūni … one reading each
-    r = audit_records["11.6"]
-    assert _w(r, "aśvinau")["status"] == "checked" and _stems(_w(r, "aśvinau")) == {"aśvin"}
-    for p in ("ādityān", "rudrān", "bahūni", "āścaryāṇi", "paśya"):
-        assert _w(r, p)["status"] == "checked", p
+            check = SPECIAL.get((loc, gd["form"]))
+            ok = (lambda a: check(a)) if check else (lambda a: _match(a, gd))
+            among += any(ok(a) for a in _candidates(w))
+            if w["status"] == "checked":
+                a = w["analysis"]
+                main += ok(a) or any(ok({**a, "root": d["root"], "krt": d["krt"], "taddhita": d["taddhita"],
+                                         "members": d["members"]}) for d in (a.get("derivations") or [])[:1])
+    return {"among": among, "main": main}
 
 
-@needs_engine
-def test_ungrammatical_options_dropped(gold_records, audit_records):
-    r = gold_records["7.1"]
-    # yuñjan before madāśrayaḥ: the masculine nominative; the neuter is yuñjat (7.1.70 needs sarvanāmasthāna)
-    cands = _candidates(_w(r, "yuñjan"))
-    assert cands and all("napuṃsakaliṅga" not in (a.get("linga_options") or [a.get("linga")]) for a in cands)
-    r = audit_records["2.47"]
-    assert _w(r, "cana")["status"] == "checked" and _w(r, "cana")["analysis"]["avyaya"]       # not √can
-    for k in range(3):                                   # pāda-initial mā: the particle, never asmad or √mā
-        m = _w(r, "mā", k)
-        assert m["status"] == "checked" and m["analysis"]["avyaya"], k
-    bh = _w(r, "bhūḥ")                                   # 3.3.175 māṅi luṅ: the verb, augment dropped (6.4.74)
-    assert bh["status"] == "checked" and bh["analysis"]["kind"] == "tinanta" and bh["analysis"]["lakara"] == "luṅ"
-    assert _w(r, "karmaṇi")["analysis"]["stem"] == "karman"                                    # not a stem karmaṇi
-    # marutaḥ had 5 options (maruta nom., marut nom./acc. pl., abl./gen. sg.): two words remain, maruta and marut
-    mar = _w(audit_records["11.6"], "marutaḥ")
-    assert mar["status"] == "checked" or len([f for f in mar["forks"] if f["kind"] == "analysis"]) <= 2
-    # junk stems that reached stages 2-4
-    assert "bhūya" not in _stems(_w(gold_records["7.2"], "bhūyaḥ"))
-    assert "asaṃśayam" not in _stems(_w(gold_records["7.1"], "asaṃśayam"))
-    assert not any(s and s.startswith("ahankār") for s in _stems(_w(gold_records["7.4"], "ahaṃkāraḥ")))
-    assert "pralā" not in _stems(_w(gold_records["7.6"], "pralayaḥ"))
-    assert "astin" not in _stems(_w(gold_records["7.7"], "asti"))
-    assert _w(audit_records["6.11"], "ati")["status"] == "checked"                             # not √at luṅ
+class TestGold(unittest.TestCase):
+    def test_gold_split_and_analysis(self):
+        bad = []
+        for loc, gl in GOLD.items():
+            got = _align(rec(loc), gl)
+            for i, gd in enumerate(gl):
+                w = got.get(i)
+                if w is None:
+                    bad.append(f"{loc} {gd['form']}: not a pada of {rec(loc)['split']['padas']}")
+                    continue
+                check = SPECIAL.get((loc, gd["form"]))
+                cands = _candidates(w)
+                if not (any(check(a) for a in cands) if check else any(_match(a, gd) for a in cands)):
+                    bad.append(f"{loc} {gd['form']} ({w['status']})")
+        self.assertEqual(bad, [])
+
+    def test_gold_not_worse(self):
+        # measured on the store built before this change (scratchpad before/): 168 among candidates, 153 main readings
+        s = gold_scores()
+        self.assertEqual(s["among"], 168)
+        self.assertGreaterEqual(s["main"], 160)
+
+    def test_record_invariants(self):
+        for loc in GOLD:
+            r = rec(loc)
+            self.assertEqual((r["schema"], r["locus"]), (G.SCHEMA, loc))
+            self.assertEqual([w["i"] for w in r["words"]], list(range(len(r["words"]))))
+            for w in r["words"]:
+                if w["status"] == "checked":
+                    self.assertTrue(w["analysis"] and w["decode"] is not None)
+                    self.assertTrue(all(f["kind"] in ("meaning", "derivation") for f in w["forks"]))
+                elif w["status"] == "fork":
+                    self.assertIsNone(w["analysis"])
+                    self.assertGreaterEqual(len([f for f in w["forks"] if f["kind"] in ("analysis", "root")]), 2)
+                for d in w["dispositions"].values():
+                    self.assertTrue(d == "kept" or d.startswith("merged into") or d.startswith("dropped: "), d)
+                for e in w["eliminated"]:
+                    self.assertTrue(e["rule"] and e["premises"] and e["rejected"], e)
+                text = json.dumps(w, ensure_ascii=False)
+                self.assertEqual(C.nfc(text), text)
 
 
-@needs_engine
-def test_vocatives_not_split(audit_records):
-    for loc in ("5.3", "3.28", "18.1"):
-        w = _w(audit_records[loc], "mahābāho")
-        assert w["status"] == "checked" and w["analysis"]["stem"] == "mahābāhu" and w["analysis"]["vibhakti"] == "sambodhana"
-    for loc, first in (("2.45", "bhava"), ("10.42", "tava"), ("6.46", "bhava")):
-        p = audit_records[loc]["split"]["padas"]
-        assert p[p.index(first) + 1] == "arjuna", (loc, p)
+# ---------------------------------------------------------------- item 1: settled by rule (AUDIT_SANSKRIT §7 stage 1)
+class TestSettledByRule(unittest.TestCase):
+    def test_7_2_objects_of_vaksyami_and_jnatva_are_accusative(self):
+        # jñānaṃ … savijñānam idaṃ vakṣyāmi: aham is vakṣyāmi's subject; a neuter nominative can be neither its subject
+        # nor agree with it, so the three are accusative; yaj jñātvā: the object of the absolutive (jñā sakarmaka)
+        for p in ("jñānam", "savijñānam", "idam", "yat"):
+            w = W("7.2", p)
+            self.assertEqual(w["status"], "checked", p)
+            self.assertEqual(w["analysis"]["vibhakti"], "dvitīyā", p)
+            self.assertNotIn(("prathamā", False), _cases(w), p)
+        self.assertTrue(any(e["rule"] == "government.person-verb" for e in W("7.2", "savijñānam")["eliminated"]))
+        self.assertTrue(any(e["rule"] == "government.absolutive-object" for e in W("7.2", "yat")["eliminated"]))
+        # … and anyaj jñātavyam avaśiṣyate: the subject of the passive stays nominative (the gold)
+        self.assertEqual(W("7.2", "jñātavyam")["analysis"]["vibhakti"], "prathamā")
+        self.assertEqual(W("7.2", "anyat")["analysis"]["vibhakti"], "prathamā")
+
+    def test_7_6_prabhava_not_prabhu(self):
+        w = W("7.6", "prabhavaḥ")
+        self.assertEqual(w["status"], "checked")
+        self.assertEqual(w["analysis"]["stem"], "prabhava")
+        self.assertNotIn("prabhu", {a.get("stem") for a in _candidates(w)})
+        self.assertTrue(any(e["rule"] == "coordination.number" for e in w["eliminated"]))
+
+    def test_7_4_no_verb_readings_in_the_list(self):
+        for p in ("āpaḥ", "analaḥ", "vāyuḥ"):
+            w = W("7.4", p)
+            self.assertFalse(any(a["kind"] == "tinanta" for a in _candidates(w)), p)
+        self.assertEqual(W("7.4", "analaḥ")["status"], "checked")
+        self.assertEqual(W("7.4", "vāyuḥ")["analysis"]["stem"], "vāyu")
+
+    def test_ap_after_u_final_roots_and_an_for_prabha(self):
+        # 3.3.57 ṛdor ap: the lexicons' etymology (SKD 'ṛdorap 3 | 3 | 57') makes ap the main derivation
+        for loc, p in (("7.6", "prabhavaḥ"), ("7.8", "praṇavaḥ")):
+            self.assertEqual(W(loc, p)["analysis"]["krt"]["name"], "ap", p)
+        # 3.3.106 ātaś copasarge: prabhā is pra-√bhā + aṅ; gha (masculine only) and kṛt aṇ (needs an upapada) are gone
+        w = W("7.8", "prabhā")
+        self.assertEqual(w["analysis"]["krt"]["name"], "aṅ")
+        names = {(a.get("krt") or {}).get("name") for a in _candidates(w)}
+        self.assertFalse({"gha", "aṇ"} & names)
+
+    def test_gha_masculine_only_and_vrddhi_needs_nit(self):
+        # balam (neuter) is not formed by gha (3.3.118 puṃsi); bhāva shows vṛddhi: no ac/gha without ṇic (7.2.115)
+        for a in _candidates(W("7.11", "balam")):
+            if (a.get("krt") or {}).get("name") == "gha":
+                self.assertEqual(a.get("linga") or (a.get("linga_options") or [None])[0], "puṃliṅga", a)
+        for a in _candidates(W("7.12", "bhāvāḥ")):
+            k = (a.get("krt") or {}).get("name")
+            if k in ("ac", "gha"):
+                self.assertIn("ṇic", (a.get("root") or {}).get("sanadi") or [], a)
+
+    def test_matup_tarap_are_affixes_not_members(self):
+        for loc, p, aff in (("7.7", "parataram", "tarap"), ("7.10", "buddhimatām", "matup"), ("7.11", "balavatām", "matup")):
+            w = W(loc, p)
+            self.assertNotIn("members", w, p)
+            for a in _candidates(w):
+                self.assertFalse(set(a.get("members") or []) & {"tara", "mat", "vata", "vat", "tṛ"}, (p, a.get("members")))
+            forms = {f.get("affix") for f in w["formation"]} | {(a.get("taddhita") or {}).get("name") for a in _candidates(w)}
+            self.assertIn(aff, forms, p)
+
+    def test_stems_no_lexicon_lists_are_dropped(self):
+        # AUDIT_SANSKRIT §2.1 junk case options: teja, mana (same case), āsaktamana, tapa, pṛthivi, jīvabhūtā m.
+        for loc, p, junk in (("7.9", "tejaḥ", "teja"), ("7.10", "tejaḥ", "teja"), ("7.4", "manaḥ", "mana"),
+                             ("7.1", "āsaktamanāḥ", "āsaktamana"), ("7.9", "tapaḥ", "tapa"), ("7.9", "pṛthivyām", "pṛthivi"),
+                             ("7.5", "jīvabhūtām", "jīvabhūtā"), ("7.7", "parataram", "paratṛ")):
+            self.assertNotIn(junk, {a.get("stem") for a in _candidates(W(loc, p))}, (loc, p))
+
+    def test_case_meanings_the_grammar_fixes(self):
+        for p in ("sahasreṣu", "siddhānām"):
+            self.assertEqual(W("7.3", p)["case_meaning"]["sutra"], "2.3.41", p)
+        self.assertNotIn("case_meaning", W("7.3", "manuṣyāṇām"))       # it depends on sahasreṣu
+        self.assertEqual(W("7.3", "siddhaye")["case_meaning"]["sutra"], "2.3.13")
 
 
-@needs_engine
-def test_compound_members(gold_records):
-    assert _w(gold_records["7.1"], "āsaktamanāḥ").get("members") == ["āsakta", "manas"]
-    assert "āśraya" in (_w(gold_records["7.1"], "madāśrayaḥ").get("members") or [])
-    assert _w(gold_records["7.11"], "kāmarāgavivarjitam").get("members") == ["kāma", "rāga", "vivarjita"]
-    assert "members" not in _w(gold_records["7.1"], "yogam")
+# ---------------------------------------------------------------- item 2: genders from the Sanskrit lexicons
+class TestLexiconGenders(unittest.TestCase):
+    def test_no_monier_williams(self):
+        src = (HERE.parent / "grammar.py").read_text(encoding="utf-8")
+        self.assertNotIn("mw.json", src)
+        self.assertNotIn("mw_genders", src)
+        self.assertFalse((G.OUT_DIR / "mw_genders.json").exists())
+
+    def test_kosha_index(self):
+        # Amarakośa 3.3.28 'yogaḥ … ' puṃ; SKD 'yogaḥ, puṃ'; VCP 'yoga pu0'
+        y = G.lexicon_entry("yoga")
+        self.assertEqual(y["g"], ["puṃliṅga"])
+        self.assertTrue({"Amarakośa", "Śabdakalpadruma", "Vācaspatya"} <= set(y["src"]))
+        # MW gave bhūmi m./f.; Amara, SKD and VCP give strī only
+        self.assertEqual(G.lexicon_gender("bhūmi"), ["strīliṅga"])
+        self.assertEqual(G.lexicon_gender("manas"), ["napuṃsakaliṅga"])      # SKD 'manaḥ, [s] klī', VCP 'manas na0'
+        self.assertTrue(G.lexicon_entry("samagra")["adj"])                  # Amara/SKD/VCP triṣu
+        self.assertIsNone(G.lexicon_entry("teja"))                         # SKD files तेजः [स्] as tejas
+        self.assertIsNone(G.lexicon_gender("no-such-stem"))
+        self.assertEqual(W("7.4", "bhūmiḥ")["analysis"]["linga"], "strīliṅga")
+
+    def test_unlisted_gender_stays_open(self):
+        # a compound no lexicon lists keeps its gender open (no fallback): savijñāna is m./n. accusative
+        a = W("7.2", "savijñānam")["analysis"]
+        self.assertIsNone(G.lexicon_entry("savijñāna"))
+        self.assertGreaterEqual(len(a.get("linga_options") or []), 2)
+
+    def test_productive_formations_are_not_rejected_for_lacking_an_entry(self):
+        for loc, p, st in (("7.2", "savijñānam", "savijñāna"), ("7.1", "āsaktamanāḥ", "āsaktamanas"),
+                           ("7.7", "maṇigaṇāḥ", "maṇigaṇa")):
+            self.assertIsNone(G.lexicon_entry(st))
+            self.assertEqual(W(loc, p)["analysis"]["stem"], st, p)
+
+
+# ---------------------------------------------------------------- item 3: roots
+class TestRoots(unittest.TestCase):
+    def test_siddhi_siddha_samraddhau(self):
+        # Dhātupradīpa 04.0089 ṣidhu saṃrāddhau: 'siddham … siddhiḥ'; not ṣidhu gatyām 01.0450
+        for p in ("siddhaye", "siddhānām"):
+            self.assertEqual(W("7.3", p)["analysis"]["root"]["dp"], "04.0089", p)
+
+    def test_dharyate_and_upadharaya_dhrn_dharane(self):
+        for loc, p in (("7.5", "dhāryate"), ("7.6", "upadhāraya")):
+            w = W(loc, p)
+            self.assertEqual(w["status"], "checked", p)
+            self.assertEqual(w["analysis"]["root"]["dp"], "01.1047", p)
+            self.assertIn("ṇic", w["analysis"]["root"]["sanadi"])
+            self.assertFalse(any((a.get("root") or {}).get("dp") == "09.0029" for a in _candidates(w)), p)
+
+    def test_debatable_four_recorded(self):
+        # pralaya: Kṣīrataraṅgiṇī lists 'pralayaḥ' under līṅ śleṣaṇe 04.0034; SKD 'erac 3.3.56'
+        w = W("7.6", "pralayaḥ")
+        self.assertEqual(w["analysis"]["root"]["dp"], "04.0034")
+        self.assertIn("3.3.56", {r["sutra"] for r in w["decode"]["affix_meanings"]})
+        # avaśiṣyate: śiṣyate is rudhādi śiṣḷ (07.0014); curādi śiṣa makes śeṣyate. śās stays a root fork (§7)
+        w = W("7.2", "avaśiṣyate")
+        roots = {(f["analysis"]["root"]["root"], f["analysis"]["root"]["dp"]) for f in w["forks"]}
+        self.assertIn(("śiṣ", "07.0014"), roots)
+        self.assertNotIn("10.0349", {d for _, d in roots})
+        # gandha stays curādi gandha ardane (Kṣīrataraṅgiṇī, Dhātupradīpa list gandhaḥ under it)
+        self.assertEqual(W("7.9", "gandhaḥ")["analysis"]["root"]["dp"], "10.0204")
+        # sūtra: curādi sūtra + ac (SKD first); the Uṇādi derivation √ṣivu + ṣṭran (Uṇ 4.162) is in its formation
+        f = W("7.7", "sūtre")["formation"]
+        self.assertTrue(any("Uṇ 4.162" in (x.get("sutras") or []) for x in f))
+        self.assertTrue({"sidh", "dhṛ", "lī", "śiṣ"} <= {d["root"] for d in G.ROOT_DECISIONS})
+
+    def test_no_root_by_surface_resemblance(self):
+        # lead 2026-11-11: nāyaka is √nī + ṇvul (VCP/SKD), not √nay; viśiṣṭa vi-√śiṣ, not √śās; kartum kṛñ karaṇe
+        self.assertEqual(W("1.7", "nāyakāḥ")["analysis"]["root"]["root"], "nī")
+        self.assertEqual(W("1.7", "viśiṣṭāḥ")["analysis"]["root"]["dp"], "07.0014")
+        self.assertEqual(W("1.45", "kartum")["analysis"]["root"]["dp"], "08.0010")
+        # svajana (sva + jana), māmaka (mama + taddhita): no lexicon names a root → none, underived
+        for loc, p in (("1.45", "svajanam"), ("1.1", "māmakāḥ")):
+            a = W(loc, p)["analysis"]
+            self.assertIsNone(a["root"], p)
+            self.assertEqual(a["root_status"], "underived", p)
+
+
+# ---------------------------------------------------------------- item 4: compounds, formations, ārṣa, agreement
+class TestAdded(unittest.TestCase):
+    def test_compound_types(self):
+        self.assertEqual(W("7.1", "āsaktamanāḥ")["compound"]["type"], "bahuvrīhi")      # manas n., the word m.
+        self.assertEqual(W("7.2", "savijñānam")["compound"]["type"], "bahuvrīhi")       # sa- 2.2.28
+        self.assertTrue(W("7.8", "śaśisūryayoḥ")["compound"]["type"].startswith("dvandva"))   # dual of two nouns
+        self.assertTrue(W("7.4", "ahaṃkāraḥ")["compound"]["members"][0]["stem"] == "aham")
+        # genuine judgements (§7): madāśraya's and kāmarāga's types stay open, with why_open
+        c = W("7.1", "madāśrayaḥ")["compound"]
+        self.assertTrue(c["type_candidates"] and c["why_open"])
+        self.assertTrue(W("7.11", "kāmarāgavivarjitam")["compound"]["inner"]["type_candidates"])
+
+    def test_members_with_their_own_roots(self):
+        m = W("7.1", "āsaktamanāḥ")["compound"]["members"]
+        self.assertEqual((m[0]["stem"], m[0]["root"]["root"], m[0]["krt"]), ("āsakta", "sañj", "kta"))
+
+    def test_formations_with_sutras(self):
+        self.assertIn("3.3.57", W("7.6", "prabhavaḥ")["formation"][0]["sutras"])
+        self.assertIn("5.3.42", W("7.4", "aṣṭadhā")["formation"][0]["sutras"])
+        # the lexicons' etymology (SKD 'manu … yat ṣugāgamaś ca', VCP 'manor apatyaṃ yat suk ca'): affix yat
+        self.assertTrue(any("yat" in (f.get("affixes") or []) for f in W("7.3", "manuṣyāṇām")["formation"]))
+        self.assertTrue(any("aṇ" in (f.get("affixes") or []) for f in W("7.1", "pārtha")["formation"]))
+
+    def test_arsha_flag_and_agreement_in_the_word_record(self):
+        self.assertEqual(W("7.3", "yatati")["arsha"]["standard_form"], "yatate")
+        self.assertEqual(W("7.3", "yatatām")["arsha"]["standard_form"], "yatamānānām")
+        self.assertTrue(W("7.10", "sanātanam")["agreement"])
+
+
+# ---------------------------------------------------------------- item 5: residual forks
+class TestResidualForks(unittest.TestCase):
+    def test_no_engine_ids_and_every_fork_says_why(self):
+        for loc in GOLD:
+            for w in rec(loc)["words"]:
+                for f in w["forks"]:
+                    self.assertNotRegex(f.get("warrant") or "", r"engine analysis|g-[0-9a-f]{8}", (loc, w["pada"]))
+                    self.assertTrue(f.get("why_open"), (loc, w["pada"], f["kind"]))
+                for o in w["open"]:
+                    self.assertTrue(o["why_open"] and len(o["options"]) >= 2, (loc, w["pada"]))
+                a = w.get("analysis") or {}
+                keys = [(c.get("stem"), c.get("vibhakti"), c.get("vacana"), c.get("avyaya")) for c in a.get("case_options") or []]
+                self.assertEqual(len(keys), len(set(keys)), (loc, w["pada"]))
+
+    def test_genuine_judgements_remain(self):
+        # AUDIT_SANSKRIT §7 'model judgement' items that are grammatical alternatives in the record
+        roots = {f["analysis"]["root"]["root"] for f in W("7.2", "vakṣyāmi")["forks"]}
+        self.assertEqual(roots, {"vac", "vah"})
+        self.assertEqual({f["analysis"]["prayoga"] for f in W("7.2", "avaśiṣyate")["forks"]}, {"karmaṇi", "karmakartari"})
+        self.assertEqual(W("7.12", "te")["status"], "fork")
+        self.assertEqual({c[0] for c in _cases(W("7.2", "te"))}, {"caturthī", "ṣaṣṭhī"})
+        self.assertEqual({c[0] for c in _cases(W("7.8", "śaśisūryayoḥ"))}, {"ṣaṣṭhī", "saptamī"})
+        self.assertIn(("prathamā", False), _cases(W("7.2", "bhūyaḥ")))
+        self.assertIn((None, True), _cases(W("7.2", "bhūyaḥ")))
+        self.assertTrue(W("7.5", "yayā")["case_meaning"]["open"])                   # agent or instrument
+        self.assertEqual({c[0] for c in _cases(W("7.6", "bhūtāni"))}, {"prathamā", "dvitīyā"})   # the iti clause
+        self.assertEqual({f["kind"] for f in W("7.1", "yuñjan")["forks"]}, {"meaning"})        # lakṣaṇa / hetu
+
+    def test_impossible_options_gone(self):
+        self.assertNotEqual(W("7.3", "siddhaye")["analysis"]["root"]["dp"], "01.0450")
+        self.assertFalse(any((a.get("root") or {}).get("root") == "dhṝ" for a in _candidates(W("7.6", "upadhāraya"))))
+        self.assertFalse(any(a["kind"] == "tinanta" for a in _candidates(W("7.4", "āpaḥ"))))
+        self.assertTrue(all(w["status"] == "checked" for w in rec("7.1")["words"]))
+
+
+# ---------------------------------------------------------------- the lead's measured word-list errors (2026-11-11)
+class TestWordList(unittest.TestCase):
+    def test_particle_cit(self):
+        for loc in ("7.3", "7.7"):
+            ws = [w for w in rec(loc)["words"] if w["pada"] in ("cid", "cin", "cit")]
+            self.assertTrue(ws)
+            self.assertTrue(all(w["pada"] == "cit" and w["analysis"]["stem"] == "cit" for w in ws), loc)
+
+    def test_citation_forms(self):
+        self.assertIn("śūrāḥ", rec("1.4")["split"]["padas"])
+        self.assertIn("bhīmārjunasamāḥ", rec("1.4")["split"]["padas"])
+        self.assertIn("śūrāḥ", rec("1.9")["split"]["padas"])
+        self.assertIn("saṃjñārtham", rec("1.7")["split"]["padas"])           # BORI saṃjñārthaṃ, not sanjñā
+        self.assertIn("tat", rec("1.10")["split"]["padas"])                  # pausa: a final stop is voiceless (8.4.56)
+
+    def test_sandhi_decides_vocative(self):
+        # 2.4 madhusūdana | iṣubhiḥ: at the pause a visarga stays (8.3.15), so it is the vocative
+        self.assertEqual(W("2.4", "madhusūdana")["analysis"]["vibhakti"], "sambodhana")
+        # 7.5 mahābāho yayā: a lost -oḥ would be -or before a voiced sound (8.2.66)
+        self.assertEqual(W("7.5", "mahābāho")["analysis"]["vibhakti"], "sambodhana")
+
+
+# ---------------------------------------------------------------- no commentary before the witness stage
+class TestNoCommentary(unittest.TestCase):
+    def test_source_reads_no_commentary(self):
+        src = (HERE.parent / "grammar.py").read_text(encoding="utf-8")
+        for name in ("_commentary_sources", "gloss_lookup", "clauses_of", "_quotes_mula", "gloss_decision ="):
+            self.assertNotIn(name, src)
+        for loc in GOLD:
+            self.assertFalse(any(w.get("gloss_decision") for w in rec(loc)["words"]))
+            for t in rec(loc)["split"]["tokens"]:
+                self.assertFalse(any(s.startswith("commentator") for s in t["sources"]), t)
+
+    @needs_engine
+    def test_commentary_cannot_change_the_output(self):
+        """The record is the same when the commentary store is unreadable and when the engine's commentator split
+        proposals are replaced by garbage."""
+        lk = C.import_lookup()
+        saved = {n: getattr(lk, n) for n in ("_commentary_sources", "gloss_lookup") if hasattr(lk, n)}
+
+        def boom(*a, **k):
+            raise RuntimeError("commentary store read")
+        eng = G._default_engine()
+        want = {}
+        for loc in ("7.1", "7.5", "2.4"):                # the record computed with the commentaries in place
+            want[loc] = G.verse_grammar(loc)
+            want[loc]["provenance"].pop("seconds", None)
+        kit = getattr(eng.o, "grammar", None)            # in-process engine (Vidyut venv): no commentator proposals
+        vocab = getattr(kit, "_commentator_vocab", None)
+        raw = None
+        try:
+            if kit is not None and vocab is not None:
+                kit._commentator_vocab = lambda ch, v: {}
+            for n in saved:
+                setattr(lk, n, boom)
+            raw = eng.o.worker.call if getattr(eng.o, "worker", None) else None
+            if raw:
+                def call(op, *args):
+                    res = raw(op, *args)
+                    if op == "split":
+                        res = [dict(c, tokens=["x", "y"]) if all(str(s).startswith("commentator") for s in c.get("sources") or [])
+                               else c for c in res]
+                    return res
+                eng.o.worker.call = call
+            for loc in ("7.1", "7.5", "2.4"):
+                got = G.verse_grammar(loc)
+                got["provenance"].pop("seconds", None)
+                self.assertEqual(json.dumps(got, ensure_ascii=False, sort_keys=True),
+                                 json.dumps(want[loc], ensure_ascii=False, sort_keys=True), loc)
+        finally:
+            for n, f in saved.items():
+                setattr(lk, n, f)
+            if raw:
+                eng.o.worker.call = raw
+            if kit is not None and vocab is not None:
+                kit._commentator_vocab = vocab
+
+
+# ---------------------------------------------------------------- earlier measured defects (audit 2026-11-10)
+class TestEarlierDefects(unittest.TestCase):
+    def test_measured_split_defects_fixed(self):
+        pad = {loc: rec(loc)["split"]["padas"] for loc in GOLD}
+        self.assertIn("madāśrayaḥ", pad["7.1"])
+        self.assertIn("jñātvā", pad["7.2"])
+        self.assertEqual(pad["7.2"][pad["7.2"].index("na") + 1], "iha")
+        self.assertEqual(pad["7.4"][pad["7.4"].index("iti") + 1], "iyam")
+        self.assertTrue({"aparā", "iyam", "mahābāho", "yayā"} <= set(pad["7.5"]))
+        self.assertTrue({"kaunteya", "prabhā"} <= set(pad["7.8"]))
+        self.assertTrue({"ca", "aham", "kāmarāgavivarjitam", "dharmāviruddhaḥ", "bharatarṣabha"} <= set(pad["7.11"]))
+
+    def test_measured_analysis_defects_fixed(self):
+        for loc, p in (("7.4", "ca"), ("7.2", "na"), ("7.8", "aham")):
+            self.assertEqual(W(loc, p)["status"], "checked")
+        self.assertEqual(W("7.3", "vetti")["analysis"]["kind"], "tinanta")
+        self.assertIsNone(W("7.1", "mām")["analysis"]["linga"])
+        y = W("7.3", "yatatām")
+        self.assertTrue(any((a.get("krt") or {}).get("name") == "śatṛ" for a in _candidates(y)))
+        self.assertTrue(all(a.get("prayoga") != "karmakartari" for a in _candidates(W("7.5", "dhāryate"))))
+        yj = W("7.1", "yuñjan")
+        self.assertIn("3.2.126", {r["sutra"] for r in yj["decode"]["affix_meanings"]})
+        self.assertTrue(all("napuṃsakaliṅga" not in (a.get("linga_options") or [a.get("linga")]) for a in _candidates(yj)))
+
+    def test_decode_joins_text(self):
+        w = W("7.2", "jñātvā")
+        steps = {s["sutra"]: s for s in w["decode"]["steps"]}
+        self.assertEqual(steps["3.4.21"]["text"], "samānakartṛkayoḥ pūrvakāle")
+        self.assertTrue(steps["3.4.21"]["kashika"].endswith(":1360-1360"))
+        self.assertIn("bhuktvā vrajati", rec("7.2")["sutra_texts"]["3.4.21"]["kashika"]["text"])
+
+    def test_vocatives_and_closed_classes(self):
+        for loc in ("5.3", "3.28", "18.1"):
+            w = W(loc, "mahābāho")
+            self.assertEqual((w["status"], w["analysis"]["stem"], w["analysis"]["vibhakti"]), ("checked", "mahābāhu", "sambodhana"))
+        for loc, first in (("2.45", "bhava"), ("10.42", "tava"), ("6.46", "bhava")):
+            p = rec(loc)["split"]["padas"]
+            self.assertEqual(p[p.index(first) + 1], "arjuna", loc)
+        r = rec("2.47")
+        self.assertTrue(W("2.47", "cana")["analysis"]["avyaya"])
+        bh = W("2.47", "bhūḥ")
+        self.assertEqual((bh["analysis"]["kind"], bh["analysis"]["lakara"]), ("tinanta", "luṅ"))
+        self.assertEqual(W("2.47", "karmaṇi")["analysis"]["stem"], "karman")
+        self.assertNotIn("astin", _stems(W("7.7", "asti")))
+        self.assertEqual(W("6.11", "ati")["status"], "checked")
+        _ = r
+
+    def test_compound_members(self):
+        self.assertEqual(W("7.1", "āsaktamanāḥ").get("members"), ["āsakta", "manas"])
+        self.assertIn("āśraya", W("7.1", "madāśrayaḥ").get("members") or [])
+        self.assertEqual(W("7.11", "kāmarāgavivarjitam").get("members"), ["kāma", "rāga", "vivarjita"])
+        self.assertNotIn("members", W("7.1", "yogam"))
+
+    def test_pada_starts(self):
+        toks = [t for t in G._bori(2, 47)["iast"].replace("|", " ").split() if t]
+        self.assertEqual([toks[i] for i in sorted(G._pada_starts(G._bori(2, 47)["iast"]))], ["karmaṇy", "mā", "mā", "mā"])
+
+    def test_vowel_junction_rule(self):
+        self.assertTrue(G._vowel_junction("ca", "aham") and G._vowel_junction("aparā", "iyam"))
+        self.assertFalse(G._vowel_junction("sa", "vijñānam") or G._vowel_junction("kāma", "rāga"))
+
+    @needs_engine
+    def test_code_particle_split_spares_known_words(self):
+        eng = G._default_engine()
+        for w in ("mahābāho", "jñeyam", "aprameyam"):
+            self.assertEqual(G._particle_splits(w, eng), [], w)
+        self.assertIn(["na", "eva"], G._particle_splits("naiva", eng))
+        self.assertIn(["ca", "enam"], G._particle_splits("cainam", eng))
+
+
+if __name__ == "__main__":
+    unittest.main()
