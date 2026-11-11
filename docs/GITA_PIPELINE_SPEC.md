@@ -37,16 +37,19 @@ the repository history and is not a competing plan.*
 |---|---|---|---|---|
 | 0 | Prepare (§3) | code | the verse text and the source library | settled grammar with residual forks, morpheme, lexical and usage records, verse form facts |
 | M1 | Understand (§4) | model, 1 call | §3's records; no English, no commentary | construal, fork choices, active senses with evidence ids, open questions |
-| M2 | Write (§5) | model, one thread, turns A–C | M1's answer, settled grammar, form facts, owner rows and precedents, rulebook R/L | Turn A: what it seeks per word; Turn B: the lines with cited decisions; Turn C: corrections |
+| M2 | Write (§5) | model: turns A→B one thread; C (corrections) a fresh compact call | M1's answer, settled grammar, form facts, owner rows and precedents, rulebook R/L | Turn A: what it seeks per word; Turn B: the lines with cited decisions; Turn C: corrections |
 | — | Dictionary lookups and line checks (§5) | code | Turn A's and Turn B's payloads | exact dictionary records; hard errors and facts |
 | M4 | Witnesses (§6.1) | model, fresh thread | the lines, M1, the commentary material selected by code | readings, each held in the line or not |
-| M2 D | Add readings (§6.1) | writer thread | readings not yet in the line | revised lines, through §5's lookups and checks |
-| M5 | Review → revise (§6.2) | model: fresh reviewer, then the writer thread | the interpretation state, decisions, dictionary facts, owner rows, lines | findings with edits; accepted or rejected, each with a reason |
+| M2 D | Add readings (§6.1) | writer, fresh compact call | the missing valid readings, stated on the Sanskrit side with their evidence | revised lines, through §5's lookups and checks |
+| M5 | Review → revise (§6.2) | model: fresh reviewer, then the writer in a fresh compact call | the interpretation state, decisions, dictionary facts, owner rows, lines | findings with edits; accepted or rejected, each with a reason |
 | — | Library (§6.3) | code | the final aligned renderings | rows keyed by lexeme, sense and construction |
 | — | Chapter end (§6.4) | code + 1 model call; then the private check | precedent keys rendered differently; then the published translations | consistency edits; a verdict per significant deviation |
 
-Model calls per passage: M1, the writer thread (A, B, C, and D when readings are added), M4, the reviewer, the
-revision; plus the chapter-end calls. Each call's cost is reported (§7).
+Model calls per passage: M1 (and its usage follow-up in the same thread), the writer's Turns A and B (one
+thread), Turn C only on hard errors, M4, Turn D only when valid readings are missing, the reviewer, the revision;
+plus the chapter-end calls. Turns C, D and the revision are fresh calls with a compact, complete context: resumed
+threads re-send their whole history (measured 2026-11-11: the writer thread grew from 43k to 477k input tokens over
+six turns). Each call's cost is reported (§7).
 
 ## 2. Shared contracts (`scripts/gita/translate/contracts.py`, one module)
 
@@ -99,14 +102,17 @@ before it runs.
 
 - **Input:** the verses; the settled grammar (one line per word) and the residual forks; morphemes; lexical
   records; usage; form facts. No English and no keep/translate policy; an owner row that fixes a sense is shown as
-  a sense. Budget: at most 25,000 characters of material per verse, tested on 7.8–7.12.
+  a sense. Budget: at most 35,000 characters of material per verse. Where the material lacks a derivation, an
+affix rule or a case meaning, M1 supplies it from its own knowledge and marks it as its own; a gap in the material
+is never a reason to stop. Open questions go to the writer and the reviewer and are reported. They never stop the
+passage.
 - **Payload:** `verses[{locus, construal, relations}]`; `forks[{fork_id, chosen_option_ids, warrant,
   evidence_ids}]` (several ids mean both, and the line must hold both); `words[{ref, active_senses[{sense_id,
   text, evidence_ids}], root_image, names_by, rich}]`; `open[{ref, question, blocking}]`; optional
   `usage_requests[ref]`.
 - **Code checks:** every content word answered, every fork resolved, every evidence id resolves.
 
-## 5. M2 Write: the English, with the dictionary in the choosing (one writer thread)
+## 5. M2 Write: the English, with the dictionary in the choosing (Turns A→B one thread; C, D and the revision fresh)
 
 **Turn A: what the writer is looking for (no line yet).** Input: the verses, M1's payload, the settled grammar,
 the form facts, owner rows and library precedents with their English, the rulebook's R and L rules, and the craft.
@@ -151,18 +157,25 @@ complete replacement verses. One bounded correction loop on hard errors; errors 
 forks, and per word the commentary material code selects (vigraha, construal statements, disputes naming the other
 reading, short synonyms), joined by word with its alignment status, each work named once. The selector is held to
 precision ≥ 90% and recall of construals and disputes ≥ 90% on held-out labels. Payload: `readings[{id, ref,
-fork_id?, option_ids?, witness_ids, validity_basis, in_line}]`. M4 writes no English: a valid reading not in the
-line goes back to the writer thread (Turn D, as B and C, with lookups for new words), which adds it to the line or
-to a second line.
+fork_id?, option_ids?, witness_ids, evidence_ids, class: held | missing_valid | doctrinal}]`. A `missing_valid`
+reading must cite Sanskrit-side support (grammar, morpheme, lexical or usage evidence, or a fork option); one
+supported only by witnesses is moved by code to doctrinal and reported. Readings of degree or intensity,
+exclusivity, doctrine, the identity of a referent, or an added predicate are doctrinal. The first real run
+(2026-11-11) showed why: without this, commentators' intensive and exclusive readings entered the line as "very
+firmly" and "only", and Rāmānuja's pravṛtta became "engaging in". M4 writes no English. The writer (Turn D)
+receives each missing valid reading as a reading of the Sanskrit word with its evidence, never M4's reasoning or
+witness wording, and renders it through §5's lookups.
 
 **6.2 M5 Review → revise.** The reviewer (fresh) receives the verses, the interpretation state (M1 and M4's
 readings), the decisions with their cited senses, the dictionary facts, the owner rows and the renderings, and no
-commentary text. It returns `findings[{id, severity, rule_id, evidence_ids, edit}]`. Code looks up every
+commentary text. It returns `findings[{id, severity, rule_id, evidence_ids, edit}]`. An S1 or S2 finding is a fault in the line
+and must carry the edit that fixes it; incomplete evidence is S3. Code looks up every
 replacement word before the writer decides. The writer answers each finding exactly once (`accepted`, why). Code
 applies accepted edits atomically and reruns every hard check. An edit that removes something recorded on purpose
-(a root image, a root echo, a cited sense, a reading) must name it in its reason, or code rejects it. Rejected
-material findings stay open and are reported; they block promotion to the book library, and no stage waits on the
-owner.
+(a root image, a root echo, a cited sense, a reading) must name it in its reason, or code rejects it. Code applies an accepted edit and re-derives each decision's span from the new slot. A finding the writer declines
+with a reason, or accepts when it carries no edit, is recorded and reported; it does not block. Only an edit that
+code rejects, because it would break a hard check, leaves the finding open and blocks promotion. No stage waits on
+the owner.
 
 **6.3 Library (code).** An occurrence is `(locus, i, member_path)`; a lexeme is a namespaced stem, homonym and
 part of speech, or a Dhātupāṭha id with ordered prefixes and sanādi; a precedent key is `(lexeme, sense_id,
@@ -224,10 +237,12 @@ output and code checks, with the dictionary turn shown on *yogaṃ yuñjan* and 
   `line_score.py`, `pipeline.py`, and the six-stage `session.py`) are deleted only after every consumer has
   migrated. Legacy run records are kept apart.
 
-## 10. Status (2026-11-11)
+## 10. Status (2026-11-11, morning)
 
-Design v2 is written and critiqued; the code is not yet built to it. Exists and must change: `grammar.py`
-(commentary-gloss selection and the Monier-Williams gender filter removed; rules and gender from the Sanskrit
-lexicons added), `lexical.py`, `usage.py`, `commentary.py`, `milestone.py`. To build: `contracts.py`,
-`english_facts.py` and the bridge table, `run.py`, `publish_session.py`, `docs/GITA_RUN.md`. Implementation order
-and progress are tracked in the plan's §8.5 task list.
+Built to this design and tested with a fake model (scripts/gita/translate: contracts, checks, state, library,
+session, run; sources: grammar, lexical, usage, commentary, english_facts with the PIE bridge, form_facts; milestone,
+baseline, judge, publish_session). Real Codex runs on 7.1–7.12 and on the held-out 1.1–1.12 are the milestone
+evidence (plan §8.5). Open defects from the independent code review are listed with their dispositions in the
+private design notes and must be closed before book-scale runs: consistency edits replayed on resume, owner rows
+selected by sense for multi-sense terms, second-line decisions, edit-bundle sense validation, library identity from
+the chosen fork option, superseded rows on promotion, and a cost ledger that counts failed calls.
