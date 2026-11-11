@@ -121,9 +121,10 @@ def _norm(t: str) -> str:
 
 def _candidates(w: dict) -> list[dict]:
     if w["status"] == "checked":
-        base = [w["analysis"]]
+        base = [w["analysis"]] + [v["analysis"] for v in w.get("variants") or []]
     else:
         base = [f["analysis"] for f in w["forks"] if f.get("analysis")]
+        base += [v["analysis"] for f in w["forks"] for v in f.get("variants") or []]
     out = []
     for a in base:
         out.append(a)
@@ -327,3 +328,135 @@ def test_accepted_parses_never_dropped(locus):
             lost.append(f"{cw['form']} {aid} ({acc['kind']} {acc.get('stem')} {acc.get('vibhakti')} "
                         f"{acc.get('vacana')} {acc.get('linga')}): {d or 'no word of the record'}")
     assert not lost, f"{locus}: " + "; ".join(lost)
+
+
+# ---------------------------------------------------------------- audit 2026-11-10 (audit2/sources, audit2/studies)
+# Each test reproduces a failure the audits measured on the records built before this fix; the expected values are
+# the grammar's (sūtra or Monier-Williams entry named in the test), not the module's output.
+def test_mw_genders_index():
+    assert G.lexicon_entry("yoga")["g"] == ["puṃliṅga"]                 # MW 'yoga b m.'
+    assert G.lexicon_entry("asaṃśaya")["g"] == ["puṃliṅga"]             # MW 'a-saṃśaya m.'
+    sg = G.lexicon_entry("samagra")
+    assert sg["adj"] and not sg["noun"]                                  # MW 'sam-agra mf(ā)n.'
+    assert G.lexicon_entry("no-such-stem") is None
+
+
+def test_pada_starts():
+    # 2.47: each mā begins a pāda (16-syllable half-lines: karmaṇy evādhikāras te | mā phaleṣu kadā cana)
+    toks = [t for t in G._bori(2, 47)["iast"].replace("|", " ").split() if t]
+    assert [toks[i] for i in sorted(G._pada_starts(G._bori(2, 47)["iast"]))] == ["karmaṇy", "mā", "mā", "mā"]
+
+
+@needs_engine
+def test_code_particle_split_spares_known_words():
+    eng = G._default_engine()
+    # defect: mahābāho split as mahāba + aho, jñeyam as jña + iyam, aprameyam as aprama + iyam (checked)
+    for w in ("mahābāho", "jñeyam", "aprameyam"):
+        assert G._particle_splits(w, eng) == [], w
+    # two closed-class words fused stay splittable
+    assert ["na", "eva"] in G._particle_splits("naiva", eng)
+    assert ["vā", "api"] in G._particle_splits("vāpi", eng)
+    assert ["ca", "enam"] in G._particle_splits("cainam", eng)
+
+
+@needs_engine
+def test_gita_gita_loose_alignment():
+    from gitapipe import common as C2
+    b = C2.import_builder()
+    # 5.3: the list writes nirdvandvaḥ for nirdvaṃdvo, which defeated the whole-verse alignment
+    gg = ["jñeyaḥ", "saḥ", "nitya", "sanyāsī", "yaḥ", "na", "dveṣṭi", "na", "kāṅkṣati", "nirdvandvaḥ", "hi",
+          "mahā-bāho", "sukham", "bandhāt", "pramucyate"]
+    txt = G._bori(5, 3)["iast"]
+    assert G._align(b, txt, gg) is None
+    al = G._align_loose(b, txt, gg)
+    assert al[gg.index("mahā-bāho")] == 10 and al[gg.index("bandhāt")] == 12
+    assert al[2] is None and al[3] is None          # sanyāsī misspelt: no gita/gita evidence for that token
+
+
+@pytest.fixture(scope="module")
+def audit_records():
+    if not _engine_ok():
+        pytest.skip("grammar engine unavailable")
+    return {loc: G.verse_grammar(loc) for loc in ("2.47", "11.6", "5.3", "3.28", "18.1", "2.45", "10.42", "6.11", "6.46")}
+
+
+def _w(rec, pada, n=0):
+    return [w for w in rec["words"] if w["pada"] == pada][n]
+
+
+def _stems(w):
+    """The stems a word sends to stages 2-4 (session.readings): its analysis, or its fork options."""
+    a = [w["analysis"]] if w["status"] == "checked" else [f["analysis"] for f in w["forks"] if f.get("analysis")]
+    return {x.get("stem") for x in a}
+
+
+@needs_engine
+def test_forks_only_for_different_meanings(gold_records, audit_records):
+    recs = {**gold_records, **audit_records}
+    for loc, rec in recs.items():
+        for w in rec["words"]:
+            if w["status"] != "fork":
+                continue
+            opts = [f["analysis"] for f in w["forks"] if f["kind"] in ("analysis", "root")]
+            nominal = [o for o in opts if o["kind"] != "tinanta" and not o.get("avyaya")]
+            # never two options of one nominal stem that differ only in case, number or gender
+            assert len({(o["stem"] or "").replace("-", "") for o in nominal}) == len(nominal), (loc, w["pada"])
+    r = gold_records["7.1"]
+    # tat: the accusative of śṛṇu; a neuter nominative has no verb of its own (both verbs are 2nd person)
+    tat = _w(r, "tat")
+    assert tat["status"] == "checked" and tat["analysis"]["vibhakti"] == "dvitīyā"
+    # yogam: yoga is masculine (MW), so the accusative; asaṃśayam: the adverb, its avyaya reading a variant
+    yg = _w(r, "yogam")
+    assert yg["status"] == "checked" and yg["analysis"]["vibhakti"] == "dvitīyā" and yg["analysis"]["linga"] == "puṃliṅga"
+    asm = _w(r, "asaṃśayam")
+    assert asm["status"] == "checked" and any(v["analysis"].get("avyaya") for v in asm.get("variants") or [])
+    assert all(w["status"] == "checked" for w in r["words"]), [w["pada"] for w in r["words"] if w["status"] != "checked"]
+    # 11.6: aśvinau the dual of aśvin (aśvinī is feminine: no neuter locative), bahūni … one reading each
+    r = audit_records["11.6"]
+    assert _w(r, "aśvinau")["status"] == "checked" and _stems(_w(r, "aśvinau")) == {"aśvin"}
+    for p in ("ādityān", "rudrān", "bahūni", "āścaryāṇi", "paśya"):
+        assert _w(r, p)["status"] == "checked", p
+
+
+@needs_engine
+def test_ungrammatical_options_dropped(gold_records, audit_records):
+    r = gold_records["7.1"]
+    # yuñjan before madāśrayaḥ: the masculine nominative; the neuter is yuñjat (7.1.70 needs sarvanāmasthāna)
+    cands = _candidates(_w(r, "yuñjan"))
+    assert cands and all("napuṃsakaliṅga" not in (a.get("linga_options") or [a.get("linga")]) for a in cands)
+    r = audit_records["2.47"]
+    assert _w(r, "cana")["status"] == "checked" and _w(r, "cana")["analysis"]["avyaya"]       # not √can
+    for k in range(3):                                   # pāda-initial mā: the particle, never asmad or √mā
+        m = _w(r, "mā", k)
+        assert m["status"] == "checked" and m["analysis"]["avyaya"], k
+    bh = _w(r, "bhūḥ")                                   # 3.3.175 māṅi luṅ: the verb, augment dropped (6.4.74)
+    assert bh["status"] == "checked" and bh["analysis"]["kind"] == "tinanta" and bh["analysis"]["lakara"] == "luṅ"
+    assert _w(r, "karmaṇi")["analysis"]["stem"] == "karman"                                    # not a stem karmaṇi
+    # marutaḥ had 5 options (maruta nom., marut nom./acc. pl., abl./gen. sg.): two words remain, maruta and marut
+    mar = _w(audit_records["11.6"], "marutaḥ")
+    assert mar["status"] == "checked" or len([f for f in mar["forks"] if f["kind"] == "analysis"]) <= 2
+    # junk stems that reached stages 2-4
+    assert "bhūya" not in _stems(_w(gold_records["7.2"], "bhūyaḥ"))
+    assert "asaṃśayam" not in _stems(_w(gold_records["7.1"], "asaṃśayam"))
+    assert not any(s and s.startswith("ahankār") for s in _stems(_w(gold_records["7.4"], "ahaṃkāraḥ")))
+    assert "pralā" not in _stems(_w(gold_records["7.6"], "pralayaḥ"))
+    assert "astin" not in _stems(_w(gold_records["7.7"], "asti"))
+    assert _w(audit_records["6.11"], "ati")["status"] == "checked"                             # not √at luṅ
+
+
+@needs_engine
+def test_vocatives_not_split(audit_records):
+    for loc in ("5.3", "3.28", "18.1"):
+        w = _w(audit_records[loc], "mahābāho")
+        assert w["status"] == "checked" and w["analysis"]["stem"] == "mahābāhu" and w["analysis"]["vibhakti"] == "sambodhana"
+    for loc, first in (("2.45", "bhava"), ("10.42", "tava"), ("6.46", "bhava")):
+        p = audit_records[loc]["split"]["padas"]
+        assert p[p.index(first) + 1] == "arjuna", (loc, p)
+
+
+@needs_engine
+def test_compound_members(gold_records):
+    assert _w(gold_records["7.1"], "āsaktamanāḥ").get("members") == ["āsakta", "manas"]
+    assert "āśraya" in (_w(gold_records["7.1"], "madāśrayaḥ").get("members") or [])
+    assert _w(gold_records["7.11"], "kāmarāgavivarjitam").get("members") == ["kāma", "rāga", "vivarjita"]
+    assert "members" not in _w(gold_records["7.1"], "yogam")

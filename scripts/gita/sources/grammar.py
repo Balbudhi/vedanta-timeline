@@ -32,6 +32,8 @@ Output (all Sanskrit IAST NFC; every quotation carries its prakriya ``path:line`
               "forks": [{"kind": "analysis"|"root"|"derivation"|"meaning", "reading", "warrant",
                          "analysis"?, "decode"?, "agreement"?, "meaning_forks"?}],
               "status": "checked"|"fork"|"unresolved", "reason", "gloss_decision"?,
+              "variants"?: [{"reading", "analysis", "agreement"}] (other cases of the same word; also on forks),
+              "members"?: [stem, ...] (a compound's member stems),
               "dispositions": {analysis_id: "kept" | "merged into <id>: <why>" | "dropped: <why>"}}],
    "sutra_texts": {sutra: {"text", "ashtadhyayi", "kashika": {text, locus}, "sk": {number, text, locus},
                            "lsk": {number, text, locus}}},
@@ -78,6 +80,23 @@ Method (study/grammar REPORT §5, measured defects in brackets):
    a standard equivalent they write (te → tubhyam/tava, yatatām → yatamānānām).
 5. Decode: the derivation steps of chapters 3–5, voice (1.3.12–93), kāraka (1.4.23–55) and the
    meaning sūtras, each joined to the sūtra index (grammar_sutras.py).
+6. (audit 2026-11-10: 47% of words were forks, half of them one stem in two cases; ungrammatical and junk
+   options; mahābāho split as mahāba aho.) The split: the gita/gita list is aligned token by token when the
+   whole verse does not align (`_align_loose`; its ṭ-for-v spelling is read as v); code splits a particle off
+   only a word the lexicon does not know, unless both parts are particles (`_known_whole`); a finite verb is
+   not joined into a compound (bhava arjuna). The readings: a ṭāp/ṅīp stem only feminine; a derived stem must
+   decline to the form (`_stem_mismatch`); a bare stem equal to the surface yields to the case form of another
+   stem (karmaṇi of karman); enclitics never begin a pāda (8.1.18); a particle (cādi, prādi) excludes verb
+   homographs (cana, ati); an augmentless verb after mā only for an open-class word; final -n read as -t only
+   where no reading has the -n form (8.4.45: yuñjan); the noun's gender from Monier-Williams
+   (`lexicon_entry`; an adjective, compound or participle by its own entry, the adverbial neuter accusative
+   kept); stems MW lacks yield to listed or derived ones; a rare MW word yields to an absolutive or
+   infinitive (kartum); vocatives masculine (the Gītā's addressees are men). Across the verse, until nothing
+   changes: modifiers need a head (adjectives included; the subject of a first- or second-person verb is
+   masculine); prohibitive mā takes a verb (3.3.175); a verb's nominal homograph needs a decided partner.
+   Readings of one meaning (one stem, or one verb form) that differ only in case, number or gender are one
+   option with `variants` and `analysis.case_options`; a fork remains only between meanings. Each compound
+   word carries `members` (the engine's samāsa analysis, or the members the gita/gita list writes).
 """
 from __future__ import annotations
 
@@ -146,7 +165,8 @@ ARSHA_TIN = [("anti", "ante", "laṭ", "prathama", "bahuvacana"), ("ti", "te", "
              ("si", "se", "laṭ", "madhyama", "ekavacana"), ("āmi", "e", "laṭ", "uttama", "ekavacana"),
              ("ātha", "adhve", "laṭ", "madhyama", "bahuvacana"), ("āmaḥ", "āmahe", "laṭ", "uttama", "bahuvacana"),
              ("antu", "antām", "loṭ", "prathama", "bahuvacana"), ("atu", "atām", "loṭ", "prathama", "ekavacana"),
-             ("et", "eta", "vidhiliṅ", "prathama", "ekavacana"), ("eyuḥ", "eran", "vidhiliṅ", "prathama", "bahuvacana")]
+             ("et", "eta", "vidhiliṅ", "prathama", "ekavacana"), ("eyuḥ", "eran", "vidhiliṅ", "prathama", "bahuvacana"),
+             ("a", "asva", "loṭ", "madhyama", "ekavacana")]      # yudhya ~ yudhyasva (8.7)
 # śatṛ (thematic stem in -at) case endings → (vibhakti, vacana, liṅga list, śānac a-stem ending)
 SATR_ENDINGS = [("antam", "dvitīyā", "ekavacana", ["puṃliṅga"], "amānam"),
                 ("antaḥ", "prathamā", "bahuvacana", ["puṃliṅga"], "amānāḥ"),
@@ -164,7 +184,11 @@ NIPATA = {"ca", "na", "eva", "api", "iti", "iva", "hi", "tu", "vā", "cit", "cid
           "aho", "bata", "he", "om", "atra", "tatra", "yatra", "kva", "katham", "yadi", "tadā", "yadā", "kadā",
           "sadā", "sarvadā", "tataḥ", "yataḥ", "ataḥ", "itaḥ", "kutaḥ", "adya", "iva", "nanu", "api", "ca", "svid",
           "vinā", "ṛte", "saha", "pṛthak", "yāvat", "tāvat", "kutra", "nūnam", "hanta", "nahi", "jātu", "dhik", "aho",
-          "tūṣṇīm", "mṛṣā"}
+          "tūṣṇīm", "mṛṣā",
+          "asti", "asmi", "asi",
+          # 1.4.58 prādayaḥ: the upasargas are nipātas; standing alone (nāti, ati) they are not √at, √āp
+          "ati", "adhi", "anu", "apa", "abhi", "ava", "ud", "upa", "ni", "parā", "pari", "pra", "prati", "vi", "sam", "su"}
+CADI_VERB_FORMS = {"asti", "asmi", "asi"}   # cādi items that are the verb's own forms (Gaṇapāṭha cādi)
 GANAPATHA = C.PRAKRIYA / "sources/primary/panini/ganapatha/ganapatha_wikisource_clean.txt"
 
 
@@ -192,6 +216,8 @@ def _avyaya_gana() -> dict[str, str]:
                 out.setdefault(t, f"{GS.rel(GANAPATHA)}:{k + 1}")
     return out
 CLOSED_STEMS = SARVANAMA | PERSONAL
+# numerals: their stems and genders are grammar's, not the lexicon's (dvi, dva; tri, trayas)
+NUMERALS = {"eka", "dvi", "dva", "tri", "catur", "pañcan", "ṣaṣ", "saptan", "aṣṭan", "navan", "daśan", "ubha", "ubhaya"}
 # a kṛt affix the grammar allows only after an upapada (3.3.126 īṣadduḥsuṣu kṛcchrākṛcchrārtheṣu khal)
 KRT_UPAPADA = {"khal": (("īṣat", "īṣad", "dus", "dur", "duḥ", "duṣ", "su"), "3.3.126 īṣadduḥsuṣu kṛcchrākṛcchrārtheṣu khal")}
 # roots another root replaces (the derivation is the substitute's): 2.4.52 asterbhūḥ, 2.4.53 brūvo vaciḥ,
@@ -217,6 +243,67 @@ MEANING_RANGES = [((1, 3, 12), (1, 3, 93)), ((1, 4, 23), (1, 4, 55)), ((2, 1, 1)
 
 class GrammarError(RuntimeError):
     pass
+
+
+# ---------------------------------------------------------------- lexicon genders (Monier-Williams)
+MW_JSON = C.PRAKRIYA / "sources/raw/upstream_data/kosha/mw.json"
+MW_INDEX = OUT_DIR / "mw_genders.json"
+_MW_HEAD = re.compile(r"^\s*(?:\d+\.\s*)?(\S+)\s+(?:[a-z]\s+)?(?:\(\S*\)\s*)?"
+                      r"(mfn|mf\([^)]*\)n|m\.?f\.?n|mf|mn|fn|m|f|n|ind)\.")
+_MW_GENDER = {"m": "puṃliṅga", "f": "strīliṅga", "n": "napuṃsakaliṅga"}
+
+
+def _lex_key(stem: str) -> str:
+    """A stem's lexicon key: NFC, hyphens dropped, a nasal before a consonant as anusvāra (MW writes अंश,
+    the engine aṅśa or aṃśa)."""
+    s = C.nfc(stem or "").replace("-", "")
+    return re.sub("[ṃṅñṇnm](?=[kgcjṭḍtdpbśṣsyrlvh])", "ṃ", s)
+
+
+@lru_cache(maxsize=1)
+def _mw_genders() -> dict[str, dict]:
+    """Monier-Williams headwords (prakriya sources/raw/upstream_data/kosha/mw.json) → the genders its
+    entries give: {"g": [liṅga ...], "adj": an entry 'mfn.', "noun": an entry m./f./n., "ind": an
+    'ind.' entry, "n": the number of its entry lines (how much MW has to say: tejas 30, teja 3)}.
+    Built once into the grammar store (mw_genders.json)."""
+    if MW_INDEX.is_file():
+        return json.loads(MW_INDEX.read_text(encoding="utf-8"))
+    d = json.loads(MW_JSON.read_text(encoding="utf-8"))["data"]
+    text = d["text"]
+    out: dict[str, dict] = {}
+    for hw, ids in d["words"].items():
+        rec = {"g": set(), "adj": False, "noun": False, "ind": False, "n": len(ids.split(","))}
+        for i in ids.split(","):
+            t = (text.get(i) or [""])[0]
+            m = _MW_HEAD.match(t) if t[:1] != " " else None
+            if not m:
+                continue
+            tag = m.group(2).replace(".", "")
+            if tag == "ind":
+                rec["ind"] = True
+            elif tag.startswith("mf") and tag.endswith("n") or tag == "mfn":
+                rec["adj"] = True
+                rec["g"].update(_MW_GENDER.values())
+            else:
+                rec["noun"] = True
+                rec["g"].update(_MW_GENDER[c] for c in tag)
+        if rec["g"] or rec["ind"]:
+            k = _lex_key(GS.iast(hw))
+            o = out.setdefault(k, {"g": [], "adj": False, "noun": False, "ind": False, "n": 0})
+            o["g"] = sorted(set(o["g"]) | rec["g"])
+            o["n"] += rec["n"]
+            for f in ("adj", "noun", "ind"):
+                o[f] = o[f] or rec[f]
+    MW_INDEX.parent.mkdir(parents=True, exist_ok=True)
+    tmp = MW_INDEX.with_suffix(f".{os.getpid()}.tmp")
+    tmp.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
+    os.replace(tmp, MW_INDEX)
+    return out
+
+
+def lexicon_entry(stem: str | None) -> dict | None:
+    """The MW gender record of a stem, or None when MW has no gendered or 'ind.' entry for it."""
+    return _mw_genders().get(_lex_key(stem or "")) if stem else None
 
 
 # ---------------------------------------------------------------- engine
@@ -272,7 +359,7 @@ def _mod(t: str) -> str:
 
 
 _VS = [("aa", "ā"), ("aā", "ā"), ("āa", "ā"), ("āā", "ā"), ("ai", "e"), ("āi", "e"), ("aī", "e"), ("au", "o"),
-       ("āu", "o"), ("aū", "o"), ("ii", "ī"), ("iī", "ī"), ("īi", "ī"), ("uu", "ū"), ("aṛ", "ar"), ("ae", "ai"),
+       ("āu", "o"), ("aū", "o"), ("āe", "ai"), ("āo", "au"), ("ii", "ī"), ("iī", "ī"), ("īi", "ī"), ("uu", "ū"), ("aṛ", "ar"), ("ae", "ai"),
        ("ao", "au")]
 
 
@@ -392,6 +479,12 @@ def _member_like(piece: str, eng: Engine) -> bool:
 _VOWELS = "aāiīuūṛṝḷeo"
 
 
+def _has_verb(piece: str, eng: Engine) -> bool:
+    """The piece, as written, is a finite verb (bhava in tasmād yogī bhavārjuna): a word, not a compound
+    member, even where commentators quote the joined token."""
+    return any(a.get("kind") == "tinanta" and C.nfc(a.get("pausal") or "") == C.nfc(piece) for a in eng.analyze(piece))
+
+
 def _vowel_junction(left: str, right: str) -> bool:
     """Inside one BORI token two padas meet only by vowel sandhi (a consonant junction keeps the
     space: kaś cid, tad eva), so a split inside a token needs a vowel on both sides."""
@@ -433,6 +526,7 @@ def _junction_alternatives(left: str, right: str) -> list[tuple[str, str]]:
 
 
 LEFT_PARTICLES: set[str] = set()
+_CLOSED_KEYS = {re.sub("[ḥrsśṣ](?=.)", "H", _mod(x)) for x in PARTICLES | NIPATA | FUNC}
 # on the left of a fused word the engine does not know (nānupaśyanti, evāvatiṣṭhate, tavogram), not of a
 # known one (nāradaḥ, vedaiḥ); with a particle on the right any left side goes (naiva, nāham)
 LEFT_IF_UNKNOWN = {"na", "atha", "eva", "ca", "iva", "api", "hi", "tu", "vā", "iti", "tava", "mama", "asya", "tasya",
@@ -444,6 +538,7 @@ def _particle_splits(piece: str, eng: Engine, depth: int = 2) -> list[list[str]]
     p = C.nfc(piece)
     if "-" in p or len(p) < 4:
         return []
+    known = _known_whole(p, eng)            # only two closed-class words may be split out of a known word (vāpi)
     out = []
     for i in range(1, len(p) - 1):
         for fused, pairs in _UNFUSE.items():
@@ -467,6 +562,8 @@ def _particle_splits(piece: str, eng: Engine, depth: int = 2) -> list[list[str]]
                 if depth > 1:
                     rights += _particle_splits(right, eng, depth - 1)
                 for r in rights:
+                    if known and not all(_okey(x) in _CLOSED_KEYS for x in [left] + r):
+                        continue
                     if left in PARTICLES or r[0] in PARTICLES:
                         out.append([left] + r)
     uniq = []
@@ -474,6 +571,22 @@ def _particle_splits(piece: str, eng: Engine, depth: int = 2) -> list[list[str]]
         if x not in uniq:
             uniq.append(x)
     return uniq[:6]
+
+
+def _known_whole(pada: str, eng: Engine) -> bool:
+    """The spelling is one known word: a nominal reading of the engine whose stem Monier-Williams lists with
+    a gender (or a participle of a root), not a kvip/vic root noun, not the engine's last-resort compound
+    decomposition (source 'vidyut-kosha-members', made only when nothing else analyses the form: mahāba =
+    mahā + ba), not a verb (neha) or an indeclinable group (naiva). Code does not split a particle off a
+    known word: mahābāho is not mahābā aho, jñeyam not jña iyam, aprameyam not aprama iyam."""
+    def known(a: dict) -> bool:
+        if _nm(a.get("krt")) in ROOT_NOUN_KRT or a.get("source") == "vidyut-kosha-members" or a.get("kind") == "tinanta":
+            return False
+        if a.get("avyaya"):                # naiva, nāpi: particle groups the lexicon lists stay splittable
+            return False
+        lx = lexicon_entry(a.get("stem"))
+        return bool(lx and lx["g"]) or (_nm(a.get("krt")) in PARTICIPLE_KRT and bool(a.get("dhatu")))
+    return any(known(a) for a in eng.analyze(pada))
 
 
 def _analysable(pada: str, eng: Engine) -> bool:
@@ -491,11 +604,15 @@ def _token_options(locus: str, iast_text: str, cands: list[dict], eng: Engine, c
     for rank, c in sorted(enumerate(cands), key=lambda rc: GG in (rc[1].get("sources") or [])):
         is_gg = GG in (c.get("sources") or [])
         groups = _align(builder, iast_text, c["tokens"])
+        if groups is None and is_gg:
+            groups = _align_loose(builder, iast_text, c["tokens"])
         if groups is None:
             continue
         gg_seen |= is_gg
         for t in range(n_tok):
             pieces = [p for p, g in zip(c["tokens"], groups) if g == t]
+            if not pieces:                         # a token the loose alignment left without gita/gita pieces
+                continue
             if is_gg and len(pieces) > 1:          # members written apart → one compound pada
                 merged = [pieces[0]]
                 # a joined form some candidate keeps whole and a commentator writes (karmānubandhīni)
@@ -505,7 +622,8 @@ def _token_options(locus: str, iast_text: str, cands: list[dict], eng: Engine, c
                     left = merged[-1].split("-")[-1]
                     content = _okey(left) not in func and _okey(p) not in func
                     if not _vowel_junction(merged[-1], p) or (content and (
-                            _member_like(left, eng) or _okey(merged[-1] + "-" + p) in single)):
+                            _member_like(left, eng) or (_okey(merged[-1] + "-" + p) in single
+                                                        and not _has_verb(left, eng)))):
                         merged[-1] = merged[-1] + "-" + p
                     else:
                         merged.append(p)
@@ -652,6 +770,83 @@ def _align(builder, iast_text: str, padas: list[str]) -> list[int] | None:
     return out
 
 
+def _align_loose(builder, iast_text: str, padas: list[str], max_group: int = 8) -> list[int | None] | None:
+    """The gita/gita list aligned to the BORI tokens where `_align` fails on the whole verse: the list may
+    carry the speaker line or the next verse's words, a variant reading, a misspelling or a reordered
+    pāda (1.20, 5.3 'nirdvaṃdvo', 10.42 'tava arjuna', 11.20). A least-cost alignment: a token matched by
+    a group of consecutive pieces (sandhi-blind skeletons equal) costs 0; an unmatched token or piece costs 1; pieces
+    before the first and after the last token are free. Returns the token of each piece, None for a piece
+    left unaligned (its token then has no gita/gita evidence), or None when no token matches at all."""
+    sam = builder.samhita_tokens(iast_text)
+    raw = [t for t in re.split(r"\s+", iast_text.replace("|", " ").replace(";", " ")) if t]
+    if len(raw) != len(sam):
+        return None
+    tok_skel = [_skel(_pausal_token(re.sub("([aāiīuūeo])([yv])$", lambda m: m.group(1) + ("i" if m.group(2) == "y" else "u"),
+                                           t), None)) for t in raw]          # karmaṇy → karmaṇi
+    parts, owner = [], []
+    for i, p in enumerate(padas):
+        for m in [x for x in p.split("-") if x] or [p]:
+            parts.append(m)
+            owner.append(i)
+    keys = [C.latin_key(p) for p in parts]
+    m, n = len(sam), len(keys)
+
+    def matches(i: int, j: int, g: int) -> bool:
+        # the builder's test, and the sandhi-blind skeletons equal or one edit apart (a misspelling:
+        # anśena ~ aṃśena); 'tava idam' is not tavograṃ
+        if not builder.group_matches(keys[j:j + g], *sam[i]) and g > 1:
+            return False
+        # the skeletons equal: a misspelled piece (anśena, sanyāsī) leaves its token without gita/gita
+        # evidence rather than lending the misspelling to the split
+        return _skel(_joinv(parts[j:j + g])) == tok_skel[i]
+    INF = 10 ** 9
+    cost = [[INF] * (n + 1) for _ in range(m + 1)]
+    back: dict[tuple[int, int], tuple[int, int, bool]] = {}
+    for j in range(n + 1):
+        cost[0][j] = 0                                   # leading pieces are free
+    for i in range(m + 1):
+        for j in range(n + 1):
+            c = cost[i][j]
+            if c >= INF:
+                continue
+            steps = []
+            if i < m:
+                steps.append((i + 1, j, 1, False))       # a token without a piece
+                for g in range(1, max_group + 1):
+                    if j + g <= n and matches(i, j, g):
+                        steps.append((i + 1, j + g, 0, True))
+            if j < n:
+                steps.append((i, j + 1, 0 if i == m else 1, False))
+            for i2, j2, dc, match in steps:
+                if c + dc < cost[i2][j2]:
+                    cost[i2][j2] = c + dc
+                    back[(i2, j2)] = (i, j, match)
+    end = min(range(n + 1), key=lambda j: cost[m][j])
+    piece_tok: list[int | None] = [None] * n
+    cur, matched = (m, end), 0
+    while cur in back:
+        i, j, match = back[cur]
+        if match:
+            matched += 1
+            for k in range(j, cur[1]):
+                piece_tok[k] = i
+        cur = (i, j)
+    if not matched:
+        return None
+    out: list[int | None] = [None] * len(padas)
+    for k, i in enumerate(owner):
+        if piece_tok[k] is None:
+            out[i] = None
+            continue
+        if out[i] is None and all(piece_tok[x] is not None for x in range(len(parts)) if owner[x] == i):
+            out[i] = piece_tok[k]
+    for i in range(len(padas)):                          # a pada whose members fall in different tokens
+        toks = {piece_tok[x] for x in range(len(parts)) if owner[x] == i}
+        if len(toks) != 1:
+            out[i] = None
+    return out
+
+
 def _spelling(variants: list[list[str]]) -> list[str]:
     """The spelling of an option: an engine/commentator candidate's (unhyphenated, saṃhitā-faithful)
     when one has the same number of padas, else the gita/gita one."""
@@ -690,7 +885,8 @@ def _reading(a: dict, source: str | None = None) -> dict:
          "prayoga": a.get("prayoga") if a.get("kind") == "tinanta" or krt else None,
          "krt": None, "taddhita": None, "members": [m.get("stem") for m in a.get("members") or [] if isinstance(m, dict)] or None,
          "avyaya": bool(a.get("avyaya")), "pausal": a.get("pausal"), "source": source or a.get("source"),
-         "derivable": a.get("derivable"), "enclitic": a.get("enclitic"), "_a": a}
+         "derivable": a.get("derivable"), "enclitic": a.get("enclitic"), "_a": a,
+         "nyap": bool(((a.get("engine") or {}).get("pratipadika") or {}).get("is_nyap"))}
     if krt:
         r["krt"] = {"name": _nm(krt), "substitute": ((krt.get("substitute") or {}).get("name") if isinstance(krt, dict) else None)}
     if tad:
@@ -757,7 +953,7 @@ def _arsha_candidates(pada: str, eng: Engine) -> list[dict]:
                 and a.get("vacana") == vac and a.get("prayoga") == "kartari" and a.get("pada") == "ātmanepada"
                 and (a.get("dhatu") or {}).get("pada") == "ātmanepada"]
 
-    if not any(a.get("kind") == "tinanta" for a in eng.analyze(p)):
+    if not any(a.get("kind") == "tinanta" and C.nfc(a.get("pausal") or "") == p for a in eng.analyze(p)):
         for pe, ae, lak, pur, vac in ARSHA_TIN:
             if p.endswith(pe) and len(p) > len(pe) + 1:
                 std = p[:-len(pe)] + ae
@@ -813,6 +1009,11 @@ def _mang(pada: str, prev: str | None, eng: Engine) -> list[dict]:
     """After prohibitive mā (within the three preceding padas), an aorist or imperfect without its
     augment (6.4.74 na māṅyoge): mā karmaphalahetur bhūḥ."""
     if "mā" not in C.nfc(prev or "").split() or not pada or pada[0] in _VOWELS:
+        return []
+    # a particle or pronoun is not an augmentless verb (cana is not √can, mā not √mā), nor is a word
+    # that has a finite-verb reading of its own
+    if _okey(pada) in _CLOSED_KEYS or any(a.get("kind") == "tinanta" or (a.get("stem") or "") in CLOSED_STEMS
+                                          for a in eng.analyze(pada)):
         return []
     out = []
     for a in eng.analyze("a" + pada):
@@ -882,7 +1083,8 @@ def _karmakartr(a: dict) -> dict:
 
 
 def _readings(pada: str, variants: list[str], member_hint: list[str] | None, eng: Engine,
-              comm: dict, prev: str | None = None, nxt: str | None = None) -> tuple[list[dict], dict]:
+              comm: dict, prev: str | None = None, nxt: str | None = None,
+              pada_initial: bool = False) -> tuple[list[dict], dict]:
     """The pada's readings after the per-word rules (method 2–3); dispositions of every id."""
     raw: dict[str, dict] = {}
     from_members: set[str] = set()          # readings of a spelling with the members marked (mat-āśrayaḥ)
@@ -910,6 +1112,13 @@ def _readings(pada: str, variants: list[str], member_hint: list[str] | None, eng
     # a reading of another pausal form than the chosen pada (the split decided it: na, not naḥ)
     if "-" not in pada:
         nasal_next = bool(nxt) and nxt[:1] in "mnñṇṅ"
+
+        # 8.4.45 yaro 'nunāsike 'nunāsiko vā: a final t may be written n before a nasal; a pada the split
+        # writes with -n is read as -t only when no reading has the -n form itself (yuñjan madāśrayaḥ is
+        # the masculine yuñjan, not the neuter yuñjat)
+        exact_n = C.nfc(pada).endswith("n") and any(C.nfc(x["pausal"] or "") == C.nfc(pada) and
+                                                   (x["krt"] or {}).get("name") not in ROOT_NOUN_KRT for x in rs)
+        nasal_next = nasal_next and not exact_n
 
         def pk(t: str) -> str:            # final t~d always; n~t only before a nasal (8.4.45)
             k = _mod(t)
@@ -944,21 +1153,64 @@ def _readings(pada: str, variants: list[str], member_hint: list[str] | None, eng
         if len(other) < len(rs):
             drop(other, "a reading of another word form than the split's pada")
             rs = [x for x in rs if x not in other]
+        # a reading of another spelling of the same segmentation (a vowel length the split did not choose:
+        # paśya adityān for paśyādityān) stays only as a spelling of a stem the chosen pada has, or when the
+        # chosen pada has no reading of its own (purāṇī/purāṇi)
+        core = {pk(pada)} | {k for k in spellings if k.endswith("ḥ") and not pk(pada).endswith("ḥ")}
+        own = [x for x in rs if pk(x["pausal"] or "") in core or x["id"] in from_members or x["source"].startswith("rule")]
+        own_stems = {_okey(x["stem"] or "") for x in own}
+        alt = [x for x in rs if x not in own and x["pausal"] and _okey(x["stem"] or "") not in own_stems
+               and not (x["stem"] in ("tad", "etad"))]
+        if own and alt:
+            drop(alt, "a reading of a spelling the split did not choose (another vowel length or junction)")
+            rs = [x for x in rs if x not in alt]
     # the gender an affix fixes
     badg = [x for x in rs if x["krt"] and x["krt"]["name"] in KRT_GENDER and x["linga"]
             and x["linga"] != KRT_GENDER[x["krt"]["name"]][0] and not x["members"]]
     for x in badg:
         disp[x["id"]] = f"dropped: {x['krt']['name']} makes a {KRT_GENDER[x['krt']['name']][0]} noun ({KRT_GENDER[x['krt']['name']][1]})"
     rs = [x for x in rs if x not in badg]
+    # a ṭāp/ṅīp stem (4.1.4 ajādyataṣ ṭāp, 4.1.5 ṛnnebhyo ṅīp …) makes a feminine word: ādityā, śaṅkhā, devā
+    # read as masculine, hastinī, sakhī, dehī as neuter are not forms of anything
+    ny = [x for x in rs if x["nyap"] and x["linga"] and x["linga"] != "strīliṅga"]
+    if ny and len(ny) < len(rs):
+        drop(ny, "a ṭāp/ṅīp (feminine) stem read in another gender (4.1.3 striyām)")
+        rs = [x for x in rs if x not in ny]
+    # the stem a derived reading names must produce the form in its case: mugdha (√muh + kta) does not
+    # give mūḍhāḥ, pralā (pra-√lī + gha) does not give pralayaḥ; the engine's derivation went another way
+    bad_stem = [x for x in rs if not x["source"].startswith("rule") and _stem_mismatch(x, eng)]
+    covered = [x for x in bad_stem if any(y not in bad_stem and y["vibhakti"] == x["vibhakti"] and y["vacana"] == x["vacana"]
+                                          for y in rs)]
+    if covered:
+        drop(covered, "the named stem does not produce this form in this case (paradigm check); another stem does")
+        rs = [x for x in rs if x not in covered]
+    # a bare stem that is the surface itself, where the surface is a regular case form of the word's other
+    # stem: karmaṇi is the locative of karman, not a stem karmaṇi
+    bare = [x for x in rs if x["kind"] == "subanta" and not any((x["root"], x["krt"], x["taddhita"], x["members"]))
+            and _okey(x["stem"] or "") == _okey(pada) and x["vibhakti"]]
+    infl = [y for y in rs if y not in bare and y["stem"] and _okey(y["stem"]) != _okey(pada) and not y["avyaya"]
+            and y["kind"] != "tinanta" and _okey(y["pausal"] or "") == _okey(pada)]
+    if bare and infl:
+        drop(bare, f"a stem equal to the surface, which is a case form of {infl[0]['stem']}")
+        rs = [x for x in rs if x not in bare]
+    # 8.1.17 padāt, 8.1.18 anudāttaṃ sarvam apādādau: the enclitics me, te, mā, naḥ, vaḥ, nau, vām, tvā
+    # never begin a pāda (mā karmaphalahetur bhūḥ: mā is the particle)
+    if pada_initial:
+        enc = [x for x in rs if x["enclitic"] or (x["stem"] in PERSONAL and (x["pausal"] or "") in ENCLITICS)]
+        if enc and len(enc) < len(rs):
+            drop(enc, "an enclitic at the start of a pāda (8.1.18 apādādau)")
+            rs = [x for x in rs if x not in enc]
     # closed classes first: a nipāta or pronoun reading excludes open-class homographs
     nip = {_nkey(n) for n in NIPATA}
     pron = [x for x in rs if (x["stem"] or "") in CLOSED_STEMS and not any((x["root"], x["krt"], x["members"]))]
     closed = pron + [x for x in rs if x["avyaya"] and _nkey(x["stem"]) in nip]
     if closed:
-        # a pronoun's homographs go, verbs included (anyām is not √an); a particle's nominal homographs
-        # go, not a verb (asmi, asi are cādi items and verbs)
+        # a pronoun's homographs go, verbs included (anyām is not √an); a particle's homographs go, verbs
+        # included (cana is not √can loṭ), except for the cādi items that are the verb's own forms (asti,
+        # asmi, asi)
+        verb_item = _nkey(pada) in {_nkey(v) for v in CADI_VERB_FORMS}
         openc = [x for x in rs if x not in closed and not x["avyaya"] and not x["source"].startswith("rule")
-                 and (pron or x["kind"] != "tinanta")]
+                 and (pron or not verb_item or x["kind"] != "tinanta")]
         if openc and len(openc) < len(rs):
             drop(openc, "an open-class homograph of a nipāta or pronoun (1.4.57, 1.1.27)")
             rs = [x for x in rs if x not in openc]
@@ -1017,11 +1269,16 @@ def _readings(pada: str, variants: list[str], member_hint: list[str] | None, eng
                 return True
             return all(written(m) for m in ms[:-1])
         def shape_ok(x) -> bool:
+            # every member is a word: two letters at least (a- only first), and a stem the lexicon lists
+            # (or a pronoun's compound form, mat-, tvat-) — not tṛ (para + tṛ), ba (mahā + ba)
             ms = [m.replace("-", "") for m in x["members"]]
-            return all(len(m) >= 2 or m == "a" and k == 0 for k, m in enumerate(ms))
+            return all((len(m) >= 2 or m == "a" and k == 0) and
+                       (k == 0 and m in ("a", "an") or (lexicon_entry(m) or {}).get("g") or m in CLOSED_STEMS
+                        or _nkey(m) in {"mat", "mad", "tvat", "tvad", "asmat", "yuṣmat"})
+                       for k, m in enumerate(ms))
         bad = [x for x in comps if not shape_ok(x)]
         if len(bad) < len(rs):
-            drop(bad, "compound segmentation with a one-letter member")
+            drop(bad, "compound segmentation with a member that is not a listed stem")
             rs = [x for x in rs if x not in bad]
             comps = [x for x in comps if x not in bad]
         sup = [x for x in comps if supported(x)]
@@ -1033,6 +1290,13 @@ def _readings(pada: str, variants: list[str], member_hint: list[str] | None, eng
         weak = [x for x in comps if x not in sup] if (sup or plain) else []
         drop(weak, "compound segmentation whose members neither the gita/gita list nor the commentators write")
         rs = [x for x in rs if x not in weak]
+    # a karmakartṛ reading stands on its karmaṇi reading: where the rules above dropped that (api is not √āp
+    # luṅ), it goes too
+    orphan = [x for x in rs if x["source"] == "rule: karmakartṛ" and (x.get("rule") or {}).get("same_form_as")
+              and str(disp.get(x["rule"]["same_form_as"], "")).startswith("dropped")]
+    if orphan:
+        drop(orphan, "its karmaṇi reading was dropped")
+        rs = [x for x in rs if x not in orphan]
     # gaṇa / Dhātupāṭha-copy duplicates → one reading with root options
     out: list[dict] = []
     by: dict[tuple, dict] = {}
@@ -1104,9 +1368,130 @@ def _readings(pada: str, variants: list[str], member_hint: list[str] | None, eng
         merged.append(x)
     for x in merged:
         x["genders"] = x.get("linga_options") or ([x["linga"]] if x["linga"] else [])
+    # the noun's gender is the lexicon's (Monier-Williams): yogam is the masculine accusative, not a neuter
+    # nominative; an adjective (mfn.) takes any gender
+    lex_drop = []
+    for x in merged:
+        lx = _lex_gender_check(x)
+        if lx is None:
+            continue
+        # an adverb is a neuter accusative singular whatever the noun's gender (vārttika 'kriyāviśeṣaṇānāṃ
+        # karmatvaṃ napuṃsakaliṅgatā ca'): asaṃśayam, sukham
+        # (an adjective's, or a word whose -am MW lists as 'ind.': asaṃśayam, sukham; not yogam)
+        adverb = ["napuṃsakaliṅga"] if (x["vibhakti"], x["vacana"]) == ("dvitīyā", "ekavacana") \
+            and (x["stem"] or "").endswith("a") and (
+                (lexicon_entry(x["stem"]) or {}).get("adj") or (lexicon_entry(x["stem"] + "m") or {}).get("ind")) else []
+        keep = [g for g in x["genders"] if g in lx or g in adverb]
+        if not keep:
+            lex_drop.append(x)
+        elif len(keep) < len(x["genders"]):
+            x["genders_not_in_lexicon"] = [g for g in x["genders"] if g not in keep]
+            x["genders"] = keep
+    if lex_drop and len(lex_drop) < len(merged):
+        for x in lex_drop:
+            for i in x["ids"]:
+                disp[i] = (f"dropped: {x['stem']} is {'/'.join(_lex_gender_check(x))} in Monier-Williams, "
+                           f"not {'/'.join(x['genders'])}")
+        merged = [x for x in merged if x not in lex_drop]
+    # a noun stem the lexicon lacks (a plain stem, or a noun of a non-participial kṛt: viddhi n., yogas n.,
+    # khā ← √khai + ac), beside a verb or a listed stem reading the same surface
+    def noun_like(x):
+        return x["kind"] != "tinanta" and not x["avyaya"] and not x["members"] and x["kind"] != "samasa" \
+            and (x["stem"] or "") not in CLOSED_STEMS | NUMERALS and not x["taddhita"] \
+            and not (x["krt"] and (x["krt"]["name"] in PARTICIPLE_KRT or x["krt"]["name"] in ROOT_NOUN_KRT))
+    def has_noun_entry(x):
+        return bool((lexicon_entry(x["stem"]) or {}).get("g"))
+    listed = [x for x in merged if x["kind"] == "tinanta" or x["avyaya"] or has_noun_entry(x)]
+    unlisted = [x for x in merged if noun_like(x) and not has_noun_entry(x)]
+    if listed and unlisted and len(unlisted) < len(merged):
+        for x in unlisted:
+            for i in x["ids"]:
+                disp[i] = (f"dropped: the stem {x['stem']} is not in Monier-Williams; "
+                           f"{describe(listed[0])} reads the same surface")
+        merged = [x for x in merged if x not in unlisted]
+    # a rare word beside the regular one: a noun stem Monier-Williams gives at most three lines (kartu, hitvan,
+    # jitvan), beside an absolutive or infinitive of the same surface (kartum, hitvā, jitvā). Not beside a finite
+    # verb (duratyaya, 3 lines, is the word of 7.14) nor beside another noun (MW treats hṛd under hṛdaya).
+    def sal(x):
+        return (lexicon_entry(x["stem"]) or {}).get("n", 0)
+    rare = []
+    for x in merged:
+        if not noun_like(x) or sal(x) > 3:
+            continue
+        if any((y["krt"] or {}).get("name") in ("ktvā", "lyap", "tumun") for y in merged if y is not x):
+            rare.append(x)
+    if rare and len(rare) < len(merged):
+        for x in rare:
+            for i in x["ids"]:
+                disp[i] = (f"dropped: {x['stem']} is a rare word (Monier-Williams gives it {sal(x)} line(s)) "
+                           "beside the regular reading of the form")
+        merged = [x for x in merged if x not in rare]
+    # a compound segmentation whose stem the lexicon lacks, beside a reading of the same surface whose stem it
+    # has: āsakta + mana (f., acc. pl.) beside āsaktamanas
+    attested = [x for x in merged if x["kind"] != "tinanta" and not x["avyaya"] and x["kind"] != "samasa"
+                and (lexicon_entry(x["stem"]) or x["taddhita"] or (x["krt"] and x["root"]))]
+    unatt = [x for x in merged if x["kind"] == "samasa" and not lexicon_entry(x["stem"])]
+    if attested and unatt and len(unatt) < len(merged):
+        for x in unatt:
+            for i in x["ids"]:
+                disp[i] = (f"dropped: the compound stem {x['stem']} is not in Monier-Williams; "
+                           f"{attested[0]['stem']} (listed, or a regular derivation) reads the same surface")
+        merged = [x for x in merged if x not in unatt]
+    # an address is to a man in the Gītā (Kṛṣṇa, Arjuna, Dhṛtarāṣṭra, Saṃjaya): a vocative is masculine
+    vocs = [x for x in merged if x["vibhakti"] == "sambodhana"]
+    if any("puṃliṅga" in x["genders"] for x in vocs):
+        for x in vocs:
+            if "puṃliṅga" in x["genders"]:
+                if len(x["genders"]) > 1:
+                    x["genders_dropped"] = [g for g in x["genders"] if g != "puṃliṅga"]
+                    x["genders"] = ["puṃliṅga"]
+        fv = [x for x in vocs if "puṃliṅga" not in x["genders"]]
+        if fv and len(fv) < len(merged):
+            for x in fv:
+                for i in x["ids"]:
+                    disp[i] = "dropped: a feminine or neuter vocative; the Gītā's addressees are men"
+            merged = [x for x in merged if x not in fv]
+    for x in merged:
         for i in x["ids"]:
             disp.setdefault(i, "kept")
     return merged, disp
+
+
+def _lex_gender_check(x: dict) -> list[str] | None:
+    """The genders Monier-Williams gives the stem of a nominal reading, where the lexicon decides it: not a
+    pronoun, participle or kṛtya (their gender is their head's), not a stem MW lacks. A compound is checked
+    as the whole stem MW lists (a-saṃśaya m.; a bahuvrīhi is listed mfn.), never by its last member."""
+    if x["kind"] == "tinanta" or x["avyaya"] or (x["stem"] or "") in CLOSED_STEMS | NUMERALS:
+        return None
+    if x["krt"] and x["krt"]["name"] in PARTICIPLE_KRT:
+        return None
+    lx = lexicon_entry(x["stem"])
+    return lx["g"] if lx and lx["g"] else None
+
+
+_STEM_CHECK: dict[tuple, bool] = {}
+
+
+def _stem_mismatch(x: dict, eng: Engine) -> bool:
+    """A derived (kṛt/taddhita) reading whose named stem, declined as a plain stem in the reading's gender,
+    case and number, does not give the form. Only vowel-final stems are checked: a consonant stem's kṛt
+    (śatṛ num, 7.1.70) declines differently from a plain stem."""
+    st, a = x["stem"] or "", x["_a"]
+    if not (x["krt"] or x["taddhita"]) or not st or st[-1] not in "aāiīuū" or not x["vibhakti"] or x["avyaya"]:
+        return False
+    e = a.get("engine") or {}
+    if e.get("pada_type") != "subanta":
+        return False
+    key = (st, e.get("linga"), e.get("vibhakti"), e.get("vacana"), a.get("pausal"))
+    if key not in _STEM_CHECK:
+        from indic_transliteration import sanscript as sc
+        # the oracle caches derivations by analysis id: the check needs its own
+        b = {"id": "check-" + _hash(list(key)), "kind": "subanta", "pausal": a.get("pausal"), "source": "paradigm check",
+             "engine": dict(e, pratipadika={"type": "basic", "text": sc.transliterate(st, sc.IAST, sc.SLP1),
+                                            "is_avyaya": False, "is_nyap": st[-1] in "āī" and e.get("linga") == "Stri"})}
+        d = eng.derive(b) or {}
+        _STEM_CHECK[key] = not d.get("matches") and not d.get("error")
+    return _STEM_CHECK[key]
 
 
 def _writers_he(pada: str, comm: dict) -> set[str]:
@@ -1116,32 +1501,66 @@ def _writers_he(pada: str, comm: dict) -> set[str]:
 
 
 # ---------------------------------------------------------------- agreement
+# the speaker and the addressee of every Gītā verse are men (Dhṛtarāṣṭra, Saṃjaya, Arjuna, Kṛṣṇa): the
+# subject of a first- or second-person verb, and asmad/yuṣmad in the singular, are masculine
+PERSON_GENDER = ["puṃliṅga"]
+
+
 def _is_modifier(r: dict) -> bool:
+    """A word that takes its case, number and gender from a head: a participle or kṛtya, a pronominal, a
+    compound, or an adjective (every Monier-Williams entry of the stem 'mfn.', none a noun)."""
     if r["kind"] == "tinanta" or r["avyaya"] or not r["vibhakti"]:
         return False
     if r["krt"] and r["krt"]["name"] in PARTICIPLE_KRT:
         return True
     if (r["stem"] or "") in SARVANAMA:
         return True
-    return r["kind"] == "samasa"
+    if r["kind"] == "samasa":
+        return True
+    lx = lexicon_entry(r["stem"]) if not r["members"] else None
+    return bool(lx and lx["adj"] and not lx["noun"])
+
+
+def _needs_head(r: dict) -> bool:
+    """A modifier that cannot stand as a noun: not a pronominal, and its stem not listed as a noun in
+    Monier-Williams (bhūta 'a being', jñāna, siddha stand alone; yuñjat, samagra do not)."""
+    if not _is_modifier(r):
+        return False
+    if (r["stem"] or "") in SARVANAMA or r["kind"] == "samasa":
+        return True
+    lx = lexicon_entry(r["stem"])
+    return not (lx and lx["noun"])
+
+
+def _decided(w: dict) -> bool:
+    """The word's case and number (or its being a verb) no longer vary."""
+    rs = w["readings"]
+    if rs and all(r["kind"] == "tinanta" for r in rs):
+        return True
+    return len({(r["vibhakti"], r["vacana"]) for r in rs if r["kind"] != "tinanta"}) == 1 and \
+        not any(r["kind"] == "tinanta" for r in rs)
 
 
 def _partners(words: list[dict], skip: int) -> list[tuple]:
-    """(case, number, genders | None, word index, label) a modifier can agree with: every reading of
-    a head-capable word (a noun, a personal pronoun, the unexpressed subject of a finite verb), and a
-    modifier word only when its case and number are already decided (two undecided modifiers do not
-    license each other)."""
+    """(case, number, genders | None, word index, label, decided) a modifier can agree with: every reading
+    of a head-capable word (a noun, a personal pronoun, the unexpressed subject of a finite verb, masculine
+    for the first and second person), and a modifier word only when its case and number are decided (two
+    undecided modifiers do not license each other)."""
     out = []
     for w in words:
         if w["i"] == skip:
             continue
-        cn = {(r["vibhakti"], r["vacana"]) for r in w["readings"] if r["kind"] != "tinanta"}
+        dec = _decided(w)
         for r in w["readings"]:
             if r["kind"] == "tinanta":
-                out.append(("prathamā", r["vacana"], None, w["i"], "the unexpressed subject of " + w["pada"]))
-            elif r["vibhakti"] and not r["avyaya"] and (not _is_modifier(r) or len(cn) == 1):
-                out.append((r["vibhakti"], r["vacana"], (r.get("genders") or None) if r["stem"] not in PERSONAL else None,
-                            w["i"], w["pada"]))
+                g = None if r["purusha"] == "prathama" else PERSON_GENDER
+                out.append(("prathamā", r["vacana"], g, w["i"], "the unexpressed subject of " + w["pada"], dec))
+            elif r["vibhakti"] and not r["avyaya"] and (not _needs_head(r) or dec):
+                if r["stem"] in PERSONAL:
+                    g = PERSON_GENDER if r["vacana"] == "ekavacana" else None
+                else:
+                    g = r.get("genders") or None
+                out.append((r["vibhakti"], r["vacana"], g, w["i"], w["pada"], dec))
     return out
 
 
@@ -1152,54 +1571,94 @@ def _agrees(r: dict, p: tuple) -> bool:
     return p[2] is None or not g or bool(set(p[2]) & set(g))
 
 
-def _agreement_filter(words: list[dict]) -> None:
-    has_instr = any(all(r["vibhakti"] == "tṛtīyā" for r in w["readings"]) and w["readings"] for w in words)
+def _drop_readings(w: dict, rs: list[dict], keep: list[dict], why: str) -> list[dict]:
+    for r in rs:
+        if r not in keep:
+            for i in r["ids"]:
+                w["disp"][i] = "dropped: " + why
+    return keep
+
+
+def _mang_filter(words: list[dict]) -> None:
+    """3.3.175 māṅi luṅ (6.4.74): prohibitive mā takes a verb. Where mā is only the particle and exactly one
+    word up to the next mā (or the verse end) has a finite-verb reading, that word is the verb: mā
+    karmaphalahetur bhūḥ — bhūḥ is √bhū luṅ, not the noun bhū."""
     for w in words:
-        rs = w["readings"]
-        if has_instr:
-            kk = [r for r in rs if r["prayoga"] == "karmakartari"]
-            if kk and len(kk) < len(rs):
-                for r in kk:
-                    w["disp"][r["id"]] = "dropped: karmakartṛ excluded, the verse has an instrumental (agent)"
-                rs = [r for r in rs if r not in kk]
-        if len(rs) > 1:
-            ps = _partners(words, w["i"])
-            keep = []
-            for r in rs:
-                # a nominative states only the stem's meaning (2.3.46): a participle, pronominal or compound
-                # in the nominative must be coreferent with a nominative or a verb's subject; an oblique case
-                # may stand as a substantive (tān, siddhānām), so only its gender is narrowed
-                free = (r["vibhakti"] != "prathamā"
-                        or (r["vacana"] == "ekavacana" and "napuṃsakaliṅga" in (r.get("genders") or [])))
-                # a dual pronoun or participle refers to a pair the verse names: another dual must agree
-                if r["vacana"] == "dvivacana" and r["kind"] != "samasa":
-                    free = False
-                ok = [p for p in ps if _agrees(r, p)]
-                if r["kind"] == "tinanta" and r["vacana"] == "dvivacana" and not any(
-                        x["vacana"] == "dvivacana" for o in words if o["i"] != w["i"] for x in o["readings"]):
-                    continue                          # a dual verb with no pair named in the verse
-                # a participle homographic with a finite verb of the same word (bhavati, yānti) is read as a
-                # participle only where a word of the verse agrees with it in case, number and gender
-                if (r["krt"] or {}).get("name") in PARTICIPLE_KRT and any(x["kind"] == "tinanta" for x in rs):
-                    if not [p for p in ok if p[2] is not None and "unexpressed" not in str(p[4])]:
-                        continue
-                    keep.append(r)
-                    continue
-                if not _is_modifier(r) or free or ok:
-                    keep.append(r)
-                    if _is_modifier(r) and ok and all(p[2] for p in ok) and len(r.get("genders") or []) > 1 and not free:
-                        g = [x for x in r["genders"] if any(x in p[2] for p in ok)]
-                        if g and len(g) < len(r["genders"]):
-                            r["genders_dropped"] = [x for x in r["genders"] if x not in g]
-                            r["genders"] = g
-            if keep and len(keep) < len(rs):
+        if not w["readings"] or not all(r["avyaya"] and _nkey(r["stem"]) == "mā" for r in w["readings"]):
+            continue
+        clause = []
+        for x in words[w["i"] + 1:]:
+            if any(r["avyaya"] and _nkey(r["stem"]) == "mā" for r in x["readings"]):
+                break
+            clause.append(x)
+        verbs = [x for x in clause if any(r["kind"] == "tinanta" for r in x["readings"])]
+        if len(verbs) == 1:
+            x = verbs[0]
+            keep = [r for r in x["readings"] if r["kind"] == "tinanta"]
+            if len(keep) < len(x["readings"]):
+                x["readings"] = _drop_readings(x, x["readings"], keep,
+                                               f"prohibitive mā (word {w['i']}) takes this word as its verb "
+                                               "(3.3.175 māṅi luṅ, 6.4.74 na māṅyoge)")
+
+
+def _agreement_filter(words: list[dict]) -> None:
+    """Agreement across the verse (method 4), applied until nothing changes: a decision in one word (tat is
+    accusative) can remove the only partner of another."""
+    has_instr = any(all(r["vibhakti"] == "tṛtīyā" for r in w["readings"]) and w["readings"] for w in words)
+    # a neuter singular nominative may be the subject of an impersonal or verbless clause ('it is …') where
+    # the verse has no finite verb, or a third-person singular one
+    verbs = [r for w in words for r in w["readings"] if r["kind"] == "tinanta"]
+    impersonal_ok = not verbs or any(r["purusha"] == "prathama" and r["vacana"] == "ekavacana" for r in verbs)
+    _mang_filter(words)
+    for _round in range(6):
+        changed = False
+        for w in words:
+            rs = w["readings"]
+            if has_instr:
+                kk = [r for r in rs if r["prayoga"] == "karmakartari"]
+                if kk and len(kk) < len(rs):
+                    rs = _drop_readings(w, rs, [r for r in rs if r not in kk],
+                                        "karmakartṛ excluded, the verse has an instrumental (agent)")
+            if len(rs) > 1:
+                ps = _partners(words, w["i"])
+                keep = []
                 for r in rs:
-                    if r not in keep:
-                        for i in r["ids"]:
-                            w["disp"][i] = ("dropped: no word of the verse agrees with it (a nominative modifier, a "
-                                            "dual, or a participle homographic with the word's finite verb; 2.3.46)")
-                rs = keep
-        w["readings"] = rs
+                    # a nominative states only the stem's meaning (2.3.46): a modifier in the nominative must be
+                    # coreferent with a nominative or a verb's subject; an oblique case may stand as a
+                    # substantive (tān, siddhānām), so only its gender is narrowed
+                    free = (r["vibhakti"] != "prathamā"
+                            or (impersonal_ok and r["vacana"] == "ekavacana" and "napuṃsakaliṅga" in (r.get("genders") or [])))
+                    # a dual pronoun or participle refers to a pair the verse names: another dual must agree
+                    if r["vacana"] == "dvivacana" and r["kind"] != "samasa":
+                        free = False
+                    ok = [p for p in ps if _agrees(r, p)]
+                    if r["kind"] == "tinanta" and r["vacana"] == "dvivacana" and not any(
+                            x["vacana"] == "dvivacana" for o in words if o["i"] != w["i"] for x in o["readings"]):
+                        continue                          # a dual verb with no pair named in the verse
+                    # a nominal homograph of the word's own finite verb (bhavati, yānti, paśya) is read only where
+                    # a decided word of the verse agrees with it in case, number and gender
+                    if r["kind"] != "tinanta" and any(x["kind"] == "tinanta" for x in rs) and \
+                            ((r["krt"] or {}).get("name") in PARTICIPLE_KRT or _is_modifier(r)):
+                        if not [p for p in ok if p[2] is not None and "unexpressed" not in str(p[4]) and p[5]]:
+                            continue
+                        keep.append(r)
+                        continue
+                    if not _needs_head(r) or free or ok:
+                        keep.append(r)
+                        if _is_modifier(r) and ok and all(p[2] for p in ok) and len(r.get("genders") or []) > 1 and not free:
+                            g = [x for x in r["genders"] if any(x in p[2] for p in ok)]
+                            if g and len(g) < len(r["genders"]):
+                                r["genders_dropped"] = (r.get("genders_dropped") or []) + [x for x in r["genders"] if x not in g]
+                                r["genders"] = g
+                                changed = True
+                if keep and len(keep) < len(rs):
+                    rs = _drop_readings(w, rs, keep, "no word of the verse agrees with it (a nominative modifier, a "
+                                                     "dual, or a nominal homograph of the word's finite verb; 2.3.46)")
+            if len(rs) != len(w["readings"]):
+                changed = True
+            w["readings"] = rs
+        if not changed:
+            break
 
 
 def _agreement_of(r: dict, words: list[dict], i: int) -> list[dict]:
@@ -1386,7 +1845,7 @@ def verse_grammar(locus: str, engine: Engine | None = None) -> dict:
     eng = engine or _default_engine()
     bori = _bori(ch, v)
     comm = _commentary(ch, v)
-    cands = eng.split(locus)
+    cands = [_clean_gg(c) for c in eng.split(locus)]
     if not cands:
         raise GrammarError(f"{locus}: the grammar engine returned no split candidate")
     builder = C.import_builder()
@@ -1409,10 +1868,13 @@ def verse_grammar(locus: str, engine: Engine | None = None) -> dict:
             alts = sorted({vv[j] for o in same_cls for vv in o["variants"] if len(vv) == len(best["padas"])} - {p})
             hint = next((vv[j].split("-") for vv in best["variants"] if len(vv) == len(best["padas"]) and "-" in vv[j]), None)
             words.append({"i": len(words), "form": tok, "pada": p, "bori_token": t, "alts": alts, "hint": hint})
+    starts = _pada_starts(bori["iast"])
     for w in words:
         prev = " ".join(x["pada"] for x in words[max(0, w["i"] - 3):w["i"]])
         nxt = words[w["i"] + 1]["pada"] if w["i"] + 1 < len(words) else None
-        w["readings"], w["disp"] = _readings(w["pada"], w["alts"], w["hint"], eng, comm, prev, nxt)
+        first_of_token = w["i"] == 0 or words[w["i"] - 1]["bori_token"] != w["bori_token"]
+        w["readings"], w["disp"] = _readings(w["pada"], w["alts"], w["hint"], eng, comm, prev, nxt,
+                                             pada_initial=first_of_token and w["bori_token"] in starts)
         ps = [r["pausal"] for r in w["readings"] if r["pausal"]]
         if "-" in w["pada"]:
             w["members_written"] = w["pada"]
@@ -1433,6 +1895,43 @@ def verse_grammar(locus: str, engine: Engine | None = None) -> dict:
                            "sutra_index": GS.rel(GS.ASHT_JSON) + " + clean readings (grammar_sutras.py)",
                            "affix_meanings": str(GS.AFFIX_MEANINGS.relative_to(GITA.parents[1])),
                            "commentators": sorted(comm["authors"]), "seconds": round(time.perf_counter() - t0, 2)}}
+
+
+_SYL = re.compile("ai|au|[aāiīuūṛṝḷeo]")
+
+
+def _pada_starts(iast_text: str) -> set[int]:
+    """BORI token indices that begin a pāda: each half-line (|) begins one; a ';' inside a half-line
+    separates the triṣṭubh pādas; a 16-syllable half-line without ';' (anuṣṭubh) has its second pāda at
+    the 9th syllable, when a token begins there."""
+    out: set[int] = set()
+    k = 0
+    for half in [h for h in re.split(r"\|+", iast_text) if h.strip()]:
+        for seg in half.split(";"):
+            toks = [t for t in seg.split() if t]
+            if not toks:
+                continue
+            out.add(k)
+            sy = [len(_SYL.findall(t)) for t in toks]
+            if ";" not in half and sum(sy) == 16:
+                acc = 0
+                for j, n in enumerate(sy):
+                    if acc == 8:
+                        out.add(k + j)
+                    acc += n
+            k += len(toks)
+    return out
+
+
+_GG_TV = re.compile("(?<=[dsś])ṭ")
+
+
+def _clean_gg(c: dict) -> dict:
+    """The gita/gita list writes v as ṭ after d, s, ś (sṭa-dharmaḥ, dṭija, viśṭa-rūpa, aiśṭaram: an encoding
+    defect of that source; ṭ never follows those letters in Sanskrit). Its tokens are read with v."""
+    if GG not in (c.get("sources") or []):
+        return c
+    return dict(c, tokens=[_GG_TV.sub("v", t) for t in c["tokens"]])
 
 
 def _forms_of(r: dict) -> list[str]:
@@ -1507,28 +2006,173 @@ def _word_record(w: dict, words: list[dict], comm: dict, eng: Engine) -> dict:
     for r in rs:
         g = next((g for g in groups if _fkey(dict(g[0], linga=None)) == _fkey(dict(r, linga=None))), None)
         (g.append(r) if g else groups.append([r]))
+    # one form from different roots (vac or vah; śiṣ or śās): one option per root
+    root_split = False
+    for k in range(len(groups) - 1, -1, -1):
+        g = groups[k]
+        if g[0]["kind"] == "tinanta" and len(_roots(g)) > 1:
+            groups[k:k + 1] = [[r] for r in g]
+            root_split = True
     options = [_with_derivations(g) for g in groups]
-    if len(options) == 1 and (len(_roots(groups[0])) <= 1 or groups[0][0]["kind"] != "tinanta"):
-        r = options[0]
-        rec.update(status="checked", analysis=_public(r), decode=_decode(r, eng), agreement=_agreement_of(r, words, w["i"]),
-                   reason="one reading remains" + (f" ({len(groups[0])} derivations of it)" if len(groups[0]) > 1 else ""))
-        rec["forks"] = _meaning_forks(r) + _derivation_forks(groups[0])
+    # readings of one meaning (the same stem and root, or the same verb) that differ only in case, number
+    # or gender are one option; the others are recorded as its variants, not as forks
+    mk = _meaning_keys(options, w["pada"])
+    order: list = []
+    for key in mk:
+        if key not in order:
+            order.append(key)
+    mgroups = [[(o, g) for o, g, key in zip(options, groups, mk) if key == want] for want in order]
+    agreement = {id(o): _agreement_of(o, words, w["i"]) for o in options}
+
+    # the verse's verbs: words read only as finite verbs (a noun's verb homograph, āpaḥ ← √āp, does not count)
+    vr = [r for x in words if x["readings"] and all(y["kind"] == "tinanta" for y in x["readings"]) for r in x["readings"]]
+    verbs = [(r["purusha"], r["vacana"]) for r in vr]
+    copula = [r for r in vr if (r["root"] or {}).get("root") in ("as", "bhū") and r["prayoga"] in ("kartari", None)]
+    # an accusative needs a governor: a finite verb other than the copula, or an absolutive, infinitive or
+    # present participle (which take objects)
+    instrumental = any(x["readings"] and all(y["vibhakti"] == "tṛtīyā" for y in x["readings"]) for x in words)
+    governs = any(r not in copula for r in vr) or any(
+        (r["krt"] or {}).get("name") in ("ktvā", "lyap", "tumun", "śatṛ", "śānac") for x in words for r in x["readings"])
+
+    def construable(o) -> bool:
+        """The case has a construction in the verse: a nominative is the subject of a third-person verb of its
+        number, or agrees with the subject of a first- or second-person verb (masculine), or is the predicate
+        of a first- or second-person copula (balam … aham asmi); an accusative has a governor. Any reading
+        where the verse has no verb."""
+        if o["vibhakti"] == "dvitīyā":
+            return governs
+        if not verbs:
+            return True
+        if o["vibhakti"] != "prathamā":
+            return True
+        g = o.get("genders") or []
+        if (o["krt"] or {}).get("name") in KRTYA | {"kta"} and instrumental:
+            return True                  # a passive participle or kṛtya is the predicate (jñānam ākhyātaṃ mayā)
+        return ("prathama", o["vacana"]) in verbs or any(r["purusha"] != "prathama" for r in copula) or (
+            any(p != "prathama" and v == o["vacana"] for p, v in verbs) and (not g or bool(set(g) & set(PERSON_GENDER))))
+
+    def salience(o) -> int:
+        return (lexicon_entry(o["stem"]) or {}).get("n", 0) if not o["avyaya"] else 0
+
+    def mod_like(o) -> bool:
+        return _is_modifier(o) or bool((lexicon_entry(o["stem"]) or {}).get("adj")) and not o["avyaya"]
+
+    def decided_agreement(o, modifier: bool) -> int:
+        # a modifier's (or an adjective's: sāttvika) agreement with a decided word; a noun's with a decided
+        # modifier (kṛtsnasya jagataḥ)
+        if mod_like(o) != modifier:
+            return 0
+        return sum(1 for a in agreement[id(o)] if _decided(words[a["i"]])
+                   and (modifier or any(_is_modifier(y) for y in words[a["i"]]["readings"])))
+
+    def basic_of_doublet(o, mg) -> bool:
+        # stems of one meaning that differ (tapas and tapa ← √tap + gha): the lexicon's plain stem, not the
+        # engine's kṛt formation of the same surface
+        return len({_okey(x["stem"] or "") for x, _ in mg}) > 1 and not o["krt"] and not o["avyaya"]
+
+    def main_of(mg):
+        # the main reading: of two stems, the plain one; a modifier a decided word agrees with; one whose case has a construction in the
+        # verse; the stem Monier-Williams says most about (tejas over teja, kha over khā); a noun a decided
+        # modifier agrees with; the engine's order
+        best = max(range(len(mg)), key=lambda k: (basic_of_doublet(mg[k][0], mg),
+                                                  decided_agreement(mg[k][0], True) > 0, construable(mg[k][0]),
+                                                  mod_like(mg[k][0]) and bool(agreement[id(mg[k][0])]),
+                                                  salience(mg[k][0]), decided_agreement(mg[k][0], False) > 0, -k))
+        return mg[best], [x for k, x in enumerate(mg) if k != best]
+
+    def variants_of(rest):
+        return [{"reading": describe(o), "analysis": _public(o), "agreement": agreement[id(o)]} for o, _ in rest]
+
+    def with_case_options(pub: dict, rest) -> dict:
+        # the lexeme is decided, the case is not: every case the form allows, the main one first
+        if rest:
+            opts = [pub] + [_public(o) for o, _ in rest]
+            pub["case_options"] = [{k: x.get(k) for k in ("stem", "vibhakti", "vacana", "linga", "linga_options", "avyaya")
+                                    if x.get(k) not in (None, False)} for x in opts]
+        return pub
+
+    for mg in mgroups:
+        (head, _), rest = main_of(mg)
+        for o, _ in rest:
+            for i in o["ids"]:
+                w["disp"][i] = (f"merged into {head['id']}: the same stem and meaning, another case, number or gender "
+                                "of the form (a variant)")
+    if len(mgroups) == 1:
+        (r, g), rest = main_of(mgroups[0])
+        rec.update(status="checked", analysis=with_case_options(_public(r), rest), decode=_decode(r, eng), agreement=agreement[id(r)],
+                   reason="one reading remains" + (f" ({len(g)} derivations of it)" if len(g) > 1 else "")
+                   + (f"; {len(rest)} other case/number/gender reading(s) of the same word are its variants" if rest else ""))
+        rec["forks"] = _meaning_forks(r) + _derivation_forks(g)
+        if rest:
+            rec["variants"] = variants_of(rest)
+        _set_members(rec, w, eng)
         return rec
-    if len(options) == 1:                         # one form, different roots (vac or vah; śiṣ or śās)
-        groups = [[r] for r in groups[0]]
-        options = [_with_derivations(g) for g in groups]
-        kind = "root"
-    else:
-        kind = "analysis"
-    for r, g in zip(options, groups):
+    kind = "root" if root_split and all(o["kind"] == "tinanta" for o in options) else "analysis"
+    for mg in mgroups:
+        (r, g), rest = main_of(mg)
         warrant = (r.get("rule") or {}).get("warrant") or (
             f"engine analysis {r['id']}" + (", its derivation reproduces the form" if r["derivable"] else ""))
-        rec["forks"].append({"kind": kind, "reading": describe(r), "warrant": warrant, "analysis": _public(r),
-                             "decode": _decode(r, eng), "agreement": _agreement_of(r, words, w["i"]),
-                             "meaning_forks": _meaning_forks(r)})
-    rec.update(status="fork", reason=f"{len(options)} readings remain ({kind}: "
-                                     + ("different forms" if kind == "analysis" else "one form from different roots") + ")")
+        fk = {"kind": kind, "reading": describe(r), "warrant": warrant, "analysis": with_case_options(_public(r), rest),
+              "decode": _decode(r, eng), "agreement": agreement[id(r)], "meaning_forks": _meaning_forks(r)}
+        if rest:
+            fk["variants"] = variants_of(rest)
+        rec["forks"].append(fk)
+    rec.update(status="fork", reason=f"{len(mgroups)} readings of different meaning remain ({kind}: "
+                                     + ("different words or forms" if kind == "analysis" else "one form from different roots") + ")")
+    _set_members(rec, w, eng)
     return rec
+
+
+def _meaning_keys(options: list[dict], pada: str) -> list[tuple]:
+    """What an option means: a verb by its root, prefixes, sanādi, tense/mood, person, number and voice
+    (active, passive or middle); a noun by its stem (its derivations and root homonyms are listed on it). An indeclinable that is the surface itself and
+    another option's case form (asaṃśayam beside asaṃśaya acc., sukham beside sukha) or verb form (asti
+    beside √as) means what that option means."""
+    def key(r):
+        if (r.get("rule") or {}).get("name", "").startswith("ena-"):
+            return ("n", "ena")              # enam of idam or of etad: the same anaphoric 'him, it' (2.4.34)
+        rt = r["root"] or {}
+        root = (rt.get("root"), tuple(rt.get("upasargas") or []), tuple(rt.get("sanadi") or []))
+        if r["kind"] == "tinanta":       # dur-/dus-, nir-/nis- are one prefix
+            ups = tuple({"dur": "dus", "nir": "nis"}.get(u, u) for u in root[1])
+            return ("v", (root[0], ups, root[2]), r["lakara"], r["purusha"], r["vacana"], r["prayoga"])
+        return ("n", _stem_meaning_key(r["stem"] or r["pausal"] or ""))
+    out = []
+    for r in options:
+        k = key(r)
+        if r["avyaya"] and not any((r["krt"], r["taddhita"], r["root"])):
+            surf = {_nkey(pada), _nkey(pada + "ḥ")}          # sa, eṣa for saḥ, eṣaḥ (6.1.132)
+            host = next((o for o in options if not o["avyaya"] and o is not r
+                         and _nkey(r["stem"] or "") in surf and _nkey(o["pausal"] or "") in surf), None)
+            k = key(host) if host else ("a", _nkey(r["stem"]))
+        out.append(k)
+    return out
+
+
+def _stem_meaning_key(st: str) -> str:
+    """Spellings of one stem: a + ṛ as ar (bharataṛṣabha), the feminine ā/ī as a/i (prabha f. = prabhā,
+    pṛthivī/pṛthivi), the thematic double of a consonant stem (teja = tejas, tapa = tapas, janma = janman,
+    pada = pad in Monier-Williams)."""
+    k = _okey(C.nfc(st).replace("aṛ", "ar").replace("āṛ", "ār"))
+    k = re.sub("(?:aH|as|an)$", "a", k)                  # tejas/teja, janman/janma
+    k = re.sub("ā$", "a", re.sub("ī$", "i", k))
+    return k + "a" if k[-1:] and k[-1] not in "aiuṛeo" else k      # pad/pada, sampad/saṃpada
+
+
+def _set_members(rec: dict, w: dict, eng: Engine) -> None:
+    """`members`: the member stems of a compound word, from the engine's samāsa analysis of the reading, else
+    from the members the gita/gita list writes (āsakta-manāḥ → āsakta, manas), analysed by the engine."""
+    a = rec.get("analysis") or next((f["analysis"] for f in rec["forks"] if f.get("analysis")), None) or {}
+    mem = [m.replace("-", "") for m in a.get("members") or [] if m]
+    if not mem and w.get("hint") and len(w["hint"]) > 1:
+        cands = [x for x in eng.analyze("-".join(w["hint"])) if x.get("kind") == "samasa" and x.get("members")]
+        best = next((x for x in cands if x.get("vibhakti") == a.get("vibhakti") and x.get("vacana") == a.get("vacana")),
+                    cands[0] if cands else None)
+        if best:
+            mem = [C.nfc(m.get("stem") or "") for m in best["members"] if isinstance(m, dict) and m.get("stem")]
+    mem = [m for m in mem if m]
+    if len(mem) > 1:
+        rec["members"] = mem
 
 
 def _roots(g: list[dict]) -> set:
@@ -1636,6 +2280,17 @@ def load(locus: str) -> dict:
     return json.loads(p.read_text(encoding="utf-8"))
 
 
+# disposition texts that name a stem, grouped by rule for the manifest's summary
+_DISP_CLASSES = [(r"^dropped: \S+ is \S+ in Monier-Williams, not .*", "dropped: a gender Monier-Williams does not give the stem"),
+                 (r"^dropped: the stem \S+ is not in Monier-Williams; .*", "dropped: a noun stem Monier-Williams lacks, beside a listed reading"),
+                 (r"^dropped: the compound stem \S+ is not in Monier-Williams; .*",
+                  "dropped: a compound stem Monier-Williams lacks, beside a listed or derived reading"),
+                 (r"^dropped: \S+ is a rare word .*", "dropped: a rare word beside an absolutive or infinitive"),
+                 (r"(a stem equal to the surface, which is a case form of) \S+", r"\1 another stem"),
+                 (r"(the commentators gloss the word as) .*", r"\1 a standard form"),
+                 (r"prohibitive mā \(word \d+\)", "prohibitive mā")]
+
+
 def summary(loci: list[str]) -> dict:
     st = {"checked": 0, "fork": 0, "unresolved": 0}
     kinds: dict[str, int] = {}
@@ -1654,6 +2309,8 @@ def summary(loci: list[str]) -> dict:
                     kinds[f["kind"]] = kinds.get(f["kind"], 0) + 1
             for d in w["dispositions"].values():
                 k = "merged: " + d.split(": ", 1)[1] if d.startswith("merged") else d
+                for pat, by in _DISP_CLASSES:
+                    k = re.sub(pat, by, k)
                 dropped[k] = dropped.get(k, 0) + 1
     return {"words": n, "status": st, "fork_options_by_kind": kinds, "dispositions": dropped}
 

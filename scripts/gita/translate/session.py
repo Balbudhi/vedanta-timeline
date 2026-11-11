@@ -219,8 +219,11 @@ def _analysis_view(a: dict | None) -> dict | None:
     if not isinstance(a, dict):
         return None
     r = a.get("root") if isinstance(a.get("root"), dict) else None
-    keep = {k: a.get(k) for k in ("kind", "stem", "vibhakti", "vacana", "linga", "linga_options", "lakara", "purusha",
-                                  "voice", "prayoga", "krt", "taddhita", "members", "avyaya") if a.get(k) not in (None, [], False)}
+    keep = {k: a.get(k) for k in ("kind", "stem", "vibhakti", "vacana", "linga", "linga_options", "case_options",
+                                  "lakara", "purusha", "voice", "prayoga", "krt", "taddhita", "members", "avyaya")
+            if a.get(k) not in (None, [], False)}
+    if keep.get("case_options"):        # the same form in other cases the verse does not rule out: the model decides
+        keep["case_note"] = "the form is also these cases; the main case is the grammar's first choice, not settled"
     if r:
         keep["root"] = {k: r.get(k) for k in ("dhatu", "gana_name", "dp", "artha", "upasargas", "sanadi") if r.get(k)}
     return keep
@@ -235,6 +238,8 @@ def stage1_view(v: dict) -> dict:
     for w in v["words"]:
         d = w.get("decode") or {}
         item = {"i": w["i"], "form": w.get("form"), "pada": w.get("pada"), "status": w.get("status")}
+        if w.get("members"):
+            item["members"] = w["members"]
         if w.get("analysis"):
             item["analysis"] = _analysis_view(w["analysis"])
         forks = []
