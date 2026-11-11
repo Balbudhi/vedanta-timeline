@@ -69,7 +69,7 @@ EFFORT = os.environ.get("GITA_EFFORT", "high")
 CODEX_HOME = os.environ.get("GITA_CODEX_HOME", str(Path.home() / ".codex-gita"))
 
 M1_BUDGET = 35_000          # chars of M1 material per verse (coordinator, 2026-11-11)
-DICT_BUDGET = 12_000        # chars of dictionary answers per verse
+DICT_BUDGET = 30_000        # chars of dictionary answers per verse (12k cut 'yoke' to 3 of 10 senses, 7.1 run b)
 MAX_FIX = 2                 # M2-C rounds on hard errors
 RULES = {"M1": ["U1", "U2", "U3", "U4", "U5", "U6", "U7", "U9"],
          "M2": ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10", "R11", "R12",
@@ -659,7 +659,8 @@ class SourceProvider:
         return self._try(self.ef.phrase_record, text)
 
     def answer_lookups(self, requests, max_chars):
-        return self._try(self.ef.answer_lookups, requests, max_chars)
+        # a weighed word's senses are what the writer needs: up to 8 per POS per source, 2,500 chars a record
+        return self._try(self.ef.answer_lookups, requests, max_chars, max_senses=8, max_chars=2500)
 
     def resolve_sense(self, sense_id):
         try:
