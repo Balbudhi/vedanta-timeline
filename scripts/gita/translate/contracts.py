@@ -235,9 +235,13 @@ M2C = {"verses": [VERSE], "answers": [{"id": STR, "disposition": Enum("kept", "c
 M2D = {"verses": [VERSE], "placements": [{"reading_id": STR, "placed": Enum("primary", "second", "rejected"),
                                           "why": STR}]}
 
-M4 = {"readings": [{"id": STR, "ref": REF, "fork_id": Null(STR), "option_ids": Null([STR]), "witness_ids": [STR],
-                    "validity_basis": STR, "in_line": BOOL}],
-      "doctrinal": [{"witness_ids": [STR], "why": STR}]}
+# M4 classifies every reading a witness advocates (after the first real run, 2026-11-11): held by the line,
+# missing_valid (the Sanskrit itself supports it: `evidence_ids` must include a non-witness id — grammar, morpheme,
+# lexical, usage evidence or a fork option — or code moves it to doctrinal), or doctrinal. `reading` states the
+# reading in terms of the Sanskrit word, with no commentator named; only it and its evidence reach the writer.
+M4 = {"readings": [{"id": STR, "ref": REF, "fork_id": Null(STR), "option_ids": Null([STR]),
+                    "status": Enum("held", "missing_valid", "doctrinal"), "reading": STR, "evidence_ids": [STR],
+                    "witness_ids": [STR], "validity_basis": STR}]}
 
 BUNDLE_PART = {"primary": Opt(PRIMARY), "second": Opt(SECOND), "decisions": Opt([DECISION])}
 EDIT = {"id": STR, "locus": STR, "base_sha256": STR, "old": BUNDLE_PART, "new": BUNDLE_PART, "reason_ids": [STR]}
@@ -245,7 +249,10 @@ EDIT = {"id": STR, "locus": STR, "base_sha256": STR, "old": BUNDLE_PART, "new": 
 M5R = {"findings": [{"id": STR, "severity": Enum("S1", "S2", "S3"), "rule_id": STR, "ref": Null(REF), "says": STR,
                      "evidence_ids": [STR], "edit": Null(EDIT)}],
        "scores": [{"locus": STR, "fidelity": INT, "english": INT}]}
-M5V = {"decisions": [{"finding_id": STR, "accepted": BOOL, "why": STR}]}
+# cites: for an accepted edit that changes a word's English without giving its decision, the headword and the
+# dictionary sense the new English relies on (from the records code looked up); otherwise code marks it needs_cite.
+M5V = {"decisions": [{"finding_id": STR, "accepted": BOOL, "why": STR,
+                      "cites": Opt([{"ref": REF, "english": STR, "sense_cited": Null(STR)}])}]}
 CC = {"items": [{"key_id": STR, "verdict": Enum("unify", "distinct"), "why": STR, "edits": [EDIT]}]}
 
 SPECS = {"M1": M1, "M2A": M2A, "M2B": M2B, "M2C": M2C, "M2D": M2D, "M4": M4, "M5R": M5R, "M5V": M5V, "CC": CC}
@@ -321,9 +328,11 @@ def check_m2a(p: dict, ctx: dict) -> list[str]:
 
 
 def check_verses(p: dict, ctx: dict) -> list[str]:
-    """Shape and coverage of B/C/D verses (line-level checks are checks.py): every verse once; decisions cover
-    every content word exactly once (members allowed); decision senses are M1's."""
-    errs = exact_cover(p["verses"], lambda v: v["locus"], set(ctx["loci"]), None, "verse")
+    """Shape and coverage of B/C/D verses (line-level checks are checks.py): every verse once (C and D: every verse
+    in ctx['required_loci'], any other verse of the passage at most once); decisions cover every content word exactly
+    once (members allowed); decision senses are M1's."""
+    required = set(ctx["required_loci"]) if "required_loci" in ctx else set(ctx["loci"])
+    errs = exact_cover(p["verses"], lambda v: v["locus"], required, set(ctx["loci"]), "verse")
     for v in p["verses"]:
         loc = v["locus"]
         req = {r for r in ctx["content_refs"] if r.startswith(loc + "#")}
@@ -355,9 +364,14 @@ def check_m2d(p: dict, ctx: dict) -> list[str]:
 
 
 def check_m4(p: dict, ctx: dict) -> list[str]:
-    """ctx: all_refs, forks {fork_id: options}, witness_ids: every witness item accounted for (a reading or
-    doctrinal), and no witness id unknown."""
+    """ctx: all_refs, forks {fork_id: options}, witness_ids (every one accounted for by some reading, none
+    unknown), evidence_ids (the non-witness ids of the material), names (a regex of commentator names, optional).
+    Evidence ids must resolve (to material evidence, a fork option or a witness). Whether a missing_valid reading
+    has non-witness support is code's demotion step (session), not a contract error."""
     errs = exact_cover(p["readings"], lambda r: r["id"], {r["id"] for r in p["readings"]}, None, "reading id")
+    options = {o for opts in ctx["forks"].values() for o in opts}
+    resolvable = set(ctx.get("evidence_ids") or ()) | options | set(ctx["witness_ids"])
+    names = ctx.get("names")
     used = set()
     for r in p["readings"]:
         if _rk(r) not in ctx["all_refs"]:
@@ -374,11 +388,12 @@ def check_m4(p: dict, ctx: dict) -> list[str]:
             errs.append(f"reading {r['id']}: option_ids without a fork_id")
         if not r["witness_ids"]:
             errs.append(f"reading {r['id']}: no witness")
+        errs += [f"reading {r['id']}: evidence id {e!r} does not resolve" for e in r["evidence_ids"] if e not in resolvable]
+        if names is not None and r["status"] == "missing_valid" and names.search(r["reading"]):
+            errs.append(f"reading {r['id']}: `reading` names a commentator; state the reading of the Sanskrit word only")
         used.update(r["witness_ids"])
-    for d in p["doctrinal"]:
-        used.update(d["witness_ids"])
     errs += [f"unknown witness id {w!r}" for w in sorted(used - set(ctx["witness_ids"]))]
-    errs += [f"witness {w!r} is neither a reading nor doctrinal" for w in sorted(set(ctx["witness_ids"]) - used)]
+    errs += [f"witness {w!r} is not accounted for by any reading" for w in sorted(set(ctx["witness_ids"]) - used)]
     return errs
 
 

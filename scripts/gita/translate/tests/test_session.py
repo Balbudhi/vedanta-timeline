@@ -125,7 +125,8 @@ class FullPassage(Base):
         self.assertIsNone(threads["M4"])           # ... M4 and the reviewer are fresh threads
         self.assertIsNone(threads["M5R"])
         writer = "T2"                              # Script names threads by call number
-        self.assertEqual([threads[k] for k in ("M2B", "M2D", "M5V")], [writer] * 3)
+        self.assertEqual(threads["M2B"], writer)         # A -> B is one thread (B needs A's reasoning) ...
+        self.assertEqual([threads[k] for k in ("M2D", "M5V")], [None, None])     # ... C, D and V are fresh
         self.assertNotIn("M2C", threads)           # no hard errors: no Turn C (CRITIQUE_2 N3)
         # the final state: the accepted edit applied, the M4 reading held, the library rows written
         fin = rec["final"]["verses"][0]
@@ -157,6 +158,82 @@ class FullPassage(Base):
         b = next(c[3] for c in m.log if c[0] == "M2B")
         self.assertIn("wiktionary:yoking/verb#2", b)
         self.assertIn('"root_family": "07.0007"', b)
+
+
+class AfterTheFirstRealRun(Base):
+    """run/ch7-v2b 7.1-7.3 (2026-11-11): commentary additions reached the line through M2-D; reviewer edits were
+    rejected for stale spans; resumed threads re-sent the history (43k -> 477k input tokens)."""
+
+    def test_a_witness_only_reading_never_reaches_m2d(self):
+        def m4(prompt):
+            p = F.Script().default("M4", prompt)
+            p["readings"][1].update(reading="ā- intensive: very firmly fastened", ref=F.ref(1, 0),
+                                    evidence_ids=["w:7.1#2:synonyms0"])
+            return p
+        m = F.Script(M4=m4)
+        p = self.passage(m)
+        self.assertEqual(p.record["status"], "committed", p.record.get("blocked"))
+        self.assertNotIn("M2D", [c[0] for c in m.log])
+        self.assertEqual([d["id"] for d in p.record["readings_demoted"]], ["r2"])
+        self.assertEqual(next(r for r in p.record["readings"] if r["id"] == "r2")["status"], "doctrinal")
+        self.assertNotIn("very firmly", p.record["final"]["verses"][0]["line"])
+
+    def test_m2d_gets_the_sanskrit_side_only(self):
+        def m4(prompt):
+            p = F.Script().default("M4", prompt)
+            p["readings"][1]["validity_basis"] = "BASIS-WORDING Baladeva's atimātranirata"
+            p["readings"][1]["evidence_ids"] = ["gram:7.1#2", "w:7.1#2:synonyms0"]
+            return p
+        m = F.Script(M4=m4)
+        p = self.passage(m)
+        self.assertEqual(p.record["status"], "committed", p.record.get("blocked"))
+        d = next(c for c in m.log if c[0] == "M2D")
+        self.assertIsNone(d[2])                                         # a fresh call
+        for bad in (F.SENTINEL, "w:7.1#", "BASIS-WORDING", "Baladeva", "validity_basis"):
+            self.assertNotIn(bad, d[3], bad)
+        readings = d[3].split("READINGS:\n")[1].split("\n\nTHE LINES")[0]
+        self.assertIn("pārtha: the son of Pṛthā", readings)
+        self.assertIn('"id":"gram:7.1#2"', readings)                    # its non-witness evidence, with its text
+        m4p = next(c[3] for c in m.log if c[0] == "M4")
+        self.assertIn("Readings of degree or intensity, exclusivity ('only'), doctrine, the identity of a referent", m4p)
+        r5 = next(c[3] for c in m.log if c[0] == "M5R")
+        self.assertNotIn("BASIS-WORDING", r5)
+        self.assertNotIn("w:7.1#", r5)
+
+    def test_line_only_review_edit_is_applied(self):
+        def review(prompt):
+            line = F.material(prompt)["lines"][0]
+            pr = copy.deepcopy(line["primary"])
+            pr["slotted"] = pr["slotted"].replace("{5:hear}", "{5:hear now}")
+            pr["line"] = pr["line"].replace("hear.", "hear now.")
+            return {"findings": [{"id": "f1", "severity": "S2", "rule_id": "L3", "ref": F.ref(5), "says": "",
+                                  "evidence_ids": [], "edit": {"id": "e1", "locus": "7.1", "base_sha256": line["base_sha256"],
+                                                               "old": {"primary": line["primary"]}, "new": {"primary": pr},
+                                                               "reason_ids": ["f1"]}}],
+                    "scores": [{"locus": "7.1", "fidelity": 5, "english": 5}]}
+        m = F.Script(M5R=review)
+        p = self.passage(m)
+        self.assertEqual(p.record["status"], "committed", p.record.get("blocked"))
+        self.assertTrue(p.record["edits"][0]["applied"], p.record["edits"])
+        d5 = next(d for d in p.record["final"]["verses"][0]["decisions"] if d["ref"]["i"] == 5)
+        self.assertEqual((d5["span"], d5["sense_cited"]), ("hear now", "wiktionary:hear/verb#1"))
+        self.assertIn("now", p.lk.dictionary)                           # the added word was looked up before M5V
+
+    def test_fresh_c_d_v_prompts_within_budget_on_three_verses(self):
+        prov = ThreeVerses()
+        bad = lambda prompt: {"verses": [moved(F.good_verse(mind_in=1), loc) for loc in ("7.1", "7.2", "7.3")]}
+        m = ThreeScript(M2B=bad)
+        p = SS.run_passage(["7.1", "7.2", "7.3"], "three", prov, m, runs_dir=self.runs, policy=F.POLICY,
+                           book_path=self.book, rule_text=RULEBOOK)
+        self.assertEqual(p.record["status"], "committed", p.record.get("blocked"))
+        sizes = {c[0]: len(c[3]) for c in m.log}
+        self.assertTrue({"M2CB1", "M2D", "M5V"} <= set(sizes), sizes)
+        for k in ("M2CB1", "M2D", "M5V"):
+            self.assertLessEqual(sizes[k], 40_000, (k, sizes[k]))
+            self.assertIsNone(next(c[2] for c in m.log if c[0] == k), k)
+        c = next(x[3] for x in m.log if x[0] == "M2CB1")
+        for part in ("CONTEXT:", '"understanding"', '"cited_senses"', '"lines"', "RULES (from the rulebook"):
+            self.assertIn(part, c)
 
 
 class OrderGuarantee(Base):
@@ -396,6 +473,55 @@ class Dry(Base):
 
 def moved(payload, locus):
     return json.loads(json.dumps(payload, ensure_ascii=False).replace("7.1", locus))
+
+
+class ThreeVerses(F.FakeProvider):
+    """The fake 7.1 copied to 7.1, 7.2 and 7.3, in one passage."""
+    def prepare(self, loci):
+        one = super().prepare(["7.1"])
+        out = {"verses": [], "layers": {k: [] for k in one["layers"]}}
+        for loc in loci:
+            x = moved(one, loc)
+            out["verses"] += x["verses"]
+            for k, v in x["layers"].items():
+                out["layers"][k] += v
+        return out
+
+    def witnesses(self, loci, prepared):
+        one = super().witnesses(["7.1"], prepared)
+        return {"items": [i for loc in loci for i in moved(one, loc)["items"]]}
+
+
+class ThreeScript(F.Script):
+    """The default answers, for every verse of 7.1-7.3."""
+    def default(self, stage, prompt):
+        loci = ("7.1", "7.2", "7.3")
+        if stage == "M1":
+            p = F.M1_GOOD
+            return {k: [x for loc in loci for x in moved(p, loc)[k]] for k in p}
+        if stage == "M2A":
+            return {"words": [w for loc in loci for w in moved(F.M2A_GOOD, loc)["words"]]}
+        if stage in ("M2B", "M2C"):
+            p = {"verses": [moved(F.good_verse(), loc) for loc in loci]}
+            if stage == "M2C":
+                ids = re.findall(r'"id":"([EF]\d+)"', prompt.split("HARD ERRORS:")[1].split("THE LINES")[0])
+                p["answers"] = [{"id": i, "disposition": "changed", "why": "fixed"} for i in dict.fromkeys(ids)]
+            return p
+        if stage == "M4":
+            out = []
+            for loc in loci:
+                for r in moved(super().default("M4", prompt), loc)["readings"]:
+                    out.append({**r, "id": f"{r['id']}-{loc}"})
+            return {"readings": out}
+        if stage == "M2D":
+            return {"verses": [moved(F.good_verse(("7.1#4:0", "7.1#4:1", "r2-7.1")), loc) for loc in loci],
+                    "placements": [{"reading_id": f"r2-{loc}", "placed": "primary", "why": ""} for loc in loci]}
+        if stage == "M5R":
+            lines = F.material(prompt)["lines"]
+            return {"findings": [{"id": "f1", "severity": "S3", "rule_id": "L6", "ref": None, "says": "", "evidence_ids": [],
+                                  "edit": None}],
+                    "scores": [{"locus": l["locus"], "fidelity": 5, "english": 5} for l in lines]}
+        return super().default(stage, prompt)
 
 
 class TwoVerses(F.FakeProvider):

@@ -365,7 +365,11 @@ def score_gold(run: str, gold_path: Path = GOLD, runs_dir: Path = RUNS, option_m
             decs = [x for x in (fin or {}).get("decisions") or [] if x["ref"]["i"] == s["i"]]
             line_texts = [(cited.get(x.get("sense_cited") or "") or {}).get("text") or "" for x in decs] + \
                          [sl.get(s["i"], "") for sl in slots]
-            senses.append({**item, "in_m1": key_hit(s["keys"], m1_texts), "reaches_line": key_hit(s["keys"], line_texts)})
+            kept = bool(decs) and all(x.get("how") == "keep" for x in decs if not x["ref"].get("member_path")) and \
+                any(not x["ref"].get("member_path") for x in decs)
+            # a word kept in Sanskrit carries its meaning as the word itself (and its card): not scored for the line
+            senses.append({**item, "in_m1": key_hit(s["keys"], m1_texts),
+                           "reaches_line": None if kept else key_hit(s["keys"], line_texts), "kept": kept})
         # echoes
         fe = [{x["i"] for x in e["refs"]} for e in ((prep or {}).get("form_facts") or {}).get("echoes") or []]
         for n, e in enumerate(g.get("echoes") or []):
@@ -382,6 +386,8 @@ def score_gold(run: str, gold_path: Path = GOLD, runs_dir: Path = RUNS, option_m
                                                                      "unanswered", "not_offered")), "items": forks},
             "senses": {"total": len(senses), "in_m1": sum(1 for x in senses if x["in_m1"]),
                        "reaches_line": sum(1 for x in senses if x["reaches_line"]),
+                       "kept_sanskrit": sum(1 for x in senses if x.get("kept")),
+                       "line_scored": sum(1 for x in senses if x["reaches_line"] is not None),
                        "role_entries": sum(1 for x in senses if x["i"] is None), "items": senses},
             "echoes": {"total": len(echoes), "found": sum(1 for x in echoes if x["found"]),
                        "kept": sum(1 for x in echoes if x["kept"]),

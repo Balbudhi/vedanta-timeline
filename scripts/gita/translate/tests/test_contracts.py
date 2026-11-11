@@ -170,12 +170,34 @@ class Coverage(unittest.TestCase):
     def test_m4_witness_coverage_and_options(self):
         p = F.Script().default("M4", "")
         ctx = {"all_refs": CTX["all_refs"], "forks": {"7.1#4": {"7.1#4:0", "7.1#4:1"}},
-               "witness_ids": ["w:7.1#4:construal0", "w:7.1#2:synonyms0", "w:7.1#5:vigraha0"]}
+               "witness_ids": ["w:7.1#4:construal0", "w:7.1#2:synonyms0", "w:7.1#5:vigraha0"],
+               "evidence_ids": {"gram:7.1#2"}}
         _, errs = K.validate_answer(env(p, "M4", "7.1"), "M4", "7.1", SHA, ctx)
-        self.assertEqual(errs, ["witness 'w:7.1#5:vigraha0' is neither a reading nor doctrinal"])
+        self.assertEqual(errs, ["witness 'w:7.1#5:vigraha0' is not accounted for by any reading"])
+        ctx["witness_ids"] = ctx["witness_ids"][:2]
         p["readings"][1]["option_ids"] = ["7.1#4:0"]
-        _, errs = K.validate_answer(env(p, "M4", "7.1"), "M4", "7.1", SHA, {**ctx, "witness_ids": ctx["witness_ids"][:2]})
-        self.assertEqual(errs, ["reading r2: option_ids without a fork_id"])
+        p["readings"][1]["evidence_ids"] = ["gram:7.1#2", "sankara:7.1"]
+        _, errs = K.validate_answer(env(p, "M4", "7.1"), "M4", "7.1", SHA, ctx)
+        self.assertEqual(errs, ["reading r2: option_ids without a fork_id",
+                                "reading r2: evidence id 'sankara:7.1' does not resolve"])
+
+    def test_m4_status_and_named_commentator(self):
+        import re
+        p = F.Script().default("M4", "")
+        ctx = {"all_refs": CTX["all_refs"], "forks": {"7.1#4": {"7.1#4:0", "7.1#4:1"}},
+               "witness_ids": ["w:7.1#4:construal0", "w:7.1#2:synonyms0"], "evidence_ids": {"gram:7.1#2"},
+               "names": re.compile("Baladeva")}
+        p["readings"][1]["reading"] = "as Baladeva reads it, very firmly"
+        _, errs = K.validate_answer(env(p, "M4", "7.1"), "M4", "7.1", SHA, ctx)
+        self.assertEqual(errs, ["reading r2: `reading` names a commentator; state the reading of the Sanskrit word only"])
+        p["readings"][1]["status"] = "in_line"
+        _, errs = K.validate_answer(env(p, "M4", "7.1"), "M4", "7.1", SHA, ctx)
+        self.assertTrue(any("'in_line' is not one of" in e for e in errs))
+
+    def test_partial_verses_for_c_and_d(self):
+        ctx = {**CTX, "required_loci": ["7.2"]}
+        self.assertEqual(K.validate_answer(env({"verses": [v72()]}), "M2B", "7.1-7.2", SHA, ctx)[1], [])
+        self.assertIn("missing verse '7.2'", K.validate_answer(env({"verses": [verse()]}), "M2B", "7.1-7.2", SHA, ctx)[1])
 
     def test_m4_has_no_english_field(self):
         p = F.Script().default("M4", "")

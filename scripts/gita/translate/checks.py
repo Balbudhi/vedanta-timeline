@@ -21,7 +21,9 @@ Facts (not blocking): a cited sense not the first listed in its POS (with the fi
 lexemes given one English; a root echo not kept; an emphatic position not kept; a closed-class word without a
 slot; a declared register that the cited sense's tags contradict; a departure from a fixed precedent (R4).
 
-apply_edits(states, edits, ctx) -> (states', results): every edit is checked against the current state (locus,
+apply_edits(states, edits, ctx) -> (states', results): decisions the edit does not give follow their words' new
+aligned slots (resync: span re-derived; english kept, cited by the writer, or replaced and marked needs_cite);
+every edit is checked against the current state (locus,
 base_sha256, `old` equal to the current bundle's keys, no two edits on one key of one verse, the reason names
 every recorded item it removes: cited senses, readings, root images 'image:<ref>', root echoes 'echo:<id>');
 the valid edits are applied to a copy and every hard check re-run; if any hard error results, no edit is
@@ -537,19 +539,62 @@ def protected(loc: str, st: dict, ctx: Ctx) -> set[str]:
     return out
 
 
-def _apply_one(st: dict, new: dict) -> dict:
+def _apply_one(st: dict, new: dict, loc: str | None = None, ctx: Ctx | None = None, cites: dict | None = None,
+               notes: list | None = None) -> dict:
+    """The edit's new keys replace the current ones; then (with ctx) every decision the edit did not itself give
+    follows its word's new aligned slot (resync)."""
     out = copy.deepcopy(st)
     if "primary" in new:
         out["primary"] = copy.deepcopy(new["primary"])
     if "second" in new:
         out["second"] = copy.deepcopy(new["second"])
+    given = set()
     if "decisions" in new:
         repl = {K.ref_str(K.ref_key(d["ref"])): d for d in new["decisions"]}
+        given = set(repl)
         out["decisions"] = [copy.deepcopy(repl.get(K.ref_str(K.ref_key(d["ref"])), d)) for d in out["decisions"]]
+    if ctx is not None and loc is not None and "primary" in new:
+        resync(st, out, loc, ctx, given, cites or {}, notes if notes is not None else [])
     return out
 
 
-def edit_errors(e: dict, st: dict | None, ctx: Ctx) -> list[str]:
+def resync(old: dict, new: dict, loc: str, ctx: Ctx, given: set, cites: dict, notes: list) -> None:
+    """After an edit of the line, each decision's span is re-derived from its word's new aligned slot (a member's
+    span stays if it is still inside the slot). Where the slot's English changed: the writer's cite for that ref
+    (M5V `cites`) sets english and sense_cited; else, if the old headword is still heard in the new slot (R4: the
+    same English in another form), english and the cited sense stay; else english becomes the first content word
+    the edit added, sense_cited is cleared and the decision is noted needs_cite. Mutates `new`; appends notes."""
+    a_old = _slots(loc, old["primary"], ctx)[0]
+    a_new = _slots(loc, new["primary"], ctx)[0]
+    for d in new["decisions"]:
+        rs = K.ref_str(K.ref_key(d["ref"]))
+        i = d["ref"]["i"]
+        if rs in given or i not in a_new:
+            continue
+        slot, before = a_new[i], a_old.get(i)
+        if d["ref"]["member_path"]:
+            if _fold(K.norm_ws(d["span"])) in _fold(K.norm_ws(slot)):
+                continue
+        elif K.norm_ws(d["span"]) == K.norm_ws(slot):
+            continue
+        note = {"ref": rs, "span_from": d["span"], "span_to": K.norm_ws(slot)}
+        d["span"] = K.norm_ws(slot)
+        if rs in cites:
+            d["english"], d["sense_cited"] = cites[rs]["english"], cites[rs]["sense_cited"]
+            note["english"] = "cited by the writer"
+        elif d["how"] != "translate" or has_rendering(slot, d["english"]):
+            note["english"] = "kept"
+        else:
+            old_toks = set(_tokens(before or ""))
+            added = [t for t in _tokens(slot) if t not in old_toks and t not in STOP]
+            note["english"] = f"{d['english']!r} -> {(added[0] if added else d['span'])!r}"
+            d["english"] = added[0] if added else d["span"]
+            d["sense_cited"] = None
+            note["needs_cite"] = True
+        notes.append(note)
+
+
+def edit_errors(e: dict, st: dict | None, ctx: Ctx, cites: dict | None = None) -> list[str]:
     if st is None:
         return [f"edit {e['id']}: unknown verse {e['locus']!r}"]
     errs = []
@@ -572,7 +617,7 @@ def edit_errors(e: dict, st: dict | None, ctx: Ctx) -> list[str]:
         if "decisions" in e["new"] and {K.ref_str(K.ref_key(d["ref"])) for d in e["new"]["decisions"]} != set(old):
             errs.append(f"edit {e['id']}: new decisions must replace exactly the old ones")
     if not errs:
-        removed = protected(e["locus"], st, ctx) - protected(e["locus"], _apply_one(st, e["new"]), ctx)
+        removed = protected(e["locus"], st, ctx) - protected(e["locus"], _apply_one(st, e["new"], e["locus"], ctx, cites), ctx)
         for item in sorted(removed):
             if item not in e["reason_ids"]:
                 errs.append(f"edit {e['id']}: removes {item!r}, recorded on purpose, without naming it in reason_ids")
@@ -580,17 +625,22 @@ def edit_errors(e: dict, st: dict | None, ctx: Ctx) -> list[str]:
 
 
 def apply_edits(states: dict, edits: list[dict], ctx: Ctx) -> tuple[dict, list[dict]]:
-    """Atomic application (see the module docstring). edits: [{"edit": EDIT, "finding_id": str | None}]."""
+    """Atomic application (see the module docstring). edits: [{"edit": EDIT, "finding_id": str | None,
+    "cites": {ref_str: {english, sense_cited}} (optional, the writer's M5V cites)}]. Each result carries the
+    decisions code re-synced to the new slots (`resynced`, with needs_cite where no sense is cited yet)."""
     results, touched, valid = [], {}, []
+    cites_of = {}
     for x in edits:
         e = x["edit"]
-        errs = edit_errors(e, states.get(e["locus"]), ctx)
+        cites_of[e["id"]] = x.get("cites") or {}
+        errs = edit_errors(e, states.get(e["locus"]), ctx, cites_of[e["id"]])
         for k in e["new"]:
             if (e["locus"], k) in touched:
                 errs.append(f"edit {e['id']}: conflicts with edit {touched[(e['locus'], k)]} on {e['locus']}.{k}")
         for k in e["new"]:
             touched.setdefault((e["locus"], k), e["id"])
-        results.append({"edit_id": e["id"], "finding_id": x.get("finding_id"), "applied": False, "errors": errs})
+        results.append({"edit_id": e["id"], "finding_id": x.get("finding_id"), "applied": False, "errors": errs,
+                        "resynced": []})
         if not errs:
             valid.append(e)
     # a conflict found later invalidates the earlier edit of the pair too
@@ -602,8 +652,10 @@ def apply_edits(states: dict, edits: list[dict], ctx: Ctx) -> tuple[dict, list[d
             r["errors"].append(f"edit {r['edit_id']}: conflicts with another edit on the same key")
     valid = [e for e in valid if e["id"] not in conflicted]
     new = copy.deepcopy(states)
+    res_of = {r["edit_id"]: r for r in results}
     for e in valid:
-        new[e["locus"]] = _apply_one(new[e["locus"]], e["new"])
+        new[e["locus"]] = _apply_one(new[e["locus"]], e["new"], e["locus"], ctx, cites_of[e["id"]],
+                                     res_of[e["id"]]["resynced"])
     if valid:
         after = hard_errors(new, ctx)
         before = {(x["locus"], x["msg"]) for x in hard_errors(states, ctx)}

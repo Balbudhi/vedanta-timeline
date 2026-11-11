@@ -202,8 +202,9 @@ class Gold(Base):
         s = sc["senses"]["items"]
         self.assertEqual([(x["in_m1"], x["reaches_line"]) for x in s[:3]],
                          [(False, True),     # M1's sense text is 't'; word 1 cites 'fastened: first sense'
-                          (False, True),     # '=yoga' whole word: the slot text 'yoga'
+                          (False, None),     # yoga is kept in Sanskrit: the word carries itself, not line-scored
                           (False, False)])   # '=pṛth' must be a whole word: 'Pṛthā' does not match
+        self.assertIs(s[1]["kept"], True)
         self.assertIs(s[3]["in_m1"], True)  # the role entry is looked for in M1's construal
 
     def test_partial_wrong_and_unmapped(self):

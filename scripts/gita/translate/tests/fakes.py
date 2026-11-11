@@ -227,11 +227,12 @@ class Script:
             return p
         if stage == "M4":
             return {"readings": [
-                {"id": "r1", "ref": ref(4), "fork_id": "7.1#4", "option_ids": ["7.1#4:1"],
-                 "witness_ids": ["w:7.1#4:construal0"], "validity_basis": "3.2.126 hetu", "in_line": True},
-                {"id": "r2", "ref": ref(2), "fork_id": None, "option_ids": None,
-                 "witness_ids": ["w:7.1#2:synonyms0"], "validity_basis": "the name's derivation", "in_line": False}],
-                "doctrinal": []}
+                {"id": "r1", "ref": ref(4), "fork_id": "7.1#4", "option_ids": ["7.1#4:1"], "status": "held",
+                 "reading": "yuñjan as the hetu of 3.2.126: by yoking", "evidence_ids": ["7.1#4:1"],
+                 "witness_ids": ["w:7.1#4:construal0"], "validity_basis": "3.2.126 hetu"},
+                {"id": "r2", "ref": ref(2), "fork_id": None, "option_ids": None, "status": "missing_valid",
+                 "reading": "pārtha: the son of Pṛthā (the taddhita of descent)", "evidence_ids": ["gram:7.1#2"],
+                 "witness_ids": ["w:7.1#2:synonyms0"], "validity_basis": "the name's derivation"}]}
         if stage == "M2D":
             return {"verses": [good_verse(("7.1#4:0", "7.1#4:1", "r2"))],
                     "placements": [{"reading_id": "r2", "placed": "primary", "why": "son of Pṛthā holds it"}]}

@@ -333,6 +333,15 @@ def grammar_line(a: dict | None) -> str:
             s += f" with {'+'.join(root['upasargas'])}"
     a = a if isinstance(a, dict) else {}
 
+    def choice(rc):
+        if not isinstance(rc, dict) or rc.get("status") in (None, "single"):
+            return ""
+        opts = " | ".join(f"√{o.get('root')} {o.get('dp')} '{o.get('artha')}' [{', '.join(o.get('source') or [])}]"
+                          for o in rc.get("options") or [])
+        return (f"root open: {opts}" if rc["status"] == "open" else f"root {rc['status']} {rc.get('main')} among: {opts}")
+    if root and choice(a.get("root_choice")):
+        s += "; " + choice(a.get("root_choice"))
+
     def src(d):
         out = str(d.get("source") or "unknown").replace("lexicon:", "")
         ag = [x.replace("lexicon:", "") for x in d.get("agrees") or []]
@@ -391,6 +400,10 @@ def grammar_line(a: dict | None) -> str:
         if d.get("varttikas"):
             t += "; vārttika " + " | ".join(d["varttikas"][:2])
         t += f" [{src(d)}]"
+        if choice(d.get("root_choice")):
+            t += f" ({choice(d.get('root_choice'))})"
+        elif (d.get("root_choice") or {}).get("status") == "single":
+            t += " (root source: " + ", ".join(d["root_choice"]["options"][0].get("source") or []) + ")"
         for alt in (d.get("alternatives") or [])[:3]:
             t += f"; or {alt.get('affix')} on {rt(alt.get('root')) or alt.get('base')} [{src(alt)}]"
         if len(d.get("alternatives") or []) > 3:
@@ -867,9 +880,50 @@ def prompt_m2b(pid, answers_block, verses_view, sha) -> str:
             + K.contract_text("M2B", pid, sha, K.M2B))
 
 
-def prompt_m2c(pid, errors, facts, answers_block, sha, line_form=None) -> str:
-    return (f"CALL M2-C — CORRECTION. Passage {pid}. Code checked your lines. Fix every hard error; answer every hard "
-            f"error and fact once (kept or changed, and why). Return the complete verses again.\n"
+# declared caps of the fresh writer context (measured on run/ch7-v2b 7.1-7.3 to keep C, D and V near 40k chars)
+GL_CAP, CONSTRUAL_CAP, SENSE_CAP, CITED_CAP, WHY_CAP, OPEN_CAP = 120, 600, 100, 160, 160, 160
+V_DICT_BUDGET = 6_000      # the replacement words' records shown to M5V
+
+
+def _cap(text, n) -> str:
+    t = " ".join(str(text or "").split())
+    return t if len(t) <= n else t[: n - 1].rstrip() + "…"
+
+
+def _first_sentence(text, n) -> str:
+    t = " ".join(str(text or "").split())
+    m = re.match(r"(.+?[.;])(\s|$)", t)
+    return _cap(m.group(1) if m else t, n)
+
+
+def compact_decision(d: dict) -> dict:
+    out = {"ref": K.ref_str(K.ref_key(d["ref"])), **{k: d[k] for k in ("senses", "span", "how", "english", "pos",
+                                                                        "sense_cited")}}
+    if d["candidates_checked"]:
+        out["candidates_checked"] = d["candidates_checked"]
+    out["why"] = _cap(d["why"], WHY_CAP)
+    return out
+
+
+def _writer_head(call: str, pid: str, context: dict, rule_text=None) -> str:
+    """A fresh writer turn (after the first real run: resumed threads re-sent the whole history, 43k -> 477k input
+    tokens): the position, the R/L rules and a compact, complete context instead of the thread."""
+    return (_head(call, pid, rule_text) +
+            "You continue the writer's work on this passage in a fresh turn: the context below is complete (the "
+            "verses with one grammar line per word, the understanding, the owner rows and precedents that apply, and "
+            "the current lines with every decision, its reason and the texts of the senses it cites). In the context a "
+            "decision's ref is written 'locus#i' ('locus#i.k' for member k), a decision outside the verses this turn "
+            "changes is summarised on one line, a reason is cut at "
+            f"{WHY_CAP} characters, and empty candidates_checked are left out; in your answer write the full decision "
+            "(the WordRef object, the reason in full, candidates_checked as a list).\n\n"
+            f"RULES (from the rulebook, verbatim):\n{rulebook_rules(RULES['M2'], rule_text)}\n\n"
+            f"CONTEXT:\n{_j(context)}\n\n")
+
+
+def prompt_m2c(pid, errors, facts, answers_block, sha, line_form=None, context=None, rule_text=None) -> str:
+    return (_writer_head("M2-C — CORRECTION", pid, context or {}, rule_text) +
+            "Code checked the lines. Fix every hard error; answer every hard error and fact once (kept or changed, "
+            "and why). Return every verse that has a hard error, complete, and any other verse you change.\n"
             f"HARD ERRORS:\n{_j(errors)}\n\nFACTS:\n{_j(facts)}\n\n"
             + (f"THE LINES' FORM (measured by code, not errors: syllables and stress of each pāda's English through "
                f"the slots, the word order against the Sanskrit, and whether each emphatic word kept its place):\n"
@@ -880,19 +934,32 @@ def prompt_m2c(pid, errors, facts, answers_block, sha, line_form=None) -> str:
 
 def prompt_m4(pid, material, sha, rule_text=None) -> str:
     return (_head("M4 — THE WITNESSES (a fresh reader)", pid, rule_text) +
-            "Our reading is committed: the construal, the forks and the lines are below. Read the witness material "
-            "and, for every reading a witness advocates, decide: held by our line (in_line true), valid and missing "
-            "(in_line false: the grammar and the texts allow it, so the line must admit it; give its validity basis), "
-            "or doctrinal (it stays out). Every witness id is accounted for. A reading of a fork names the fork and "
-            "its option ids. Write no English for the line.\n\n"
+            "Our reading is committed: the construal, the forks and the lines are below. The line holds every VALID "
+            "reading of the Sanskrit words, never a commentator's addition. Read the witness material and classify "
+            "every reading a witness advocates:\n"
+            "- held: the line already holds it;\n"
+            "- missing_valid: the Sanskrit itself supports it and the line does not hold it. `evidence_ids` must cite "
+            "the non-witness support from the material (gram:, morph:, lex:, use: ids, or a fork option id); a witness "
+            "id alone is not support, and code moves such a reading to doctrinal;\n"
+            "- doctrinal: everything else. Readings of degree or intensity, exclusivity ('only'), doctrine, the "
+            "identity of a referent, or an added predicate or activity the words do not state are doctrinal, however "
+            "well argued.\n"
+            "`reading` states the reading as a reading of the Sanskrit word (its form, case, affix or sense), naming no "
+            "commentator; only `reading` and its evidence reach the writer. `validity_basis` is your reasoning. Every "
+            "witness id is accounted for by some reading. A reading of a fork names the fork and its option ids. Write "
+            "no English for the line.\n\n"
             f"RULES (from the rulebook, verbatim):\n{rulebook_rules(RULES['M4'], rule_text)}\n\n"
             f"MATERIAL:\n{_j(material)}\n\n" + K.contract_text("M4", pid, sha, K.M4))
 
 
-def prompt_m2d(pid, missing, answers_block, sha) -> str:
-    return (f"CALL M2-D — READINGS TO ADD. Passage {pid}. These readings are valid and not in the lines. Add each to "
-            f"the primary line, or (only a reading of a grammatical fork M1 resolved as both) to a second line, or "
-            f"reject it with the reason. Return the complete verses and one placement per reading.\n"
+def prompt_m2d(pid, missing, answers_block, sha, context=None, rule_text=None) -> str:
+    return (_writer_head("M2-D — READINGS TO ADD", pid, context or {}, rule_text) +
+            "These readings of the Sanskrit words are valid and not yet in the lines; each comes with the Sanskrit "
+            "evidence that supports it. Add each to the primary line in words that render the Sanskrit (the same "
+            "dictionary discipline as the line: a word you weigh cites the sense it relies on; code looks up every new "
+            "word), or, only for a reading of a grammatical fork M1 resolved as both, to a second line; or reject it "
+            "with the reason. Add nothing the reading does not state. Return the verses you change (every verse "
+            "named by a reading) and one placement per reading.\n"
             f"READINGS:\n{_j(missing)}\n\n"
             + (f"DICTIONARY RECORDS:\n{answers_block}\n\n" if answers_block else "")
             + LINE_RULES + "\n\n" + K.contract_text("M2D", pid, sha, K.M2D))
@@ -909,10 +976,14 @@ def prompt_m5r(pid, material, sha, rule_text=None) -> str:
             f"MATERIAL:\n{_j(material)}\n\n" + K.contract_text("M5R", pid, sha, K.M5R))
 
 
-def prompt_m5v(pid, findings, answers_block, sha) -> str:
-    return (f"CALL M5 — REVISION. Passage {pid}. A fresh reviewer found these. Decide each finding exactly once. Code "
-            f"applies the edits of the findings you accept exactly as written, and re-checks everything; you cannot "
-            f"rewrite freely.\nFINDINGS:\n{_j(findings)}\n\n"
+def prompt_m5v(pid, findings, answers_block, sha, context=None, rule_text=None) -> str:
+    return (_writer_head("M5 — REVISION", pid, context or {}, rule_text) +
+            "A fresh reviewer found these. Decide each finding exactly once. Code applies the edits of the findings "
+            "you accept exactly as written, re-derives each changed word's span from the new line, and re-checks "
+            "everything; you cannot rewrite freely. Where an accepted edit changes a word's English without giving its "
+            "decision, give in `cites` that word's headword and the dictionary sense it relies on (from the records "
+            "below); otherwise code records it as needing a citation.\n"
+            f"FINDINGS:\n{_j(findings)}\n\n"
             + (f"DICTIONARY RECORDS of the replacement words:\n{answers_block}\n\n" if answers_block else "")
             + K.contract_text("M5V", pid, sha, K.M5V))
 
@@ -1113,6 +1184,39 @@ def evidence_index(layers: dict) -> dict:
                 if isinstance(i, str):
                     out[i] = {"layer": layer, "works": works}
     return out
+
+
+def evidence_texts(layers: dict) -> dict:
+    """{evidence id: a short text} for the non-witness material (an evidence item's text, else its record, compact)."""
+    out = {}
+    for recs in layers.values():
+        for r in recs:
+            for e in r.get("evidence") or []:
+                if isinstance(e, dict) and isinstance(e.get("id"), str):
+                    out[e["id"]] = _cap(e.get("text") or json.dumps(e, ensure_ascii=False), 400)
+            if isinstance(r.get("id"), str):
+                body = {k: v for k, v in r.items() if k not in ("id", "ref", "locus", "evidence")}
+                out.setdefault(r["id"], _cap(json.dumps(body, ensure_ascii=False, separators=(",", ":")), 400))
+    return out
+
+
+def demote_unsupported(readings: list[dict], non_witness: set) -> tuple[list[dict], list[dict]]:
+    """A missing_valid reading whose evidence is only witness ids is doctrinal (the owner's rule: the line holds the
+    valid readings of the Sanskrit words, never a commentary's addition). Returns (readings, demoted report)."""
+    out, demoted = [], []
+    for r in readings:
+        if r["status"] == "missing_valid" and not any(e in non_witness for e in r["evidence_ids"]):
+            r = {**r, "status": "doctrinal"}
+            demoted.append({"id": r["id"], "ref": r["ref"], "reading": r["reading"],
+                            "why": "no grammar, morpheme, lexical, usage or fork evidence: witness support only"})
+        out.append(r)
+    return out, demoted
+
+
+def reading_view(r: dict, non_witness: set) -> dict:
+    """An M4 reading as the record and the reviewer see it: no validity_basis, no witness id."""
+    return {**{k: r[k] for k in ("id", "ref", "fork_id", "option_ids", "status", "reading")},
+            "evidence_ids": [e for e in r["evidence_ids"] if e in non_witness]}
 
 
 class KnownIds(set):
@@ -1348,6 +1452,7 @@ class Passage:
                     decided[rs] = {"by": "precedent", "english": fx["english"], "how": fx["how"],
                                    "sense_cited": fx["sense_cited"]}
         precedent_view = L.precedents(lexemes, book_rows, run_rows)
+        self.owner_view, self.decided = owner_view, decided
 
         # ---- M2-A
         a_material = {"verses": [{"locus": v["locus"], "text": v["text"],
@@ -1394,17 +1499,21 @@ class Passage:
                        "chosen": self.m1["forks"], "lines": self.lines_view(), "witnesses": wit["items"]}
         sha = K.sha256(m4_material)
         option_ids = {o for opts in forks.values() for o in opts}
-        m4ctx = {"all_refs": allr, "forks": forks, "witness_ids": [x["id"] for x in wit["items"]], "reserved_ids": option_ids}
+        m4ctx = {"all_refs": allr, "forks": forks, "witness_ids": [x["id"] for x in wit["items"]],
+                 "reserved_ids": option_ids, "evidence_ids": self.evidence, "names": WITNESS}
         m4, _ = self.call("M4", "M4", prompt_m4(self.pid, m4_material, sha, self.rule_text), sha, m4ctx, None)
-        self.readings = m4["readings"]
-        self.record["readings"] = [{k: r[k] for k in r if k != "witness_ids"} for r in self.readings]
-        self.record["doctrinal"] = len(m4["doctrinal"])
-        missing = [{k: r[k] for k in ("id", "ref", "fork_id", "option_ids", "validity_basis")}
-                   for r in self.readings if not r["in_line"]]
+        self.readings, demoted = demote_unsupported(m4["readings"], self.evidence | option_ids)
+        self.record["readings"] = [reading_view(r, self.evidence | option_ids) for r in self.readings]
+        self.record["readings_demoted"] = demoted
+        self.record["doctrinal"] = sum(r["status"] == "doctrinal" for r in self.readings)
+        missing = [self.sanskrit_side(r) for r in self.readings if r["status"] == "missing_valid"]
         if missing:
             sha = K.sha256(missing)
-            dctx = self.verse_ctx(missing_readings={r["id"]: r["fork_id"] for r in missing})
-            d, self.writer = self.call("M2D", "M2D", prompt_m2d(self.pid, missing, "", sha), sha, dctx, self.writer)
+            dctx = self.verse_ctx(missing_readings={r["id"]: r["fork_id"] for r in missing},
+                                  required_loci=sorted({r["ref"]["locus"] for r in missing}, key=locus_key))
+            d, _ = self.call("M2D", "M2D", prompt_m2d(self.pid, missing, "", sha,
+                                                      self.writer_context(full_loci=dctx["required_loci"]), self.rule_text),
+                             sha, dctx, None)
             self.required = {p["reading_id"]: ("any" if next(r for r in missing if r["id"] == p["reading_id"])["fork_id"]
                                                else "primary") for p in d["placements"] if p["placed"] != "rejected"}
             self.record["placements"] = d["placements"]
@@ -1431,16 +1540,21 @@ class Passage:
         if findings:
             reqs = []
             for f in findings:
+                reqs += self.replacement_requests(f.get("edit"))
                 for d in ((f.get("edit") or {}).get("new") or {}).get("decisions") or []:
                     if d["how"] == "translate":
                         reqs.append({"kind": "dictionary", "ref": K.ref_str(K.ref_key(d["ref"])), "word": d["english"],
                                      "pos": d["pos"], "form": None})
                     reqs += [{"kind": "dictionary", "ref": K.ref_str(K.ref_key(d["ref"])), "word": c["word"],
                               "pos": None, "form": None} for c in d["candidates_checked"]]
-            block = consult(self.provider, self.lk, reqs, DICT_BUDGET * len(self.loci))
-            sha = K.sha256({"findings": findings, "answers": block})
-            rev, self.writer = self.call("M5V", "M5V", prompt_m5v(self.pid, findings, block, sha), sha,
-                                         {"finding_ids": [f["id"] for f in findings]}, self.writer)
+            block = consult(self.provider, self.lk, reqs, V_DICT_BUDGET)
+            shown = [self.finding_view(f) for f in findings]
+            sha = K.sha256({"findings": shown, "answers": block})
+            touched = {r["ref"] for r in reqs} | {K.ref_str(K.ref_key(f["ref"])) for f in findings if f.get("ref")}
+            rev, _ = self.call("M5V", "M5V", prompt_m5v(self.pid, shown, block, sha,
+                                                        self.writer_context(full_loci=(), focus_refs=touched),
+                                                        self.rule_text), sha,
+                               {"finding_ids": [f["id"] for f in findings]}, None)
             self.apply_review(findings, rev["decisions"])
         self.finish()
 
@@ -1470,6 +1584,98 @@ class Passage:
                         out[sid] = {k: i.get(k) for k in ("text", "head", "pos")}
         return out
 
+    def writer_context(self, full_loci=None, focus_refs=None) -> dict:
+        """The compact, complete context of a fresh writer turn (C, D, V): the verses with one grammar line per word,
+        M1's construal / forks / active senses (first sentence), the owner rows and precedents that apply, and the
+        current lines with every decision and the texts of the senses they cite. Caps: GL_CAP, CONSTRUAL_CAP,
+        SENSE_CAP, CITED_CAP, WHY_CAP characters (declared; the full texts are in the record). Decisions are given in
+        full for the verses in `full_loci` (all by default) and the refs in `focus_refs`; every other decision as one
+        line 'ref: english -> span (how, sense)'."""
+        full_loci = set(self.loci if full_loci is None else full_loci)
+        focus_refs = set(focus_refs or ())
+
+        def dec(loc, d):
+            if loc in full_loci or K.ref_str(K.ref_key(d["ref"])) in focus_refs:
+                return compact_decision(d)
+            return (f"{K.ref_str(K.ref_key(d['ref']))}: {d['english']} -> {d['span']!r} ({d['how']}"
+                    + (f", {d['sense_cited']}" if d.get("sense_cited") else "") + ")")
+        ctx = self.ctx()
+        cited = {}
+        for st in self.states.values():
+            for d in st["decisions"]:
+                for sid in [d.get("sense_cited")] + [c for x in d["candidates_checked"] for c in x["cites"]]:
+                    if sid and sid not in cited:
+                        cited[sid] = _cap((ctx.sense_info(sid) or {}).get("text"), CITED_CAP)
+        m1 = self.m1 or {"verses": [], "forks": [], "words": [], "open": []}
+        return {"verses": [{"locus": v["locus"], "text": v["text"],
+                            "words": [f"{w['ref']['i']} {w['pada']}{' (closed class)' if w['closed'] else ''}: "
+                                      f"{_cap(w['grammar_line'], GL_CAP)}" for w in v["words"]]}
+                           for v in self.prepared["verses"]],
+                "understanding": {
+                    "construal": {v["locus"]: _cap(v["construal"], CONSTRUAL_CAP) for v in m1["verses"]},
+                    "forks": {f["fork_id"]: f["chosen_option_ids"] for f in m1["forks"]},
+                    "senses": {K.ref_str(K.ref_key(w["ref"])): [f"{s['sense_id']}: {_first_sentence(s['text'], SENSE_CAP)}"
+                                                                for s in w["active_senses"]]
+                               + (["rich"] if w.get("rich") else []) for w in m1["words"]},
+                    "open": [f"{K.ref_str(K.ref_key(o['ref']))}: {_cap(o['question'], OPEN_CAP)}" for o in m1.get("open") or []]},
+                "owner_rows": getattr(self, "owner_view", []), "decided": getattr(self, "decided", {}),
+                "lines": [{"locus": loc, "primary": st["primary"], "second": st["second"],
+                           "decisions": [dec(loc, d) for d in st["decisions"]]} for loc, st in self.states.items()],
+                "cited_senses": cited}
+
+    def sanskrit_side(self, r: dict) -> dict:
+        """A missing_valid reading as the writer receives it: the word, the reading of the Sanskrit and the texts of
+        its non-witness evidence. Never M4's validity_basis or witness ids (they carry the commentaries' wording)."""
+        word = C.Ctx(self.prepared).word_of(r["ref"]) or {}
+        options = {o["option_id"]: o.get("reading") for v in self.prepared["verses"] for f in v["forks"]
+                   for o in f["options"]}
+        texts = evidence_texts(self.prepared["layers"])
+        ev = [{"id": e, "text": options.get(e) or texts.get(e)} for e in r["evidence_ids"] if e in options or e in texts]
+        return {"id": r["id"], "ref": r["ref"], "word": word.get("pada") or word.get("stem"), "fork_id": r["fork_id"],
+                "option_ids": r["option_ids"], "reading": r["reading"], "evidence": ev}
+
+    def finding_view(self, f: dict) -> dict:
+        """A finding as the writer reads it in M5V: the edit as the slots it changes (from -> to), the decisions it
+        gives, a deleted second line, and its reasons — not two copies of the bundle."""
+        out = {k: f[k] for k in ("id", "severity", "rule_id", "says", "evidence_ids")}
+        out["ref"] = K.ref_str(K.ref_key(f["ref"])) if f.get("ref") else None
+        e = f.get("edit")
+        if e is None or e["locus"] not in self.states:
+            out["edit"] = e
+            return out
+        ctx, st = self.ctx(), self.states[e["locus"]]
+        view = {"locus": e["locus"], "reason_ids": e["reason_ids"]}
+        for which in ("primary", "second"):
+            if which in e["new"]:
+                if e["new"][which] is None:
+                    view[which] = "deleted"
+                    continue
+                before = C._slots(e["locus"], st.get(which), ctx)[0]
+                after = C._slots(e["locus"], e["new"][which], ctx)[0]
+                view[which] = {"line": e["new"][which]["line"],
+                               "slots_changed": {i: f"{before.get(i)!r} -> {t!r}" for i, t in after.items()
+                                                 if K.norm_ws(before.get(i) or "") != K.norm_ws(t)}}
+        if e["new"].get("decisions"):
+            view["decisions"] = [compact_decision(d) for d in e["new"]["decisions"]]
+        out["edit"] = view
+        return out
+
+    def replacement_requests(self, edit: dict | None) -> list[dict]:
+        """Dictionary requests for the content words an edit's new line adds to a word's slot (looked up before the
+        writer decides, so a citation can be given)."""
+        if not edit or "primary" not in edit.get("new", {}) or edit["locus"] not in self.states:
+            return []
+        ctx = self.ctx()
+        before = C.aligned(edit["locus"], self.states[edit["locus"]], ctx)["primary"]
+        after = C._slots(edit["locus"], edit["new"]["primary"], ctx)[0]
+        out = []
+        for i, text in after.items():
+            old = set(C._tokens(before.get(i, "")))
+            for t in C._tokens(text):
+                if t not in old and t not in C.STOP:
+                    out.append({"kind": "dictionary", "ref": f"{edit['locus']}#{i}", "word": t, "pos": None, "form": None})
+        return out
+
     def lines_view(self, with_sha=False) -> list:
         return [{"locus": loc, **K.bundle(st), **({"base_sha256": K.bundle_sha(st)} if with_sha else {})}
                 for loc, st in self.states.items()]
@@ -1477,8 +1683,9 @@ class Passage:
     def take(self, payload):
         """A writer turn's complete verses become the state; vocabulary it used without asking is looked up now,
         and those records are shown with the next correction turn."""
-        self.states = {v["locus"]: {"primary": v["primary"], "second": v["second"], "decisions": v["decisions"]}
-                       for v in payload["verses"]}
+        self.states = {**self.states, **{v["locus"]: {"primary": v["primary"], "second": v["second"],
+                                                     "decisions": v["decisions"]} for v in payload["verses"]}}
+        self.states = {loc: self.states[loc] for loc in self.loci if loc in self.states}
         self.unasked = self.lookup_new_vocabulary()
 
     def lookup_new_vocabulary(self) -> str:
@@ -1508,17 +1715,22 @@ class Passage:
                 raise Blocked(f"hard errors remain after {MAX_FIX} correction round(s): {[e['msg'] for e in self.hard][:5]}")
             facts = C.writer_facts(self.states, ctx)
             block = self.unasked
-            form = compact_form(self.line_form())
+            bad = {e["locus"] for e in self.hard}
+            form = {loc: f for loc, f in compact_form(self.line_form()).items() if loc in bad}
             sha = K.sha256({"errors": self.hard, "facts": facts, "answers": block, "form": form})
-            cctx = self.verse_ctx(answer_ids=[e["id"] for e in self.hard] + [f["id"] for f in facts])
-            c, self.writer = self.call(f"M2C{after}{n}", "M2C", prompt_m2c(self.pid, self.hard, facts, block, sha, form),
-                                       sha, cctx, self.writer)
+            cctx = self.verse_ctx(answer_ids=[e["id"] for e in self.hard] + [f["id"] for f in facts],
+                                  required_loci=sorted({e["locus"] for e in self.hard}, key=locus_key))
+            c, _ = self.call(f"M2C{after}{n}", "M2C", prompt_m2c(self.pid, self.hard, facts, block, sha, form,
+                                                                  self.writer_context(full_loci=bad), self.rule_text),
+                             sha, cctx, None)
             self.record.setdefault("corrections", []).append({"after": after, "round": n, "errors": len(self.hard),
                                                               "answers": c["answers"]})
             self.take(c)
 
     def apply_review(self, findings, decisions):
         by = {f["id"]: f for f in findings}
+        cites = {d["finding_id"]: {K.ref_str(K.ref_key(c["ref"])): {"english": c["english"], "sense_cited": c["sense_cited"]}
+                                   for c in d.get("cites") or []} for d in decisions}
         edits, open_, declined = [], [], []
         for d in decisions:
             f = by[d["finding_id"]]
@@ -1528,7 +1740,7 @@ class Passage:
                 if f["severity"] in ("S1", "S2"):
                     open_.append({"finding_id": f["id"], "why": "accepted, but the finding carries no edit"})
             else:
-                edits.append({"edit": f["edit"], "finding_id": f["id"]})
+                edits.append({"edit": f["edit"], "finding_id": f["id"], "cites": cites.get(f["id"])})
         new, results = C.apply_edits(self.states, edits, self.ctx())
         self.states = new
         self.lookup_new_vocabulary()
@@ -1536,6 +1748,7 @@ class Passage:
             if not r["applied"] and by[r["finding_id"]]["severity"] in ("S1", "S2"):
                 open_.append({"finding_id": r["finding_id"], "why": "edit rejected by code", "errors": r["errors"]})
         self.record["edits"] = results
+        self.record["needs_cite"] = [n for r in results if r["applied"] for n in r["resynced"] if n.get("needs_cite")]
         self.record["declined_findings"] = declined
         self.record["open_findings"] = open_
 

@@ -339,6 +339,50 @@ class Edits(unittest.TestCase):
         _, res = C.apply_edits(st, [self.edit(st, {"second": None})], ctx())
         self.assertTrue(any("removes '7.1#4:1'" in m for m in res[0]["errors"]), res)
 
+    # ---- after the first real run: reviewers edit only the line; decisions follow the new slots
+    def line_only(self, st, i, text):
+        p = copy.deepcopy(st["7.1"]["primary"])
+        cur = next(d for d in st["7.1"]["decisions"] if d["ref"]["i"] == i)
+        p["slotted"] = p["slotted"].replace("{%d:%s}" % (i, cur["span"]), "{%d:%s}" % (i, text))
+        p["line"] = K.SLOT.sub(lambda m: m.group(2), p["slotted"])
+        return {"primary": p}
+
+    def test_line_only_edit_keeping_the_headword_applies(self):
+        """The 7.2 case: 'leaving nothing' -> 'leaving nothing out' (here 'hear' -> 'hear now')."""
+        st = state()
+        out, res = C.apply_edits(st, [self.edit(st, self.line_only(st, 5, "hear now"))], ctx())
+        self.assertEqual(res[0]["errors"], [])
+        self.assertTrue(res[0]["applied"])
+        d5 = next(d for d in out["7.1"]["decisions"] if d["ref"]["i"] == 5)
+        self.assertEqual((d5["span"], d5["english"], d5["sense_cited"]), ("hear now", "hear", "wiktionary:hear/verb#1"))
+        self.assertEqual(res[0]["resynced"], [{"ref": "7.1#5", "span_from": "hear", "span_to": "hear now", "english": "kept"}])
+        self.assertEqual(C.hard_errors(out, ctx()), [])
+
+    def test_line_only_edit_changing_the_word_marks_needs_cite(self):
+        st = state()
+        new = self.line_only(st, 2, "child of Pṛthā")
+        _, res = C.apply_edits(st, [self.edit(st, new)], ctx())             # removes son#1 without naming it
+        self.assertTrue(any("removes 'wiktionary:son/noun#1'" in m for m in res[0]["errors"]), res)
+        out, res = C.apply_edits(st, [self.edit(st, new, reason=("f1", "wiktionary:son/noun#1"))], ctx())
+        self.assertTrue(res[0]["applied"], res)
+        d2 = next(d for d in out["7.1"]["decisions"] if d["ref"]["i"] == 2)
+        self.assertEqual((d2["span"], d2["english"], d2["sense_cited"]), ("child of Pṛthā", "child", None))
+        self.assertTrue(res[0]["resynced"][0]["needs_cite"])
+
+    def test_a_weighed_word_needs_the_writers_cite(self):
+        st = state()
+        new = self.line_only(st, 2, "child of Pṛthā")
+        weighed = ctx(writer_words={"7.1#2": {"candidates": ["son"], "register": "plain"}})
+        x = self.edit(st, new, reason=("f1", "wiktionary:son/noun#1"))
+        out, res = C.apply_edits(st, [x], weighed)
+        self.assertFalse(res[0]["applied"])
+        self.assertTrue(any("cites no dictionary sense" in m for m in res[0]["errors"]), res)
+        x["cites"] = {"7.1#2": {"english": "child", "sense_cited": "wiktionary:child/noun#1"}}
+        out, res = C.apply_edits(st, [x], weighed)
+        self.assertTrue(res[0]["applied"], res)
+        d2 = next(d for d in out["7.1"]["decisions"] if d["ref"]["i"] == 2)
+        self.assertEqual((d2["english"], d2["sense_cited"]), ("child", "wiktionary:child/noun#1"))
+
     def test_atomic_transaction_and_conflicts(self):
         st = state()
         good = self.edit(st, self.replace_word(st, 2, "child of Pṛthā", "child", "wiktionary:child/noun#1"),
