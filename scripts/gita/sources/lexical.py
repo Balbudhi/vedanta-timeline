@@ -1,8 +1,37 @@
-"""Lexical and morpheme records for the Gītā translation (spec §2.2, build B3).
+"""Lexical and morpheme records for the Gītā translation (DESIGN §2.2-2.3; spec §2.2, build B3).
 
-Two query functions, one module:
+What the session reads (2026-11-11, clean material only):
 
-``root_record(dp_number, upasargas=())`` -- the morpheme record of ONE Dhātupāṭha root.
+``root_record(dp, upasargas=())`` -- the COMPACT morpheme record of one root: the Dhātupāṭha entry and artha,
+    each Dhātuvṛtti's tagged artha clause (never its paradigms), the Upasargārthacandrikā's glosses of the
+    prefixed verb (Gītā examples left out), the homonyms as one line `not_this_root`, `status`, and counts of
+    what was left out. The full evidence is ``root_record_full`` (documented below as the old root_record).
+``affix_record(affix, kind=None, sutra=None)`` -- the meaning sūtras of an affix or case ending
+    (affix_meanings.json via grammar_sutras) with the sūtra text and the Kāśikā's defining sentence and
+    udāharaṇas as text; `status` 'ok' | 'empty'.
+``lexical_record(lemma, members=None, base=None, compact=True)`` -- compact=True gives ``compact_record``:
+    each distinct sense once with every work that gives it, the gender, the kośa synonym line once per
+    synonym group, the nirvacana whole, naming passages only for names (NAMES), member records only when
+    the compound has no sense of its own, `status` 'ok' | 'empty' and the number of items left out
+    (by kind: ``compact_omitted(lemma)``). compact=False gives the full evidence record described below.
+``lexicon_gender(stem) -> frozenset`` of 'puṃ' | 'strī' | 'napuṃ' -- the gender the Sanskrit lexicons give:
+    the liṅga labels of the stem's headword entries in the Amarakośa, Halāyudha and Vaijayantī and the head
+    gender of its own Śabdakalpadruma and Vācaspatya entries (an adjective, triṣu / tri0, has all three); empty
+    when no lexicon gives one -- then the caller must not assume a gender. For the grammar layer, in place of
+    Monier-Williams. ``lexicon_gender_evidence(stem)`` gives the same with every source, `avyaya` and `status`.
+``is_withheld(text)`` -- 'commentary' | 'gita' | None: text that may not enter any record before the witnesses
+    (a Gītā commentary or commentator named, Gītā text or a citation of the Gītā). Every lexical record is
+    passed through it in all its fields (derivations, senses, reverse senses, naming passages and their
+    verses); each drop is counted in `excluded`.
+Kośa matching is headword-exact: an entry counts when the JSON's own analysis names the lemma as a word of
+the verse; an unanalysed verse counts only for a whole-word nominative of four letters or more, never for a
+sarvādi stem. SKD/VCP entries count only when the entry's own stem is the lemma (VCP head as written; SKD
+nominative head with its bracketed final: 'मनः, [स्]' = manas, 'मनः, पुं' = mana); each sense keeps its
+defining clause (quotations, examples and Gītā or commentary sentences removed, SENSE_CHARS at most).
+
+The evidence layer (full records):
+
+``root_record_full(dp_number, upasargas=())`` -- the full morpheme record of ONE Dhātupāṭha root.
     Input:  a Dhātupāṭha baseindex ``"GG.NNNN"`` (e.g. ``"07.0007"`` for yujir yoge) and, optionally,
             the upasargas the verse uses with it, in IAST, outermost first (``("vi",)``).
     Output: dict with
@@ -603,8 +632,9 @@ def _daiva_note(dp: str) -> dict | None:
             "text": iast(m.group(1).strip()), "locus": f"{rel(P_DP_JSON)}#{dp}/dhaturoopnandini_note"}
 
 
-def root_record(dp_number: str, upasargas=()) -> dict:
-    """See the module docstring."""
+def root_record_full(dp_number: str, upasargas=()) -> dict:
+    """The full morpheme record of one root (every joined entry whole, with loci and bookkeeping): the
+    evidence layer behind root_record, used by the evaluation and the store's audit copy."""
     r = _check_dp(dp_number)
     ups = _norm_upasargas(upasargas)
     dv = dhatuvrtti_index()
@@ -650,6 +680,136 @@ def root_record(dp_number: str, upasargas=()) -> dict:
                                 **({"daiva": _daiva_note(h)} if _daiva_note(h) else {})})
     rec["excluded"] = dict(rec["excluded"])
     return rec
+
+
+SCHEMA_ROOT_COMPACT = "gita-morpheme-root-v2"
+UC_MAX_GLOSSES = 4
+
+
+def _gita_ref(text: str) -> bool:
+    """A citation of the Bhagavad-Gītā (gītā 7|6, bhagavadgītāyām, gī0)."""
+    return bool(re.search(r"gītā|gīta\s*\d|gī0|bhagavadgīt", text))
+
+
+def root_record(dp_number: str, upasargas=()) -> dict:
+    """The compact morpheme record of ONE root, as a scholar reads it (DESIGN §2.2).
+
+    Input: a Dhātupāṭha number 'GG.NNNN' and the upasargas the verse uses with it (IAST, outermost first).
+    Output: {"schema", "status": "ok", "dp", "root", "upasargas", "dhatupatha" (the entry's text),
+      "artha", "gana", "pada", "locus" (the Dhātupāṭha line), and only when the sources have them:
+      "dhatuvrtti": [{"work", "clause"}] -- each Dhātuvṛtti's artha clause (the sentence its editors tag
+          as the artha analysis, arWa_viSleRaNa: 'samādhiś cittavṛttinirodhaḥ'), never its paradigms or rules;
+      "upasarga": {"upasargas", "filed_under", "glosses": [{"example", "gloss"}]} -- the
+          Upasargārthacandrikā's glosses of the prefixed verb (examples without a gloss, and Gītā examples,
+          left out; at most UC_MAX_GLOSSES);
+      "not_this_root": one line naming every other Dhātupāṭha entry of the same shape;
+      "omitted": what the full record has that this one leaves out, by count}.
+    Invariants: IAST NFC; no file path except `locus`; no entry_id, serial, join or schema bookkeeping
+    besides `schema`; no whole Dhātuvṛtti text. The full evidence is root_record_full.
+    Failure: ValueError for a malformed number, KeyError for a number not in the Dhātupāṭha."""
+    full = root_record_full(dp_number, upasargas)
+    d = full["dhatupatha"]
+    out = {"status": "ok", "dp": dp_number,
+           "root": iast(dhatupatha()[dp_number]["dhatu"]).rstrip("्"), "upasargas": full["upasargas"],
+           "dhatupatha": d["text"], "artha": d["artha"], "gana": d["gana"], "pada": d["pada"], "locus": d["locus"]}
+    clauses = []
+    for e in full["dhatuvrtti"]:
+        for c in e.get("artha_analysis") or []:
+            c = c.strip(" ,।|")
+            if c and (e["work"], c) not in clauses:
+                clauses.append((e["work"], c))
+    if clauses:
+        out["dhatuvrtti"] = [{"work": w, "clause": c} for w, c in clauses]
+    omitted = {"dhatuvrtti_entries_without_artha_clause": sum(1 for e in full["dhatuvrtti"] if not e.get("artha_analysis")),
+               "akhyatacandrika_groups": len(full["akhyatacandrika"]),
+               "homonym_discrimination_passages": sum(len(h["discrimination"]) for h in full["homonyms"])}
+    if full["upasargarthacandrika"]:
+        gl, dropped = [], 0
+        for u in full["upasargarthacandrika"]:
+            for x in u["examples"]:
+                g = x["explanation"].strip(" |")
+                if not g or _gita_ref(x["text"]):
+                    dropped += 1
+                    continue
+                if len(gl) < UC_MAX_GLOSSES:
+                    gl.append({"example": x["text"].strip(" |"), "gloss": g})
+                else:
+                    dropped += 1
+        out["upasarga"] = {"upasargas": "+".join(full["upasargas"]),
+                           "filed_under": sorted({u["dp_entry"] for u in full["upasargarthacandrika"]}),
+                           "glosses": gl}
+        omitted["upasarga_examples_without_gloss_or_gita_or_beyond_limit"] = dropped
+    elif upasargas:
+        out["upasarga_note"] = "the Upasargārthacandrikā has no entry for this root with these upasargas"
+    if full["homonyms"]:
+        out["not_this_root"] = "; ".join(f"{h['aupadesika']} {h['artha']} ({h['dp']}, {h['gana']})" for h in full["homonyms"])
+    out["omitted"] = {k: v for k, v in omitted.items() if v}
+    return out
+
+
+_KASHIKA_DEFINES = re.compile(r"(?:bhavati|bhavataḥ|bhavanti|vidhīyate|vidhīyante|ucyate|sañjñā|saṃjñā)\s*$")
+
+
+def _kashika_definition(text: str) -> tuple[str, list[str]]:
+    """(the Kāśikā's defining sentence of a sūtra -- with the anuvṛtti notes before it, 'karaṇādhikaraṇayor
+    ity eva' -- and up to three udāharaṇas after it). The defining sentence is the first daṇḍa-closed
+    sentence that ends in bhavati/bhavataḥ/bhavanti/vidhīyate (or contains 'pratyayo bhavati'); when none
+    does, the first sentence."""
+    segs = [x.strip() for x in re.split(r"\|+", text) if x.strip()]
+    if not segs:
+        return "", []
+    k = next((i for i, x in enumerate(segs) if "bhavati" in x or "bhavataḥ" in x or "bhavanti" in x
+              or _KASHIKA_DEFINES.search(x)), 0)
+    pre = [x for x in segs[:k] if re.search(r"ity\s*eva$|ityeva$|iti vartate$|anuvartate$", x)]
+    ex = [x for x in segs[k + 1:k + 8] if len(x.split()) <= 3 and not x.endswith("?")
+          and not re.search(r"iti|artha|pavād|grahaṇ|karaṇa|kāraḥ|dṛśyate|ucyate|vartate|—", x)][:3]
+    return " | ".join(pre + [segs[k]]), ex
+
+
+def affix_record(affix: str, kind: str | None = None, sutra: str | None = None) -> dict:
+    """The meaning of ONE affix (kṛt, taddhita, lakāra, prayoga, sanādi or case ending) as the grammar states
+    it: the verified meaning rows of scripts/gita/translate/affix_meanings.json (through grammar_sutras), each
+    with the sūtra's text and the Kāśikā's defining sentence and udāharaṇas -- text, not paths.
+
+    Input: the affix as the grammar layer names it ('ghañ', 'ap', 'kta', 'matup', 'dvitīyā', 'laṭ');
+    optionally its kind ('krt', 'taddhita', 'lakara', 'prayoga', 'sanadi', 'vibhakti') and one sūtra to keep.
+    Output: {"affix", "status": "ok" | "empty", "meanings": [{"kind", "sutra", "sutra_text", "artha",
+    "kashika", "examples"}]} ("empty" with `empty_reason` when no verified row names the affix).
+    Failure: ValueError for an empty affix name."""
+    if not isinstance(affix, str) or not affix.strip():
+        raise ValueError("affix must be a non-empty string")
+    affix = nfc(affix.strip())
+    GS = _grammar_sutras()
+    kinds = [kind] if kind else [k for k in ("krt", "taddhita", "lakara", "prayoga", "sanadi", "vibhakti")
+                                 if affix in (GS._affix_table().get(k) or {})]
+    rows = [r for k in kinds for r in GS.affix_meanings(k, affix)]
+    if sutra:
+        rows = [r for r in rows if r["sutra"] == sutra]
+    out = {"affix": affix, "status": "ok" if rows else "empty", "meanings": []}
+    for r in rows:
+        k = r.get("kashika") or {}
+        d, ex = _kashika_definition(k.get("text") or "")
+        m = {"kind": r["kind"], "sutra": r["sutra"], "sutra_text": r.get("text"), "artha": r.get("artha")}
+        if d:
+            m["kashika"] = d
+        if ex:
+            m["examples"] = ex
+        if not k:
+            m["kashika_missing"] = "the sūtra index has no Kāśikā span for this sūtra"
+        out["meanings"].append(m)
+    if not rows:
+        out["empty_reason"] = (f"no verified meaning row for {affix!r}" + (f" of kind {kind}" if kind else "")
+                               + " in affix_meanings.json or the grammar study's additions")
+    return out
+
+
+@functools.lru_cache(maxsize=1)
+def _grammar_sutras():
+    here = str(Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.append(here)
+    import grammar_sutras
+    return grammar_sutras
 
 
 # ------------------------------------------------------------------ kośas (headword-keyed JSON)
@@ -808,9 +968,35 @@ def _sorted_kosha_tokens() -> list[str]:
     return sorted(kosha_index()["tok"])
 
 
+@functools.lru_cache(maxsize=300_000)
+def _head_keys(lemma: str) -> frozenset[str]:
+    """Devanāgarī keys under which a kośa JSON files the stem as a HEADWORD: the stem as written (with and
+    without a final virāma, either nasal spelling) and, for a consonant stem only, its nominative singular
+    (मनस् / मनः, आत्मन् / आत्मा), which some entries use as the headword. An -a/-i/-u stem's nominative is not a
+    key: 'paraḥ', 'param' are other words' forms as often as this stem's."""
+    d = deva(lemma)
+    ks = {d, d.rstrip("्")}
+    if lemma[-1] not in "aāiīuūṛṝeo":
+        ks |= set(deva_forms(lemma))
+    ks |= {_anusvara_to_nasal(k) for k in ks} | {_NASAL_BEFORE_CONS.sub("ं", k) for k in ks}
+    return frozenset(nfc(k) for k in ks)
+
+
+MENTION_MIN = 4
+# sarvādi (1.1.27 with the gaṇapāṭha): the kośas' own metalanguage uses their forms ('param' = next, 'anyat')
+SARVADI = frozenset("sarva viśva ubha ubhaya anya anyatara itara katara katama eka dvi tva sva para pūrva apara "
+                    "avara dakṣiṇa uttara adhara nema sama sima".split())
+
+
 def kosha_senses(lemma: str) -> tuple[list[dict], list[dict], collections.Counter]:
+    """(senses, reverse senses, excluded) from the headword-keyed kośas, headword-exact: an entry counts only
+    when the JSON's own analysis of the verse names the lemma as one of its words (`word`), never because a
+    form of the lemma occurs in the verse text (nṛ's 'nā' is the Amarakośa's gender label in 134 verses).
+    Each sense item: {"work", "ref" (Amara k.v.half-verses, else the JSON number), "section", "headword",
+    "gender" (the kośa's liṅga label), "concept" (the group's artha / the nānārtha senses), "text" (the
+    verse: the synonym line itself), "locus"}."""
     ki = kosha_index()
-    keys = _lemma_keys(lemma)
+    keys = _head_keys(lemma)
     senses, reverse, excl = [], [], collections.Counter()
     for work in KOSHA:
         hits = collections.OrderedDict()
@@ -819,11 +1005,12 @@ def kosha_senses(lemma: str) -> tuple[list[dict], list[dict], collections.Counte
                 hits.setdefault(i, []).append(w)
         for i, ws in sorted(hits.items()):
             num = ki["data"][work][i]["num"]
-            item = {"work": KOSHA[work][2], "section": _section(work, num),
-                    "headword": iast(ws[0]["word"]), "gender": sorted({_linga(w["linga"]) for w in ws}),
-                    "concept": [iast(w["artha"]) for w in ws if w.get("artha")],
-                    "synonyms": [iast(s) for s in ws[0].get("synonyms", [])]}
-            item.update(_kosha_locus(work, i))
+            loc = _kosha_locus(work, i)
+            item = {"work": KOSHA[work][2], "ref": loc.get("gretil") or f"{KOSHA[work][2].split(',')[0].split(' ')[0]} {num}",
+                    "num": num, "section": _section(work, num), "headword": iast(ws[0]["word"]),
+                    "gender": sorted({_linga(w["linga"]) for w in ws}),
+                    "concept": sorted({iast(w["artha"]) for w in ws if w.get("artha")}),
+                    "text": loc["text"], "locus": loc["locus"]}
             senses.append(item)
         rev = collections.OrderedDict()
         for k in keys:
@@ -832,22 +1019,33 @@ def kosha_senses(lemma: str) -> tuple[list[dict], list[dict], collections.Counte
                     continue
                 rev.setdefault((i, w["word"]), w)
         for (i, word), w in rev.items():
-            item = {"work": KOSHA[work][2], "headword": iast(word), "gender": _linga(w["linga"]),
-                    "sense": iast(w["artha"])}
-            item.update(_kosha_locus(work, i))
-            reverse.append(item)
+            loc = _kosha_locus(work, i)
+            reverse.append({"work": KOSHA[work][2], "num": ki["data"][work][i]["num"], "headword": iast(word),
+                            "gender": _linga(w["linga"]), "sense": iast(w["artha"]), "text": loc["text"],
+                            "locus": loc["locus"]})
         shown = set(hits) | {i for i, _ in rev}
+        # a verse the JSON leaves unanalysed may still name the word: kept only for a whole-word nominative of
+        # at least MENTION_MIN letters ('pumbhāve tatkriyāyāṃ ca pauruṣaṃ', Amara 3.3); a shorter form is
+        # another word as often as this one (nṛ's 'nā' is the Amarakośa's gender label in 134 verses)
         nom = set(deva_forms(lemma)) - {deva(lemma)} if lemma[-1] not in "āīū" else set(deva_forms(lemma))
-        mentioned = sorted({i for f in nom for w2, i in ki["tok"].get(f, []) if w2 == work and i not in shown})
-        for i in mentioned:
+        ment = {}
+        for f in (nom if lemma not in SARVADI else ()):
+            for w2, i in ki["tok"].get(f, []):
+                if w2 == work and i not in shown:
+                    ment.setdefault(i, set()).add(f)
+        for i, fs in sorted(ment.items()):
+            if max(_phonemes(iast(f)) for f in fs) < MENTION_MIN:
+                excl["kosha_short_form_mentions_dropped"] += 1
+                continue
+            if any(len(ki["data"][work][i]["words"]) and nfc(w["word"]) in fs for w in ki["data"][work][i]["words"]):
+                continue
             num = ki["data"][work][i]["num"]
-            item = {"work": KOSHA[work][2], "section": _section(work, num), "headword": lemma,
-                    "match": "verse mention in the nominative; the JSON has no analysis of the word in this verse"}
-            item.update(_kosha_locus(work, i))
-            senses.append(item)
-        excl["kosha_verse_mentions_not_nominative"] += sum(
-            1 for f in deva_forms(lemma) - nom for w2, i in ki["tok"].get(f, [])
-            if w2 == work and i not in shown and i not in mentioned)
+            loc = _kosha_locus(work, i)
+            senses.append({"work": KOSHA[work][2], "ref": loc.get("gretil") or f"{KOSHA[work][2].split(',')[0].split(' ')[0]} {num}",
+                           "num": num, "section": _section(work, num), "headword": lemma,
+                           "match": "whole-word nominative in a verse the JSON leaves unanalysed",
+                           "text": loc["text"], "locus": loc["locus"]})
+            excl["kosha_unanalysed_nominative_mentions_kept"] += 1
     stem = deva(lemma)
     toks = _sorted_kosha_tokens()
     lo = bisect.bisect_left(toks, stem)
@@ -869,7 +1067,7 @@ def _degeminate(s: str) -> str:
     return re.sub(r"र्([क-ह])्\1", r"र्\1", s)
 
 
-_VCP_GENDER = re.compile(r"^(\S+)\s+((?:पु०|स्त्री०|न०|त्रि०|अव्य०|क्ली०)(?:\s*(?:पु०|स्त्री०|न०|त्रि०|क्ली०))*)")
+_VCP_GENDER = re.compile(r"^(\S+)\s+((?:पु०|स्त्री०|स्त्री(?=\s)|न०|त्रि०|अव्य०|क्ली०)(?:\s*(?:पु०|स्त्री०|न०|त्रि०|क्ली०))*)")
 _VCP_ROOT = re.compile(r"^\S+\s+[^०।]{1,60}?\s+(भ्वा|अदा|जुहो|ह्वा|दि|स्वा|तु|रु|तना|क्र्या|चु)०")
 # a VCP sense number: one or two Devanāgarī digits after a space, daṇḍa or comma, followed by a space or a
 # letter (१ऋद्धि…), never by another digit (१०६ is a chapter number)
@@ -1358,12 +1556,134 @@ def name_passages(name: str, context: int = 1, merge_gap: int = 8, limit: int | 
     return out
 
 
+# ------------------------------------------------------------------ what never enters a record before the witnesses
+# The session's order (rulebook W1; DESIGN §1) keeps the Gītā's commentaries out of everything before M4, and the
+# Gītā's own verses out of the evidence about its words. The dictionaries quote both (the SKD under prakṛti quotes
+# Gītā 7.4-5 and Śrīdhara's ṭīkā on them). These detectors find them; the records drop what they find.
+COMMENTARY_RX = re.compile(
+    r"ṭīk[āa](?!sarvasv)|(?<!mahā)bhāṣy|śrīdharasvām|śrīdharī|madhusūdanasarasvat|ānandagir|rāmānujācāry|śaṅkarācāry|"
+    r"śāṅkarabhāṣ|abhinavagupt|vallabhācāry|madhvācāry|ānandatīrth|veṅkaṭanāth|vedāntadeśik|jayatīrth|"
+    r"keśavakāśmīr|dhanapatisūr|"
+    r"\bity?\s*(?:śrīdhar|madhusūdan|nīlakaṇṭh|śaṅkar|rāmānuj|ānandagir|abhinav|vallabh|madhv)",
+    re.I)
+GITA_SHINGLE = 20
+
+
+@functools.lru_cache(maxsize=1)
+def _gita_shingles() -> frozenset[str]:
+    """Every run of GITA_SHINGLE letters of a Gītā half-verse (BORI MBh 6.23-6.40), folded."""
+    out = set()
+    for line in _lines(P_MBH):
+        m = _MBH_LINE.match(line)
+        if not m or not m.group(4) or not (m.group(1) == "6" and 23 <= int(m.group(2)) <= 40):
+            continue
+        L = _letters_iast(m.group(5))
+        out |= {L[i:i + GITA_SHINGLE] for i in range(len(L) - GITA_SHINGLE + 1)}
+    return frozenset(out)
+
+
+def _letters_iast(t: str) -> str:
+    return re.sub(r"[^a-zāīūṛṝḷṃḥṅñṭḍṇśṣ]", "", _fold(t).replace("ḥ", "").replace("ṃ", "m"))
+
+
+def has_gita_text(text: str) -> bool:
+    """The text holds a run of GITA_SHINGLE letters of some Gītā half-verse (a quotation of the Gītā)."""
+    L = _letters_iast(text)
+    sh = _gita_shingles()
+    return any(L[i:i + GITA_SHINGLE] in sh for i in range(len(L) - GITA_SHINGLE + 1))
+
+
+def is_withheld(text: str) -> str | None:
+    """Why a passage may not enter a record before the witnesses: 'commentary' (a Gītā commentary or a
+    commentator named: Śrīdhara, a ṭīkā, a bhāṣya ...), 'gita' (Gītā text or a citation of the Gītā), or None."""
+    if COMMENTARY_RX.search(text):
+        return "commentary"
+    if _gita_ref(text) or has_gita_text(text):
+        return "gita"
+    return None
+
+
+SENSE_CHARS = 400
+NAMING_CHARS = 900
+
+
+def clean_dict_text(t: str) -> tuple[str, collections.Counter]:
+    """The defining words of an SKD/VCP passage (IAST): quotations “…” removed (an unclosed one to the end),
+    parentheses removed unless they hold an etymology ('pra + kṛ + ktin'), 'yathā' introducers and bare
+    number references ('| 2 | 8 | 18') removed; then every '|'-sentence that names a commentary or cites or
+    quotes the Gītā is dropped. Returns (text, counts of what was removed)."""
+    c = collections.Counter()
+    n0 = len(t)
+    t = re.sub(r"“[^”]*(?:”|$)", " ", t)
+    t = re.sub(r"\(([^()]*)\)", lambda m: m.group(0) if "+" in m.group(1) else " ", t)
+    t = re.sub(r"\((?:[^()]*)$", " ", t)
+    t = re.sub(r"\b(?:tad)?yathā\s*,?\s*-*\s*", " ", t)
+    t = re.sub(r"(?:[|।]\s*[0-9०-९]+\s*)+(?=[|।]|$)", " ", t)
+    t = re.sub(r"(?<=[|।])\s*[0-9०-९]+\s*$", "", t)
+    c["quotation_chars_removed"] += max(0, n0 - len(t))
+    kept = []
+    for sent in re.split(r"\s*[|।]+\s*", t):
+        sent = re.sub(r"\s+", " ", sent).strip(" ,;-–")
+        if not sent or re.fullmatch(r"[0-9०-९ .,]+", sent):
+            continue
+        why = is_withheld(sent)
+        if why:
+            c[f"sentences_dropped_{why}"] += 1
+            continue
+        kept.append(sent)
+    return " | ".join(kept), c
+
+
+def _norm_stem(d: str) -> str:
+    return _NASAL_BEFORE_CONS.sub("ं", _degeminate(nfc(d)))
+
+
+_SKD_HEAD = re.compile(r"^([^,]+),\s*(?:\[([^\]]*)\]\s*)?")
+
+
+def _entry_stem(name: str, t: str) -> str:
+    """The stem an SKD or VCP entry is about, in Devanāgarī (normalised): VCP heads are stems as written
+    (मनस्, अप्, नृ); SKD heads are nominatives, with the stem's final in brackets for a consonant or ṛ stem
+    ('मनः, [स्]' = मनस्, 'आत्मा, [न्]' = आत्मन्, 'शशी, [न्]' = शशिन्, 'ना, [ऋ]' = नृ, 'भगवान्, [त्]' =
+    भगवत्); an SKD head without a bracket is a vowel stem ('योगः' = योग; 'मनः, पुं' is mana, not manas;
+    'ना, व्य' is the particle nā, not nṛ)."""
+    if name == "vcp":
+        return _norm_stem(_head_key(re.split(r"\s", t, maxsplit=1)[0]))
+    m = _SKD_HEAD.match(t)
+    head = re.sub(r"\([^)]*\)", "", m.group(1) if m else t.split()[0]).replace(" ", "")
+    b = (m.group(2) or "").strip() if m else ""
+    if not b:
+        return _norm_stem(head.rstrip("ःं"))
+    if b == "स्" and head.endswith("ः"):
+        st = head[:-1] + "स्"
+    elif b == "न्" and head.endswith("ा"):
+        st = head[:-1] + "न्"
+    elif b == "न्" and head.endswith("ी"):
+        st = head[:-1] + "िन्"
+    elif b == "न्":
+        st = head.rstrip("ःं") + "न्"
+    elif b in ("ऋ", "ॠ") and head.endswith("ा"):
+        st = head[:-1] + ("ृ" if b == "ऋ" else "ॄ")
+    elif b in ("त्", "द्") and head.endswith("ान्"):
+        st = head[:-3] + b
+    elif b in ("त्", "द्") and head.endswith("न्"):
+        st = head[:-2] + b
+    elif b.endswith("्") and head.endswith("्"):
+        st = head[:-2] + b
+    else:
+        st = head.rstrip("ःं")
+    return _norm_stem(st)
+
+
 def dictionary_senses(lemma: str) -> tuple[list[dict], list[dict], collections.Counter]:
-    """SKD and VCP records whose own head is the lemma, each whole: its senses in source order with their
-    full text, the text before sense 1 (`preamble`), and its naming passages. Returns (records,
-    etymologies, excluded)."""
+    """SKD and VCP records whose own head is the lemma, cleaned to what defines the word: each sense's
+    defining clause (clean_dict_text, at most SENSE_CHARS characters, the cut recorded) in source order;
+    the etymology and preamble cleaned the same way; SKD's encyclopedic notes (after '॥ * ॥') left out;
+    the naming passages that name no commentary and quote no Gītā. Returns (records, etymologies,
+    excluded); every removal is counted in excluded."""
     keys = _lemma_keys(lemma)
-    keyset = {_degeminate(k) for k in keys} | {k.rstrip("ःं") for k in keys}
+    d0 = deva(lemma)
+    stemset = {_norm_stem(x) for x in (d0, _anusvara_to_nasal(d0), _NASAL_BEFORE_CONS.sub("ं", d0))}
     recs, etyms, excl = [], [], collections.Counter()
     for name in ("skd", "vcp"):
         d = _dict(name)
@@ -1380,29 +1700,114 @@ def dictionary_senses(lemma: str) -> tuple[list[dict], list[dict], collections.C
             if name == "skd" and "कविकल्पद्रुमः" in t[:250]:
                 excl["skd_root_entries_left_to_root_record"] += 1
                 continue
-            head0 = (t.split(",", 1)[0] if name == "skd" else re.split(r"\s", t, maxsplit=1)[0])
-            if _head_key(head0) not in keyset:
-                excl[f"{name}_key_head_mismatch"] += 1
+            if _entry_stem(name, t) not in stemset:
+                excl[f"{name}_head_is_another_stem"] += 1
                 continue
             locus = f"{rel(P_SKD if name == 'skd' else P_VCP)}#{i} ({where})"
             p = _skd_parse(t, locus) if name == "skd" else _vcp_parse(t, locus)
             rec = {"work": "Śabdakalpadruma" if name == "skd" else "Vācaspatya", "head": iast(_head_key(p["head"])),
-                   "gender": iast(p["gender"]), "locus": locus, "full_chars": len(t)}
+                   "gender": iast(p["gender"]), "locus": locus}
+            etym_clean = ""
             if p["etym"]:
-                rec["etymology"] = iast(p["etym"])
+                etym_clean, c = clean_dict_text(iast(p["etym"]))
+                excl.update({f"{name}_etymology_{k}": v for k, v in c.items()})
+                if etym_clean:
+                    rec["etymology"] = etym_clean
             if p.get("preamble"):
-                rec["preamble"] = iast(p["preamble"])
-            rec["senses"] = p["senses"]
+                pre, c = clean_dict_text(iast(p["preamble"]))
+                excl.update({f"{name}_preamble_{k}": v for k, v in c.items()})
+                if pre and pre != etym_clean:
+                    rec["preamble"] = pre[:SENSE_CHARS]
+            senses = []
+            for x in p["senses"]:
+                if x.get("kind") == "note":
+                    excl[f"{name}_encyclopedic_notes_left_out"] += 1
+                    continue
+                txt, c = clean_dict_text(x["text"])
+                excl.update({f"{name}_sense_{k}": v for k, v in c.items()})
+                if not txt:
+                    excl[f"{name}_senses_with_no_defining_words_left"] += 1
+                    continue
+                sv = {"n": x["n"], "text": txt[:SENSE_CHARS]}
+                if len(txt) > SENSE_CHARS:
+                    sv["cut_chars"] = len(txt) - SENSE_CHARS
+                if x.get("kind"):
+                    sv["kind"] = x["kind"]
+                senses.append(sv)
+            rec["senses"] = senses
             if name == "vcp" and not p["numbered"]:
                 rec["unnumbered"] = True
-            rec["naming"] = _naming_in_entry(iast(t), lemma)
+            naming = []
+            for nm in _naming_in_entry(iast(t), lemma):
+                why = is_withheld(nm["text"])
+                if why:
+                    excl[f"{name}_naming_passages_dropped_{why}"] += 1
+                else:
+                    if len(nm["text"]) > NAMING_CHARS:
+                        nm = {**nm, "text": nm["text"][:NAMING_CHARS] + " …", "cut_chars": len(nm["text"]) - NAMING_CHARS}
+                    naming.append(nm)
+            rec["naming"] = naming
+            rec["full_chars"] = len(t)
             recs.append(rec)
-            if name == "skd" and p["etym"]:
-                etyms.append({"source": "Śabdakalpadruma", **_quote(p["etym"], 400), "locus": locus,
-                              "_deva": p["etym"]})
-            if name == "vcp" and p["etym"] and len(p["etym"]) < 200:
-                etyms.append({"source": "Vācaspatya", **_quote(p["etym"]), "locus": locus, "_deva": p["etym"]})
+            if etym_clean and (name == "skd" or len(p["etym"]) < 200):
+                etyms.append({"source": "Śabdakalpadruma" if name == "skd" else "Vācaspatya",
+                              "text": etym_clean[:SENSE_CHARS], "locus": locus, "_deva": p["etym"]})
     return recs, etyms, excl
+
+
+# ------------------------------------------------------------------ gender from the Sanskrit lexicons
+_GENDER_WORDS = {"puṃ": {"puṃ"}, "pu": {"puṃ"}, "pum": {"puṃ"}, "strī": {"strī"}, "stri": {"strī"}, "strī0": {"strī"},
+                 "napuṃ": {"napuṃ"}, "klī": {"napuṃ"}, "na": {"napuṃ"}, "klīṃ": {"napuṃ"},
+                 "tri": {"puṃ", "strī", "napuṃ"}, "triṣu": {"puṃ", "strī", "napuṃ"}}
+
+
+def _genders_of_label(label: str) -> tuple[set[str], bool]:
+    """(genders, avyaya) of a lexicon's gender label: a kośa liṅga ('puṃ', 'puṃ/napuṃ', 'triṣu (vācyaliṅga)',
+    'strī bahuvacana', 'avyaya'), an SKD label ('puṃ', 'klī', 'tri', 'puṃ klī', 'vya') or a VCP one
+    ('pu0', 'strī0', 'na0', 'tri0', 'avya0'). triṣu/tri (an adjective: the gender of what it qualifies)
+    gives all three."""
+    out, avy = set(), False
+    for w in re.split(r"[\s/,()-]+", label.replace("0", " ").replace("°", " ")):
+        w = w.strip().lower()
+        if not w:
+            continue
+        if w in ("avyaya", "avya", "vya", "vyaya"):
+            avy = True
+        out |= _GENDER_WORDS.get(w, set())
+    return out, avy
+
+
+def lexicon_gender_evidence(stem: str) -> dict:
+    """The gender the Sanskrit lexicons give a stem, with every source: {"stem", "status": "ok" | "empty",
+    "genders": sorted subset of ['napuṃ', 'puṃ', 'strī'], "avyaya": bool, "sources": [{"work", "ref",
+    "label"}]}. Sources: the headword entries of the Amarakośa, Halāyudha and Vaijayantī (their liṅga
+    labels, headword-exact as in kosha_senses) and the Śabdakalpadruma and Vācaspatya entries whose own head
+    is the stem (their head gender). No Sanskrit–English dictionary is read."""
+    stem = _validate_lemma(stem)
+    srcs = []
+    k, _, _ = kosha_senses(stem)
+    for x in k:
+        for g in x.get("gender") or []:
+            srcs.append({"work": x["work"], "ref": x["ref"], "label": g})
+    recs, _, _ = dictionary_senses(stem)
+    for r in recs:
+        if r.get("gender"):
+            srcs.append({"work": r["work"], "ref": r["locus"].split("#")[-1], "label": r["gender"]})
+    gs, avy = set(), False
+    for s_ in srcs:
+        g, a = _genders_of_label(s_["label"])
+        gs |= g
+        avy |= a
+    return {"stem": stem, "status": "ok" if (gs or avy) else "empty", "genders": sorted(gs), "avyaya": avy,
+            "sources": srcs, **({} if (gs or avy) else
+                               {"empty_reason": "no kośa headword entry and no SKD/VCP head entry gives a gender"})}
+
+
+def lexicon_gender(stem: str) -> frozenset[str]:
+    """The genders ('puṃ', 'strī', 'napuṃ') the Sanskrit lexicons give `stem` (lexicon_gender_evidence);
+    an adjective (triṣu, tri0) has all three; empty when no lexicon gives one (then the caller must not
+    assume any gender)."""
+    return frozenset(lexicon_gender_evidence(stem)["genders"])
 
 
 # ------------------------------------------------------------------ Nirukta, Nighaṇṭu
@@ -2028,7 +2433,32 @@ def _lexical_core(lemma: str) -> dict:
                                          epic.get("empty_reason", "no epic naming verse"))
     if epic.get("passages_found", 0) > EPIC_NAMING_LIMIT:
         rec["excluded"]["epic_naming_passages_beyond_limit"] = epic["passages_found"] - EPIC_NAMING_LIMIT
+    _withhold(rec)
+    rec["status"] = "ok" if has_own_entries(rec) else "empty"
     return rec
+
+
+def _withhold(rec: dict) -> None:
+    """Drop from every field of a lexical record (derivations, every sense source, reverse senses, naming
+    passages and their verses) each item whose text names a Gītā commentary or quotes or cites the Gītā
+    (is_withheld); count each drop in rec['excluded'] by field and reason."""
+    ex = rec["excluded"]
+
+    def keep(items, field):
+        out = []
+        for x in items:
+            texts = [x.get("text") or ""] + [v.get("text") or "" for v in x.get("verses") or [] if isinstance(v, dict)]
+            why = next((w for w in map(is_withheld, texts) if w), None)
+            if why:
+                ex[f"withheld_{field}_{why}"] = ex.get(f"withheld_{field}_{why}", 0) + 1
+            else:
+                out.append(x)
+        return out
+    rec["derivations"] = keep(rec["derivations"], "derivations")
+    rec["reverse_senses"] = keep(rec["reverse_senses"], "reverse_senses")
+    rec["naming"] = keep(rec["naming"], "naming")
+    for src in ("kosha", "nirukta", "nighantu", "amara_commentaries"):
+        rec["senses"][src] = keep(rec["senses"][src], f"senses_{src}")
 
 
 def derivations_pre(d_etyms, n_ders, ders) -> list[dict]:
@@ -2055,14 +2485,228 @@ def is_empty(rec: dict) -> bool:
                 or (rec.get("base") and has_own_entries(rec["base"])))
 
 
-def lexical_record(lemma: str, members=None, base=None) -> dict:
-    """See the module docstring."""
+def lexical_record(lemma: str, members=None, base=None, compact: bool = True) -> dict:
+    """See the module docstring. compact=True (the default, what the session sends) gives compact_record;
+    compact=False the full evidence record (studies, the evaluation, the store)."""
     rec = _lexical_core(lemma)
     if members:
         rec["members"] = [_lexical_core(m) for m in members]
     if base:
         rec["base"] = _lexical_core(base)
-    return rec
+    return compact_record(rec) if compact else rec
+
+
+# ------------------------------------------------------------------ the compact (scholar's) view
+SCHEMA_COMPACT = "gita-lexical-compact-v1"
+# names and epithets: their naming passages are sent (owner: names are never collapsed; the name says why)
+NAMES = frozenset("""arjuna dhanaṃjaya pārtha kaunteya guḍākeśa savyasācin kirīṭin bhārata kṛṣṇa vāsudeva keśava mādhava
+madhusūdana janārdana hṛṣīkeśa govinda acyuta pāṇḍu dhṛtarāṣṭra saṃjaya mahābāhu bharatarṣabha bharataṛṣabha paraṃtapa
+kurunandana kurusattama kurupravīra kuruśreṣṭha pāṇḍava puruṣarṣabha puruṣavyāghra anagha bharatasattama dehabhṛtāṃvara
+yādava keśiniṣūdana arisūdana jagannivāsa deveśa hari viṣṇu prajāpati bhīma bhīṣma droṇa duryodhana vibhāvasu""".split())
+CK_SENSE_CHARS = 160
+CK_NIRVACANA_CHARS = 900
+CK_COMMENTS = 2
+CK_SYNONYM_LINES = 2
+CK_MAX_SENSES = 16
+CK_MEMBER_SENSES = 8
+
+
+def _sense_key(text: str) -> str:
+    """The sense's head word folded and cut to its stem's first letters, so the same sense in several works
+    meets: 'svabhāvaḥ' (SKD), 'sva-bhāve' (VCP) and 'svabhāva' (a kośa concept) share 'svabhā'."""
+    w = re.split(r"[\s|,;]+", text.strip(" |"))[0] if text.strip(" |") else ""
+    L = _letters_iast(w)
+    for e in ("ini", "inī", "āyām", "eṣu", "ani", "āni", "in", "āḥ", "aḥ", "am", "au", "e", "ā", "ī", "i", "u", "ū", "a"):
+        if L.endswith(e) and len(L) - len(e) >= 3:
+            return L[:-len(e)]
+    return L
+
+
+def _short_ref(x: dict) -> str:
+    w = x.get("work", "")
+    if w.startswith("Śabdakalpadruma"):
+        return "SKD"
+    if w.startswith("Vācaspatya"):
+        return "VCP"
+    r = x.get("ref") or w
+    return r.replace("Vaijayantī", "Vaij").replace("Halāyudha", "Halā")
+
+
+_LAST_OMITTED: dict[str, dict] = {}
+
+
+def compact_omitted(lemma: str) -> dict:
+    """By kind, what the last compact record of `lemma` left out of the full record (counts)."""
+    return dict(_LAST_OMITTED.get(lemma, {}))
+
+
+def compact_record(rec: dict, with_members: bool = True, brief: bool = False) -> dict:
+    """What a scholar reads in the lexicons for ONE lemma (DESIGN §2.3; lead 2026-11-11): each distinct sense
+    once, with every work that gives it (the kośas' concepts and nānārtha senses, the SKD/VCP defining
+    clauses, the Nighaṇṭu group, the Nirukta gloss); the gender the lexicons give; the kośa synonym line once
+    per synonym group; the nirvacana whole (SKD/VCP etymology, Uṇādi vṛtti, Nirukta nirvacana, the passages the
+    dictionaries label as the word's nirukti); at most CK_COMMENTS Amarakośa commentators' glosses; the
+    naming passages only for names (NAMES); member records only when the compound has no sense of its own.
+    Output: {"schema", "lemma", "status", "gender", "senses": [{"sense", "works"}], "synonym_lines":
+    [{"text", "works"}], "nirvacana": [{"text", "source"}], "commentators"?, "naming"?, "members"?,
+    "base"?, "base_candidates", "omitted": the number of items of the full record left out (by kind:
+    compact_omitted(lemma))}. Empty fields are left out; `status` 'empty' says when there is nothing."""
+    S = rec["senses"]
+    out = {"schema": SCHEMA_COMPACT, "lemma": rec["lemma"], "status": rec.get("status", "ok")}
+    omitted = collections.Counter()
+    gs, avy = set(), False
+    for x in S["kosha"]:
+        for g in x.get("gender") or []:
+            g2, a = _genders_of_label(g)
+            gs |= g2
+            avy |= a
+    for r in S["skd_vcp"]:
+        g2, a = _genders_of_label(r.get("gender") or "")
+        gs |= g2
+        avy |= a
+    out["gender"] = sorted(gs) + (["avyaya"] if avy else [])
+    senses = collections.OrderedDict()
+
+    def add(text, ref):
+        text = re.sub(r"\s+", " ", text).strip(" |,")
+        if not text:
+            return
+        k = _sense_key(text) or text
+        if k in senses:
+            if ref not in senses[k]["works"]:
+                senses[k]["works"].append(ref)
+            omitted["sense_repeats_merged"] += 1
+        else:
+            senses[k] = {"sense": text[:CK_SENSE_CHARS], "works": [ref]}
+            if len(text) > CK_SENSE_CHARS:
+                omitted["sense_chars_cut"] += len(text) - CK_SENSE_CHARS
+    lines = collections.OrderedDict()
+    for x in S["kosha"]:
+        ref = _short_ref(x)
+        for c in x.get("concept") or ([x["headword"]] if "match" in x else []):
+            if _letters_iast(c) != _letters_iast(rec["lemma"]):
+                add(c, ref)
+        if x["section"] == "nānārtha" or "match" in x:
+            omitted["nanartha_verses_given_as_senses"] += 1
+            continue
+        key = tuple(sorted(_sense_key(c) for c in x.get("concept") or []))
+        if key in lines:
+            lines[key]["works"].append(ref)
+            omitted["synonym_lines_of_the_same_group"] += 1
+        elif len(lines) >= CK_SYNONYM_LINES:
+            omitted["synonym_lines_beyond_2"] += 1
+        else:
+            lines[key] = {"text": x["text"], "works": [ref]}
+    for r in S["skd_vcp"]:
+        ref = _short_ref(r)
+        for sv in r["senses"]:
+            r2 = f"{ref} {sv['n']}" if sv.get("n") else ref
+            pieces, cite = [], []
+            if re.match(r"\s*(?:tat|asya)?\s*paryy?āy", sv["text"]):
+                omitted["synonym_lists_given_by_the_kosa_line"] += 1     # 'tatparyyāyaḥ | śvasanaḥ …': synonyms
+                continue
+            body = re.sub(r"\([^()]*\+[^()]*\)", " ", sv["text"])          # an etymology in brackets: nirvacana
+            for piece in re.split(r"\s*\|\s*|\s+\d{1,2}\s+", body):
+                piece = re.sub(r"\s*\b\S+0(?=\s|$)", "", piece).strip(" ,")      # VCP source abbreviations: hema0
+                piece = re.sub(r"\s+\d+$", "", piece)
+                if (not piece or len(piece) < 2 or "+" in piece
+                        or re.match(r"(?:tat)?paryy?āyaḥ|tasyā nāmāntarāṇi|sa ca|sā ca", piece)):
+                    continue
+                if (len(piece) > 60 or len(piece.split()) > 4
+                        or re.search(r"yathā|tantr|sāre\b|iti\b|ity\b|--|vyañjana|varṇaḥ|kāraḥ$", piece)):
+                    omitted["dictionary_discussion_left_out"] += 1            # discussion, not a defining clause
+                    continue
+                m = re.match(r"(?:iti|ity)\s*(\S+)", piece)
+                if m:
+                    cite.append(m.group(1))
+                    continue
+                pieces.append(re.sub(r"\s+(?:amaraḥ|medinī|hemacandraḥ|dharaṇiḥ)$", "", piece))
+            if not cite and len(pieces) > 1:            # an uncited group: its first clause defines, the rest explain
+                omitted["dictionary_explanation_after_the_defining_clause"] += len(pieces) - 1
+                pieces = pieces[:1]
+            for piece in pieces:
+                add(piece, r2 + (f" ({', '.join(cite)})" if cite else ""))
+    for x in S["nighantu"]:
+        add(f"{x['group']} (Nighaṇṭu group)", f"Nighaṇṭu {x['khanda']}")
+    for x in S["nirukta"]:
+        add(x["text"], f"Nirukta {x.get('khanda')}")
+    ss = list(senses.values())
+    cap = CK_MEMBER_SENSES if brief else CK_MAX_SENSES
+    if len(ss) > cap:                            # keep the senses most works give, in source order
+        keep = set(id(x) for x in sorted(ss, key=lambda x: -len(x["works"]))[:cap])
+        omitted["senses_given_by_fewest_works_beyond_cap"] += len(ss) - cap
+        ss = [x for x in ss if id(x) in keep]
+    out["senses"] = ss
+    out["synonym_lines"] = list(lines.values())
+    nirv, seen = [], set()
+    for d in rec["derivations"]:
+        src = d.get("source", "")
+        if src.startswith("Kāśikā") or "derivative list" in src:
+            omitted["derivations_examples_and_root_lists"] += 1      # the root record carries the root
+            continue
+        t = d.get("text", "")
+        if _letters_iast(t)[:40] in seen:
+            omitted["nirvacana_repeats"] += 1
+            continue
+        seen.add(_letters_iast(t)[:40])
+        nirv.append({"source": src + (f" {d['sutra']}" if d.get("sutra") else ""), "text": t[:CK_NIRVACANA_CHARS]})
+    is_name = rec["lemma"] in NAMES
+    naming = []
+    for n in rec["naming"]:
+        if n.get("why", "").startswith("labelled"):
+            nirv.append({"source": n["source"] + " (nirukti)", "text": n["text"][:CK_NIRVACANA_CHARS]})
+        elif is_name:
+            if n.get("verses"):
+                hits = [v for v in n["verses"] if v.get("hit")]
+                naming.append({"source": n["source"], "ref": n.get("ref"), "why": n.get("why"),
+                               "text": " / ".join(v["text"] for v in hits)})
+            else:
+                naming.append({"source": n["source"], "text": n["text"][:CK_NIRVACANA_CHARS]})
+        else:
+            omitted["naming_passages_not_a_name"] += 1
+    out["nirvacana"] = nirv
+    if naming:
+        out["naming"] = naming[:4]
+        omitted["naming_beyond_4"] += max(0, len(naming) - 4)
+    com, seen_c = [], set()
+    for c in S.get("amara_commentaries") or []:
+        k = _letters_iast(c["text"])
+        if k not in seen_c:
+            seen_c.add(k)
+            com.append(c)
+    if com and not brief:
+        out["commentators"] = [{"work": c["work"].split(",")[0], "text": c["text"][:300]} for c in com[:CK_COMMENTS]]
+        omitted["amara_commentary_glosses_beyond_2"] += max(0, len(com) - CK_COMMENTS)
+    if brief:
+        out.pop("synonym_lines", None)
+    omitted["reverse_senses"] += len(rec.get("reverse_senses") or [])
+    own = bool(out["senses"])
+    if rec.get("members"):
+        if own or not with_members:
+            out["members"] = [m["lemma"] for m in rec["members"]]
+            omitted["member_records_the_compound_covers"] += len(rec["members"])
+        else:
+            out["members"] = [compact_record(m, with_members=False, brief=True) for m in rec["members"]]
+    if rec.get("base"):
+        if own:
+            out["base"] = rec["base"]["lemma"]
+            omitted["base_record_the_word_covers"] += 1
+        else:
+            out["base"] = compact_record(rec["base"], with_members=False, brief=True)
+    out["base_candidates"] = rec.get("base_candidates") or []
+    if not (out["senses"] or out["nirvacana"]):
+        out["status"] = "empty"
+        out["empty_reason"] = "no kośa, SKD/VCP, Nighaṇṭu or Nirukta sense and no nirvacana for this stem"
+    # what was left out, by kind, is in compact_omitted(); the record carries the total so nothing is silent
+    out["omitted"] = sum(omitted.values())
+    _LAST_OMITTED[rec["lemma"]] = dict(omitted)
+    for k in ("synonym_lines", "nirvacana", "base_candidates", "omitted", "gender"):
+        if not out.get(k):
+            out.pop(k, None)                     # nothing there: the key says nothing (status says empty)
+    if brief:
+        out.pop("omitted", None)
+        out.pop("schema", None)
+    return out
 
 
 # ------------------------------------------------------------------ Gītā-wide build
@@ -2326,7 +2970,7 @@ def build(out_dir: Path = OUT_DIR, limit: int | None = None) -> dict:
             continue
         if limit and n >= limit:
             break
-        rec = lexical_record(lem, members=info["members"], base=info["base"])
+        rec = lexical_record(lem, members=info["members"], base=info["base"], compact=False)
         rec["lemma_status"] = "provisional"
         rec["gita_occurrences"] = info["occurrences"][:60]
         slug = _slug(lem)
@@ -2350,7 +2994,7 @@ def build(out_dir: Path = OUT_DIR, limit: int | None = None) -> dict:
     timing["lemma_records_s"] = round(time.time() - t, 1)
     t = time.time()
     for dp in sorted(dhatupatha()):
-        rr = root_record(dp)
+        rr = root_record_full(dp)
         (out_dir / "roots" / f"{dp}.json").write_text(json.dumps(rr, ensure_ascii=False, indent=1), encoding="utf-8")
         manifest["roots"][dp] = {"file": f"roots/{dp}.json", "dhatuvrtti": len(rr["dhatuvrtti"]),
                                  "akhyatacandrika": len(rr["akhyatacandrika"]), "homonyms": len(rr["homonyms"]),
@@ -2428,8 +3072,8 @@ def evaluate_labels(path: Path = LABELS) -> dict:
     gold = fx["gold_roots"]
     units = {}
     for lem, g in gold.items():
-        rec = None if lem == "śiṣ" else lexical_record(lem, base=g.get("base"))
-        roots = [root_record(dp, g.get("ups", ())) for dp in g["dp"]]
+        rec = None if lem == "śiṣ" else lexical_record(lem, base=g.get("base"), compact=False)
+        roots = [root_record_full(dp, g.get("ups", ())) for dp in g["dp"]]
         units[lem] = {"quotes": [t for t, _ in _quotes(rec)] if rec else [],
                       "root_items": [(x, r["dp"]) for r in roots for k in ("dhatuvrtti", "akhyatacandrika")
                                      for x in r[k]]}
@@ -2493,6 +3137,7 @@ def main(argv=None) -> int:
     b.add_argument("lemma")
     b.add_argument("--members", nargs="*")
     b.add_argument("--base")
+    b.add_argument("--full", action="store_true", help="the full evidence record, not the compact view")
     c = sub.add_parser("build")
     c.add_argument("--out", default=str(OUT_DIR))
     c.add_argument("--limit", type=int)
@@ -2501,7 +3146,7 @@ def main(argv=None) -> int:
     if args.cmd == "root":
         print(json.dumps(root_record(args.dp, args.upasarga), ensure_ascii=False, indent=1))
     elif args.cmd == "lemma":
-        print(json.dumps(lexical_record(args.lemma, args.members, args.base), ensure_ascii=False, indent=1))
+        print(json.dumps(lexical_record(args.lemma, args.members, args.base, compact=not args.full), ensure_ascii=False, indent=1))
     elif args.cmd == "eval":
         print(json.dumps(evaluate_labels(), ensure_ascii=False, indent=1))
     elif args.cmd == "build":

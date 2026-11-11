@@ -605,14 +605,20 @@ class TestJunctions(Base):
 
 
 class TestKinds(unittest.TestCase):
-    def test_participles_and_verbs_are_skipped(self):
+    def test_participles_and_verbs_are_classified(self):
+        """Superseded 2026-11-11 (CRITIQUE_1 item 2): participles get a sheet by their own whole forms (each
+        marked exact or ambiguous); verbs and function words are `unsupported`, never silently empty."""
         for w, kind in {"yuñjat": "participle", "yatat": "participle", "jñātvā": "participle",
                         "gacchat": "participle", "√yuj": "verb", "iha": "function", "api": "function",
                         "yuṣmad": "function", "mad": "function"}.items():
             self.assertEqual(U.lemma_kind(w)[0], kind, w)
             s = U.session_sheet(w)
             self.assertEqual(s["kind"], kind, w)
-            self.assertTrue(s["skipped"], w)
+            if kind != "participle":
+                self.assertEqual(s["status"], "unsupported", w)
+                self.assertTrue(s["skipped"], w)
+            else:
+                self.assertIn(s["status"], ("ok", "ambiguous", "empty", "unsupported"), w)
         self.assertIn("yatate", U.lemma_kind("yatat")[1])          # the finite verb that collides
 
     def test_lexicalised_participles_and_at_nouns_are_nouns(self):
@@ -621,11 +627,12 @@ class TestKinds(unittest.TestCase):
 
 
 class TestSessionSheet(Base):
-    KEYS = {"lemma", "kind", "counts", "partners", "collocates", "contexts", "closest_parallel", "gita", "flags", "key"}
+    KEYS = {"lemma", "kind", "counts", "partners", "collocates", "contexts", "closest_parallel", "gita", "flags", "key",
+            "status", "match", "construction", "same_construction", "brief"}
 
     def test_compact_and_complete(self):
         for w in ("yoga", "karman", "pārtha", "tattvatas", "āśraya", "vibhāvasu", "artha", "ātman"):
-            s = U.session_sheet(w)
+            s = U.session_sheet(w, max_chars=6000)          # the full compact form (default 1,000: the brief form)
             n = len(json.dumps(s, ensure_ascii=False))
             self.assertLessEqual(n, 6000, w)
             self.assertLessEqual(set(s) - {"gita_prefixed"}, self.KEYS, w)
@@ -635,7 +642,7 @@ class TestSessionSheet(Base):
                 self.assertLessEqual(len(c["text"]), 160, (w, c["locus"]))
             e = s["counts"]["epic"]
             self.assertLessEqual(e["refrains_collapsed"]["tokens"], e["tokens"])
-        s = U.session_sheet("vibhāvasu")
+        s = U.session_sheet("vibhāvasu", max_chars=6000)
         self.assertEqual(s["gita"][0].split()[0], "7.9")
         self.assertEqual(s["closest_parallel"]["gita"], "7.9")
 
@@ -644,7 +651,8 @@ class TestSessionSheet(Base):
             for m in (1500, 3000):
                 self.assertLessEqual(len(json.dumps(U.session_sheet(w, max_chars=m), ensure_ascii=False)), m, (w, m))
         with self.assertRaises(ValueError):
-            U.session_sheet("yoga", max_chars=1000)
+            U.session_sheet("yoga", max_chars=700)
+        self.assertLessEqual(len(json.dumps(U.session_sheet("yoga"), ensure_ascii=False)), U.SESSION_MAX_CHARS)
 
     def test_contexts_are_verbatim(self):
         src = MBH_C.read_text(encoding="utf-8")
@@ -655,7 +663,7 @@ class TestSessionSheet(Base):
     def test_compound_members(self):
         # madāśraya (7.1) has no epic use of its own: āśraya's sheet carries the evidence
         for members in (["mat", "āśraya"], None):
-            s = U.session_sheet("madāśraya", members)
+            s = U.session_sheet("madāśraya", members, max_chars=6000)
             self.assertEqual(s["kind"], "compound", members)
             got = {m["lemma"]: m for m in s["members"]}
             self.assertIn("āśraya", got, members)
@@ -668,11 +676,16 @@ class TestSessionSheet(Base):
         self.assertEqual(U.session_sheet("bhūya").get("same_as"), "bhūyas")
         self.assertNotIn("same_as", U.session_sheet("asaṃśaya"))
 
-    def test_built_manifest_has_no_participle_sheets(self):
+    def test_built_manifest_has_participle_sheets_by_form(self):
+        """Superseded 2026-11-11: a participle's sheet counts its own whole forms only ('exact' mode)."""
         man = json.loads((U.OUT / "manifest.json").read_text(encoding="utf-8"))
-        for w in ("yuñjat", "yatat", "jñātvā"):
-            self.assertNotIn(w, man["sheets"], w)
-            self.assertEqual(man["skipped"][w]["kind"], "participle", w)
+        for w in ("yuñjat", "jñātvā"):
+            self.assertEqual(man["sheets"][w]["kind"], "participle", w)
+            self.assertEqual(man["sheets"][w]["mode"], "exact", w)
+        s = U._full_sheet("yuñjat")
+        self.assertEqual(set(s["counts"]["epic"]["by_position"]), {"whole"})
+        amb = dict((f, o) for f, _, o in s["basis"]["ambiguous_forms"])
+        self.assertTrue(any(o.startswith("tin:") for o in amb.get("yuñjate", [])))   # the verb that collides
 
 
 class TestSpeed(Base):
@@ -681,6 +694,88 @@ class TestSpeed(Base):
             t = time.time()
             U.usage_sheet(w)
             self.assertLess(time.time() - t, 0.3, w)
+
+
+# ---------------------------------------------------------------- 2026-11-11: lemma-exact usage (DESIGN §2.4)
+# Hand-read tokens of the 7.1–7.12 stage-4 sheets (AUDIT_SANSKRIT §5): each is another word, not the lemma.
+NOT_THE_WORD = {
+    "kha": ["suKam", "duHKaBAginaH", "duHKataram"],                     # sukha, duḥkha (su-, dus- + kha: prādi)
+    "rājasa": ["rAjasattamaH", "tfRarAjasamam", "rAjasenApatim"],         # rāja-sattama, tṛṇa-rāja-sama, rāja-senāpati
+    "rasa": ["SarasahasrARi"],                                         # śara-sahasra
+    "gandha": ["ganDarvayakzarakzAMsi", "ganDarvARAM"],                  # gandharva
+    "itas": ["Srutito"],                                               # śruti-taḥ
+    "yoni": ["anyonyaBakzARAm"],                                       # anyonya
+    "jagat": ["gajagato", "jagatIgatam"],                              # gaja-gata; jagatī
+    "prabhu": ["praBUtataram"],                                        # prabhūta-tara
+    "āpas": ["tatApa"],                                                # √tap, perfect
+}
+
+
+class TestLemmaExact(Base):
+    def test_other_words_are_not_contexts(self):
+        bad = []
+        for lemma, toks in NOT_THE_WORD.items():
+            s = self.sheet(lemma)
+            ctx = {U.to_slp(c["token"]) for c in s["contexts"]}
+            for t in toks:
+                stem = U.to_slp(lemma)
+                g, _ = U.genders_of(stem)
+                _, types = self.ix.hits(stem, U.paradigm(stem, g))
+                counted = types.get(t, (None,))[0] in U.COUNTED and t not in self.ix.ambiguous
+                if counted or t in ctx:
+                    bad.append((lemma, t, types.get(t, (None,))[0]))
+        self.assertEqual(bad, [])
+
+    def test_real_uses_stay(self):
+        """khagāḥ (kha-ga, the sky-goer), tiryagyoniṣu, vītarāgātmā, jagatprabho stay counted."""
+        for lemma, tok in (("kha", "KagAH"), ("yoni", "tiryagyonizu"), ("rāga", "vItarAgAtmA"), ("jagat", "jagatpraBo"),
+                           ("saṅga", "saNgavarjitaH")):
+            stem = U.to_slp(lemma)
+            g, _ = U.genders_of(stem)
+            _, types = self.ix.hits(stem, U.paradigm(stem, g))
+            self.assertIn(types.get(tok, (None,))[0], U.COUNTED, (lemma, tok))
+
+    def test_match_basis_recorded(self):
+        s = self.sheet("anala")
+        b = s["basis"]
+        self.assertEqual(b["exact_form"] + b["analysed"] + b["ambiguous"],
+                         s["counts"]["epic"]["tokens"])
+        self.assertIn("analaḥ", [f for f, _, _ in b["ambiguous_forms"]])            # also √nal, laṅ
+        self.assertTrue(all(c["basis"] != "ambiguous" for c in s["contexts"]))
+
+    def test_ap_and_nr_have_sheets(self):
+        """Before: 'search base shorter than 2 letters' errors, no sheet for ap (7.4 āpaḥ, 7.8 apsu) or nṛ (7.8)."""
+        man = json.loads((U.OUT / "manifest.json").read_text(encoding="utf-8"))
+        self.assertNotIn("ap", man["errors"])
+        self.assertNotIn("nṛ", man["errors"])
+        nr = U.session_sheet("nṛ", max_chars=6000)
+        self.assertEqual(nr["status"], "ok")
+        self.assertIn("7.8", [g.split()[0] for g in nr["gita"]])
+        ap = U.session_sheet("ap", max_chars=6000)
+        self.assertIn(ap["status"], ("ok", "ambiguous"))
+        self.assertIn("7.4", ap["match"].get("gita_ambiguous", []))                  # āpaḥ is also āpa, āpas
+
+    def test_gita_lines_have_text(self):
+        s = U.session_sheet("vibhāvasu", max_chars=6000)
+        self.assertTrue(s["gita"][0].startswith("7.9 vibhāvasau"))
+        self.assertIn("tejaś cāsmi vibhāvasau", s["gita"][0])
+
+    def test_contexts_by_construction(self):
+        s = U.session_sheet("vibhāvasu", max_chars=6000, case="saptamī eka")
+        self.assertTrue(s.get("same_construction"))
+        self.assertTrue(all("vibhāvasau" in r["token"] or "vibhāvasā" in r["token"] for r in s["same_construction"]))
+        self.assertIn("no case", U.session_sheet("vibhāvasu")["construction"])
+
+    def test_prabha_is_not_pra_and_bha(self):
+        self.assertIsNone(U.split_members("prabhā"))
+
+    def test_status_never_hides_empty(self):
+        self.assertEqual(U.session_sheet("iha")["status"], "unsupported")
+        p = U.gita_parallels("7.1")
+        self.assertEqual(p["status"], "empty")
+        self.assertIn("Kaṭha", p["searched"])
+        self.assertNotIn("lines", p)
+        self.assertEqual(U.gita_parallels("2.19")["status"], "ok")
 
 
 if __name__ == "__main__":

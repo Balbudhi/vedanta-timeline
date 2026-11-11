@@ -39,7 +39,7 @@ def rec():
     def get(lemma, members=None, base=None):
         k = (lemma, tuple(members or ()), base)
         if k not in cache:
-            cache[k] = L.lexical_record(lemma, members, base)
+            cache[k] = L.lexical_record(lemma, members, base, compact=False)
         return cache[k]
     return get
 
@@ -67,9 +67,8 @@ def test_anala_amara_entry_is_restored(rec):
     """Defect 4: the tokenizer read ऽनलः as नलः and lost Amara 1.1.127-128 (gretil:43)."""
     r = rec("anala")
     amara = [k for k in r["senses"]["kosha"] if k["work"] == "Amarakośa"]
-    assert any(k["num"] == "1.1.66" and k["gretil"] == "Amara 1.1.127–128" and k["concept"] == ["agniḥ"]
+    assert any(k["num"] == "1.1.66" and k["ref"] == "Amara 1.1.127–128" and k["concept"] == ["agniḥ"]
                for k in amara)
-    assert any(k["gretil_locus"].endswith("amarakosha_gretil_clean.txt:43") for k in amara)
 
 
 def test_anala_has_no_mention_junk(rec):
@@ -106,17 +105,17 @@ def test_named_lemmas_get_records(rec, lemma):
 def test_amara_words_for_white(rec, lemma):
     """Amara 1.5.342-343 (GRETIL half-verse numbers): avadātaḥ sito gauro 'valakṣo dhavalo 'rjunaḥ /
     hariṇaḥ pāṇḍuraḥ pāṇḍur īṣatpāṇḍus tu dhūsaraḥ."""
-    k = [x for x in rec(lemma)["senses"]["kosha"] if x.get("gretil") == "Amara 1.5.342–343"]
-    assert k and "dhavalo'rjunaḥ" in k[0]["text"] and k[0]["gretil_locus"].endswith("amarakosha_gretil_clean.txt:149")
+    k = [x for x in rec(lemma)["senses"]["kosha"] if x.get("ref") == "Amara 1.5.342–343"]
+    assert k and "dhavalo'rjunaḥ" in k[0]["text"]
 
 
 def test_vijnana_amara_and_reverse_senses(rec):
     r = rec("vijñāna")
-    assert any(k.get("gretil") == "Amara 1.5.328–329" and "śilpaśāstrayoḥ" in k["text"] for k in r["senses"]["kosha"])
+    assert any(k.get("ref") == "Amara 1.5.328–329" and "śilpaśāstrayoḥ" in k["text"] for k in r["senses"]["kosha"])
     # reverse senses the labeller marked relevant: pratyaya, upalabdhi, saṃvid can mean vijñāna (Vaijayantī)
     assert {"pratyaya", "upalabdhi", "saṃvid"} <= {x["headword"] for x in r["reverse_senses"]}
     vcp = [x for x in r["senses"]["skd_vcp"] if x["work"] == "Vācaspatya"][0]
-    assert any("vedāntokte" in s["gloss"] for s in vcp["senses"])
+    assert any("vedāntokte" in s["text"] for s in vcp["senses"])
 
 
 def test_sasin_chain_from_the_root(rec):
@@ -135,7 +134,7 @@ def test_punya_two_roots_and_fragrance(rec):
     dps = {c["dp"] for c in r["root_candidates"]}
     assert "06.0059" in dps and ({"09.0014", "01.1121"} & dps)  # √puṇ and √pū
     vcp = [x for x in r["senses"]["skd_vcp"] if x["work"] == "Vācaspatya"][0]
-    assert any(s["n"] == 6 and "gandhau" in s["gloss"] for s in vcp["senses"])
+    assert any(s["n"] == 6 and "gandhau" in s["text"] for s in vcp["senses"])
     assert any(x["kind"] == "gloss" and x["khanda"] == "9.2" for x in r["senses"]["nirukta"])
 
 
@@ -183,7 +182,7 @@ def test_compound_members_are_followed(rec):
     assert L.split_compound("madāśraya") == ("mad", "āśraya")
     r = rec("jīvabhūta", members=["jīva", "bhūta"])
     assert [m["lemma"] for m in r["members"]] == ["jīva", "bhūta"]
-    assert any(k.get("gretil") == "Amara 3.3.502–503" for k in r["members"][1]["senses"]["kosha"])
+    assert any(k.get("ref") == "Amara 3.3.502–503" for k in r["members"][1]["senses"]["kosha"])
     assert L._base_of("aśeṣatas") == "aśeṣa"
     a = rec("aśeṣatas", base="aśeṣa")
     assert any("viśvamaśeṣaṃ" in k["text"] for k in a["base"]["senses"]["kosha"])
@@ -219,7 +218,7 @@ def test_no_bilingual_dictionary_or_english_gloss(rec):
     ("07.0014", "01.0783", "viśeṣaṇe", "hiṃsāyām"),
 ])
 def test_root_records_separate_homonyms(a, b, artha_a, artha_b):
-    ra, rb = L.root_record(a), L.root_record(b)
+    ra, rb = L.root_record_full(a), L.root_record_full(b)
     assert ra["dhatupatha"]["artha"] == artha_a and rb["dhatupatha"]["artha"] == artha_b
     assert ra["dhatuvrtti"], a
     assert all(b not in x.get("shared_with", []) for x in ra["dhatuvrtti"])
@@ -233,15 +232,15 @@ def test_root_records_separate_homonyms(a, b, artha_a, artha_b):
 def test_homonym_discrimination_comes_from_the_vrttis():
     """The Kṣīrataraṅgiṇī on vida sattāyām names all the vid roots (line 1056); the Mādhavīya on śiṣ
     asarvopayoge sets aside 'śeṣati … daṇḍake hiṃsāyām' (line 1295 region, study/lexical §2)."""
-    vid = {h["dp"]: h for h in L.root_record("04.0067")["homonyms"]}
+    vid = {h["dp"]: h for h in L.root_record_full("04.0067")["homonyms"]}
     assert any(d["locus"].endswith("kshiratarangini_samsaadhanii_clean.txt:1056") for d in vid["02.0059"]["discrimination"])
-    sis = {h["dp"]: h for h in L.root_record("07.0014")["homonyms"]}
+    sis = {h["dp"]: h for h in L.root_record_full("07.0014")["homonyms"]}
     assert any("hiṃsāyāṃ" in d["text"] and "daṇḍake" in d["text"] for d in sis["01.0783"]["discrimination"])
-    assert L.root_record("01.0001")["daiva"]["text"].startswith("sattāyāṃ bhavati")
+    assert L.root_record_full("01.0001")["daiva"]["text"].startswith("sattāyāṃ bhavati")
 
 
 def test_yuj_samadhau_entry_is_its_own():
-    r = L.root_record("04.0074")
+    r = L.root_record_full("04.0074")
     m = [x for x in r["dhatuvrtti"] if x["work"] == "Mādhavīya Dhātuvṛtti"][0]
     assert m["locus"].endswith("madhaviya_dhatuvrtti_samsaadhanii_clean.txt:995")
     assert "samādhiścittanirodhaḥ" in m["text"]
@@ -249,18 +248,18 @@ def test_yuj_samadhau_entry_is_its_own():
 
 def test_akhyatacandrika_by_dp_and_upasarga():
     """vijñāna: the bare jñā group 1.2.2 jñāne is shown; abhi-jñā (smaraṇe) and prati-jñā are not."""
-    r = L.root_record("09.0043", ["vi"])
+    r = L.root_record_full("09.0043", ["vi"])
     groups = {g["group"] for g in r["akhyatacandrika"]}
     assert "1.2.2" in groups and "1.2.20" not in groups and "1.2.21" not in groups
     assert all(g["upasargas"] in ([], ["vi"]) for g in r["akhyatacandrika"])
     assert r["upasargarthacandrika"] and r["upasargarthacandrika"][0]["upasargas"] == ["vi"]
     # prakṛti: urarī-karoti and tiras-karoti carry a gati the JSON does not record
-    k = L.root_record("08.0010", ["pra"])
+    k = L.root_record_full("08.0010", ["pra"])
     assert not any(g["form"].startswith(("urarī", "aṅgī", "tiras", "adhaḥ", "haste")) for g in k["akhyatacandrika"])
 
 
 def test_root_dhatuvrtti_lines_are_verbatim():
-    r = L.root_record("09.0043")
+    r = L.root_record_full("09.0043")
     for x in r["dhatuvrtti"]:
         path, line = x["locus"].rsplit(":", 1)
         src = (L.PRAKRIYA / path).read_text(encoding="utf-8").split("\n")[int(line) - 1]
@@ -334,7 +333,7 @@ def test_tattva_vcp_head_with_bracketed_variant(rec):
     r = rec("tattva")
     v = _skd_vcp(r, "Vācaspatya")
     assert v and v[0]["locus"].endswith("#21955 (3210,a)") and v[0]["head"] == "tattva"
-    glosses = {s["n"]: s["gloss"] for s in v[0]["senses"]}
+    glosses = {s["n"]: s["text"] for s in v[0]["senses"]}
     assert glosses[1].startswith("yāthārthye") and glosses[2].startswith("svarūpe") and "brahmaṇi" in glosses[3]
     assert len(v[0]["senses"]) >= 8                        # … 8 sāṅkhyokteṣu prakṛtyādiṣu
     assert _skd_vcp(r, "Śabdakalpadruma")
@@ -348,22 +347,19 @@ def test_long_vcp_entries_keep_their_numbered_senses(rec, lemma, n_min, first, l
     """65 VCP entries over 2,000 characters had collapsed to one unnumbered sense (karman 27,036 chars)."""
     v = _skd_vcp(rec(lemma), "Vācaspatya")[0]
     assert not v.get("unnumbered") and len(v["senses"]) >= n_min
-    assert v["senses"][0]["n"] == 1 and v["senses"][0]["gloss"].startswith(first)
-    assert any(s["n"] == later[0] and s["gloss"].startswith(later[1]) for s in v["senses"])
+    assert v["senses"][0]["n"] == 1 and v["senses"][0]["text"].startswith(first)
+    assert any(s["n"] == later[0] and s["text"].startswith(later[1]) for s in v["senses"])
 
 
-@pytest.mark.parametrize("lemma", ["karman", "pāṇḍu", "tattva", "siddhi", "adhikāra", "dhanaṃjaya"])
-def test_skd_vcp_entries_are_whole(rec, lemma):
-    """The record keeps the whole text of every entry it cites: head, etymology, preamble and senses
-    together hold every letter of the entry (was 7.1% of the text over the 115 entries the studies cite)."""
+@pytest.mark.parametrize("lemma", ["karman", "pāṇḍu", "tattva", "siddhi", "adhikāra", "dhanaṃjaya", "prakṛti"])
+def test_skd_vcp_entries_are_cut_to_their_defining_words(rec, lemma):
+    """Superseded 2026-11-11 (DESIGN §2.3; owner: clean material only): an entry is no longer kept whole.
+    Each sense keeps its defining clause: no quotation, no Gītā, no commentary, at most SENSE_CHARS letters."""
     for e in rec(lemma)["senses"]["skd_vcp"]:
-        work = "skd" if e["work"] == "Śabdakalpadruma" else "vcp"
-        i = re.search(r"#(\d+)", e["locus"]).group(1)
-        full = L._iast_letters(L.iast(L._dict(work)["text"][i][0]))
-        kept = L._iast_letters(" ".join([e["head"], e["gender"], e.get("etymology") or "", e.get("preamble") or ""] +
-                                        [s["text"] for s in e["senses"]]))
-        assert len(kept) >= 0.97 * len(full), (lemma, e["locus"], len(kept), len(full))
-        assert all("truncated_chars" not in s for s in e["senses"])
+        assert "full_chars" in e
+        for s in e["senses"]:
+            assert "“" not in s["text"] and len(s["text"]) <= L.SENSE_CHARS, (lemma, s)
+            assert L.is_withheld(s["text"]) is None, (lemma, s)
 
 
 @pytest.mark.parametrize("lemma", ["karman", "āśraya", "yoga", "siddhi", "pāṇḍu", "tattva", "anala", "puṇya"])
@@ -468,3 +464,202 @@ def test_name_passages_never_count_addresses_or_the_gita():
         assert not re.match(r"MBh 6\.(2[3-9]|3\d|40)\.", p["ref"])
     with pytest.raises(ValueError):
         L.name_passages("")
+
+
+# ---------------------------------------------------------------- 2026-11-11: clean material (DESIGN §2.2-2.3)
+# unittest classes, so `python -m unittest sources.tests.test_lexical` runs them too. Expected values are read
+# from the sources (Dhātupāṭha, Kāśikā, kośa JSON, SKD/VCP), not from this module's output.
+import unittest  # noqa: E402
+
+BOOKKEEPING = {"entry_id", "serial", "join", "json", "gretil_locus", "missing", "excluded", "shared_with",
+               "upasargarthacandrika_available", "empty_reason_akhyatacandrika"}
+GRAMMAR_VERSES = L.PIPE / "sources" / "grammar" / "verses"
+
+
+def _keys(obj):
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            yield k
+            yield from _keys(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from _keys(v)
+
+
+def _strings(obj):
+    return [t for _, t in _all_texts(obj)]
+
+
+class TestCompactRootRecord(unittest.TestCase):
+    """AUDIT_SANSKRIT §3: 17% of stage 2 was bookkeeping, 38% whole Dhātuvṛtti texts (paradigms, rules)."""
+
+    def test_artha_clause_not_whole_text(self):
+        r = L.root_record("04.0074")                      # yuja samādhau
+        self.assertEqual(r["dhatupatha"], "yuja~ samādhau")
+        clauses = {x["work"]: x["clause"] for x in r["dhatuvrtti"]}
+        self.assertEqual(clauses["Mādhavīya Dhātuvṛtti"], "samādhiścittanirodhaḥ")
+        self.assertEqual(clauses["Kṣīrataraṅgiṇī"], "samādhiścittavṛttinirodhaḥ")
+        self.assertNotIn("yujyate brahmacārī", json.dumps(r, ensure_ascii=False))   # the vṛtti's rule discussion
+
+    def test_no_bookkeeping(self):
+        for dp, ups in (("04.0074", ()), ("07.0007", ()), ("01.1047", ("upa",)), ("10.0349", ("ava",))):
+            r = L.root_record(dp, ups)
+            self.assertFalse(BOOKKEEPING & set(_keys(r)), (dp, BOOKKEEPING & set(_keys(r))))
+            self.assertLess(len(json.dumps(r, ensure_ascii=False)), 1500, dp)
+
+    def test_homonyms_one_line(self):
+        r = L.root_record("07.0007")
+        self.assertIsInstance(r["not_this_root"], str)
+        self.assertIn("yuja~ samādhau (04.0074, divādi)", r["not_this_root"])
+        self.assertIn("yuja~ saṃyamane (10.0338, curādi)", r["not_this_root"])
+
+    def test_upasarga_glosses_without_the_gita(self):
+        r = L.root_record("01.1047", ["upa"])             # upa-dhṛ: the UC quotes Gītā 7.6 and 9.6
+        self.assertTrue(r["upasarga"]["glosses"])
+        self.assertTrue(all(g["gloss"] for g in r["upasarga"]["glosses"]))
+        self.assertNotIn("gītā", json.dumps(r, ensure_ascii=False))
+
+    def test_affix_record_gives_kashika_text(self):
+        a = L.affix_record("ap")
+        self.assertEqual(a["status"], "ok")
+        m = a["meanings"][0]
+        self.assertEqual((m["sutra"], m["sutra_text"]), ("3.3.57", "ṝdorap"))
+        self.assertIn("ap pratyayo bhavati", m["kashika"])
+        self.assertNotIn("kashika_collated_clean.txt", json.dumps(a, ensure_ascii=False))
+        g = L.affix_record("ghañ", sutra="3.3.18")["meanings"][0]
+        self.assertEqual(g["kashika"], "bhāve vācye dhātorghañ pratyayo bhavati")
+        self.assertEqual(g["examples"], ["pākaḥ", "tyāgaḥ", "rāgaḥ"])
+        self.assertEqual(L.affix_record("no-such-affix")["status"], "empty")
+
+
+class TestKoshaHeadwordExact(unittest.TestCase):
+    def test_nr_gender_label_is_not_the_word(self):
+        """nṛ's 134 'nā' hits were the Amarakośa's gender label (na nā = not masculine)."""
+        s, _, ex = L.kosha_senses("nṛ")
+        self.assertEqual(sorted(x["ref"] for x in s), ["Halāyudha 2.331", "Vaijayantī 4.4.3"])
+        self.assertEqual(ex["kosha_short_form_mentions_dropped"], 134)
+
+    def test_pronoun_metalanguage_is_not_the_word(self):
+        """para: the kośas' own 'param' (next) and 'paraḥ' gave 23 verse mentions; none is an entry for para."""
+        s, _, _ = L.kosha_senses("para")
+        self.assertFalse([x for x in s if "match" in x])
+        self.assertTrue(s)
+
+    def test_unanalysed_nanartha_line_kept(self):
+        """Amara 3.3 'pumbhāve tatkriyāyāṃ ca pauruṣaṃ' names pauruṣa; the JSON leaves the verse unanalysed."""
+        s, _, _ = L.kosha_senses("pauruṣa")
+        self.assertTrue(any("pumbhāve tatkriyāyāṃ ca pauruṣaṃ" in x["text"] for x in s))
+
+    def test_synonym_line_and_gender(self):
+        s, _, _ = L.kosha_senses("kha")
+        a = [x for x in s if x["ref"] == "Amara 1.2.167–168"][0]
+        self.assertEqual(a["gender"], ["napuṃ"])
+        self.assertIn("suravartma kham", a["text"])
+
+
+class TestSkdVcpClean(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.prakrti = L.lexical_record("prakṛti", compact=False)
+
+    def test_sridhara_on_7_4_is_gone(self):
+        t = json.dumps(self.prakrti, ensure_ascii=False)
+        self.assertNotIn("śrīdhara", t)
+        self.assertNotIn("ṭīkā", t)
+        self.assertNotIn("jīvabhūtāṃ", t)                 # Gītā 7.5 quoted under prakṛti
+        self.assertFalse([x for x in _strings(self.prakrti) if L.has_gita_text(x)])
+
+    def test_defining_clauses_kept(self):
+        skd = [e for e in self.prakrti["senses"]["skd_vcp"] if e["work"] == "Śabdakalpadruma"][0]
+        self.assertEqual(skd["senses"][0]["text"], "svabhāvaḥ | yoniḥ | liṅgam")
+        self.assertIn("pra + kṛ + ktin", skd["etymology"])
+        self.assertTrue(any("sattvarajastamasāṃ sāmyāvasthā" in s["text"] for s in skd["senses"]))
+        self.assertTrue(self.prakrti["naming"])          # the labelled nirukti of prakṛti is a naming passage
+
+    def test_heads_are_the_stem(self):
+        """ap ≠ the particle apa (SKD 'अप, व्य', VCP 'अप अव्य०'); nṛ ≠ the particle nā (SKD 'ना, व्य')."""
+        ap, _, _ = L.dictionary_senses("ap")
+        self.assertEqual([(e["work"], e["head"]) for e in ap], [("Vācaspatya", "ap")])
+        nr, _, _ = L.dictionary_senses("nṛ")
+        self.assertEqual(sorted(e["gender"] for e in nr), ["pu0", "puṃ"])
+        manas, _, _ = L.dictionary_senses("manas")
+        self.assertFalse([e for e in manas if e["gender"] == "puṃ"])   # SKD 'मनः, पुं' is mana (jaṭāmāṃsī)
+
+
+class TestNoWitnessBeforeM4(unittest.TestCase):
+    """Lead, 2026-11-11 (CRITIQUE_1 item 1): no lexical record of a 7.1–7.12 word holds commentary text, a
+    commentator named as attribution, or Gītā text, in any field."""
+
+    def test_records_of_7_1_to_7_12(self):
+        stems = set()
+        for v in range(1, 13):
+            g = json.loads((GRAMMAR_VERSES / f"7.{v}.json").read_text(encoding="utf-8"))
+            for w in g["words"]:
+                for a in [w.get("analysis")] + [o.get("analysis") for o in w.get("forks") or [] if isinstance(o, dict)]:
+                    if isinstance(a, dict) and a.get("stem"):
+                        stems.add(a["stem"])
+                        stems.update(m for m in (a.get("members") or []) if isinstance(m, str))
+        bad = []
+        for st in sorted(stems):
+            try:
+                r = L.lexical_record(st, compact=False)
+                c = L.lexical_record(st)
+            except ValueError:
+                continue
+            r = [r, c]
+            for t in _strings(r):
+                why = L.is_withheld(t)
+                if why:
+                    bad.append((st, why, t[:80]))
+        self.assertGreater(len(stems), 80)
+        self.assertEqual(bad, [])
+
+
+class TestPronominalAdjectivesAndGender(unittest.TestCase):
+    def test_para_apara_bhuyas_have_records(self):
+        for st in ("para", "apara", "bhūyas"):
+            r = L.lexical_record(st, compact=False)
+            self.assertEqual(r["status"], "ok", st)
+            self.assertTrue(r["senses"]["kosha"], st)
+
+    def test_lexicon_gender(self):
+        self.assertEqual(L.lexicon_gender("prabhā"), {"strī"})          # not masculine (gha 3.3.118 is wrong)
+        self.assertEqual(L.lexicon_gender("bala"), {"puṃ", "napuṃ"})
+        self.assertEqual(L.lexicon_gender("prakṛti"), {"strī"})
+        self.assertEqual(L.lexicon_gender("sāttvika"), {"puṃ", "strī", "napuṃ"})   # triṣu
+        self.assertEqual(L.lexicon_gender("sūtra"), {"napuṃ"})
+        e = L.lexicon_gender_evidence("dhṛtarāṣṭra")
+        self.assertIn(e["status"], ("ok", "empty"))
+        self.assertEqual(L.lexicon_gender_evidence("xyzzy")["status"], "empty")
+
+
+class TestCompactView(unittest.TestCase):
+    """Lead, 2026-11-11: what a scholar needs, ≤ ~15k chars of lexical + morpheme material per verse."""
+
+    def test_same_sense_once_with_every_work(self):
+        r = L.lexical_record("prakṛti")
+        sv = [s for s in r["senses"] if s["sense"].startswith("svabhāv")]
+        self.assertEqual(len(sv), 1)
+        self.assertTrue({"SKD 1", "VCP 1"} <= set(sv[0]["works"]))
+        self.assertTrue(any(w.startswith("Amara") for w in sv[0]["works"]))
+        self.assertEqual(r["gender"], ["strī"])
+
+    def test_synonym_lists_are_not_senses(self):
+        """SKD vāyu: 'tatparyyāyaḥ | śvasanaḥ | sparśanaḥ …' is the kośa's synonym line, not a list of senses."""
+        r = L.lexical_record("vāyu")
+        self.assertFalse([s for s in r["senses"] if s["sense"] in ("śvasanaḥ", "mātariśvā")])
+        self.assertIn("mātariśvā", r["synonym_lines"][0]["text"])
+
+    def test_naming_only_for_names(self):
+        self.assertIn("naming", L.lexical_record("dhanaṃjaya"))
+        self.assertNotIn("naming", L.lexical_record("yoga"))
+
+    def test_members_only_when_the_compound_has_no_entry(self):
+        r = L.lexical_record("dhanaṃjaya", members=["dhana", "jaya"])
+        self.assertEqual(r["members"], ["dhana", "jaya"])           # its own entry covers it
+        j = L.lexical_record("bharatarṣabha", members=["bharata", "ṛṣabha"])
+        self.assertTrue(all(isinstance(m, dict) for m in j["members"]))
+
+    def test_size(self):
+        for st in ("prakṛti", "kha", "rasa", "yoga", "vāyu"):
+            self.assertLess(len(json.dumps(L.lexical_record(st), ensure_ascii=False)), 3500, st)
