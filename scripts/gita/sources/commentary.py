@@ -15,6 +15,14 @@ glosses_for_word(locus, form, stem=None, members=None, occurrence=0) -> list[dic
     that the commentary record keeps as one token), aligned by the word and the gloss's pratīka, never by
     token index (see its docstring).
 
+witnesses_for_word(locus, i, members=None, *, record=None, words=None, provenance=False) -> dict
+verse_witnesses_selected(locus, *, record=None, words=None, provenance=False) -> dict
+    The commentaries' material on grammar word i (or on every word of the verse), selected by code for the
+    witness stage (M4) and the word studies only; nothing before the witness stage may read it. Per word:
+    vigraha, construal (and derivation) sentences, disputes naming the other reading, short synonym glosses,
+    each {text, works, kind, alignment}; identical text from several works is one item; one attribution line
+    per work; no loci, paths, spans or schema (sources only with provenance=True). See their docstrings.
+
 term_passages(term: str) -> dict
     Input: a Gītā term in IAST (a headword such as "prakṛti" or one of its listed forms).
     Output: {"term", "forms", "gita_verses", "defining_passages": [{work_id, locus, quote, kind, gita,
@@ -2547,15 +2555,22 @@ def _names(pratika: str, keys: list[str]) -> bool:
     return any(p.startswith(k) or (len(k) >= 5 and k in p) for k in keys)
 
 
-def glosses_for_word(locus: str, form: str, stem: str | None = None, members=None, occurrence: int = 0,
-                     record: dict | None = None) -> list[dict]:
+def glosses_for_word(locus: str, form: str, stem: str | None = None, members=None, occurrence: int | None = None,
+                     record: dict | None = None, token: int | None = None) -> list[dict]:
     """The word glosses of one verse word, aligned by the word itself, never by token index.
 
     Input: a BORI locus "C.V"; `form`: the verse word as another layer writes it (the grammar layer splits
     sandhi differently: 'mayā', 'anagha' where the commentary record has one token 'mayānagha'); `stem`
     and `members`: its stem and compound members, if known; `occurrence`: which occurrence of the form in
-    the verse (0 = first); `record`: the verse's witness record (read when None).
-    Output: the record's word_glosses that belong to this word, each with `aligned_by`:
+    the verse (0 = first; None = the first, marked ambiguous when the form occurs in more than one token);
+    `record`: the verse's witness record (read when None); `token`: the BORI token known to hold the word
+    (the grammar record's `bori_token`), which replaces the search by form.
+    Output: the record's word_glosses that belong to this word, each with `aligned_by` and `alignment`
+    ("exact" when the token is this word alone, "by_pratika" when the pratīka picks this word out of a
+    token of several words, "ambiguous" when the occurrence was not given and the form occurs in more than
+    one token). An occurrence or token that does not exist returns one record
+    {"alignment": "misaligned", "form", "occurrence", "tokens"} instead of a neighbouring token's glosses;
+    callers keep only rows whose alignment is not "misaligned".
     - "token": the commentary token is this word alone (its letters equal the form's, sandhi aside, and the
       stem, when given, begins it: given form 'mayānagha' and stem 'anagha', the token holds two words);
     - "pratika": the token holds this word with others, and the gloss's pratīka names this word (begins
@@ -2572,9 +2587,21 @@ def glosses_for_word(locus: str, form: str, stem: str | None = None, members=Non
     # vowel length folded: a word whose first vowel merged with the last of the word before (mayā + anagha
     # written mayānagha) is found inside the token
     cands = [t for t in rec["tokens"] if core and _fold(core) in _fold(_letters(t["pada"]))]
-    if not cands:
+    if token is not None:
+        tok = next((t for t in rec["tokens"] if t["i"] == token), None)
+        if tok is None:
+            return [{"alignment": "misaligned", "form": form, "occurrence": occurrence, "tokens": [token]}]
+        cands = [tok]
+    elif not cands:
         return []
-    tok = cands[min(occurrence, len(cands) - 1)]
+    elif occurrence is not None and not 0 <= occurrence < len(cands):
+        return [{"alignment": "misaligned", "form": form, "occurrence": occurrence,
+                 "tokens": [t["i"] for t in cands]}]
+    else:
+        tok = cands[occurrence or 0]
+    exact_tokens = [t for t in rec["tokens"] if _letters(t["pada"]) == f or
+                    bool({_letters(x) for x in _restore(t["pada"])} & restored)]
+    ambiguous = occurrence is None and token is None and len(exact_tokens) > 1
     whole = bool({_letters(x) for x in _restore(tok["pada"])} & restored) or _letters(tok["pada"]) == f
     if whole and stem and len(_letters(stem)) >= 3 and \
             not _fold(_letters(tok["pada"])).startswith(_fold(_letters(stem))[:3]):
@@ -2588,10 +2615,661 @@ def glosses_for_word(locus: str, form: str, stem: str | None = None, members=Non
         if tok["i"] not in toks:
             continue
         if whole:
-            out.append({**g, "aligned_by": "token"})
+            out.append({**g, "aligned_by": "token", "alignment": "ambiguous" if ambiguous else "exact"})
         elif (g.get("member") and g["member"] in mem) or _names(g["pratika"], keys):
-            out.append({**g, "aligned_by": "pratika"})
+            out.append({**g, "aligned_by": "pratika", "alignment": "ambiguous" if ambiguous else "by_pratika"})
     return out
+
+
+# ------------------------------------------------------------------------------------------- witness selection (M4)
+# What a scholar reads a commentary for, selected per grammar word for the witness stage (M4) and the word
+# studies only; nothing before the witness stage may read it. Joined to the word by its form, case and
+# number and by the commentator's pratīka, never by index. See witnesses_for_word.
+GRAMMAR_DIR = ROOT / "internal/gita_pipeline/sources/grammar/verses"
+_VIB = {"prathamā": "praTamA", "dvitīyā": "dvitIyA", "tṛtīyā": "tftIyA", "caturthī": "caturTI",
+        "pañcamī": "paYcamI", "ṣaṣṭhī": "zazWI", "saptamī": "saptamI", "sambodhana": "samboDanam"}
+_VAC = {"ekavacana": "eka", "dvivacana": "dvi", "bahuvacana": "bahu"}
+_TAIL = ("eva", "api", "ca", "tu", "hi", "vā")
+_PARTICIPLE = {"śatṛ", "śānac", "kta", "ktavatu", "cānaś", "kānac", "kvasu"}
+# a gloss word that opens, introduces or comments on the commentary rather than saying what the word means
+_LEADIN = re.compile(r"(?:āha|āhuḥ)$|āśa[ṃṅ]k|^ity?ata|ityāha|pradarśya|vyācaṣṭe|sphuṭayati|vyākaroti|upavarṇya|"
+                     r"avatārayati|ityādinā|prapañcayati|darśayati|kathayati|viśadayan|^(?:apara|anye|kecit|"
+                     r"aparastu|kecittu|anyetu)")
+_META = re.compile(r"^(?:vākya|sa[ṃm]ba[ṃn]dh|anvay|adhyāhār|kriyāviśeṣaṇ|viśeṣaṇ|viv[ai]kṣ|prakṛt[aā]|"
+                   r"śeṣa[ḥsṃm]?$|śloka|pad(?:ābhyāṃ|ābhyām|asya|ena|am|aṃ)$|vyākhyā|pakṣa|ity|iti[a-zāīū])|"
+                   r"(?:artha[ḥs]?|artho|bhāva[ḥs]|bhāvo|abhiprāya[ḥs]?|virodha[ḥs]?|(?<!pr)(?<=[a-zāīūṛṃḥ])okta[mṃ])$")
+_INNER_ITI = re.compile(rf"(?<![nd])[ie]ty[aāuūeo][{IAST_LETTERS}]")
+_PERSONAL = {norm_final(x) for x in ("aham", "tvam", "vayam", "yūyam")}
+_SARVA = re.compile(r"^sarv(?:aḥ|o|am|aṃ|e|eṣāṃ|eṣām|asya|ena|asmin|aiḥ|ān|āṇi|āni|ā|āḥ|asmai|asmāt|eṣu|aś|aṃ)$")
+_CLOSER_END = re.compile(r"(?:ity|iti|t)\s*(?:arthaḥ|bhāvaḥ|abhiprāyaḥ)$")
+_ADVERB_IDIOM = re.compile(r"^yathā (?:syāt|syāttathā|bhavati|bhavaty|bhavet)\s*(?:tathā|evam|evaṃ)?$")
+# statements: construal (which word goes with which, kriyāviśeṣaṇa or adjective, adhyāhāra), derivation
+# (the word's affix, root, prefix or the word as a word), dispute (another reading named and argued)
+_ST_CONSTRUAL = re.compile(r"kriyāviśeṣaṇ|viśeṣaṇ(?:am|aṃ|atvena|atvam|atvaṃ)\b|samānādhikaraṇ|vaiyadhikaraṇ|"
+                           r"adhyāhār|anvay|(?:iti|ity|anena|ityanena|ena)\s*(?:saṃ|sam)bandh|sambandhitvena|"
+                           r"saṃbandhitvena|\biti śeṣaḥ|tiśeṣaḥ|anuṣaṅg|anuṣajya|anukṛṣ|vākyadvay|vākyabhed|"
+                           r"kriyāpad|kartṛvācak|karmavācak|karmaṇi prayog|kartari prayog|[ti]itivat\b")
+_ST_DERIVATION = re.compile(r"śabd(?:aḥ|o|asya|ena|ayoḥ|au|ena)|upasarg|pratyay|\bdhātu|śat[rṛ](?!u)|śānac|vyutpatti|"
+                            r"nirukt|\bpadasya\b|itipadasya|yaugik|rūḍhi|\bāṅ\b|āṅo")
+_ST_DISPUTE = re.compile(r"apākartu[mṃ]|nirāsārtha[mṃ]|nirasta[mṃ]|nirākṛta[mṃ]|pratyukta[mṃ]|parāsta[mṃ]|"
+                         r"(?:\b|(?<=[dtn]))ayukt(?:am|aṃ|ā|aḥ)\b|\bna yukta[mṃ]|anupapanna[mṃ]|\basaṃgata[mṃ]|nirarthak|"
+                         r"\biti kecit|\bity eke\b|\bkecit tu\b|kecittu|\bkecid āhuḥ|\bkecid vadanti|\banye tu\b|"
+                         r"anyetu|\bapare tu\b|aparetu|\baparas tu\b|aparastu|\bkaścit\s*[\[(](?:śā|śa|rā|bhā)|iti cen na|\bity anye\b|"
+                         r"\bity apare\b|ityanye|ityapare|ityeke|kleśo ?'tiricyate|\bupekṣya[mṃ]|vyākhyātavān|"
+                         r"vyākhyātavantaḥ|ityekadeśinaḥ|iti pare\b|bhāskar|paroktam|paroktaṃ|iti vācyam|iti vācyaṃ|tivācyam|yattu\b|yat tu\b|"
+                         r"\btad asat|tadasat|anyathā vyākhyā|vyākhyānam|vyākhyānaṃ")
+MAX_STATEMENT_CHARS = 320
+MAX_VERSE_CONSTRUAL_CHARS = 420
+
+
+def _grammar_words(locus: str) -> list[dict]:
+    """The grammar layer's words of a verse, read from its built store (the record verse_grammar returns)."""
+    c, v = parse_locus(locus)
+    f = GRAMMAR_DIR / f"{c}.{v}.json"
+    if not f.exists():
+        raise FileNotFoundError(f"grammar record missing: {f} (build the grammar store)")
+    return json.loads(f.read_text(encoding="utf-8"))["words"]
+
+
+def work_name(work_id: str) -> str:
+    """The name a selected witness gives a work: its author (Vallabha without the gita/gita caveat)."""
+    return re.sub(r"\s*\(.*\)$", "", WORKS[work_id]["author"])
+
+
+def attribution(work_id: str) -> str:
+    """One line per work: author, work, tradition, and the root text a sub-commentary explains."""
+    w = WORKS[work_id]
+    line = f"{work_name(work_id)}, {w['work']} — {w['tradition']}"
+    if w.get("comments_on"):
+        line += f"; explains {work_name(w['comments_on'])}"
+    if "(gita/gita label)" in w["author"]:
+        line += "; author as labelled by the gita/gita edition"
+    return line
+
+
+@dataclass
+class _Word:
+    """A grammar word as the selection compares it: keys (its forms, sandhi-variable final reduced),
+    readings (case and number, or person and number), whether it is indeclinable, a participle, its stem
+    and compound members, and the BORI token that holds it."""
+    i: int
+    form: str
+    pada: str
+    token: int
+    keys: set
+    readings: frozenset
+    avyaya: bool
+    participle: bool
+    masc_nom_sg: bool
+    stem: str
+    members: set
+    shared: bool                      # the token holds other grammar words too (neha = na + iha)
+    content: bool                     # not a pronoun or particle
+    vocative: bool = False
+
+
+def _word_view(w: dict, words: list[dict], units: list[Unit]) -> _Word:
+    a = w.get("analysis") or {}
+    shared = sum(1 for x in words if x.get("bori_token") == w.get("bori_token")) > 1
+    keys = set()
+    for f in (w.get("pada"), a.get("pausal")) + (() if shared else (w.get("form"),)):
+        if f:
+            keys |= {norm_final(_letters(x)) for x in _restore(f) + [f]}
+    keys = {k for k in keys if k}
+    pada = w.get("pada") or w["form"]
+    if a.get("vibhakti") in _VIB and a.get("vacana") in _VAC:
+        cs, nb = _VIB[a["vibhakti"]], _VAC[a["vacana"]]
+        r = {("sup", cs, nb)}
+        if cs in ("praTamA", "dvitIyA") and (a.get("linga") == "napuṃsakaliṅga" or
+                                             "napuṃsakaliṅga" in (a.get("linga_options") or [])):
+            r.add(("sup", "dvitIyA" if cs == "praTamA" else "praTamA", nb))     # neuter: nominative = accusative
+    else:
+        r = set(morph_any(pada))
+    krt = a.get("krt") if isinstance(a.get("krt"), dict) else {}
+    avyaya = bool(a.get("avyaya")) or a.get("kind") == "avyaya" or (krt or {}).get("name") in ("ktvā", "lyap", "tumun") \
+        or (not a.get("vibhakti") and not a.get("lakara") and ("avy",) in r)        # the grammar undecided: purā
+    unit = next((u for u in units if u.token == w.get("bori_token")), None)
+    members = {norm_word(m) for m in (a.get("members") or []) if m and len(m) >= 3}
+    if unit is not None and not shared:
+        whole = _letters(a.get("stem") or pada)
+        for m in {m for m in unit.stems.values() if m and len(m) >= 3}:
+            mb = _letters(m)
+            k = whole.find(mb[:-1]) if len(mb) > 3 else whole.find(mb)
+            # a member is a part of the word with another part beside it: sa-vijñāna, āsakta-manas; not the
+            # word less its affix (prakāśa-ka) or less one letter (a-nāmaya, the negative, is handled apart)
+            if (k == 0 and len(whole) - len(mb) >= 3) or k >= 2:
+                members.add(norm_word(m))
+    return _Word(i=w["i"], form=w["form"], pada=pada, token=w.get("bori_token"), keys=keys,
+                 readings=frozenset(r), avyaya=avyaya, participle=(krt or {}).get("name") in _PARTICIPLE,
+                 masc_nom_sg=a.get("linga") == "puṃliṅga" and not a.get("linga_options") and
+                 a.get("vibhakti") == "prathamā" and a.get("vacana") == "ekavacana",
+                 stem=_letters(a.get("stem") or ""), members=members, shared=shared,
+                 content=_classify(pada) == "content" and
+                 (a.get("stem") or "") not in ("tad", "yad", "idam", "etad", "asmad", "yuṣmad", "kim", "adas"),
+                 vocative=a.get("vibhakti") == "sambodhana")
+
+
+def _same(a: str, b: str) -> bool:
+    """Two writings of one form: equal with the sandhi-variable final reduced (and a final nasal doubled
+    before a vowel undone: yuñjann); 6+ letters with vowel length confused outside the ending; or the last
+    letter changed in sandhi (jñātveti -> jñātva for jñātvā)."""
+    a, b = (norm_final(re.sub(r"(ṃn|nn|ṅṅ)$", "n", x)) for x in (a, b))
+    if a == b:
+        return True
+    if len(a) >= 6 and len(b) >= 6 and a[-2:] == b[-2:] and _fold(a[:-2]) == _fold(b[:-2]):
+        return True
+    return len(a) > 3 and len(a) == len(b) and a[:-1] == b[:-1] and \
+        frozenset((a[-1], b[-1])) in _SANDHI_FINALS
+
+
+# final letters that one word takes in different sandhi (yatate is not yatati)
+_SANDHI_FINALS = {frozenset(x) for x in ("iy", "īy", "uv", "ūv", "aā", "ea", "oa", "dt", "nt", "dn", "ṃm", "ṃn",
+                                         "ḥs", "ḥr", "ḥo", "sr", "kg", "ṭḍ", "cj", "ct", "jt")}
+
+
+def _pratika_variants(p: str) -> set:
+    p0 = _letters(_strip_iti(p))
+    p0 = p0[2:] if p0.startswith("he") and len(p0) > 5 else p0
+    out = {p0}
+    for t in _TAIL:                                  # kaścideva -> kaścid, jñānamapi -> jñānam
+        for q in list(out):
+            if q.endswith(t) and len(q) > len(t) + 2:
+                out.add(_letters(_strip_iti(q[: -len(t)])))
+    out |= {q + "ḥ" for q in out if q.endswith("a") and len(q) >= 4}     # 'madāśraya iti': visarga lost
+    return {x for x in out if x}
+
+
+def _names_word(pratika: str, w: _Word, toks: list[tuple[int, str]]) -> str | None:
+    """How a commentary word names grammar word w: "word" (its form in its case and number), "phrase"
+    (adjacent verse words written together, mayyāsaktamanāḥ), "member" (a compound member, āsaktaṃ for
+    āsaktamanāḥ; not the word less a negative prefix, saṃśayam for asaṃśayam), "sabda" (the word cited as a
+    word: sahasraśabdasya, asaṃśayamitipadasya) or None."""
+    pv = _pratika_variants(pratika)
+    if any(_same(p, k) for p in pv for k in w.keys):
+        return "word"
+    verse_keys = {_letters(t) for _, t in toks}
+    if any(len(k) >= 6 and len(p) >= len(k) + 3 and _same(p[-len(k):], k) and
+           not any(_same(p, vk) for vk in verse_keys) for p in pv for k in w.keys):
+        return "fused"                # kurvanmadāśrayaḥ; not savijñānaṃ for jñānam (another verse word)
+    raw = _letters(pratika)
+    m = re.search(r"śabd|itipad|padasya|padena|kāra(?:ḥ|eṇa|asya|o)", raw)
+    if m and m.start() >= 2:
+        base = _letters(_strip_iti(raw[: m.start()]))
+        stem = w.stem
+        names = {k for k in w.keys} | ({stem} if len(stem) >= 2 else set()) | w.members
+        fb = _fold(base)
+        if any(base == k or (len(k) >= 3 and _same(base, k)) or
+               (len(k) >= 3 and len(k) - len(base) in (0, 1) and _fold(k).startswith(fb)) for k in names):
+            return "sabda"
+        # a dvandva of cited words (jñānavijñāna-śabdayoḥ): this word is one side, another verse word the other
+        others = [_fold(_letters(t)) for _, t in toks if len(_letters(t)) >= 4]
+        for x in names:
+            if len(x) < 5:
+                continue
+            fx = _fold(x)[:-1]
+            i = fb.find(fx)
+            if i < 0:
+                continue
+            side = fb[:i] if i else fb[i + len(fx) + 1:]
+            if len(side) >= 3 and any(o[:3] == side[:3] and o[:len(fx)] != fx for o in others) and \
+                    (i == 0 or i >= 3):
+                return "sabda"
+    for p in pv:
+        for a in range(len(toks)):
+            s = ""
+            for b in range(a, min(a + 4, len(toks))):
+                s += toks[b][1]
+                if b > a and toks[a][0] <= w.token <= toks[b][0] and _same(p, s):
+                    return "phrase"
+    whole = _letters(w.pada)
+    for p in pv:
+        for mb in w.members:
+            if len(mb) >= 4 and mb != whole and _fold(p).startswith(_fold(mb)[:-1]) and len(p) <= len(mb) + 4 \
+                    and (p[len(mb) - 1:] in ENDINGS or p[len(mb):] in ENDINGS or _fold(p) == _fold(mb)) \
+                    and not whole.startswith(("a" + mb[:3], "an" + mb[:3], "nis" + mb[:3], "nir" + mb[:3],
+                                              "niḥ" + mb[:3], "dur" + mb[:3])):
+                return "member"
+    return None
+
+
+def _bare(w: str) -> str:
+    """A word less fused particles before and after (caivāhameva -> aham)."""
+    w = norm_word(w)
+    for _ in range(3):
+        w0 = w
+        w = re.sub(r"^(?:caiv|cāp|tv|hy)(?=[aāiīuū])", "", w)
+        w = re.sub(r"^(?:ā)(?=h)", "a", w)
+        w = re.sub(r"(?:eva|ev|api|apy|ca)$", "", w) if len(w) > 5 else w
+        if w == w0:
+            break
+    return w
+
+
+def _drop_iti(w: str) -> str:
+    """A gloss word without a fused iti, short words too (eveti -> eva, ceti -> ca)."""
+    w = norm_word(w)
+    for suf, add in (("īti", "i"), ("ūti", "u"), ("eti", "a"), ("ity", ""), ("iti", "")):
+        if w.endswith(suf) and len(w) > len(suf):
+            return w[: -len(suf)] + add
+    return w
+
+
+def _strip_fused(word: str, others: set) -> str:
+    """A gloss word fused with the next verse word (tubhyamahaṃ -> tubhyam) loses it."""
+    n = norm_word(word)
+    for k in sorted(others, key=len, reverse=True):
+        if len(k) >= 3 and len(n) > len(k) + 2 and norm_final(n).endswith(k):
+            return n[: len(n) - len(k)]
+    return n
+
+
+def _synonym_or_vigraha(g: dict, w: _Word, how: str, others: set, text: str) -> tuple[str | None, str]:
+    """The category of a stored word gloss for word w, or (None, reason). A vigraha (… yasya saḥ, tena …
+    sahitam) must name a member of the word; a synonym is at most two words, or closed by 'ity arthaḥ', and
+    its last content word agrees with the word in case and number (gender too for a participle); an
+    indeclinable takes an indeclinable, an adverb or an instrumental."""
+    t = g["gloss"].strip()
+    if "…" in t or "[cite" in t or "(" in t:
+        return None, "joined"
+    words = [y for x in WORD_TOKEN.finditer(t) for y in re.split(r"(?<=[^\s'’])(?=['’])", x.group(0)) if y]
+    nws = [norm_word("a" + x[1:] if x.startswith(("'", "’")) else x) for x in words]     # 'ham = aham
+    if any(_LEADIN.search(x) for x in nws):
+        return None, "lead-in"
+    if _letters(_strip_iti(t)) == _letters(_strip_iti(g["pratika"])):
+        return None, "pratīka repeated"
+    while nws and any(_same(_letters(nws[0]), k) for k in w.keys):
+        nws = nws[1:]                                 # 'mayi parameśvare …': the word repeated, then its gloss
+    if nws and _ADVERB_IDIOM.match(" ".join(nws)) and how != "phrase":
+        return "adverb", ""
+    if not nws or not _content(nws, set()):
+        return None, "particle or pronoun only"
+    after = text[g["span"][1]: g["span"][1] + 16]
+    closed = bool(re.match(r"\s*(?:ity|iti)\s*(?:arthaḥ|bhāvaḥ)|\s*tyarthaḥ", after)) or \
+        bool(_CLOSER_END.search(" ".join(nws)))
+    joined = " ".join(nws)
+    rel = any(x in RELATIVE or x in RELATIVE_NOM for x in nws[:6])
+    sahita = re.search(r"(?:sahit|yukt)", joined) and any(x in ("tena", "tayā", "taiḥ") or
+                                                         x.endswith(("ena", "eṇa", "ayā")) for x in nws)
+    gen = any(x in ("tasya", "tasyāḥ", "tayoḥ", "teṣāṃ", "teṣām", "tāsāṃ", "tāsām") for x in nws[:2])
+    names_member = how == "member" or any(_fold(mb)[:max(3, len(mb) - 2)] in _fold(_letters(x))
+                                          for x in nws for mb in w.members if len(mb) >= 3)
+    if rel or sahita or (gen and names_member and w.members):
+        if names_member:
+            return "vigraha", ""
+        return None, "vigraha of another word"
+    if how == "phrase":
+        return None, "phrase pratīka"
+    if _ADVERB_IDIOM.match(joined):
+        return "adverb", ""
+    if any(_META.search(x) for x in nws if not _CLOSER_END.search(x)) or \
+            any(_INNER_ITI.search(_CLOSER_END.sub("", x)) for x in nws):
+        return None, "statement word"
+    if any(x in ("na", "natu", "nahi", "naca") for x in nws):
+        return None, "negation"
+    core = [_CLOSER_END.sub("", x).strip() if _CLOSER_END.search(x) else x for x in nws]
+    core = [_drop_iti(x) for x in core if x]
+    core = [x for x in core if norm_final(_bare(x)) not in _PRON_F]
+    core = [x for x in core if len(_letters(x)) > 2 and x not in STOP and x not in GLUE and x not in CONNECTIVE
+            and x != "san" and norm_final(x) not in _PRON_F and norm_final(x) not in _PART_F and not _SARVA.match(x)]
+    if not core:
+        return None, "particle or pronoun only"
+    if any(_same(_letters(x), k) for x in core for k in w.keys):
+        return None, "the word itself again"
+    if w.stem not in ("asmad", "yuṣmad") and any(norm_final(x) in _PERSONAL for x in nws):
+        return None, "a sentence (I, you)"
+    if w.stem in ("asmad", "yuṣmad") and re.match(r"(?:ma[dtcjn]|tva[dtcjn])", _letters(core[-1])):
+        return None, "a compound of the pronoun, not its gloss"
+    if re.match(r"\s*\S*(?:itivat|tivat)\b", text[g["span"][1]: g["span"][1] + 30]):
+        return None, "an analogy"
+    if not (len(core) <= 2 or closed):
+        return None, "long"
+    if how == "member" and len(core) > 2:
+        return None, "long"
+    if any(_same(_letters(x), k) for x in core for k in others):
+        return None, "another verse word"
+    last = _strip_fused(core[-1], others)
+    if len(w.stem) >= 3 and _letters(last).startswith(w.stem) and _letters(last)[len(w.stem):] in ENDINGS:
+        return None, "another case of the word"
+    if how == "member" and any(len(mb) >= 4 and _fold(_letters(x)).startswith(_fold(mb)[:-1]) and
+                               not _fold(_letters(_strip_iti(g["pratika"]))).startswith(_fold(mb)[:-1])
+                               for x in core for mb in w.members):
+        return None, "another member of the word"
+    lr = morph(last)
+    if lr and all(x[0] == "avy" for x in lr) and len(core) > 1:
+        lr = morph(_strip_fused(core[0], others)) or lr
+    if w.avyaya:
+        for x in core:
+            xr = morph(x)
+            if xr and not any(t[0] == "avy" for t in xr) and \
+                    not re.search(r"(?:tayā|tvena|taḥ|vat|am|aṃ|eṇa|ena|ayā|ya|tvā)$", x):
+                return None, "case"
+        return "synonym", ""
+    pr = morph(_letters(_strip_iti(g["pratika"]))) if how == "member" else w.readings
+    if any(x[0] == "tin" for x in pr) and not any(x[0] == "sup" for x in pr):
+        if lr and not _agrees(lr, pr):
+            return None, "person or number"
+        return "synonym", ""
+    if lr and any(x[0] == "sup" for x in lr) and pr and not _agrees(lr, pr):
+        return None, "case"
+    if lr and all(x[0] == "tin" for x in lr):
+        return None, "verb"
+    if w.participle and w.masc_nom_sg and re.search(r"(?:am|aṃ)$", last) and not re.search(r"(?:am|aṃ)$", w.pada):
+        return None, "gender"
+    return "synonym", ""
+
+
+def _vigraha_cut(text: str) -> str:
+    """A vigraha to its correlative (… āśrayo yasya saḥ), or to its relative when no correlative follows
+    within three words (ahameva parameśvara āśrayo yasya | tu natu …)."""
+    ws = [(m.start(), m.end(), norm_word(m.group(0))) for m in WORD_TOKEN.finditer(text)]
+    rel = next((k for k, x in enumerate(ws) if x[2] in RELATIVE or x[2] in RELATIVE_NOM), None)
+    if rel is None:
+        return text
+    cor = next((k for k in range(rel + 1, min(len(ws), rel + 4)) if ws[k][2] in CORRELATIVE), None)
+    end = ws[cor if cor is not None else rel][1]
+    if cor is not None and cor + 1 < len(ws) and ws[cor + 1][2][:4] == (ws[0][2][:4] if ws else ""):
+        end = ws[cor + 1][1]
+    return text[:end]
+
+
+def _fused_parts(tok: str, wv: list, nm) -> list:
+    """Verse words written together with commentary letters between none (kaścidvettyeveti -> kaś cit,
+    vetti): a split of the word whose two sides each name a verse word. nm(text, word) names a word."""
+    t = _letters(tok)
+    if len(t) < 8:
+        return []
+    for cut in range(4, len(t) - 3):
+        left = [w for w in wv if nm(t[:cut], w)]
+        if not left:
+            continue
+        right = [w for w in wv if nm(t[cut:], w) or nm(t[cut:] + "i", w)]
+        if right:
+            return left + right
+    return []
+
+
+def _verse_tokens(words: list[dict]) -> list[tuple[int, str]]:
+    toks = []
+    for x in words:
+        if not toks or toks[-1][0] != x.get("bori_token"):
+            toks.append((x.get("bori_token"), _letters(x["form"])))
+    return toks
+
+
+def _sentences(text: str) -> list[tuple[int, int]]:
+    """Sentences of a passage: clauses cut at the daṇḍa (outside citations), and after 'ity arthaḥ'."""
+    out = []
+    for a, b in _clauses(text):
+        pos = a
+        for m in re.finditer(r"(?:ity|iti)\s*(?:arthaḥ|bhāvaḥ)|tyarthaḥ|tibhāvaḥ", text[a:b]):
+            out.append((pos, a + m.end()))
+            pos = a + m.end()
+        if text[pos:b].strip():
+            out.append((pos, b))
+    return [(a + len(text[a:b]) - len(text[a:b].lstrip()), b) for a, b in out if text[a:b].strip()]
+
+
+def _statements(rec: dict, wv: list[_Word], toks) -> tuple[dict, list]:
+    """Statements about verse words cut from the passages by sentence: {grammar i: [(kind, work, text,
+    passage, span, alignment)]}, and the verse-level construals [(work, text, n_words, passage, span)]."""
+    per: dict[int, list] = {}
+    verse_level = []
+    memo: dict = {}
+
+    def nm(t: str, w: _Word):
+        if (t, w.i) not in memo:
+            memo[(t, w.i)] = _names_word(t, w, toks)
+        return memo[(t, w.i)]
+    for pi, p in enumerate(rec["passages"]):
+        text = p["text"]
+        lead_targets: set = set()
+        sents = _sentences(text)
+        for si, (a, b) in enumerate(sents):
+            s = text[a:b].strip(" .,;:!?–-")
+            prev_lead, lead_targets = lead_targets, set()
+            ws0 = [m.group(0) for m in WORD_TOKEN.finditer(s)]
+            if ws0 and re.search(r"(?:iti|ity|īti|eti|ūti)$", norm_word(ws0[-1])):
+                # a sentence that is only a pratīka ('idam iti |'), or ends by quoting one after 'āha' (… ity
+                # ata āha idam iti |): the next sentence is about that word
+                ah = next((k for k in range(len(ws0) - 1, -1, -1) if _AHA.search(norm_word(ws0[k]))), None)
+                tail = ws0 if len(ws0) <= 3 else (ws0[ah + 1:] if ah is not None and len(ws0) - ah <= 4 else [])
+                lead_targets = {w.i for w in wv for t in tail if nm(t, w)}
+                if len(ws0) <= 3:
+                    continue
+            lead_targets_cur = prev_lead
+            if len(s) < 8 or re.search(r"āśa[ṃṅ]k", s):
+                continue
+            ws = [(m.start(), m.group(0)) for m in WORD_TOKEN.finditer(s)]
+            verse_spans = [(st, st + len(t)) for st, t in ws if any(nm(t, w) == "word" for w in wv)]
+
+            def marker(rx):
+                return any(not any(a2 <= m.start() < b2 for a2, b2 in verse_spans) for m in rx.finditer(s))
+            kind = "dispute" if marker(_ST_DISPUTE) else "construal" if marker(_ST_CONSTRUAL) else \
+                "derivation" if marker(_ST_DERIVATION) else None
+            if kind is None:
+                continue
+            ws = [(m.start(), m.group(0)) for m in WORD_TOKEN.finditer(s)]
+            named, marked = {}, set()
+            times: dict[int, int] = {}
+            pos: dict[int, list] = {}
+            run_marked: set = set()
+            other_cited = False                  # the sentence cites a word that is not in the verse (itiśabdaḥ)
+            for k, (_, tok) in enumerate(ws):
+                if tok.startswith("["):
+                    continue
+                hits_k = [(w, nm(tok, w)) for w in wv]
+                hits_k = [(w, h) for w, h in hits_k if h]
+                if not hits_k:
+                    for w in _fused_parts(tok, wv, nm):         # kaścidvettyeveti: kaś cid + vetti
+                        named.setdefault(w.i, "fused")
+                        times[w.i] = times.get(w.i, 0) + 1
+                nxt = norm_word(ws[k + 1][1]) if k + 1 < len(ws) else ""
+                fused_iti = re.search(r"(?:iti|īti|eti|ūti|ity)$", norm_word(tok)) is not None
+                # a member, or a pronoun or particle, is named in a statement only as a cited word (āsakteti,
+                # hiśabdaḥ), never by occurring in the commentator's own sentence (sarvam, ca, iti)
+                hits_k = [(w, h) for w, h in hits_k if
+                          (h != "member" or fused_iti or nxt.startswith(("ity", "iti"))) and
+                          (w.content or h == "sabda")]
+                if not hits_k and re.search(r"śabd(?:a[ḥs]|o|asya|ena|ayoḥ|au)", norm_word(tok)) and \
+                        len(_letters(tok)) >= 6:
+                    other_cited = True
+                for w, how in hits_k:
+                    times[w.i] = times.get(w.i, 0) + 1
+                    pos.setdefault(w.i, []).append(k)
+                    named.setdefault(w.i, how)
+                    if how in ("sabda", "phrase") or fused_iti or re.search(r"(?:śabd|pad)", norm_word(tok)[-8:]) \
+                            or nxt.startswith(("ity", "iti")):
+                        marked.add(w.i)
+                        run = {w.i}
+                        j = k - 1                     # 'asaṃśayaṃ samagram ity ubhayaṃ': the run before iti
+                        while j >= 0 and (fused_iti or nxt.startswith(("iti", "ity"))):
+                            prev = [x for x in wv if nm(ws[j][1], x) and (x.content or nm(ws[j][1], x) == "phrase")]
+                            if not prev:
+                                break
+                            run |= {x.i for x in prev}
+                            j -= 1
+                        if len(run) > 1:              # a vocative inside a quoted clause is not its subject
+                            run = {x.i for x in wv if x.i in run and not x.vocative}
+                            run_marked |= run
+                        marked |= run
+            # a repeated form (kaś cit … kaś cin) named in a sentence that also names a neighbour of only one
+            # occurrence (kaścinmāṃ vetti) means that occurrence
+            rep = [x for x in wv if x.i in named and any(y.i != x.i and y.token != x.token and y.keys & x.keys
+                                                         for y in wv)]
+            if rep:
+                single = [x for x in wv if x.i in named and x not in rep]
+                anchored = {x.i for x in rep for y in single if abs(y.token - x.token) <= 2 and
+                            any(abs(a2 - b2) <= 2 for a2 in pos.get(x.i, []) for b2 in pos.get(y.i, []))}
+                if anchored:
+                    for x in rep:
+                        if x.i not in anchored:
+                            named.pop(x.i, None)
+                            marked.discard(x.i)
+            # 'kaścinmāṃ vetti ityatra kaścideva …': the quoted clause is the locus; the word named again is
+            # the one the statement is about
+            again = {i for i in marked if times.get(i, 0) >= 2}
+            if again and len(marked) > len(again):
+                marked = again
+            elif len({frozenset(x.keys) for x in wv if x.i in run_marked}) >= 3 and not again:
+                marked -= run_marked    # a quoted clause (naite sṛtī pārtha iti …): about the clause, not a word
+            content = {i for i in named if any(x.i == i and x.content for x in wv)}
+            if kind == "construal" and len(content) >= 3 and len(s) <= MAX_VERSE_CONSTRUAL_CHARS and \
+                    re.search(r"(?:saṃ|sam)bandh|anvay|vākyadvay|vākyabhed", s):
+                verse_level.append((p["work"], s, len(content), pi, [a, b]))
+                continue
+            if len(s) > MAX_STATEMENT_CHARS:
+                continue
+            nxt_s = [m.group(0) for m in WORD_TOKEN.finditer(text[sents[si + 1][0]:sents[si + 1][1]])] \
+                if si + 1 < len(sents) else []
+            forward = set()
+            if 2 <= len(nxt_s) <= 5 and _AHA.search(norm_word(nxt_s[-2] if len(nxt_s) > 1 else "")) is None and \
+                    any(_AHA.search(norm_word(x)) for x in nxt_s[:-1]) and \
+                    re.search(r"(?:iti|ity|īti|eti|ūti)$", norm_word(nxt_s[-1])):
+                forward = {w.i for w in wv for t in nxt_s[-2:] if nm(t, w)}   # the question X answers
+            if other_cited:             # the sentence is about another word cited as a word (yogiśabdaḥ):
+                marked = {i for i in marked if named.get(i) == "sabda"}     # only words cited the same way
+            targets = marked or (set() if other_cited else (lead_targets_cur or forward))
+            if kind == "dispute" and len(content) <= 2:
+                targets = targets | {i for i in content if named.get(i) in ("word", "sabda")}
+            for i in targets:
+                align = "ambiguous" if len(targets) > 1 else ("exact" if named.get(i) == "word" else "by_pratika")
+                per.setdefault(i, []).append((kind, p["work"], s, pi, [a, b], align))
+    return per, verse_level
+
+
+def _item(text: str, works: list[str], kind: str, alignment: str, src: list, provenance: bool) -> dict:
+    it = {"text": text, "works": works, "kind": kind, "alignment": alignment}
+    if provenance:
+        it["sources"] = src
+    return it
+
+
+def _merge(raw: list[tuple], provenance: bool) -> list[dict]:
+    """Identical text (letters compared) from several works is one item naming every work, in WORKS order;
+    raw = [(text, work_id, kind, alignment, source)]."""
+    order = list(WORKS)
+    by: dict[str, dict] = {}
+    for text, work, kind, align, src in raw:
+        key = re.sub(rf"[^{IAST_LETTERS}]", "", norm_word(text))
+        d = by.setdefault(key, {"text": text, "works": [], "kind": kind, "alignment": align, "src": []})
+        if work not in d["works"]:
+            d["works"].append(work)
+        d["src"].append(src)
+        if align == "ambiguous":
+            d["alignment"] = "ambiguous"
+    items = sorted(by.values(), key=lambda d: min(order.index(x) for x in d["works"]))
+    return [_item(d["text"], [work_name(x) for x in sorted(d["works"], key=order.index)], d["kind"],
+                  d["alignment"], d["src"], provenance) for d in items]
+
+
+def _select(locus: str, record: dict | None = None, words: list[dict] | None = None, provenance: bool = False,
+            members_for: dict | None = None) -> dict:
+    rec = record or verse_witnesses(locus)
+    words = words if words is not None else _grammar_words(locus)
+    _, units = verse_units(rec["verse"])
+    wv = [_word_view(w, words, units) for w in words]
+    for w in wv:
+        if members_for and members_for.get(w.i):
+            w.members |= {norm_word(m) for m in members_for[w.i] if len(m) >= 3}
+    toks = _verse_tokens(words)
+    stmts, verse_level = _statements(rec, wv, toks)
+    out = {}
+    for w in wv:
+        others = {k for x in wv if x.i != w.i and x.token != w.token for k in x.keys if len(k) >= 3}
+        raw = {"vigraha": [], "construal": [], "disputes": [], "synonyms": []}
+        for g in rec["word_glosses"]:
+            if g["token"] != w.token and w.token not in (g.get("tokens") or []):
+                continue
+            how = _names_word(g["pratika"], w, toks)
+            if how is None:
+                continue
+            text = rec["passages"][g["passage"]]["text"]
+            cat, _why = _synonym_or_vigraha(g, w, how, others, text)
+            if cat is None:
+                continue
+            align = "exact" if how == "word" and not w.shared else "by_pratika"
+            src = {"work": g["work"], "passage": g["passage"], "span": g["span"]}
+            gl = g["gloss"].strip()
+            ks = [x.group(0) for x in WORD_TOKEN.finditer(gl)]
+            while ks and any(_same(_letters(norm_word(ks[0])), k) for k in w.keys):
+                gl = gl[gl.index(ks[0]) + len(ks[0]):].strip(" ,")
+                ks = ks[1:]
+            if cat == "vigraha":
+                raw["vigraha"].append((_vigraha_cut(gl), g["work"], "vigraha", align, src))
+            elif cat == "adverb":
+                raw["construal"].append((gl, g["work"], "adverb (yathā … tathā)", align, src))
+            else:
+                raw["synonyms"].append((gl, g["work"], "synonym", align, src))
+        for kind, work, s, pi, span, align in stmts.get(w.i, []):
+            src = {"work": work, "passage": pi, "span": span}
+            raw["disputes" if kind == "dispute" else "construal"].append((s, work, kind, align, src))
+        out[w.i] = {k: _merge(v, provenance) for k, v in raw.items()}
+    # one verse-level construal per work: the sentence naming the most verse words
+    best: dict[str, tuple] = {}
+    for work, s, n, pi, span in verse_level:
+        if work not in best or n > best[work][1]:
+            best[work] = (s, n, pi, span)
+    vc = _merge([(s, w, "verse construal", "by_pratika", {"work": w, "passage": pi, "span": span})
+                 for w, (s, n, pi, span) in best.items()], provenance)
+    return {"rec": rec, "words": words, "per_word": out, "verse_construal": vc}
+
+
+def witnesses_for_word(locus: str, i: int, members=None, *, record: dict | None = None,
+                       words: list[dict] | None = None, provenance: bool = False) -> dict:
+    """The commentaries' material on one grammar word, for the witness stage (M4) and the word studies.
+
+    Input: a BORI locus "C.V"; `i`: the grammar layer's word index in that verse (verse_grammar(locus)
+    ["words"][i]); `members`: the word's compound members, if the caller knows more than the grammar record;
+    `record`, `words`: the witness record and the grammar words, when the caller has them (read otherwise).
+    Output: {"word": {"i", "form", "pada"}, "vigraha": [...], "construal": [...], "disputes": [...],
+    "synonyms": [...]}; each item {text, works: [author names], kind, alignment}, plus `sources`
+    [{work, passage, span}] when provenance=True (never for the model).
+    - The word's glosses are the record's word glosses of its BORI token whose pratīka names it (its form
+      in its case and number, a compound member, or the word cited as a word); a pratīka of a different
+      word, another case of it, or verse words written together ('jñātveha') is not this word's.
+    - vigraha: a relative clause or 'tena … sahitam' naming a member of the word.
+    - synonyms: at most two words, or closed by 'ity arthaḥ'; the last content word agrees with the word
+      (case and number; person and number for a verb; gender for a participle; an indeclinable takes an
+      indeclinable, adverb or instrumental). Dropped: a pratīka repeated, a particle, pronoun or verb
+      alone, another verse word, a lead-in ('ity ata āha', 'āśaṅkya'), a statement word ('saṃbandhaḥ',
+      'vivakṣitam'), a joined fragment ('…'), a negation.
+    - construal: the sentence (to the daṇḍa or 'ity arthaḥ', at most 320 characters) stating which word
+      this one goes with, kriyāviśeṣaṇa or adjective, adhyāhāra, or its derivation, naming the word as a
+      pratīka; and the commentators' adverb idiom 'yathā syāt tathā'.
+    - disputes: such a sentence that argues against or reports another reading.
+    - Identical text from several works (a sub-commentary quoting its root) is one item naming them all.
+    - alignment: "exact" (the word's own token and form), "by_pratika" (a member, the word cited as a
+      word, or a token of several words), "ambiguous" (one statement naming several words).
+    Failure: ValueError for a malformed locus; IndexError when i is not a word of the verse;
+    FileNotFoundError when the grammar or commentary store lacks the verse."""
+    c, v = parse_locus(locus)
+    sel = _select(vref(c, v), record, words, provenance, {i: members} if members else None)
+    w = next((x for x in sel["words"] if x["i"] == i), None)
+    if w is None:
+        raise IndexError(f"{locus}: no grammar word {i}")
+    return {"word": {"i": i, "form": w["form"], "pada": w.get("pada")}, **sel["per_word"][i]}
+
+
+def verse_witnesses_selected(locus: str, *, record: dict | None = None, words: list[dict] | None = None,
+                             provenance: bool = False) -> dict:
+    """The witness material of a verse for M4: {"verse", "text", "words": [{"i", "form", "pada", "vigraha",
+    "construal", "disputes", "synonyms"}] (only words with material), "verse_construal": [at most one
+    sentence per work naming three or more verse words and how they are construed], "works": {author name:
+    attribution line} for every work cited}. No file loci, paths, spans or schema (spans only with
+    provenance=True). Failure as witnesses_for_word."""
+    c, v = parse_locus(locus)
+    sel = _select(vref(c, v), record, words, provenance)
+    rec = sel["rec"]
+    out_words = []
+    for w in sel["words"]:
+        m = sel["per_word"][w["i"]]
+        if any(m.values()):
+            out_words.append({"i": w["i"], "form": w["form"], "pada": w.get("pada"), **m})
+    cited = {n for w in out_words for k in ("vigraha", "construal", "disputes", "synonyms") for it in w[k]
+             for n in it["works"]} | {n for it in sel["verse_construal"] for n in it["works"]}
+    works = {work_name(x): attribution(x) for x in WORKS if work_name(x) in cited}
+    return {"verse": rec["verse"], "text": rec["text"], "words": out_words,
+            "verse_construal": sel["verse_construal"], "works": works}
 
 
 # ------------------------------------------------------------------------------------------- terms

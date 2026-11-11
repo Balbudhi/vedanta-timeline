@@ -479,3 +479,209 @@ def test_glosses_align_by_word_not_index_3_3():
     assert m and not any("anagh" in C.norm_word(g["pratika"]) for g in m)
     with pytest.raises(ValueError):
         C.glosses_for_word("3.3", "")
+
+
+# ------------------------------------------------------------------------------------------- witness selection (M4)
+# unittest classes (run with `python -m unittest sources.tests.test_commentary`; the pytest functions above run under
+# pytest). Expected values come from the hand labels, not from the selection's output.
+import unittest  # noqa: E402
+
+LABELS_226 = json.loads((HERE / "fixtures/commentary_gloss_labels_226.json").read_text(encoding="utf-8"))
+STMT_LABELS = json.loads((HERE / "fixtures/commentary_statement_labels.json").read_text(encoding="utf-8"))
+_CATS = ("vigraha", "construal", "disputes", "synonyms")
+
+
+def _locate(rec: dict, r: dict):
+    return next((g for g in rec["word_glosses"] if g["work"] == r["work"] and g["token"] == r["token"]
+                 and g["pratika"] == r["pratika"] and g["gloss"] == r["gloss"]), None)
+
+
+def _evaluate(rows: list[dict]) -> dict:
+    """Gloss items (synonyms, vigraha): an item is labelled by the hand-labelled row whose span it was cut from
+    (D, a duplicate of a usable row, counts as usable). Rows kept: a row is kept when an item of a word of its
+    BORI token comes from its span, or a statement item's sentence overlaps it."""
+    by_verse: dict[str, list] = {}
+    for r in rows:
+        by_verse.setdefault(r["verse"], []).append(r)
+    items = {"usable": 0, "not": 0}
+    kept: dict[int, bool] = {}
+    for verse, rs in by_verse.items():
+        rec = C.verse_witnesses(verse)
+        words = C._grammar_words(verse)
+        tok = {w["i"]: w["bori_token"] for w in words}
+        located = [(r, g) for r in rs if (g := _locate(rec, r)) is not None]
+        sel = C._select(verse, rec, words, provenance=True)
+        for i, m in sel["per_word"].items():
+            for cat in _CATS:
+                for it in m[cat]:
+                    labels = set()
+                    for r, g in located:
+                        if tok[i] not in set(g.get("tokens") or []) | {g["token"]}:
+                            continue
+                        for s in it["sources"]:
+                            if s["work"] != g["work"] or s["passage"] != g["passage"]:
+                                continue
+                            gloss_item = cat in ("vigraha", "synonyms") or it["kind"].startswith("adverb")
+                            if (gloss_item and s["span"] == g["span"]) or \
+                                    (not gloss_item and s["span"][0] < g["span"][1] and g["span"][0] < s["span"][1]):
+                                labels.add(r["label"])
+                                kept[id(r)] = True
+                    if cat in ("vigraha", "synonyms") and labels:
+                        items["usable" if labels & {"OK", "D"} else "not"] += 1
+    return {"items": items, "kept": kept}
+
+
+class WitnessSelection(unittest.TestCase):
+    """witnesses_for_word / verse_witnesses_selected (DESIGN.md §5.1, AUDIT_DOWNSTREAM.md §1.4)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.sel = {v: C.verse_witnesses_selected(v, provenance=False) for v in ("7.1", "7.2", "7.3")}
+
+    def word(self, verse, pada):
+        return next(w for w in self.sel[verse]["words"] if w["pada"] == pada)
+
+    def texts(self, verse, pada, cat):
+        try:
+            return [it["text"] for it in self.word(verse, pada)[cat]]
+        except StopIteration:
+            return []
+
+    def test_gloss_precision_on_the_226_labels(self):
+        """Tuning set (7.1-7.3): the synonym and vigraha items cut from labelled rows are >= 90% usable
+        (today's prompt: 124 of 226 rows usable, 54.9%)."""
+        ev = _evaluate(LABELS_226["rows"])
+        u, n = ev["items"]["usable"], ev["items"]["not"]
+        print(f"\n226: gloss items usable {u}/{u + n} = {u / (u + n):.1%}")
+        self.assertGreaterEqual(u / (u + n), 0.90)
+
+    def test_gloss_precision_on_the_200_labels_held_out(self):
+        """Held out (the 200 random rows of the whole Gītā, not used to write the rules): >= 90% usable."""
+        rows = [dict(r, label="OK" if r["usable"] else "W") for r in LABELS["after"]["rows"]]
+        ev = _evaluate(rows)
+        u, n = ev["items"]["usable"], ev["items"]["not"]
+        print(f"\n200: gloss items usable {u}/{u + n} = {u / (u + n):.1%}")
+        self.assertGreaterEqual(u / (u + n), 0.90)
+
+    def test_construal_and_dispute_rows_are_kept(self):
+        """Recall: the usable rows that are construal, dispute or derivation statements or vigrahas (classed by
+        hand from their text, LABELS_226['true_kind']) are kept, >= 90% of the construal and dispute rows."""
+        rows = LABELS_226["rows"]
+        ev = _evaluate(rows)
+        for kind, ids in LABELS_226["true_kind"].items():
+            got = sum(1 for r in rows if r["row"] in ids and ev["kept"].get(id(r)))
+            print(f"\n{kind}: {got}/{len(ids)} kept")
+        cd = [r for r in rows if r["row"] in LABELS_226["true_kind"]["construal"] + LABELS_226["true_kind"]["dispute"]]
+        self.assertGreaterEqual(sum(1 for r in cd if ev["kept"].get(id(r))) / len(cd), 0.90)
+
+    def test_statement_precision_on_hand_labels(self):
+        """Statement items, labelled by hand (fixtures/commentary_statement_labels.json). Measured: 7.1-7.3
+        24/27; held-out sample 34/40 (85%). The 90% target is not reached for statements (WORK_commentary.md)."""
+        for key, floor in (("tuning_7_1_3", 0.85), ("sample_3_heldout", 0.80)):
+            got = []
+            for x in STMT_LABELS[key]:
+                r = C.verse_witnesses_selected(x["verse"])
+                pool = r["verse_construal"] if x["i"] is None else \
+                    [it for w in r["words"] if w["i"] == x["i"] for c in ("construal", "disputes") for it in w[c]]
+                if any(it["text"] == x["text"] for it in pool):
+                    got.append(x["label"] == "OK")
+            self.assertGreaterEqual(len(got), 0.9 * len(STMT_LABELS[key]), "the selection changed: relabel")
+            self.assertGreaterEqual(sum(got) / len(got), floor, key)
+
+    def test_joined_by_word_not_index(self):
+        """7.2: grammar splits neha into na + iha, so grammar word 11 (bhūyaḥ) is BORI token 10; at 3.3 every
+        item of grammar word 6 (mayānagha) comes from BORI token 6, none from token 7 (jñānayogena)."""
+        words = C._grammar_words("7.2")
+        self.assertEqual([w["bori_token"] for w in words if w["i"] == 11], [10])
+        b = C.witnesses_for_word("7.2", 11)
+        self.assertEqual(b["word"]["pada"], "bhūyaḥ")
+        self.assertFalse(any("anyat" in C.norm_word(it["text"]) for c in _CATS for it in b[c]))
+        a = next(w for w in C._grammar_words("3.3") if w["i"] == 6)
+        self.assertEqual((a["pada"], a["bori_token"]), ("mayānagha", 6))
+        m = C.witnesses_for_word("3.3", 6, provenance=True)
+        rec = C.verse_witnesses("3.3")
+        n = 0
+        for c in ("synonyms", "vigraha"):
+            for it in m[c]:
+                for s in it["sources"]:
+                    g = next(g for g in rec["word_glosses"] if g["passage"] == s["passage"] and g["span"] == s["span"])
+                    self.assertEqual(g["token"], 6)
+                    n += 1
+        self.assertGreater(n, 0)
+
+    def test_the_audit_misattachments_are_gone(self):
+        """AUDIT §1.2: manaḥsamādhānaṃ (yogaṃ's gloss) under yuñjan; yuñjann abhyasan under yogaṃ; tubhyam (te's)
+        under jñānaṃ; tena sahitaṃ (savijñānam's) under jñānaṃ; 'saṃbandhaḥ', 'odanapākaṃ', 'ityatra' as glosses."""
+        self.assertNotIn("manaḥsamādhānaṃ", self.texts("7.1", "yuñjan", "synonyms"))
+        self.assertFalse(any("yuñjann" in t for t in self.texts("7.1", "yogam", "synonyms")))
+        self.assertNotIn("tubhyam", self.texts("7.2", "jñānam", "synonyms"))
+        self.assertFalse(self.texts("7.2", "jñānam", "vigraha"))
+        for v in self.sel.values():
+            for w in v["words"]:
+                for it in w["synonyms"]:
+                    self.assertNotIn(C.norm_word(it["text"]), {"saṃbaṃdhaḥ", "odanapākaṃ", "ityatra", "jñānamiti"})
+
+    def test_kind_by_text_not_by_the_stored_label(self):
+        """Śaṅkara's te -> tubhyam and aśeṣataḥ -> kārtsnyena are stored as 'dispute'; they are synonyms."""
+        syn = {it["text"]: it["works"] for it in self.word("7.2", "te")["synonyms"]}
+        self.assertIn("Śaṅkara", syn.get("tubhyam", []))
+        self.assertIn("kārtsnyena", self.texts("7.2", "aśeṣataḥ", "synonyms"))
+        self.assertFalse(any("kārtsnyena" in t for t in self.texts("7.2", "aśeṣataḥ", "disputes")))
+
+    def test_construal_and_disputes_are_whole_sentences_naming_the_word(self):
+        c6 = self.texts("7.1", "asaṃśayam", "construal")
+        self.assertIn("asaṃśayaṃ samagram ityubhayaṃ kriyāviśeṣaṇam", c6)
+        self.assertIn("asaṃśayaṃ samagram ityubhayaṃ kriyāviśeṣaṇam", self.texts("7.1", "samagram", "construal"))
+        self.assertIn("yathā syāttathā", c6)                     # the adverb idiom
+        self.assertTrue(any("bhāskaro vyākhyātavān" in t for t in self.texts("7.1", "asaṃśayam", "disputes")))
+        self.assertTrue(any("bhāskaro vyākhyātavān" in t for t in self.texts("7.1", "samagram", "disputes")))
+        second_cit = next(w for w in self.sel["7.3"]["words"] if w["i"] == 10)       # the second kaś cit
+        self.assertTrue(any(it["text"].startswith("kaścinmāṃ vetti ityatra") for it in second_cit["disputes"]))
+        self.assertTrue(all(len(it["text"]) <= C.MAX_STATEMENT_CHARS for v in self.sel.values() for w in v["words"]
+                            for c in ("construal", "disputes") for it in w[c]))
+
+    def test_identical_text_is_one_item_naming_every_work(self):
+        syn = {it["text"]: it["works"] for it in self.word("7.1", "mayi")["synonyms"]}
+        self.assertEqual(syn["vakṣyamāṇaviśeṣaṇe parameśvare"], ["Śaṅkara", "Dhanapati"])
+
+    def test_no_loci_paths_spans_or_schema_for_the_model(self):
+        for v, r in self.sel.items():
+            blob = json.dumps(r, ensure_ascii=False)
+            for bad in ("/Users", "VT/", "GG#", '"span"', '"locus"', "schema", "members_at", "variants", "avatarana"):
+                self.assertNotIn(bad, blob, (v, bad))
+            cited = {n for w in r["words"] for c in _CATS for it in w[c] for n in it["works"]} | \
+                {n for it in r["verse_construal"] for n in it["works"]}
+            self.assertEqual(set(r["works"]), cited)
+            self.assertTrue(all("\n" not in line and " — " in line for line in r["works"].values()))
+        self.assertEqual(self.sel["7.1"]["works"]["Jayatīrtha"], "Jayatīrtha, Prameyadīpikā — Dvaita; explains Madhva")
+
+    def test_every_item_carries_an_alignment(self):
+        for r in self.sel.values():
+            for w in r["words"]:
+                for c in _CATS:
+                    for it in w[c]:
+                        self.assertIn(it["alignment"], {"exact", "by_pratika", "ambiguous"})
+                        self.assertEqual(set(it), {"text", "works", "kind", "alignment"})
+
+    def test_glosses_for_word_reports_misalignment(self):
+        """Engineering review: an occurrence that does not exist is 'misaligned', not a clamped neighbour."""
+        out = C.glosses_for_word("7.3", "kaś", occurrence=5)
+        self.assertEqual([x["alignment"] for x in out], ["misaligned"])
+        out = C.glosses_for_word("7.3", "kaś", token=99)
+        self.assertEqual([x["alignment"] for x in out], ["misaligned"])
+        ok = C.glosses_for_word("3.3", "jñānayogena", stem="jñānayoga", occurrence=0)
+        self.assertTrue(ok and all(g["alignment"] == "exact" for g in ok))
+        amb = C.glosses_for_word("7.3", "māṃ")
+        self.assertTrue(all(g["alignment"] in ("exact", "ambiguous", "by_pratika") for g in amb))
+
+    def test_errors(self):
+        with self.assertRaises(IndexError):
+            C.witnesses_for_word("7.1", 99)
+        with self.assertRaises(ValueError):
+            C.witnesses_for_word("7.99", 0)
+        with self.assertRaises(ValueError):
+            C.verse_witnesses_selected("19.1")
+
+
+if __name__ == "__main__":
+    unittest.main()

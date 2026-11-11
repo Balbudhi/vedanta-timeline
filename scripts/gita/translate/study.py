@@ -93,6 +93,23 @@ def gita_occurrences(lemma: str, grammar, lexical=None) -> list[dict]:
     return out
 
 
+def commentary_on(commentary, locus: str, i: int) -> list[dict]:
+    """The commentaries' material on grammar word i of a verse, joined to the word by its form, case and number
+    and the commentator's pratīka (commentary.witnesses_for_word), never by index: grammar word i and the
+    commentary record's token i are different words in 368 verses. Each item carries the passage locus of its
+    first source, so the study's citations can be checked against the record."""
+    rec = commentary.verse_witnesses(locus)
+    sel = commentary.witnesses_for_word(locus, i, record=rec, provenance=True)
+    out = []
+    for cat in ("vigraha", "construal", "disputes", "synonyms"):
+        for it in sel[cat]:
+            src = it["sources"][0]
+            out.append({"verse": locus, "category": cat, "kind": it["kind"], "works": it["works"],
+                        "text": it["text"], "alignment": it["alignment"],
+                        "locus": rec["passages"][src["passage"]]["locus"]})
+    return out
+
+
 def assemble(lemma: str) -> dict:
     grammar, lexical, usage, commentary = _sources()
     occ = gita_occurrences(lemma, grammar, lexical)
@@ -110,10 +127,7 @@ def assemble(lemma: str) -> dict:
     sheet = S.cached_usage(usage, lemma)
     glosses = []
     for o in occ:
-        w = commentary.verse_witnesses(o["locus"])
-        for g in w.get("word_glosses", []):
-            if g.get("token") == o["i"] or g.get("pada") == o["form"]:
-                glosses.append({"verse": o["locus"], **{k: g.get(k) for k in ("work", "pratika", "gloss", "kind", "against", "locus")}})
+        glosses += commentary_on(commentary, o["locus"], o["i"])
     try:
         darsana = commentary.term_passages(lemma)
     except Exception as e:
