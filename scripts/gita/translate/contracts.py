@@ -30,7 +30,7 @@ import re
 import unicodedata
 
 SCHEMA_VERSION = "gita-session/2"
-STAGES = ("M1", "M2A", "M2B", "M2C", "M2D", "M4", "M5R", "M5V", "CC")
+STAGES = ("M1", "M2A", "M2B", "M2C", "M2D", "M4", "M5R", "M5V", "M5X", "CC")
 MAX_CANDIDATES = 3                       # CRITIQUE_2 N2: at most three candidates per word
 
 
@@ -254,8 +254,13 @@ M5R = {"findings": [{"id": STR, "severity": Enum("S1", "S2", "S3"), "rule_id": S
 M5V = {"decisions": [{"finding_id": STR, "accepted": BOOL, "why": STR,
                       "cites": Opt([{"ref": REF, "english": STR, "sense_cited": Null(STR)}])}]}
 CC = {"items": [{"key_id": STR, "verdict": Enum("unify", "distinct"), "why": STR, "edits": [EDIT]}]}
+# M5X, the repair turn (after run ch7-v3): for each accepted finding whose edit code rejected, a corrected edit
+# against the current base_sha256, or null to withdraw it (the finding then stays open; the line is kept).
+M5X = {"repairs": [{"finding_id": STR, "edit": Null(EDIT), "why": STR,
+                    "cites": Opt([{"ref": REF, "english": STR, "sense_cited": Null(STR)}])}]}
 
-SPECS = {"M1": M1, "M2A": M2A, "M2B": M2B, "M2C": M2C, "M2D": M2D, "M4": M4, "M5R": M5R, "M5V": M5V, "CC": CC}
+SPECS = {"M1": M1, "M2A": M2A, "M2B": M2B, "M2C": M2C, "M2D": M2D, "M4": M4, "M5R": M5R, "M5V": M5V, "M5X": M5X,
+         "CC": CC}
 
 
 # ------------------------------------------------------------------ coverage
@@ -420,6 +425,15 @@ def check_m5v(p: dict, ctx: dict) -> list[str]:
     return exact_cover(p["decisions"], lambda d: d["finding_id"], set(ctx["finding_ids"]), None, "finding")
 
 
+def check_m5x(p: dict, ctx: dict) -> list[str]:
+    """ctx: finding_ids (the accepted findings whose edits were rejected), loci."""
+    errs = exact_cover(p["repairs"], lambda x: x["finding_id"], set(ctx["finding_ids"]), None, "repair")
+    for x in p["repairs"]:
+        if x["edit"] is not None and x["edit"]["locus"] not in ctx["loci"]:
+            errs.append(f"repair {x['finding_id']}: edit for unknown verse {x['edit']['locus']!r}")
+    return errs
+
+
 def check_cc(p: dict, ctx: dict) -> list[str]:
     errs = exact_cover(p["items"], lambda x: x["key_id"], set(ctx["key_ids"]), None, "key")
     for x in p["items"]:
@@ -429,7 +443,7 @@ def check_cc(p: dict, ctx: dict) -> list[str]:
 
 
 CHECKS = {"M1": check_m1, "M2A": check_m2a, "M2B": check_verses, "M2C": check_m2c, "M2D": check_m2d,
-          "M4": check_m4, "M5R": check_m5r, "M5V": check_m5v, "CC": check_cc}
+          "M4": check_m4, "M5R": check_m5r, "M5V": check_m5v, "M5X": check_m5x, "CC": check_cc}
 
 
 def validate_answer(raw: str, stage: str, passage_id: str, input_sha256: str, ctx: dict) -> tuple[dict | None, list[str]]:

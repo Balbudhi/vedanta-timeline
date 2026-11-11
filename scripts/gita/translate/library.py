@@ -18,7 +18,8 @@ promote(rows, book_path, pinned_policy_sha, current_policy_sha, pinned_book_sha,
   added/replaced by row_id, unchanged rows leave the file untouched (idempotent), and every key now rendered two
   ways is listed in report['conflicts'] (shown as conflicts, never as two precedents).
 precedents(lexeme_ids, *row_sets) -> {lexeme_id: [{key_id, sense_id, construction, english, how, sense_cited, why,
-  occurrences, conflict}]}; fixed_precedent(key_id, *row_sets) -> the one English of a key, or None.
+  occurrences, conflict}]}; fixed_precedent(key_id, *row_sets) -> the one English of a key, or None. A row marked provisional (its verse has a
+  review finding left open) is listed as a precedent but never binds (fixed_precedent ignores it).
 consistency_listing(rows, loci=None) -> [{key_id, renderings: [{english, occurrences}]}]: keys rendered differently
   without a recorded sense difference (the sense is part of the key), for the chapter-end and book-end passes.
 Seed rows (not owner-reviewed) are not served (L10); owner rows live in term_policy.json and are applied by checks.
@@ -196,7 +197,8 @@ def precedents(lexeme_ids, *row_sets) -> dict:
                 {"key_id": kid, "sense_id": r0["sense_id"], "construction": r0["construction"],
                  "english": r0["english"], "headword": r0.get("headword"), "how": r0["how"],
                  "sense_cited": r0["sense_cited"], "sense_text": r0.get("sense_text"), "why": r0["why"],
-                 "occurrences": sorted(r["occurrence"] for r in rs), "conflict": len(eng) > 1})
+                 "occurrences": sorted(r["occurrence"] for r in rs), "conflict": len(eng) > 1,
+                 "provisional": all(r.get("provisional") for r in rs)})
     return out
 
 
@@ -204,7 +206,7 @@ def fixed_precedent(kid: str, *row_sets) -> dict | None:
     allrows = {}
     for rs in row_sets:
         allrows.update(rs or {})
-    eng = _group(r for r in allrows.values() if r["key_id"] == kid).get(kid, {})
+    eng = _group(r for r in allrows.values() if r["key_id"] == kid and not r.get("provisional")).get(kid, {})
     if len(eng) != 1:
         return None
     r = next(iter(eng.values()))[0]

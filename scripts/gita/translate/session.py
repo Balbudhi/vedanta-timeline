@@ -863,7 +863,10 @@ def prompt_m2a(pid, material, sha, rule_text=None) -> str:
 
 
 LINE_RULES = ("THE LINES. One line per verse, `primary`. `second` is null unless a grammatical fork that M1 resolved "
-              "as both cannot be held in one line: then `second.fork_ids` names it. `slotted` is the line with each "
+              "as both cannot be held in one line: then `second.fork_ids` names it. A second line only when English "
+              "cannot hold both readings in one line; when the English difference between the readings is a single "
+              "word's nuance that one rendering can carry (as 'is left over' covers both the passive and the "
+              "karmakartṛ), use one line. `slotted` is the line with each "
               "Sanskrit word's English in a slot {i:english} (i = the word index); English outside slots is only what the "
               "grammar needs. Every content word has exactly one slot; a particle or pronoun at most one. reading_ids "
               "list the fork option ids (and later reading ids) each line holds; every chosen option must be held. "
@@ -989,6 +992,23 @@ def prompt_m5v(pid, findings, answers_block, sha, context=None, rule_text=None) 
             f"FINDINGS:\n{_j(findings)}\n\n"
             + (f"DICTIONARY RECORDS of the replacement words:\n{answers_block}\n\n" if answers_block else "")
             + K.contract_text("M5V", pid, sha, K.M5V))
+
+
+def prompt_m5x(pid, items, verses, forks, answers_block, sha, context=None, rule_text=None) -> str:
+    return (_writer_head("M5 — REPAIR OF REJECTED EDITS", pid, context or {}, rule_text) +
+            "You accepted these findings, but code rejected their edits for the reasons given. For each, return a "
+            "corrected edit against the verse's CURRENT bundle and base_sha256 below (old = the current values you "
+            "change, exactly as shown; new = their replacement), or null to withdraw it (the line then stays as it "
+            "is and the finding is reported open). A second line must name in `fork_ids` a fork of that verse that "
+            "M1 resolved as both (listed below, with its option ids) and hold that fork's readings in reading_ids; "
+            "if no listed fork is what the finding needs, carry it in the primary line or withdraw. Where an edit "
+            "changes a word's English without giving its decision, give the headword and the sense it relies on in "
+            "`cites`. Code applies the repairs together and re-checks them once more.\n"
+            f"FINDINGS AND REJECTED EDITS:\n{_j(items)}\n\n"
+            f"CURRENT VERSES (full bundle and base_sha256):\n{_j(verses)}\n\n"
+            f"FORKS M1 RESOLVED AS BOTH (the only grounds for a second line):\n{_j(forks)}\n\n"
+            + (f"DICTIONARY RECORDS of the words the edits add:\n{answers_block}\n\n" if answers_block else "")
+            + K.contract_text("M5X", pid, sha, K.M5X))
 
 
 def correction_prompt(stage: str, pid: str, sha: str, errors: list[str]) -> str:
@@ -1118,6 +1138,20 @@ def _known(lk: C.Lookups, q: dict) -> bool:
 
 FORMS = ("present_participle", "gerund", "past_participle", "past", "third_singular", "plural", "comparative",
          "superlative")
+
+
+def content_words(text: str) -> list[str]:
+    """The English content words of a span: no function word, a possessive 's dropped, a hyphenated word and its
+    parts ('hare-bearing', 'hare', 'bearing'); an affix part ('un-', '-ness') is not a word."""
+    if re.fullmatch(r"\s*(-\S+|\S+-)\s*", text or ""):          # an affix ('un-', '-ness'), not a word
+        return []
+    out = []
+    for t in C._tokens(text or ""):
+        t = re.sub(r"['’]s$", "", t).strip("-")
+        for x in [t] + (t.split("-") if "-" in t else []):
+            if len(x) > 1 and x not in C.STOP and x not in out:
+                out.append(x)
+    return out
 
 
 def english_form(ef: dict, provider=None) -> dict:
@@ -1487,6 +1521,14 @@ class Passage:
                 reqs.append({"kind": "family", "ref": rs, "root": root_key, **ef})
             reqs += [{"kind": "formation", "ref": rs, "form": f["form"], "parts": f["parts"]} for f in w["formations"]]
             reqs += [{"kind": "phrase", "ref": rs, "text": p} for p in w["phrases"]]
+            # every content word inside a phrase or formation, and each formation's word parts, gets its own record
+            # (run ch7-v3: 'insatiable fire' was asked for, the modifier's record never came back)
+            inner = [x for p in w["phrases"] for x in content_words(p)] + \
+                    [x for f in w["formations"] for x in content_words(f["form"]) + [q for part in f["parts"]
+                                                                                    for q in content_words(part)]]
+            named = {c.lower() for c in w["candidates"]}
+            reqs += [{"kind": "dictionary", "ref": rs, "word": x, "pos": None, "form": None}
+                     for x in dict.fromkeys(inner) if x not in named]
         block = consult(self.provider, self.lk, reqs, DICT_BUDGET * len(self.loci))
         self.record["dictionary_chars"] = len(block)
         view = [{"locus": v["locus"], "words": [{"i": w["ref"]["i"], "pada": w["pada"], "content": not w["closed"]}
@@ -1547,11 +1589,11 @@ class Passage:
             for f in findings:
                 reqs += self.replacement_requests(f.get("edit"))
                 for d in ((f.get("edit") or {}).get("new") or {}).get("decisions") or []:
-                    if d["how"] == "translate":
+                    if d["how"] == "translate" and not self.lk.has_word(d["english"]):
                         reqs.append({"kind": "dictionary", "ref": K.ref_str(K.ref_key(d["ref"])), "word": d["english"],
                                      "pos": d["pos"], "form": None})
                     reqs += [{"kind": "dictionary", "ref": K.ref_str(K.ref_key(d["ref"])), "word": c["word"],
-                              "pos": None, "form": None} for c in d["candidates_checked"]]
+                              "pos": None, "form": None} for c in d["candidates_checked"] if not self.lk.has_word(c["word"])]
             block = consult(self.provider, self.lk, reqs, V_DICT_BUDGET)
             shown = [self.finding_view(f) for f in findings]
             sha = K.sha256({"findings": shown, "answers": block})
@@ -1705,7 +1747,23 @@ class Passage:
                     reqs.append({"kind": "formation", "ref": rs, "form": d["english"], "parts": []})
                 reqs += [{"kind": "dictionary", "ref": rs, "word": c["word"], "pos": None, "form": None}
                          for c in d["candidates_checked"] if not self.lk.has_word(c["word"])]
-        return consult(self.provider, self.lk, reqs, DICT_BUDGET * len(self.loci))
+        block = consult(self.provider, self.lk, reqs, DICT_BUDGET * len(self.loci))
+        self.lookup_line_words()
+        return block
+
+    def lookup_line_words(self) -> None:
+        """Every English content word in the lines' slots (both lines, inside multi-word spans, the parts of a
+        hyphenated word) that has no record yet is looked up, deduplicated, for the checks and the evidence; the
+        records are not shown to the writer (the correction turn's size budget)."""
+        ctx, reqs, seen = self.ctx(), [], set()
+        for loc, st in self.states.items():
+            for which, slots in C.aligned(loc, st, ctx).items():
+                for i, text in slots.items():
+                    for x in content_words(text):
+                        if x not in seen and not self.lk.has_word(x):
+                            seen.add(x)
+                            reqs.append({"kind": "dictionary", "ref": f"{loc}#{i}", "word": x, "pos": None, "form": None})
+        consult(self.provider, self.lk, reqs, DICT_BUDGET * len(self.loci))
 
     def fix_loop(self, after: str):
         """Turn C: only on hard errors (CRITIQUE_2 N3), with the facts when there are any; at most MAX_FIX rounds;
@@ -1733,10 +1791,13 @@ class Passage:
             self.take(c)
 
     def apply_review(self, findings, decisions):
+        """Code applies the accepted edits atomically. If code rejects any accepted edit, one repair turn (M5X, a
+        fresh compact writer call) gets the findings, the rejected edits and code's errors and returns corrected
+        edits, applied atomically once more. Whatever still fails keeps the line as it was (it passes the hard
+        checks) and is reported in open_findings; it does not block the passage (run ch7-v3, 2026-11-11)."""
         by = {f["id"]: f for f in findings}
-        cites = {d["finding_id"]: {K.ref_str(K.ref_key(c["ref"])): {"english": c["english"], "sense_cited": c["sense_cited"]}
-                                   for c in d.get("cites") or []} for d in decisions}
-        edits, open_, declined = [], [], []
+        cites = {d["finding_id"]: self._cites(d.get("cites")) for d in decisions}
+        edits, declined = [], []
         for d in decisions:
             f = by[d["finding_id"]]
             if not d["accepted"]:
@@ -1747,16 +1808,51 @@ class Passage:
                 declined.append({"finding_id": f["id"], "severity": f["severity"], "why": "acknowledged; no edit: " + d["why"]})
             else:
                 edits.append({"edit": f["edit"], "finding_id": f["id"], "cites": cites.get(f["id"])})
-        new, results = C.apply_edits(self.states, edits, self.ctx())
-        self.states = new
+        self.states, results = C.apply_edits(self.states, edits, self.ctx())
         self.lookup_new_vocabulary()
-        for r in results:
-            if not r["applied"] and by[r["finding_id"]]["severity"] in ("S1", "S2"):
-                open_.append({"finding_id": r["finding_id"], "why": "edit rejected by code", "errors": r["errors"]})
         self.record["edits"] = results
-        self.record["needs_cite"] = [n for r in results if r["applied"] for n in r["resynced"] if n.get("needs_cite")]
+        rejected = [r for r in results if not r["applied"]]
+        if rejected:
+            rejected = self.repair(by, rejected)
+        self.record["open_findings"] = [{"finding_id": r["finding_id"], "severity": by[r["finding_id"]]["severity"],
+                                         "locus": (by[r["finding_id"]].get("edit") or {}).get("locus"),
+                                         "why": r.get("why") or "edit rejected by code", "errors": r["errors"]}
+                                        for r in rejected]
+        done = [r for r in self.record["edits"] + (self.record.get("repair") or {}).get("results", []) if r["applied"]]
+        self.record["needs_cite"] = [n for r in done for n in r["resynced"] if n.get("needs_cite")]
         self.record["declined_findings"] = declined
-        self.record["open_findings"] = open_
+
+    @staticmethod
+    def _cites(cs) -> dict:
+        return {K.ref_str(K.ref_key(c["ref"])): {"english": c["english"], "sense_cited": c["sense_cited"]} for c in cs or []}
+
+    def repair(self, by: dict, rejected: list[dict]) -> list[dict]:
+        """One repair round (M5X). Returns the results that still failed (each with its finding id and errors)."""
+        loci = sorted({by[r["finding_id"]]["edit"]["locus"] for r in rejected}, key=locus_key)
+        items = [{"finding": self.finding_view(by[r["finding_id"]]), "errors": r["errors"]} for r in rejected]
+        verses = [{"locus": loc, **K.bundle(self.states[loc]), "base_sha256": K.bundle_sha(self.states[loc])} for loc in loci]
+        both = {f["fork_id"]: f["chosen_option_ids"] for f in self.m1["forks"] if len(f["chosen_option_ids"]) >= 2}
+        forks = [{"fork_id": f["fork_id"], "ref": K.ref_str(K.ref_key(f["ref"])), "option_ids": both[f["fork_id"]],
+                  "options": {o["option_id"]: o.get("reading") for o in f["options"] if o["option_id"] in both[f["fork_id"]]},
+                  "why_open": f.get("why_open")}
+                 for v in self.prepared["verses"] if v["locus"] in loci for f in v["forks"] if f["fork_id"] in both]
+        sha = K.sha256({"items": items, "verses": verses, "forks": forks})
+        ids = [r["finding_id"] for r in rejected]
+        x, _ = self.call("M5X", "M5X", prompt_m5x(self.pid, items, verses, forks, "", sha,
+                                                  self.writer_context(full_loci=loci), self.rule_text), sha,
+                         {"finding_ids": ids, "loci": self.loci}, None)
+        reqs = [q for r in x["repairs"] for q in self.replacement_requests(r["edit"])]
+        consult(self.provider, self.lk, reqs, V_DICT_BUDGET)
+        edits = [{"edit": r["edit"], "finding_id": r["finding_id"], "cites": self._cites(r.get("cites"))}
+                 for r in x["repairs"] if r["edit"] is not None]
+        self.states, results = C.apply_edits(self.states, edits, self.ctx())
+        self.lookup_new_vocabulary()
+        self.record["repair"] = {"repairs": x["repairs"], "results": results}
+        failed = [{"finding_id": r["finding_id"], "errors": r["errors"], "why": "repaired edit rejected by code"}
+                  for r in results if not r["applied"]]
+        failed += [{"finding_id": r["finding_id"], "errors": [], "why": "withdrawn by the writer: " + r["why"]}
+                   for r in x["repairs"] if r["edit"] is None]
+        return failed
 
     def finish(self):
         ctx = self.ctx()
@@ -1766,12 +1862,17 @@ class Passage:
         self.record["facts"] = self.facts
         self.record["cited_senses"] = self.cited_senses()
         rows, refused = L.rows_from_state(self.prepared, self.states, self.m1, self.hard, self.run)
+        open_loci = {f["locus"] for f in self.record.get("open_findings") or [] if f.get("locus")}
+        for r in rows:                     # a verse with an open finding: written, but never a binding precedent
+            if r["occurrence"].split("#")[0] in open_loci:
+                r["provisional"] = True
         self.rows = rows
-        self.record["library"] = {"rows": len(rows), "refused": refused}
-        blocked = bool(self.hard) or bool(self.record.get("open_findings"))
-        self.record["status"] = "blocked" if blocked else "committed"
-        if blocked:
-            self.record["blocked"] = "hard errors or material findings remain open; no library rows written"
+        self.record["library"] = {"rows": len(rows), "refused": refused,
+                                  "provisional": sum(1 for r in rows if r.get("provisional"))}
+        # only hard errors in the final state block; open findings are reported (the line kept passes every check)
+        self.record["status"] = "blocked" if self.hard else "committed"
+        if self.hard:
+            self.record["blocked"] = "hard errors remain in the final state; no library rows written"
             return
         L.RunLibrary(self.run_dir).add_passage(self.loci, rows)
 

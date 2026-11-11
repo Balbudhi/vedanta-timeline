@@ -236,6 +236,109 @@ class AfterTheFirstRealRun(Base):
             self.assertIn(part, c)
 
 
+class LookupsAfterRun3(Base):
+    """run ch7-v3: 'insatiable fire' was asked for and the modifier's record never came back."""
+
+    def test_phrase_and_formation_words_get_their_own_records(self):
+        a = copy.deepcopy(F.M2A_GOOD)
+        a["words"][1]["phrases"] = ["insatiable fire"]
+        a["words"][2]["formations"] = [{"form": "unyoked", "parts": ["un-", "yoked"]},
+                                       {"form": "hare-bearing", "parts": ["hare", "bearing"]}]
+        prov = F.FakeProvider()
+        p = self.passage(F.Script(M2A=a), prov)
+        self.assertEqual(p.record["status"], "committed", p.record.get("blocked"))
+        looked = [c[1] for c in prov.calls if c[0] == "dictionary"]
+        for w in ("insatiable", "fire", "yoked", "hare", "bearing"):
+            self.assertIn(w, looked, w)
+        self.assertNotIn("un", looked)                                  # an affix is not a word
+        self.assertEqual(len(looked), len(set(looked)))                 # deduplicated
+
+    def test_every_content_word_of_the_line_is_looked_up(self):
+        prov = F.FakeProvider()
+        p = self.passage(F.Script(), prov)
+        looked = {c[1] for c in prov.calls if c[0] == "dictionary"}
+        for w in ("manas", "pṛthā", "yoga"):                             # inside multi-word spans ('with manas fastened')
+            self.assertIn(w, looked, w)
+        self.assertFalse({"with", "of", "on", "me"} & looked)            # function words are not looked up
+        self.assertTrue(p.lk.has_word("pṛthā"))
+
+    def test_content_words(self):
+        self.assertEqual(SS.content_words("the hare-bearing moon’s light"), ["hare-bearing", "hare", "bearing", "moon", "light"])
+        self.assertEqual(SS.content_words("un-"), [])
+
+
+class RepairAfterRun3(Base):
+    """run ch7-v3 7.1-7.4: accepted edits added a second line without fork_ids; code rejected them and the passage
+    blocked although the line before the edit passed every hard check."""
+
+    @staticmethod
+    def second_line(line, fork_ids):
+        pr = line["primary"]
+        sec = {"line": pr["line"].replace("yoking", "by yoking"), "slotted": pr["slotted"].replace("{4:yoking}", "{4:by yoking}"),
+               "fork_ids": fork_ids, "reading_ids": ["7.1#4:1"]}
+        return {"id": "e1", "locus": "7.1", "base_sha256": line["base_sha256"], "old": {"second": line["second"]},
+                "new": {"second": sec}, "reason_ids": ["f1"]}
+
+    def review(self, prompt):
+        line = F.material(prompt)["lines"][0]
+        return {"findings": [{"id": "f1", "severity": "S2", "rule_id": "U9", "ref": F.ref(4), "says": "hetu reading",
+                              "evidence_ids": [], "edit": self.second_line(line, [])}],
+                "scores": [{"locus": "7.1", "fidelity": 4, "english": 4}]}
+
+    def current(self, prompt):
+        return json.loads(prompt.split("CURRENT VERSES (full bundle and base_sha256):\n")[1].split("\n\nFORKS")[0])[0]
+
+    def test_repair_names_the_fork(self):
+        repair = lambda prompt: {"repairs": [{"finding_id": "f1", "why": "the fork M1 resolved as both",
+                                              "edit": self.second_line(self.current(prompt), ["7.1#4"])}]}
+        m = F.Script(M5R=self.review, M5X=repair)
+        p = self.passage(m)
+        self.assertEqual(p.record["status"], "committed", p.record.get("blocked"))
+        self.assertEqual(p.record["open_findings"], [])
+        self.assertIn("a second line without a fork id", json.dumps(p.record["edits"]))
+        self.assertEqual(p.record["final"]["verses"][0]["second"]["fork_ids"], ["7.1#4"])
+        x = next(c[3] for c in m.log if c[0] == "M5X")
+        forks = json.loads(x.split("FORKS M1 RESOLVED AS BOTH (the only grounds for a second line):\n")[1].split("\n\n")[0])
+        self.assertEqual(forks[0]["fork_id"], "7.1#4")
+        self.assertEqual(forks[0]["option_ids"], ["7.1#4:0", "7.1#4:1"])
+        self.assertIn("a second line without a fork id", x)
+
+    def test_failed_repair_keeps_the_line_and_commits(self):
+        repair = lambda prompt: {"repairs": [{"finding_id": "f1", "why": "same", "edit": self.second_line(self.current(prompt), [])}]}
+        m = F.Script(M5R=self.review, M5X=repair)
+        p = self.passage(m)
+        self.assertEqual(p.record["status"], "committed", p.record.get("blocked"))
+        self.assertEqual([c[0] for c in m.log].count("M5X"), 1)       # one repair round
+        of = p.record["open_findings"]
+        self.assertEqual((of[0]["finding_id"], of[0]["locus"]), ("f1", "7.1"))
+        self.assertTrue(of[0]["errors"])
+        self.assertIsNone(p.record["final"]["verses"][0]["second"])    # the pre-edit line is kept
+        self.assertEqual(p.record["hard_errors"], [])
+        rows = json.loads((self.runs / "r/library/rows.json").read_text())["rows"]
+        self.assertTrue(rows and all(r.get("provisional") for r in rows.values()))
+        lib = SS.L
+        r2 = next(r for r in rows.values() if r["occurrence"] == "7.1#2")
+        self.assertIsNone(lib.fixed_precedent(r2["key_id"], rows))     # never a binding precedent
+
+    def test_withdrawn_repair_is_open_not_blocking(self):
+        m = F.Script(M5R=self.review, M5X={"repairs": [{"finding_id": "f1", "why": "no fork fits", "edit": None}]})
+        p = self.passage(m)
+        self.assertEqual(p.record["status"], "committed")
+        self.assertIn("withdrawn by the writer", p.record["open_findings"][0]["why"])
+
+    def test_no_repair_turn_without_a_rejection(self):
+        m = F.Script()
+        self.passage(m)
+        self.assertNotIn("M5X", [c[0] for c in m.log])
+
+    def test_second_line_rule_in_the_writer_prompts(self):
+        m = F.Script()
+        self.passage(m)
+        rule = "when the English difference between the readings is a single word's nuance that one rendering can carry"
+        for k in ("M2B", "M2D"):
+            self.assertIn(rule, next(c[3] for c in m.log if c[0] == k), k)
+
+
 class OrderGuarantee(Base):
     def test_no_witness_material_before_m4_correction_turns_included(self):
         bad = F.good_verse(mind_in=1)                               # B breaks the manas row -> Turn C
@@ -346,23 +449,34 @@ class Corrections(Base):
         self.assertEqual(u[2], "T1")
         self.assertIn("use+:7.1#2", u[3])
 
-    def test_code_rejected_material_edit_blocks_promotion(self):
+    def test_code_rejected_edit_is_repaired_once(self):
+        """The old blocking case (an edit removes son#1 without naming it): the repair turn names it, code applies."""
+        def edit(line, reasons):
+            d2 = next(d for d in line["decisions"] if d["ref"]["i"] == 2)
+            return {"id": "e1", "locus": "7.1", "base_sha256": line["base_sha256"], "old": {"decisions": [d2]},
+                    "new": {"decisions": [dict(d2, sense_cited="wiktionary:son/noun#2")]}, "reason_ids": reasons}
+
         def review(prompt):
             line = F.material(prompt)["lines"][0]
-            d2 = next(d for d in line["decisions"] if d["ref"]["i"] == 2)
             return {"findings": [{"id": "f1", "severity": "S1", "rule_id": "R6", "ref": F.ref(2), "says": "",
-                                  "evidence_ids": [],
-                                  "edit": {"id": "e1", "locus": "7.1", "base_sha256": line["base_sha256"],
-                                           "old": {"decisions": [d2]},
-                                           "new": {"decisions": [dict(d2, sense_cited="wiktionary:son/noun#2")]},
-                                           "reason_ids": ["f1"]}}],         # removes son#1 without naming it
+                                  "evidence_ids": [], "edit": edit(line, ["f1"])}],
                     "scores": [{"locus": "7.1", "fidelity": 3, "english": 3}]}
-        m = F.Script(M5R=review)
+
+        def repair(prompt):
+            v = json.loads(prompt.split("CURRENT VERSES (full bundle and base_sha256):\n")[1].split("\n\nFORKS")[0])[0]
+            return {"repairs": [{"finding_id": "f1", "why": "names the sense it replaces",
+                                 "edit": edit(v, ["f1", "wiktionary:son/noun#1"])}]}
+        m = F.Script(M5R=review, M5X=repair)
         p = self.passage(m)
-        self.assertEqual(p.record["status"], "blocked")
-        self.assertEqual(p.record["open_findings"][0]["finding_id"], "f1")
+        self.assertEqual(p.record["status"], "committed", p.record.get("blocked"))
+        self.assertEqual(p.record["open_findings"], [])
         self.assertIn("removes 'wiktionary:son/noun#1'", json.dumps(p.record["edits"], ensure_ascii=False))
-        self.assertFalse((self.runs / "r/library/rows.json").exists())
+        self.assertTrue(p.record["repair"]["results"][0]["applied"])
+        d2 = next(d for d in p.record["final"]["verses"][0]["decisions"] if d["ref"]["i"] == 2)
+        self.assertEqual(d2["sense_cited"], "wiktionary:son/noun#2")
+        x = next(c for c in m.log if c[0] == "M5X")
+        self.assertIsNone(x[2])                                        # a fresh compact call
+        self.assertIn("CONTEXT:", x[3])
 
     def test_replacement_words_are_looked_up_before_the_writer_decides(self):
         def review(prompt):
