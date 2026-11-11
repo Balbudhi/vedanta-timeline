@@ -401,3 +401,18 @@ class Edits(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReviewFixes(unittest.TestCase):
+    """CODE_REVIEW_1 findings 3 and 5."""
+
+    def test_empty_content_slot_is_an_error(self):
+        slots, errs = K.parse_slotted("{0:to me} {1:} rest", "to me  rest", {0, 1}, set())
+        self.assertTrue(any("empty slot" in e for e in errs))
+
+    def test_ascii_policy_key_matches_the_iast_stem(self):
+        row = {"row_id": "jnana.knowledge", "key": "jnana", "sense_id": "knowledge", "match": "(^|-)jñān",
+               "policy": "translate", "forms": [], "english": ["knowledge"], "forbidden": ["wisdom"]}
+        verse = {"words": [{"ref": {"locus": "7.2", "i": 0, "member_path": []}, "stem": "jñāna", "pada": "jñānam",
+                            "form": "jñānaṃ", "members": []}]}
+        self.assertEqual([g["via"] for g in C.governing(verse, [row])], ["word"])

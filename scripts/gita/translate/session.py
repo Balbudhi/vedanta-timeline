@@ -1403,7 +1403,9 @@ class Passage:
             for p in ps:
                 for sid in p["sense_id"].split("+"):
                     known.setdefault(lex, []).append({"sense_id": sid, "text": (p.get("sense_text") or {}).get(sid)})
-        material["known_senses"] = {k: [dict(t) for t in {tuple(sorted(x.items())) for x in v}] for k, v in sorted(known.items())}
+        # sorted, so identical input gives an identical prompt hash in every process (set order varies by hash seed)
+        material["known_senses"] = {k: [dict(t) for t in sorted({tuple(sorted(x.items())) for x in v}, key=repr)]
+                                    for k, v in sorted(known.items(), key=lambda kv: repr(kv[0]))}
         self.evidence |= collect_evidence_ids({"x": material["usage"]})
         sha = K.sha256(material)
         prompt = prompt_m1(self.pid, material, sha, self.rule_text)

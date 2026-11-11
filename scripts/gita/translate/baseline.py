@@ -55,6 +55,17 @@ def parse(raw: str, loci: list[str]):
         return None, [f"invalid JSON: {e}"]
     got = {v.get("locus"): v for v in d.get("verses") or [] if isinstance(v, dict)}
     errs = [f"missing verse {l}" for l in loci if l not in got or not (got[l].get("line") or "").strip()]
+    for l in loci:
+        if l in got:
+            n = len(words(l))
+            idx = [int(x) for x in re.findall(r"\{(\d+):", got[l].get("slotted") or "")]
+            bad = sorted({i for i in idx if i >= n})
+            if bad:
+                errs.append(f"{l}: slot indices {bad} are not words of the verse (0–{n - 1})")
+            sec = got[l].get("second")
+            if sec is not None and not (isinstance(sec, dict) and (sec.get("line") or "").strip()):
+                if not (isinstance(sec, str) and sec.strip()):
+                    errs.append(f"{l}: second must be null or a line")
     return got, errs
 
 

@@ -74,6 +74,10 @@ def parse(raw: str, verses: list[str]):
     for l, v in got.items():
         if v.get("prefer") not in ("P", "Q", "tie"):
             errs.append(f"{l}: prefer must be P, Q or tie")
+        for k in ("fidelity", "english"):
+            sc = v.get(k)
+            if not isinstance(sc, dict) or any(not isinstance(sc.get(x), int) or not 1 <= sc[x] <= 5 for x in ("P", "Q")):
+                errs.append(f"{l}: {k} must give P and Q an integer score 1–5")
     return got, errs
 
 

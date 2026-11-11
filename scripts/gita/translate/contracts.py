@@ -453,6 +453,8 @@ def parse_slotted(slotted: str, line: str, content: set[int], closed: set[int]) 
             errs.append(f"duplicate slot index {i}")
         else:
             slots[i] = m.group(2)
+            if i in content and not m.group(2).strip():
+                errs.append(f"word {i} has an empty slot (a content word must be rendered)")
     rest = SLOT.sub("", slotted or "")
     if "{" in rest or "}" in rest:
         errs.append("a brace outside a well-formed {i:text} slot")

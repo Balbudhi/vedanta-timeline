@@ -166,6 +166,10 @@ def owner_rows(policy: dict) -> list[dict]:
     return rows
 
 
+def _ascii(s: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", s or "") if unicodedata.category(c) != "Mn").lower()
+
+
 def _row_hits(row: dict, texts) -> str | None:
     """'exact' when a text is the row's term (its key or one of its forms); 'pattern' when only the row's `match`
     pattern hits (siddh… also hits siddha, a different word); None otherwise."""
@@ -173,8 +177,8 @@ def _row_hits(row: dict, texts) -> str | None:
     for t in texts:
         if not t:
             continue
-        if t in row["forms"] or t == row["key"]:
-            return "exact"
+        if t in row["forms"] or t == row["key"] or _ascii(t) in {_ascii(row["key"])} | {_ascii(f) for f in row["forms"]}:
+            return "exact"   # the policy file keys some terms in ASCII (jnana for jñāna)
         if row["match"] and re.search(row["match"], t):
             hit = "pattern"
     return hit
