@@ -2046,7 +2046,7 @@
   },
   {
    "root": "abh",
-   "dhatu": "abhi~",
+   "dhatu": "",
    "dp": "01.0448",
    "artha": "śabde",
    "source": "store",
@@ -2071,7 +2071,7 @@
    "dhatu": "adam̐",
    "dp": "02.0001",
    "artha": "bhakṣaṇe",
-   "source": "store-derivation",
+   "source": "store",
    "status": "found",
    "pie": [
     {
@@ -2086,7 +2086,7 @@
   },
   {
    "root": "ag",
-   "dhatu": "agi~",
+   "dhatu": "",
    "dp": "01.0155",
    "artha": "gatau",
    "source": "store-derivation",
@@ -2097,7 +2097,7 @@
   },
   {
    "root": "aṅg",
-   "dhatu": "agim̐",
+   "dhatu": "",
    "dp": "01.0155",
    "artha": "gatau",
    "source": "store-derivation",
@@ -2108,7 +2108,7 @@
   },
   {
    "root": "ag",
-   "dhatu": "agam̐",
+   "dhatu": "",
    "dp": "01.0902",
    "artha": "kuṭilāyāṃ gatau",
    "source": "store-fork",
@@ -2130,7 +2130,7 @@
   },
   {
    "root": "ak",
-   "dhatu": "akam̐",
+   "dhatu": "",
    "dp": "01.0901",
    "artha": "kuṭilāyāṃ gatau",
    "source": "store-compound",
@@ -2141,7 +2141,7 @@
   },
   {
    "root": "akṣ",
-   "dhatu": "akṣūm̐",
+   "dhatu": "",
    "dp": "01.0742",
    "artha": "vyāptau",
    "source": "store",
@@ -2159,7 +2159,7 @@
   },
   {
    "root": "aś",
-   "dhatu": "aśūm̐",
+   "dhatu": "",
    "dp": "05.0020",
    "artha": "vyāptau saṅghāte ca",
    "source": "store",
@@ -2177,7 +2177,7 @@
   },
   {
    "root": "aś",
-   "dhatu": "aśam̐",
+   "dhatu": "",
    "dp": "09.0059",
    "artha": "bhojane",
    "source": "store",
@@ -2206,7 +2206,7 @@
   },
   {
    "root": "aṇ",
-   "dhatu": "aṇam̐",
+   "dhatu": "",
    "dp": "04.0071",
    "artha": "prāṇane",
    "source": "store-fork",
@@ -2224,7 +2224,7 @@
   },
   {
    "root": "aṇ",
-   "dhatu": "aṇam̐",
+   "dhatu": "",
    "dp": "01.0512",
    "artha": "śabde",
    "source": "store-fork",
@@ -2235,7 +2235,7 @@
   },
   {
    "root": "ant",
-   "dhatu": "atim̐",
+   "dhatu": "",
    "dp": "01.0063",
    "artha": "bandhane",
    "source": "store",
@@ -2249,7 +2249,7 @@
    "dhatu": "",
    "dp": "01.0063",
    "artha": "bandhane",
-   "source": "store-derivation",
+   "source": "store",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -2275,7 +2275,7 @@
   },
   {
    "root": "añj",
-   "dhatu": "anjūm̐",
+   "dhatu": "",
    "dp": "07.0021",
    "artha": "vyaktimrakṣaṇakāntigatiṣu",
    "source": "store",
@@ -2293,7 +2293,7 @@
   },
   {
    "root": "arc",
-   "dhatu": "arcam̐",
+   "dhatu": "",
    "dp": "10.0340",
    "artha": "pūjāyām",
    "source": "store",
@@ -2314,7 +2314,7 @@
    "dhatu": "arkam̐",
    "dp": "10.0145",
    "artha": "stavane",
-   "source": "store-compound",
+   "source": "store-earlier-build",
    "status": "found",
    "pie": [
     {
@@ -2329,7 +2329,7 @@
   },
   {
    "root": "ṛc",
-   "dhatu": "ṛcam̐",
+   "dhatu": "",
    "dp": "06.0022",
    "artha": "stutau dīptau ca",
    "source": "store-derivation",
@@ -2347,7 +2347,7 @@
   },
   {
    "root": "arh",
-   "dhatu": "arham̐",
+   "dhatu": "",
    "dp": "10.0257",
    "artha": "pūjāyām",
    "source": "store",
@@ -2368,7 +2368,7 @@
    "dhatu": "",
    "dp": "01.0256",
    "artha": "arjane",
-   "source": "store-derivation",
+   "source": "store",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -2376,7 +2376,7 @@
   },
   {
    "root": "arj",
-   "dhatu": "arjam̐",
+   "dhatu": "",
    "dp": "10.0250",
    "artha": "pratiyatne",
    "source": "store-derivation",
@@ -2387,10 +2387,10 @@
   },
   {
    "root": "ṛj",
-   "dhatu": "ṛjam̐",
+   "dhatu": "",
    "dp": "01.0200",
    "artha": "gatisthānārjanopārjaneṣu",
-   "source": "store",
+   "source": "store-derivation",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -2398,7 +2398,7 @@
   },
   {
    "root": "as",
-   "dhatu": "asam̐",
+   "dhatu": "",
    "dp": "01.1029",
    "artha": "gatidīptyādāneṣu",
    "source": "store",
@@ -2409,7 +2409,7 @@
   },
   {
    "root": "as",
-   "dhatu": "asum̐",
+   "dhatu": "",
    "dp": "04.0106",
    "artha": "kṣepaṇe",
    "source": "store",
@@ -2449,7 +2449,7 @@
   },
   {
    "root": "bandh",
-   "dhatu": "bandham̐",
+   "dhatu": "",
    "dp": "09.0044",
    "artha": "bandhane",
    "source": "store",
@@ -2479,7 +2479,7 @@
   },
   {
    "root": "bhaj",
-   "dhatu": "bhajam̐",
+   "dhatu": "",
    "dp": "01.1153",
    "artha": "sevāyām",
    "source": "store",
@@ -2507,7 +2507,7 @@
    "dhatu": "bhanjom̐",
    "dp": "07.0016",
    "artha": "āmardane",
-   "source": "store-compound",
+   "source": "store-earlier-build",
    "status": "found",
    "pie": [
     {
@@ -2533,7 +2533,7 @@
   },
   {
    "root": "bhās",
-   "dhatu": "bhāsṛm̐",
+   "dhatu": "",
    "dp": "01.0711",
    "artha": "dīptau",
    "source": "store-derivation",
@@ -2562,7 +2562,7 @@
   },
   {
    "root": "bhī",
-   "dhatu": "ñibhī",
+   "dhatu": "",
    "dp": "03.0002",
    "artha": "bhaye",
    "source": "store",
@@ -2580,7 +2580,7 @@
   },
   {
    "root": "bhuj",
-   "dhatu": "bhujom̐",
+   "dhatu": "",
    "dp": "06.0153",
    "artha": "kauṭilye",
    "source": "store",
@@ -2605,10 +2605,10 @@
   },
   {
    "root": "bhū",
-   "dhatu": "bhū",
+   "dhatu": "",
    "dp": "10.0277",
    "artha": "avakalkane",
-   "source": "store",
+   "source": "store-derivation",
    "status": "found",
    "pie": [
     {
@@ -2623,7 +2623,7 @@
   },
   {
    "root": "budh",
-   "dhatu": "budham̐",
+   "dhatu": "",
    "dp": "04.0068",
    "artha": "avagamane",
    "source": "store",
@@ -2647,7 +2647,7 @@
   },
   {
    "root": "bāh",
-   "dhatu": "bāhṛm̐",
+   "dhatu": "",
    "dp": "01.0732",
    "artha": "prayatne",
    "source": "store",
@@ -2658,7 +2658,7 @@
   },
   {
    "root": "bṛh",
-   "dhatu": "bṛhūm̐",
+   "dhatu": "",
    "dp": "06.0074",
    "artha": "udyamane",
    "source": "store-compound",
@@ -2687,7 +2687,7 @@
   },
   {
    "root": "cal",
-   "dhatu": "calam̐",
+   "dhatu": "",
    "dp": "01.0924",
    "artha": "kampane",
    "source": "store",
@@ -2698,7 +2698,7 @@
   },
   {
    "root": "cal",
-   "dhatu": "calam̐",
+   "dhatu": "",
    "dp": "06.0083",
    "artha": "vilasane vikasane ca",
    "source": "store",
@@ -2720,7 +2720,7 @@
   },
   {
    "root": "car",
-   "dhatu": "cara~",
+   "dhatu": "",
    "dp": "10.0274",
    "artha": "saṃśaye",
    "source": "store",
@@ -2749,7 +2749,7 @@
   },
   {
    "root": "chid",
-   "dhatu": "chidim̐r",
+   "dhatu": "",
    "dp": "07.0003",
    "artha": "dvaidhīkaraṇe",
    "source": "store",
@@ -2785,7 +2785,7 @@
   },
   {
    "root": "cint",
-   "dhatu": "citim̐",
+   "dhatu": "",
    "dp": "10.0002",
    "artha": "smṛtyām",
    "source": "store",
@@ -2803,7 +2803,7 @@
   },
   {
    "root": "cit",
-   "dhatu": "citīm̐",
+   "dhatu": "",
    "dp": "01.0039",
    "artha": "saṃjñāne",
    "source": "store",
@@ -2824,7 +2824,7 @@
    "dhatu": "ki",
    "dp": "03.0020",
    "artha": "jñāne",
-   "source": "store-compound",
+   "source": "store-earlier-build",
    "status": "found",
    "pie": [
     {
@@ -2868,7 +2868,7 @@
   },
   {
    "root": "cūrṇ",
-   "dhatu": "cūrṇam̐",
+   "dhatu": "",
    "dp": "10.0143",
    "artha": "saṅkocane",
    "source": "store-derivation",
@@ -2962,7 +2962,7 @@
   },
   {
    "root": "das",
-   "dhatu": "dasam̐",
+   "dhatu": "",
    "dp": "10.0195",
    "artha": "darśanadaṃśanayoḥ",
    "source": "store-fork",
@@ -3071,7 +3071,7 @@
   },
   {
    "root": "dhyai",
-   "dhatu": "dhyai",
+   "dhatu": "",
    "dp": "01.1056",
    "artha": "cintāyām",
    "source": "store",
@@ -3096,7 +3096,7 @@
   },
   {
    "root": "dhū",
-   "dhatu": "dhū",
+   "dhatu": "",
    "dp": "06.0133",
    "artha": "vidhūnane",
    "source": "store-compound",
@@ -3114,7 +3114,7 @@
   },
   {
    "root": "dhṛ",
-   "dhatu": "dhṛṅ",
+   "dhatu": "",
    "dp": "06.0148",
    "artha": "avasthāne",
    "source": "store",
@@ -3132,7 +3132,7 @@
   },
   {
    "root": "dih",
-   "dhatu": "diham̐",
+   "dhatu": "",
    "dp": "02.0005",
    "artha": "upacaye",
    "source": "store",
@@ -3157,7 +3157,7 @@
   },
   {
    "root": "div",
-   "dhatu": "divi~",
+   "dhatu": "",
    "dp": "01.0676",
    "artha": "prīṇane",
    "source": "store",
@@ -3168,7 +3168,7 @@
   },
   {
    "root": "div",
-   "dhatu": "divum̐",
+   "dhatu": "",
    "dp": "04.0001",
    "artha": "krīḍāvijigīṣāvyavahāradyutistutimodamadasvapnakāntigatiṣu",
    "source": "store",
@@ -3193,10 +3193,10 @@
   },
   {
    "root": "div",
-   "dhatu": "divum̐",
+   "dhatu": "",
    "dp": "10.0249",
    "artha": "mardane",
-   "source": "store",
+   "source": "store-fork",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -3204,7 +3204,7 @@
   },
   {
    "root": "diś",
-   "dhatu": "diśam̐",
+   "dhatu": "",
    "dp": "06.0003",
    "artha": "atisarjane",
    "source": "store",
@@ -3228,7 +3228,7 @@
   },
   {
    "root": "do",
-   "dhatu": "do",
+   "dhatu": "",
    "dp": "04.0043",
    "artha": "avakhaṇḍane",
    "source": "store-derivation",
@@ -3246,7 +3246,7 @@
   },
   {
    "root": "dā",
-   "dhatu": "dāp",
+   "dhatu": "",
    "dp": "02.0054",
    "artha": "lavane",
    "source": "store-fork",
@@ -3264,7 +3264,7 @@
   },
   {
    "root": "dru",
-   "dhatu": "dru",
+   "dhatu": "",
    "dp": "01.1095",
    "artha": "gatau",
    "source": "store",
@@ -3293,7 +3293,7 @@
   },
   {
    "root": "drā",
-   "dhatu": "drā",
+   "dhatu": "",
    "dp": "02.0049",
    "artha": "kutsāyāṃ gatau",
    "source": "store",
@@ -3311,7 +3311,7 @@
   },
   {
    "root": "duḥkha",
-   "dhatu": "duḥkha",
+   "dhatu": "",
    "dp": "10.0476",
    "artha": "tatkriyāyām",
    "source": "store",
@@ -3322,7 +3322,7 @@
   },
   {
    "root": "dviṣ",
-   "dhatu": "dviṣam̐",
+   "dhatu": "",
    "dp": "02.0003",
    "artha": "aprītau",
    "source": "store",
@@ -3333,7 +3333,7 @@
   },
   {
    "root": "dvṛ",
-   "dhatu": "dvṛ",
+   "dhatu": "",
    "dp": "01.0987",
    "artha": "sthagane",
    "source": "store",
@@ -3369,7 +3369,7 @@
   },
   {
    "root": "dā",
-   "dhatu": "dāṇ",
+   "dhatu": "",
    "dp": "01.1079",
    "artha": "dāne",
    "source": "store-fork",
@@ -3387,7 +3387,7 @@
   },
   {
    "root": "dā",
-   "dhatu": "ḍudāñ",
+   "dhatu": "",
    "dp": "03.0010",
    "artha": "dāne",
    "source": "store",
@@ -3423,7 +3423,7 @@
   },
   {
    "root": "dān",
-   "dhatu": "dāna~",
+   "dhatu": "",
    "dp": "01.1149",
    "artha": "khaṇḍane ārjave ca",
    "source": "store",
@@ -3456,7 +3456,7 @@
   },
   {
    "root": "dīp",
-   "dhatu": "dīpīm̐",
+   "dhatu": "",
    "dp": "04.0045",
    "artha": "dīptau",
    "source": "store",
@@ -3485,7 +3485,7 @@
   },
   {
    "root": "dṝ",
-   "dhatu": "dṝ",
+   "dhatu": "",
    "dp": "09.0026",
    "artha": "vidāraṇe",
    "source": "store-fork",
@@ -3514,7 +3514,7 @@
   },
   {
    "root": "dṛp",
-   "dhatu": "dṛpam̐",
+   "dhatu": "",
    "dp": "06.0036",
    "artha": "utkleśe",
    "source": "store-derivation",
@@ -3525,7 +3525,7 @@
   },
   {
    "root": "dṛp",
-   "dhatu": "dṛpam̐",
+   "dhatu": "",
    "dp": "10.0356",
    "artha": "sandīpane",
    "source": "store-derivation",
@@ -3580,7 +3580,7 @@
   },
   {
    "root": "ghrā",
-   "dhatu": "ghrā",
+   "dhatu": "",
    "dp": "01.1075",
    "artha": "gandhopādāne ghrāṇe ca",
    "source": "store",
@@ -3605,7 +3605,7 @@
    "dhatu": "ghuṣim̐r",
    "dp": "10.0251",
    "artha": "viśabdane",
-   "source": "store-derivation",
+   "source": "store",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -3624,7 +3624,7 @@
   },
   {
    "root": "grah",
-   "dhatu": "graham̐",
+   "dhatu": "",
    "dp": "09.0071",
    "artha": "upādāne",
    "source": "store",
@@ -3648,7 +3648,7 @@
   },
   {
    "root": "gṛh",
-   "dhatu": "gṛhūm̐",
+   "dhatu": "",
    "dp": "01.0737",
    "artha": "grahaṇe",
    "source": "store-fork",
@@ -3666,7 +3666,7 @@
   },
   {
    "root": "gras",
-   "dhatu": "grasum̐",
+   "dhatu": "",
    "dp": "01.0717",
    "artha": "adane",
    "source": "store",
@@ -3695,7 +3695,7 @@
   },
   {
    "root": "guṇa",
-   "dhatu": "guṇa",
+   "dhatu": "",
    "dp": "10.0436",
    "artha": "āmantraṇe",
    "source": "store",
@@ -3706,7 +3706,7 @@
   },
   {
    "root": "gṛha",
-   "dhatu": "gṛha",
+   "dhatu": "",
    "dp": "10.0441",
    "artha": "grahaṇe",
    "source": "store-fork",
@@ -3731,7 +3731,7 @@
   },
   {
    "root": "gṝ",
-   "dhatu": "gṝ",
+   "dhatu": "",
    "dp": "06.0146",
    "artha": "nigaraṇe",
    "source": "store-fork",
@@ -3749,7 +3749,7 @@
   },
   {
    "root": "gṝ",
-   "dhatu": "gṝ",
+   "dhatu": "",
    "dp": "09.0033",
    "artha": "śabde",
    "source": "store",
@@ -3774,7 +3774,7 @@
   },
   {
    "root": "has",
-   "dhatu": "hasem̐",
+   "dhatu": "",
    "dp": "01.0822",
    "artha": "hasane",
    "source": "store",
@@ -3796,7 +3796,7 @@
   },
   {
    "root": "hiṃs",
-   "dhatu": "hisim̐",
+   "dhatu": "",
    "dp": "07.0019",
    "artha": "hiṃsāyām",
    "source": "store",
@@ -3843,7 +3843,7 @@
   },
   {
    "root": "hā",
-   "dhatu": "om̐hāk",
+   "dhatu": "",
    "dp": "03.0009",
    "artha": "tyāge",
    "source": "store",
@@ -3868,7 +3868,7 @@
   },
   {
    "root": "hṛ",
-   "dhatu": "hṛñ",
+   "dhatu": "",
    "dp": "01.1046",
    "artha": "haraṇe",
    "source": "store",
@@ -3893,7 +3893,7 @@
    "dhatu": "",
    "dp": "01.0806",
    "artha": "alīke",
-   "source": "store",
+   "source": "store-derivation",
    "status": "found",
    "pie": [
     {
@@ -3908,7 +3908,7 @@
   },
   {
    "root": "i",
-   "dhatu": "iṅ",
+   "dhatu": "",
    "dp": "02.0041",
    "artha": "adhyayane",
    "source": "store-fork",
@@ -3926,7 +3926,7 @@
   },
   {
    "root": "i",
-   "dhatu": "ik",
+   "dhatu": "",
    "dp": "02.0042",
    "artha": "smaraṇe",
    "source": "store",
@@ -3944,10 +3944,10 @@
   },
   {
    "root": "iṇ",
-   "dhatu": "iṇ",
+   "dhatu": "",
    "dp": "02.0040",
    "artha": "gatau",
-   "source": "store",
+   "source": "store-derivation",
    "status": "found",
    "pie": [
     {
@@ -3962,7 +3962,7 @@
   },
   {
    "root": "ī",
-   "dhatu": "īṅ",
+   "dhatu": "",
    "dp": "04.0038",
    "artha": "gatau",
    "source": "store-derivation",
@@ -4009,7 +4009,7 @@
   },
   {
    "root": "jai",
-   "dhatu": "jai",
+   "dhatu": "",
    "dp": "01.1062",
    "artha": "kṣaye",
    "source": "store-derivation",
@@ -4023,7 +4023,7 @@
    "dhatu": "",
    "dp": "03.0025",
    "artha": "janane",
-   "source": "store",
+   "source": "store-derivation",
    "status": "found",
    "pie": [
     {
@@ -4067,7 +4067,7 @@
   },
   {
    "root": "juṣ",
-   "dhatu": "juṣīm̐",
+   "dhatu": "",
    "dp": "06.0008",
    "artha": "prītisevanayoḥ",
    "source": "store-derivation",
@@ -4133,7 +4133,7 @@
   },
   {
    "root": "jñā",
-   "dhatu": "jñā",
+   "dhatu": "",
    "dp": "01.0923",
    "artha": "māraṇatoṣaṇaniśāmaneṣu",
    "source": "store",
@@ -4158,7 +4158,7 @@
   },
   {
    "root": "jāgṛ",
-   "dhatu": "jāgṛ",
+   "dhatu": "",
    "dp": "02.0067",
    "artha": "nidrākṣaye",
    "source": "store",
@@ -4176,7 +4176,7 @@
   },
   {
    "root": "jṝ",
-   "dhatu": "jṝṣ",
+   "dhatu": "",
    "dp": "04.0025",
    "artha": "vayohānau",
    "source": "store-derivation",
@@ -4212,7 +4212,7 @@
   },
   {
    "root": "jṝ",
-   "dhatu": "jṝ",
+   "dhatu": "",
    "dp": "09.0027",
    "artha": "vayohānau",
    "source": "store",
@@ -4230,7 +4230,7 @@
   },
   {
    "root": "kal",
-   "dhatu": "kalam̐",
+   "dhatu": "",
    "dp": "01.0570",
    "artha": "śabdasaṅkhyānayoḥ",
    "source": "store",
@@ -4263,7 +4263,7 @@
   },
   {
    "root": "kart",
-   "dhatu": "kartam̐",
+   "dhatu": "",
    "dp": "10.0457",
    "artha": "śaithilye",
    "source": "store-derivation",
@@ -4295,7 +4295,7 @@
    "dhatu": "kaśam̐",
    "dp": "02.0016",
    "artha": "gatiśāsanayoḥ",
-   "source": "store-fork",
+   "source": "store-derivation",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -4314,7 +4314,7 @@
   },
   {
    "root": "klid",
-   "dhatu": "klidūm̐",
+   "dhatu": "",
    "dp": "04.0157",
    "artha": "ārdrībhāve",
    "source": "store",
@@ -4325,7 +4325,7 @@
   },
   {
    "root": "kliś",
-   "dhatu": "kliśa~",
+   "dhatu": "",
    "dp": "04.0057",
    "artha": "upatāpe",
    "source": "store",
@@ -4336,7 +4336,7 @@
   },
   {
    "root": "kliś",
-   "dhatu": "kliśūm̐",
+   "dhatu": "",
    "dp": "09.0058",
    "artha": "vibādhane",
    "source": "store-derivation",
@@ -4347,7 +4347,7 @@
   },
   {
    "root": "krudh",
-   "dhatu": "krudham̐",
+   "dhatu": "",
    "dp": "04.0086",
    "artha": "krodhe",
    "source": "store",
@@ -4358,10 +4358,10 @@
   },
   {
    "root": "kuś",
-   "dhatu": "kuśam̐",
+   "dhatu": "",
    "dp": "04.0126",
    "artha": "saṃśleṣaṇe",
-   "source": "store-compound",
+   "source": "store",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -4369,7 +4369,7 @@
   },
   {
    "root": "kāś",
-   "dhatu": "kāśṛm̐",
+   "dhatu": "",
    "dp": "01.0734",
    "artha": "dīptau",
    "source": "store",
@@ -4394,10 +4394,10 @@
   },
   {
    "root": "kāś",
-   "dhatu": "kāśṛm̐",
+   "dhatu": "",
    "dp": "04.0058",
    "artha": "dīptau",
-   "source": "store-compound",
+   "source": "store-fork",
    "status": "found",
    "pie": [
     {
@@ -4419,7 +4419,7 @@
   },
   {
    "root": "kṛp",
-   "dhatu": "kṛpūm̐",
+   "dhatu": "",
    "dp": "01.0866",
    "artha": "sāmarthye",
    "source": "store-compound",
@@ -4430,7 +4430,7 @@
   },
   {
    "root": "kṛp",
-   "dhatu": "kṛpam̐",
+   "dhatu": "",
    "dp": "01.0875",
    "artha": "kṛpāyāṃ gatau ca",
    "source": "store",
@@ -4441,7 +4441,7 @@
   },
   {
    "root": "kṛp",
-   "dhatu": "kṛpam̐",
+   "dhatu": "",
    "dp": "10.0278",
    "artha": "avakalkane",
    "source": "store-compound",
@@ -4481,7 +4481,7 @@
   },
   {
    "root": "kṛṣ",
-   "dhatu": "kṛṣam̐",
+   "dhatu": "",
    "dp": "01.1145",
    "artha": "vilekhane",
    "source": "store-derivation",
@@ -4499,10 +4499,10 @@
   },
   {
    "root": "kṝ",
-   "dhatu": "kṝñ",
+   "dhatu": "",
    "dp": "09.0018",
    "artha": "hiṃsāyām",
-   "source": "store-fork",
+   "source": "store-derivation",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -4510,7 +4510,7 @@
   },
   {
    "root": "kṝ",
-   "dhatu": "kṝ",
+   "dhatu": "",
    "dp": "09.0031",
    "artha": "hiṃsāyām",
    "source": "store-derivation",
@@ -4521,7 +4521,7 @@
   },
   {
    "root": "kṝt",
-   "dhatu": "kṝtam̐",
+   "dhatu": "",
    "dp": "10.0155",
    "artha": "saṃśabdane",
    "source": "store",
@@ -4543,7 +4543,7 @@
   },
   {
    "root": "kṣam",
-   "dhatu": "kṣamūm̐ṣ",
+   "dhatu": "",
    "dp": "01.0510",
    "artha": "sahane",
    "source": "store",
@@ -4554,7 +4554,7 @@
   },
   {
    "root": "kṣam",
-   "dhatu": "kṣamūm̐",
+   "dhatu": "",
    "dp": "04.0103",
    "artha": "sahane",
    "source": "store",
@@ -4565,7 +4565,7 @@
   },
   {
    "root": "kṣar",
-   "dhatu": "kṣaram̐",
+   "dhatu": "",
    "dp": "01.0986",
    "artha": "sañcalane",
    "source": "store",
@@ -4587,10 +4587,10 @@
   },
   {
    "root": "kṣi",
-   "dhatu": "kṣi",
+   "dhatu": "",
    "dp": "01.0269",
    "artha": "kṣaye",
-   "source": "store",
+   "source": "store-fork",
    "status": "found",
    "pie": [
     {
@@ -4626,7 +4626,7 @@
    "dhatu": "kṣīṣ",
    "dp": "09.0042",
    "artha": "hiṃsāyām",
-   "source": "store-compound",
+   "source": "store",
    "status": "found",
    "pie": [
     {
@@ -4681,7 +4681,7 @@
   },
   {
    "root": "ḍulabhaṣ",
-   "dhatu": "ḍulabha~ṣ",
+   "dhatu": "",
    "dp": "01.1130",
    "artha": "prāptau",
    "source": "store-derivation",
@@ -4692,7 +4692,7 @@
   },
   {
    "root": "laj",
-   "dhatu": "om̐lajīm̐",
+   "dhatu": "",
    "dp": "06.0010",
    "artha": "vrīḍāyām",
    "source": "store-derivation",
@@ -4725,7 +4725,7 @@
   },
   {
    "root": "las",
-   "dhatu": "lasam̐",
+   "dhatu": "",
    "dp": "01.0811",
    "artha": "śleṣaṇakrīḍanayoḥ",
    "source": "store-fork",
@@ -4799,7 +4799,7 @@
    "dhatu": "locṛm̐",
    "dp": "01.0188",
    "artha": "darśane",
-   "source": "store-compound",
+   "source": "store-earlier-build",
    "status": "found",
    "pie": [
     {
@@ -4814,7 +4814,7 @@
   },
   {
    "root": "lok",
-   "dhatu": "lokṛm̐",
+   "dhatu": "",
    "dp": "01.0080",
    "artha": "darśane",
    "source": "store",
@@ -4835,7 +4835,7 @@
    "dhatu": "loṣṭam̐",
    "dp": "01.0291",
    "artha": "saṅghāte",
-   "source": "store-compound",
+   "source": "store-earlier-build",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -4843,7 +4843,7 @@
   },
   {
    "root": "lubh",
-   "dhatu": "lubham̐",
+   "dhatu": "",
    "dp": "04.0153",
    "artha": "gārddhye",
    "source": "store",
@@ -4867,7 +4867,7 @@
   },
   {
    "root": "mad",
-   "dhatu": "madīm̐",
+   "dhatu": "",
    "dp": "04.0105",
    "artha": "harṣe glepane ca",
    "source": "store",
@@ -4878,7 +4878,7 @@
   },
   {
    "root": "maha",
-   "dhatu": "maha",
+   "dhatu": "",
    "dp": "10.0406",
    "artha": "pūjāyām",
    "source": "store-derivation",
@@ -4902,7 +4902,7 @@
   },
   {
    "root": "mal",
-   "dhatu": "malam̐",
+   "dhatu": "",
    "dp": "01.0566",
    "artha": "dhāraṇe",
    "source": "store",
@@ -4913,10 +4913,10 @@
   },
   {
    "root": "man",
-   "dhatu": "manum̐",
+   "dhatu": "",
    "dp": "08.0009",
    "artha": "avabodhane",
-   "source": "store-compound",
+   "source": "store-fork",
    "status": "found",
    "pie": [
     {
@@ -4937,7 +4937,7 @@
   },
   {
    "root": "man",
-   "dhatu": "manam̐",
+   "dhatu": "",
    "dp": "10.0234",
    "artha": "stambhe",
    "source": "store-fork",
@@ -4955,7 +4955,7 @@
   },
   {
    "root": "mān",
-   "dhatu": "mānam̐",
+   "dhatu": "",
    "dp": "10.0233",
    "artha": "stambhe",
    "source": "store-derivation",
@@ -4973,10 +4973,10 @@
   },
   {
    "root": "mān",
-   "dhatu": "mānam̐",
+   "dhatu": "",
    "dp": "10.0381",
    "artha": "pūjāyām",
-   "source": "store",
+   "source": "store-derivation",
    "status": "found",
    "pie": [
     {
@@ -4991,7 +4991,7 @@
   },
   {
    "root": "mantr",
-   "dhatu": "matrim̐",
+   "dhatu": "",
    "dp": "10.0199",
    "artha": "guptaparibhāṣaṇe",
    "source": "store",
@@ -5016,7 +5016,7 @@
   },
   {
    "root": "medh",
-   "dhatu": "medhṛm̐",
+   "dhatu": "",
    "dp": "01.1011",
    "artha": "medhāhiṃsanayoḥ saṅgame ca",
    "source": "store",
@@ -5070,7 +5070,7 @@
   },
   {
    "root": "math",
-   "dhatu": "mathem̐",
+   "dhatu": "",
    "dp": "01.0983",
    "artha": "viloḍane",
    "source": "store",
@@ -5088,7 +5088,7 @@
   },
   {
    "root": "me",
-   "dhatu": "meṅ",
+   "dhatu": "",
    "dp": "01.1116",
    "artha": "praṇidāne",
    "source": "store-fork",
@@ -5099,7 +5099,7 @@
   },
   {
    "root": "mi",
-   "dhatu": "ḍumiñ",
+   "dhatu": "",
    "dp": "05.0004",
    "artha": "prakṣepaṇe",
    "source": "store-fork",
@@ -5110,7 +5110,7 @@
   },
   {
    "root": "mī",
-   "dhatu": "mīñ",
+   "dhatu": "",
    "dp": "09.0004",
    "artha": "hiṃsāyām",
    "source": "store-fork",
@@ -5163,7 +5163,7 @@
   },
   {
    "root": "mokṣ",
-   "dhatu": "mokṣam̐",
+   "dhatu": "",
    "dp": "10.0256",
    "artha": "mocane",
    "source": "store",
@@ -5224,7 +5224,7 @@
   },
   {
    "root": "muh",
-   "dhatu": "muham̐",
+   "dhatu": "",
    "dp": "04.0095",
    "artha": "vaicittye",
    "source": "store",
@@ -5235,7 +5235,7 @@
   },
   {
    "root": "mā",
-   "dhatu": "mā",
+   "dhatu": "",
    "dp": "02.0057",
    "artha": "māne",
    "source": "store",
@@ -5253,7 +5253,7 @@
   },
   {
    "root": "mā",
-   "dhatu": "māṅ",
+   "dhatu": "",
    "dp": "03.0007",
    "artha": "māne śabde ca",
    "source": "store-derivation",
@@ -5271,7 +5271,7 @@
   },
   {
    "root": "mā",
-   "dhatu": "māṅ",
+   "dhatu": "",
    "dp": "04.0037",
    "artha": "māne",
    "source": "store",
@@ -5289,10 +5289,10 @@
   },
   {
    "root": "mūl",
-   "dhatu": "mūlam̐",
+   "dhatu": "",
    "dp": "01.0607",
    "artha": "pratiṣṭhāyām",
-   "source": "store-derivation",
+   "source": "store",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -5300,7 +5300,7 @@
   },
   {
    "root": "mūl",
-   "dhatu": "mūlam̐",
+   "dhatu": "",
    "dp": "10.0092",
    "artha": "rohaṇe",
    "source": "store-derivation",
@@ -5311,7 +5311,7 @@
   },
   {
    "root": "mṛ",
-   "dhatu": "mṛṅ",
+   "dhatu": "",
    "dp": "06.0139",
    "artha": "prāṇatyāge",
    "source": "store",
@@ -5338,7 +5338,7 @@
    "dhatu": "mṝ",
    "dp": "09.0025",
    "artha": "hiṃsāyām",
-   "source": "store-compound",
+   "source": "store-earlier-build",
    "status": "found",
    "pie": [
     {
@@ -5353,7 +5353,7 @@
   },
   {
    "root": "mṛga",
-   "dhatu": "mṛga",
+   "dhatu": "",
    "dp": "10.0442",
    "artha": "anveṣaṇe",
    "source": "store",
@@ -5386,7 +5386,7 @@
   },
   {
    "root": "nam",
-   "dhatu": "ṇamam̐",
+   "dhatu": "",
    "dp": "01.1136",
    "artha": "prahvatve śabde ca",
    "source": "store",
@@ -5397,7 +5397,7 @@
   },
   {
    "root": "nand",
-   "dhatu": "ṭunadim̐",
+   "dhatu": "",
    "dp": "01.0070",
    "artha": "samṛddhau",
    "source": "store",
@@ -5408,7 +5408,7 @@
   },
   {
    "root": "nind",
-   "dhatu": "ṇidim̐",
+   "dhatu": "",
    "dp": "01.0069",
    "artha": "kutsāyām",
    "source": "store",
@@ -5426,7 +5426,7 @@
   },
   {
    "root": "niś",
-   "dhatu": "ṇiśa~",
+   "dhatu": "",
    "dp": "01.0823",
    "artha": "samādhau",
    "source": "store-fork",
@@ -5448,7 +5448,7 @@
   },
   {
    "root": "nī",
-   "dhatu": "ṇīñ",
+   "dhatu": "",
    "dp": "01.1049",
    "artha": "prāpaṇe",
    "source": "store",
@@ -5469,7 +5469,7 @@
    "dhatu": "",
    "dp": "01.0921",
    "artha": "naye",
-   "source": "store-derivation",
+   "source": "store",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -5537,7 +5537,7 @@
   },
   {
    "root": "pata",
-   "dhatu": "pata",
+   "dhatu": "",
    "dp": "10.0400",
    "artha": "gatau",
    "source": "store-fork",
@@ -5566,7 +5566,7 @@
   },
   {
    "root": "paś",
-   "dhatu": "paśam̐",
+   "dhatu": "",
    "dp": "10.0244",
    "artha": "bandhane",
    "source": "store-compound",
@@ -5602,7 +5602,7 @@
   },
   {
    "root": "phal",
-   "dhatu": "phalam̐",
+   "dhatu": "",
    "dp": "01.0608",
    "artha": "niṣpattau",
    "source": "store",
@@ -5684,7 +5684,7 @@
   },
   {
    "root": "pṝ",
-   "dhatu": "pṝ",
+   "dhatu": "",
    "dp": "03.0004",
    "artha": "pālanapūraṇayoḥ",
    "source": "store",
@@ -5733,7 +5733,7 @@
   },
   {
    "root": "prī",
-   "dhatu": "prīṅ",
+   "dhatu": "",
    "dp": "04.0039",
    "artha": "prītau",
    "source": "store",
@@ -5763,7 +5763,7 @@
   },
   {
    "root": "pūr",
-   "dhatu": "pūrīm̐",
+   "dhatu": "",
    "dp": "04.0046",
    "artha": "āpyāyane",
    "source": "store",
@@ -5787,7 +5787,7 @@
   },
   {
    "root": "pūr",
-   "dhatu": "pūrīm̐",
+   "dhatu": "",
    "dp": "10.0334",
    "artha": "āpyāyane",
    "source": "store-derivation",
@@ -5808,7 +5808,7 @@
    "dhatu": "pūrṇam̐",
    "dp": "10.0132",
    "artha": "saṅghāte",
-   "source": "store-compound",
+   "source": "store-earlier-build",
    "status": "found",
    "pie": [
     {
@@ -5829,7 +5829,7 @@
   },
   {
    "root": "pur",
-   "dhatu": "puram̐",
+   "dhatu": "",
    "dp": "06.0072",
    "artha": "agragamane",
    "source": "store-fork",
@@ -5873,7 +5873,7 @@
   },
   {
    "root": "pā",
-   "dhatu": "pā",
+   "dhatu": "",
    "dp": "01.1074",
    "artha": "pāne",
    "source": "store-derivation",
@@ -5902,7 +5902,7 @@
   },
   {
    "root": "pū",
-   "dhatu": "pūṅ",
+   "dhatu": "",
    "dp": "01.1121",
    "artha": "pavane",
    "source": "store",
@@ -5920,7 +5920,7 @@
   },
   {
    "root": "pū",
-   "dhatu": "pūñ",
+   "dhatu": "",
    "dp": "09.0014",
    "artha": "pavane",
    "source": "store",
@@ -5938,7 +5938,7 @@
   },
   {
    "root": "pūj",
-   "dhatu": "pūjam̐",
+   "dhatu": "",
    "dp": "10.0144",
    "artha": "pūjāyām",
    "source": "store",
@@ -5949,10 +5949,10 @@
   },
   {
    "root": "pūy",
-   "dhatu": "pūyīm̐",
+   "dhatu": "",
    "dp": "01.0557",
    "artha": "viśaraṇe durgandhe ca",
-   "source": "store-compound",
+   "source": "store-derivation",
    "status": "found",
    "pie": [
     {
@@ -5980,7 +5980,7 @@
   },
   {
    "root": "rabh",
-   "dhatu": "rabhi~",
+   "dhatu": "",
    "dp": "01.0449",
    "artha": "śabde",
    "source": "store-derivation",
@@ -5991,7 +5991,7 @@
   },
   {
    "root": "rambh",
-   "dhatu": "rabhim̐",
+   "dhatu": "",
    "dp": "01.0449",
    "artha": "śabde",
    "source": "store",
@@ -6013,10 +6013,10 @@
   },
   {
    "root": "rah",
-   "dhatu": "raham̐",
+   "dhatu": "",
    "dp": "01.0832",
    "artha": "tyāge",
-   "source": "store-fork",
+   "source": "store-compound",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -6024,7 +6024,7 @@
   },
   {
    "root": "ram",
-   "dhatu": "ramam̐",
+   "dhatu": "",
    "dp": "01.0953",
    "artha": "krīḍāyām",
    "source": "store",
@@ -6042,7 +6042,7 @@
   },
   {
    "root": "ras",
-   "dhatu": "rasam̐",
+   "dhatu": "",
    "dp": "01.0810",
    "artha": "śabde",
    "source": "store",
@@ -6053,10 +6053,10 @@
   },
   {
    "root": "rañj",
-   "dhatu": "ranjam̐",
+   "dhatu": "",
    "dp": "01.1154",
    "artha": "rāge",
-   "source": "store-fork",
+   "source": "store-derivation",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -6064,7 +6064,7 @@
   },
   {
    "root": "rañj",
-   "dhatu": "ranjam̐",
+   "dhatu": "",
    "dp": "04.0063",
    "artha": "rāge",
    "source": "store-derivation",
@@ -6110,10 +6110,10 @@
   },
   {
    "root": "rudh",
-   "dhatu": "rudhim̐r",
+   "dhatu": "",
    "dp": "07.0001",
    "artha": "āvaraṇe",
-   "source": "store",
+   "source": "store-fork",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -6121,7 +6121,7 @@
   },
   {
    "root": "ruh",
-   "dhatu": "ruham̐",
+   "dhatu": "",
    "dp": "01.0995",
    "artha": "bījajanmani prādurbhāve ca",
    "source": "store-derivation",
@@ -6175,7 +6175,7 @@
   },
   {
    "root": "rūpa",
-   "dhatu": "rūpa",
+   "dhatu": "",
    "dp": "10.0479",
    "artha": "rūpakriyāyām",
    "source": "store",
@@ -6186,7 +6186,7 @@
   },
   {
    "root": "sad",
-   "dhatu": "ṣadam̐",
+   "dhatu": "",
    "dp": "10.0368",
    "artha": "padyarthe",
    "source": "store",
@@ -6207,7 +6207,7 @@
    "dhatu": "ṣagem̐",
    "dp": "01.0898",
    "artha": "saṃvaraṇe",
-   "source": "store-compound",
+   "source": "store-earlier-build",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -6215,7 +6215,7 @@
   },
   {
    "root": "sah",
-   "dhatu": "ṣaham̐",
+   "dhatu": "",
    "dp": "01.0988",
    "artha": "marṣaṇe",
    "source": "store",
@@ -6233,7 +6233,7 @@
   },
   {
    "root": "sah",
-   "dhatu": "ṣaham̐",
+   "dhatu": "",
    "dp": "04.0023",
    "artha": "cakyarthe",
    "source": "store-compound",
@@ -6262,7 +6262,7 @@
   },
   {
    "root": "sañj",
-   "dhatu": "ṣanjam̐",
+   "dhatu": "",
    "dp": "01.1142",
    "artha": "saṅge",
    "source": "store",
@@ -6280,7 +6280,7 @@
   },
   {
    "root": "sam",
-   "dhatu": "ṣamam̐",
+   "dhatu": "",
    "dp": "01.0963",
    "artha": "avaikalye",
    "source": "store",
@@ -6308,10 +6308,10 @@
   },
   {
    "root": "sam",
-   "dhatu": "samīm̐",
+   "dhatu": "",
    "dp": "04.0132",
    "artha": "pariṇāme",
-   "source": "store-compound",
+   "source": "store-fork",
    "status": "found",
    "pie": [
     {
@@ -6337,7 +6337,7 @@
   },
   {
    "root": "saṇ",
-   "dhatu": "ṣaṇa~",
+   "dhatu": "",
    "dp": "01.0535",
    "artha": "sambhaktau",
    "source": "store",
@@ -6403,7 +6403,7 @@
   },
   {
    "root": "sev",
-   "dhatu": "ṣevṛm̐",
+   "dhatu": "",
    "dp": "01.0574",
    "artha": "sevane",
    "source": "store",
@@ -6450,7 +6450,7 @@
   },
   {
    "root": "smṛ",
-   "dhatu": "smṛ",
+   "dhatu": "",
    "dp": "01.1082",
    "artha": "cintāyām",
    "source": "store",
@@ -6479,7 +6479,7 @@
   },
   {
    "root": "spṛś",
-   "dhatu": "spṛśam̐",
+   "dhatu": "",
    "dp": "06.0158",
    "artha": "saṃsparśane",
    "source": "store",
@@ -6526,7 +6526,7 @@
   },
   {
    "root": "stu",
-   "dhatu": "ṣṭuñ",
+   "dhatu": "",
    "dp": "02.0038",
    "artha": "stutau",
    "source": "store",
@@ -6561,10 +6561,10 @@
   },
   {
    "root": "su",
-   "dhatu": "ṣu",
+   "dhatu": "",
    "dp": "01.1091",
    "artha": "prasavaiśvaryayoḥ",
-   "source": "store-derivation",
+   "source": "store-fork",
    "status": "found",
    "pie": [
     {
@@ -6579,10 +6579,10 @@
   },
   {
    "root": "su",
-   "dhatu": "ṣuñ",
+   "dhatu": "",
    "dp": "05.0001",
    "artha": "abhiṣave",
-   "source": "store",
+   "source": "store-fork",
    "status": "found",
    "pie": [
     {
@@ -6600,7 +6600,7 @@
   },
   {
    "root": "sū",
-   "dhatu": "ṣūṅ",
+   "dhatu": "",
    "dp": "02.0025",
    "artha": "prāṇigarbhavimocane",
    "source": "store-fork",
@@ -6636,10 +6636,10 @@
   },
   {
    "root": "sur",
-   "dhatu": "ṣuram̐",
+   "dhatu": "",
    "dp": "06.0066",
    "artha": "aiśvaryadīptyoḥ",
-   "source": "store-compound",
+   "source": "store",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -6647,7 +6647,7 @@
   },
   {
    "root": "svap",
-   "dhatu": "ñiṣvapam̐",
+   "dhatu": "",
    "dp": "02.0063",
    "artha": "śaye",
    "source": "store",
@@ -6674,7 +6674,7 @@
    "dhatu": "ṣvanjam̐",
    "dp": "01.1131",
    "artha": "pariṣvaṅge",
-   "source": "store-compound",
+   "source": "store-earlier-build",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -6682,10 +6682,10 @@
   },
   {
    "root": "sādh",
-   "dhatu": "sādham̐",
+   "dhatu": "",
    "dp": "05.0019",
    "artha": "saṃsiddhau",
-   "source": "store-derivation",
+   "source": "store",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -6693,7 +6693,7 @@
   },
   {
    "root": "sāma",
-   "dhatu": "sāma",
+   "dhatu": "",
    "dp": "10.0420",
    "artha": "sāntvaprayoge",
    "source": "store",
@@ -6704,7 +6704,7 @@
   },
   {
    "root": "sṛ",
-   "dhatu": "sṛ",
+   "dhatu": "",
    "dp": "01.1085",
    "artha": "gatau",
    "source": "store",
@@ -6722,10 +6722,10 @@
   },
   {
    "root": "sṛ",
-   "dhatu": "sṛ",
+   "dhatu": "",
    "dp": "03.0018",
    "artha": "gatau",
-   "source": "store",
+   "source": "store-variant",
    "status": "found",
    "pie": [
     {
@@ -6740,7 +6740,7 @@
   },
   {
    "root": "sṛj",
-   "dhatu": "sṛjam̐",
+   "dhatu": "",
    "dp": "04.0075",
    "artha": "visarge",
    "source": "store",
@@ -6751,7 +6751,7 @@
   },
   {
    "root": "sṛj",
-   "dhatu": "sṛjam̐",
+   "dhatu": "",
    "dp": "06.0150",
    "artha": "visarge",
    "source": "store",
@@ -6786,7 +6786,7 @@
   },
   {
    "root": "tam",
-   "dhatu": "tamum̐",
+   "dhatu": "",
    "dp": "04.0099",
    "artha": "kāṅkṣāyām",
    "source": "store-derivation",
@@ -6811,7 +6811,7 @@
   },
   {
    "root": "tan",
-   "dhatu": "tanum̐",
+   "dhatu": "",
    "dp": "08.0001",
    "artha": "vistāre",
    "source": "store",
@@ -6841,7 +6841,7 @@
   },
   {
    "root": "tap",
-   "dhatu": "tapam̐",
+   "dhatu": "",
    "dp": "04.0054",
    "artha": "aiśvarye",
    "source": "store",
@@ -6871,7 +6871,7 @@
   },
   {
    "root": "tap",
-   "dhatu": "tapam̐",
+   "dhatu": "",
    "dp": "10.0350",
    "artha": "dāhe",
    "source": "store-derivation",
@@ -6901,10 +6901,10 @@
   },
   {
    "root": "tay",
-   "dhatu": "tayam̐",
+   "dhatu": "tay",
    "dp": "01.0551",
-   "artha": "gatau",
-   "source": "store",
+   "artha": null,
+   "source": "store-earlier-build",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -6926,7 +6926,7 @@
    "dhatu": "tu",
    "dp": "02.0029",
    "artha": "gativṛddhihiṃsāsu",
-   "source": "store-compound",
+   "source": "store-earlier-build",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -6956,7 +6956,7 @@
   },
   {
    "root": "tṛp",
-   "dhatu": "tṛpam̐",
+   "dhatu": "",
    "dp": "04.0092",
    "artha": "prīṇane",
    "source": "store",
@@ -6974,7 +6974,7 @@
   },
   {
    "root": "tṝ",
-   "dhatu": "tṝ",
+   "dhatu": "",
    "dp": "01.1124",
    "artha": "plavanataraṇayoḥ",
    "source": "store",
@@ -7004,10 +7004,10 @@
   },
   {
    "root": "u",
-   "dhatu": "uṅ",
+   "dhatu": "",
    "dp": "01.1102",
    "artha": "śabde",
-   "source": "store-fork",
+   "source": "store-derivation",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -7033,7 +7033,7 @@
   },
   {
    "root": "vac",
-   "dhatu": "vacam̐",
+   "dhatu": "",
    "dp": "10.0380",
    "artha": "paribhāṣaṇe",
    "source": "store-derivation",
@@ -7057,7 +7057,7 @@
   },
   {
    "root": "vad",
-   "dhatu": "vadam̐",
+   "dhatu": "",
    "dp": "01.1164",
    "artha": "vyaktāyāṃ vāci",
    "source": "store",
@@ -7075,10 +7075,10 @@
   },
   {
    "root": "vai",
-   "dhatu": "om̐vai",
+   "dhatu": "vai",
    "dp": "01.1070",
-   "artha": "śoṣaṇe",
-   "source": "store-fork",
+   "artha": null,
+   "source": "store-earlier-build",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -7108,7 +7108,7 @@
   },
   {
    "root": "vas",
-   "dhatu": "vasam̐",
+   "dhatu": "",
    "dp": "01.1160",
    "artha": "nivāse",
    "source": "store",
@@ -7126,7 +7126,7 @@
   },
   {
    "root": "vas",
-   "dhatu": "vasam̐",
+   "dhatu": "",
    "dp": "02.0013",
    "artha": "ācchādane",
    "source": "store-derivation",
@@ -7168,7 +7168,7 @@
   },
   {
    "root": "vaś",
-   "dhatu": "vaśam̐",
+   "dhatu": "",
    "dp": "02.0075",
    "artha": "kāntau",
    "source": "store",
@@ -7186,7 +7186,7 @@
   },
   {
    "root": "vic",
-   "dhatu": "vicim̐r",
+   "dhatu": "",
    "dp": "07.0005",
    "artha": "pṛthagbhāve",
    "source": "store-compound",
@@ -7211,7 +7211,7 @@
   },
   {
    "root": "vid",
-   "dhatu": "vidam̐",
+   "dhatu": "",
    "dp": "04.0067",
    "artha": "sattāyām",
    "source": "store-derivation",
@@ -7236,7 +7236,7 @@
   },
   {
    "root": "vid",
-   "dhatu": "vidḷm̐",
+   "dhatu": "",
    "dp": "06.0168",
    "artha": "lābhe",
    "source": "store",
@@ -7261,7 +7261,7 @@
   },
   {
    "root": "vid",
-   "dhatu": "vidam̐",
+   "dhatu": "",
    "dp": "07.0013",
    "artha": "vicāraṇe",
    "source": "store-fork",
@@ -7285,7 +7285,7 @@
   },
   {
    "root": "vid",
-   "dhatu": "vidam̐",
+   "dhatu": "",
    "dp": "10.0232",
    "artha": "cetanākhyānanivāseṣu",
    "source": "store-derivation",
@@ -7309,7 +7309,7 @@
   },
   {
    "root": "vij",
-   "dhatu": "vijim̐r",
+   "dhatu": "",
    "dp": "03.0013",
    "artha": "pṛthagbhāve",
    "source": "store",
@@ -7334,7 +7334,7 @@
   },
   {
    "root": "vij",
-   "dhatu": "om̐vijīm̐",
+   "dhatu": "",
    "dp": "06.0009",
    "artha": "bhayacalanayoḥ",
    "source": "store",
@@ -7359,7 +7359,7 @@
   },
   {
    "root": "vij",
-   "dhatu": "om̐vijīm̐",
+   "dhatu": "",
    "dp": "07.0023",
    "artha": "bhayacalanayoḥ",
    "source": "store-compound",
@@ -7384,7 +7384,7 @@
   },
   {
    "root": "viś",
-   "dhatu": "viśam̐",
+   "dhatu": "",
    "dp": "06.0160",
    "artha": "praveśane",
    "source": "store",
@@ -7402,7 +7402,7 @@
   },
   {
    "root": "viṣ",
-   "dhatu": "viṣum̐",
+   "dhatu": "",
    "dp": "01.0794",
    "artha": "secane",
    "source": "store-derivation",
@@ -7413,7 +7413,7 @@
   },
   {
    "root": "viṣ",
-   "dhatu": "viṣḷm̐",
+   "dhatu": "",
    "dp": "03.0014",
    "artha": "vyāptau",
    "source": "store-fork",
@@ -7431,7 +7431,7 @@
   },
   {
    "root": "viṣ",
-   "dhatu": "viṣam̐",
+   "dhatu": "",
    "dp": "09.0062",
    "artha": "viprayoge",
    "source": "store-derivation",
@@ -7464,7 +7464,7 @@
   },
   {
    "root": "vyay",
-   "dhatu": "vyayam̐",
+   "dhatu": "",
    "dp": "01.1024",
    "artha": "vittatyāge gatau ca",
    "source": "store-fork",
@@ -7486,7 +7486,7 @@
   },
   {
    "root": "vā",
-   "dhatu": "vā",
+   "dhatu": "",
    "dp": "02.0045",
    "artha": "gatigandhanayoḥ",
    "source": "store-derivation",
@@ -7522,7 +7522,7 @@
   },
   {
    "root": "vī",
-   "dhatu": "vī",
+   "dhatu": "",
    "dp": "02.0043",
    "artha": "gativyāptiprajanakāntyasanakhādaneṣu",
    "source": "store-compound",
@@ -7558,7 +7558,7 @@
   },
   {
    "root": "vṛ",
-   "dhatu": "vṛ",
+   "dhatu": "",
    "dp": "01.1083",
    "artha": "saṃvaraṇe",
    "source": "store-derivation",
@@ -7582,7 +7582,7 @@
   },
   {
    "root": "vṛ",
-   "dhatu": "vṛñ",
+   "dhatu": "",
    "dp": "05.0008",
    "artha": "varaṇe",
    "source": "store",
@@ -7606,10 +7606,10 @@
   },
   {
    "root": "vṛ",
-   "dhatu": "vṛñ",
+   "dhatu": "",
    "dp": "10.0345",
    "artha": "āvaraṇe",
-   "source": "store",
+   "source": "store-fork",
    "status": "found",
    "pie": [
     {
@@ -7624,7 +7624,7 @@
   },
   {
    "root": "vṛdh",
-   "dhatu": "vṛdhum̐",
+   "dhatu": "",
    "dp": "01.0863",
    "artha": "vṛddhau",
    "source": "store",
@@ -7642,7 +7642,7 @@
   },
   {
    "root": "vṛt",
-   "dhatu": "vṛtum̐",
+   "dhatu": "",
    "dp": "04.0055",
    "artha": "varaṇe",
    "source": "store-derivation",
@@ -7660,7 +7660,7 @@
   },
   {
    "root": "vṛt",
-   "dhatu": "vṛtum̐",
+   "dhatu": "",
    "dp": "10.0312",
    "artha": "bhāṣāyām",
    "source": "store",
@@ -7678,7 +7678,7 @@
   },
   {
    "root": "vṛṣ",
-   "dhatu": "vṛṣum̐",
+   "dhatu": "",
    "dp": "01.0803",
    "artha": "secanahiṃsāsaṅkleśaneṣu",
    "source": "store",
@@ -7696,7 +7696,7 @@
   },
   {
    "root": "yaj",
-   "dhatu": "yajam̐",
+   "dhatu": "",
    "dp": "01.1157",
    "artha": "devapūjāsaṅgatikaraṇadāneṣu",
    "source": "store",
@@ -7714,7 +7714,7 @@
   },
   {
    "root": "yakṣ",
-   "dhatu": "yakṣam̐",
+   "dhatu": "",
    "dp": "10.0215",
    "artha": "pūjāyām",
    "source": "store-derivation",
@@ -7743,7 +7743,7 @@
   },
   {
    "root": "yam",
-   "dhatu": "yamam̐",
+   "dhatu": "",
    "dp": "10.0119",
    "artha": "pariveṣaṇe",
    "source": "store",
@@ -7761,7 +7761,7 @@
   },
   {
    "root": "yu",
-   "dhatu": "yu",
+   "dhatu": "",
    "dp": "02.0027",
    "artha": "miśraṇe'miśraṇe ca",
    "source": "store-derivation",
@@ -7779,7 +7779,7 @@
   },
   {
    "root": "yā",
-   "dhatu": "yā",
+   "dhatu": "",
    "dp": "02.0044",
    "artha": "prāpaṇe",
    "source": "store",
@@ -7797,7 +7797,7 @@
   },
   {
    "root": "āp",
-   "dhatu": "āpḷm̐",
+   "dhatu": "",
    "dp": "10.0376",
    "artha": "lambhane",
    "source": "store-fork",
@@ -7844,7 +7844,7 @@
   },
   {
    "root": "īś",
-   "dhatu": "īśam̐",
+   "dhatu": "",
    "dp": "02.0010",
    "artha": "aiśvarye",
    "source": "store",
@@ -7891,7 +7891,7 @@
   },
   {
    "root": "īḍ",
-   "dhatu": "īḍam̐",
+   "dhatu": "",
    "dp": "10.0183",
    "artha": "stutau",
    "source": "store-derivation",
@@ -7913,7 +7913,7 @@
   },
   {
    "root": "śam",
-   "dhatu": "śamum̐",
+   "dhatu": "",
    "dp": "04.0098",
    "artha": "upaśame",
    "source": "store",
@@ -7941,7 +7941,7 @@
    "dhatu": "śamom̐",
    "dp": "01.0929",
    "artha": "darśane",
-   "source": "store-derivation",
+   "source": "store",
    "status": "found",
    "pie": [
     {
@@ -7956,7 +7956,7 @@
   },
   {
    "root": "śam",
-   "dhatu": "śama~",
+   "dhatu": "",
    "dp": "10.0218",
    "artha": "ālocane",
    "source": "store",
@@ -7974,7 +7974,7 @@
   },
   {
    "root": "śas",
-   "dhatu": "śasum̐",
+   "dhatu": "",
    "dp": "01.0828",
    "artha": "hiṃsāyām",
    "source": "store",
@@ -7992,7 +7992,7 @@
   },
   {
    "root": "śaṃs",
-   "dhatu": "śansum̐",
+   "dhatu": "",
    "dp": "01.0829",
    "artha": "stutau",
    "source": "store",
@@ -8034,7 +8034,7 @@
   },
   {
    "root": "śiṣ",
-   "dhatu": "śiṣa~",
+   "dhatu": "",
    "dp": "01.0783",
    "artha": "hiṃsāyām",
    "source": "store-fork",
@@ -8081,7 +8081,7 @@
   },
   {
    "root": "śrā",
-   "dhatu": "śrā",
+   "dhatu": "",
    "dp": "02.0048",
    "artha": "pāke",
    "source": "store-derivation",
@@ -8099,7 +8099,7 @@
   },
   {
    "root": "śrī",
-   "dhatu": "śrīñ",
+   "dhatu": "",
    "dp": "09.0003",
    "artha": "pāke",
    "source": "store-derivation",
@@ -8117,10 +8117,10 @@
   },
   {
    "root": "śubh",
-   "dhatu": "śubham̐",
+   "dhatu": "",
    "dp": "01.0500",
    "artha": "bhāṣaṇe bhāsane hiṃsāyāṃ ca",
-   "source": "store-compound",
+   "source": "store-fork",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -8128,7 +8128,7 @@
   },
   {
    "root": "śubh",
-   "dhatu": "śubham̐",
+   "dhatu": "",
    "dp": "01.0853",
    "artha": "dīptau",
    "source": "store",
@@ -8139,7 +8139,7 @@
   },
   {
    "root": "śubh",
-   "dhatu": "śubham̐",
+   "dhatu": "",
    "dp": "06.0046",
    "artha": "śobhāyām",
    "source": "store-fork",
@@ -8150,7 +8150,7 @@
   },
   {
    "root": "śuc",
-   "dhatu": "śucam̐",
+   "dhatu": "",
    "dp": "01.0210",
    "artha": "śoke",
    "source": "store",
@@ -8168,7 +8168,7 @@
   },
   {
    "root": "śuc",
-   "dhatu": "īm̐śucim̐r",
+   "dhatu": "",
    "dp": "04.0061",
    "artha": "pūtībhāve",
    "source": "store-fork",
@@ -8186,7 +8186,7 @@
   },
   {
    "root": "śudh",
-   "dhatu": "śudham̐",
+   "dhatu": "",
    "dp": "04.0088",
    "artha": "śauce",
    "source": "store",
@@ -8200,7 +8200,7 @@
    "dhatu": "śukam̐",
    "dp": "01.0127",
    "artha": "gatau",
-   "source": "store-compound",
+   "source": "store-earlier-build",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -8226,7 +8226,7 @@
   },
   {
    "root": "śākh",
-   "dhatu": "śākhṛm̐",
+   "dhatu": "",
    "dp": "01.0134",
    "artha": "vyāptau",
    "source": "store",
@@ -8244,7 +8244,7 @@
   },
   {
    "root": "śī",
-   "dhatu": "śīṅ",
+   "dhatu": "",
    "dp": "02.0026",
    "artha": "svapne",
    "source": "store",
@@ -8262,7 +8262,7 @@
   },
   {
    "root": "śṝ",
-   "dhatu": "śṝñ",
+   "dhatu": "",
    "dp": "09.0015",
    "artha": "hiṃsāyām",
    "source": "store",
@@ -8301,7 +8301,7 @@
    "dhatu": "ūyīm̐",
    "dp": "01.0556",
    "artha": "tantusantāne",
-   "source": "store-fork",
+   "source": "store-derivation",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -8309,7 +8309,7 @@
   },
   {
    "root": "ḍudhā",
-   "dhatu": "ḍudhāñ",
+   "dhatu": "",
    "dp": "03.0011",
    "artha": "dhāraṇapoṣaṇayoḥ",
    "source": "store",
@@ -8359,7 +8359,7 @@
   },
   {
    "root": "ṛ",
-   "dhatu": "ṛ",
+   "dhatu": "",
    "dp": "01.1086",
    "artha": "gatiprāpaṇayoḥ",
    "source": "store",
@@ -8384,10 +8384,10 @@
   },
   {
    "root": "ṛ",
-   "dhatu": "ṛ",
+   "dhatu": "",
    "dp": "03.0017",
    "artha": "gatau",
-   "source": "store-compound",
+   "source": "store-fork",
    "status": "found",
    "pie": [
     {
@@ -8427,7 +8427,7 @@
   },
   {
    "root": "ṛdh",
-   "dhatu": "ṛdhum̐",
+   "dhatu": "",
    "dp": "04.0160",
    "artha": "vṛddhau",
    "source": "store",
@@ -8438,10 +8438,10 @@
   },
   {
    "root": "ṛdh",
-   "dhatu": "ṛdhum̐",
+   "dhatu": "",
    "dp": "05.0027",
    "artha": "vṛddhau",
-   "source": "store",
+   "source": "store-variant",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -8485,7 +8485,7 @@
    "dhatu": "",
    "dp": "01.0663",
    "artha": "vṛddhau",
-   "source": "store",
+   "source": "store-compound",
    "status": "found",
    "pie": [
     {
@@ -8528,7 +8528,7 @@
    "dhatu": "",
    "dp": "01.1045",
    "artha": "bharaṇe",
-   "source": "store-compound",
+   "source": "store-fork",
    "status": "found",
    "pie": [
     {
@@ -8553,7 +8553,7 @@
    "dhatu": "",
    "dp": "01.1016",
    "artha": "bodhane",
-   "source": "store-compound",
+   "source": "store-fork",
    "status": "found",
    "pie": [
     {
@@ -8610,7 +8610,7 @@
    "dhatu": "",
    "dp": "10.0230",
    "artha": "parikūjane",
-   "source": "store-compound",
+   "source": "store-fork",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -8791,7 +8791,7 @@
    "dhatu": "",
    "dp": "01.1006",
    "artha": "medhāhiṃsanayoḥ",
-   "source": "store",
+   "source": "store-compound",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -8813,7 +8813,7 @@
    "dhatu": "",
    "dp": "04.0062",
    "artha": "bandhane",
-   "source": "store",
+   "source": "store-compound",
    "status": "found",
    "pie": [
     {
@@ -8853,7 +8853,7 @@
    "dhatu": "",
    "dp": "02.0051",
    "artha": "rakṣaṇe",
-   "source": "store-compound",
+   "source": "store-fork",
    "status": "found",
    "pie": [
     {
@@ -8878,7 +8878,7 @@
    "dhatu": "",
    "dp": "05.0002",
    "artha": "bandhane",
-   "source": "store",
+   "source": "store-derivation",
    "status": "found",
    "pie": [
     {
@@ -8907,7 +8907,7 @@
    "dhatu": "",
    "dp": "01.0025",
    "artha": "kṣaraṇe",
-   "source": "store",
+   "source": "store-compound",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -8962,7 +8962,7 @@
    "dhatu": "",
    "dp": "10.0313",
    "artha": "bhāṣāyām",
-   "source": "store-compound",
+   "source": "store-variant",
    "status": "found",
    "pie": [
     {
@@ -8980,7 +8980,7 @@
    "dhatu": "",
    "dp": "01.0877",
    "artha": "vṛddhau śabde ca",
-   "source": "store",
+   "source": "store-compound",
    "status": "found",
    "pie": [
     {
@@ -9081,7 +9081,7 @@
    "dhatu": "",
    "dp": "01.0827",
    "artha": "plutagatau",
-   "source": "store",
+   "source": "store-compound",
    "status": "no_secure_pie",
    "pie": [],
    "verified": true,
@@ -9092,7 +9092,7 @@
    "dhatu": "",
    "dp": "09.0021",
    "artha": "hiṃsāyām",
-   "source": "store-compound",
+   "source": "store-variant",
    "status": "found",
    "pie": [
     {
@@ -9115,6 +9115,1881 @@
    "pie": [],
    "verified": true,
    "note": "No secure PIE etymon. ṛṣabha 'bull' (bharatarṣabha 7.11, 7.16) is not from this root."
+  },
+  {
+   "root": "ab",
+   "dhatu": "",
+   "dp": "01.0438",
+   "artha": "śabde",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. ambu 'water' (11.28) is not from this root."
+  },
+  {
+   "root": "abhr",
+   "dhatu": "",
+   "dp": "01.0637",
+   "artha": "gatau",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. abhra 'cloud' (6.38) is not from this root."
+  },
+  {
+   "root": "am",
+   "dhatu": "",
+   "dp": "01.0536",
+   "artha": "gatau śabde sambhaktau ca",
+   "source": "store-fork",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. amita (11.40) is a + mita (√mā)."
+  },
+  {
+   "root": "arc",
+   "dhatu": "",
+   "dp": "01.0232",
+   "artha": "pūjāyām",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "h₁erkʷ-",
+     "root": "h₁erkʷ-",
+     "sense": "shine, praise",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The bhvādi arc 'praise, shine'; no English reflex. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "arv",
+   "dhatu": "",
+   "dp": "01.0667",
+   "artha": "hiṃsāyām",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (gandharva 11.22 is a name)."
+  },
+  {
+   "root": "aṅga",
+   "dhatu": "",
+   "dp": "10.0474",
+   "artha": "pade lakṣaṇe ca",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (aṅga 'limb')."
+  },
+  {
+   "root": "aṅka",
+   "dhatu": "",
+   "dp": "10.0473",
+   "artha": "pade lakṣaṇe ca",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (śaśāṅka 11.39)."
+  },
+  {
+   "root": "aṅk",
+   "dhatu": "",
+   "dp": "01.0092",
+   "artha": "lakṣaṇe",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (śaśāṅka 11.39)."
+  },
+  {
+   "root": "bhram",
+   "dhatu": "",
+   "dp": "04.0102",
+   "artha": "anavasthāne",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "A link with PIE *bʰrem- 'hum, roar' (Latin fremō) is proposed; the senses differ and it is not secure."
+  },
+  {
+   "root": "bhrasj",
+   "dhatu": "",
+   "dp": "06.0004",
+   "artha": "pāke",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "bʰreǵ-",
+     "root": "bʰreǵ-",
+     "sense": "roast",
+     "evidence": [
+      {
+       "id": "etym.db:entry/18321",
+       "word": "fry",
+       "pos": "verb",
+       "text": "Sanskrit भृज्जति (bhṛjjati, “to roast, grill, fry”). Replaced native Middle English hirste"
+      }
+     ]
+    }
+   ],
+   "verified": true,
+   "note": "bhrasj 'roast' (Latin frīgō, English fry). The name Bhṛgu (10.25) is traditionally derived from it."
+  },
+  {
+   "root": "bhraṃś",
+   "dhatu": "",
+   "dp": "01.0860",
+   "artha": "avasraṃsane",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (yogabhraṣṭa 6.41)."
+  },
+  {
+   "root": "bhraṃś",
+   "dhatu": "",
+   "dp": "04.0138",
+   "artha": "adhaḥpatane",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (yogabhraṣṭa 6.41)."
+  },
+  {
+   "root": "cad",
+   "dhatu": "",
+   "dp": "01.0071",
+   "artha": "āhlāde dīptau ca",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "(s)kend-",
+     "root": "(s)kend-",
+     "sense": "shine, glow",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "cad (cand) 'shine' (Latin candeō). The store's root for chandas (10.35, 15.1) is wrong: chandas is from chand 'please'. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "cakṣi",
+   "dhatu": "",
+   "dp": "02.0007",
+   "artha": "vyaktāyāṃ vāci",
+   "source": "store-fork",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (cakṣus 'eye' 15.10)."
+  },
+  {
+   "root": "cho",
+   "dhatu": "",
+   "dp": "04.0041",
+   "artha": "chedane",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. chala 'fraud' (10.36) is not from this root."
+  },
+  {
+   "root": "ci",
+   "dhatu": "",
+   "dp": "10.0124",
+   "artha": "cayane",
+   "source": "store-compound",
+   "status": "found",
+   "pie": [
+    {
+     "id": "kʷey-",
+     "root": "kʷey-",
+     "sense": "heap up",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The forms the store gives (niścaya) are of ci 05.0005 'heap, determine'. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "ci",
+   "dhatu": "",
+   "dp": "10.0325",
+   "artha": "bhāṣāyām",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "kʷey-",
+     "root": "kʷey-",
+     "sense": "heap up",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The forms the store gives (niścaya) are of ci 05.0005 'heap, determine'. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "cud",
+   "dhatu": "",
+   "dp": "10.0081",
+   "artha": "sañcodane",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (codanā 18.18)."
+  },
+  {
+   "root": "dakṣ",
+   "dhatu": "",
+   "dp": "01.0692",
+   "artha": "vṛddhau śīghrārthe ca",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "deḱs-",
+     "root": "deḱs-",
+     "sense": "right, skilful",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "dakṣa 'able, skilful' (12.16); Latin dexter 'right, skilful'. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "danś",
+   "dhatu": "",
+   "dp": "01.1144",
+   "artha": "daśane",
+   "source": "store-compound",
+   "status": "found",
+   "pie": [
+    {
+     "id": "denḱ-",
+     "root": "denḱ-",
+     "sense": "bite",
+     "evidence": [
+      {
+       "id": "etym.db:entry/18739",
+       "word": "tong",
+       "pos": "noun",
+       "text": "Sanskrit दशति (dáśati, “to bite”) and Albanian dang (“bite, nip”)."
+      },
+      {
+       "id": "etym.db:entry/41397",
+       "word": "tough",
+       "pos": "adj",
+       "text": "Sanskrit दशति (daśati, “to bite”)."
+      }
+     ]
+    }
+   ],
+   "verified": true,
+   "note": "PIE *denḱ- 'bite' (Greek daknō); no English word keeps the sense."
+  },
+  {
+   "root": "dhṛ",
+   "dhatu": "",
+   "dp": "01.1115",
+   "artha": "avabandhane vidhvaṃsane ca",
+   "source": "store-variant",
+   "status": "found",
+   "pie": [
+    {
+     "id": "dʰer-:hold",
+     "root": "dʰer-",
+     "sense": "hold, support",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The forms the store gives (dhṛti 11.24, 13.6) are of dhṛ 'hold'. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "drū",
+   "dhatu": "",
+   "dp": "09.0013",
+   "artha": "hiṃsāyām",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. dravya (4.33) is from dru 'wood'."
+  },
+  {
+   "root": "dyut",
+   "dhatu": "",
+   "dp": "01.0842",
+   "artha": "dīptau",
+   "source": "store-compound",
+   "status": "found",
+   "pie": [
+    {
+     "id": "dyew-",
+     "root": "dyew-",
+     "sense": "shine; sky, god",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "dyut 'shine' is an extension of dyu 'sky, day' (PIE *dyew-); jyotis 'light' (8.24, 8.25) is traditionally from it. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "dṛ",
+   "dhatu": "",
+   "dp": "06.0147",
+   "artha": "ādare",
+   "source": "store-fork",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (dṛ 'respect', ādara). vyadārayat (1.19) is from √dṝ 'tear'."
+  },
+  {
+   "root": "edh",
+   "dhatu": "",
+   "dp": "01.0002",
+   "artha": "vṛddhau",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. edhas 'firewood' (4.37) is from √indh."
+  },
+  {
+   "root": "gaj",
+   "dhatu": "",
+   "dp": "01.0279",
+   "artha": "śabde madane ca",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (gaja 'elephant')."
+  },
+  {
+   "root": "gup",
+   "dhatu": "",
+   "dp": "01.0461",
+   "artha": "rakṣaṇe",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "gup is a back-formation from gopā 'cowherd' (go 'cow', English cow, + √pā 'protect'); no PIE root of its own."
+  },
+  {
+   "root": "gā",
+   "dhatu": "",
+   "dp": "01.1101",
+   "artha": "gatau",
+   "source": "store-derivation",
+   "status": "found",
+   "pie": [
+    {
+     "id": "gʷeh₂-",
+     "root": "gʷeh₂-",
+     "sense": "step, go",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "PIE *gʷeh₂- 'step' (Greek bainō); no English word keeps the sense. gīta (13.4) is from gai 'sing'. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "gāh",
+   "dhatu": "",
+   "dp": "01.0736",
+   "artha": "viloḍane",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (gahana 'deep' 4.17)."
+  },
+  {
+   "root": "hiṃs",
+   "dhatu": "",
+   "dp": "10.0366",
+   "artha": "hiṃsāyām",
+   "source": "store-compound",
+   "status": "found",
+   "pie": [
+    {
+     "id": "gʷʰen-",
+     "root": "gʷʰen-",
+     "sense": "strike, kill",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The curādi hiṃs; hiṃs is the desiderative of han 'strike, kill'. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "hrī",
+   "dhatu": "",
+   "dp": "03.0003",
+   "artha": "lajjāyām",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (hrī 'modesty' 16.2)."
+  },
+  {
+   "root": "hā",
+   "dhatu": "",
+   "dp": "03.0008",
+   "artha": "gatau",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "ǵʰeh₁-",
+     "root": "ǵʰeh₁-",
+     "sense": "leave, be empty",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "hā 'go away' (jihīte). vihāya (2.22) is from hā 03.0009 'leave'. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "id",
+   "dhatu": "",
+   "dp": "01.0065",
+   "artha": "paramaiśvarye",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. indriya (13.14) is from indra, not this root."
+  },
+  {
+   "root": "iṣ",
+   "dhatu": "",
+   "dp": "04.0022",
+   "artha": "gatau",
+   "source": "store-fork",
+   "status": "found",
+   "pie": [
+    {
+     "id": "h₁eysh₂-",
+     "root": "h₁eysh₂-",
+     "sense": "set in motion",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "PIE *h₁eysh₂- 'set in motion' (LIV); no English reflex. adhyeṣyate (18.70) is adhi + √i. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "iṣ",
+   "dhatu": "",
+   "dp": "09.0061",
+   "artha": "ābhīkṣṇye",
+   "source": "store-fork",
+   "status": "found",
+   "pie": [
+    {
+     "id": "h₁eysh₂-",
+     "root": "h₁eysh₂-",
+     "sense": "set in motion",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "PIE *h₁eysh₂- 'set in motion' (LIV); no English reflex. adhyeṣyate (18.70) is adhi + √i. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "jap",
+   "dhatu": "",
+   "dp": "01.0463",
+   "artha": "vyaktāyāṃ vāci mānase ca",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (japa 10.25)."
+  },
+  {
+   "root": "jhaṣ",
+   "dhatu": "",
+   "dp": "01.1036",
+   "artha": "ādānasaṃvaraṇayoḥ",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (jhaṣa 'fish' 10.31)."
+  },
+  {
+   "root": "jvar",
+   "dhatu": "",
+   "dp": "01.0885",
+   "artha": "roge",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (jvara 'fever' 3.30)."
+  },
+  {
+   "root": "jṝ",
+   "dhatu": "",
+   "dp": "10.0346",
+   "artha": "vayohānau",
+   "source": "store-fork",
+   "status": "found",
+   "pie": [
+    {
+     "id": "ǵerh₂-",
+     "root": "ǵerh₂-",
+     "sense": "grow old",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The curādi jṝ; jarā, jīrṇa (2.13, 2.22) are of jṝ 'age'. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "kai",
+   "dhatu": "",
+   "dp": "01.1064",
+   "artha": "śabde",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. Vāsuki (10.28) is a name."
+  },
+  {
+   "root": "kap",
+   "dhatu": "",
+   "dp": "01.0435",
+   "artha": "calane",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (anukampā 10.11)."
+  },
+  {
+   "root": "kav",
+   "dhatu": "",
+   "dp": "01.0265",
+   "artha": "śabde",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon for the dhātu; kavi 'poet, seer' (4.16, 18.2) is compared with Latin caveō and Greek koeō 'perceive'."
+  },
+  {
+   "root": "kaṭ",
+   "dhatu": "",
+   "dp": "01.0331",
+   "artha": "varṣāvaraṇayoḥ",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (kaṭu 'pungent' 17.9)."
+  },
+  {
+   "root": "kil",
+   "dhatu": "",
+   "dp": "06.0080",
+   "artha": "śvaityakrīḍanayoḥ",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (kilbiṣa 'fault')."
+  },
+  {
+   "root": "kleś",
+   "dhatu": "",
+   "dp": "01.0691",
+   "artha": "avyaktāyāṃ vāci",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (kleśa 18.8)."
+  },
+  {
+   "root": "kus",
+   "dhatu": "",
+   "dp": "04.0125",
+   "artha": "saṃśleṣaṇe",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (kusuma 'flower' 10.35)."
+  },
+  {
+   "root": "kūṭ",
+   "dhatu": "",
+   "dp": "10.0225",
+   "artha": "āpradāne avasādane ca",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (kūṭastha 12.3)."
+  },
+  {
+   "root": "kūṭa",
+   "dhatu": "",
+   "dp": "10.0432",
+   "artha": "paritāpe paridāhe ca",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (kūṭastha 12.3)."
+  },
+  {
+   "root": "kṛt",
+   "dhatu": "",
+   "dp": "07.0010",
+   "artha": "veṣṭane",
+   "source": "store-compound",
+   "status": "found",
+   "pie": [
+    {
+     "id": "kert-",
+     "root": "kert-",
+     "sense": "twist, spin",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "kṛt 'spin, wind' (PIE *kert- 'twist'); no English word keeps the sense. kṛtakṛtya (15.20) is from √kṛ 'do'. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "kṣam",
+   "dhatu": "",
+   "dp": "04.0128",
+   "artha": "sahane",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon for kṣam 'endure' (kṣānti, kṣamā)."
+  },
+  {
+   "root": "kṣip",
+   "dhatu": "",
+   "dp": "04.0015",
+   "artha": "preraṇe",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (kṣipra 'quick')."
+  },
+  {
+   "root": "kṣud",
+   "dhatu": "",
+   "dp": "07.0006",
+   "artha": "sampeṣaṇe",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (kṣudra 'petty' 2.3)."
+  },
+  {
+   "root": "lagh",
+   "dhatu": "",
+   "dp": "01.0113",
+   "artha": "gatau bhojananivṛttau ca",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "h₁lengʷʰ-",
+     "root": "h₁lengʷʰ-",
+     "sense": "light (not heavy), quick",
+     "evidence": [
+      {
+       "id": "etym.db:entry/5808",
+       "word": "light",
+       "pos": "adj",
+       "text": "Sanskrit लघु (laghu), रघु (raghu, “easy, light, not heavy or difficult”)."
+      }
+     ]
+    }
+   ],
+   "verified": true,
+   "note": "laghu 'light, quick' (lāghava 2.35); English light 'not heavy'."
+  },
+  {
+   "root": "liṅg",
+   "dhatu": "",
+   "dp": "10.0267",
+   "artha": "citrīkaraṇe",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (liṅga 'mark')."
+  },
+  {
+   "root": "lā",
+   "dhatu": "",
+   "dp": "02.0053",
+   "artha": "ādāne",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. cañcala, bahula (6.26, 18.24) are not from this root."
+  },
+  {
+   "root": "lī",
+   "dhatu": "",
+   "dp": "09.0036",
+   "artha": "śleṣaṇe",
+   "source": "store-fork",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (pralīyante 8.18)."
+  },
+  {
+   "root": "meth",
+   "dhatu": "",
+   "dp": "01.1009",
+   "artha": "medhāhiṃsanayoḥ",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. mithyā 'falsely' (3.6, 18.59) is not from this root."
+  },
+  {
+   "root": "mud",
+   "dhatu": "",
+   "dp": "10.0268",
+   "artha": "saṃsarge",
+   "source": "store-fork",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon."
+  },
+  {
+   "root": "mārg",
+   "dhatu": "",
+   "dp": "10.0384",
+   "artha": "anveṣaṇe",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (mārgaśīrṣa 10.35)."
+  },
+  {
+   "root": "mī",
+   "dhatu": "",
+   "dp": "04.0032",
+   "artha": "hiṃsāyām",
+   "source": "store-compound",
+   "status": "found",
+   "pie": [
+    {
+     "id": "mey-:lessen",
+     "root": "mey-",
+     "sense": "lessen, diminish",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "mī 'diminish'. The store's root for aprameya (2.18) is wrong: it is a + pra + √mā 'measure'. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "mṛj",
+   "dhatu": "",
+   "dp": "02.0061",
+   "artha": "śuddhau",
+   "source": "store-compound",
+   "status": "found",
+   "pie": [
+    {
+     "id": "h₂melǵ-",
+     "root": "h₂melǵ-",
+     "sense": "stroke, milk",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "PIE *h₂melǵ- 'stroke, milk' (LIV); English milk shares the root but not 'wipe, cleanse', so the family is empty. mārgaśīrṣa (10.35) is from mṛga. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "mṛj",
+   "dhatu": "",
+   "dp": "10.0386",
+   "artha": "śaucālaṅkārayoḥ",
+   "source": "store-compound",
+   "status": "found",
+   "pie": [
+    {
+     "id": "h₂melǵ-",
+     "root": "h₂melǵ-",
+     "sense": "stroke, milk",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The curādi mṛj; no English word keeps 'wipe, cleanse'. mārgaśīrṣa (10.35) is from mṛga. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "mṛṣ",
+   "dhatu": "",
+   "dp": "01.0804",
+   "artha": "secane sahane ca",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (amarṣa 12.15)."
+  },
+  {
+   "root": "nakṣ",
+   "dhatu": "",
+   "dp": "01.0752",
+   "artha": "gatau",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "h₂neḱ-",
+     "root": "h₂neḱ-",
+     "sense": "reach, attain",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "nakṣ 'reach' is a form of aś 'reach' (PIE *h₂neḱ-). nakṣatra 'star' (10.21) has no secure etymology. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "nud",
+   "dhatu": "",
+   "dp": "06.0002",
+   "artha": "preraṇe",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. nau 'boat' (nāvam 2.67) is another word (Latin nāvis)."
+  },
+  {
+   "root": "nās",
+   "dhatu": "",
+   "dp": "01.0712",
+   "artha": "śabde",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon for the dhātu. nāsikā 'nose' (6.13) is from nās 'nose', cognate with English nose."
+  },
+  {
+   "root": "pakṣ",
+   "dhatu": "",
+   "dp": "01.0757",
+   "artha": "parigrahe",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (pakṣa 'side, wing' 14.25)."
+  },
+  {
+   "root": "pakṣ",
+   "dhatu": "",
+   "dp": "10.0024",
+   "artha": "parigrahe",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (pakṣa 'side, wing' 14.25)."
+  },
+  {
+   "root": "panth",
+   "dhatu": "",
+   "dp": "10.0060",
+   "artha": "gatau",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "A grammarians' root: paripanthin (3.34) is from panthan 'path' (PIE *pent-, Greek pontos); no English word keeps 'path'."
+  },
+  {
+   "root": "paṇḍ",
+   "dhatu": "",
+   "dp": "10.0106",
+   "artha": "nāśane",
+   "source": "store-variant",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (paṇḍita)."
+  },
+  {
+   "root": "phal",
+   "dhatu": "",
+   "dp": "01.0594",
+   "artha": "viśaraṇe",
+   "source": "store-fork",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (phala 'fruit')."
+  },
+  {
+   "root": "plu",
+   "dhatu": "",
+   "dp": "01.1112",
+   "artha": "gatau",
+   "source": "store-compound",
+   "status": "found",
+   "pie": [
+    {
+     "id": "plew-",
+     "root": "plew-",
+     "sense": "float, flow",
+     "evidence": [
+      {
+       "id": "etym.db:entry/5603",
+       "word": "fly",
+       "pos": "verb",
+       "text": "Sanskrit प्लु (plu, “to float; to sail”). More at flee and flow."
+      }
+     ]
+    }
+   ],
+   "verified": true,
+   "note": "plu 'float, swim' (plava 'raft' 4.36)."
+  },
+  {
+   "root": "prī",
+   "dhatu": "",
+   "dp": "10.0373",
+   "artha": "tarpaṇe kāntau ca",
+   "source": "store-compound",
+   "status": "found",
+   "pie": [
+    {
+     "id": "preyH-",
+     "root": "preyH-",
+     "sense": "love, please",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The curādi prī; prīti (17.8) is of prī 09.0002. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "pṛ",
+   "dhatu": "",
+   "dp": "05.0013",
+   "artha": "prītau",
+   "source": "store-fork",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. priya (12.20) is from √prī."
+  },
+  {
+   "root": "pṛṣ",
+   "dhatu": "",
+   "dp": "01.0802",
+   "artha": "secanahiṃsāsaṅkleśaneṣu",
+   "source": "store-fork",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. parjanya (3.14) is not from this root."
+  },
+  {
+   "root": "rah",
+   "dhatu": "",
+   "dp": "10.0122",
+   "artha": "tyāge",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (rahita 18.23)."
+  },
+  {
+   "root": "raha",
+   "dhatu": "",
+   "dp": "10.0396",
+   "artha": "tyāge",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (rahita 18.23)."
+  },
+  {
+   "root": "ram",
+   "dhatu": "",
+   "dp": "01.0989",
+   "artha": "krīḍāyām",
+   "source": "store-fork",
+   "status": "found",
+   "pie": [
+    {
+     "id": "h₁rem-",
+     "root": "h₁rem-",
+     "sense": "rest, be still",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The forms the store gives (rata 18.45) are of ram 01.0953. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "rap",
+   "dhatu": "",
+   "dp": "01.0467",
+   "artha": "vyaktāyāṃ vāci",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. ripu 'enemy' (6.5) is not from this root."
+  },
+  {
+   "root": "raṇ",
+   "dhatu": "",
+   "dp": "01.0904",
+   "artha": "gatau śabde ca",
+   "source": "store-variant",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. dūreṇa (2.49) is from dūra 'far'."
+  },
+  {
+   "root": "ric",
+   "dhatu": "",
+   "dp": "10.0348",
+   "artha": "viyojanasamparcanayoḥ",
+   "source": "store-fork",
+   "status": "found",
+   "pie": [
+    {
+     "id": "leykʷ-",
+     "root": "leykʷ-",
+     "sense": "leave",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The curādi ric; atiricyate (2.34) is of ric 07.0004 'leave'. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "ru",
+   "dhatu": "",
+   "dp": "01.1114",
+   "artha": "gatireṣaṇayoḥ",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. roman 'hair' (11.14) is not from this root."
+  },
+  {
+   "root": "ru",
+   "dhatu": "",
+   "dp": "02.0028",
+   "artha": "śabde",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "h₃rew-",
+     "root": "h₃rew-",
+     "sense": "roar, cry",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "ru 'roar, cry' (Latin rūmor). The store's root for ravi 'sun' (10.21, 13.33) is doubtful. No English word keeps the sense. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "rud",
+   "dhatu": "",
+   "dp": "02.0062",
+   "artha": "aśruvimocane",
+   "source": "store-compound",
+   "status": "found",
+   "pie": [
+    {
+     "id": "h₁rewd-",
+     "root": "h₁rewd-",
+     "sense": "weep, wail",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "PIE *h₁rewd- 'weep, wail' (Latin rudō); no English word keeps the sense. rudra (11.6, 11.22) is traditionally derived from it. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "rādh",
+   "dhatu": "",
+   "dp": "05.0018",
+   "artha": "saṃsiddhau",
+   "source": "store-variant",
+   "status": "found",
+   "pie": [
+    {
+     "id": "reh₁dʰ-",
+     "root": "reh₁dʰ-",
+     "sense": "arrange, succeed",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "Same root as rādh 04.0077 (rādhana 7.22). The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "sah",
+   "dhatu": "",
+   "dp": "10.0341",
+   "artha": "marṣaṇe",
+   "source": "store-compound",
+   "status": "found",
+   "pie": [
+    {
+     "id": "seǵʰ-",
+     "root": "seǵʰ-",
+     "sense": "overpower, hold",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The store's root for sahita (9.1) is wrong: sahita is sa- + hita (√dhā). The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "san",
+   "dhatu": "",
+   "dp": "08.0002",
+   "artha": "dāne",
+   "source": "store-fork",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. samāsa (13.3, 13.6) is sam + √as."
+  },
+  {
+   "root": "sap",
+   "dhatu": "",
+   "dp": "01.0466",
+   "artha": "samavāye",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. sapta 'seven' (10.6) is the numeral, cognate with English seven."
+  },
+  {
+   "root": "sidh",
+   "dhatu": "",
+   "dp": "01.0049",
+   "artha": "gatyām",
+   "source": "store-fork",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon."
+  },
+  {
+   "root": "sidh",
+   "dhatu": "",
+   "dp": "01.0050",
+   "artha": "śāstre (śāsane) māṅgalye ca",
+   "source": "store-fork",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon."
+  },
+  {
+   "root": "smṛ",
+   "dhatu": "",
+   "dp": "01.0919",
+   "artha": "ādhyāne",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "(s)mer-",
+     "root": "(s)mer-",
+     "sense": "remember",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The forms the store gives (anusmara, smarati) are of smṛ 01.1082 'remember'. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "smṛ",
+   "dhatu": "",
+   "dp": "05.0015",
+   "artha": "prītibalanayoḥ",
+   "source": "store-variant",
+   "status": "found",
+   "pie": [
+    {
+     "id": "(s)mer-",
+     "root": "(s)mer-",
+     "sense": "remember",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The forms the store gives (smṛta 17.21) are of smṛ 01.1082 'remember'. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "spṛha",
+   "dhatu": "",
+   "dp": "10.0410",
+   "artha": "īpsāyām",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (spṛhā 'longing')."
+  },
+  {
+   "root": "sru",
+   "dhatu": "",
+   "dp": "01.1090",
+   "artha": "gatau",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "srew-",
+     "root": "srew-",
+     "sense": "flow",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "sru 'flow' (srotas 'stream' 10.31). The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "su",
+   "dhatu": "",
+   "dp": "02.0036",
+   "artha": "prasavaiśvaryayoḥ",
+   "source": "store-fork",
+   "status": "found",
+   "pie": [
+    {
+     "id": "sewH-:beget",
+     "root": "sewH-",
+     "sense": "bring forth, beget",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "su 'impel, bring forth' (sūyate 9.10). The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "svad",
+   "dhatu": "",
+   "dp": "01.0018",
+   "artha": "āsvādane",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "sweh₂d-",
+     "root": "sweh₂d-",
+     "sense": "sweet, tasty",
+     "evidence": [
+      {
+       "id": "etym.db:entry/5284",
+       "word": "sweet",
+       "pos": "adj",
+       "text": "Sanskrit स्वादु (svādú, “delicious, palatable, savoury, sweet, tasty; dainty, delicate”). "
+      }
+     ]
+    }
+   ],
+   "verified": true,
+   "note": "svad 'taste, sweeten'. The store's root for svadhā (9.16) is wrong: svadhā is sva + √dhā."
+  },
+  {
+   "root": "sū",
+   "dhatu": "",
+   "dp": "06.0144",
+   "artha": "preraṇe",
+   "source": "store-fork",
+   "status": "found",
+   "pie": [
+    {
+     "id": "sewH-:beget",
+     "root": "sewH-",
+     "sense": "bring forth, beget",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "sū 'impel' (sūyate 9.10). The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "sūd",
+   "dhatu": "",
+   "dp": "10.0242",
+   "artha": "kṣaraṇe āsravaṇe āpravaṇe ghāte ca",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (sūdana in Madhusūdana)."
+  },
+  {
+   "root": "tṛp",
+   "dhatu": "",
+   "dp": "05.0028",
+   "artha": "prīṇane",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "terp-",
+     "root": "terp-",
+     "sense": "satisfy",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "Same root as tṛp 04.0092 (tṛpti 10.18). The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "tṛp",
+   "dhatu": "",
+   "dp": "06.0028",
+   "artha": "tṛptau",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "terp-",
+     "root": "terp-",
+     "sense": "satisfy",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "Same root as tṛp 04.0092 (tṛpti 10.18). The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "tṛp",
+   "dhatu": "",
+   "dp": "10.0351",
+   "artha": "tṛptau sandīpane prīṇane ca",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "terp-",
+     "root": "terp-",
+     "sense": "satisfy",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "Same root as tṛp 04.0092 (tṛpti 10.18). The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "ubj",
+   "dhatu": "",
+   "dp": "06.0023",
+   "artha": "ārjave",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. ojas 'strength' (15.13) is not from this root (compared with Latin augeō)."
+  },
+  {
+   "root": "und",
+   "dhatu": "",
+   "dp": "07.0020",
+   "artha": "kledane",
+   "source": "store-compound",
+   "status": "found",
+   "pie": [
+    {
+     "id": "wed-",
+     "root": "wed-",
+     "sense": "water, wet",
+     "evidence": [
+      {
+       "id": "etym.db:entry/7241",
+       "word": "otter",
+       "pos": "noun",
+       "text": "Sanskrit उद्र (udrá), Russian вы́дра (výdra), and Ancient Greek ὕδρα (húdra, “water snake”"
+      },
+      {
+       "id": "etym.db:entry/11037",
+       "word": "vodka",
+       "pos": "noun",
+       "text": "Sanskrit उदक (udaka), Ancient Greek ὕδωρ (húdōr) → English hydro-, English whisky and Engl"
+      },
+      {
+       "id": "etym.db:entry/267023",
+       "word": "water",
+       "pos": "noun",
+       "text": "Sanskrit उदन् (udán, “wave, water”)"
+      }
+     ]
+    }
+   ],
+   "verified": true,
+   "note": "und 'wet' (udaka 'water' 2.46, samudra 11.28)."
+  },
+  {
+   "root": "uṣ",
+   "dhatu": "",
+   "dp": "01.0792",
+   "artha": "dāhe",
+   "source": "store-derivation",
+   "status": "found",
+   "pie": [
+    {
+     "id": "h₁ews-",
+     "root": "h₁ews-",
+     "sense": "burn",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "uṣ 'burn' (uṣṇa 'hot' 12.18). The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "vad",
+   "dhatu": "",
+   "dp": "10.0379",
+   "artha": "sandeśavacane",
+   "source": "store-fork",
+   "status": "found",
+   "pie": [
+    {
+     "id": "h₂wed-",
+     "root": "h₂wed-",
+     "sense": "speak, sing",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The curādi vad; the forms the store gives (vadati, vāda) are of vad 01.1164. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "vaj",
+   "dhatu": "",
+   "dp": "01.0285",
+   "artha": "gatau",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. vajra (10.28) is compared with Avestan vazra 'club'."
+  },
+  {
+   "root": "val",
+   "dhatu": "",
+   "dp": "01.0564",
+   "artha": "saṃvaraṇe sañcaraṇe ca",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. kevala (4.21, 5.11) is not from this root."
+  },
+  {
+   "root": "vara",
+   "dhatu": "",
+   "dp": "10.0390",
+   "artha": "īpsāyām",
+   "source": "store-derivation",
+   "status": "found",
+   "pie": [
+    {
+     "id": "welh₁-",
+     "root": "welh₁-",
+     "sense": "choose, will",
+     "evidence": [
+      {
+       "id": "etym.db:entry/10752",
+       "word": "will",
+       "pos": "verb",
+       "text": "Sanskrit वृणीते (vṛṇīte), वृणोति (vṛṇoti, “to choose”). The verb is not always distinguish"
+      }
+     ]
+    }
+   ],
+   "verified": true,
+   "note": "vara 'choice, best' (devavara 11.31) is from vṛ 'choose' (PIE *welh₁-, English will)."
+  },
+  {
+   "root": "vaṇ",
+   "dhatu": "",
+   "dp": "01.0514",
+   "artha": "śabde",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. ulba 'womb' (3.38) is not from this root."
+  },
+  {
+   "root": "vidh",
+   "dhatu": "",
+   "dp": "06.0050",
+   "artha": "vidhāne",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. trividha (18.12) is from vi + √dhā."
+  },
+  {
+   "root": "vṛ",
+   "dhatu": "",
+   "dp": "09.0045",
+   "artha": "sambhaktau",
+   "source": "store-fork",
+   "status": "found",
+   "pie": [
+    {
+     "id": "welh₁-",
+     "root": "welh₁-",
+     "sense": "choose, will",
+     "evidence": [
+      {
+       "id": "etym.db:entry/10752",
+       "word": "will",
+       "pos": "verb",
+       "text": "Sanskrit वृणीते (vṛṇīte), वृणोति (vṛṇoti, “to choose”). The verb is not always distinguish"
+      }
+     ]
+    }
+   ],
+   "verified": true,
+   "note": "vṛ 'choose' (PIE *welh₁-, English will). The store's root for vā 'or' (10.42) is wrong: vā is a particle."
+  },
+  {
+   "root": "vṛkṣ",
+   "dhatu": "",
+   "dp": "01.0688",
+   "artha": "varaṇe",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (vṛkṣa 'tree' 10.26)."
+  },
+  {
+   "root": "vṛṇ",
+   "dhatu": "",
+   "dp": "06.0056",
+   "artha": "prīṇane",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (varṇa 4.13)."
+  },
+  {
+   "root": "yas",
+   "dhatu": "",
+   "dp": "04.0107",
+   "artha": "prayatne",
+   "source": "store-compound",
+   "status": "found",
+   "pie": [
+    {
+     "id": "yes-",
+     "root": "yes-",
+     "sense": "boil, foam",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "PIE *yes- 'boil, foam' (Greek zeō); English yeast shares the root but not 'exert oneself', so the family is empty. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "yu",
+   "dhatu": "",
+   "dp": "09.0011",
+   "artha": "bandhane",
+   "source": "store-fork",
+   "status": "found",
+   "pie": [
+    {
+     "id": "yewH-",
+     "root": "yewH-",
+     "sense": "bind, join",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "yu 'bind' (yunāti); no English reflex. yāvat (2.46, 18.55) is from the relative stem ya-. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "yu",
+   "dhatu": "",
+   "dp": "10.0235",
+   "artha": "jugupsāyām",
+   "source": "store-fork",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. yāvat (2.46, 18.55) is from the relative stem ya-."
+  },
+  {
+   "root": "ñitṛṣ",
+   "dhatu": "",
+   "dp": "04.0141",
+   "artha": "pipāsāyām",
+   "source": "store-compound",
+   "status": "found",
+   "pie": [
+    {
+     "id": "ters-",
+     "root": "ters-",
+     "sense": "dry, thirst",
+     "evidence": [
+      {
+       "id": "etym.db:entry/30597",
+       "word": "thirst",
+       "pos": "noun",
+       "text": "Sanskrit तृष्णा (tṛṣṇā, “desire; thirst”), Sanskrit तृष्यति (tṛ́ṣyati), Latin terra, Latin"
+      }
+     ]
+    }
+   ],
+   "verified": true,
+   "note": "tṛṣ 'thirst' (tṛṣṇā 14.7)."
+  },
+  {
+   "root": "īr",
+   "dhatu": "",
+   "dp": "02.0008",
+   "artha": "gatau kampane ca",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. vīra (11.28) is not from this root."
+  },
+  {
+   "root": "īṣ",
+   "dhatu": "",
+   "dp": "01.0780",
+   "artha": "uñche",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. iṣu 'arrow' (2.4) is not from this root."
+  },
+  {
+   "root": "śrā",
+   "dhatu": "",
+   "dp": "01.0922",
+   "artha": "pāke",
+   "source": "store-derivation",
+   "status": "found",
+   "pie": [
+    {
+     "id": "ḱerh₂-:mix",
+     "root": "ḱerh₂-",
+     "sense": "mix, cook",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "śrā 'cook'. The store's root for śrita (9.12) is wrong: śrita is from √śri. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "śyai",
+   "dhatu": "",
+   "dp": "01.1118",
+   "artha": "gatau",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (śīta 'cold' 12.18)."
+  },
+  {
+   "root": "śās",
+   "dhatu": "",
+   "dp": "02.0012",
+   "artha": "icchāyām",
+   "source": "store-compound",
+   "status": "found",
+   "pie": [
+    {
+     "id": "ḱeh₁s-",
+     "root": "ḱeh₁s-",
+     "sense": "instruct",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "ā + śās 'wish'; same root as śās 02.0070. śāstra (17.1) is of śās 'instruct'. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "śīl",
+   "dhatu": "",
+   "dp": "01.0601",
+   "artha": "samādhau",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (śīla 6.16)."
+  },
+  {
+   "root": "śīla",
+   "dhatu": "",
+   "dp": "10.0419",
+   "artha": "upadhāraṇe",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon (śīla 6.16)."
+  },
+  {
+   "root": "ūrṇu",
+   "dhatu": "",
+   "dp": "02.0034",
+   "artha": "ācchādane",
+   "source": "store-compound",
+   "status": "found",
+   "pie": [
+    {
+     "id": "wer-:cover",
+     "root": "wer-",
+     "sense": "cover, enclose",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "ūrṇu 'cover' (Mayrhofer). ūru 'thigh' (11.23) is not from this root. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "ḍukrī",
+   "dhatu": "",
+   "dp": "09.0001",
+   "artha": "dravyavinimaye",
+   "source": "store-compound",
+   "status": "found",
+   "pie": [
+    {
+     "id": "kʷreyh₂-",
+     "root": "kʷreyh₂-",
+     "sense": "buy",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "PIE *kʷreyh₂- 'buy' (Greek priamai); no English reflex. kriyā (6.1, 6.12) is from √kṛ 'do'. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "ḍumi",
+   "dhatu": "",
+   "dp": "05.0004",
+   "artha": "prakṣepaṇe",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. meru (10.23) is a name."
+  },
+  {
+   "root": "ḍuvap",
+   "dhatu": "",
+   "dp": "01.1158",
+   "artha": "bījasantāne garbhādhāne chedane bījatantusantāne muṇḍabījoptyoḥ vapane gharṣaṇe tantunirmāṇe ca",
+   "source": "store-compound",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. vapus 'form' (11.50) is not from this root."
+  },
+  {
+   "root": "ṛch",
+   "dhatu": "",
+   "dp": "06.0016",
+   "artha": "gatīndriyapralayamūrtibhāveṣu",
+   "source": "store-compound",
+   "status": "found",
+   "pie": [
+    {
+     "id": "h₃er-",
+     "root": "h₃er-",
+     "sense": "rise, set in motion",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "ṛcchati is the present of ṛ 'go, reach' (yadṛcchā 2.32, 4.22). The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "ṛṇ",
+   "dhatu": "",
+   "dp": "08.0005",
+   "artha": "gatau",
+   "source": "store-derivation",
+   "status": "found",
+   "pie": [
+    {
+     "id": "h₃er-",
+     "root": "h₃er-",
+     "sense": "rise, set in motion",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "ṛṇ is a by-form of ṛ 'go'. The store's root for akartāram (13.29) is wrong. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
   }
  ],
  "families": {
@@ -15648,6 +17523,421 @@
   "werǵ-": {
    "pie_root": "werǵ-",
    "sense": "turn, twist",
+   "lemmas": "",
+   "members": []
+  },
+  "bʰreǵ-": {
+   "pie_root": "bʰreǵ-",
+   "sense": "roast",
+   "lemmas": "L. frīgō",
+   "members": [
+    {
+     "word": "fry",
+     "pos": [
+      "verb",
+      "noun"
+     ],
+     "path": "OF frire < L. frīgō",
+     "native": false,
+     "evidence": "etym.db:entry/18321",
+     "basis": "path:frire"
+    }
+   ]
+  },
+  "(s)kend-": {
+   "pie_root": "(s)kend-",
+   "sense": "shine, glow",
+   "lemmas": "L. candeō, candēla, candidus, incandēscō",
+   "members": [
+    {
+     "word": "candle",
+     "pos": [
+      "noun",
+      "verb"
+     ],
+     "path": "L. candēla",
+     "native": false,
+     "evidence": "etym.db:entry/16691",
+     "basis": "pie+path:candela"
+    },
+    {
+     "word": "candid",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. candidus",
+     "native": false,
+     "evidence": "etym.db:entry/32870",
+     "basis": "pie+path:candidus"
+    },
+    {
+     "word": "incandescent",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. incandēscō",
+     "native": false,
+     "evidence": "etym.db:entry/34475",
+     "basis": "path:incandesco"
+    }
+   ]
+  },
+  "deḱs-": {
+   "pie_root": "deḱs-",
+   "sense": "right, skilful",
+   "lemmas": "L. dexter, dexteritās",
+   "members": [
+    {
+     "word": "dexterous",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. dexter",
+     "native": false,
+     "evidence": "etym.db:entry/66404",
+     "basis": "pie+path:dexter"
+    },
+    {
+     "word": "dexterity",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. dexteritas",
+     "native": false,
+     "evidence": "etym.db:entry/52481",
+     "basis": "pie+path:dexteritas"
+    }
+   ]
+  },
+  "denḱ-": {
+   "pie_root": "denḱ-",
+   "sense": "bite",
+   "lemmas": "",
+   "members": []
+  },
+  "gʷeh₂-": {
+   "pie_root": "gʷeh₂-",
+   "sense": "step, go",
+   "lemmas": "",
+   "members": []
+  },
+  "h₁eysh₂-": {
+   "pie_root": "h₁eysh₂-",
+   "sense": "set in motion",
+   "lemmas": "",
+   "members": []
+  },
+  "kert-": {
+   "pie_root": "kert-",
+   "sense": "twist, spin",
+   "lemmas": "",
+   "members": []
+  },
+  "h₁lengʷʰ-": {
+   "pie_root": "h₁lengʷʰ-",
+   "sense": "light (not heavy), quick",
+   "lemmas": "OE lēht; L. levis",
+   "members": [
+    {
+     "word": "light",
+     "pos": [
+      "adj"
+     ],
+     "path": "OE lēht < PG *linhtaz",
+     "native": true,
+     "evidence": "etym.db:entry/5808",
+     "basis": "pie+path:leht"
+    },
+    {
+     "word": "levity",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. levitās",
+     "native": false,
+     "evidence": "etym.db:entry/42333",
+     "basis": "path:levitas"
+    },
+    {
+     "word": "alleviate",
+     "pos": [
+      "verb"
+     ],
+     "path": "LL alleviāre",
+     "native": false,
+     "evidence": "etym.db:entry/44184",
+     "basis": "path:alleviare"
+    }
+   ]
+  },
+  "h₂melǵ-": {
+   "pie_root": "h₂melǵ-",
+   "sense": "stroke, milk",
+   "lemmas": "",
+   "members": []
+  },
+  "plew-": {
+   "pie_root": "plew-",
+   "sense": "float, flow",
+   "lemmas": "OE flotian, flōwan, flēotan",
+   "members": [
+    {
+     "word": "float",
+     "pos": [
+      "verb",
+      "noun"
+     ],
+     "path": "OE flotian",
+     "native": true,
+     "evidence": "etym.db:entry/7566",
+     "basis": "pie+path:flotian"
+    },
+    {
+     "word": "flow",
+     "pos": [
+      "verb",
+      "noun"
+     ],
+     "path": "OE flōwan",
+     "native": true,
+     "evidence": "etym.db:entry/7574",
+     "basis": "pie"
+    },
+    {
+     "word": "fleet",
+     "pos": [
+      "verb",
+      "adj"
+     ],
+     "path": "OE flēotan",
+     "native": true,
+     "evidence": "etym.db:entry/28944",
+     "basis": "path:fleotan"
+    }
+   ]
+  },
+  "h₃rew-": {
+   "pie_root": "h₃rew-",
+   "sense": "roar, cry",
+   "lemmas": "",
+   "members": []
+  },
+  "h₁rewd-": {
+   "pie_root": "h₁rewd-",
+   "sense": "weep, wail",
+   "lemmas": "",
+   "members": []
+  },
+  "srew-": {
+   "pie_root": "srew-",
+   "sense": "flow",
+   "lemmas": "OE strēam",
+   "members": [
+    {
+     "word": "stream",
+     "pos": [
+      "noun",
+      "verb"
+     ],
+     "path": "OE strēam",
+     "native": true,
+     "evidence": "etym.db:entry/34038",
+     "basis": "pie+path:stream"
+    }
+   ]
+  },
+  "sweh₂d-": {
+   "pie_root": "sweh₂d-",
+   "sense": "sweet, tasty",
+   "lemmas": "OE swēte; L. suāvis",
+   "members": [
+    {
+     "word": "sweet",
+     "pos": [
+      "adj",
+      "noun"
+     ],
+     "path": "OE swēte",
+     "native": true,
+     "evidence": "etym.db:entry/5284",
+     "basis": "pie+path:swete"
+    },
+    {
+     "word": "suave",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. suāvis",
+     "native": false,
+     "evidence": "etym.db:entry/42621",
+     "basis": "pie+path:suavis"
+    }
+   ]
+  },
+  "wed-": {
+   "pie_root": "wed-",
+   "sense": "water, wet",
+   "lemmas": "OE wæter, wǣtan; L. unda, inundō, undulō",
+   "members": [
+    {
+     "word": "water",
+     "pos": [
+      "noun",
+      "verb"
+     ],
+     "path": "OE wæter",
+     "native": true,
+     "evidence": "etym.db:entry/267023",
+     "basis": "pie+path:waeter"
+    },
+    {
+     "word": "wet",
+     "pos": [
+      "adj",
+      "verb",
+      "noun"
+     ],
+     "path": "OE wǣtan",
+     "native": true,
+     "evidence": "etym.db:entry/6811",
+     "basis": "pie+path:waetan"
+    },
+    {
+     "word": "inundate",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. inundō",
+     "native": false,
+     "evidence": "etym.db:entry/52115",
+     "basis": "pie+path:inundo"
+    },
+    {
+     "word": "undulate",
+     "pos": [
+      "verb",
+      "adj"
+     ],
+     "path": "L. undulō",
+     "native": false,
+     "evidence": "etym.db:entry/43568",
+     "basis": "pie+path:undulo"
+    }
+   ]
+  },
+  "h₁ews-": {
+   "pie_root": "h₁ews-",
+   "sense": "burn",
+   "lemmas": "OE ǣmyrġe; L. combūrō",
+   "members": [
+    {
+     "word": "ember",
+     "pos": [
+      "noun"
+     ],
+     "path": "OE ǣmyrġe",
+     "native": true,
+     "evidence": "etym.db:entry/40985",
+     "basis": "pie+path:aemyrge"
+    },
+    {
+     "word": "combust",
+     "pos": [
+      "verb",
+      "adj"
+     ],
+     "path": "L. combūrō",
+     "native": false,
+     "evidence": "etym.db:entry/85416",
+     "basis": "pie"
+    },
+    {
+     "word": "combustion",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. combustio",
+     "native": false,
+     "evidence": "etym.db:entry/11424",
+     "basis": "path:combustio"
+    }
+   ]
+  },
+  "welh₁-": {
+   "pie_root": "welh₁-",
+   "sense": "choose, will",
+   "lemmas": "OE willa, willan; L. volō, voluntās",
+   "members": [
+    {
+     "word": "will",
+     "pos": [
+      "noun",
+      "verb"
+     ],
+     "path": "OE willa",
+     "native": true,
+     "evidence": "etym.db:entry/10752",
+     "basis": "pie"
+    },
+    {
+     "word": "volition",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. volō",
+     "native": false,
+     "evidence": "etym.db:entry/44168",
+     "basis": "pie+path:volo"
+    },
+    {
+     "word": "voluntary",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. voluntārius",
+     "native": false,
+     "evidence": "etym.db:entry/37096",
+     "basis": "pie+path:voluntarius"
+    }
+   ]
+  },
+  "yes-": {
+   "pie_root": "yes-",
+   "sense": "boil, foam",
+   "lemmas": "",
+   "members": []
+  },
+  "ters-": {
+   "pie_root": "ters-",
+   "sense": "dry, thirst",
+   "lemmas": "OE þurst; L. torreō",
+   "members": [
+    {
+     "word": "thirst",
+     "pos": [
+      "noun",
+      "verb"
+     ],
+     "path": "OE þurst",
+     "native": true,
+     "evidence": "etym.db:entry/30597",
+     "basis": "pie+path:thurst"
+    },
+    {
+     "word": "torrid",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. torreō",
+     "native": false,
+     "evidence": "etym.db:entry/13966",
+     "basis": "pie+path:torreo"
+    }
+   ]
+  },
+  "kʷreyh₂-": {
+   "pie_root": "kʷreyh₂-",
+   "sense": "buy",
    "lemmas": "",
    "members": []
   }
