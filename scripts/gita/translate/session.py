@@ -1158,12 +1158,12 @@ class Passage:
 
         # ---- M1
         material = {"verses": [{"locus": v["locus"], "text": v["text"],
-                                "words": [{"ref": w["ref"], "form": w["form"], "pada": w["pada"], "grammar": w["grammar_line"],
+                                "words": [{"ref": w["ref"], "evidence_id": f"gram:{v['locus']}#{w['ref']['i']}",
+                                           "form": w["form"], "pada": w["pada"], "grammar": w["grammar_line"],
                                            "lexeme_id": w["lexeme_id"], "closed": w["closed"],
                                            "members": [{"ref": m["ref"], "stem": m["stem"]} for m in w.get("members") or []]}
                                           for w in v["words"]],
                                 "forks": v["forks"], "form_facts": v["form_facts"]} for v in prepared["verses"]],
-                    "grammar_evidence": prepared["layers"].get("grammar", []),
                     "morphemes": prepared["layers"].get("morphemes", []),
                     "lexical": prepared["layers"].get("lexical", []),
                     "usage": prepared["layers"].get("usage", [])}
