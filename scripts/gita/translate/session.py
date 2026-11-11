@@ -118,11 +118,13 @@ def rulebook_position(text: str | None = None, witnesses: bool = True) -> str:
 # ------------------------------------------------------------------ source helpers (kept names)
 CLOSED_CLASS = frozenset("""
 asmad yuṣmad tad yad etad idam adas kim bhavat sarva viśva ubha ubhaya anya anyatara itara katara katama
-eka dvi tva sva para pūrva apara avara dakṣiṇa uttara adhara nema sama sima
-ca vā ha aha eva evam nūnam śaśvat yugapat bhūyas sūpat kūpat kuvit net cet caṇ kaccit yatra kutra
+eka dvi tva sva pūrva avara dakṣiṇa uttara adhara nema sama sima
+ca vā ha aha eva evam nūnam śaśvat yugapat sūpat kūpat kuvit net cet caṇ kaccit yatra kutra
 naha hanta mākim nakim māṅ mā na nañ yāvat tāvat tvai dvai nvai rai śrauṣaṭ vauṣaṭ svāhā svadhā vaṣaṭ
 tum tathā khalu kila atho atha suṣṭhu sma a iti hi tu api cid cit cana u uta vai nu kim ādi yathā iha
 """.split())
+# para, apara and bhūyas are content words with their own lexical records (WORK_lexical_usage §4; the rulebook's
+# para/apara/bhūyas look-ups): not closed class.
 UPASARGA = frozenset("pra parā apa sam anu ava nis nir dus dur vi ā ni adhi api ati su ud abhi prati pari upa "
                      "a an sa saha".split())
 
@@ -374,12 +376,67 @@ def form_facts(locus: str, text: str, words: list[dict]) -> dict:
     return facts
 
 
+# Who gets a full usage sheet before M1 (DESIGN §2.4, CRITIQUE_1_intent F9): decided from what code knows.
+RARE_MAX_VERSES = 5        # usage.RARE_MAX_VERSES when the usage module is loaded
+
+
+def _epic_verses(sheet: dict) -> int | None:
+    e = ((sheet or {}).get("counts") or {}).get("epic") if isinstance(sheet, dict) else None
+    return e.get("verses") if isinstance(e, dict) and isinstance(e.get("verses"), int) else None
+
+
+def flag_reasons(word: dict, raw: dict, *, fork_is: set, lexical: dict, sheet: dict, governed: set,
+                 library_rich: set, names=frozenset(), rare_max: int = RARE_MAX_VERSES) -> list[str]:
+    """The reasons a content word gets its full usage sheet (an empty list: a one-line summary).
+    open fork: the grammar leaves a fork on the word; name: an address (sambodhana) or a lexicon name;
+    rare: the corpus count is at most rare_max epic verses (or usage.py reports the compound rare);
+    owner row: term_policy governs the word or a member; library row: the book or the run library has a form or
+    keep row of its lexeme. (A sense-count flag was dropped: with
+    the compact records it flagged 61 of 89 content words in 7.1-7.12 and so did not select; M1 asks for any other
+    sheet it has a reason to see.)"""
+    out = []
+    if word["ref"]["i"] in fork_is:
+        out.append("open fork")
+    analyses = [raw.get("analysis")] + [o.get("analysis") for o in raw.get("forks") or [] if isinstance(o, dict)]
+    if any(isinstance(a, dict) and a.get("vibhakti") == "sambodhana" for a in analyses) or word.get("stem") in names:
+        out.append("name")
+    n = _epic_verses(sheet)
+    if (n is not None and n <= rare_max) or (isinstance(sheet, dict) and (sheet.get("rare") or "rare" in (sheet.get("flags") or {}))):
+        out.append("rare" + (f" ({n} epic verses)" if n is not None else ""))
+    if K.ref_str(K.ref_key(word["ref"])) in governed:
+        out.append("owner row")
+    if word.get("lexeme_id") in library_rich or any(m.get("lexeme_id") in library_rich for m in word.get("members") or []):
+        out.append("library row")
+    return out
+
+
 class SourceProvider:
     """scripts/gita/sources behind the Provider interface. Every source failure is recorded, never hidden."""
 
     def __init__(self):
         self.g, self.lx, self.us, self.cm = (load_source(n) for n in ("grammar", "lexical", "usage", "commentary"))
+        self.ff = load_source("form_facts")
         self._ef = None
+        self.context = None
+
+    def set_context(self, owner=None, library_rows=None):
+        """What prepare needs from the session to decide who gets a full usage sheet: the owner rows and the
+        library rows (book + earlier passages of the run). Without it, term_policy.json and the book library."""
+        self.context = {"owner": owner, "library_rows": list(library_rows or [])}
+
+    def _flag_context(self) -> tuple[list, set]:
+        ctx = self.context or {}
+        owner = ctx.get("owner")
+        if owner is None:
+            owner = C.owner_rows(policy_data(None))
+        rows = ctx.get("library_rows")
+        if rows is None:
+            rows = list(L._load(BOOK_LIBRARY)["rows"].values())
+        return owner, {r["lexeme_id"] for r in rows if r.get("how") in ("form", "keep")}
+
+    def meter(self, locus: str) -> dict | None:
+        p = ROOT / "internal/gita_pipeline/packets/verses" / f"{locus}.json"
+        return json.loads(p.read_text(encoding="utf-8")).get("meter") if p.exists() else None
 
     @property
     def ef(self):
@@ -404,6 +461,10 @@ class SourceProvider:
 
     def prepare(self, loci) -> dict:
         verses, layers = [], {"grammar": [], "morphemes": [], "lexical": [], "usage": []}
+        owner, library_rich = self._flag_context()
+        rare_max = getattr(self.us, "RARE_MAX_VERSES", RARE_MAX_VERSES)
+        names = getattr(self.lx, "NAMES", frozenset())
+        affix_seen = {}                                   # one copy of an affix's meaning per passage
         for loc in loci:
             rec = self.verse_record(loc)
             words = [normalize_word(loc, w, self.lx) for w in rec["words"]]
@@ -416,8 +477,14 @@ class SourceProvider:
                                   "options": [{"option_id": f"{loc}#{w['i']}:{k}", "reading": o.get("reading"),
                                                "analysis": _analysis_view(o.get("analysis"))} for k, o in enumerate(opts)],
                                   "why_open": "; ".join(x for x in warrants if x and not WITNESS.search(x)) or None})
-            verses.append({"locus": loc, "text": rec.get("text"), "words": words, "forks": forks,
-                           "form_facts": form_facts(loc, rec.get("text") or "", words)})
+            ff = self._try(self.ff.verse_facts, rec, self.meter(loc))
+            if ff.get("status") == "missing_source":          # recorded, and the plain positions still given
+                ff = {**form_facts(loc, rec.get("text") or "", words), "status": "missing_source", "error": ff["error"]}
+            verse = {"locus": loc, "text": rec.get("text"), "words": words, "forks": forks, "form_facts": ff}
+            verses.append(verse)
+            governed = {K.ref_str(K.ref_key(K.word_ref(loc, g["word_i"]))) for g in C.governing(verse, owner)
+                        if g["via"] != "same_root"}
+            fork_is = {f["ref"]["i"] for f in forks}
             layers["grammar"].append({"locus": loc, "id": f"gram:{loc}",
                                       "evidence": [{"id": f"gram:{loc}#{w['ref']['i']}", "work": "grammar",
                                                     "locator": f"{loc}#{w['ref']['i']}", "text": w["grammar_line"]}
@@ -427,19 +494,23 @@ class SourceProvider:
                 r = w.get("root")
                 if r and r.get("dp") and (r["dp"], tuple(r["upasargas"])) not in seen:
                     seen.add((r["dp"], tuple(r["upasargas"])))
-                    layers["morphemes"].append({"locus": loc, "ref": w["ref"], "id": f"morph:{K.ref_str(K.ref_key(w['ref']))}",
+                    mid = f"morph:{K.ref_str(K.ref_key(w['ref']))}"
+                    layers["morphemes"].append({"locus": loc, "ref": w["ref"], "id": mid,
                                                 "root": self._try(self.lx.root_record, r["dp"], r["upasargas"]),
-                                                "affixes": (raw.get("decode") or {}).get("affix_meanings")})
+                                                "affixes": affix_texts((raw.get("decode") or {}).get("affix_meanings"),
+                                                                       self.lx.affix_record, affix_seen, mid)})
                 if w["closed"] or not w.get("stem"):
                     continue
                 lx = self._try(self.lx.lexical_record, w["stem"], members=[m["stem"] for m in w["members"]] or None)
                 layers["lexical"].append({"locus": loc, "ref": w["ref"], "id": f"lex:{K.ref_str(K.ref_key(w['ref']))}",
                                           "lemma": w["stem"], "record": stage3_record(lx) if "status" not in lx else lx})
-                flagged = bool(w["members"]) or any(f["ref"]["i"] == w["ref"]["i"] for f in forks)
-                sheet = self._try(self.us.session_sheet, w["stem"], [m["stem"] for m in w["members"]] or None)
+                sheet = self._try(self.us.session_sheet, w["stem"], [m["stem"] for m in w["members"]] or None,
+                                  case=case_key(raw))
+                reasons = flag_reasons(w, raw, fork_is=fork_is, lexical=layers["lexical"][-1]["record"], sheet=sheet,
+                                       governed=governed, library_rich=library_rich, names=names, rare_max=rare_max)
                 layers["usage"].append({"locus": loc, "ref": w["ref"], "id": f"use:{K.ref_str(K.ref_key(w['ref']))}",
-                                        "lemma": w["stem"], "flagged": flagged, "sheet": sheet,
-                                        "summary": _usage_summary(sheet)})
+                                        "lemma": w["stem"], "flagged": bool(reasons), "flag_reasons": reasons,
+                                        "sheet": sheet, "summary": _usage_summary(sheet)})
         return {"verses": verses, "layers": layers}
 
     def more_usage(self, refs) -> list[dict]:
@@ -493,6 +564,48 @@ class SourceProvider:
         return tuple(getattr(self.ef, "FORMS", FORMS))
 
 
+VACANA_KEY = {"ekavacana": "eka", "dvivacana": "dvi", "bahuvacana": "bahu"}
+
+
+def case_key(raw: dict) -> str | None:
+    """The word's case as usage.py keys its contexts ('saptamī bahu', 'sambodhanam eka'): from the analysis, or
+    from the fork options when they all agree; None for a word without one case."""
+    analyses = [raw.get("analysis")] if isinstance(raw.get("analysis"), dict) else \
+        [o.get("analysis") for o in raw.get("forks") or [] if isinstance(o, dict) and isinstance(o.get("analysis"), dict)]
+    keys = set()
+    for a in analyses:
+        if not a.get("vibhakti") or a.get("vacana") not in VACANA_KEY:
+            return None
+        v = "sambodhanam" if a["vibhakti"] == "sambodhana" else a["vibhakti"]
+        keys.add(f"{v} {VACANA_KEY[a['vacana']]}")
+    return keys.pop() if len(keys) == 1 else None
+
+
+def affix_texts(rows, affix_record, seen: dict, owner_id: str) -> list[dict]:
+    """The affix meanings of a word as text (lexical.affix_record: sūtra text, the Kāśikā's defining sentence,
+    examples), in place of the grammar record's rows with file paths. A row affix_record has no verified meaning
+    for keeps its own sūtra text and artha (no paths). An affix already given in the passage points to it."""
+    out = []
+    for r in rows or []:
+        if not isinstance(r, dict) or not r.get("affix"):
+            continue
+        key = (r["affix"], r.get("sutra"))
+        if key in seen:
+            out.append({"affix": r["affix"], "sutra": r.get("sutra"), "same_as": seen[key]})
+            continue
+        seen[key] = owner_id
+        try:
+            rec = affix_record(r["affix"], sutra=r.get("sutra"))
+        except Exception as e:
+            rec = {"status": "missing_source", "error": f"{type(e).__name__}: {e}"}
+        if rec.get("status") == "ok" and rec.get("meanings"):
+            out += [{"affix": r["affix"], **m} for m in rec["meanings"]]
+        else:
+            out.append({"affix": r["affix"], "kind": r.get("kind"), "sutra": r.get("sutra"), "sutra_text": r.get("text"),
+                        "artha": r.get("artha"), "source": "the grammar record's meaning row"})
+    return out
+
+
 def _usage_summary(sheet: dict) -> str:
     if not isinstance(sheet, dict):
         return ""
@@ -500,6 +613,19 @@ def _usage_summary(sheet: dict) -> str:
         return json.dumps({k: sheet[k] for k in ("kind", "skipped", "missing", "same_as") if k in sheet}, ensure_ascii=False)
     c = sheet.get("counts")
     return json.dumps({"counts": c}, ensure_ascii=False)[:300] if c else "sheet available on request"
+
+
+def compact_form(form: dict) -> dict:
+    """The line form facts as a model reads them: per pāda (words, English, syllables, stress, contiguous) and the
+    order facts; the per-word list is left out (it is in the record)."""
+    out = {}
+    for loc, f in (form or {}).items():
+        if not isinstance(f, dict) or f.get("status") == "missing_source":
+            out[loc] = f
+            continue
+        out[loc] = {which: (None if x is None else {"padas": x["padas"], "unknown_words": x["unknown_words"],
+                                                    "order": x["order"]}) for which, x in f.items()}
+    return out
 
 
 # ------------------------------------------------------------------ budgets
@@ -621,10 +747,13 @@ def prompt_m2b(pid, answers_block, verses_view, sha) -> str:
             + K.contract_text("M2B", pid, sha, K.M2B))
 
 
-def prompt_m2c(pid, errors, facts, answers_block, sha) -> str:
+def prompt_m2c(pid, errors, facts, answers_block, sha, line_form=None) -> str:
     return (f"CALL M2-C — CORRECTION. Passage {pid}. Code checked your lines. Fix every hard error; answer every hard "
             f"error and fact once (kept or changed, and why). Return the complete verses again.\n"
             f"HARD ERRORS:\n{_j(errors)}\n\nFACTS:\n{_j(facts)}\n\n"
+            + (f"THE LINES' FORM (measured by code, not errors: syllables and stress of each pāda's English through "
+               f"the slots, the word order against the Sanskrit, and whether each emphatic word kept its place):\n"
+               f"{_j(line_form)}\n\n" if line_form else "")
             + (f"DICTIONARY RECORDS of words you used that you had not looked up:\n{answers_block}\n\n" if answers_block else "")
             + LINE_RULES + "\n\n" + K.contract_text("M2C", pid, sha, K.M2C))
 
@@ -835,6 +964,37 @@ def collect_evidence_ids(layers: dict) -> set:
     return ids
 
 
+LAYER_WORKS = {"grammar": ["Aṣṭādhyāyī"], "morphemes": ["Dhātupāṭha"], "usage": ["Mahābhārata"]}
+
+
+def evidence_index(layers: dict) -> dict:
+    """{evidence id: {layer, works}}: which layer each id belongs to and the works it rests on (a lexical record's
+    works as it lists them; the fixed source of the other layers). Publication attributes meaning lines by it."""
+    out = {}
+
+    def works_of(rec):
+        ws = []
+        for k in ("senses", "synonym_lines"):
+            for x in (rec or {}).get(k) or [] if isinstance((rec or {}).get(k), list) else []:
+                for w in x.get("works") or []:
+                    w = re.sub(r"\s+\d.*$", "", w) if isinstance(w, str) else None
+                    if w and w not in ws:
+                        ws.append(w)
+        for x in (rec or {}).get("nirvacana") or []:
+            if isinstance(x, dict) and x.get("source") and x["source"] not in ws:
+                ws.append(x["source"])
+        return ws
+
+    for layer, recs in layers.items():
+        for r in recs:
+            works = works_of(r.get("record")) if layer == "lexical" else LAYER_WORKS.get(layer, [])
+            ids = [r.get("id")] + [e.get("id") for e in r.get("evidence") or [] if isinstance(e, dict)]
+            for i in ids:
+                if isinstance(i, str):
+                    out[i] = {"layer": layer, "works": works}
+    return out
+
+
 class KnownIds(set):
     """Ids a reviewer may cite: the given set, plus any dictionary sense id english_facts resolves."""
     def __init__(self, ids, sense_info):
@@ -935,9 +1095,10 @@ class Passage:
         return {"loci": self.loci, "content_refs": content, "all_refs": allr, "senses": self.m1_senses(), **extra}
 
     def save(self):
+        form = self.line_form() if self.states else {}
         self.record["final"] = {"verses": [{"locus": loc, "line": st["primary"]["line"], "slotted": st["primary"]["slotted"],
                                             "second": st["second"], "decisions": st["decisions"],
-                                            "reading_ids": st["primary"]["reading_ids"]}
+                                            "reading_ids": st["primary"]["reading_ids"], "form": form.get(loc)}
                                            for loc, st in self.states.items()]} if self.states else None
         self.record["cost"] = self.cost()
         S.write_atomic(self.dir / "record.json", json.dumps(self.record, ensure_ascii=False, indent=1))
@@ -965,6 +1126,11 @@ class Passage:
         return self
 
     def _run(self):
+        self.pin = self.pins()
+        self.owner = C.owner_rows(self.policy)
+        book_rows, run_rows = self.library_rows()
+        if hasattr(self.provider, "set_context"):         # who gets a full usage sheet (DESIGN §2.4)
+            self.provider.set_context(owner=self.owner, library_rows=[*book_rows.values(), *run_rows.values()])
         t = time.time()
         prepared = self.provider.prepare(self.loci)
         for v in prepared["verses"]:
@@ -972,10 +1138,12 @@ class Passage:
                 finish_word(w)
         self.prepared = prepared
         self.record["prepare_seconds"] = round(time.time() - t, 2)
-        self.pin = self.pins()
-        self.owner = C.owner_rows(self.policy)
         self.row_roots = self.provider.row_roots() if hasattr(self.provider, "row_roots") else {}
-        book_rows, run_rows = self.library_rows()
+        self.record["prepared"] = {"verses": prepared["verses"], "row_roots": self.row_roots}
+        self.record["evidence"] = evidence_index(prepared["layers"])
+        self.record["usage_flags"] = {K.ref_str(K.ref_key(r["ref"])): r.get("flag_reasons") or ([] if not r.get("flagged")
+                                                                                              else ["provider"])
+                                      for r in prepared["layers"].get("usage", []) if r.get("ref")}
         self.library_sha = K.sha256([book_rows, run_rows])
         self.source_sha = K.sha256(prepared)
         self.evidence = collect_evidence_ids(prepared["layers"])
@@ -1070,6 +1238,7 @@ class Passage:
         sha = K.sha256(a_material)
         actx = {"required_refs": content - set(decided), "allowed_refs": allr, "senses": senses}
         self.m2a, self.writer = self.call("M2A", "M2A", prompt_m2a(self.pid, a_material, sha, self.rule_text), sha, actx, None)
+        self.record["m2a"] = self.m2a
 
         # ---- code answers by key (forward lookup only)
         reqs = []
@@ -1130,7 +1299,7 @@ class Passage:
                       "interpretation": {"construal": self.m1["verses"], "forks": self.m1["forks"], "words": self.m1["words"],
                                          "readings": self.record["readings"]},
                       "owner_rows": owner_view, "lines": self.lines_view(with_sha=True), "cited_senses": cited,
-                      "facts": self.facts}
+                      "facts": self.facts, "line_form": compact_form(self.line_form())}
         sha = K.sha256(r_material)
         known_ids = (self.evidence | set(self.lk.all_senses()) | ctx.reading_ids() | {f["id"] for f in self.facts} |
                      {s for w in self.m1["words"] for s in (x["sense_id"] for x in w["active_senses"])})
@@ -1153,6 +1322,32 @@ class Passage:
                                          {"finding_ids": [f["id"] for f in findings]}, self.writer)
             self.apply_review(findings, rev["decisions"])
         self.finish()
+
+    def line_form(self) -> dict:
+        """The English facts of each verse's lines (sources/form_facts.english_facts): syllables and stress per word
+        (CMU), per pāda through the slots, and the order facts. A missing module or CMU is recorded, not hidden."""
+        out = {}
+        verses = {v["locus"]: v for v in self.prepared["verses"]} if hasattr(self, "prepared") else {}
+        try:
+            ff = load_source("form_facts")
+            for loc, st in self.states.items():
+                fx = (verses.get(loc) or {}).get("form_facts") or {}
+                out[loc] = {"primary": ff.english_facts(fx, st["primary"]), "second": ff.english_facts(fx, st.get("second"))}
+        except Exception as e:
+            return {loc: {"status": "missing_source", "error": f"{type(e).__name__}: {e}"} for loc in self.states}
+        return out
+
+    def cited_senses(self) -> dict:
+        """{sense id: {text, head, pos}} of every sense the final decisions cite (milestone and publication read them)."""
+        ctx = self.ctx()
+        out = {}
+        for st in self.states.values():
+            for d in st["decisions"]:
+                for sid in [d.get("sense_cited")] + [c for x in d["candidates_checked"] for c in x["cites"]]:
+                    if sid and sid not in out:
+                        i = ctx.sense_info(sid) or {}
+                        out[sid] = {k: i.get(k) for k in ("text", "head", "pos")}
+        return out
 
     def lines_view(self, with_sha=False) -> list:
         return [{"locus": loc, **K.bundle(st), **({"base_sha256": K.bundle_sha(st)} if with_sha else {})}
@@ -1192,10 +1387,11 @@ class Passage:
                 raise Blocked(f"hard errors remain after {MAX_FIX} correction round(s): {[e['msg'] for e in self.hard][:5]}")
             facts = C.writer_facts(self.states, ctx)
             block = self.unasked
-            sha = K.sha256({"errors": self.hard, "facts": facts, "answers": block})
+            form = compact_form(self.line_form())
+            sha = K.sha256({"errors": self.hard, "facts": facts, "answers": block, "form": form})
             cctx = self.verse_ctx(answer_ids=[e["id"] for e in self.hard] + [f["id"] for f in facts])
-            c, self.writer = self.call(f"M2C{after}{n}", "M2C", prompt_m2c(self.pid, self.hard, facts, block, sha), sha,
-                                       cctx, self.writer)
+            c, self.writer = self.call(f"M2C{after}{n}", "M2C", prompt_m2c(self.pid, self.hard, facts, block, sha, form),
+                                       sha, cctx, self.writer)
             self.record.setdefault("corrections", []).append({"after": after, "round": n, "errors": len(self.hard),
                                                               "answers": c["answers"]})
             self.take(c)
@@ -1228,6 +1424,7 @@ class Passage:
         self.facts = C.writer_facts(self.states, ctx)
         self.record["hard_errors"] = self.hard
         self.record["facts"] = self.facts
+        self.record["cited_senses"] = self.cited_senses()
         rows, refused = L.rows_from_state(self.prepared, self.states, self.m1, self.hard, self.run)
         self.rows = rows
         self.record["library"] = {"rows": len(rows), "refused": refused}
