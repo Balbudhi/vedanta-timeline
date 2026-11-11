@@ -157,9 +157,9 @@ def material(prompt: str) -> dict:
 
 
 def envelope_of(prompt: str) -> tuple[str, str, str]:
-    st = re.findall(r'"stage": "(\w+)"', prompt)[-1]
-    pid = re.findall(r'"passage_id": "([^"]+)"', prompt)[-1]
-    sha = re.findall(r'"input_sha256": "([0-9a-f]{64})"', prompt)[-1]
+    st = re.findall(r'"stage": ?"(\w+)"', prompt)[-1]
+    pid = re.findall(r'"passage_id": ?"([^"]+)"', prompt)[-1]
+    sha = re.findall(r'"input_sha256": ?"([0-9a-f]{64})"', prompt)[-1]
     return st, pid, sha
 
 
@@ -222,7 +222,7 @@ class Script:
         if stage in ("M2B", "M2C"):
             p = {"verses": [good_verse()]}
             if stage == "M2C":
-                ids = re.findall(r'"id": "([EF]\d+)"', prompt.split("HARD ERRORS:")[1].split("LINE")[0] if "HARD ERRORS:" in prompt else "")
+                ids = re.findall(r'"id": ?"([EF]\d+)"', prompt.split("HARD ERRORS:")[1].split("LINE")[0] if "HARD ERRORS:" in prompt else "")
                 p["answers"] = [{"id": i, "disposition": "changed", "why": "fixed"} for i in dict.fromkeys(ids)]
             return p
         if stage == "M4":

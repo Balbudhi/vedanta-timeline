@@ -687,8 +687,15 @@ def apply_budget(material: dict, n_verses: int, cuts, budget: int | None = None)
 
 
 # ------------------------------------------------------------------ prompts
-def _j(x) -> str:
-    return json.dumps(x, ensure_ascii=False, indent=0)
+def _j(x, depth: int = 0) -> str:
+    """Material as the model reads it: the outer structure on separate lines (two levels of objects and lists),
+    each inner item on one compact line. No padding whitespace: every character is content."""
+    one = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":"))
+    if depth >= 3 or not isinstance(x, (dict, list)) or not x:
+        return one(x)
+    if isinstance(x, dict):
+        return "{\n" + ",\n".join(f"{one(k)}:{_j(v, depth + 1)}" for k, v in x.items()) + "\n}"
+    return "[\n" + ",\n".join(_j(v, depth + 1) for v in x) + "\n]"
 
 
 def _head(call: str, pid: str, rule_text: str | None) -> str:

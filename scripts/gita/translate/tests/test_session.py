@@ -240,7 +240,7 @@ class Corrections(Base):
         bad = {"verses": [F.good_verse(mind_in=1)]}
 
         def c_answer(prompt):
-            ids = list(dict.fromkeys(re.findall(r'"id": "([EF]\d+)"', prompt.split("HARD ERRORS:")[1].split("THE LINES")[0])))
+            ids = list(dict.fromkeys(re.findall(r'"id": ?"([EF]\d+)"', prompt.split("HARD ERRORS:")[1].split("THE LINES")[0])))
             return dict(copy.deepcopy(bad), answers=[{"id": i, "disposition": "kept", "why": ""} for i in ids])
         m = F.Script(M2B=bad, M2C=c_answer)
         p = self.passage(m)
@@ -435,7 +435,7 @@ class ChildScript(F.Script):
             pr = copy.deepcopy(v["primary"])
             pr["slotted"] = pr["slotted"].replace("{2:child of Pṛthā}", "{2:son of Pṛthā}")
             pr["line"] = pr["line"].replace("child of Pṛthā", "son of Pṛthā")
-            key = re.search(r'"key_id": "([^"]+)"', prompt).group(1)
+            key = re.search(r'"key_id": ?"([^"]+)"', prompt).group(1)
             p = {"items": [{"key_id": key, "verdict": "unify", "why": "one sense",
                             "edits": [{"id": "c1", "locus": "7.2", "base_sha256": v["base_sha256"],
                                        "old": {"primary": v["primary"], "decisions": [d2]},
