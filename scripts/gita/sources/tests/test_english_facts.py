@@ -135,7 +135,9 @@ class DictionaryRecord(unittest.TestCase):
         self.assertEqual(E.dictionary_record("zzxqvbl")["status"], "empty")
         self.assertIn("not wrong", E.dictionary_record("zzxqvbl")["note"])
         e = E.dictionary_record("entire", pos="adv")
-        self.assertEqual((e["status"], e["other_pos"]), ("empty", ["adj", "noun"]))
+        # no adverb sense: the word's other parts of speech are given, saying the requested one has none
+        self.assertEqual(e["status"], "ok")
+        self.assertIn("no adv sense", e["requested_pos_absent"])
         self.assertEqual(E.dictionary_record("yoke", pos="frobnicate")["status"], "unsupported")
         self.assertEqual(E.dictionary_record("yoke", form="aorist")["status"], "unsupported")
 

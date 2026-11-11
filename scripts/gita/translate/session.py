@@ -971,7 +971,10 @@ def prompt_m5r(pid, material, sha, rule_text=None) -> str:
             f"and the owner rows, and read them aloud. Each finding names its rule, the evidence ids, and, where you "
             f"propose a change, an edit against the verse's base_sha256 (old = the current values you change, new = "
             f"their replacement; new.second null deletes a second line; reason_ids name the finding and anything "
-            f"recorded on purpose the edit removes). Score every verse.\n\n"
+            f"recorded on purpose the edit removes). An S1 or S2 finding is a fault in the LINE and must carry the edit "
+            f"that fixes it; if you cannot name a better line, it is not S1/S2. Incomplete evidence (a lookup in the "
+            f"wrong part of speech, a missing citation) is not a fault in the line: report it as S3. Score every "
+            f"verse.\n\n"
             f"RULES:\n{rulebook_rules(RULES['M2'] + RULES['M5'], rule_text)}\n\n"
             f"MATERIAL:\n{_j(material)}\n\n" + K.contract_text("M5R", pid, sha, K.M5R))
 
@@ -1739,8 +1742,9 @@ class Passage:
             if not d["accepted"]:
                 declined.append({"finding_id": f["id"], "severity": f["severity"], "why": d["why"]})
             elif f["edit"] is None:
-                if f["severity"] in ("S1", "S2"):
-                    open_.append({"finding_id": f["id"], "why": "accepted, but the finding carries no edit"})
+                # nothing to apply: the writer agreed with a finding that proposes no change to the line (the contract
+                # requires an edit for S1/S2, so this is S3 or evidence-only); recorded, never blocking
+                declined.append({"finding_id": f["id"], "severity": f["severity"], "why": "acknowledged; no edit: " + d["why"]})
             else:
                 edits.append({"edit": f["edit"], "finding_id": f["id"], "cites": cites.get(f["id"])})
         new, results = C.apply_edits(self.states, edits, self.ctx())

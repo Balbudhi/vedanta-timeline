@@ -555,6 +555,13 @@ def dictionary_record(word, pos=None, form=None, max_senses=4, max_chars=1200):
 
     if want_pos and not senses:
         have = sorted({e[1] for src in SOURCES for h in dict.fromkeys([hw, lemma]) for e in _entries(h, src)})
+        if have:
+            # the word exists in another part of speech: give those senses rather than nothing (a writer asking for
+            # 'refuge' as an adjective still needs the noun's senses), saying the requested POS has none
+            alt = dictionary_record(word, None, None, max_senses, max_chars)
+            if isinstance(alt, dict) and alt.get("status") == "ok":
+                alt["requested_pos_absent"] = f"no {want_pos} sense; senses of {', '.join(have)} given"
+                return alt
         return _result("empty", word=word, pos=want_pos, other_pos=have,
                        inflection_of=[f"{l} ({p}, {_form_name(t)})" for l, p, t in infl[:4]] or None,
                        note=f"no {want_pos} sense in these dictionaries")

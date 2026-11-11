@@ -410,6 +410,9 @@ def check_m5r(p: dict, ctx: dict) -> list[str]:
                  if e not in ctx["known_ids"]]
         if f["edit"] is not None and f["edit"]["locus"] not in ctx["loci"]:
             errs.append(f"finding {f['id']}: edit for unknown verse {f['edit']['locus']!r}")
+        if f["edit"] is None and f["severity"] in ("S1", "S2"):
+            errs.append(f"finding {f['id']}: an {f['severity']} finding must carry the edit that fixes the line "
+                        f"(else it is S3)")
     return errs
 
 
