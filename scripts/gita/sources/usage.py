@@ -8,10 +8,26 @@ vidyut.lipi (transliteration), vidyut.prakriya (paradigms) and vidyut.kosha (lem
     usage.py sheet LEMMA [--members a,b] [--out FILE]      print or write one usage sheet (JSON)
     usage.py parallels LOCUS                   the Mahābhārata and Upaniṣad parallels of a Gītā verse
     usage.py lemmas                            build the provisional lemma list (lemmas.json)
-    usage.py build-sheets [--workers N] [--only L1,L2]     write a sheet for every listed lemma
+    usage.py build-sheets [--workers N] [--only L1,L2]     write a sheet for every listed noun lemma
+    usage.py session-sheet LEMMA [--members a,b] [--max-chars N]   print the compact sheet stage 4 receives
 
 Query functions
 ---------------
+session_sheet(lemma, members=None, max_chars=6000) -> dict
+    The compact sheet the staged session shows at stage 4; see its docstring. It needs no Vidyut when the
+    sheets are built (it reads OUT/manifest.json and OUT/sheets). Verbs, participles and function words return
+    {"lemma", "kind", "skipped": reason}; a rare compound (≤ 5 epic verses, or no sheet) returns its members'
+    sheets (madāśraya → āśraya); a duplicate returns {"same_as"} (asaṃśayam → asaṃśaya, bhūya → bhūyas).
+    Its JSON is at most max_chars characters.
+
+lemma_kind(lemma) -> (kind, reason)
+    'noun', 'participle', 'verb' or 'function'. Participles (śatṛ, śānac, kta, ktvā, lyap, tumun … readings
+    of the kosha with no plain-stem reading, or an -at stem whose present stem is a finite verb: yatat) get no
+    sheet: present participles share their forms with finite verbs (yuñjate is a verb and the dative of
+    yuñjat; 16% of the śatṛ participles' tokens, 74% of the -at stems', are also read as finite verbs by the
+    kosha, a lower bound), and their meaning comes from the root record. Lexicalised participles the kosha
+    lists as stems (yukta, mukta, avyakta, vartamāna) are nouns.
+
 usage_sheet(lemma, members=None) -> dict
     Input. `lemma`: a nominal stem in IAST (any Unicode normalisation; NFC is applied), lower case, letters
     of the IAST alphabet only: "āśraya", "śaśin", "vibhāvasu", "jñānavijñāna". `members`: optional list of
@@ -64,15 +80,29 @@ classified by what surrounds it (position): whole (an inflected form, Vidyut par
 joined by vowel sandhi to the next word), cmp_initial / cmp_medial / cmp_final (compound member; a
 following member must be validated as a word of the epic or the kosha), negated (a-/an- + the word),
 derivative (-vat, -mat, -tva, -tā, -maya, -tas). Excluded: prefixed (an upasarga makes another lexeme:
-vijñāna for jñāna), other (the kosha reads the token only as another word: bhāvayati), unvalidated.
+vijñāna for jñāna; ā-saṅga for saṅga), other (the kosha reads the token, or its part from the word's first
+letter, only as another lexeme: bhāvayati, marutta, saṃgata, viśvakarman, vasuṃdharā), unvalidated (no
+possible member before or after the word: vai-vasvata-, marudhan-vasu).
+Junctions (audit 2026-11-10). A y/v before a vowel-initial word is a final i/u only when the restored word is
+a word (api, hi; not sarv- → saru, puṇy- → puṇi). For a privative (a- + a stem far commoner than the
+privative: akarman, not amarṣa or anīka) the a- must stand at the token's start, after a fused particle
+(nā-, cā-, athā-) or after a word; X-a|karma is X-karma. A word the epic writes with a homorganic nasal
+(saṅga) is not searched in the anusvāra spelling, which is sam- (saṃgata). An augment after an upasarga
+(abhy-a-yuñjata) is not a negation. A merged vowel before a word of three letters or fewer (ambhas, artha)
+is read only after a separate word (iva-ambhasi), not inside a compound (p|ārtha, X-ādya).
+Measured precision (hand-labelled, 2026-11-10): 191 of 200 counted epic hits, 10 from each of 20 lemmas
+(scratchpad wsC/sample.json); the errors are other lexemes with the word's letters (aṅgāra, niṣaṅga,
+karmāra, dhūma-ruddha, marudhanvasu, viprāsaṅga) and fused words (sam-āyānti, somāya iti for māyā).
 A vowel-initial word whose first vowel merged with the preceding word's last is found too (ivānalaḥ,
 duṣpūreṇānalena, yogeśvara); a hit is dropped when a junction of two other words falls inside the word's
 letters (darśana-lālasa, mukta-saṅga, pataṅga). Prototype: survey/corpora/code (139 of 140 sampled hits
 correct); this module adds the consonant-stem compound forms (śaśi-, ātma-, mano-), the strong forms of
 -at stems that Vidyut omits (bhagavān, mahān), a-adjectives' feminine, privative nir-/dur-/su- compounds,
 the merged-vowel and junction rules, refrain collapsing, section labels, the Gītā comparison and the
-parallels. Known limits: verbal lemmas (roots) are not covered; a stem whose search base is under two
-letters raises ValueError; stems of two or three letters match noisily (see flags and counts).
+parallels. Known limits: verbal lemmas (roots) and participles are not covered (lemma_kind); a stem whose
+search base is under two letters raises ValueError; stems of two or three letters match noisily (see flags
+and counts); a short vowel-initial word merged into a compound is missed (uttamāṅga for aṅga); a privative
+merged into a dvandva or compound with a commoner base is missed (lābhālābhau for alābha).
 """
 from __future__ import annotations
 
@@ -686,11 +716,14 @@ UPASARGAS = ["vy", "ny", "aBy", "praty", "pary", "aDy", "anv", "pra", "parA", "a
              "prAdur", "prAduz", "prAdus", "Avir", "AviS", "AviH"]
 SHORT_FINALS = {"sTa", "ja", "jYa", "ga", "da", "pa", "ha", "Ga", "sTA", "jA", "gA", "dA", "vid", "vit", "zWa", "sT", "zW"}
 TAS = {"to", "taH", "tas", "taS", "taz", "tar"}
+DERIV_VOWEL = {"in", "ika", "ikA", "Iya", "Ina", "eya", "ya"}
+FUSED_NEG = ("nA", "cA", "vA", "evA", "sA", "ivA", "aTA")    # a particle fused with a privative a-: nā-jñāna
+NOT_MEMBER = {"vE", "ca", "hi", "tu", "sma", "ha", "iti", "eva", "iva", "api", "vA"}   # particles: never a member
 IN_ENDINGS = {skey(x) for x in ("I", "inam", "inA", "ine", "inaH", "inoH", "inAm", "ini", "inO", "inA", "inaH", "iByAm",
                                  "iBiH", "iByaH", "izu", "inAm", "inI", "inIm", "inyA", "inyAH", "inyO", "inyaH", "inyAm",
                                  "inIzu", "inIByaH", "inIBiH", "inInAm")}
-TADDHITA = ("tas", "vat", "vant", "van", "vAn", "mat", "mant", "man", "mAn", "tva", "tA", "maya", "mayI", "tara", "tama",
-            "tarA", "tamA")
+TADDHITA = ("tas", "vat", "vant", "van", "vAn", "mat", "mant", "man", "mAn", "tva", "tA", "tay", "maya", "mayI", "tara",
+            "tama", "tarA", "tamA")
 VOW = "aAiIuUfFeEoO"
 FUSE = {"a": ["A", "e", "o", "E", "O", "ar"], "A": ["A", "e", "o", "E", "O", "ar"],
         "i": ["I"], "I": ["I"], "u": ["U"], "U": ["U"]}
@@ -773,6 +806,8 @@ class Index:
         if L.endswith("A") and len(L) >= 4 and L[:-1] + "a" in self.vocab:
             return True
         if L.endswith(("ya", "va")) and len(L) >= 4:
+            if self.upasarga_chain(L[:-2] + ("i" if L[-2] == "y" else "u")):
+                return False                # abhy-a-yuñjata: an upasarga and the augment of a verb
             if any(self.known_stem(L[-k:]) for k in range(3, len(L))):     # krūra-sva-bhāva, not krūrasu-abhāva
                 return False
             return self.known_stem(L[:-2] + ("i" if L[-2] == "y" else "u"))
@@ -840,8 +875,14 @@ class Index:
                 # ... or ends another word of the epic (an attested compound-final member: -saṃnibham)
                 r = w[::-1]
                 j = bisect.bisect_left(self._rsorted, r)
-                ok = any(self._rsorted[k].startswith(r) and self._rsorted[k] != r
-                         for k in range(j, min(j + 3, len(self._rsorted))))
+                for k in range(j, min(j + 3, len(self._rsorted))):
+                    v = self._rsorted[k]
+                    if v.startswith(r) and v != r:
+                        pre = v[len(r):][::-1]      # the word's letters before w (vaivasv|atakṣayam: none)
+                        if any(self._stem_head(x) or any(self._stem_head(x[-n:]) for n in range(3, min(len(x), 8) + 1))
+                               for x in (pre, pre + "a")):  # bāṣpa|ākulekṣaṇam: the member's a merged
+                            ok = True
+                            break
             if not ok and len(w) >= 6:
                 # ... or is itself two members: a known stem and a known word (bala-pūtaḥ)
                 ok = any(self.known_stem(w[:k]) and self.known(w[k:]) for k in range(3, len(w) - 2))
@@ -853,7 +894,9 @@ class Index:
         if len(x) < 3:
             return False
         if x not in self._stem_cache:
-            self._stem_cache[x] = any(("basic", x) in Kosha.readings(x + e) for e in ("s", "m", ""))
+            w = written(x)
+            self._stem_cache[x] = any(k == "basic" and written(s) == w for e in ("s", "m", "")
+                                      for k, s in Kosha.readings(x + e))
         return self._stem_cache[x]
 
     def _after(self, rest, heads, forms, fkeys, ffkeys=frozenset()):
@@ -910,8 +953,9 @@ class Index:
             Ld, merged = L, False
             if (L and base[0] in VOW and L[-1] not in VOW and L not in PRONOMINAL and L not in PRIVATIVE
                     and L not in QUALIFIERS and not self.upasarga_chain(L) and not self.known_stem(L)):
-                if L[-1] in "yv" and len(L) > 1 and L[-2] not in VOW:
-                    Ld, merged = L[:-1] + ("i" if L[-1] == "y" else "u"), True
+                g = self._glide_left(L) if (L[-1] in "yv" and len(L) > 1 and L[-2] not in VOW) else None
+                if g:
+                    Ld, merged = g, True
                 elif base[0] == "A":        # a/ā + ā = ā: the left member's final vowel is in the word's ā
                     if self.known_stem(L + "A") and (L + "A") in self.vocab:
                         Ld = L + "A"
@@ -933,6 +977,167 @@ class Index:
                         out.append((L, Ld, base[0] + T[p:], True))
         return out
 
+    # ---- the lexeme check: what the kosha reads a token as
+    def _set_word(self, stem: str, heads: list[str]) -> None:
+        """Per-word state of the classifier (one word at a time; the index is not shared across threads)."""
+        self._stem = stem
+        w = written(stem)
+        self._own = {w, anusvara(w)} | ({written(stem[:-1] + "A")} if stem.endswith("a") else set())
+        hs = {written(h) for h in heads} | {w}
+        self._heads_w = sorted(hs | {anusvara(h) for h in hs}, key=len, reverse=True)
+        # a privative: a- + a consonant-initial stem (a-karman, a-saṃśaya), not also an- + a vowel-initial stem
+        # (an-ala). A merged ā before it belongs to the preceding member (mahā-karman, not maha-akarman).
+        # Only when the base word is far commoner than the privative (karman ≫ akarman); a lexicalised word
+        # (amarṣa, anīka, ajina) keeps its compounds (harṣa-amarṣa, pāṇḍava-anīka, caila-ajina).
+        self._priv = (len(stem) > 4 and stem[0] == "a" and stem[1] not in VOW and self.known_stem(stem[1:])
+                      and not (stem[1] == "n" and stem[2] in VOW and self.known_stem(stem[2:]))
+                      and self._whole_freq(stem[1:]) >= 3 * max(1, self._whole_freq(stem)))
+        self._own_roots = {s for f in (stem + "s", stem + "m", stem) for k, s in Kosha.readings(f) if k == "krt"}
+
+    def _whole_freq(self, stem: str) -> int:
+        """Tokens of the epic that are whole forms of the stem (both spellings of a nasal)."""
+        forms = paradigm(stem, genders_of(stem)[0])
+        return sum(len(self.vocab.get(f, ())) for f in forms)
+
+    def _lexeme(self, x: str) -> str | None:
+        """How the kosha reads the token (or token part) x: 'own' when some reading is the word itself or a
+        compound or derivative containing it (sva-bhāva, buddhi-mat, yoga-kṣema, a-karman); 'prefixed' when
+        the best reading is an upasarga + the word (ā-saṅga, upa-ā-saṅga); 'other' when every reading is another
+        lexeme or a verb form (marutta for marut, saṃ-gata for saṅga, parvan for vasu, viśva-karman for
+        a-karman); None when the kosha does not read x."""
+        k = re.sub("H$", "s", skey(x))
+        rs = Kosha.readings(k) | Kosha.readings(written(k))
+        if any(kind == "krt" and s in self._own_roots for kind, s in rs):
+            return "own"
+        basics = [s for kind, s in rs if kind == "basic"]
+        if not basics:                      # no reading, or only verbal ones (śaśivat as a form of √śo): undecided
+            return None
+        verdict = "other"
+        for s in basics:
+            v = self._contains(written(s))
+            if v == "own":
+                return "own"
+            if v == "prefixed":
+                verdict = "prefixed"
+        return verdict
+
+    def _contains(self, S: str) -> str:
+        """'own', 'prefixed' or 'other': whether the kosha stem S is the word, or has it as a member with a
+        possible member (or nothing) on each side."""
+        if S in self._own:
+            return "own"
+        found = "other"
+        for h in self._heads_w:
+            spots = [(S[:m.start()], S[m.end():]) for m in re.finditer(re.escape(h), S)]
+            if h[0] == "A":                           # sukha + āśraya = sukhāśraya
+                spots += [(S[:m.start()] + v, S[m.end():]) for m in re.finditer(re.escape(h), S) if m.start() for v in "aA"]
+            if h[-1] in FUSE:                         # jñāna + ātman = jñānātman
+                for j in FUSE[h[-1]]:
+                    for m in re.finditer(re.escape(h[:-1] + j), S):
+                        spots += [(S[:m.start()], v + S[m.end():]) for v in RESTORE[j] if m.end() < len(S)]
+            if h[-1] in "iIuU":                       # buddhi + avajñāna = buddhyavajñāna
+                g = h[:-1] + ("y" if h[-1] in "iI" else "v")
+                spots += [(S[:m.start()], S[m.end():]) for m in re.finditer(re.escape(g), S)
+                          if m.end() < len(S) and S[m.end()] in VOW]
+            if h[-1] == "a" and len(h) > 3:          # saṅg-in, dharm-ika: the stem's a before a vowel suffix
+                spots += [(S[:m.start()], S[m.end():]) for m in re.finditer(re.escape(h[:-1]), S)
+                          if S[m.end():] in DERIV_VOWEL]
+            if h[0] in MERGE and not self._priv:      # kāma-anala = kāmānala
+                for mark, lefts in MERGE[h[0]].items():
+                    if mark[0] not in VOW:
+                        continue
+                    for m in re.finditer(re.escape(mark + h[1:]), S):
+                        if m.start() >= 1:
+                            spots += [(S[:m.start()] + v, S[m.end():]) for v in lefts]
+            for left, right in spots:
+                if not self._right_ok(right):
+                    continue
+                lk = self._left_kind(left)
+                if lk == "own":
+                    return "own"
+                if lk == "prefixed":
+                    found = "prefixed"
+        return found
+
+    def _right_ok(self, r: str) -> bool:
+        """r can follow the word inside a kosha stem: nothing, -am (an avyayībhāva), a derivative suffix, or a
+        member (a stem, its head, a feminine -ā stem shortened, or a word of the epic)."""
+        return (not r or r in ("m", "M") or r in SHORT_FINALS or r in DERIV_VOWEL or self._taddhita(r)
+                or (r.endswith("in") and len(r) > 3 and self._stem_head(r[:-2] + "a"))       # laghv-āśin
+                or (len(r) >= 3 and (self._stem_head(r) or self.known_stem(r[:-1] + "A")
+                                     or r in self.vocab or anusvara(r) in self.vocab
+                                     or (r[-1] in VOW and bool(Kosha.get(r + "s") or Kosha.get(r + "m")))
+                                     or any(self._stem_head(r[:k]) and (r[k:] in self.vocab or self._stem_head(r[k:])
+                                                                        or bool(Kosha.get(r[k:] + "s")))
+                                            for k in range(3, len(r) - 2)))))
+
+    def _left_kind(self, left: str) -> str | None:
+        if not left or left in PRIVATIVE or left in QUALIFIERS or left in PRONOMINAL:
+            return "own"
+        if self.upasarga_chain(left) or (left[-1] == "A" and (self.upasarga_chain(left[:-1] + "a")
+                                                              or left[:-1] in PRIVATIVE)):
+            return "prefixed"                       # pra-saṅga, upa-ā-saṅga, an-ā-saṅga
+        if (left in self.vocab or anusvara(left) in self.vocab or self._stem_head(left)
+                or any(self._stem_head(left[-k:]) for k in range(3, min(len(left), 8) + 1))
+                or (left[-1] in "IU" and self._stem_head(left[:-1] + "a"))      # dvaidhī-bhāva (cvi)
+                or (len(left) >= 4 and self.known(anusvara(left)))):
+            return "own"
+        return None
+
+    def _left_member_ok(self, L: str) -> bool:
+        """L can be the members before the word in a compound: a word of the epic (not a particle), a kosha stem
+        or head, or ending in one (bhūta-pṛthag, svakarma-yugapad); a cvi form (dvaidhī-)."""
+        if L in NOT_MEMBER:
+            return False
+        for y in {L, anusvara(L), L[:-1] + _FINAL_STOP.get(L[-1], L[-1])}:
+            if y in self.vocab or self._stem_head(y):
+                return True
+            if y[-1] in VOW and (Kosha.get(y + "s") or Kosha.get(y + "m")):
+                return True                 # a participle or other kosha word: labdha-vijñāna
+            for k in range(3, min(len(y), 10) + 1):
+                t = y[-k:]
+                # a member after a word fused by vowel sandhi: kliśyantīh|ālpa- is iha alpa-
+                ts = [t] + [v + t[1:] for v in RESTORE.get(t[0], ()) if k < len(y)]
+                if any((k <= 8 and self._stem_head(x)) or (x in self.vocab and (k >= 4 or x[-1] in "kgcjwqtdpb"))
+                       for x in ts):
+                    return True
+            if y[-1] in "IU" and self._stem_head(y[:-1] + "a"):
+                return True
+        return False
+
+    def _a_prefixed(self, Lw: str) -> bool:
+        """Lw ends in the ā of an ā-prefixed lexeme of the word, merged with an a-stem member before it
+        (karmaphala + āsaṅga = karmaphalāsaṅga; upa + āsaṅga = upāsaṅga). Not when Lw itself is a word
+        ending in ā (tṛṣṇā-saṅga stays saṅga: the text cannot decide)."""
+        if len(Lw) < 3 or Lw[-1] != "A" or Lw in self.vocab or not self.known_stem(written("A" + self._stem)):
+            return False
+        if self._stem_head(Lw) or any(self._stem_head(Lw[-k:]) and not self._stem_head(Lw[-k:-1] + "a")
+                                      for k in range(3, min(len(Lw), 8) + 1)):
+            return False                    # mahā-yoga, kṛttikā-yoga: the ā is the member's own (not karmaphal|ā)
+        if written("A" + self._stem) not in self.vocab and anusvara("A" + self._stem) not in self.vocab:
+            return False                    # the ā-lexeme must be a word of the epic (āsaṅga is; ājñāna is not)
+        x = Lw[:-1] + "a"
+        if x in FUSE_PARTICLES or self._inflected(x):
+            return False                    # vedasyā-jñāna, athā-jñāna: a separate word fused, not a member
+        return (self.upasarga_chain(x) or x in self.vocab or self._stem_head(x)
+                or any(self._stem_head(x[-k:]) for k in range(3, min(len(x), 8) + 1)))
+
+    def _glide_left(self, L: str) -> str | None:
+        """L ends in y/v, which may be a final i/ī/u/ū before the word's vowel (ity-, apy-, nadyā-): the restored
+        word when it is one (a particle, a word of the epic, a kosha stem); None when it is not: sv-, sarv-,
+        viśv-, puṇy- before a-karma are sva-, sarva-, viśva-, puṇya- karma, the a being theirs."""
+        for v in (("i", "I") if L[-1] == "y" else ("u", "U")):
+            w = L[:-1] + v
+            if w in FUSE_PARTICLES or w in self.vocab:
+                return w
+        return None
+
+    def _stem_head(self, x: str) -> bool:
+        """x is a kosha stem or a compound head of one (janma- of janman, śaśi- of śaśin), in either spelling
+        of a nasal before a stop (sāṃkhya, sāṅkhya)."""
+        return any(self.known_stem(y) or (y[-1:] in ("a", "i") and self.known_stem(y + "n"))
+                   for y in {x, anusvara(x), written(x)})
+
     def _inside_longer(self, Lw: str) -> bool:
         """The letters before the word, which are no word themselves, make with it a longer stem of the
         kosha: tṛṣṇā-s|aṅga is saṅga, karmaphala-ās|aṅga is āsaṅga, pat|aṅga is pataṅga."""
@@ -949,19 +1154,24 @@ class Index:
 
     def _inflected(self, w: str) -> bool:
         """w is an inflected word (the kosha reads it, never as a bare stem identical to it)."""
-        if w in FUSE_PARTICLES or w.endswith(("ena", "eRa", "sya", "Aya", "Aye")):
+        if w in FUSE_PARTICLES:
+            return True
+        rs = Kosha.readings(w)
+        if any(k == "basic" and written(x) == written(w) for k, x in rs):
+            return False                    # a bare stem (bhīmasena, not an instrumental in -ena)
+        if w.endswith(("ena", "eRa", "sya", "Aya", "Aye")):
             return True
         if w.endswith("a"):                 # a bare -a stem (or its vocative): a compound member
             return False
-        rs = Kosha.readings(w)
-        return bool(rs) and not any(k == "basic" and x == w for k, x in rs)
+        return bool(rs)
 
     def _straddles(self, T: str, p: int, base: str) -> bool:
         """A junction of two other words falls inside the word's letters (darśana-lālasa, alarka-nala)."""
         for q in range(p + 1, p + len(base)):
             left, right = T[:q], T[q:]
-            if len(right) >= 3 and (right in self.vocab or self.kosha_has(right)) and len(left) >= 3 and (
-                    self.known_stem(left) or any(self.known_stem(left[-k:]) for k in range(3, min(len(left), 8) + 1))):
+            if len(right) >= 3 and (right in self.vocab or self.kosha_has(right) or (len(right) >= 6 and self.known(right))) \
+                    and len(left) >= 3 and (self._stem_head(left)
+                                            or any(self._stem_head(left[-k:]) for k in range(3, min(len(left), 8) + 1))):
                 return True
         return False
 
@@ -973,9 +1183,18 @@ class Index:
         for Lw, L, rest, merged in self._candidates(T, base):
             if len(Lw) == 1 and not merged and Lw not in PRIVATIVE and not self.upasarga_chain(Lw):
                 continue                    # one letter is no compound member (s-aṅga is saṅga)
+            if merged and not (L in FUSE_PARTICLES or self._inflected(L)) and (len(Lw) == 1 or len(base) < 4):
+                continue                    # p|ārtha-, X-ādya: a merged vowel before a short word is read only
+                                            # after a separate word (iva-ambhasi, ca-agnaye), not in a compound
             if Lw and not merged and self._inside_longer(Lw):
                 continue
+            if merged and self._priv and not (L in FUSE_PARTICLES or L.endswith(("sya", "Aya", "AnAm", "ARAm"))):
+                continue                    # mahā-karma, pūrva-karma, senā-karma: not maha-, pūru-, sena-akarma
+            if (self._priv and Lw and not merged and Lw not in PRIVATIVE and Lw not in QUALIFIERS
+                    and Lw not in self.vocab and not self._stem_head(Lw)):
+                continue                    # ugr|a-karmā is ugra-karmā: the a belongs to the left member
             if (Lw and base[0] in "aiu" and Lw[-1] not in VOW and not merged and Lw not in PRONOMINAL
+                    and Lw not in PRIVATIVE and not (Lw[-2:] == "An" and Lw[:-1] in FUSED_NEG)
                     and self._straddles(T, len(Lw), base)):
                 continue
             r = self._after(rest, heads, forms, fkeys, ffkeys)
@@ -989,10 +1208,13 @@ class Index:
             if L:
                 if merged and self._inflected(L) and not self.upasarga_chain(L):
                     cls = "fused" if kind in ("end", "fused") else ("derivative" if kind == "deriv" else "cmp_initial")
-                elif L in PRIVATIVE or Lw in PRIVATIVE or L in ("nA", "cA", "vA", "evA", "sA"):
+                elif (L in PRIVATIVE or Lw in PRIVATIVE or L in FUSED_NEG or (Lw[-1:] == "a" and Lw[:-1] in PRONOMINAL)
+                      or (L[-2:] == "An" and L[:-1] in FUSED_NEG)):      # ca-a-, tad-a-bhāve, na-an-avāptam
                     cls = "negated"
                 elif L in QUALIFIERS or Lw in QUALIFIERS:
                     cls = "cmp_final" if kind == "end" else "cmp_medial"
+                elif not merged and self._a_prefixed(Lw):
+                    cls = "prefixed"
                 elif base[0] not in VOW and self._fused_negation(L):
                     cls = "negated"
                 elif (self.upasarga_chain(L) or self.upasarga_chain(Lw) or self.ends_in_prefixed(Lw, forms)
@@ -1006,12 +1228,21 @@ class Index:
                 cls = {"end": "whole", "fused": "fused", "stem": "cmp_initial", "deriv": "derivative"}[kind]
             if kind == "deriv" and L and cls != "prefixed":
                 cls = "derivative"
-            cand = (cls, L, R, valid, Lw, rest)
+            cand = (cls, L, R, valid, Lw, rest, kind)
             if best is None or RANK.index(cls) < RANK.index(best[0]):
                 best = cand
         if best is None:
             return None
-        cls, L, R, valid, Lw, rest = best
+        cls, L, R, valid, Lw, rest, kind = best
+        if cls in COUNTED and (L or cls != "whole"):
+            # the kosha reads the token, or the part from the word's first letter, as another lexeme: maruttasya
+            # (marutta), saṃgataḥ (saṃgata), loka-bhāvanān (bhāvana). The part is not asked when it ends in a
+            # form or a taddhita of the word (saumya-bhāvatayā), which the kosha may read otherwise (bhāvat).
+            v = self._lexeme(T)
+            if v is None and L and kind not in ("end", "deriv"):
+                v = self._lexeme(rest)
+            if v in ("other", "prefixed"):
+                return (v, L, R, valid)
         if cls in ("cmp_initial", "fused") and not L and self.other_word(T, base):
             return ("other", "", "", True)
         if cls in ("cmp_initial", "cmp_medial", "fused", "negated", "prefixed") and L:
@@ -1022,6 +1253,8 @@ class Index:
         if cls in ("cmp_medial", "cmp_final") and L and L not in QUALIFIERS and L == Lw:
             if self._shifted(T, L, base):
                 return ("other", L, "", True)
+            if L not in PRONOMINAL and not self._left_member_ok(L):
+                return ("unvalidated", L, R, False)     # vai-vasvata-, marudhan-vasu: no member before the word
         if cls in ("cmp_initial", "cmp_medial") and not valid:
             return ("unvalidated", L, R, valid)
         return (cls, L, R, valid)
@@ -1029,7 +1262,7 @@ class Index:
     def hits(self, stem: str, forms: set[str]):
         """Every token containing the word: [(line id, surface, class, left, right)]."""
         heads = compound_heads(stem)
-        self._stem = stem
+        self._set_word(stem, heads)
         fkeys = set()
         for f in forms:
             fkeys.add(skey(f))
@@ -1046,11 +1279,18 @@ class Index:
         canon = _CANON.get(id(forms), forms)
         core = _HEADS_CORE.get(tuple(heads), heads)
         base = os.path.commonprefix(sorted({written(h) for h in core}) + sorted(written(f) for f in canon))
+        nas = [written(f) for f in canon if anusvara(written(f)) != written(f)]
+        homorganic = bool(nas) and (sum(len(self.vocab.get(f, ())) for f in nas)
+                                    > sum(len(self.vocab.get(anusvara(f), ())) for f in nas))
+        if homorganic:                      # the epic writes saṅga with ṅ and sam- with ṃ: saṃgata is not saṅga
+            forms = set(canon) | {written(f) for f in canon}
+            heads = sorted({x for h in core for x in (h, written(h))}, key=len, reverse=True)
+            self._set_word(stem, heads)
         if len(base) < 2:
             raise ValueError(f"stem {stem!r}: its search base {base!r} is shorter than 2 letters")
         out, types = [], {}
-        bm = anusvara(base)
-        alt = base[1:] if base[0] in MERGE and len(base) >= 4 else None
+        bm = base if homorganic else anusvara(base)
+        alt = base[1:] if base[0] in MERGE and len(base) >= 3 else None
         altm = bm[1:] if alt else None
         for T in self.vocab:
             if base not in T and bm not in T and not (alt and (alt in T or altm in T)):
@@ -1160,7 +1400,9 @@ def usage_sheet(lemma: str, members: list[str] | None = None) -> dict:
     by_section = Counter(sec_of_unit[u]["label"] for u in ev_units)
     by_upa = Counter(f"{sec_of_unit[u]['parvan_name']} › {sec_of_unit[u]['upaparvan']}" for u in ev_units)
     counts = {
-        "epic": {**totals(epic), "collapsed": totals(collapsed),
+        "epic": {**totals(epic),
+                 "collapsed": {**totals(collapsed), "by_position": dict(Counter(h["cls"] for h in collapsed)),
+                               "by_form": Counter(to_iast(h["token"]) for h in collapsed).most_common(40)},
                  "by_position": {c: by_pos[c] for c in COUNTED if by_pos[c]},
                  "by_position_verses": {c: len({h["unit"] for h in epic if h["cls"] == c}) for c in COUNTED if by_pos[c]},
                  "by_form": by_form.most_common(40),
@@ -1401,6 +1643,292 @@ def _flags(ix, stem, base_forms, epic, ev_units, sections, H) -> dict:
     return {"rare": rare, "doctrinal_only": doctrinal, "homonym_suspected": hom}
 
 
+# ---------------------------------------------------------------- what kind of word a lemma is
+FUNCTION_WORDS = {"asmad", "yuṣmad", "mad", "mat", "tvad", "tvat", "tad", "tat", "etad", "idam", "adas", "yad", "yat",
+                  "kim", "bhavat", "sva", "iha", "api", "ca", "na", "eva", "iti", "tathā", "yathā", "tu", "hi", "vā",
+                  "atha", "punar", "sma", "ha", "vai", "iva", "tatra", "yatra", "atra", "tadā", "yadā", "sadā",
+                  "kva", "kutra", "evam", "itthām", "nu", "khalu", "u", "cit", "cana", "mā", "no", "ced", "yadi"}
+VERBAL_KRT = {"Satf~": "present participle (śatṛ)", "SAnac": "present participle (śānac)",
+              "cAnaS": "present participle (cānaś)", "kAnac": "perfect participle (kānac)",
+              "kvasu~": "perfect participle (kvasu)", "ktvA": "gerund (ktvā)", "lyap": "gerund (lyap)",
+              "tumu~n": "infinitive (tumun)", "ktavatu~": "past active participle (ktavatu)",
+              "kta": "past participle (kta)"}
+
+
+def _kosha_entries(slp: str) -> list[tuple[str, str, str]]:
+    """[(kind, stem or root, krt)] of every kosha reading of an SLP1 word: kind basic / krt / tin."""
+    out = []
+    for e in Kosha.get(slp):
+        pe = getattr(e, "pratipadika_entry", None)
+        if pe is None:
+            out.append(("tin", e.lemma or "", ""))
+        elif type(pe).__name__.endswith("Basic"):
+            out.append(("basic", pe.pratipadika.text, ""))
+        else:
+            out.append(("krt", e.lemma or "", str(getattr(pe, "krt", ""))))
+    return out
+
+
+@functools.lru_cache(maxsize=None)
+def lemma_kind(lemma: str) -> tuple[str, str]:
+    """(kind, reason) of a lemma: 'verb' (a root), 'function' (pronoun or particle), 'participle' (a verbal
+    form the kosha has as a kṛdanta of a verbal affix and never as a plain stem, or an -at stem whose present
+    stem is a finite verb: yatat, yatate), or 'noun' (everything else, including lexicalised participles the
+    kosha lists as stems: yukta, mukta, avyakta). Verbs, participles and function words get no usage sheet:
+    their forms cannot be told from finite verbs and other words by spelling (yuñjate is a verb and the dative
+    of yuñjat), and their meaning comes from the root records and the grammar."""
+    raw = nfc((lemma or "").strip()).lower()
+    if raw.startswith("√") or "-" in raw:
+        return "verb", f"{raw}: a verb root; its meaning comes from the root record (stage 2), not from usage"
+    lemma = check_iast(raw)
+    if lemma in FUNCTION_WORDS:
+        return "function", f"{lemma}: a pronoun or particle; a usage sheet says nothing about its meaning"
+    stem = to_slp(lemma)
+    probes = {stem, stem + "s", stem + "m", re.sub("H$", "s", skey(stem))}
+    if stem.endswith("at"):
+        probes.add(stem[:-2] + "an")
+    if stem.endswith("a"):
+        probes.add(stem[:-1] + "A")
+    es = [x for p in probes for x in _kosha_entries(p)]
+    if any(k == "basic" and written(s) == written(stem) for k, s, _ in es):
+        return "noun", "the kosha lists it as a stem"
+    krts = sorted({(VERBAL_KRT[c], r) for k, r, c in es if k == "krt" and c in VERBAL_KRT})
+    if krts:
+        indecl = all(n.startswith(("gerund", "infinitive")) for n, _ in krts)
+        return "participle", (f"{lemma}: " + "; ".join(f"{n} of √{to_iast(r)}" for n, r in krts)
+                              + (". An indeclinable verbal form" if indecl else
+                                 ". Its forms coincide with finite verbs and other words (yuñjate is a verb and the "
+                                 "dative of yuñjat)") + "; its meaning comes from the root record (stage 2)")
+    if stem.endswith("at") and len(stem) > 3 and not stem.endswith(("vat", "mat")):
+        fin = [f for f in (stem[:-2] + x for x in ("ati", "ate", "anti", "ante", "atAm", "atu"))
+               if any(k == "tin" for k, _, _ in _kosha_entries(f))]
+        if fin:
+            return "participle", (f"{lemma}: an -at stem whose present stem is a finite verb ({', '.join(to_iast(f) for f in fin)}); "
+                                  "a present participle, its meaning from the root record (stage 2)")
+    return "noun", "nominal (no verbal reading in the kosha)"
+
+
+# ---------------------------------------------------------------- the session sheet
+SESSION_MAX_CHARS = 6000
+CONTEXT_CHARS = 160
+_MANIFEST: dict | None = None
+
+
+def _manifest() -> dict:
+    global _MANIFEST
+    if _MANIFEST is None:
+        p = OUT / "manifest.json"
+        _MANIFEST = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    return _MANIFEST
+
+
+def _full_sheet(lemma: str) -> dict | None:
+    """The built sheet (OUT/sheets), else a live query when Vidyut is available, else None."""
+    m = _manifest().get("sheets", {}).get(lemma)
+    if m:
+        return json.loads((OUT / m["file"]).read_text(encoding="utf-8"))
+    try:
+        return usage_sheet(lemma)
+    except (RuntimeError, FileNotFoundError, ValueError):     # no Vidyut, no index, or a stem too short to search
+        return None
+
+
+def _kind(lemma: str) -> tuple[str, str]:
+    """lemma_kind from the build manifest when recorded there (no Vidyut needed), else computed."""
+    man = _manifest()
+    if lemma in man.get("sheets", {}):
+        return man["sheets"][lemma].get("kind", "noun"), "built"
+    if lemma in man.get("skipped", {}):
+        s = man["skipped"][lemma]
+        return s["kind"], s["reason"]
+    raw = nfc((lemma or "").strip()).lower()
+    if raw.startswith("√") or "-" in raw or raw in FUNCTION_WORDS:
+        return lemma_kind(raw)
+    try:
+        return lemma_kind(raw)
+    except RuntimeError:
+        return "noun", "unclassified (Vidyut unavailable)"
+
+
+def _clip(text: str, token: str | None, n: int) -> str:
+    """At most n characters of text, centred on the token when it has to be cut."""
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) <= n:
+        return text
+    at = text.find(token) if token else -1
+    lo = max(0, min(at - (n - len(token or "")) // 2, len(text) - n + 1)) if at >= 0 else 0
+    out = text[lo:lo + n - 2]
+    return ("…" if lo > 0 else "") + out + "…"
+
+
+def _ctx(c: dict, n: int) -> dict:
+    lines = [w["text"] for w in c.get("window", []) if w.get("hit")] or [w["text"] for w in c.get("window", [])][:2]
+    out = {"locus": c["locus"], "where": c["section"].split(" › ")[0] + (" › " + c["section"].split(" › ")[1]
+                                                                        if " › " in c["section"] else ""),
+           "token": c.get("token"), "position": c.get("position"), "text": _clip(" / ".join(lines), c.get("token"), n)}
+    if c.get("speaker"):
+        out["speaker"] = re.sub(r"\s*uvāca$", "", c["speaker"]["text"])
+    return out
+
+
+def compact_sheet(s: dict, max_chars: int = SESSION_MAX_CHARS) -> dict:
+    """The session form of a full usage sheet: counts (refrains collapsed), partners, collocates, five contexts
+    of at most 160 characters, the closest parallel, the Gītā places and the flags, cut to max_chars."""
+    e = s["counts"]["epic"]
+    col = e.get("collapsed", {})
+    flags = {k: v["reason"] for k, v in s["flags"].items() if v["value"]}
+    gp = [f"{p['bhg']} {'/'.join(h['token'] for h in p['hits'])} ({'/'.join(sorted({h['position'] for h in p['hits']}))})"
+          for p in s["gita"]["places"]]
+    cp = s.get("closest_parallel")
+    limits = {"forms": 10, "partners": 8, "colloc": 10, "gita": 40, "ctx": CONTEXT_CHARS, "n_ctx": 5, "parvan": 18}
+
+    def build():
+        out = {
+            "lemma": s["lemma"], "kind": "noun",
+            "counts": {
+                "epic": {"verses": e["verses"], "tokens": e["tokens"],
+                         "refrains_collapsed": {"verses": col.get("verses", e["verses"]), "tokens": col.get("tokens", e["tokens"])},
+                         "by_position": col.get("by_position") or e["by_position"],
+                         "by_form": (col.get("by_form") or e["by_form"])[:limits["forms"]],
+                         "by_parvan": {p["name"]: p["verses"] for p in e["by_parvan"][:limits["parvan"]]}},
+                "additions_verses": s["counts"]["additions"]["verses"],
+                "gita_verses": len(s["gita"]["verses"]),
+                "excluded": {k: v["tokens"] for k, v in s["excluded"].items()},
+            },
+            "partners": {k: v[:limits["partners"]] for k, v in s["partners"].items() if v[:limits["partners"]]},
+            "collocates": [[c["word"], c["verses"]] for c in s["collocates"][:limits["colloc"]]],
+            "contexts": [_ctx(c, limits["ctx"]) for c in s["contexts"][:limits["n_ctx"]]],
+            "closest_parallel": ({"gita": cp.get("gita"), "method": cp.get("method"), **_ctx(cp, limits["ctx"])}
+                                 if cp else None),
+            "gita": gp[:limits["gita"]] + ([f"+{len(gp) - limits['gita']} more"] if len(gp) > limits["gita"] else []),
+            "gita_prefixed": [f"{r['bhg']} {r['token']}" for r in s["gita"]["prefixed_lexemes"]][:10],
+            "flags": flags,
+        }
+        if not out["gita_prefixed"]:
+            del out["gita_prefixed"]
+        return out
+
+    steps = [("forms", 6), ("colloc", 6), ("partners", 5), ("gita", 20), ("parvan", 8), ("ctx", 120), ("forms", 4),
+             ("colloc", 3), ("partners", 3), ("gita", 10), ("ctx", 90), ("n_ctx", 3), ("parvan", 4), ("colloc", 0),
+             ("partners", 0), ("gita", 4), ("ctx", 70), ("n_ctx", 2), ("forms", 2), ("parvan", 0)]
+    out = build()
+    for k, v in steps:
+        if _size(out) <= max_chars:
+            break
+        limits[k] = v
+        out = build()
+    if _size(out) > max_chars:
+        out = {"lemma": s["lemma"], "kind": "noun", "counts": {"epic": {"verses": e["verses"], "tokens": e["tokens"]},
+                                                              "gita_verses": len(s["gita"]["verses"])},
+               "gita": [g.split(" ")[0] for g in gp][:20], "flags": list(flags), "truncated": True}
+    return out
+
+
+def _size(d) -> int:
+    return len(json.dumps(d, ensure_ascii=False))
+
+
+def _same_as(lemma: str, s: dict) -> str | None:
+    """The lemma whose sheet this one duplicates: an -am adverb of an -a stem (asaṃśayam → asaṃśaya), or an
+    -a stem whose counted forms are mostly those of the -as stem beside it (bhūya → bhūyas, the grammar's
+    fork between bhūyaḥ as -a and as -as stem; the -as stem is the word)."""
+    sheets = _manifest().get("sheets", {})
+    if lemma.endswith(("m", "ṃ")) and lemma[:-1] in sheets:
+        return lemma[:-1]
+    if lemma.endswith("a") and lemma + "s" in sheets:
+        other = _full_sheet(lemma + "s")
+        mine, theirs = dict(s["counts"]["epic"]["by_form"]), dict(other["counts"]["epic"]["by_form"])
+        shared = sum(min(n, theirs.get(f, 0)) for f, n in mine.items())
+        x = lemma[:-1]                       # the forms only one of the two stems has (yogena; bhūyasā)
+        n_a = sum(mine.get(x + e, 0) for e in ("ena", "eṇa", "āya", "ān", "ānām", "ānāṃ", "eṣu", "aiḥ", "asya"))
+        n_as = sum(theirs.get(x + e, 0) for e in ("asā", "asi", "ase", "asaḥ", "āṃsi", "obhiḥ", "asām", "asī"))
+        if shared >= 0.5 * (min(sum(mine.values()), sum(theirs.values())) or 1) and n_as > n_a:
+            return lemma + "s"
+    return None
+
+
+def split_members(lemma: str) -> list[str] | None:
+    """Members of a compound lemma when no grammar analysis gives them: the recorded members (lemmas.json),
+    else the longest final part that has a usage sheet, after a part that is a sheet lemma or a pronominal
+    stem (madāśraya → mad + āśraya), with a merged vowel restored (jñānāgni → jñāna + agni)."""
+    rec = _members_table().get(lemma)
+    if rec:
+        return list(rec)
+    sheets = _manifest().get("sheets", {})
+    pron = {"mad", "mat", "tvad", "tvat", "asmad", "yuṣmad", "tad", "tat", "yad", "sva"}
+    restore = {"ā": ("a", "ā"), "e": ("i", "ī"), "o": ("u", "ū"), "ī": ("i", "ī"), "ū": ("u", "ū")}
+    for k in range(2, len(lemma) - 2):
+        left, right = lemma[:k], lemma[k:]
+        opts = [(left, right)]
+        if left[-1] in restore:                       # jñānāgni: jñāna + agni
+            opts += [(left[:-1] + a, b + right) for a in ("a", "ā") for b in restore[left[-1]]] if left[-1] == "ā" \
+                else [(left[:-1] + "a", b + right) for b in restore[left[-1]]]
+        for l, r in opts:
+            if r in sheets and (l in sheets or l in pron) and len(r) > 2:
+                return [l, r]
+    return None
+
+
+def session_sheet(lemma: str, members: list[str] | None = None, max_chars: int = SESSION_MAX_CHARS,
+                  _expand: bool = True) -> dict:
+    """The compact usage sheet the staged session shows at stage 4 (rulebook U5).
+
+    Input. `lemma`: an IAST stem (or a root written with √, which is skipped). `members`: the compound's
+    member stems as the grammar analysed them, or None (then the recorded or split members are used).
+    `max_chars`: the most characters the JSON of the result may have (≥ 1,500).
+    Output. One of
+      {"lemma", "kind": "verb"|"participle"|"function", "skipped": reason}: no sheet (see lemma_kind);
+      {"lemma", "kind": "noun", "same_as": other}: the sheet is the other lemma's (asaṃśayam → asaṃśaya);
+      compact_sheet(...) of the lemma, with "key" (the lemma whose sheet it is);
+      {"lemma", "kind": "compound", "key", "rare": reason, "compound": {counts, gita} | None,
+       "members": [session sheets of the members]} when the compound has ≤ 5 epic verses or no sheet:
+       its members carry the evidence (madāśraya → āśraya);
+      {"lemma", "missing": reason} when no sheet is built and none can be computed here.
+    Invariant: len(json.dumps(result, ensure_ascii=False)) ≤ max_chars."""
+    if max_chars < 1500:
+        raise ValueError("max_chars must be at least 1500")
+    raw = nfc((lemma or "").strip()).lower()
+    kind, why = _kind(raw)
+    if kind != "noun":
+        return {"lemma": raw, "kind": kind, "skipped": why}
+    lemma = check_iast(raw)
+    full = _full_sheet(lemma)
+    if members is not None:
+        if not isinstance(members, (list, tuple)):
+            raise ValueError("members must be a list of IAST stems or None")
+        members = [check_iast(m, "member") for m in members]
+    elif _expand:
+        members = split_members(lemma) if (full is None or full["counts"]["epic"]["verses"] <= RARE_MAX_VERSES) else None
+    mem = [m for m in (members or []) if len(m) > 2 and m != lemma and _kind(m)[0] == "noun"] if _expand else []
+    if (full is None or full["counts"]["epic"]["verses"] <= RARE_MAX_VERSES) and mem:
+        out = {"lemma": lemma, "kind": "compound", "key": lemma,
+               "rare": ("no usage sheet of the compound" if full is None else
+                        f"{full['counts']['epic']['verses']} epic verses (≤ {RARE_MAX_VERSES}): the members' usage follows"),
+               "compound": None if full is None else {
+                   "epic_verses": full["counts"]["epic"]["verses"],
+                   "contexts": [_ctx(c, CONTEXT_CHARS) for c in full["contexts"][:2]],
+                   "gita": [p["bhg"] for p in full["gita"]["places"]][:20]},
+               "members": []}
+        budget = (max_chars - _size(out) - 20) // len(mem)
+        for m in mem:
+            out["members"].append(session_sheet(m, None, budget, _expand=False) if budget >= 1500 else
+                                  {"lemma": m, "skipped": "no room under max_chars"})
+        while _size(out) > max_chars and out["members"]:
+            out["members"][-1] = {"lemma": out["members"][-1]["lemma"], "skipped": "no room under max_chars"}
+            if _size(out) > max_chars:
+                out["members"].pop()
+        return out
+    if full is None:
+        return {"lemma": lemma, "missing": "no usage sheet built and none computable here (Vidyut unavailable)"}
+    same = _same_as(lemma, full)
+    if same:
+        return {"lemma": lemma, "kind": "noun", "same_as": same,
+                "note": f"the usage of {lemma} is the usage of {same}: ask for {same}"}
+    out = compact_sheet(full, max_chars - 40)
+    out["key"] = lemma
+    return out
+
+
 # ---------------------------------------------------------------- parallels
 def gita_parallels(locus: str) -> dict:
     """The Mahābhārata and Upaniṣad parallels of a Gītā verse; see the module docstring."""
@@ -1446,6 +1974,13 @@ def build_lemma_list() -> dict:
     for k in conc:
         origin[nfc(k)].add("concordance")
     members = {}
+    gm = _grammar_lemmas()
+    for k, ms in gm.items():
+        origin[k].add("grammar")
+        if ms:
+            members[k] = ms
+            for m in ms:
+                origin[m].add("member")
     db = PACKETS / "analyses.sqlite"
     if db.exists():
         best = {}
@@ -1458,7 +1993,8 @@ def build_lemma_list() -> dict:
             if st not in best or len(ms) < len(best[st]):
                 best[st] = ms
         for st, ms in best.items():
-            members[st] = list(ms)
+            if st not in members:          # the current grammar layer's analysis wins over the old packets
+                members[st] = list(ms)
             for m in ms:
                 origin[m].add("member")
     for k in sorted(origin):
@@ -1484,6 +2020,33 @@ def build_lemma_list() -> dict:
             "from": dict(Counter(o for v in cands.values() for o in v))}
 
 
+GRAMMAR_VERSES = REPO / "internal/gita_pipeline/sources/grammar/verses"
+
+
+def _grammar_lemmas() -> dict[str, list[str] | None]:
+    """{stem: members or None} of every analysis (checked or fork option) in the grammar layer's verse records
+    (sources/grammar/verses/*.json), when they are built."""
+    out: dict[str, list[str] | None] = {}
+    if not GRAMMAR_VERSES.exists():
+        return out
+    for f in sorted(GRAMMAR_VERSES.glob("*.json")):
+        try:
+            words = json.loads(f.read_text(encoding="utf-8")).get("words", [])
+        except (OSError, ValueError):
+            continue
+        for w in words:
+            ans = [w.get("analysis")] + [o.get("analysis") for o in w.get("forks") or [] if isinstance(o, dict)]
+            for a in ans:
+                if not isinstance(a, dict) or not a.get("stem"):
+                    continue
+                st = nfc(a["stem"])
+                ms = a.get("members") or w.get("members")
+                ms = [nfc(m) for m in ms if isinstance(m, str)] if isinstance(ms, list) and len(ms) > 1 else None
+                if st not in out or (ms and not out[st]):
+                    out[st] = ms
+    return out
+
+
 def lexicon_knows(stem: str) -> bool:
     """The kosha lists `stem` as a plain stem, or reads its nominative/accusative as a participle."""
     for f in (stem + "s", stem + "m", stem, stem[:-1] + "A" if stem.endswith("a") else stem):
@@ -1495,6 +2058,9 @@ def lexicon_knows(stem: str) -> bool:
 
 def _sheet_worker(lemma):
     try:
+        kind, why = lemma_kind(lemma)
+        if kind != "noun":
+            return lemma, {"kind": kind, "reason": why}, None
         s = usage_sheet(lemma)
         return lemma, s, None
     except Exception as e:                  # recorded per lemma, never silent
@@ -1510,12 +2076,15 @@ def build_sheets(workers: int = 8, only: list[str] | None = None) -> dict:
     index()                                 # load once; forked workers share it
     sd = OUT / "sheets"
     sd.mkdir(parents=True, exist_ok=True)
-    manifest, rejected, errors, qsec = {}, {}, {}, []
+    manifest, rejected, errors, skipped, qsec = {}, {}, {}, {}, []
     ctx = mp.get_context("fork")
     with ctx.Pool(workers) as pool:
         for lemma, s, err in pool.imap_unordered(_sheet_worker, lemmas, chunksize=8):
             if err:
                 errors[lemma] = err
+                continue
+            if "reason" in s:               # a verb, participle or function word: no sheet, the reason recorded
+                skipped[lemma] = s
                 continue
             qsec.append(s["timing"]["query_sec"])
             if not s["gita"]["verses"]:
@@ -1523,18 +2092,25 @@ def build_sheets(workers: int = 8, only: list[str] | None = None) -> dict:
                 continue
             f = sd / f"{_slug(lemma)}.json"
             f.write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
-            manifest[lemma] = {"file": f"sheets/{f.name}", "gita_verses": len(s["gita"]["verses"]),
+            manifest[lemma] = {"file": f"sheets/{f.name}", "kind": "noun", "gita_verses": len(s["gita"]["verses"]),
                                "epic_verses": s["counts"]["epic"]["verses"],
                                "flags": [k for k, v in s["flags"].items() if v["value"]]}
     qsec.sort()
-    stats = {"lemmas": len(lemmas), "sheets": len(manifest), "rejected_no_gita_place": len(rejected),
+    if not only:                            # a sheet of an earlier build that is no longer valid is removed
+        keep = {Path(v["file"]).name for v in manifest.values()}
+        for f in sd.glob("*.json"):
+            if f.name not in keep:
+                f.unlink()
+    stats = {"lemmas": len(lemmas), "sheets": len(manifest), "skipped": len(skipped),
+             "skipped_by_kind": dict(Counter(v["kind"] for v in skipped.values())),
+             "rejected_no_gita_place": len(rejected),
              "errors": len(errors), "build_sec": round(time.time() - t0, 1),
              "query_sec_median": qsec[len(qsec) // 2] if qsec else None,
              "query_sec_p95": qsec[int(len(qsec) * 0.95)] if qsec else None, "query_sec_max": qsec[-1] if qsec else None,
              "query_over_0.3s": sum(1 for q in qsec if q > 0.3)}
     if not only:
         (OUT / "manifest.json").write_text(json.dumps({"note": PROVISIONAL, "stats": stats, "sheets": manifest,
-                                                      "rejected": rejected, "errors": errors},
+                                                      "skipped": skipped, "rejected": rejected, "errors": errors},
                                                      ensure_ascii=False, indent=0), encoding="utf-8")
     return stats
 
@@ -1547,6 +2123,10 @@ def main(argv=None) -> int:
     s.add_argument("lemma")
     s.add_argument("--members")
     s.add_argument("--out")
+    ss = sub.add_parser("session-sheet")
+    ss.add_argument("lemma")
+    ss.add_argument("--members")
+    ss.add_argument("--max-chars", type=int, default=SESSION_MAX_CHARS)
     p = sub.add_parser("parallels")
     p.add_argument("locus")
     sub.add_parser("lemmas")
@@ -1563,6 +2143,9 @@ def main(argv=None) -> int:
             Path(a.out).write_text(txt, encoding="utf-8")
         else:
             print(txt)
+    elif a.cmd == "session-sheet":
+        print(json.dumps(session_sheet(a.lemma, a.members.split(",") if a.members else None, a.max_chars),
+                         ensure_ascii=False, indent=1))
     elif a.cmd == "parallels":
         print(json.dumps(gita_parallels(a.locus), ensure_ascii=False, indent=1))
     elif a.cmd == "lemmas":

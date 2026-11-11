@@ -6,7 +6,8 @@ Run (Vidyut environment; unittest, so no pytest is needed there):
 Expected values come from the usage study and the corpora survey (scratchpad study/usage/REPORT.md,
 survey/corpora/REPORT.md), from the study's own regular expressions re-run here on the source text, from the
 140 hits the survey checked by hand (survey/corpora/audit_sample.txt, embedded below) and from the source files
-themselves; none is taken from this module's output. The index must be built first (usage.py build-index)."""
+themselves; none is taken from this module's output. The index and the sheets must be built first (usage.py
+build-index; usage.py lemmas; usage.py build-sheets): the session-sheet tests read the built manifest."""
 from __future__ import annotations
 
 import json
@@ -534,6 +535,144 @@ class TestParallels(Base):
             path, n = p["source"].rsplit(":", 1)
             line = (U.REPO / path).read_text(encoding="utf-8").splitlines()[int(n) - 1]
             self.assertIn(p["text"], U.nfc(line))
+
+
+# Gītā lines (MBh 6.23–6.40) grepped for the letters of the word, read by hand (scratchpad wsC, 2026-11-10):
+# akarm- tokens: 6.24.47c akarmaṇi, 6.25.5a akarmakṛt, 6.25.8a/8c akarmaṇaḥ, 6.26.16a akarmeti, 6.26.17c akarmaṇaś,
+# 6.26.18a akarma, akarmaṇi; every other -akarm- is X-karman (bhīma-, janma-, sarva-, sva-, puṇya-, indriya-).
+AKARMAN_GITA = ["2.47", "3.5", "3.8", "4.16", "4.17", "4.18"]
+# saṅg- tokens with ṅ (the BORI text writes sam- with ṃ: saṃgraha, saṃgamya are not saṅga); karmaphalāsaṅgaṃ (4.20) is
+# karmaphala-āsaṅga and prasaṅgena (18.34) pra-saṅga, both prefixed lexemes.
+SANGA_GITA = ["2.47", "2.48", "2.62", "3.9", "3.26", "4.23", "5.10", "5.11", "11.55", "12.18", "13.21", "14.6",
+              "14.7", "14.15", "15.3", "15.5", "18.6", "18.9", "18.23", "18.26"]
+
+
+class TestJunctions(Base):
+    """Audit 2026-11-10 (sources §Usage): a-initial, short and anusvāra-written stems matched other words."""
+
+    def forms(self, w):
+        return [f for f, _ in self.sheet(w)["counts"]["epic"]["by_form"]]
+
+    def test_akarman_is_not_x_karman(self):
+        # before: 403 tokens, of which svakarma-, sarvakarma-, viśvakarmā, puṇyakarma- … and Gītā 2.43, 3.26, 4.24
+        s = self.sheet("akarman")
+        self.assertEqual(s["gita"]["verses"], AKARMAN_GITA)
+        bad = [f for f in self.forms("akarman")
+               if re.match(r"(sva|sarva|viśva|puṇya|janma|bhīma|krūra|ugra|mahā)karm", f)]
+        self.assertEqual(bad, [])
+        self.assertLess(s["counts"]["epic"]["tokens"], 40)
+        # every counted token has a- at the start or after a fused particle (na, ca, atha: nā-, cā-, athā-)
+        stem = U.to_slp("akarman")
+        g, _ = U.genders_of(stem)
+        hits, _ = self.ix.hits(stem, U.paradigm(stem, g))
+        for i, T, c, L, R in hits:
+            if c in U.COUNTED:
+                self.assertTrue(T.startswith("akarm") or L in U.FUSE_PARTICLES or U.Kosha.readings(L), (T, c, L))
+
+    def test_lexicalised_privatives_keep_their_compounds(self):
+        # amarṣa ≫ marṣa, anīka ≫ nīka: harṣāmarṣa- (12.15), pāṇḍavānīkaṃ (1.2) stay theirs
+        self.assertIn("12.15", self.sheet("amarṣa")["gita"]["verses"])
+        self.assertIn("1.2", self.sheet("anīka")["gita"]["verses"])
+        self.assertIn("3.22", self.sheet("avāpta")["gita"]["verses"])          # nān-avāptam
+
+    def test_sanga_is_not_sam_gata(self):
+        # before: top forms saṃgatāḥ 20, saṃgataḥ 17, saṃgatān 10, saṃgamaṃ 7
+        s = self.sheet("saṅga")
+        self.assertEqual([f for f in self.forms("saṅga") if f.startswith("saṃg")], [])
+        self.assertEqual(s["gita"]["verses"], SANGA_GITA)
+        self.assertIn("4.20", [r["bhg"] for r in s["gita"]["prefixed_lexemes"]])
+
+    def test_marut_and_vasu(self):
+        # Marutta (maruttasya) is another name; vaivasvata-, parvasu (parvan), vasuṃdharā are other lexemes
+        # one fused token remains (maruttasyānvavāye: Marutta + anvavāye, read by no kosha entry); before: 69
+        self.assertLessEqual(len([f for f in self.forms("marut") if f.startswith("marutt")]), 1)
+        bad = [f for f in self.forms("vasu") if f.startswith(("vaivasvat", "parvasu", "vasuṃdhar"))]
+        self.assertEqual(bad, [])
+        self.assertEqual(self.sheet("vasu")["gita"]["verses"], ["7.9", "10.23", "11.6", "11.22"])
+
+    def test_augment_after_upasarga_is_not_negation(self):
+        # abhy-a-yuñjata (imperfect) was counted 19 times as "negated" a-yuñjat
+        stem = U.to_slp("yuñjat")
+        g, _ = U.genders_of(stem)
+        _, types = self.ix.hits(stem, U.paradigm(stem, g))
+        self.assertNotEqual(types.get("aByayuYjata", ("x",))[0], "negated")
+
+    def test_glide_needs_a_word(self):
+        # sv|akarma is not su + akarma, sarv|akarma not saru + akarma
+        self.assertIsNone(self.ix._glide_left("sarv"))
+        self.assertIsNone(self.ix._glide_left("viśv".replace("ś", "S")))
+        self.assertEqual(self.ix._glide_left("apy"), "api")
+
+
+class TestKinds(unittest.TestCase):
+    def test_participles_and_verbs_are_skipped(self):
+        for w, kind in {"yuñjat": "participle", "yatat": "participle", "jñātvā": "participle",
+                        "gacchat": "participle", "√yuj": "verb", "iha": "function", "api": "function",
+                        "yuṣmad": "function", "mad": "function"}.items():
+            self.assertEqual(U.lemma_kind(w)[0], kind, w)
+            s = U.session_sheet(w)
+            self.assertEqual(s["kind"], kind, w)
+            self.assertTrue(s["skipped"], w)
+        self.assertIn("yatate", U.lemma_kind("yatat")[1])          # the finite verb that collides
+
+    def test_lexicalised_participles_and_at_nouns_are_nouns(self):
+        for w in ("yukta", "mukta", "avyakta", "sat", "mahat", "bhagavat", "jagat", "karman", "pārtha", "tattvatas"):
+            self.assertEqual(U.lemma_kind(w)[0], "noun", w)
+
+
+class TestSessionSheet(Base):
+    KEYS = {"lemma", "kind", "counts", "partners", "collocates", "contexts", "closest_parallel", "gita", "flags", "key"}
+
+    def test_compact_and_complete(self):
+        for w in ("yoga", "karman", "pārtha", "tattvatas", "āśraya", "vibhāvasu", "artha", "ātman"):
+            s = U.session_sheet(w)
+            n = len(json.dumps(s, ensure_ascii=False))
+            self.assertLessEqual(n, 6000, w)
+            self.assertLessEqual(set(s) - {"gita_prefixed"}, self.KEYS, w)
+            self.assertTrue({"lemma", "counts", "contexts", "gita", "flags"} <= set(s), w)
+            self.assertLessEqual(len(s["contexts"]), 5)
+            for c in s["contexts"] + ([s["closest_parallel"]] if s["closest_parallel"] else []):
+                self.assertLessEqual(len(c["text"]), 160, (w, c["locus"]))
+            e = s["counts"]["epic"]
+            self.assertLessEqual(e["refrains_collapsed"]["tokens"], e["tokens"])
+        s = U.session_sheet("vibhāvasu")
+        self.assertEqual(s["gita"][0].split()[0], "7.9")
+        self.assertEqual(s["closest_parallel"]["gita"], "7.9")
+
+    def test_max_chars_is_a_bound(self):
+        for w in ("yoga", "artha", "karman"):
+            for m in (1500, 3000):
+                self.assertLessEqual(len(json.dumps(U.session_sheet(w, max_chars=m), ensure_ascii=False)), m, (w, m))
+        with self.assertRaises(ValueError):
+            U.session_sheet("yoga", max_chars=1000)
+
+    def test_contexts_are_verbatim(self):
+        src = MBH_C.read_text(encoding="utf-8")
+        for c in U.session_sheet("āśraya")["contexts"]:
+            for part in c["text"].strip("…").split(" / "):
+                self.assertIn(part.strip("…"), U.nfc(src), c["locus"])
+
+    def test_compound_members(self):
+        # madāśraya (7.1) has no epic use of its own: āśraya's sheet carries the evidence
+        for members in (["mat", "āśraya"], None):
+            s = U.session_sheet("madāśraya", members)
+            self.assertEqual(s["kind"], "compound", members)
+            got = {m["lemma"]: m for m in s["members"]}
+            self.assertIn("āśraya", got, members)
+            self.assertIn("contexts", got["āśraya"])
+            self.assertNotIn("mat", got)                            # a pronoun has no sheet
+            self.assertLessEqual(len(json.dumps(s, ensure_ascii=False)), 6000)
+
+    def test_duplicates_point_to_one_sheet(self):
+        self.assertEqual(U.session_sheet("asaṃśayam").get("same_as"), "asaṃśaya")
+        self.assertEqual(U.session_sheet("bhūya").get("same_as"), "bhūyas")
+        self.assertNotIn("same_as", U.session_sheet("asaṃśaya"))
+
+    def test_built_manifest_has_no_participle_sheets(self):
+        man = json.loads((U.OUT / "manifest.json").read_text(encoding="utf-8"))
+        for w in ("yuñjat", "yatat", "jñātvā"):
+            self.assertNotIn(w, man["sheets"], w)
+            self.assertEqual(man["skipped"][w]["kind"], "participle", w)
 
 
 class TestSpeed(Base):

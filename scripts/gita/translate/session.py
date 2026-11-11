@@ -164,14 +164,25 @@ class RecordProvider:
         return {"words": out, "closed_class_not_looked_up": closed}
 
     def stage4(self, loci, s3):
+        """The compact Mahābhārata usage sheet (usage.session_sheet) of every word stage 3 asked usage for, with
+        its compound members; one copy of each sheet (`key`). Verbs, participles and particles have no sheet:
+        their tokens collide with other forms, and their meaning is the root's (stage 2)."""
         want = {(x["locus"], x["i"]) for x in (s3 or {}).get("words", []) if x.get("needs_usage")}
-        out = []
+        out, keys = [], set()
         for l in loci:
             for w in self.g.verse_grammar(l)["words"]:
-                if (l, w["i"]) in want:
-                    for st, _ in readings(w):
-                        if st:
-                            out.append({"locus": l, "i": w["i"], "lemma": st, "sheet": cached_usage(self.us, st)})
+                if (l, w["i"]) not in want:
+                    continue
+                for st, _ in readings(w):
+                    if not st or st in CLOSED_CLASS:
+                        continue
+                    sh = self.us.session_sheet(st, compound_members(self.lx, w, st) or None)
+                    k = sh.get("key") or sh.get("same_as")
+                    if k and k in keys:
+                        sh = {"lemma": st, "same_sheet_as": k}
+                    elif k:
+                        keys.add(k)
+                    out.append({"locus": l, "i": w["i"], "lemma": st, "sheet": sh})
         return {"words": out, "parallels": {l: self.us.gita_parallels(l) for l in loci}}
 
     def stage5(self, loci, s3):
@@ -346,7 +357,6 @@ def cached_usage(us, lemma: str) -> dict:
         return {"lemma": lemma, "missing": f"no usage sheet built and no live query: {e}"}
 
 
-AUROBINDO = ROOT / "internal/gita_pipeline/sources/aurobindo/term_index.json"
 
 
 
