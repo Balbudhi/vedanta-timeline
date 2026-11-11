@@ -1,0 +1,5294 @@
+{
+ "schema": "gita-sanskrit-pie-bridge/1",
+ "version": "2026-11-11.3",
+ "source": {
+  "etym_db": "/Users/eeshan/Dev/prakriya/tmp/english/etym.db",
+  "etym_db_built": "2026-11-08T18:12:06",
+  "dump_bytes": "534186395",
+  "grammar_store": "internal/gita_pipeline/sources/grammar/verses/*.json analysis.root"
+ },
+ "scope": "Every root the grammar store names (analysis.root) in Gita 1.1-1.47 and 7.1-7.12, plus roots of those verses the store leaves unanalysed (source \"added\"), plus homonyms the store uses there in derivations.",
+ "fields": {
+  "roots[].status": "found: a PIE etymon is given; no_secure_pie: no secure PIE etymon (state of knowledge), a fact, not a gap",
+  "roots[].verified": "found: true only when an on-disk etymology (evidence) ties a Sanskrit form of the root to the PIE root, checked by the lead; no_secure_pie: true when no on-disk etymology links the root's Sanskrit forms to any PIE root",
+  "roots[].pie[].evidence": "etym.db entries whose etymology names the Sanskrit form and carries the PIE root; text is quoted",
+  "families": "keyed by pie id (root, or root:sense for PIE homonyms); members curated by the lead: inherited reflexes and Latin/Greek borrowings that keep the root sense; each member's evidence is the etym.db entry whose etymology names its path lemma (basis path:...) or carries the PIE root (basis pie)",
+  "families[].members[].native": "inherited (Old/Middle English, Old Norse, Middle Dutch) rather than borrowed",
+  "families[].members[].closure": "false: no affix closure from this member (its derivatives follow senses that are not the root's)"
+ },
+ "roots": [
+  {
+   "root": "yuj",
+   "dhatu": "yujam̐",
+   "dp": "04.0074",
+   "artha": "samādhau",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "yewg-",
+     "root": "yewg-",
+     "sense": "join, yoke",
+     "evidence": [
+      {
+       "id": "etym.db:entry/28020",
+       "word": "yoke",
+       "pos": "noun",
+       "text": "Sanskrit युग (yuga, “yoke; brace; couple, pair”)."
+      },
+      {
+       "id": "etym.db:entry/37601",
+       "word": "yoga",
+       "pos": "noun",
+       "text": "Sanskrit योग (yóga, “yoking, union”), from Proto-Indo-Aryan *yáwgas, from Proto-Indo-Irani"
+      },
+      {
+       "id": "etym.db:entry/103868",
+       "word": "yogic",
+       "pos": "adj",
+       "text": "Sanskrit योग॑ (yóga)bor."
+      }
+     ]
+    }
+   ],
+   "verified": true,
+   "note": "Same PIE root as yujim̐r yoge (07.0007): the samādhi sense is a specialisation of 'yoke, join'."
+  },
+  {
+   "root": "yuj",
+   "dhatu": "yujim̐r",
+   "dp": "07.0007",
+   "artha": "yoge",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "yewg-",
+     "root": "yewg-",
+     "sense": "join, yoke",
+     "evidence": [
+      {
+       "id": "etym.db:entry/28020",
+       "word": "yoke",
+       "pos": "noun",
+       "text": "Sanskrit युग (yuga, “yoke; brace; couple, pair”)."
+      },
+      {
+       "id": "etym.db:entry/37601",
+       "word": "yoga",
+       "pos": "noun",
+       "text": "Sanskrit योग (yóga, “yoking, union”), from Proto-Indo-Aryan *yáwgas, from Proto-Indo-Irani"
+      },
+      {
+       "id": "etym.db:entry/103868",
+       "word": "yogic",
+       "pos": "adj",
+       "text": "Sanskrit योग॑ (yóga)bor."
+      }
+     ]
+    }
+   ],
+   "verified": true
+  },
+  {
+   "root": "yuj",
+   "dhatu": "yujam̐",
+   "dp": "10.0338",
+   "artha": "saṃyamane",
+   "source": "store-derivation",
+   "status": "found",
+   "pie": [
+    {
+     "id": "yewg-",
+     "root": "yewg-",
+     "sense": "join, yoke",
+     "evidence": [
+      {
+       "id": "etym.db:entry/28020",
+       "word": "yoke",
+       "pos": "noun",
+       "text": "Sanskrit युग (yuga, “yoke; brace; couple, pair”)."
+      },
+      {
+       "id": "etym.db:entry/37601",
+       "word": "yoga",
+       "pos": "noun",
+       "text": "Sanskrit योग (yóga, “yoking, union”), from Proto-Indo-Aryan *yáwgas, from Proto-Indo-Irani"
+      },
+      {
+       "id": "etym.db:entry/103868",
+       "word": "yogic",
+       "pos": "adj",
+       "text": "Sanskrit योग॑ (yóga)bor."
+      }
+     ]
+    }
+   ],
+   "verified": true
+  },
+  {
+   "root": "jñā",
+   "dhatu": "jñā",
+   "dp": "09.0043",
+   "artha": "avabodhane",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "ǵneh₃-",
+     "root": "ǵneh₃-",
+     "sense": "know",
+     "evidence": [
+      {
+       "id": "etym.db:entry/110360",
+       "word": "jnana",
+       "pos": "noun",
+       "text": "Sanskrit ज्ञान (jñāna, “knowledge”)."
+      }
+     ]
+    }
+   ],
+   "verified": true
+  },
+  {
+   "root": "vid",
+   "dhatu": "vidam̐",
+   "dp": "02.0059",
+   "artha": "jñāne",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "weyd-",
+     "root": "weyd-",
+     "sense": "see, know",
+     "evidence": [
+      {
+       "id": "etym.db:entry/15101",
+       "word": "wit",
+       "pos": "noun",
+       "text": "Sanskrit विद् (vid, “to know; to find; to consider as”). Compare wise."
+      }
+     ]
+    }
+   ],
+   "verified": true
+  },
+  {
+   "root": "sthā",
+   "dhatu": "ṣṭhā",
+   "dp": "01.1077",
+   "artha": "gatinivṛttau",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "steh₂-",
+     "root": "steh₂-",
+     "sense": "stand",
+     "evidence": [
+      {
+       "id": "etym.db:entry/2201",
+       "word": "stand",
+       "pos": "verb",
+       "text": "Sanskrit स्था (sthā, “to stand”)."
+      },
+      {
+       "id": "etym.db:entry/43144",
+       "word": "stool",
+       "pos": "noun",
+       "text": "Sanskrit तिष्ठति (tiṣṭhati, “to stand; to stay”). More at stand."
+      }
+     ]
+    }
+   ],
+   "verified": true
+  },
+  {
+   "root": "śru",
+   "dhatu": "śru",
+   "dp": "01.1092",
+   "artha": "śravaṇe",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "ḱlew-",
+     "root": "ḱlew-",
+     "sense": "hear",
+     "evidence": [
+      {
+       "id": "etym.db:entry/4354",
+       "word": "listen",
+       "pos": "verb",
+       "text": "Sanskrit श्रोषति (śróṣati, “an exclamation used in making an offering with fire to the god"
+      },
+      {
+       "id": "etym.db:entry/11813",
+       "word": "loud",
+       "pos": "adj",
+       "text": "Sanskrit श्रव (śráva, “glory”)."
+      }
+     ]
+    }
+   ],
+   "verified": true
+  },
+  {
+   "root": "vac",
+   "dhatu": "vacam̐",
+   "dp": "02.0058",
+   "artha": "paribhāṣaṇe",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "wekʷ-",
+     "root": "wekʷ-",
+     "sense": "speak",
+     "evidence": [
+      {
+       "id": "etym.db:entry/4432",
+       "word": "voice",
+       "pos": "noun",
+       "text": "Sanskrit वाच् (vāc), Ancient Greek ὄψ (óps), Persian آواز (âvâz). Displaced native Middle "
+      }
+     ]
+    }
+   ],
+   "verified": true,
+   "note": "PIE *wekʷ- 'speak' only; *wekti- 'thing' (English wight, not, naught) is a different etymon and is excluded."
+  },
+  {
+   "root": "bhū",
+   "dhatu": "bhū",
+   "dp": "01.0001",
+   "artha": "sattāyām",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "bʰuH-",
+     "root": "bʰuH-",
+     "sense": "become, be",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "as",
+   "dhatu": "asam̐",
+   "dp": "02.0060",
+   "artha": "bhuvi",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "h₁es-",
+     "root": "h₁es-",
+     "sense": "be",
+     "evidence": [
+      {
+       "id": "etym.db:entry/1189",
+       "word": "is",
+       "pos": "verb",
+       "text": "Sanskrit अस्ति (asti), Persian است (ast), Russian есть (jestʹ), all with the same meaning."
+      }
+     ]
+    }
+   ],
+   "verified": true
+  },
+  {
+   "root": "gam",
+   "dhatu": "gamḷm̐",
+   "dp": "01.1137",
+   "artha": "gatau",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "gʷem-",
+     "root": "gʷem-",
+     "sense": "come",
+     "evidence": [
+      {
+       "id": "etym.db:entry/5478",
+       "word": "come",
+       "pos": "verb",
+       "text": "Sanskrit गम् (gam, “to come, go, move”)."
+      }
+     ]
+    }
+   ],
+   "verified": true
+  },
+  {
+   "root": "jan",
+   "dhatu": "janīm̐",
+   "dp": "04.0044",
+   "artha": "prādurbhāve",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "ǵenh₁-",
+     "root": "ǵenh₁-",
+     "sense": "beget, be born",
+     "evidence": [
+      {
+       "id": "etym.db:entry/2596",
+       "word": "king",
+       "pos": "noun",
+       "text": "Sanskrit जनति (janati, “to beget, create, produce; to assign, procure”)."
+      },
+      {
+       "id": "etym.db:entry/8253",
+       "word": "kin",
+       "pos": "noun",
+       "text": "Sanskrit जनस् (jánas, “kind, race”), Albanian dhen (“(herd of) small cattle”)."
+      }
+     ]
+    }
+   ],
+   "verified": true
+  },
+  {
+   "root": "jīv",
+   "dhatu": "jīvam̐",
+   "dp": "01.0643",
+   "artha": "prāṇadhāraṇe",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "gʷeyh₃-",
+     "root": "gʷeyh₃-",
+     "sense": "live",
+     "evidence": [
+      {
+       "id": "etym.db:entry/10471",
+       "word": "quick",
+       "pos": "adj",
+       "text": "Sanskrit जीव (jīva, “alive”), Albanian nxit (“to urge, stimulate”). Doublet of jiva."
+      }
+     ]
+    }
+   ],
+   "verified": true
+  },
+  {
+   "root": "man",
+   "dhatu": "manam̐",
+   "dp": "04.0073",
+   "artha": "jñāne",
+   "source": "added: manas 7.4, manuṣya 7.3 (store gives no root)",
+   "status": "found",
+   "pie": [
+    {
+     "id": "men-:think",
+     "root": "men-",
+     "sense": "think",
+     "evidence": [
+      {
+       "id": "etym.db:entry/3017",
+       "word": "mind",
+       "pos": "noun",
+       "text": "Sanskrit मनस् (mánas), Ancient Greek μένος (ménos), Albanian mënd (“mind, reason”). Relate"
+      },
+      {
+       "id": "etym.db:entry/24690",
+       "word": "mantra",
+       "pos": "noun",
+       "text": "Sanskrit मन्त्र (mantra), from Proto-Indo-Iranian *mántras, ultimately from Proto-Indo-Eur"
+      }
+     ]
+    }
+   ],
+   "verified": true,
+   "note": "PIE *men- 'think' only; *men- 'stay' (remain, mansion) and *men- 'small' are other etyma. English 'man' (Proto-Germanic *mann-) is of uncertain connection and is excluded."
+  },
+  {
+   "root": "dhā",
+   "dhatu": "ḍudhāñ",
+   "dp": "03.0011",
+   "artha": "dhāraṇapoṣaṇayoḥ",
+   "source": "store-all-gita",
+   "status": "found",
+   "pie": [
+    {
+     "id": "dʰeh₁-",
+     "root": "dʰeh₁-",
+     "sense": "put, place",
+     "evidence": [
+      {
+       "id": "etym.db:entry/4929",
+       "word": "do",
+       "pos": "verb",
+       "text": "Sanskrit दधाति (dadhāti, “to put”), धातृ (dhātṛ, “creator”) and धातु (dhātu, “layer, eleme"
+      }
+     ]
+    }
+   ],
+   "verified": true
+  },
+  {
+   "root": "bhṛ",
+   "dhatu": "ḍubhṛñ",
+   "dp": "03.0006",
+   "artha": "dhāraṇapoṣaṇayoḥ",
+   "source": "store-all-gita",
+   "status": "found",
+   "pie": [
+    {
+     "id": "bʰer-",
+     "root": "bʰer-",
+     "sense": "carry, bear",
+     "evidence": [
+      {
+       "id": "etym.db:entry/5281",
+       "word": "bear",
+       "pos": "verb",
+       "text": "Sanskrit भरति (bharati), Latin ferō, and Ancient Greek φέρω (phérō), Albanian bie (“to bri"
+      }
+     ]
+    }
+   ],
+   "verified": true
+  },
+  {
+   "root": "dhṛ",
+   "dhatu": "dhṛñ",
+   "dp": "01.1047",
+   "artha": "dhāraṇe",
+   "source": "added: dhāryate 7.5, upadhāraya 7.6 (store gives no root)",
+   "status": "found",
+   "pie": [
+    {
+     "id": "dʰer-:hold",
+     "root": "dʰer-",
+     "sense": "hold, support",
+     "evidence": [
+      {
+       "id": "etym.db:entry/12002",
+       "word": "dharma",
+       "pos": "noun",
+       "text": "Sanskrit धर्म (dhárma, “that which upholds or supports”). The definitions pertaining to Bu"
+      }
+     ]
+    }
+   ],
+   "verified": true,
+   "note": "PIE *dʰer- 'hold, support' only (not *dʰer- 'drone, murmur').",
+   "rejected_evidence": [
+    "dere: dhārā \"stream\" is from another root"
+   ]
+  },
+  {
+   "root": "vṛt",
+   "dhatu": "vṛtum̐",
+   "dp": "01.0862",
+   "artha": "vartane",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "wert-",
+     "root": "wert-",
+     "sense": "turn",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "vah",
+   "dhatu": "vaham̐",
+   "dp": "01.1159",
+   "artha": "prāpaṇe",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "weǵʰ-",
+     "root": "weǵʰ-",
+     "sense": "carry, convey",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "sad",
+   "dhatu": "ṣadḷm̐",
+   "dp": "01.0990",
+   "artha": "viśaraṇagatyavasādaneṣu",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "sed-",
+     "root": "sed-",
+     "sense": "sit, sink",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "sad",
+   "dhatu": "ṣadḷm̐",
+   "dp": "06.0163",
+   "artha": "viśaraṇagatyavasādaneṣu",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "sed-",
+     "root": "sed-",
+     "sense": "sit, sink",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "han",
+   "dhatu": "hanam̐",
+   "dp": "02.0002",
+   "artha": "hiṃsāgatyoḥ",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "gʷʰen-",
+     "root": "gʷʰen-",
+     "sense": "strike, kill",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "mah",
+   "dhatu": "maham̐",
+   "dp": "01.0831",
+   "artha": "pūjāyām",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "meǵh₂-",
+     "root": "meǵh₂-",
+     "sense": "great",
+     "evidence": [
+      {
+       "id": "etym.db:entry/17194",
+       "word": "mega-",
+       "pos": "prefix",
+       "text": "Sanskrit मह (maha, “great, massive, large-scale, epic”), and with Germanic words: Gothic 𐌼"
+      }
+     ]
+    }
+   ],
+   "verified": true,
+   "note": "The Dhātupāṭha's pūjāyām ('honour') is a later sense; mahat 'great' carries the PIE sense."
+  },
+  {
+   "root": "rāj",
+   "dhatu": "rājṛm̐",
+   "dp": "01.0956",
+   "artha": "dīptau",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "h₃reǵ-",
+     "root": "h₃reǵ-",
+     "sense": "direct, rule",
+     "evidence": [
+      {
+       "id": "etym.db:entry/53099",
+       "word": "rajah",
+       "pos": "noun",
+       "text": "Sanskrit राजन् (rājan, “king, prince”), from Proto-Indo-Aryan *Hrā́ȷ́ā (“king”), from Prot"
+      }
+     ]
+    }
+   ],
+   "verified": true,
+   "note": "The PIE sense is 'direct, rule' (rājan 'king'); the Dhātupāṭha's dīptau ('shine') is not the PIE sense."
+  },
+  {
+   "root": "śri",
+   "dhatu": "śriñ",
+   "dp": "01.1044",
+   "artha": "sevāyām",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "ḱley-",
+     "root": "ḱley-",
+     "sense": "lean",
+     "evidence": [
+      {
+       "id": "etym.db:entry/29455",
+       "word": "ladder",
+       "pos": "noun",
+       "text": "Sanskrit श्रिति (śrití)."
+      }
+     ]
+    }
+   ],
+   "verified": true
+  },
+  {
+   "root": "śvit",
+   "dhatu": "śvitām̐",
+   "dp": "01.0843",
+   "artha": "varṇe",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "ḱweyt-",
+     "root": "ḱweyt-",
+     "sense": "white, bright",
+     "evidence": [
+      {
+       "id": "etym.db:entry/2466",
+       "word": "white",
+       "pos": "adj",
+       "text": "Sanskrit श्वेत (śvetá, “white, bright”)"
+      }
+     ]
+    }
+   ],
+   "verified": true
+  },
+  {
+   "root": "śuṣ",
+   "dhatu": "śuṣam̐",
+   "dp": "04.0080",
+   "artha": "śoṣaṇe",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "sh₂ews-",
+     "root": "sh₂ews-",
+     "sense": "dry",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "prī",
+   "dhatu": "prīñ",
+   "dp": "09.0002",
+   "artha": "tarpaṇe kāntau ca",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "preyH-",
+     "root": "preyH-",
+     "sense": "love, please",
+     "evidence": [
+      {
+       "id": "etym.db:entry/3",
+       "word": "free",
+       "pos": "adj",
+       "text": "Sanskrit प्रिय (priya, “beloved”)."
+      },
+      {
+       "id": "etym.db:entry/4242",
+       "word": "friend",
+       "pos": "noun",
+       "text": "Sanskrit प्रिय (priya, “beloved; own, wonted”). More at free."
+      }
+     ]
+    }
+   ],
+   "verified": true,
+   "note": "PIE *preyH- 'love, please'. English free (from 'beloved') is excluded: its sense is not the root's."
+  },
+  {
+   "root": "bhid",
+   "dhatu": "bhidim̐r",
+   "dp": "07.0002",
+   "artha": "vidāraṇe",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "bʰeyd-",
+     "root": "bʰeyd-",
+     "sense": "split",
+     "evidence": [
+      {
+       "id": "etym.db:entry/4358",
+       "word": "bite",
+       "pos": "verb",
+       "text": "Sanskrit भिद् (bhid, “break”)."
+      }
+     ]
+    }
+   ],
+   "verified": true
+  },
+  {
+   "root": "īkṣ",
+   "dhatu": "īkṣam̐",
+   "dp": "01.0694",
+   "artha": "darśane",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "h₃ekʷ-",
+     "root": "h₃ekʷ-",
+     "sense": "see",
+     "evidence": [
+      {
+       "id": "etym.db:entry/4381",
+       "word": "eye",
+       "pos": "noun",
+       "text": "Sanskrit अक्षि (akṣi, “eye”)."
+      }
+     ]
+    }
+   ],
+   "verified": false,
+   "note": "īkṣ as a reduplicated desiderative of the root of akṣi 'eye' (PIE *h₃ekʷ-) is the usual account (Mayrhofer), not certain; on disk only akṣi is linked."
+  },
+  {
+   "root": "dṛś",
+   "dhatu": "dṛśim̐r",
+   "dp": "01.1143",
+   "artha": "prekṣaṇe",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "derḱ-",
+     "root": "derḱ-",
+     "sense": "see",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "No English member keeps the sense: Greek drakōn 'dragon' ('the one who looks') has lost it. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "i",
+   "dhatu": "iṇ",
+   "dp": "02.0040",
+   "artha": "gatau",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "h₁ey-",
+     "root": "h₁ey-",
+     "sense": "go",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "ay",
+   "dhatu": "ayam̐",
+   "dp": "01.0546",
+   "artha": "gatau",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "h₁ey-",
+     "root": "h₁ey-",
+     "sense": "go",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "ay is a by-form of i 'go' (ayana 'going, course'). The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "āp",
+   "dhatu": "āpḷm̐",
+   "dp": "05.0016",
+   "artha": "vyāptau",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "h₁ep-",
+     "root": "h₁ep-",
+     "sense": "grasp, reach",
+     "evidence": [
+      {
+       "id": "etym.db:entry/18707",
+       "word": "apt",
+       "pos": "adj",
+       "text": "Sanskrit आप्त (āpta, “fit”), from आप् (āp, “to reach, attain”)) or from *h₂ep- (“to join, "
+      }
+     ]
+    }
+   ],
+   "verified": false,
+   "note": "The on-disk etymology of apt gives PIE *h₁ep- or *h₂ep-; the PIE etymon is not settled."
+  },
+  {
+   "root": "hṛṣ",
+   "dhatu": "hṛṣam̐",
+   "dp": "04.0142",
+   "artha": "tuṣṭau",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "ǵʰers-",
+     "root": "ǵʰers-",
+     "sense": "bristle, thrill",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The image is 'bristle, thrill' (romaharṣa 1.29): Latin horreō 'bristle, shudder'. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "hu",
+   "dhatu": "hu",
+   "dp": "03.0001",
+   "artha": "dānādānayoḥ ādāne prīṇane ca",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "ǵʰew-",
+     "root": "ǵʰew-",
+     "sense": "pour",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The store derives āhava (1.31) from this root; Mayrhofer derives āhava from ā + hvā 'call, challenge'. Unverified. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "naś",
+   "dhatu": "ṇaśam̐",
+   "dp": "04.0091",
+   "artha": "adarśane",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "neḱ-",
+     "root": "neḱ-",
+     "sense": "perish, destroy",
+     "evidence": [
+      {
+       "id": "etym.db:entry/18241",
+       "word": "necro-",
+       "pos": "prefix",
+       "text": "Sanskrit नश्यति (naśyati, “disappear, perish”). By surface analysis, necr- + -o-."
+      }
+     ]
+    }
+   ],
+   "verified": true
+  },
+  {
+   "root": "pat",
+   "dhatu": "patḷm̐",
+   "dp": "01.0979",
+   "artha": "gatau",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "peth₂-",
+     "root": "peth₂-",
+     "sense": "fly, fall",
+     "evidence": [
+      {
+       "id": "etym.db:entry/3846",
+       "word": "pen",
+       "pos": "noun",
+       "text": "Sanskrit पत्रम् (patram, “wing, feather”), Old Church Slavonic перо (pero, “pen”), Old Nor"
+      }
+     ]
+    }
+   ],
+   "verified": true,
+   "note": "PIE 'fly, fall'; English feather keeps 'fly'. No English member keeps 'fall' (pātaka)."
+  },
+  {
+   "root": "bhā",
+   "dhatu": "bhā",
+   "dp": "02.0046",
+   "artha": "dīptau",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "bʰeh₂-",
+     "root": "bʰeh₂-",
+     "sense": "shine, appear",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "tap",
+   "dhatu": "tapam̐",
+   "dp": "01.1140",
+   "artha": "santāpe",
+   "source": "store-all-gita",
+   "status": "found",
+   "pie": [
+    {
+     "id": "tep-",
+     "root": "tep-",
+     "sense": "be warm",
+     "evidence": [
+      {
+       "id": "etym.db:entry/10470",
+       "word": "tepid",
+       "pos": "adj",
+       "text": "Sanskrit तप् (tap), Proto-Slavic *teplъ."
+      },
+      {
+       "id": "etym.db:entry/11789",
+       "word": "tapas",
+       "pos": "noun",
+       "text": "Sanskrit तप् (tap, “heat; to be hot”), ultimately from Proto-Indo-European *tep- (“to be w"
+      }
+     ]
+    }
+   ],
+   "verified": true
+  },
+  {
+   "root": "tij",
+   "dhatu": "tijam̐",
+   "dp": "01.1126",
+   "artha": "niśāne kṣamāyām ca",
+   "source": "store-all-gita",
+   "status": "found",
+   "pie": [
+    {
+     "id": "steyg-",
+     "root": "steyg-",
+     "sense": "sharp, prick",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "prath",
+   "dhatu": "pratham̐",
+   "dp": "01.0869",
+   "artha": "prakhyāne",
+   "source": "store-all-gita",
+   "status": "found",
+   "pie": [
+    {
+     "id": "pleth₂-",
+     "root": "pleth₂-",
+     "sense": "broad, flat",
+     "evidence": [
+      {
+       "id": "etym.db:entry/7116",
+       "word": "flat",
+       "pos": "adj",
+       "text": "Sanskrit प्रथस् (prathas, “extension”). Doublet of plat and pleyt."
+      }
+     ]
+    }
+   ],
+   "verified": true
+  },
+  {
+   "root": "ve",
+   "dhatu": "veñ",
+   "dp": "01.1161",
+   "artha": "tantusantāne",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "weyh₁-",
+     "root": "weyh₁-",
+     "sense": "twist, plait",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "sūtra",
+   "dhatu": "sūtra",
+   "dp": "10.0450",
+   "artha": "veṣṭane vimocane granthane ca",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "syewH-",
+     "root": "syewH-",
+     "sense": "sew",
+     "evidence": [
+      {
+       "id": "etym.db:entry/6455",
+       "word": "sew",
+       "pos": "verb",
+       "text": "Sanskrit सीव्यति (sī́vyati). Related to seam."
+      },
+      {
+       "id": "etym.db:entry/37600",
+       "word": "sutra",
+       "pos": "noun",
+       "text": "Sanskrit सूत्र (sū́tra, “thread, yarn, string; rule”). Doublet of sutta; more distantly re"
+      }
+     ]
+    }
+   ],
+   "verified": true,
+   "note": "The store names the denominal sūtra; sūtra itself is from √siv 'sew' (PIE *syewH-)."
+  },
+  {
+   "root": "iṣ",
+   "dhatu": "iṣum̐",
+   "dp": "06.0078",
+   "artha": "icchāyām",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "h₂eys-",
+     "root": "h₂eys-",
+     "sense": "seek, wish",
+     "evidence": [
+      {
+       "id": "etym.db:entry/2133",
+       "word": "ask",
+       "pos": "verb",
+       "text": "Sanskrit इच्छति (iccháti) (whence Hindi ईछना (īchnā)."
+      }
+     ]
+    }
+   ],
+   "verified": true
+  },
+  {
+   "root": "an",
+   "dhatu": "anam̐",
+   "dp": "02.0065",
+   "artha": "prāṇane",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "h₂enh₁-",
+     "root": "h₂enh₁-",
+     "sense": "breathe",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "aj",
+   "dhatu": "ajam̐",
+   "dp": "01.0262",
+   "artha": "gatikṣepaṇayoḥ",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "h₂eǵ-",
+     "root": "h₂eǵ-",
+     "sense": "drive",
+     "evidence": [
+      {
+       "id": "etym.db:entry/4442",
+       "word": "acre",
+       "pos": "noun",
+       "text": "Sanskrit अज्र (ájra, “field, plain”)."
+      }
+     ]
+    }
+   ],
+   "verified": true,
+   "note": "The store's analysis su + aj for svajana (1.28, 1.31, 1.37) is doubtful: svajana is sva + jana (√jan)."
+  },
+  {
+   "root": "budh",
+   "dhatu": "budham̐",
+   "dp": "01.0994",
+   "artha": "avagamane",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "bʰewdʰ-",
+     "root": "bʰewdʰ-",
+     "sense": "be aware, wake",
+     "evidence": [
+      {
+       "id": "etym.db:entry/88803",
+       "word": "bodhi",
+       "pos": "noun",
+       "text": "Sanskrit बोधि (bodhi). Doublet of synonymous bodai, which came via Japanese."
+      }
+     ]
+    }
+   ],
+   "verified": true
+  },
+  {
+   "root": "car",
+   "dhatu": "caram̐",
+   "dp": "01.0640",
+   "artha": "gatau bhakṣaṇe ca",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "kʷel-",
+     "root": "kʷel-",
+     "sense": "turn, move about",
+     "evidence": [
+      {
+       "id": "etym.db:entry/13132",
+       "word": "wheel",
+       "pos": "noun",
+       "text": "Sanskrit चरति (cárati, “it moves, wanders”). Doublet of chakra, chakram, charkha, chukker,"
+      },
+      {
+       "id": "etym.db:entry/24894",
+       "word": "cultivate",
+       "pos": "verb",
+       "text": "Sanskrit चरति (cárati). The same Proto-Indo-European root also gave Latin in-quil-īnus (“i"
+      }
+     ]
+    }
+   ],
+   "verified": true
+  },
+  {
+   "root": "kṛ",
+   "dhatu": "ḍukṛñ",
+   "dp": "08.0010",
+   "artha": "karaṇe",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "kʷer-",
+     "root": "kʷer-",
+     "sense": "do, make",
+     "evidence": [
+      {
+       "id": "etym.db:entry/37593",
+       "word": "karma",
+       "pos": "noun",
+       "text": "Sanskrit कर्म (kárma), nom.sg. of कर्मन् (kárman, “act, action, performance”); first attes"
+      }
+     ]
+    }
+   ],
+   "verified": true,
+   "note": "No English word continues the root outside loans of Sanskrit (karma)."
+  },
+  {
+   "root": "kam",
+   "dhatu": "kamum̐",
+   "dp": "01.0511",
+   "artha": "kāntau",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "keh₂-",
+     "root": "keh₂-",
+     "sense": "desire, love",
+     "evidence": [
+      {
+       "id": "etym.db:entry/21466",
+       "word": "kama",
+       "pos": "noun",
+       "text": "Sanskrit काम (kā́ma)."
+      },
+      {
+       "id": "etym.db:entry/38163",
+       "word": "caress",
+       "pos": "noun",
+       "text": "Sanskrit काम (kāma, “love”). Doublet of karezza."
+      }
+     ]
+    }
+   ],
+   "verified": true,
+   "note": "English caress, charity, cherish share the root through Latin cārus 'dear'; their sense is not 'desire', so the family is empty."
+  },
+  {
+   "root": "vep",
+   "dhatu": "ṭuvepṛm̐",
+   "dp": "01.0425",
+   "artha": "kampane",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "weyp-",
+     "root": "weyp-",
+     "sense": "tremble, swing",
+     "evidence": [
+      {
+       "id": "etym.db:entry/15247",
+       "word": "wipe",
+       "pos": "verb",
+       "text": "Sanskrit वेपते (vépate, “to tremble”). More at swivel, swift."
+      }
+     ]
+    }
+   ],
+   "verified": true,
+   "note": "English wipe and whip share the root ('move to and fro'); neither keeps 'tremble', so the family is empty."
+  },
+  {
+   "root": "rakṣ",
+   "dhatu": "rakṣam̐",
+   "dp": "01.0746",
+   "artha": "pālane",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "h₂lek-",
+     "root": "h₂lek-",
+     "sense": "ward off",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "No English word keeps the root (Greek alexō 'ward off' survives only in names). The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "kit",
+   "dhatu": "kitam̐",
+   "dp": "03.0021",
+   "artha": "jñāne",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "kʷeyt-",
+     "root": "kʷeyt-",
+     "sense": "perceive",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The store's root for the name cekitāna (1.5); PIE *kʷeyt- 'perceive' has no English reflex. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "ji",
+   "dhatu": "ji",
+   "dp": "01.0642",
+   "artha": "jaye",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "gʷyeh₃-",
+     "root": "gʷyeh₃-",
+     "sense": "overpower",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "Comparison with Greek bia 'force' (Mayrhofer); no English reflex. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "yam",
+   "dhatu": "yamam̐",
+   "dp": "01.1031",
+   "artha": "uparame",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "yem-",
+     "root": "yem-",
+     "sense": "hold",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "No English reflex. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "yudh",
+   "dhatu": "yudham̐",
+   "dp": "04.0069",
+   "artha": "samprahāre",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "yewdʰ-",
+     "root": "yewdʰ-",
+     "sense": "fight",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "No English reflex in the sense (Latin iubeō 'order' has another sense). The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "tyaj",
+   "dhatu": "tyajam̐",
+   "dp": "01.1141",
+   "artha": "hānau",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "tyegʷ-",
+     "root": "tyegʷ-",
+     "sense": "abandon",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "Comparison with Greek sebomai is uncertain; no English reflex. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "dhmā",
+   "dhatu": "dhmā",
+   "dp": "01.1076",
+   "artha": "śabdāgnisaṃyogayoḥ",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "dʰmeh₁-",
+     "root": "dʰmeh₁-",
+     "sense": "blow",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "No English reflex. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "duṣ",
+   "dhatu": "duṣam̐",
+   "dp": "04.0082",
+   "artha": "vaikṛtye",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "dews-",
+     "root": "dews-",
+     "sense": "be bad, lack",
+     "evidence": [
+      {
+       "id": "etym.db:entry/13139",
+       "word": "tire",
+       "pos": "verb",
+       "text": "Sanskrit दोष (dóṣa, “crime, fault, vice, deficiency”)."
+      }
+     ]
+    }
+   ],
+   "verified": true,
+   "note": "No English word continues the root; the Greek prefix dys- (PIE *dus-) forms English words but is not a member."
+  },
+  {
+   "root": "arh",
+   "dhatu": "arham̐",
+   "dp": "01.0841",
+   "artha": "pūjāyām",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "h₂elgʷʰ-",
+     "root": "h₂elgʷʰ-",
+     "sense": "earn, be worth",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "Comparison with Greek alphanō 'earn'; no English reflex. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "brū",
+   "dhatu": "brūñ",
+   "dp": "02.0039",
+   "artha": "vyaktāyāṃ vāci",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "mlewH-",
+     "root": "mlewH-",
+     "sense": "speak",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "Comparison with Avestan mraoiti; no English reflex. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "śās",
+   "dhatu": "śāsum̐",
+   "dp": "02.0070",
+   "artha": "anuśiṣṭau",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "ḱeh₁s-",
+     "root": "ḱeh₁s-",
+     "sense": "instruct",
+     "evidence": [
+      {
+       "id": "etym.db:entry/491024",
+       "word": "shishya",
+       "pos": "noun",
+       "text": "Sanskrit शास् (śās, “to teach, instruct”), from Proto-Indo-European *ḱeh₁s- (“to teach, to"
+      }
+     ]
+    }
+   ],
+   "verified": true,
+   "note": "No English reflex. (viśiṣṭa 1.7 belongs to √śiṣ, not śās: the store's root for it is doubtful.)"
+  },
+  {
+   "root": "śūr",
+   "dhatu": "śūrīm̐",
+   "dp": "04.0052",
+   "artha": "hiṃsāstambhanayoḥ",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "ḱewh₁-",
+     "root": "ḱewh₁-",
+     "sense": "swell, be strong",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "Comparison of śūra with Greek kūros 'power'; no English reflex in the sense. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "bhuj",
+   "dhatu": "bhujam̐",
+   "dp": "07.0017",
+   "artha": "pālanābhyavahārayoḥ",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "bʰewg-",
+     "root": "bʰewg-",
+     "sense": "enjoy, use",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "Latin fungor 'perform' (function, defunct) shares the root but not the sense 'enjoy, eat'; the family is empty. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it.",
+   "rejected_evidence": [
+    "bight: bhuj \"bend\" (06.0153) is a homonym of this root"
+   ]
+  },
+  {
+   "root": "bal",
+   "dhatu": "balam̐",
+   "dp": "01.0974",
+   "artha": "prāṇane dhānyāvarodhane ca",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "bel-",
+     "root": "bel-",
+     "sense": "strong",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "Comparison of bala with Latin dē-bilis 'weak'; English debility is a privative of the sense, not a member. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "rasa",
+   "dhatu": "rasa",
+   "dp": "10.0477",
+   "artha": "āsvādanasnehanayoḥ",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "Comparison with Latin rōs 'dew' is proposed but not secure."
+  },
+  {
+   "root": "sidh",
+   "dhatu": "ṣidhum̐",
+   "dp": "01.0450",
+   "artha": "gatyām",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. (siddhi 7.3 belongs to ṣidhu saṃrāddhau 04.0089.)"
+  },
+  {
+   "root": "sidh",
+   "dhatu": "ṣidhum̐",
+   "dp": "04.0089",
+   "artha": "saṃrāddhau",
+   "source": "store-all-gita",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon."
+  },
+  {
+   "root": "yat",
+   "dhatu": "yatīm̐",
+   "dp": "01.0030",
+   "artha": "prayatne",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon."
+  },
+  {
+   "root": "śiṣ",
+   "dhatu": "śiṣḷm̐",
+   "dp": "07.0014",
+   "artha": "viśeṣaṇe",
+   "source": "added: avaśiṣyate 7.2, aśeṣataḥ 7.2, viśiṣṭa 1.7 (store gives no root or śās)",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon."
+  },
+  {
+   "root": "śiṣ",
+   "dhatu": "śiṣam̐",
+   "dp": "10.0349",
+   "artha": "asarvopayoge",
+   "source": "store-derivation",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon."
+  },
+  {
+   "root": "kṛ",
+   "dhatu": "kṛñ",
+   "dp": "05.0007",
+   "artha": "hiṃsāyām",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. The store assigns kartum (1.45 'to do') to this homonym; it belongs to ḍukṛñ karaṇe."
+  },
+  {
+   "root": "mac",
+   "dhatu": "macam̐",
+   "dp": "01.0195",
+   "artha": "kalkane kathane ca",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. The store's root for māmakāḥ (1.1) is wrong: māmaka is from mama (asmad)."
+  },
+  {
+   "root": "raṭ",
+   "dhatu": "raṭam̐",
+   "dp": "01.0334",
+   "artha": "paribhāṣaṇe",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. virāṭa (1.4, 1.17) is a name; the store's root for it is doubtful."
+  },
+  {
+   "root": "nṝ",
+   "dhatu": "nṝ",
+   "dp": "09.0030",
+   "artha": "naye",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "naraka 'hell' has no accepted etymology; the store's root is doubtful."
+  },
+  {
+   "root": "karṇa",
+   "dhatu": "karṇam̐",
+   "dp": "10.0470",
+   "artha": "bhedane",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "The name Karṇa (1.8); karṇa 'ear' has no secure PIE etymon."
+  },
+  {
+   "root": "cap",
+   "dhatu": "capam̐",
+   "dp": "01.0465",
+   "artha": "sāntvane",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "cāpa 'bow' (1.47): no secure etymology; the store's root is doubtful."
+  },
+  {
+   "root": "kul",
+   "dhatu": "kulam̐",
+   "dp": "01.0976",
+   "artha": "saṃstyāne bandhuṣu ca",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon."
+  },
+  {
+   "root": "kāṅkṣ",
+   "dhatu": "kākṣim̐",
+   "dp": "01.0760",
+   "artha": "kāṅkṣāyām",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon."
+  },
+  {
+   "root": "kṛpa",
+   "dhatu": "kṛpa",
+   "dp": "10.0408",
+   "artha": "daurbalye",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon."
+  },
+  {
+   "root": "kṝ",
+   "dhatu": "kṝ",
+   "dp": "06.0145",
+   "artha": "vikṣepe",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon in the sense 'scatter'."
+  },
+  {
+   "root": "lī",
+   "dhatu": "lī",
+   "dp": "10.0343",
+   "artha": "dravīkaraṇe",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon."
+  },
+  {
+   "root": "khan",
+   "dhatu": "khanum̐",
+   "dp": "01.1020",
+   "artha": "avadāraṇe",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon; kha 'hollow, sky' from khan is the traditional derivation."
+  },
+  {
+   "root": "khyā",
+   "dhatu": "khyā",
+   "dp": "02.0055",
+   "artha": "prakathane",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon."
+  },
+  {
+   "root": "kram",
+   "dhatu": "kramum̐",
+   "dp": "01.0545",
+   "artha": "pādavikṣepe",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon."
+  },
+  {
+   "root": "nad",
+   "dhatu": "ṇadam̐",
+   "dp": "01.0056",
+   "artha": "avyakte śabde",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon."
+  },
+  {
+   "root": "nay",
+   "dhatu": "ṇayam̐",
+   "dp": "01.0552",
+   "artha": "gatau rakṣaṇe ca",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "The store's root for nāyaka (1.7); nāyaka is from √nī 'lead'. No English reflex either way."
+  },
+  {
+   "root": "nu",
+   "dhatu": "ṇu",
+   "dp": "02.0030",
+   "artha": "stutau",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon."
+  },
+  {
+   "root": "raṇ",
+   "dhatu": "raṇam̐",
+   "dp": "01.0513",
+   "artha": "śabde",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon."
+  },
+  {
+   "root": "gandh",
+   "dhatu": "gandham̐",
+   "dp": "10.0204",
+   "artha": "ardane",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon."
+  },
+  {
+   "root": "ghuṣ",
+   "dhatu": "ghuṣim̐r",
+   "dp": "01.0741",
+   "artha": "aviśabdane",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon."
+  },
+  {
+   "root": "dhan",
+   "dhatu": "dhanam̐",
+   "dp": "03.0024",
+   "artha": "dhānye",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon."
+  },
+  {
+   "root": "so",
+   "dhatu": "ṣo",
+   "dp": "04.0042",
+   "artha": "antakarmaṇi",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon for 'end, finish'."
+  },
+  {
+   "root": "sraṃs",
+   "dhatu": "sransum̐",
+   "dp": "01.0857",
+   "artha": "avasraṃsane",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon."
+  },
+  {
+   "root": "sukha",
+   "dhatu": "sukha",
+   "dp": "10.0475",
+   "artha": "tatkriyāyām",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon."
+  },
+  {
+   "root": "syand",
+   "dhatu": "syandūm̐",
+   "dp": "01.0865",
+   "artha": "prasravaṇe",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon."
+  },
+  {
+   "root": "śabd",
+   "dhatu": "śabdam̐",
+   "dp": "10.0239",
+   "artha": "āviṣkāre, bhaṣaṇe",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon."
+  },
+  {
+   "root": "śak",
+   "dhatu": "śakḷm̐",
+   "dp": "05.0017",
+   "artha": "śaktau",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon."
+  },
+  {
+   "root": "artha",
+   "dhatu": "artha",
+   "dp": "10.0447",
+   "artha": "upayācñāyām",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon."
+  },
+  {
+   "root": "bhram",
+   "dhatu": "bhramum̐",
+   "dp": "01.0985",
+   "artha": "calane",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "A link with PIE *bʰrem- 'hum, roar' (Latin fremō) is proposed; the senses differ and it is not secure."
+  },
+  {
+   "root": "hi",
+   "dhatu": "hi",
+   "dp": "05.0012",
+   "artha": "gatau vṛddhau ca",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "The store's root for haya 'horse' (1.14); no secure PIE etymon for either."
+  },
+  {
+   "root": "bandh",
+   "dhatu": "bandham̐",
+   "dp": "10.0021",
+   "artha": "saṃyamane",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "bʰendʰ-",
+     "root": "bʰendʰ-",
+     "sense": "bind",
+     "evidence": [
+      {
+       "id": "etym.db:entry/5382",
+       "word": "bind",
+       "pos": "verb",
+       "text": "Sanskrit बन्धति (bándhati). Doublet of bandana."
+      }
+     ]
+    }
+   ],
+   "verified": true,
+   "note": "saṃbandhin (1.34)."
+  },
+  {
+   "root": "bhū",
+   "dhatu": "bhū",
+   "dp": "10.0382",
+   "artha": "prāptau",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "bʰuH-",
+     "root": "bʰuH-",
+     "sense": "become, be",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The Dhātupāṭha's class-10 bhū 'obtain' is the same root as bhū sattāyām (01.0001). The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "bal",
+   "dhatu": "balam̐",
+   "dp": "10.0123",
+   "artha": "prāṇane",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "bel-",
+     "root": "bel-",
+     "sense": "strong",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "As bal 01.0974: comparison of bala with Latin dē-bilis 'weak'; English debility is a privative of the sense, not a member. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "śūra",
+   "dhatu": "śūra",
+   "dp": "10.0444",
+   "artha": "vikrāntau",
+   "source": "store",
+   "status": "found",
+   "pie": [
+    {
+     "id": "ḱewh₁-",
+     "root": "ḱewh₁-",
+     "sense": "swell, be strong",
+     "evidence": []
+    }
+   ],
+   "verified": false,
+   "note": "The store names the denominal śūra (1.4, 1.9); as śūr 04.0052: comparison with Greek kūros 'power'; no English reflex in the sense. The PIE etymon is the handbooks' (Mayrhofer, EWAia; LIV); no row on disk supports it."
+  },
+  {
+   "root": "lī",
+   "dhatu": "līṅ",
+   "dp": "04.0034",
+   "artha": "śleṣaṇe",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "No secure PIE etymon. The store gives this root for pralaya (7.6); see also lī dravīkaraṇe (10.0343)."
+  },
+  {
+   "root": "mad",
+   "dhatu": "madīm̐",
+   "dp": "01.0927",
+   "artha": "harṣaglepanayoḥ",
+   "source": "store",
+   "status": "no_secure_pie",
+   "pie": [],
+   "verified": true,
+   "note": "Comparison with Latin madeō 'be wet, drunk' is proposed; no English reflex. The store's root for mattaḥ (7.12) is wrong: mattaḥ is the ablative of asmad ('from me')."
+  }
+ ],
+ "families": {
+  "yewg-": {
+   "pie_root": "yewg-",
+   "sense": "join, yoke",
+   "lemmas": "OE ġeoc, ġeocian; L. iungō, iugum, coniungō, coniugō, coniugālis, iūnctiō, iūnctūra, subiugō",
+   "members": [
+    {
+     "word": "yoke",
+     "pos": [
+      "noun",
+      "verb"
+     ],
+     "path": "OE ġeoc",
+     "native": true,
+     "evidence": "etym.db:entry/28020",
+     "basis": "pie+path:geoc"
+    },
+    {
+     "word": "join",
+     "pos": [
+      "verb",
+      "noun"
+     ],
+     "path": "OF joindre < L. iungō",
+     "native": false,
+     "evidence": "etym.db:entry/7379",
+     "basis": "pie+path:joindre"
+    },
+    {
+     "word": "joint",
+     "pos": [
+      "noun",
+      "adj",
+      "verb"
+     ],
+     "path": "OF joint < L. iungō",
+     "native": false,
+     "evidence": "etym.db:entry/23829",
+     "basis": "pie+path:iungo"
+    },
+    {
+     "word": "junction",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. iūnctiō < iungō",
+     "native": false,
+     "evidence": "etym.db:entry/18032",
+     "basis": "pie+path:iunctio"
+    },
+    {
+     "word": "juncture",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. iūnctūra",
+     "native": false,
+     "evidence": "etym.db:entry/70398",
+     "basis": "pie+path:iunctura"
+    },
+    {
+     "word": "conjoin",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. coniungō",
+     "native": false,
+     "evidence": "etym.db:entry/66344",
+     "basis": "path:coniungo"
+    },
+    {
+     "word": "conjunction",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. coniūnctiō",
+     "native": false,
+     "evidence": "etym.db:entry/1426",
+     "basis": "pie+path:coniunctio"
+    },
+    {
+     "word": "conjugal",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. coniugālis < iugum",
+     "native": false,
+     "evidence": "etym.db:entry/23196",
+     "basis": "path:coniugalis"
+    },
+    {
+     "word": "conjugate",
+     "pos": [
+      "verb",
+      "adj",
+      "noun"
+     ],
+     "path": "L. coniugō",
+     "native": false,
+     "evidence": "etym.db:entry/17635",
+     "basis": "pie+path:coniugo"
+    },
+    {
+     "word": "adjoin",
+     "pos": [
+      "verb"
+     ],
+     "path": "OF ajoindre < L. adiungō",
+     "native": false,
+     "evidence": "etym.db:entry/47962",
+     "basis": "path:adiungo"
+    },
+    {
+     "word": "adjunct",
+     "pos": [
+      "noun",
+      "adj"
+     ],
+     "path": "L. adiungō",
+     "native": false,
+     "evidence": "etym.db:entry/3074",
+     "basis": "pie+path:adiungo"
+    },
+    {
+     "word": "disjoin",
+     "pos": [
+      "verb"
+     ],
+     "path": "OF desjoindre < L. disiungere",
+     "native": false,
+     "evidence": "etym.db:entry/126826",
+     "basis": "pie+path:desjoindre"
+    },
+    {
+     "word": "rejoin",
+     "pos": [
+      "verb"
+     ],
+     "path": "MF rejoindre",
+     "native": false,
+     "evidence": "etym.db:entry/58284",
+     "basis": "pie+path:rejoindre"
+    },
+    {
+     "word": "subjugate",
+     "pos": [
+      "verb",
+      "adj"
+     ],
+     "path": "L. subiugō < iugum",
+     "native": false,
+     "evidence": "etym.db:entry/74615",
+     "basis": "pie+path:subiugo"
+    }
+   ]
+  },
+  "ǵneh₃-": {
+   "pie_root": "ǵneh₃-",
+   "sense": "know",
+   "lemmas": "OE cnāwan, cennan; L. cognōscō, nōscō, ignōrō; Gk γνῶσις",
+   "members": [
+    {
+     "word": "know",
+     "pos": [
+      "verb",
+      "noun"
+     ],
+     "path": "OE cnāwan",
+     "native": true,
+     "evidence": "etym.db:entry/2281",
+     "basis": "pie+path:cnawan"
+    },
+    {
+     "word": "knowledge",
+     "pos": [
+      "noun"
+     ],
+     "path": "ME knowleche < knowen",
+     "native": true,
+     "evidence": "etym.db:entry/7463",
+     "basis": "pie+path:knowleche"
+    },
+    {
+     "word": "knowable",
+     "pos": [
+      "adj"
+     ],
+     "path": "know + -able",
+     "native": true,
+     "evidence": "etym.db:entry/90440",
+     "basis": "path:know"
+    },
+    {
+     "word": "acknowledge",
+     "pos": [
+      "verb"
+     ],
+     "path": "ME aknowen < OE oncnāwan",
+     "native": true,
+     "evidence": "etym.db:entry/15833",
+     "basis": "path:aknowen"
+    },
+    {
+     "word": "ken",
+     "pos": [
+      "verb",
+      "noun"
+     ],
+     "path": "OE cennan",
+     "native": true,
+     "evidence": "etym.db:entry/15679",
+     "basis": "pie+path:cennan"
+    },
+    {
+     "word": "cognition",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. cognitiō",
+     "native": false,
+     "evidence": "etym.db:entry/10458",
+     "basis": "pie+path:cognitio"
+    },
+    {
+     "word": "cognizant",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. cognōscō",
+     "native": false,
+     "evidence": "etym.db:entry/64332",
+     "basis": "pie"
+    },
+    {
+     "word": "cognizance",
+     "pos": [
+      "noun"
+     ],
+     "path": "OF conoissance",
+     "native": false,
+     "evidence": "etym.db:entry/66888",
+     "basis": "pie+path:conoissance"
+    },
+    {
+     "word": "recognize",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. recognōscō",
+     "native": false,
+     "evidence": "etym.db:entry/32232",
+     "basis": "pie"
+    },
+    {
+     "word": "recognition",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. recognitiō",
+     "native": false,
+     "evidence": "etym.db:entry/42839",
+     "basis": "pie+path:recognitio"
+    },
+    {
+     "word": "acquaint",
+     "pos": [
+      "verb"
+     ],
+     "path": "OF acointier < L. cognitus",
+     "native": false,
+     "evidence": "etym.db:entry/32459",
+     "basis": "path:acointier"
+    },
+    {
+     "word": "notion",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. nōtiō",
+     "native": false,
+     "evidence": "etym.db:entry/31784",
+     "basis": "pie+path:notio"
+    },
+    {
+     "word": "ignorant",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. ignōrō",
+     "native": false,
+     "evidence": "etym.db:entry/55412",
+     "basis": "pie"
+    },
+    {
+     "word": "ignorance",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. ignōrantia",
+     "native": false,
+     "evidence": "etym.db:entry/31424",
+     "basis": "path:ignorantia"
+    },
+    {
+     "word": "gnosis",
+     "pos": [
+      "noun"
+     ],
+     "path": "Gk γνῶσις",
+     "native": false,
+     "evidence": "etym.db:entry/1341",
+     "basis": "pie+path:γνωσις"
+    }
+   ]
+  },
+  "weyd-": {
+   "pie_root": "weyd-",
+   "sense": "see, know",
+   "lemmas": "OE witan, wīs, wīsdōm; L. ēvidēns",
+   "members": [
+    {
+     "word": "wit",
+     "pos": [
+      "noun",
+      "verb"
+     ],
+     "path": "OE witan",
+     "native": true,
+     "evidence": "etym.db:entry/15101",
+     "basis": "pie"
+    },
+    {
+     "word": "wise",
+     "pos": [
+      "adj"
+     ],
+     "path": "OE wīs",
+     "native": true,
+     "evidence": "etym.db:entry/18894",
+     "basis": "pie+path:wis"
+    },
+    {
+     "word": "wisdom",
+     "pos": [
+      "noun"
+     ],
+     "path": "OE wīsdōm",
+     "native": true,
+     "evidence": "etym.db:entry/16319",
+     "basis": "pie+path:wisdom"
+    },
+    {
+     "word": "witting",
+     "pos": [
+      "adj"
+     ],
+     "path": "participle of wit",
+     "native": false,
+     "evidence": "etym.db:entry/79595",
+     "basis": "path:participle"
+    },
+    {
+     "word": "witness",
+     "pos": [
+      "noun",
+      "verb"
+     ],
+     "path": "OE witnes",
+     "native": true,
+     "evidence": "etym.db:entry/42594",
+     "basis": "pie"
+    },
+    {
+     "word": "wot",
+     "pos": [
+      "verb"
+     ],
+     "path": "OE weotan",
+     "native": true,
+     "evidence": "etym.db:entry/80319",
+     "basis": "path:weotan"
+    },
+    {
+     "word": "evident",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. ēvidēns",
+     "native": false,
+     "evidence": "etym.db:entry/33844",
+     "basis": "path:evidens"
+    },
+    {
+     "word": "evidence",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. ēvidentia",
+     "native": false,
+     "evidence": "etym.db:entry/31499",
+     "basis": "pie+path:evidentia"
+    }
+   ]
+  },
+  "steh₂-": {
+   "pie_root": "steh₂-",
+   "sense": "stand",
+   "lemmas": "OE standan, stede; L. stō, stāre, sistō, status, stabilis, statiō",
+   "members": [
+    {
+     "word": "stand",
+     "pos": [
+      "verb",
+      "noun"
+     ],
+     "path": "OE standan",
+     "native": true,
+     "evidence": "etym.db:entry/2201",
+     "basis": "pie+path:standan"
+    },
+    {
+     "word": "stead",
+     "pos": [
+      "noun"
+     ],
+     "path": "OE stede",
+     "native": true,
+     "evidence": "etym.db:entry/30406",
+     "basis": "pie+path:stede"
+    },
+    {
+     "word": "steadfast",
+     "pos": [
+      "adj"
+     ],
+     "path": "OE stedefæst",
+     "native": true,
+     "evidence": "etym.db:entry/46727",
+     "basis": "pie+path:stedefaest"
+    },
+    {
+     "word": "steady",
+     "pos": [
+      "adj"
+     ],
+     "path": "stead + -y",
+     "native": true,
+     "evidence": "etym.db:entry/48921",
+     "basis": "path:stead"
+    },
+    {
+     "word": "withstand",
+     "pos": [
+      "verb"
+     ],
+     "path": "OE wiþstandan",
+     "native": true,
+     "evidence": "etym.db:entry/43256",
+     "basis": "path:withstandan"
+    },
+    {
+     "word": "stay",
+     "pos": [
+      "verb",
+      "noun"
+     ],
+     "path": "OF ester < L. stāre",
+     "native": false,
+     "evidence": "etym.db:entry/6357",
+     "basis": "pie"
+    },
+    {
+     "word": "state",
+     "pos": [
+      "noun",
+      "verb",
+      "adj"
+     ],
+     "path": "L. status < stāre",
+     "native": false,
+     "evidence": "etym.db:entry/7759",
+     "basis": "pie+path:status",
+     "closure": false,
+     "closure_note": "derivatives follow the senses 'polity' and 'declare' (stateless, statehood, stater), not 'stand'"
+    },
+    {
+     "word": "status",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. status",
+     "native": false,
+     "evidence": "etym.db:entry/35978",
+     "basis": "pie+path:status"
+    },
+    {
+     "word": "stable",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. stabilis",
+     "native": false,
+     "evidence": "etym.db:entry/34879",
+     "basis": "path:stabilis"
+    },
+    {
+     "word": "stability",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. stabilitās",
+     "native": false,
+     "evidence": "etym.db:entry/48969",
+     "basis": "path:stabilitas"
+    },
+    {
+     "word": "establish",
+     "pos": [
+      "verb"
+     ],
+     "path": "OF establir < L. stabiliō",
+     "native": false,
+     "evidence": "etym.db:entry/35436",
+     "basis": "pie+path:establir"
+    },
+    {
+     "word": "station",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. statiō",
+     "native": false,
+     "evidence": "etym.db:entry/23285",
+     "basis": "pie+path:statio"
+    },
+    {
+     "word": "stationary",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. statiōnārius",
+     "native": false,
+     "evidence": "etym.db:entry/33025",
+     "basis": "pie+path:stationarius"
+    },
+    {
+     "word": "stature",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. statūra",
+     "native": false,
+     "evidence": "etym.db:entry/32286",
+     "basis": "path:statura"
+    },
+    {
+     "word": "constant",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. cōnstāns",
+     "native": false,
+     "evidence": "etym.db:entry/11459",
+     "basis": "path:constans"
+    },
+    {
+     "word": "exist",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. exsistō",
+     "native": false,
+     "evidence": "etym.db:entry/25101",
+     "basis": "path:exsisto"
+    },
+    {
+     "word": "existence",
+     "pos": [
+      "noun"
+     ],
+     "path": "LL existentia",
+     "native": false,
+     "evidence": "etym.db:entry/2880",
+     "basis": "path:existentia"
+    },
+    {
+     "word": "persist",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. persistere",
+     "native": false,
+     "evidence": "etym.db:entry/43730",
+     "basis": "path:persistere"
+    },
+    {
+     "word": "resist",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. resistere",
+     "native": false,
+     "evidence": "etym.db:entry/17885",
+     "basis": "path:resistere"
+    },
+    {
+     "word": "substance",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. substantia",
+     "native": false,
+     "evidence": "etym.db:entry/6011",
+     "basis": "path:substantia"
+    }
+   ]
+  },
+  "ḱlew-": {
+   "pie_root": "ḱlew-",
+   "sense": "hear",
+   "lemmas": "OE hlysnan, hlūd, hlystan",
+   "members": [
+    {
+     "word": "listen",
+     "pos": [
+      "verb",
+      "noun"
+     ],
+     "path": "OE hlysnan",
+     "native": true,
+     "evidence": "etym.db:entry/4354",
+     "basis": "pie+path:hlysnan"
+    },
+    {
+     "word": "loud",
+     "pos": [
+      "adj"
+     ],
+     "path": "OE hlūd",
+     "native": true,
+     "evidence": "etym.db:entry/11813",
+     "basis": "pie+path:hlud"
+    },
+    {
+     "word": "aloud",
+     "pos": [
+      "adv"
+     ],
+     "path": "ME aloude < loud",
+     "native": true,
+     "evidence": "etym.db:entry/16406",
+     "basis": "path:loud"
+    },
+    {
+     "word": "list",
+     "pos": [
+      "verb"
+     ],
+     "path": "OE hlystan",
+     "native": true,
+     "evidence": "etym.db:entry/7390",
+     "basis": "path:hlystan"
+    }
+   ]
+  },
+  "wekʷ-": {
+   "pie_root": "wekʷ-",
+   "sense": "speak",
+   "lemmas": "L. vōx, vocō, vocātiō, vōcālis, vocābulum, invocō, ēvocō",
+   "members": [
+    {
+     "word": "voice",
+     "pos": [
+      "noun",
+      "verb"
+     ],
+     "path": "L. vōx",
+     "native": false,
+     "evidence": "etym.db:entry/4432",
+     "basis": "path:vox"
+    },
+    {
+     "word": "vocal",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. vōcālis < vōx",
+     "native": false,
+     "evidence": "etym.db:entry/5197",
+     "basis": "pie+path:vocalis"
+    },
+    {
+     "word": "vocation",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. vocātiō",
+     "native": false,
+     "evidence": "etym.db:entry/20204",
+     "basis": "pie+path:vocatio"
+    },
+    {
+     "word": "vowel",
+     "pos": [
+      "noun"
+     ],
+     "path": "OF vouel < L. vōcālis",
+     "native": false,
+     "evidence": "etym.db:entry/3107",
+     "basis": "pie+path:vouel"
+    },
+    {
+     "word": "vocabulary",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. vocābulum",
+     "native": false,
+     "evidence": "etym.db:entry/35690",
+     "basis": "pie"
+    },
+    {
+     "word": "vocative",
+     "pos": [
+      "adj",
+      "noun"
+     ],
+     "path": "L. vocātīvus",
+     "native": false,
+     "evidence": "etym.db:entry/3302",
+     "basis": "pie+path:vocativus"
+    },
+    {
+     "word": "invoke",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. invocō",
+     "native": false,
+     "evidence": "etym.db:entry/56963",
+     "basis": "pie"
+    },
+    {
+     "word": "invocation",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. invocātiō",
+     "native": false,
+     "evidence": "etym.db:entry/29383",
+     "basis": "path:invocatio"
+    },
+    {
+     "word": "evoke",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. ēvocō",
+     "native": false,
+     "evidence": "etym.db:entry/39726",
+     "basis": "pie+path:evoco"
+    },
+    {
+     "word": "convoke",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. convocō",
+     "native": false,
+     "evidence": "etym.db:entry/78255",
+     "basis": "pie"
+    },
+    {
+     "word": "vouch",
+     "pos": [
+      "verb"
+     ],
+     "path": "OF vochier < L. vocō",
+     "native": false,
+     "evidence": "etym.db:entry/30834",
+     "basis": "pie+path:vochier"
+    }
+   ]
+  },
+  "bʰuH-": {
+   "pie_root": "bʰuH-",
+   "sense": "become, be",
+   "lemmas": "OE bēon; L. futūrus; Gk φύσις, φύω",
+   "members": [
+    {
+     "word": "be",
+     "pos": [
+      "verb"
+     ],
+     "path": "OE bēon",
+     "native": true,
+     "evidence": "etym.db:entry/1186",
+     "basis": "pie+path:beon"
+    },
+    {
+     "word": "future",
+     "pos": [
+      "adj",
+      "noun"
+     ],
+     "path": "L. futūrus",
+     "native": false,
+     "evidence": "etym.db:entry/3129",
+     "basis": "pie+path:futurus"
+    },
+    {
+     "word": "physical",
+     "pos": [
+      "adj"
+     ],
+     "path": "Gk φυσικός",
+     "native": false,
+     "evidence": "etym.db:entry/23283",
+     "basis": "pie+path:φυσικος"
+    },
+    {
+     "word": "physics",
+     "pos": [
+      "noun"
+     ],
+     "path": "Gk φυσική",
+     "native": false,
+     "evidence": "etym.db:entry/9089",
+     "basis": "pie+path:φυσικη"
+    }
+   ]
+  },
+  "h₁es-": {
+   "pie_root": "h₁es-",
+   "sense": "be",
+   "lemmas": "OE is, eom, sōþ; L. esse, essentia, ēns, praesēns, absēns",
+   "members": [
+    {
+     "word": "is",
+     "pos": [
+      "verb"
+     ],
+     "path": "OE is",
+     "native": true,
+     "evidence": "etym.db:entry/1189",
+     "basis": "pie+path:is"
+    },
+    {
+     "word": "am",
+     "pos": [
+      "verb"
+     ],
+     "path": "OE eom",
+     "native": true,
+     "evidence": "etym.db:entry/10234",
+     "basis": "pie+path:eom"
+    },
+    {
+     "word": "are",
+     "pos": [
+      "verb"
+     ],
+     "path": "OE earun",
+     "native": true,
+     "evidence": "etym.db:entry/1192",
+     "basis": "path:earun"
+    },
+    {
+     "word": "sooth",
+     "pos": [
+      "noun",
+      "adj"
+     ],
+     "path": "OE sōþ",
+     "native": true,
+     "evidence": "etym.db:entry/80599",
+     "basis": "pie+path:soth"
+    },
+    {
+     "word": "essence",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. essentia",
+     "native": false,
+     "evidence": "etym.db:entry/35522",
+     "basis": "pie+path:essentia"
+    },
+    {
+     "word": "entity",
+     "pos": [
+      "noun"
+     ],
+     "path": "LL entitās < ēns",
+     "native": false,
+     "evidence": "etym.db:entry/14873",
+     "basis": "pie+path:entitas"
+    },
+    {
+     "word": "present",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. praesēns",
+     "native": false,
+     "evidence": "etym.db:entry/20675",
+     "basis": "path:praesens"
+    },
+    {
+     "word": "absent",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. absēns",
+     "native": false,
+     "evidence": "etym.db:entry/646",
+     "basis": "pie+path:absens"
+    }
+   ]
+  },
+  "gʷem-": {
+   "pie_root": "gʷem-",
+   "sense": "come",
+   "lemmas": "OE cuman; L. veniō, adveniō, conveniō, ēveniō, interveniō",
+   "members": [
+    {
+     "word": "come",
+     "pos": [
+      "verb"
+     ],
+     "path": "OE cuman",
+     "native": true,
+     "evidence": "etym.db:entry/5478",
+     "basis": "pie+path:cuman"
+    },
+    {
+     "word": "become",
+     "pos": [
+      "verb"
+     ],
+     "path": "OE becuman",
+     "native": true,
+     "evidence": "etym.db:entry/5363",
+     "basis": "pie+path:becuman"
+    },
+    {
+     "word": "advent",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. adventus",
+     "native": false,
+     "evidence": "etym.db:entry/16012",
+     "basis": "pie+path:adventus"
+    },
+    {
+     "word": "convene",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. conveniō",
+     "native": false,
+     "evidence": "etym.db:entry/53990",
+     "basis": "pie+path:convenio"
+    },
+    {
+     "word": "venue",
+     "pos": [
+      "noun"
+     ],
+     "path": "OF venue",
+     "native": false,
+     "evidence": "etym.db:entry/22826",
+     "basis": "pie+path:venue"
+    },
+    {
+     "word": "event",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. ēventus",
+     "native": false,
+     "evidence": "etym.db:entry/13018",
+     "basis": "pie+path:eventus"
+    },
+    {
+     "word": "intervene",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. interveniō",
+     "native": false,
+     "evidence": "etym.db:entry/29357",
+     "basis": "pie+path:intervenio"
+    }
+   ]
+  },
+  "ǵenh₁-": {
+   "pie_root": "ǵenh₁-",
+   "sense": "beget, be born",
+   "lemmas": "OE cynn, gecynde; L. gignō, genus, generō, nāscor, nātūra, nātiō; Gk γένεσις",
+   "members": [
+    {
+     "word": "kin",
+     "pos": [
+      "noun",
+      "adj"
+     ],
+     "path": "OE cynn",
+     "native": true,
+     "evidence": "etym.db:entry/8253",
+     "basis": "pie+path:cynn"
+    },
+    {
+     "word": "kind",
+     "pos": [
+      "noun",
+      "adj"
+     ],
+     "path": "OE gecynde",
+     "native": true,
+     "evidence": "etym.db:entry/4247",
+     "basis": "pie"
+    },
+    {
+     "word": "kindred",
+     "pos": [
+      "noun"
+     ],
+     "path": "ME kinrede < kin",
+     "native": true,
+     "evidence": "etym.db:entry/34216",
+     "basis": "path:kin"
+    },
+    {
+     "word": "genus",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. genus",
+     "native": false,
+     "evidence": "etym.db:entry/9719",
+     "basis": "pie+path:genus"
+    },
+    {
+     "word": "gender",
+     "pos": [
+      "noun"
+     ],
+     "path": "OF gendre < L. genus",
+     "native": false,
+     "evidence": "etym.db:entry/8582",
+     "basis": "pie+path:gendre"
+    },
+    {
+     "word": "generate",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. generō",
+     "native": false,
+     "evidence": "etym.db:entry/33995",
+     "basis": "pie+path:genero"
+    },
+    {
+     "word": "generation",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. generātiō",
+     "native": false,
+     "evidence": "etym.db:entry/8731",
+     "basis": "pie+path:generatio"
+    },
+    {
+     "word": "engender",
+     "pos": [
+      "verb"
+     ],
+     "path": "OF engendrer < L. ingenerō",
+     "native": false,
+     "evidence": "etym.db:entry/6512",
+     "basis": "path:engendrer"
+    },
+    {
+     "word": "genesis",
+     "pos": [
+      "noun"
+     ],
+     "path": "Gk γένεσις",
+     "native": false,
+     "evidence": "etym.db:entry/37453",
+     "basis": "path:γενεσις"
+    },
+    {
+     "word": "progeny",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. prōgeniēs",
+     "native": false,
+     "evidence": "etym.db:entry/13181",
+     "basis": "pie+path:progenies"
+    },
+    {
+     "word": "progenitor",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. prōgenitor",
+     "native": false,
+     "evidence": "etym.db:entry/32064",
+     "basis": "pie+path:progenitor"
+    },
+    {
+     "word": "native",
+     "pos": [
+      "adj",
+      "noun"
+     ],
+     "path": "L. nātīvus",
+     "native": false,
+     "evidence": "etym.db:entry/20368",
+     "basis": "pie+path:nativus"
+    },
+    {
+     "word": "nature",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. nātūra",
+     "native": false,
+     "evidence": "etym.db:entry/2683",
+     "basis": "pie+path:natura"
+    },
+    {
+     "word": "natal",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. nātālis",
+     "native": false,
+     "evidence": "etym.db:entry/4912",
+     "basis": "pie+path:natalis"
+    },
+    {
+     "word": "nation",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. nātiō",
+     "native": false,
+     "evidence": "etym.db:entry/23970",
+     "basis": "pie+path:natio"
+    },
+    {
+     "word": "innate",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. innātus",
+     "native": false,
+     "evidence": "etym.db:entry/29322",
+     "basis": "pie+path:innatus"
+    }
+   ]
+  },
+  "gʷeyh₃-": {
+   "pie_root": "gʷeyh₃-",
+   "sense": "live",
+   "lemmas": "OE cwic; L. vīvō, vīta, vīvidus; Gk βίος",
+   "members": [
+    {
+     "word": "quick",
+     "pos": [
+      "adj"
+     ],
+     "path": "OE cwic",
+     "native": true,
+     "evidence": "etym.db:entry/10471",
+     "basis": "pie+path:cwic"
+    },
+    {
+     "word": "quicken",
+     "pos": [
+      "verb"
+     ],
+     "path": "quick + -en",
+     "native": true,
+     "evidence": "etym.db:entry/19142",
+     "basis": "pie+path:quick"
+    },
+    {
+     "word": "vital",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. vītālis < vīta",
+     "native": false,
+     "evidence": "etym.db:entry/36456",
+     "basis": "pie+path:vitalis"
+    },
+    {
+     "word": "vitality",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. vītālitās",
+     "native": false,
+     "evidence": "etym.db:entry/44162",
+     "basis": "pie+path:vitalitas"
+    },
+    {
+     "word": "vivid",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. vīvidus",
+     "native": false,
+     "evidence": "etym.db:entry/25203",
+     "basis": "pie+path:vividus"
+    },
+    {
+     "word": "vivify",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. vīvificō",
+     "native": false,
+     "evidence": "etym.db:entry/1183",
+     "basis": "path:vivifico"
+    },
+    {
+     "word": "revive",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. revīvō",
+     "native": false,
+     "evidence": "etym.db:entry/30056",
+     "basis": "pie+path:revivo"
+    },
+    {
+     "word": "survive",
+     "pos": [
+      "verb"
+     ],
+     "path": "LL supervīvere",
+     "native": false,
+     "evidence": "etym.db:entry/30872",
+     "basis": "path:supervivere"
+    },
+    {
+     "word": "viable",
+     "pos": [
+      "adj"
+     ],
+     "path": "F viable < vie",
+     "native": false,
+     "evidence": "etym.db:entry/1445",
+     "basis": "pie"
+    },
+    {
+     "word": "vivacious",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. vīvāx",
+     "native": false,
+     "evidence": "etym.db:entry/37296",
+     "basis": "pie+path:vivax"
+    }
+   ]
+  },
+  "men-:think": {
+   "pie_root": "men-",
+   "sense": "think",
+   "lemmas": "OE gemynd; L. mēns, mentiō",
+   "members": [
+    {
+     "word": "mind",
+     "pos": [
+      "noun",
+      "verb"
+     ],
+     "path": "OE gemynd",
+     "native": true,
+     "evidence": "etym.db:entry/3017",
+     "basis": "pie+path:gemynd"
+    },
+    {
+     "word": "remind",
+     "pos": [
+      "verb"
+     ],
+     "path": "re- + mind",
+     "native": true,
+     "evidence": "etym.db:entry/30008",
+     "basis": "path:re-"
+    },
+    {
+     "word": "mental",
+     "pos": [
+      "adj"
+     ],
+     "path": "LL mentālis < mēns",
+     "native": false,
+     "evidence": "etym.db:entry/2393",
+     "basis": "pie+path:mentalis"
+    },
+    {
+     "word": "mention",
+     "pos": [
+      "noun",
+      "verb"
+     ],
+     "path": "L. mentiō",
+     "native": false,
+     "evidence": "etym.db:entry/29582",
+     "basis": "path:mentio"
+    }
+   ]
+  },
+  "dʰeh₁-": {
+   "pie_root": "dʰeh₁-",
+   "sense": "put, place",
+   "lemmas": "OE dōn, dǣd, dōm; Gk θέσις, θέμα, τίθημι",
+   "members": [
+    {
+     "word": "do",
+     "pos": [
+      "verb"
+     ],
+     "path": "OE dōn",
+     "native": true,
+     "evidence": "etym.db:entry/4929",
+     "basis": "pie+path:don"
+    },
+    {
+     "word": "deed",
+     "pos": [
+      "noun"
+     ],
+     "path": "OE dǣd",
+     "native": true,
+     "evidence": "etym.db:entry/23560",
+     "basis": "pie+path:daed"
+    },
+    {
+     "word": "doom",
+     "pos": [
+      "noun"
+     ],
+     "path": "OE dōm",
+     "native": true,
+     "evidence": "etym.db:entry/10823",
+     "basis": "pie+path:dom"
+    },
+    {
+     "word": "theme",
+     "pos": [
+      "noun"
+     ],
+     "path": "Gk θέμα",
+     "native": false,
+     "evidence": "etym.db:entry/17795",
+     "basis": "pie+path:θεμα"
+    },
+    {
+     "word": "thesis",
+     "pos": [
+      "noun"
+     ],
+     "path": "Gk θέσις",
+     "native": false,
+     "evidence": "etym.db:entry/14445",
+     "basis": "pie+path:θεσις"
+    },
+    {
+     "word": "synthesis",
+     "pos": [
+      "noun"
+     ],
+     "path": "Gk σύνθεσις",
+     "native": false,
+     "evidence": "etym.db:entry/14442",
+     "basis": "pie+path:συνθεσις"
+    },
+    {
+     "word": "antithesis",
+     "pos": [
+      "noun"
+     ],
+     "path": "Gk ἀντίθεσις",
+     "native": false,
+     "evidence": "etym.db:entry/56275",
+     "basis": "pie+path:αντιθεσις"
+    },
+    {
+     "word": "hypothesis",
+     "pos": [
+      "noun"
+     ],
+     "path": "Gk ὑπόθεσις",
+     "native": false,
+     "evidence": "etym.db:entry/14431",
+     "basis": "pie+path:υποθεσις"
+    },
+    {
+     "word": "epithet",
+     "pos": [
+      "noun"
+     ],
+     "path": "Gk ἐπίθετον",
+     "native": false,
+     "evidence": "etym.db:entry/37478",
+     "basis": "pie+path:επιθετον"
+    }
+   ]
+  },
+  "bʰer-": {
+   "pie_root": "bʰer-",
+   "sense": "carry, bear",
+   "lemmas": "OE beran, byrþen, bǣr, bearn; L. ferō, fertilis, offerō, sufferō, cōnferō, trānsferō",
+   "members": [
+    {
+     "word": "bear",
+     "pos": [
+      "verb"
+     ],
+     "path": "OE beran",
+     "native": true,
+     "evidence": "etym.db:entry/5281",
+     "basis": "pie+path:beran"
+    },
+    {
+     "word": "birth",
+     "pos": [
+      "noun"
+     ],
+     "path": "ME burthe",
+     "native": true,
+     "evidence": "etym.db:entry/988",
+     "basis": "pie+path:burthe"
+    },
+    {
+     "word": "burden",
+     "pos": [
+      "noun"
+     ],
+     "path": "OE byrþen",
+     "native": true,
+     "evidence": "etym.db:entry/8540",
+     "basis": "pie+path:byrthen"
+    },
+    {
+     "word": "bier",
+     "pos": [
+      "noun"
+     ],
+     "path": "OE bǣr",
+     "native": true,
+     "evidence": "etym.db:entry/17603",
+     "basis": "pie+path:baer"
+    },
+    {
+     "word": "bairn",
+     "pos": [
+      "noun"
+     ],
+     "path": "OE bearn",
+     "native": true,
+     "evidence": "etym.db:entry/21835",
+     "basis": "pie+path:bearn"
+    },
+    {
+     "word": "fertile",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. fertilis",
+     "native": false,
+     "evidence": "etym.db:entry/15521",
+     "basis": "path:fertilis"
+    },
+    {
+     "word": "offer",
+     "pos": [
+      "verb"
+     ],
+     "path": "OE offrian < L. offerō",
+     "native": true,
+     "evidence": "etym.db:entry/13516",
+     "basis": "pie+path:offrian"
+    },
+    {
+     "word": "suffer",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. sufferō",
+     "native": false,
+     "evidence": "etym.db:entry/34140",
+     "basis": "pie"
+    },
+    {
+     "word": "confer",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. cōnferō",
+     "native": false,
+     "evidence": "etym.db:entry/28434",
+     "basis": "pie+path:confero"
+    },
+    {
+     "word": "transfer",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. trānsferō",
+     "native": false,
+     "evidence": "etym.db:entry/24079",
+     "basis": "pie+path:transfero"
+    },
+    {
+     "word": "metaphor",
+     "pos": [
+      "noun"
+     ],
+     "path": "Gk μεταφορά",
+     "native": false,
+     "evidence": "etym.db:entry/6135",
+     "basis": "pie+path:μεταφορα"
+    }
+   ]
+  },
+  "dʰer-:hold": {
+   "pie_root": "dʰer-",
+   "sense": "hold, support",
+   "lemmas": "L. firmus, affirmō, cōnfirmō, firmāmentum; Gk θρόνος",
+   "members": [
+    {
+     "word": "firm",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. firmus",
+     "native": false,
+     "evidence": "etym.db:entry/25008",
+     "basis": "pie+path:firmus"
+    },
+    {
+     "word": "affirm",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. affirmō",
+     "native": false,
+     "evidence": "etym.db:entry/52535",
+     "basis": "pie"
+    },
+    {
+     "word": "confirm",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. cōnfirmō",
+     "native": false,
+     "evidence": "etym.db:entry/20333",
+     "basis": "pie"
+    },
+    {
+     "word": "infirm",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. īnfirmus",
+     "native": false,
+     "evidence": "etym.db:entry/66664",
+     "basis": "pie+path:infirmus"
+    },
+    {
+     "word": "firmament",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. firmāmentum",
+     "native": false,
+     "evidence": "etym.db:entry/43891",
+     "basis": "pie+path:firmamentum"
+    },
+    {
+     "word": "throne",
+     "pos": [
+      "noun"
+     ],
+     "path": "Gk θρόνος",
+     "native": false,
+     "evidence": "etym.db:entry/2580",
+     "basis": "pie+path:θρονος"
+    }
+   ]
+  },
+  "wert-": {
+   "pie_root": "wert-",
+   "sense": "turn",
+   "lemmas": "OE weorþan, wyrd; L. vertō, revertō, āvertō, convertō, versus, adversus",
+   "members": [
+    {
+     "word": "worth",
+     "pos": [
+      "verb"
+     ],
+     "path": "OE weorþan",
+     "native": true,
+     "evidence": "etym.db:entry/30794",
+     "basis": "pie+path:weorthan"
+    },
+    {
+     "word": "weird",
+     "pos": [
+      "noun",
+      "adj"
+     ],
+     "path": "OE wyrd",
+     "native": true,
+     "evidence": "etym.db:entry/10896",
+     "basis": "pie+path:wyrd"
+    },
+    {
+     "word": "revert",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. revertō",
+     "native": false,
+     "evidence": "etym.db:entry/30052",
+     "basis": "pie+path:reverto"
+    },
+    {
+     "word": "avert",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. āvertō",
+     "native": false,
+     "evidence": "etym.db:entry/21375",
+     "basis": "pie"
+    },
+    {
+     "word": "convert",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. convertō",
+     "native": false,
+     "evidence": "etym.db:entry/25665",
+     "basis": "pie+path:converto"
+    },
+    {
+     "word": "divert",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. dīvertō",
+     "native": false,
+     "evidence": "etym.db:entry/48554",
+     "basis": "pie"
+    },
+    {
+     "word": "invert",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. invertō",
+     "native": false,
+     "evidence": "etym.db:entry/26000",
+     "basis": "pie"
+    },
+    {
+     "word": "verse",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. versus",
+     "native": false,
+     "evidence": "etym.db:entry/22514",
+     "basis": "pie+path:versus"
+    },
+    {
+     "word": "version",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. versiō",
+     "native": false,
+     "evidence": "etym.db:entry/36261",
+     "basis": "pie+path:versio"
+    },
+    {
+     "word": "adverse",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. adversus",
+     "native": false,
+     "evidence": "etym.db:entry/25634",
+     "basis": "pie+path:adversus"
+    },
+    {
+     "word": "versatile",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. versātilis",
+     "native": false,
+     "evidence": "etym.db:entry/17561",
+     "basis": "pie+path:versatilis"
+    }
+   ]
+  },
+  "weǵʰ-": {
+   "pie_root": "weǵʰ-",
+   "sense": "carry, convey",
+   "lemmas": "OE wegan, weg, wæġn; L. vehō, vehiculum, vector, via",
+   "members": [
+    {
+     "word": "weigh",
+     "pos": [
+      "verb"
+     ],
+     "path": "OE wegan",
+     "native": true,
+     "evidence": "etym.db:entry/16157",
+     "basis": "pie+path:wegan"
+    },
+    {
+     "word": "way",
+     "pos": [
+      "noun"
+     ],
+     "path": "OE weg",
+     "native": true,
+     "evidence": "etym.db:entry/10745",
+     "basis": "pie+path:weg"
+    },
+    {
+     "word": "wain",
+     "pos": [
+      "noun"
+     ],
+     "path": "OE wæġn",
+     "native": true,
+     "evidence": "etym.db:entry/88660",
+     "basis": "pie+path:waegn"
+    },
+    {
+     "word": "wagon",
+     "pos": [
+      "noun"
+     ],
+     "path": "MDu wagen",
+     "native": true,
+     "evidence": "etym.db:entry/37147",
+     "basis": "pie+path:wagen"
+    },
+    {
+     "word": "vehicle",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. vehiculum",
+     "native": false,
+     "evidence": "etym.db:entry/14680",
+     "basis": "pie+path:vehiculum"
+    },
+    {
+     "word": "vector",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. vector",
+     "native": false,
+     "evidence": "etym.db:entry/11463",
+     "basis": "pie+path:vector"
+    },
+    {
+     "word": "convection",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. convectiō",
+     "native": false,
+     "evidence": "etym.db:entry/48834",
+     "basis": "path:convectio"
+    },
+    {
+     "word": "convey",
+     "pos": [
+      "verb"
+     ],
+     "path": "AN conveier < L. via",
+     "native": false,
+     "evidence": "etym.db:entry/41235",
+     "basis": "path:conveier"
+    }
+   ]
+  },
+  "sed-": {
+   "pie_root": "sed-",
+   "sense": "sit, sink",
+   "lemmas": "OE sittan, settan, setl; L. sedeō, subsīdō, sedimentum",
+   "members": [
+    {
+     "word": "sit",
+     "pos": [
+      "verb"
+     ],
+     "path": "OE sittan",
+     "native": true,
+     "evidence": "etym.db:entry/6603",
+     "basis": "pie+path:sittan"
+    },
+    {
+     "word": "set",
+     "pos": [
+      "verb"
+     ],
+     "path": "OE settan",
+     "native": true,
+     "evidence": "etym.db:entry/6450",
+     "basis": "pie+path:settan"
+    },
+    {
+     "word": "seat",
+     "pos": [
+      "noun"
+     ],
+     "path": "ON sæti",
+     "native": true,
+     "evidence": "etym.db:entry/22526",
+     "basis": "pie+path:saeti"
+    },
+    {
+     "word": "settle",
+     "pos": [
+      "verb"
+     ],
+     "path": "OE setlan",
+     "native": true,
+     "evidence": "etym.db:entry/8008",
+     "basis": "path:setlan"
+    },
+    {
+     "word": "saddle",
+     "pos": [
+      "noun"
+     ],
+     "path": "OE sadol",
+     "native": true,
+     "evidence": "etym.db:entry/55897",
+     "basis": "pie+path:sadol"
+    },
+    {
+     "word": "sediment",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. sedimentum",
+     "native": false,
+     "evidence": "etym.db:entry/66454",
+     "basis": "pie+path:sedimentum"
+    },
+    {
+     "word": "sedentary",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. sedentārius",
+     "native": false,
+     "evidence": "etym.db:entry/6543",
+     "basis": "pie+path:sedentarius"
+    },
+    {
+     "word": "subside",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. subsīdō",
+     "native": false,
+     "evidence": "etym.db:entry/30457",
+     "basis": "path:subsido"
+    },
+    {
+     "word": "reside",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. resideō",
+     "native": false,
+     "evidence": "etym.db:entry/30035",
+     "basis": "pie+path:resideo"
+    },
+    {
+     "word": "preside",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. praesideō",
+     "native": false,
+     "evidence": "etym.db:entry/62964",
+     "basis": "pie"
+    },
+    {
+     "word": "session",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. sessiō",
+     "native": false,
+     "evidence": "etym.db:entry/37941",
+     "basis": "pie+path:sessio"
+    }
+   ]
+  },
+  "gʷʰen-": {
+   "pie_root": "gʷʰen-",
+   "sense": "strike, kill",
+   "lemmas": "OE bana; L. dēfendō, offendō",
+   "members": [
+    {
+     "word": "bane",
+     "pos": [
+      "noun"
+     ],
+     "path": "OE bana",
+     "native": true,
+     "evidence": "etym.db:entry/19622",
+     "basis": "pie+path:bana"
+    },
+    {
+     "word": "defend",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. dēfendō",
+     "native": false,
+     "evidence": "etym.db:entry/24857",
+     "basis": "pie+path:defendo"
+    },
+    {
+     "word": "defence",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. dēfēnsa",
+     "native": false,
+     "evidence": "etym.db:entry/26432",
+     "basis": "path:defensa"
+    },
+    {
+     "word": "offend",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. offendō",
+     "native": false,
+     "evidence": "etym.db:entry/29678",
+     "basis": "pie+path:offendo"
+    },
+    {
+     "word": "offense",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. offensa",
+     "native": false,
+     "evidence": "etym.db:entry/20811",
+     "basis": "pie+path:offensa"
+    }
+   ]
+  },
+  "meǵh₂-": {
+   "pie_root": "meǵh₂-",
+   "sense": "great",
+   "lemmas": "OE micel; L. magnus, māior, maximus, māiestās",
+   "members": [
+    {
+     "word": "much",
+     "pos": [
+      "adj"
+     ],
+     "path": "OE myċel",
+     "native": true,
+     "evidence": "etym.db:entry/19097",
+     "basis": "pie+path:mycel"
+    },
+    {
+     "word": "mickle",
+     "pos": [
+      "adj"
+     ],
+     "path": "OE micel",
+     "native": true,
+     "evidence": "etym.db:entry/52439",
+     "basis": "path:micel"
+    },
+    {
+     "word": "magnitude",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. magnitūdō",
+     "native": false,
+     "evidence": "etym.db:entry/33709",
+     "basis": "path:magnitudo"
+    },
+    {
+     "word": "magnify",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. magnificāre",
+     "native": false,
+     "evidence": "etym.db:entry/61130",
+     "basis": "path:magnificare"
+    },
+    {
+     "word": "major",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. māior",
+     "native": false,
+     "evidence": "etym.db:entry/13393",
+     "basis": "path:maior"
+    },
+    {
+     "word": "majesty",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. maiestātem",
+     "native": false,
+     "evidence": "etym.db:entry/12832",
+     "basis": "path:maiestatem"
+    },
+    {
+     "word": "magnate",
+     "pos": [
+      "noun"
+     ],
+     "path": "LL magnās",
+     "native": false,
+     "evidence": "etym.db:entry/20360",
+     "basis": "path:magnas"
+    }
+   ]
+  },
+  "h₃reǵ-": {
+   "pie_root": "h₃reǵ-",
+   "sense": "direct, rule",
+   "lemmas": "L. regō, rēx, rēgālis, rēgnum, regimen",
+   "members": [
+    {
+     "word": "reign",
+     "pos": [
+      "noun",
+      "verb"
+     ],
+     "path": "OF reigne < L. rēgnum",
+     "native": false,
+     "evidence": "etym.db:entry/33905",
+     "basis": "pie+path:regnum"
+    },
+    {
+     "word": "regal",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. rēgālis",
+     "native": false,
+     "evidence": "etym.db:entry/35570",
+     "basis": "pie+path:regalis"
+    },
+    {
+     "word": "royal",
+     "pos": [
+      "adj"
+     ],
+     "path": "OF roial < L. rēgālis",
+     "native": false,
+     "evidence": "etym.db:entry/19825",
+     "basis": "pie+path:roial"
+    },
+    {
+     "word": "realm",
+     "pos": [
+      "noun"
+     ],
+     "path": "OF reaume < L. regimen",
+     "native": false,
+     "evidence": "etym.db:entry/23177",
+     "basis": "pie+path:reaume"
+    },
+    {
+     "word": "regent",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. regēns",
+     "native": false,
+     "evidence": "etym.db:entry/54964",
+     "basis": "pie+path:regens"
+    },
+    {
+     "word": "regime",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. regimen",
+     "native": false,
+     "evidence": "etym.db:entry/2957",
+     "basis": "pie+path:regimen"
+    }
+   ]
+  },
+  "ḱley-": {
+   "pie_root": "ḱley-",
+   "sense": "lean",
+   "lemmas": "OE hlinian; L. clīnō, inclīnō, reclīnō, cliēns",
+   "members": [
+    {
+     "word": "lean",
+     "pos": [
+      "verb"
+     ],
+     "path": "OE hlinian",
+     "native": true,
+     "evidence": "etym.db:entry/5768",
+     "basis": "pie+path:hlinian"
+    },
+    {
+     "word": "incline",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. inclīnō",
+     "native": false,
+     "evidence": "etym.db:entry/39051",
+     "basis": "pie+path:inclino"
+    },
+    {
+     "word": "recline",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. reclīnō",
+     "native": false,
+     "evidence": "etym.db:entry/42933",
+     "basis": "pie"
+    },
+    {
+     "word": "client",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. cliēns",
+     "native": false,
+     "evidence": "etym.db:entry/24709",
+     "basis": "pie+path:cliens"
+    }
+   ]
+  },
+  "ḱweyt-": {
+   "pie_root": "ḱweyt-",
+   "sense": "white, bright",
+   "lemmas": "OE hwīt",
+   "members": [
+    {
+     "word": "white",
+     "pos": [
+      "adj",
+      "noun",
+      "verb"
+     ],
+     "path": "OE hwīt",
+     "native": true,
+     "evidence": "etym.db:entry/2466",
+     "basis": "pie+path:hwit"
+    },
+    {
+     "word": "whiten",
+     "pos": [
+      "verb"
+     ],
+     "path": "ME whitenen",
+     "native": true,
+     "evidence": "etym.db:entry/42800",
+     "basis": "path:whitenen"
+    }
+   ]
+  },
+  "sh₂ews-": {
+   "pie_root": "sh₂ews-",
+   "sense": "dry",
+   "lemmas": "OE sēar; Gk αὐστηρός",
+   "members": [
+    {
+     "word": "sear",
+     "pos": [
+      "verb",
+      "adj"
+     ],
+     "path": "OE sēar",
+     "native": true,
+     "evidence": "etym.db:entry/38188",
+     "basis": "pie+path:sear"
+    },
+    {
+     "word": "sere",
+     "pos": [
+      "adj"
+     ],
+     "path": "OE sēar",
+     "native": true,
+     "evidence": "etym.db:entry/78135",
+     "basis": "path:sear"
+    },
+    {
+     "word": "austere",
+     "pos": [
+      "adj"
+     ],
+     "path": "Gk αὐστηρός",
+     "native": false,
+     "evidence": "etym.db:entry/52335",
+     "basis": "path:αυστηρος"
+    }
+   ]
+  },
+  "preyH-": {
+   "pie_root": "preyH-",
+   "sense": "love, please",
+   "lemmas": "OE frēond",
+   "members": [
+    {
+     "word": "friend",
+     "pos": [
+      "noun",
+      "verb"
+     ],
+     "path": "OE frēond",
+     "native": true,
+     "evidence": "etym.db:entry/4242",
+     "basis": "pie+path:freond"
+    }
+   ]
+  },
+  "bʰeyd-": {
+   "pie_root": "bʰeyd-",
+   "sense": "split",
+   "lemmas": "OE bītan; L. findō, fissūra",
+   "members": [
+    {
+     "word": "bite",
+     "pos": [
+      "verb",
+      "noun"
+     ],
+     "path": "OE bītan",
+     "native": true,
+     "evidence": "etym.db:entry/4358",
+     "basis": "pie+path:bitan"
+    },
+    {
+     "word": "fissure",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. fissūra",
+     "native": false,
+     "evidence": "etym.db:entry/48970",
+     "basis": "pie+path:fissura"
+    },
+    {
+     "word": "fission",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. fissiō",
+     "native": false,
+     "evidence": "etym.db:entry/64210",
+     "basis": "pie+path:fissio"
+    },
+    {
+     "word": "fissile",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. fissilis",
+     "native": false,
+     "evidence": "etym.db:entry/60843",
+     "basis": "path:fissilis"
+    }
+   ]
+  },
+  "h₃ekʷ-": {
+   "pie_root": "h₃ekʷ-",
+   "sense": "see",
+   "lemmas": "OE ēage; L. oculus; Gk ὀπτικός, σύνοψις",
+   "members": [
+    {
+     "word": "eye",
+     "pos": [
+      "noun",
+      "verb"
+     ],
+     "path": "OE ēage",
+     "native": true,
+     "evidence": "etym.db:entry/4381",
+     "basis": "pie+path:eage"
+    },
+    {
+     "word": "ocular",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. oculus",
+     "native": false,
+     "evidence": "etym.db:entry/40757",
+     "basis": "pie+path:oculus"
+    },
+    {
+     "word": "optic",
+     "pos": [
+      "adj"
+     ],
+     "path": "Gk ὀπτικός",
+     "native": false,
+     "evidence": "etym.db:entry/41156",
+     "basis": "path:οπτικος"
+    },
+    {
+     "word": "optical",
+     "pos": [
+      "adj"
+     ],
+     "path": "optic + -al",
+     "native": true,
+     "evidence": "etym.db:entry/39931",
+     "basis": "path:optic"
+    },
+    {
+     "word": "synopsis",
+     "pos": [
+      "noun"
+     ],
+     "path": "Gk σύνοψις",
+     "native": false,
+     "evidence": "etym.db:entry/14443",
+     "basis": "pie+path:συνοψις"
+    },
+    {
+     "word": "synoptic",
+     "pos": [
+      "adj"
+     ],
+     "path": "Gk συνοπτικός",
+     "native": false,
+     "evidence": "etym.db:entry/37418",
+     "basis": "path:συνοπτικος"
+    }
+   ]
+  },
+  "h₁ey-": {
+   "pie_root": "h₁ey-",
+   "sense": "go",
+   "lemmas": "L. eō, exeō, exitus, trānseō, iter, circumeō",
+   "members": [
+    {
+     "word": "exit",
+     "pos": [
+      "noun",
+      "verb"
+     ],
+     "path": "L. exitus",
+     "native": false,
+     "evidence": "etym.db:entry/4873",
+     "basis": "path:exitus"
+    },
+    {
+     "word": "transit",
+     "pos": [
+      "noun",
+      "verb"
+     ],
+     "path": "L. trānsitus",
+     "native": false,
+     "evidence": "etym.db:entry/38262",
+     "basis": "pie"
+    },
+    {
+     "word": "itinerary",
+     "pos": [
+      "noun"
+     ],
+     "path": "LL itinerārium",
+     "native": false,
+     "evidence": "etym.db:entry/8840",
+     "basis": "pie+path:itinerarium"
+    },
+    {
+     "word": "itinerant",
+     "pos": [
+      "adj"
+     ],
+     "path": "LL itinerantem",
+     "native": false,
+     "evidence": "etym.db:entry/34778",
+     "basis": "path:itinerantem"
+    },
+    {
+     "word": "circuit",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. circuitus",
+     "native": false,
+     "evidence": "etym.db:entry/10565",
+     "basis": "path:circuitus"
+    },
+    {
+     "word": "issue",
+     "pos": [
+      "noun",
+      "verb"
+     ],
+     "path": "OF issir < L. exeō",
+     "native": false,
+     "evidence": "etym.db:entry/34647",
+     "basis": "pie+path:issir"
+    }
+   ]
+  },
+  "h₁ep-": {
+   "pie_root": "h₁ep-",
+   "sense": "grasp, reach",
+   "lemmas": "L. apīscor, aptus, adipīscor",
+   "members": [
+    {
+     "word": "apt",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. aptus",
+     "native": false,
+     "evidence": "etym.db:entry/18707",
+     "basis": "path:aptus"
+    },
+    {
+     "word": "aptitude",
+     "pos": [
+      "noun"
+     ],
+     "path": "LL aptitūdō",
+     "native": false,
+     "evidence": "etym.db:entry/43787",
+     "basis": "path:aptitudo"
+    },
+    {
+     "word": "adept",
+     "pos": [
+      "adj",
+      "noun"
+     ],
+     "path": "L. adeptus",
+     "native": false,
+     "evidence": "etym.db:entry/26030",
+     "basis": "path:adeptus"
+    },
+    {
+     "word": "inept",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. ineptus",
+     "native": false,
+     "evidence": "etym.db:entry/20742",
+     "basis": "path:ineptus"
+    }
+   ]
+  },
+  "ǵʰers-": {
+   "pie_root": "ǵʰers-",
+   "sense": "bristle, thrill",
+   "lemmas": "L. horreō, horror, hirsūtus",
+   "members": [
+    {
+     "word": "horror",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. horror",
+     "native": false,
+     "evidence": "etym.db:entry/34828",
+     "basis": "pie+path:horror"
+    },
+    {
+     "word": "horrid",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. horridus",
+     "native": false,
+     "evidence": "etym.db:entry/13964",
+     "basis": "pie+path:horridus"
+    },
+    {
+     "word": "horrible",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. horribilis",
+     "native": false,
+     "evidence": "etym.db:entry/39429",
+     "basis": "path:horribilis"
+    },
+    {
+     "word": "abhor",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. abhorreō",
+     "native": false,
+     "evidence": "etym.db:entry/357",
+     "basis": "pie+path:abhorreo"
+    },
+    {
+     "word": "hirsute",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. hirsūtus",
+     "native": false,
+     "evidence": "etym.db:entry/13797",
+     "basis": "path:hirsutus"
+    },
+    {
+     "word": "horripilation",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. horripilātiō",
+     "native": false,
+     "evidence": "etym.db:entry/29218",
+     "basis": "path:horripilatio"
+    }
+   ]
+  },
+  "ǵʰew-": {
+   "pie_root": "ǵʰew-",
+   "sense": "pour",
+   "lemmas": "L. fundō, effundō, īnfundō, fūsiō",
+   "members": [
+    {
+     "word": "effuse",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. effundere",
+     "native": false,
+     "evidence": "etym.db:entry/104221",
+     "basis": "path:effundere"
+    },
+    {
+     "word": "effusion",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. effūsiō",
+     "native": false,
+     "evidence": "etym.db:entry/66170",
+     "basis": "path:effusio"
+    },
+    {
+     "word": "infuse",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. īnfundō",
+     "native": false,
+     "evidence": "etym.db:entry/59577",
+     "basis": "path:infundo"
+    },
+    {
+     "word": "infusion",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. īnfūsiō",
+     "native": false,
+     "evidence": "etym.db:entry/73317",
+     "basis": "path:infusio"
+    },
+    {
+     "word": "fusion",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. fūsiō",
+     "native": false,
+     "evidence": "etym.db:entry/39140",
+     "basis": "path:fusio"
+    }
+   ]
+  },
+  "neḱ-": {
+   "pie_root": "neḱ-",
+   "sense": "perish, destroy",
+   "lemmas": "L. nex, perniciēs, noceō, internecīnus",
+   "members": [
+    {
+     "word": "pernicious",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. perniciōsus",
+     "native": false,
+     "evidence": "etym.db:entry/19793",
+     "basis": "pie+path:perniciosus"
+    },
+    {
+     "word": "internecine",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. internecīnus",
+     "native": false,
+     "evidence": "etym.db:entry/57515",
+     "basis": "path:internecinus"
+    },
+    {
+     "word": "noxious",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. noxius",
+     "native": false,
+     "evidence": "etym.db:entry/35454",
+     "basis": "pie+path:noxius"
+    }
+   ]
+  },
+  "peth₂-": {
+   "pie_root": "peth₂-",
+   "sense": "fly, fall",
+   "lemmas": "OE feþer",
+   "members": [
+    {
+     "word": "feather",
+     "pos": [
+      "noun",
+      "verb"
+     ],
+     "path": "OE feþer",
+     "native": true,
+     "evidence": "etym.db:entry/9732",
+     "basis": "pie+path:fether"
+    }
+   ]
+  },
+  "bʰeh₂-": {
+   "pie_root": "bʰeh₂-",
+   "sense": "shine, appear",
+   "lemmas": "Gk φαίνω, φαινόμενον, φάντασμα, ἐπιφάνεια",
+   "members": [
+    {
+     "word": "phenomenon",
+     "pos": [
+      "noun"
+     ],
+     "path": "Gk φαινόμενον",
+     "native": false,
+     "evidence": "etym.db:entry/14438",
+     "basis": "pie+path:φαινομενον"
+    },
+    {
+     "word": "epiphany",
+     "pos": [
+      "noun"
+     ],
+     "path": "Gk ἐπιφάνεια",
+     "native": false,
+     "evidence": "etym.db:entry/11456",
+     "basis": "pie+path:επιφανεια"
+    },
+    {
+     "word": "diaphanous",
+     "pos": [
+      "adj"
+     ],
+     "path": "Gk διαφανής",
+     "native": false,
+     "evidence": "etym.db:entry/12951",
+     "basis": "path:διαφανης"
+    },
+    {
+     "word": "phantom",
+     "pos": [
+      "noun"
+     ],
+     "path": "Gk φάντασμα",
+     "native": false,
+     "evidence": "etym.db:entry/37565",
+     "basis": "pie+path:φαντασμα"
+    },
+    {
+     "word": "phantasm",
+     "pos": [
+      "noun"
+     ],
+     "path": "Gk φάντασμα",
+     "native": false,
+     "evidence": "etym.db:entry/37564",
+     "basis": "pie+path:φαντασμα"
+    }
+   ]
+  },
+  "tep-": {
+   "pie_root": "tep-",
+   "sense": "be warm",
+   "lemmas": "L. tepeō, tepidus",
+   "members": [
+    {
+     "word": "tepid",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. tepidus",
+     "native": false,
+     "evidence": "etym.db:entry/10470",
+     "basis": "pie+path:tepidus"
+    }
+   ]
+  },
+  "steyg-": {
+   "pie_root": "steyg-",
+   "sense": "sharp, prick",
+   "lemmas": "L. īnstīgō; Gk στίγμα",
+   "members": [
+    {
+     "word": "instigate",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. īnstīgō",
+     "native": false,
+     "evidence": "etym.db:entry/55270",
+     "basis": "path:instigo"
+    },
+    {
+     "word": "stigma",
+     "pos": [
+      "noun"
+     ],
+     "path": "Gk στίγμα",
+     "native": false,
+     "evidence": "etym.db:entry/37286",
+     "basis": "path:στιγμα"
+    }
+   ]
+  },
+  "pleth₂-": {
+   "pie_root": "pleth₂-",
+   "sense": "broad, flat",
+   "lemmas": "OE feld; Gk πλατύς; L. platea",
+   "members": [
+    {
+     "word": "field",
+     "pos": [
+      "noun"
+     ],
+     "path": "OE feld",
+     "native": true,
+     "evidence": "etym.db:entry/7689",
+     "basis": "pie+path:feld"
+    },
+    {
+     "word": "flat",
+     "pos": [
+      "adj"
+     ],
+     "path": "ON flatr",
+     "native": true,
+     "evidence": "etym.db:entry/7116",
+     "basis": "pie+path:flatr"
+    },
+    {
+     "word": "place",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. platea",
+     "native": false,
+     "evidence": "etym.db:entry/20584",
+     "basis": "pie+path:platea"
+    },
+    {
+     "word": "plaza",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. platea",
+     "native": false,
+     "evidence": "etym.db:entry/4116",
+     "basis": "pie+path:platea"
+    },
+    {
+     "word": "plateau",
+     "pos": [
+      "noun"
+     ],
+     "path": "OF platel",
+     "native": false,
+     "evidence": "etym.db:entry/57980",
+     "basis": "pie"
+    },
+    {
+     "word": "plate",
+     "pos": [
+      "noun"
+     ],
+     "path": "OF plate",
+     "native": false,
+     "evidence": "etym.db:entry/7334",
+     "basis": "path:plate"
+    }
+   ]
+  },
+  "weyh₁-": {
+   "pie_root": "weyh₁-",
+   "sense": "twist, plait",
+   "lemmas": "OE wīr, wīþig",
+   "members": [
+    {
+     "word": "wire",
+     "pos": [
+      "noun"
+     ],
+     "path": "OE wīr",
+     "native": true,
+     "evidence": "etym.db:entry/8495",
+     "basis": "path:wir"
+    },
+    {
+     "word": "withy",
+     "pos": [
+      "noun"
+     ],
+     "path": "OE wīþig",
+     "native": true,
+     "evidence": "etym.db:entry/27997",
+     "basis": "path:withig"
+    }
+   ]
+  },
+  "syewH-": {
+   "pie_root": "syewH-",
+   "sense": "sew",
+   "lemmas": "OE sīwian, sēam; L. suō, sūtūra",
+   "members": [
+    {
+     "word": "sew",
+     "pos": [
+      "verb"
+     ],
+     "path": "OE sīwian",
+     "native": true,
+     "evidence": "etym.db:entry/6455",
+     "basis": "pie+path:siwian"
+    },
+    {
+     "word": "seam",
+     "pos": [
+      "noun"
+     ],
+     "path": "OE sēam",
+     "native": true,
+     "evidence": "etym.db:entry/8106",
+     "basis": "pie+path:seam"
+    },
+    {
+     "word": "suture",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. sūtūra",
+     "native": false,
+     "evidence": "etym.db:entry/38524",
+     "basis": "pie+path:sutura"
+    }
+   ]
+  },
+  "h₂eys-": {
+   "pie_root": "h₂eys-",
+   "sense": "seek, wish",
+   "lemmas": "OE āscian",
+   "members": [
+    {
+     "word": "ask",
+     "pos": [
+      "verb"
+     ],
+     "path": "OE āscian",
+     "native": true,
+     "evidence": "etym.db:entry/2133",
+     "basis": "pie+path:ascian"
+    }
+   ]
+  },
+  "h₂enh₁-": {
+   "pie_root": "h₂enh₁-",
+   "sense": "breathe",
+   "lemmas": "L. anima, animus, animō",
+   "members": [
+    {
+     "word": "animate",
+     "pos": [
+      "verb",
+      "adj"
+     ],
+     "path": "L. animō",
+     "native": false,
+     "evidence": "etym.db:entry/44073",
+     "basis": "pie+path:animo"
+    },
+    {
+     "word": "inanimate",
+     "pos": [
+      "adj"
+     ],
+     "path": "L. inanimātus",
+     "native": false,
+     "evidence": "etym.db:entry/44075",
+     "basis": "pie+path:inanimatus"
+    },
+    {
+     "word": "animal",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. animal",
+     "native": false,
+     "evidence": "etym.db:entry/2921",
+     "basis": "pie+path:animal"
+    },
+    {
+     "word": "animus",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. animus",
+     "native": false,
+     "evidence": "etym.db:entry/38698",
+     "basis": "pie+path:animus"
+    }
+   ]
+  },
+  "h₂eǵ-": {
+   "pie_root": "h₂eǵ-",
+   "sense": "drive",
+   "lemmas": "L. agō, agitō",
+   "members": [
+    {
+     "word": "agitate",
+     "pos": [
+      "verb"
+     ],
+     "path": "L. agitō",
+     "native": false,
+     "evidence": "etym.db:entry/16274",
+     "basis": "pie+path:agito"
+    }
+   ]
+  },
+  "bʰewdʰ-": {
+   "pie_root": "bʰewdʰ-",
+   "sense": "be aware, wake",
+   "lemmas": "OE bodian",
+   "members": [
+    {
+     "word": "bode",
+     "pos": [
+      "verb"
+     ],
+     "path": "OE bodian",
+     "native": true,
+     "evidence": "etym.db:entry/26198",
+     "basis": "pie+path:bodian"
+    }
+   ]
+  },
+  "kʷel-": {
+   "pie_root": "kʷel-",
+   "sense": "turn, move about",
+   "lemmas": "OE hwēol; Gk κύκλος; L. colō, cultus",
+   "members": [
+    {
+     "word": "wheel",
+     "pos": [
+      "noun"
+     ],
+     "path": "OE hwēol",
+     "native": true,
+     "evidence": "etym.db:entry/13132",
+     "basis": "path:hweol"
+    },
+    {
+     "word": "cycle",
+     "pos": [
+      "noun"
+     ],
+     "path": "Gk κύκλος",
+     "native": false,
+     "evidence": "etym.db:entry/8763",
+     "basis": "pie+path:κυκλος"
+    },
+    {
+     "word": "cult",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. cultus",
+     "native": false,
+     "evidence": "etym.db:entry/20305",
+     "basis": "pie+path:cultus"
+    },
+    {
+     "word": "culture",
+     "pos": [
+      "noun"
+     ],
+     "path": "L. cultūra",
+     "native": false,
+     "evidence": "etym.db:entry/14989",
+     "basis": "pie+path:cultura"
+    },
+    {
+     "word": "cultivate",
+     "pos": [
+      "verb"
+     ],
+     "path": "ML cultīvō",
+     "native": false,
+     "evidence": "etym.db:entry/24894",
+     "basis": "pie+path:cultivo"
+    }
+   ]
+  },
+  "kʷer-": {
+   "pie_root": "kʷer-",
+   "sense": "do, make",
+   "lemmas": "",
+   "members": []
+  },
+  "keh₂-": {
+   "pie_root": "keh₂-",
+   "sense": "desire, love",
+   "lemmas": "",
+   "members": []
+  },
+  "weyp-": {
+   "pie_root": "weyp-",
+   "sense": "tremble, swing",
+   "lemmas": "",
+   "members": []
+  },
+  "h₂lek-": {
+   "pie_root": "h₂lek-",
+   "sense": "ward off",
+   "lemmas": "",
+   "members": []
+  },
+  "kʷeyt-": {
+   "pie_root": "kʷeyt-",
+   "sense": "perceive",
+   "lemmas": "",
+   "members": []
+  },
+  "gʷyeh₃-": {
+   "pie_root": "gʷyeh₃-",
+   "sense": "overpower",
+   "lemmas": "",
+   "members": []
+  },
+  "yem-": {
+   "pie_root": "yem-",
+   "sense": "hold",
+   "lemmas": "",
+   "members": []
+  },
+  "yewdʰ-": {
+   "pie_root": "yewdʰ-",
+   "sense": "fight",
+   "lemmas": "",
+   "members": []
+  },
+  "tyegʷ-": {
+   "pie_root": "tyegʷ-",
+   "sense": "abandon",
+   "lemmas": "",
+   "members": []
+  },
+  "dʰmeh₁-": {
+   "pie_root": "dʰmeh₁-",
+   "sense": "blow",
+   "lemmas": "",
+   "members": []
+  },
+  "dews-": {
+   "pie_root": "dews-",
+   "sense": "be bad, lack",
+   "lemmas": "",
+   "members": []
+  },
+  "h₂elgʷʰ-": {
+   "pie_root": "h₂elgʷʰ-",
+   "sense": "earn, be worth",
+   "lemmas": "",
+   "members": []
+  },
+  "mlewH-": {
+   "pie_root": "mlewH-",
+   "sense": "speak",
+   "lemmas": "",
+   "members": []
+  },
+  "ḱeh₁s-": {
+   "pie_root": "ḱeh₁s-",
+   "sense": "instruct",
+   "lemmas": "",
+   "members": []
+  },
+  "ḱewh₁-": {
+   "pie_root": "ḱewh₁-",
+   "sense": "swell, be strong",
+   "lemmas": "",
+   "members": []
+  },
+  "bʰewg-": {
+   "pie_root": "bʰewg-",
+   "sense": "enjoy, use",
+   "lemmas": "",
+   "members": []
+  },
+  "bel-": {
+   "pie_root": "bel-",
+   "sense": "strong",
+   "lemmas": "",
+   "members": []
+  },
+  "derḱ-": {
+   "pie_root": "derḱ-",
+   "sense": "see",
+   "lemmas": "",
+   "members": []
+  },
+  "bʰendʰ-": {
+   "pie_root": "bʰendʰ-",
+   "sense": "bind",
+   "lemmas": "OE bindan, bend, beand; MDu bondel",
+   "members": [
+    {
+     "word": "bind",
+     "pos": [
+      "verb",
+      "noun"
+     ],
+     "path": "OE bindan",
+     "native": true,
+     "evidence": "etym.db:entry/5382",
+     "basis": "pie"
+    },
+    {
+     "word": "bond",
+     "pos": [
+      "noun"
+     ],
+     "path": "ME bond < OE beand",
+     "native": true,
+     "evidence": "etym.db:entry/34389",
+     "basis": "pie"
+    },
+    {
+     "word": "band",
+     "pos": [
+      "noun",
+      "verb"
+     ],
+     "path": "OE beand",
+     "native": true,
+     "evidence": "etym.db:entry/8287",
+     "basis": "pie"
+    },
+    {
+     "word": "bundle",
+     "pos": [
+      "noun",
+      "verb"
+     ],
+     "path": "MDu bondel",
+     "native": true,
+     "evidence": "etym.db:entry/37813",
+     "basis": "pie"
+    }
+   ]
+  }
+ },
+ "excluded_members": [
+  {
+   "family": "bʰuH-",
+   "word": "physique",
+   "why": "the on-disk etymology stops at French/Latin and does not name the root"
+  },
+  {
+   "family": "meǵh₂-",
+   "word": "maximum",
+   "why": "the on-disk etymology stops at French/Latin and does not name the root"
+  },
+  {
+   "family": "wert-",
+   "word": "vortex",
+   "why": "the on-disk etymology stops at French/Latin and does not name the root"
+  },
+  {
+   "family": "yewg-",
+   "word": "jointure",
+   "why": "current sense is a marriage settlement; 'join' is lost"
+  },
+  {
+   "family": "steh₂-",
+   "word": "estate",
+   "why": "current sense is property; 'stand' is lost"
+  }
+ ]
+}
