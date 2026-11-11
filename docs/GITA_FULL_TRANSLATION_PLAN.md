@@ -278,6 +278,23 @@ better than giving the model the text alone.
 project, session, sources, studies). Each is assigned to one workstream and is closed only by a test that
 reproduces it and passes.
 
+**Amendment (owner, 2026-11-11).** The goal is the whole pipeline, finished: simple and minimal, yet comprehensive.
+It has every stage the owner specified and each stage works as intended. Code does all the exact work and hands
+the model clean material: grammar settled, nothing wrong or irrelevant, and each source used the way a scholar
+uses it. An English dictionary is used to know a chosen English word, never to reverse-search for one. The model
+makes only the judgements that code cannot make. The pipeline is planned, critiqued, implemented and tested on
+7.1–7.12 against the checks above before it is called done.
+
+Task list (design files are private, in `internal/gita_pipeline/design/`):
+1. The owner's intent for every stage, from every chat (`INTENT.md`).
+2. An empirical audit of every stage's input and output on 7.1–7.12 (`AUDIT_*.md`).
+3. One design for each stage: what code does, what the model receives and returns, and how it is checked.
+4. Adversarial critique, including one critic on a different model, until no material finding remains.
+5. `GITA_PIPELINE_SPEC.md` amended, and tests written before the code.
+6. The implementation, with its tests passing.
+7. A run on 7.1–7.12 that passes checks 1–7, rerun after each fix until it passes.
+8. A report to the owner of what was measured.
+
 ## 9. Roadmap
 
 The owner confirmed the goals and the method on 2026-11-10. The work runs in waves; a wave starts when the
