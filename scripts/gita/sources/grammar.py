@@ -458,6 +458,26 @@ class Engine:
         except O.OracleUnavailable as e:
             raise GrammarError(str(e)) from e
         self._a: dict[str, list[dict]] = {}
+        self._k: dict[tuple, object] = {}
+
+    def kit(self, op: str, *args):
+        """A function of the prakriya kit (scripts/gita_kit/grammar.py) by name, with JSON arguments, through the
+        venv worker (or in process under the Vidyut venv); cached; None where the kit raises (the caller then
+        reports the derivation as unknown)."""
+        key = (op, json.dumps(args, sort_keys=True, ensure_ascii=False))
+        if key not in self._k:
+            w = getattr(self.o, "worker", None)
+            try:
+                if w is not None:
+                    res = w.call(op, *args)
+                elif getattr(self.o, "grammar", None) is not None:
+                    res = O._jsonable(getattr(self.o.grammar, op)(*args))
+                else:
+                    res = None
+            except (O.OracleError, AttributeError, TypeError, ValueError, KeyError):
+                res = None
+            self._k[key] = res
+        return self._k[key]
 
     def analyze(self, form: str) -> list[dict]:
         f = C.nfc(form).strip()
@@ -1127,6 +1147,31 @@ def _tasil(pada: str) -> list[dict]:
                                   f"before an affix (7.2.98); an avyaya (1.1.38). The engine derives only 'asmattaḥ'.")}}]
 
 
+# the n-final numerals (ṣaṭ by 1.1.24 ṣṇāntā ṣaṭ): nominative and accusative plural with the ending dropped
+# (7.1.22 ṣaḍbhyo luk) and the stem's n dropped (8.2.7 nalopaḥ prātipadikāntasya): pañca, sapta, nava, daśa
+NUMERAL_N = {"pañcan", "saptan", "aṣṭan", "navan", "daśan", "ekādaśan", "dvādaśan", "trayodaśan", "caturdaśan",
+             "pañcadaśan", "ṣoḍaśan", "saptadaśan", "aṣṭādaśan", "navadaśan"}
+
+
+def _numeral_n(pada: str) -> list[dict]:
+    p = C.nfc(pada)
+    st = p + "n"
+    if st not in NUMERAL_N:
+        return []
+    out = []
+    for vib in ("prathamā", "dvitīyā"):
+        out.append({"id": "rule-" + _hash(["numeral", p, vib]), "form": p, "pausal": p, "kind": "subanta", "stem": st,
+                    "dhatu": None, "lakara": None, "prayoga": None, "purusha": None, "vacana": "bahuvacana",
+                    "linga": None, "vibhakti": vib, "pada": None, "krt": None, "taddhita": None, "ending": None,
+                    "avyaya": False, "derivable": False, "source": "rule: ṣaḍbhyo luk",
+                    "rule": {"name": "n-final numeral, nom./acc. plural", "steps": ["1.1.24", "7.1.22", "8.2.7"],
+                             "gloss_forms": [],
+                             "warrant": (f"{st} is ṣaṭ (1.1.24 ṣṇāntā ṣaṭ): jas/śas are dropped after it (7.1.22 ṣaḍbhyo "
+                                         f"luk) and the stem's final n (8.2.7): {p}, the same in every gender. The engine "
+                                         "has no reading of the numeral.")}})
+    return out
+
+
 def _mang(pada: str, prev: str | None, eng: Engine) -> list[dict]:
     """After prohibitive mā (within the three preceding padas), an aorist or imperfect without its
     augment (6.4.74 na māṅyoge): mā karmaphalahetur bhūḥ."""
@@ -1313,7 +1358,7 @@ def _readings(pada: str, variants: list[str], member_hint: list[str] | None, eng
                 from_members.add(a["id"])
     disp: dict[str, str] = {}
     rs = [_reading(a) for a in raw.values()]
-    rules = [_reading(b) for b in _tasil(pada) + _arsha_candidates(pada, eng) + _mang(pada, prev, eng)
+    rules = [_reading(b) for b in _tasil(pada) + _numeral_n(pada) + _arsha_candidates(pada, eng) + _mang(pada, prev, eng)
              + _gana_avyaya(pada, [raw[i] for i in raw]) + _ena(pada, [raw[i] for i in raw])]
     for x in rules:
         x["rule"] = x["_a"]["rule"]
@@ -1325,7 +1370,10 @@ def _readings(pada: str, variants: list[str], member_hint: list[str] | None, eng
     for x in rs:
         _affix_member(x)
 
+    drop_log: list[tuple] = []
+
     def drop(xs, why, rule, log=True):
+        drop_log.append((rule, list(xs)))
         for x in xs:
             disp[x["id"]] = f"dropped: {why}"
             if log:
@@ -1479,6 +1527,22 @@ def _readings(pada: str, variants: list[str], member_hint: list[str] | None, eng
     for x in up:
         drop([x], f"{x['krt']['name']} needs an upapada ({KRT_UPAPADA[x['krt']['name']][1]})", "sutra.3.3.126-khal")
     rs = [x for x in rs if x not in up]
+    # 1.2.48 gostriyor upasarjanasya: a compound whose last member is a feminine ā/ī stem keeps the long vowel only
+    # as a feminine (a tatpuruṣa or dvandva has that member's gender, 2.4.26); in another gender it is a bahuvrīhi and
+    # the vowel is shortened — bhīmārjunasamā (m.) is no form, bhīmārjunasama is
+    g148 = []
+    for x in rs:
+        ms = x["members"] or []
+        st = C.nfc(x["stem"] or "")
+        if x["kind"] == "samasa" and len(ms) > 1 and st[-1:] in ("ā", "ī") and C.nfc(ms[-1])[-1:] in ("ā", "ī") \
+                and lexicon_gender(ms[-1]) == ["strīliṅga"] \
+                and x["linga"] and x["linga"] != "strīliṅga" and not lexicon_entry(st):
+            g148.append(x)
+    if g148 and len(g148) < len(rs):
+        drop(g148, f"a compound ending in the feminine {(g148[0]['members'] or [''])[-1]} is not "
+                   f"{g148[0]['linga']} with a long final (1.2.48 gostriyor upasarjanasya; 2.4.26)",
+             "sutra.1.2.48-gostriyor-upasarjanasya")
+        rs = [x for x in rs if x not in g148]
     # root nouns and name-only affixes only when nothing else fits (a preference, not a sūtra: kvip/vic are
     # possible after any root, so they stand only where no other derivation makes the form)
     def root_noun_last(x):                 # a compound whose last member is only a root noun (mat + āśri ← ā-√śri + kvip)
@@ -1723,6 +1787,17 @@ def _readings(pada: str, variants: list[str], member_hint: list[str] | None, eng
     if voc and len(voc) < len(merged):
         drop(voc, "vocative where another reading fits", "preference.vocative")
         merged = [x for x in merged if x not in voc]
+    # a preference never leaves only a verb reading where it removed a nominal one (lead 2026-11-11): the nominal
+    # readings the last such preference dropped come back, and the clause rules (or the model) decide
+    if merged and all(x["kind"] == "tinanta" for x in merged):
+        prefs = ("preference.vocative", "preference.rare-word")    # lexicon.unavailable is a rule (DESIGN §2.1), not a preference
+        back = next(([y for y in xs if y["kind"] != "tinanta"] for rule, xs in reversed(drop_log)
+                     if rule in prefs and any(y["kind"] != "tinanta" for y in xs)), [])
+        for y in back:
+            for i in y["ids"]:
+                disp[i] = "kept"            # a preference may not leave only a verb reading; the clause rules decide
+            elims[:] = [e for e in elims if not (e["rejected"] == describe(y) and e["rule"] in prefs)]
+        merged = back + merged
     # an address is to a man in the Gītā (Kṛṣṇa, Arjuna, Dhṛtarāṣṭra, Saṃjaya): a vocative is masculine
     vocs = [x for x in merged if x["vibhakti"] == "sambodhana"]
     if any("puṃliṅga" in x["genders"] for x in vocs):
@@ -1928,11 +2003,28 @@ def _lexicon_roots(stem: str) -> tuple:
         return ()
     d = json.loads(p.read_text(encoding="utf-8"))
     out = []
+    st = C.nfc(stem or "")
     for c in d.get("root_candidates") or []:
         w = [x for x in c.get("supported_by") or [] if x.startswith(_ROOT_WITNESSES)]
-        if w and c.get("dp"):
+        if w and c.get("dp") and not _prefix_as_root(st, c.get("aupadesika") or ""):
             out.append((c["dp"], tuple(w)))
     return tuple(out)
+
+
+_UPASARGA_FORMS = ("abhi", "ava", "adhi", "anu", "apa", "api", "ati", "ud", "ut", "upa", "ni", "nir", "nis", "pari", "parā",
+                   "pra", "prati", "sam", "su", "dus", "dur", "vi", "ā")
+
+
+def _prefix_as_root(stem: str, aupadesika: str) -> bool:
+    """A lexicon root candidate that is only the stem's own upasarga read as a root: the lexical store matches the
+    token 'abhi' of 'abhi + dhā + kta' to abhi~ (01.0448), 'ava' of 'ava + stambha lyap' to ava~ (01.0684), 'su' of
+    'su + ṛja--ghañ' to ṣu (bridge review 2026-11-11)."""
+    up = C.nfc(aupadesika).replace("~", "").replace("̐", "")
+    plain = _plain_dhatu(aupadesika)
+    for u in _UPASARGA_FORMS:
+        if (up == u or plain == u or up == u + "a" or plain + "i" == u) and stem.startswith(u) and len(stem) > len(u) + 1:
+            return True
+    return False
 
 
 def _root_support(out: list[dict]) -> None:
@@ -1951,6 +2043,20 @@ def _root_support(out: list[dict]) -> None:
             continue
         if x.get("root_decision"):
             x["root_status"] = "decided (root_decision)"
+            continue
+        if k in VERBAL_KRT and not _prefix_as_root(C.nfc(x["stem"] or ""), rt.get("dhatu") or ""):
+            # a participle, kṛtya, absolutive or infinitive the engine derives is its root's own form (the lead's
+            # rule): the lexicons may choose among the roots the engine derives it from (viśiṣṭa: śiṣḷ, not śās),
+            # never replace them with one it does not (abhihita is abhi + √dhā, not the root abh)
+            lr = _lexicon_roots(x["stem"] or "")
+            top = max((len(w) for _, w in lr), default=0)
+            named = [d for d, w in lr if len(w) == top] + [d for d, w in lr if len(w) < top]
+            opt = min((o for o in [rt] + x["root_options"] if o.get("dp") in named),
+                      key=lambda o: named.index(o["dp"]), default=None)
+            if opt and opt is not rt:
+                x["root_options"] = [opt] + [o for o in x["root_options"] if o is not opt]
+                x["root"] = opt
+            x["root_status"] = "derived: a verbal form of the root" + (" (the entry the lexicons name)" if opt else "")
             continue
         cands = _lexicon_roots(x["stem"] or "")
         if cands:                          # the best-witnessed entries only (śiṣḷ 07.0014 over śāsu for viśiṣṭa)
@@ -2178,7 +2284,13 @@ def _agreement_filter(words: list[dict]) -> None:
                     # a decided word of the verse agrees with it in case, number and gender
                     if r["kind"] != "tinanta" and any(x["kind"] == "tinanta" for x in rs) and \
                             ((r["krt"] or {}).get("name") in PARTICIPLE_KRT or _is_modifier(r)):
-                        if not [p for p in ok if p[2] is not None and "unexpressed" not in str(p[4]) and p[5]]:
+                        # an undecided word of the clause that agrees also counts: the verb reading may not win where
+                        # the nominal one has a partner (lead 2026-11-11: jñeyaṃ yat tat 13.12)
+                        loose = [(x["vibhakti"], x["vacana"], x.get("genders") or None, o["i"], o["pada"], False)
+                                 for o in words if o["i"] != w["i"] and o.get("half") == w.get("half")
+                                 for x in o["readings"] if x["kind"] != "tinanta" and not x["avyaya"] and x["vibhakti"]]
+                        if not [p for p in ok if p[2] is not None and "unexpressed" not in str(p[4]) and p[5]] and \
+                                not ((r["krt"] or {}).get("name") in KRTYA | {"kta"} and any(_agrees(r, p) for p in loose)):
                             continue
                         keep.append(r)
                         continue
@@ -2356,6 +2468,45 @@ def _meaning_forks(r: dict) -> list[dict]:
     return out
 
 
+def _root_choice(stem: str | None, options: list[dict], decided: str | None, nominal: bool) -> dict | None:
+    """Which Dhātupāṭha entry is the root, and on what authority (lead 2026-11-11): every entry the engine derives the
+    form from, each with its sources (engine; the lexicons that name it for the stem; a recorded decision). The main
+    entry is 'stated' only where exactly one option has a source beyond the engine; else the choice is 'open' and the
+    understanding call decides."""
+    seen, opts = set(), []
+    for o in options:
+        if isinstance(o, dict) and o.get("dp") and o["dp"] not in seen:
+            seen.add(o["dp"])
+            opts.append(o)
+    if not opts:
+        return None
+    lex = {dp: w for dp, w in _lexicon_roots(stem or "")} if nominal else {}
+    out = []
+    for o in opts:
+        src = ["engine"]
+        if o["dp"] in lex:
+            src.append("lexicon:" + "+".join(w.split(" (")[0] for w in lex[o["dp"]]))
+        if decided and o["dp"] == decided:
+            src.append("decision (ROOT_DECISIONS)")
+        out.append({"dp": o["dp"], "root": o.get("root") or _plain_dhatu(o.get("dhatu") or ""), "artha": o.get("artha"),
+                    "source": src})
+    if len(out) == 1:
+        return {"status": "single", "options": out}
+    stated = [x for x in out if len(x["source"]) > 1]
+    if decided:
+        return {"status": "decided", "main": decided, "options": out}
+    # stated: one entry the lexicons name, or name with more witnesses than any other (viśiṣṭa: śiṣḷ by three works)
+    wit = {x["dp"]: len(lex.get(x["dp"]) or ()) for x in out}
+    top = max(wit.values())
+    best = [x for x in out if wit[x["dp"]] == top and top > 0]
+    if len(stated) == 1 or len(best) == 1:
+        return {"status": "stated", "main": (stated[0] if len(stated) == 1 else best[0])["dp"], "options": out}
+    return {"status": "open", "options": out,
+            "why_open": ("the form derives from each of these entries and " +
+                         ("no source names one of them" if not stated else "the lexicons name more than one") +
+                         "; the Dhātuvṛttis' meanings decide, at the understanding call")}
+
+
 def _public(r: dict) -> dict:
     a = {k: r[k] for k in ("id", "ids", "kind", "stem", "root", "vibhakti", "vacana", "linga", "lakara", "purusha",
                            "voice", "prayoga", "krt", "taddhita", "members", "avyaya", "pausal", "source", "derivable")}
@@ -2373,6 +2524,11 @@ def _public(r: dict) -> dict:
                              "the entry (and so the root's meaning) is chosen at stage 2 from the Dhātuvṛttis"))
     if r.get("root_decision"):
         a["root_decision"] = r["root_decision"]
+    rc = _root_choice(r["stem"], [r["root"]] + list(r["root_options"]) + [d.get("root") for d in r.get("derivations") or []],
+                      (r.get("root_decision") or {}).get("chosen") if isinstance(r.get("root_decision"), dict) else None,
+                      r["kind"] != "tinanta")
+    if rc and rc["status"] != "single":
+        a["root_choice"] = rc
     if r.get("affix_not_member"):
         a["affix_not_member"] = r["affix_not_member"]
     if r.get("root_status") or (r["kind"] != "tinanta" and not r["avyaya"] and r["stem"] not in CLOSED_STEMS):
@@ -2495,11 +2651,59 @@ def _eliminate(w: dict, bad: list[dict], rule: str, premises: list[str]) -> bool
     return True
 
 
+_CLAUSE_LINKS = {"ca", "vā", "atha", "tathā", "iti", "cet", "yadi", "yadā", "yathā", "yatra", "yataḥ", "tadā", "uta",
+                 "athavā", "api"}
+
+
+def _verb_or_nominal(hw: list[dict]) -> bool:
+    """A word read both as a finite verb and as a nominal (pañca, tāta, vara): the verb reading goes only by rule
+    (lead 2026-11-11), else both stay and the word is a fork.
+    - clause.one-finite-verb: the half-verse already has its finite verb (a word read only as one) and no
+      coordinator, relative or quotation that would open a second clause;
+    - coordination.ca-like-items: the word stands before or after ca in a list whose decided member is a nominal of
+      the case and number of the word's nominal reading — ca joins like items, not a verb with nouns."""
+    changed = False
+    for k, w in enumerate(hw):
+        rs = w["readings"]
+        vb = [r for r in rs if r["kind"] == "tinanta"]
+        nm = [r for r in rs if r["kind"] != "tinanta" and not r["avyaya"]]
+        if not vb or not nm:
+            continue
+        others = [x for x in hw if x is not w]
+        fin = [x for x in others if _is_verb_word(x)]
+        links = [x for x in others if _avy(x, *_CLAUSE_LINKS) or any((r["stem"] or "") == "yad" for r in x["readings"])]
+        # the clause's verb is third person with its nominative subject expressed; the word's verb reading is first or
+        # second person: one clause has one finite verb (tāta 6.40, beside kaś cid … gacchati)
+        third = [x for x in fin if _all(x, lambda r: r["purusha"] == "prathama")
+                 and any(_all(o, _nom) and o is not w for o in others)]
+        vb12 = [r for r in vb if r["purusha"] in ("madhyama", "uttama")]
+        if third and not links and vb12 and len(vb12) == len(vb):
+            changed |= _eliminate(w, vb, "clause.one-finite-verb", [
+                f"the half-verse has its finite verb {third[0]['pada']} (third person, its subject in the nominative)",
+                "no coordinator, relative word or iti in it opens a second clause",
+                f"{w['pada']}'s verb reading is first/second person; its nominal reading ({describe(nm[0])}) stays"])
+            continue
+        near_ca = any(_avy(x, "ca") for x in hw[max(0, k - 1):k + 2] if x is not w)
+        if not near_ca:
+            continue
+        like = [x for x in others if x["readings"] and _decided(x) and _all(x, lambda r: r["kind"] != "tinanta"
+                                                                             and not r["avyaya"])
+                and any((x["readings"][0]["vibhakti"], x["readings"][0]["vacana"]) == (r["vibhakti"], r["vacana"]) for r in nm)]
+        if like and not fin:
+            changed |= _eliminate(w, vb, "coordination.ca-like-items", [
+                f"{w['pada']} stands beside ca in a list with {like[0]['pada']} ({like[0]['readings'][0]['vibhakti']} "
+                f"{like[0]['readings'][0]['vacana']})",
+                "ca joins like items: a nominal of that case and number, not a finite verb",
+                "the half-verse has no finite verb of its own"])
+    return changed
+
+
 def _clause_rules(words: list[dict]) -> bool:
     changed = False
     halves = sorted({w["half"] for w in words})
     for h in halves:
         hw = [w for w in words if w["half"] == h]
+        changed |= _verb_or_nominal(hw)
         # G1 a clause governed by a first- or second-person verb: a nominative that cannot be that verb's subject
         # (asmad/yuṣmad, masculine in the Gītā) nor agree with it, where nothing else in the clause could take a
         # nominative, is not a nominative: the accusative of the same form remains
@@ -2702,18 +2906,22 @@ def _case_meaning(w: dict, words: list[dict]) -> dict | None:
         if pick and not dependent:
             s = GS.sutra("2.3.41") or {}
             return {"meaning": "nirdhāraṇa: the group one is picked out of", "sutra": "2.3.41", "text": s.get("text"),
+                    "governor": {"i": pick[0]["i"], "pada": pick[0]["pada"]},
                     "premises": [f"{pick[0]['pada']} (one of a group) in the same clause",
                                  f"{w['pada']} is {vib} plural and no genitive/locative plural follows it that it depends on"]}
     if vib == "caturthī" and vac == "ekavacana" and any((r["krt"] or {}).get("name") in ("ktin", "ghañ", "lyuṭ", "ap", "aṅ", "a")
                                                          for r in rs) and any(_is_verb_word(x) for x in hw):
+        gov = next(x for x in hw if _is_verb_word(x))
         return {"meaning": "tādarthya: the purpose of the action", "sutra": "2.3.13",
-                "text": "caturthī sampradāne; vārttika 'tādarthye caturthī vācyā'",
+                "text": "caturthī sampradāne; vārttika 'tādarthye caturthī vaktavyā'",
+                "governor": {"i": gov["i"], "pada": gov["pada"]},
                 "premises": [f"{w['pada']} is the dative of an action noun", "a finite verb in the clause"]}
     if vib == "tṛtīyā":
         passive = [x for x in words if _is_verb_word(x) and all(r["prayoga"] == "karmaṇi" for r in x["readings"])]
         if passive:
             return {"open": [{"meaning": "kartṛ: the agent of the passive", "sutra": "2.3.18 + 1.4.54"},
                              {"meaning": "karaṇa: the means", "sutra": "2.3.18 + 1.4.42"}],
+                    "governor": {"i": passive[0]["i"], "pada": passive[0]["pada"]},
                     "why_open": (f"with the passive {passive[0]['pada']} the instrumental is its agent or its means "
                                  "(2.3.18 kartṛkaraṇayos tṛtīyā covers both); the verse names no other agent, and which "
                                  "one it is is a judgement of meaning")}
@@ -2724,8 +2932,9 @@ def _case_meaning(w: dict, words: list[dict]) -> dict | None:
 _PERSON_FIRST = {"mat", "mad", "tvat", "tvad", "asmat", "asmad", "yuṣmat", "yuṣmad", "tad", "tat", "etad", "etat", "yad", "yat"}
 
 
-def _member_records(a: dict | None, members: list[str]) -> list[dict]:
-    """Each member with its own root and affix, from the engine's analysis of the member stem."""
+def _member_records(a: dict | None, members: list[str], eng: Engine | None = None) -> list[dict]:
+    """Each member with its own root and affix, from the engine's analysis of the member stem, and its
+    `derivation` (stem_derivation: engine, else the lexicon's stated derivation, else unknown)."""
     by = {}
     for m in (a or {}).get("members") or []:
         if isinstance(m, dict) and m.get("stem"):
@@ -2747,11 +2956,23 @@ def _member_records(a: dict | None, members: list[str]) -> list[dict]:
             rec["lexicon_gender"] = lx["g"] or None
         elif m in ("a", "an"):
             rec["note"] = "nañ (2.2.6 nañ)"
+        if eng is not None:
+            rec["derivation"] = stem_derivation(m, eng)
+            dr = rec["derivation"].get("root") if rec["derivation"].get("kind") in ("kṛt", "uṇādi") else None
+            if rec.get("root") and (not dr or dr.get("dp") != rec["root"].get("dp")):
+                # the member's root is the one its derivation (engine kṛt with a lexicon-named root, or a lexicon's
+                # stated derivation) gives; the engine's surface match is kept aside
+                rec["root_unsupported"] = {"root": rec.pop("root"), "krt": rec.pop("krt", None),
+                                           "why": "no derivation of the member supports this root"}
+            if dr and not rec.get("root"):
+                rec["root"] = {k: v for k, v in dr.items() if v}
+                if rec["derivation"].get("kind") == "kṛt":
+                    rec["krt"] = rec["derivation"].get("affix")
         out.append(rec)
     return out
 
 
-def _compound(rec: dict, w: dict, a: dict | None, eng_a: dict | None) -> dict | None:
+def _compound(rec: dict, w: dict, a: dict | None, eng_a: dict | None, eng: Engine | None = None) -> dict | None:
     """Compound type candidates from the members and the word's own case and gender. Settled where a rule fixes
     it (sa- 2.2.28; a dual of two nouns, dvandva 2.2.29; an aluk -aṃ upapada, 3.2.46 + 6.3.67; a word whose gender
     the last member's lexicon gender excludes is a bahuvrīhi, which takes its head's gender), else the open
@@ -2785,13 +3006,25 @@ def _compound(rec: dict, w: dict, a: dict | None, eng_a: dict | None) -> dict | 
             cands = ["tatpuruṣa with a participle (2.1.24 dvitīyā, 2.1.32 tṛtīyā, 2.1.40 saptamī…)", "bahuvrīhi (2.2.24)"]
         else:
             cands = ["ṣaṣṭhī-tatpuruṣa (2.2.8)", "karmadhāraya (2.1.57)", "dvandva (2.2.29)", "bahuvrīhi (2.2.24)"]
-    out = {"members": _member_records(eng_a, ms)}
+    mrecs = _member_records(eng_a, ms, eng)
+    out = {"members": mrecs}
+    out["compound_type_candidates"] = _type_candidates(ms, mrecs, g, a.get("vacana"), eng, a.get("stem") or "", settled)
+    live = [x for x in out["compound_type_candidates"] if "excluded" not in x]
+    if not settled and len(live) == 1:
+        settled = live[0]["type"]
+        basis = [x["excluded"] for x in out["compound_type_candidates"] if "excluded" in x]
+    if settled and not any(x["type"].split(" ")[0] == settled.split(" ")[0] for x in live):
+        out["compound_type_candidates"].insert(0, {"type": settled, "sutra": re.search(r"\d\.\d\.\d+", " ".join(basis)).group(0)
+                                                   if re.search(r"\d\.\d\.\d+", " ".join(basis)) else None,
+                                                   "vigraha": None, "basis": basis})
     if settled:
         out.update(type=settled, basis=basis)
     else:
         out.update(type_candidates=cands, why_open=(
-            "the members' cases are not written in a compound; the type follows from the relation of the members "
-            "and to the rest of the verse, which code does not decide here"))
+            "the members' cases are not written in a compound; each candidate's vigraha is grammatical, and the word's "
+            "gender, number and agreement do not exclude any of them: the type is a judgement of meaning"))
+    if not settled:
+        out["type_candidates"] = [f"{x['type']} ({x['sutra'].split(' ')[0]})" for x in live]
     if len(ms) > 2:
         out["inner"] = {"members": ms[:-1], "type_candidates": ["dvandva (2.2.29)", "tatpuruṣa"],
                         "why_open": "the relation of the first members to each other is not written"}
@@ -2905,6 +3138,997 @@ def _formation(a: dict | None, dec: dict | None) -> list[dict]:
     return out
 
 
+# ---------------------------------------------------------------- derivations (DESIGN §2.1 follow-up, 2026-11-11)
+# Every noun and every compound member: how its stem is formed, by whom it is stated, and with which sūtras.
+#   derivation = {kind: kṛt|taddhita|uṇādi|samāsa|none|unknown, base, root {dp, root, artha, upasargas} | None,
+#                 affix, sutras [{id, text}], meaning_sutra [{id, text, artha}], source: engine | rule | lexicon:<work>
+#                 | unknown, agrees? [lexicon:<work>], base_derivation?, alternatives? [derivation], lexicon_other?
+#                 [{source, affixes, roots, text}], note?}
+# Order of evidence: the engine (Vidyut through the kit) where it derives the stem exactly (`_stem_of_args` gives the
+# stem; the prakriyā's own steps give the sūtras); else the derivation a Sanskrit lexicon states (SKD, VCP, the Uṇādi
+# vṛtti: root, affix and any sūtra it names); else unknown. A noun's root is one a lexicon names (`_lexicon_roots`,
+# the lead's rule); a verbal kṛt (participle, kṛtya, absolutive) is its root's. Nothing is read from a commentary.
+
+_NAN = {"a", "an"}
+_CLOSED_NONE = {"a": "nañ (2.2.6 nañ; na → a 6.3.73 nalopo nañaḥ)", "an": "nañ (2.2.6 nañ; an before a vowel 6.3.74 tasmān nuḍ aci)",
+                "sa": "saha → sa before the final member (6.3.82 vopasarjanasya)",
+                "mat": "asmad, mad before a final member (7.2.98 pratyayottarapadayoś ca)",
+                "mad": "asmad, mad before a final member (7.2.98 pratyayottarapadayoś ca)",
+                "tvat": "yuṣmad, tvad before a final member (7.2.98 pratyayottarapadayoś ca)",
+                "tvad": "yuṣmad, tvad before a final member (7.2.98 pratyayottarapadayoś ca)"}
+# Uṇādi affixes (Uṇādisūtra; 3.3.1 uṇādayo bahulam) that the engine's kṛt list lacks
+_UNADI_AFFIXES = {"asun", "ran", "rak", "un", "uṇ", "u", "ḍu", "nak", "itnuc", "ṣivan", "mi", "ni", "kvan", "kan",
+                  "ḍi", "ḍau", "sa", "kru", "tu", "tun", "atac", "aṭan", "kvun", "ūṅ", "īran", "ūran", "ac", "manin",
+                  "man", "ṣṭran", "tra", "kmin", "ini", "ka", "ukan", "ruk", "illac", "san", "isi", "isin", "ku"}
+# taddhita meaning sections (adhikāra sūtras) an introducing sūtra may fall in: (from, to, the adhikāra)
+_TADDHITA_ADHIKARA = [((4, 1, 92), (4, 1, 178), "4.1.92"), ((4, 3, 120), (4, 3, 168), "4.3.120"),
+                      ((5, 1, 119), (5, 1, 136), "5.1.119"), ((5, 3, 1), (5, 3, 26), "5.3.1"),
+                      ((5, 3, 55), (5, 3, 64), "5.3.55")]
+# compound-type statements in the lexicons' etymology lines (VCP/SKD abbreviations and vigrahas)
+_LEX_TYPE = [(r"na0\s*ta0|nañtatpuruṣa|nañsamāsa", "nañ-tatpuruṣa"), (r"ba0\s*vrī0|bahuvrīhi", "bahuvrīhi"),
+             (r"ṣa0\s*ta0|ṣaṣṭhītatpuruṣa", "ṣaṣṭhī-tatpuruṣa"), (r"sa0\s*ta0|saptamītatpuruṣa", "saptamī-tatpuruṣa"),
+             (r"tṛ0\s*ta0|tṛtīyātatpuruṣa", "tṛtīyā-tatpuruṣa"), (r"dvi0\s*ta0|dvitīyātatpuruṣa", "dvitīyā-tatpuruṣa"),
+             (r"ca0\s*ta0|caturthītatpuruṣa", "caturthī-tatpuruṣa"), (r"pa0\s*ta0|pañcamītatpuruṣa", "pañcamī-tatpuruṣa"),
+             (r"karma0|karmadhāraya", "karmadhāraya"), (r"dva0|dvandva", "dvandva"), (r"avyayī0|avyayībhāva", "avyayībhāva"),
+             (r"upa0\s*sa0|upapadasamāsa", "upapada-tatpuruṣa"), (r"prā0\s*sa0|prādisamāsa|prāditatpuruṣa", "prādi-tatpuruṣa"),
+             (r"\byasy(?:a|e|ā|o)|\byasmin|\byena\b|\byeneti|\byasmāt|\byatra\b", "bahuvrīhi")]
+# affixes the lexicons write only after '+' or '--' (too short to read off a bare token)
+_SHORT_AFFIXES = {"ra", "ku", "ka", "u", "a", "ni", "mi", "tu", "man", "na", "ya", "in", "ha", "tra", "sa"}
+
+
+def _slp(s: str) -> str:
+    from indic_transliteration import sanscript as sc
+    return sc.transliterate(C.nfc(s or ""), sc.IAST, sc.SLP1)
+
+
+def _from_slp(s: str) -> str:
+    from indic_transliteration import sanscript as sc
+    return C.nfc(sc.transliterate(s or "", sc.SLP1, sc.IAST))
+
+
+def _sid(code: str) -> dict:
+    """{id, text} of a sūtra (Aṣṭādhyāyī from the sūtra index; an Uṇādi sūtra from the Uṇādi text)."""
+    if code.startswith("Uṇ"):
+        return {"id": code, "text": _unadi_text(code)}
+    return {"id": code, "text": (GS.sutra(code) or {}).get("text")}
+
+
+@lru_cache(maxsize=1)
+def _unadi_rows() -> list[tuple]:
+    """(pāda, number, sūtra text IAST, vṛtti IAST, line) of the Uṇādisūtra with vṛtti (prakriya primary source;
+    lines from 770 on are a modern Uṇādikoṣa and are not read)."""
+    p = C.PRAKRIYA / "sources/primary/panini/unadi/unadi_wikisource_clean.txt"
+    if not p.is_file():
+        return []
+    out = []
+    dd = str.maketrans("०१२३४५६७८९", "0123456789")
+    for ln, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+        if ln >= 770:
+            break
+        m = re.match(r"^([०-९]+)-([०-९]+)\s+(.*?)॥(.*)$", line.strip())
+        if m:
+            out.append((int(m.group(1).translate(dd)), int(m.group(2).translate(dd)), GS.iast(m.group(3)).strip(),
+                        GS.iast(m.group(4)).strip(), ln))
+    return out
+
+
+def _unadi_text(code: str) -> str | None:
+    m = re.match(r"Uṇ (\d)\.(\d+)", code)
+    return next((t for p, n, t, _, _ in _unadi_rows() if m and (p, n) == (int(m.group(1)), int(m.group(2)))), None)
+
+
+def _unadi_general(pada: int, affix: str) -> str | None:
+    """The Uṇādi pāda's general sūtra for `affix` (sarvadhātubhyaḥ <affix>), when the lexicon cites only the pāda."""
+    for p, n, t, _, _ in _unadi_rows():
+        tt = t.replace("'", "").replace("’", "")
+        if p == pada and tt.startswith("sarvadhātubhyo") and tt.rstrip(" |").endswith(affix.lstrip("a")):
+            return f"Uṇ {p}.{n}"
+    return None
+
+
+@lru_cache(maxsize=8192)
+def _lexicon_lines(stem: str) -> tuple:
+    """Every etymology line the lexical store holds for the stem (SKD, VCP, the Uṇādi vṛtti), with the affixes,
+    sūtras and root tokens it names: ({source, text, locus, affixes, sutras, tokens, unadi_pada}, ...)."""
+    e = _lexical_manifest().get(C.nfc(stem or ""))
+    if not e or not e.get("file"):
+        return ()
+    p = C.PIPE / "sources/lexical" / e["file"]
+    if not p.is_file():
+        return ()
+    d = json.loads(p.read_text(encoding="utf-8"))
+    known = _KNOWN_AFFIXES | _UNADI_AFFIXES | _SHORT_AFFIXES | set(GS._affix_table().get("krt") or {}) | \
+        set(GS._affix_table().get("taddhita") or {})
+    out = []
+    for x in d.get("derivations") or []:
+        src = x.get("source") or ""
+        if not (x.get("kind") == "etymology" and src in ("Śabdakalpadruma", "Vācaspatya") or src.startswith("Uṇādi")):
+            continue
+        t = C.nfc(x.get("text") or "")
+        up = re.search(r"uṇā\S*\s*\|?\s*(\d)\b", t)
+        sutras = [f"{a}.{b}.{c}" for a, b, c in re.findall(r"\b([1-8])\s*\|\s*([1-4])\s*\|\s*(\d{1,3})\b", t)]
+        if x.get("sutra"):
+            sutras.append(x["sutra"])
+        toks = [re.sub("^(?:iti|ity|pacādy|pacādi)", "", tk) for tk in
+                re.findall(r"[a-zāīūṛṝḷṅñṭḍṇśṣṃḥ0]+", re.sub(r"“[^”]*”", " ", t))]
+        affixes = []
+        for tk in toks:
+            c = re.sub("[ḥṃ]$", "", tk)
+            for c in (tk, c):
+                if c in known and c not in _SHORT_AFFIXES and c not in affixes:
+                    affixes.append(c)
+                    break
+        for c in re.findall(r"(?:\+|--)\s*([a-zāīūṛṝḷṅñṭḍṇśṣṃḥ]+)", t):      # a short name only where written as an affix
+            c = re.sub("[ḥṃ]$", "", c)
+            if c in known and c not in affixes:
+                affixes.append(c)
+        out.append({"source": src, "text": t[:300], "locus": x.get("locus"), "affixes": affixes,
+                    "sutras": list(dict.fromkeys(sutras)), "tokens": toks,
+                    "unadi_pada": int(up.group(1)) if up else None})
+    return tuple(out)
+
+
+def _work(src: str) -> str:
+    return "lexicon:" + ("Uṇādisūtra" if src.startswith("Uṇādi") else src)
+
+
+@lru_cache(maxsize=4096)
+def _root_by_dp(dp: str) -> dict | None:
+    p = C.PIPE / "sources/lexical/roots" / f"{dp}.json"
+    if not p.is_file():
+        return None
+    d = json.loads(p.read_text(encoding="utf-8"))["dhatupatha"]
+    up = d.get("aupadesika") or ""
+    return {"dp": dp, "root": _plain_dhatu(up), "dhatu": up, "artha": d.get("artha")}
+
+
+def _root_view(rt: dict | None) -> dict | None:
+    if not rt or not (rt.get("dp") or rt.get("root")):
+        return None
+    out = {"dp": rt.get("dp"), "root": rt.get("root") or _plain_dhatu(rt.get("dhatu") or ""), "artha": rt.get("artha")}
+    if rt.get("upasargas"):
+        out["upasargas"] = list(rt["upasargas"])
+    if rt.get("sanadi"):
+        out["sanadi"] = list(rt["sanadi"])
+    return out
+
+
+def _lexicon_root_dps(stem: str, src: str | None = None, line: dict | None = None) -> list[str]:
+    """The Dhātupāṭha entries the lexicons name as the stem's root: those the line itself names (its root token,
+    'man', 'graha', 'śiṣa'), else the best-witnessed of the lexical store's candidates (of `src` when given)."""
+    cands = list(_lexicon_roots(stem))
+    if src:
+        own = [c for c in cands if any(w.startswith(src) for w in c[1])]
+        cands = own or cands
+    if line:
+        named = []
+        for dp, w in cands:
+            r = _root_by_dp(dp) or {}
+            up = C.nfc(r.get("dhatu") or "").replace("~", "").replace("̐", "")
+            plain = r.get("root") or ""
+            forms = {up, re.sub("n(?=[kgh])", "ṅ", up), plain, plain + "a", plain + "i"}
+            if re.search("i~?$", C.nfc(r.get("dhatu") or "").replace("̐", "~")) and plain:     # idit: num (7.1.58)
+                nasal = {"k": "ṅ", "g": "ṅ", "c": "ñ", "j": "ñ", "ṭ": "ṇ", "ḍ": "ṇ", "t": "n", "d": "n", "p": "m", "b": "m"}
+                m = re.match(r"^(.*?)([kgcjṭḍtdpb]h?)$", plain)
+                if m:
+                    nu = m.group(1) + nasal[m.group(2)[0]] + m.group(2)
+                    forms |= {nu, nu + "a", nu + "i"}
+            toks = set(line.get("tokens") or [])
+            toks |= {re.sub("(?:er|eḥ)$", "i", t) for t in toks} | {re.sub("(?:or|oḥ)$", "u", t) for t in toks}
+            if toks & forms:
+                named.append((dp, w))
+        if named:
+            cands = named
+    if not cands:
+        return []
+    top = max(len(w) for _, w in cands)
+    return [dp for dp, w in cands if len(w) == top]
+
+
+def _type_statements(stem: str) -> list[tuple[str, str]]:
+    """(compound type, lexicon:<work>) the lexicons' etymology lines of the whole compound state."""
+    out = []
+    for ln in _lexicon_lines(stem):
+        for rx, typ in _LEX_TYPE:
+            if re.search(rx, ln["text"]) and (typ, _work(ln["source"])) not in out:
+                out.append((typ, _work(ln["source"])))
+                break
+    return out
+
+
+def _intro_range(code: str, kind: str) -> bool:
+    t = _code_tuple(code)
+    if not t:
+        return False
+    return (3, 1, 91) <= t <= (3, 4, 117) if kind == "kṛt" else (4, 1, 76) <= t <= (5, 4, 160)
+
+
+def _stem_steps(eng: Engine, prati: dict, target: str, kind: str, affix: str | None = None) -> dict | None:
+    """The engine's derivation of the prātipadika `prati` (kit argument dict): None unless the engine derives
+    exactly `target`; else {intro, sutras, varttikas}: the sūtra that introduces the affix and every later sūtra that
+    changes the stem (chapter 1 saṃjñās, it-lopa and the case ending's own steps left out)."""
+    pj = json.dumps(prati, sort_keys=True, ensure_ascii=False)
+    got = eng.kit("_stem_of_args", pj)
+    if not got or C.nfc(got) != _slp(target):
+        return None
+    d = None
+    for linga in ("Pum", "Napumsaka", "Stri"):
+        a = {"id": "stem-" + _hash([pj, linga]), "kind": "subanta", "pausal": target, "source": "stem derivation",
+             "engine": {"pada_type": "subanta", "pratipadika": prati, "linga": linga, "vibhakti": "Prathama", "vacana": "Eka"}}
+        d = eng.derive(a)
+        if d and d.get("steps"):
+            break
+    if not d or not d.get("steps"):
+        return {"intro": None, "sutras": [], "note": "the engine derives the stem but returned no steps"}
+    # the stem is complete at the first step after the affix where some leading run of terms spells it (the
+    # case ending, added by 4.1.2, follows); every step before that which changes the form is the stem's
+    prev_terms, out, intro, first_add, done, sup = [], [], None, None, False, False
+    tgt = C.nfc(target)
+    for s in d["steps"]:
+        code, src = s.get("sutra") or "", str(s.get("source") or "")
+        terms = [C.nfc(t) for t in (s.get("result") or "").replace("m̐", "").split(" + ") if t]
+        if code == "4.1.2":
+            sup = True
+            prev_terms = terms
+            continue
+        # after the case ending is added a step counts only where it changes the stem (a change of the ending
+        # alone, 8.2.66 s → ru, is the ending's)
+        changed = (len(terms) != len(prev_terms) or "".join(terms[:-1]) != "".join(prev_terms[:-1])) if sup else \
+            "".join(terms) != "".join(prev_terms)
+        ok_src = "aṣṭādhyāyī" in src or "rttik" in src
+        t = _code_tuple(code)
+        if changed and ok_src and t and t[0] >= 2:
+            if _intro_range(code, kind):
+                if intro is None and affix and C.nfc(affix) in terms:
+                    intro = code
+                if first_add is None and len(terms) > len(prev_terms):
+                    first_add = code
+            if code not in out:
+                out.append(code)
+        prev_terms = terms
+        if (intro or first_add) and any("".join(terms[:k]) == tgt for k in range(1, len(terms) + 1)):
+            done = True
+            break
+    intro = intro or first_add or next((c for c in out if _intro_range(c, kind)), None)
+    res = {"intro": intro, "sutras": out}
+    if not done:
+        res["note"] = "the steps after the stem's last visible change are not separated from the case ending's"
+    return res
+
+
+def _meaning_rows(kind: str, affix: str | None, intro: str | None) -> list[dict]:
+    """The meaning sūtra of the affix as the derivation introduced it: the introducing sūtra's own row where the
+    affix table has it; a taddhita's adhikāra section (4.1.92 tasyāpatyam …) where the introducing sūtra lies in one;
+    else every row of the affix (the meaning is then open among them)."""
+    rows = GS.affix_meanings("krt" if kind in ("kṛt", "uṇādi") else "taddhita", affix) if affix else []
+    if intro:
+        own = [r for r in rows if r.get("sutra") == intro]
+        if own:
+            rows = own + [r for r in rows if r.get("sutra") != intro]
+        elif kind == "taddhita":
+            t = _code_tuple(intro)
+            adh = next((a for lo, hi, a in _TADDHITA_ADHIKARA if t and lo <= t <= hi), None)
+            if adh:
+                s = GS.sutra(adh) or {}
+                sel = GS.sutra(intro) or {}
+                return [{"id": intro, "text": sel.get("text"), "artha": "the introducing sūtra's own condition"},
+                        {"id": adh, "text": s.get("text"), "artha": "the adhikāra the sūtra stands under"}]
+            s = GS.sutra(intro) or {}
+            return [{"id": intro, "text": s.get("text"), "artha": "the introducing sūtra itself"}]
+        elif intro == "3.3.56":
+            s = GS.sutra("3.3.56") or {}
+            return [{"id": "3.3.56", "text": s.get("text"), "artha": "bhāve, akartari kārake (3.3.18–19 run on)"}]
+    return [{"id": r["sutra"], "text": r.get("text"), "artha": r.get("artha")} for r in rows if r.get("sutra")]
+
+
+def _varttikas(code: str | None) -> list[str]:
+    s = GS.sutra(code or "") or {}
+    return [v.strip(" |") for v in s.get("varttikas") or []]
+
+
+def _krt_engine_name(name: str) -> str:
+    return _slp(name)
+
+
+def _engine_krt(eng: Engine, stem: str) -> list[dict]:
+    """The engine's kṛt derivations of the stem (kosha kṛdantas, else the kit's kṛt search): [{prati, root, affix}]."""
+    out = []
+    for r in eng.kit("stem_analyses", _slp(stem)) or []:
+        if r.get("kind") == "krdanta" and r.get("krt") and r.get("dhatu"):
+            out.append({"prati": r["engine"]["pratipadika"], "root": _root(r["dhatu"]), "affix": _nm(r["krt"])})
+    if not out:
+        for p in eng.kit("_krdanta_stem_args", _slp(stem)) or []:
+            dv = eng.kit("_dhatu_view", p["dhatu"], p.get("artha_sa"))
+            out.append({"prati": p, "root": _root(dv), "affix": _from_slp(p["krt"].rstrip("_"))})
+    seen, uniq = set(), []
+    for x in out:
+        k = ((x["root"] or {}).get("dp"), tuple((x["root"] or {}).get("upasargas") or []),
+             tuple((x["root"] or {}).get("sanadi") or []), x["affix"])
+        if k not in seen and x["root"]:
+            seen.add(k)
+            uniq.append(x)
+    return uniq
+
+
+def _base_candidates(stem: str, line: dict) -> list[str]:
+    """Bases a taddhita line may name: its own tokens (case ending removed: bahuḥ → bahu) and the stem with the
+    affix's shape and the first syllable's vṛddhi undone (pārtha → pṛthā) where a line token begins with it."""
+    toks = [t for t in line.get("tokens") or [] if len(t) > 1 and "0" not in t]
+    out = []
+    for t in toks:
+        for b in (t, re.sub("[ḥṃm]$", "", t)):
+            if len(b) > 1 and b != C.nfc(stem) and lexicon_entry(b) and b not in out:
+                out.append(b)
+    pres = {C.nfc(stem)[:-k] for k in range(1, 4) if len(stem) > k + 1}
+    undone = set()
+    for pre in pres:
+        undone.add(pre)
+        m = re.match(r"^([^aāiīuūṛṝeo]*)(ār|ai|au|ā)(.*)$", pre)
+        if m:
+            for rep in {"ā": ["a"], "ai": ["i", "e"], "au": ["u", "o"], "ār": ["ṛ"]}[m.group(2)]:
+                undone.add(m.group(1) + rep + m.group(3))
+    guesses = []
+    for pre in undone:
+        for v in ("", "a", "ā", "i", "ī", "u", "ū"):
+            b = pre + v
+            if len(b) > 1 and b != C.nfc(stem) and any(t.startswith(b) for t in toks) and lexicon_entry(b):
+                guesses.append(b)
+    return sorted(set(guesses), key=lambda b: -len(b)) + [b for b in out if b not in guesses]
+
+
+# the taddhitas that make vṛddhi of the first vowel (7.2.117–118) and the shape each adds after the base
+_VRDDHI_TADDHITA = [("aṇ", "a"), ("añ", "a"), ("iñ", "i"), ("ḍhak", "eya"), ("ḍhañ", "eya"), ("yañ", "ya"), ("ṇya", "ya"),
+                    ("ṣyañ", "ya"), ("ṭhak", "ika"), ("ṭhañ", "ika")]
+
+
+def _vrddhi_taddhita_search(eng: Engine, stem: str) -> list[tuple]:
+    """(base, affix, steps) for each vṛddhi taddhita the engine derives to exactly `stem` on a base the lexicons
+    list: the first vowel's vṛddhi undone (ā → a, ai → i/e, au → u/o, ār → ṛ; an ā may be the base's own), the
+    affix's shape removed, a final av/āv read as u/ū (6.4.146 orguṇaḥ)."""
+    st = C.nfc(stem)
+    m = re.match(r"^([^aāiīuūṛṝeo]*)(ār|ai|au|ā)(.*)$", st)
+    if not m:
+        return []
+    firsts = {"ār": ["ṛ"], "ai": ["i", "e"], "au": ["u", "o"], "ā": ["a", "ā"]}[m.group(2)]
+    out, seen = [], set()
+    for aff, tail in _VRDDHI_TADDHITA:
+        if not st.endswith(tail) or len(st) - len(tail) < 2:
+            continue
+        for f in firsts:
+            pre = m.group(1) + f + m.group(3)[:len(m.group(3)) - len(tail)] if len(m.group(3)) >= len(tail) else None
+            if not pre:
+                continue
+            bases = {pre + v for v in ("", "a", "ā", "i", "ī", "u", "ū")}
+            if pre.endswith("av"):
+                bases |= {pre[:-2] + "u", pre[:-2] + "ū"}
+            for b in sorted(bases, key=len, reverse=True):
+                if (b, aff) in seen or b == st or len(b) < 2 or not lexicon_entry(b):
+                    continue
+                seen.add((b, aff))
+                got = _engine_taddhita(eng, st, b, aff)
+                if got:
+                    out.append((b, aff, got))
+    return out
+
+
+def _engine_taddhita(eng: Engine, stem: str, base: str, affix: str) -> dict | None:
+    """The engine's derivation of `stem` as taddhita `affix` on `base` (base as a plain stem, then as a ṭāp/ṅīp
+    feminine), or None."""
+    for nyap in (False, True):
+        if nyap and base[-1:] not in "āī":
+            continue
+        prati = {"type": "taddhitanta", "taddhita": _slp(affix),
+                 "base": {"type": "basic", "text": _slp(base), "is_avyaya": False, "is_nyap": nyap}}
+        st = _stem_steps(eng, prati, stem, "taddhita", affix)
+        if st:
+            return st
+    return None
+
+
+def _drv(kind: str, *, base=None, root=None, affix=None, sutras=(), meaning=(), source="unknown", **extra) -> dict:
+    d = {"kind": kind, "base": base, "root": _root_view(root) if isinstance(root, dict) else root, "affix": affix,
+         "sutras": [_sid(c) for c in dict.fromkeys(sutras) if c], "meaning_sutra": list(meaning), "source": source}
+    d.update({k: v for k, v in extra.items() if v not in (None, [], {})})
+    return d
+
+
+def _agreeing_lines(stem: str, affix: str | None) -> list[str]:
+    return list(dict.fromkeys(_work(l["source"]) for l in _lexicon_lines(stem) if affix and affix in l["affixes"]))
+
+
+def _other_lines(stem: str, used: set) -> list[dict]:
+    """The lexicons' derivations of the stem that the chosen one does not cover (another affix or root): shown, not
+    chosen (tattva: √tan + kvip beside tad + tva)."""
+    out = []
+    for l in _lexicon_lines(stem):
+        aff = [a for a in l["affixes"] if a not in used]
+        if not aff:
+            continue
+        dps = _lexicon_root_dps(stem, l["source"], l)
+        out.append({"source": _work(l["source"]), "affixes": aff, "roots": dps, "text": l["text"][:120]})
+    return out
+
+
+_DERIV_CACHE: dict = {}
+
+
+def stem_derivation(stem: str, eng: Engine | None, depth: int = 0) -> dict:
+    """How a nominal stem is formed (a compound member, or a word whose reading names no affix). See the section
+    comment for the order of evidence; a stem nothing derives is {kind: unknown, source: unknown}."""
+    st = C.nfc(stem or "")
+    key = (st, depth)
+    if key in _DERIV_CACHE:
+        return _DERIV_CACHE[key]
+    _DERIV_CACHE[key] = d = _stem_derivation(st, eng, depth)
+    return d
+
+
+def _stem_derivation(st: str, eng: Engine | None, depth: int) -> dict:
+    if st == "mahā" and depth < 3:
+        d = dict(stem_derivation("mahat", eng, depth + 1))
+        d["note"] = ("mahā is mahat as the first member of a compound whose members agree (6.3.46 ān mahataḥ "
+                     "samānādhikaraṇajātīyayoḥ); the derivation is mahat's")
+        d["base"] = d.get("base")
+        d["of"] = "mahat"
+        return d
+    if st in _TADDHITA_BASE:
+        b, aff, code = _TADDHITA_BASE[st]
+        return _drv("taddhita", base=b, affix=aff, sutras=[c for c in re.findall(r"\d\.\d\.\d+", code)],
+                    meaning=_meaning_rows("taddhita", aff, code.split(" ")[0]), source="rule",
+                    note="a fixed formation of the grammar (the engine is not asked)")
+    if st in _CLOSED_NONE:
+        return _drv("none", source="rule", note=_CLOSED_NONE[st])
+    if st in CLOSED_STEMS or st in NIPATA or st in FUNC or st in NUMERALS and not lexicon_entry(st):
+        return _drv("none", source="rule", note="a pronoun, numeral or particle (sarvādi 1.1.27, cādi 1.4.57): no affix forms it")
+    if st in PREFIX_MEMBERS:
+        return _drv("none", source="rule", note="an upasarga / prādi (1.4.58–59)")
+    lines = _lexicon_lines(st)
+    lex_aff = {a for l in lines for a in l["affixes"]}
+    # 1. a taddhita a lexicon states, verified by the engine (manu + yat 4.1.161, pṛthā + aṇ 4.1.112, bahu + īyasun)
+    if eng is not None:
+        for l in lines:
+            for aff in l["affixes"]:
+                if aff not in (GS._affix_table().get("taddhita") or {}) and aff not in ("aṇ", "añ", "iñ", "ḍhak", "yat", "ya",
+                                                                                         "ṭhak", "ṭhañ", "tva", "tal", "ṣyañ"):
+                    continue
+                for b in _base_candidates(st, l)[:6]:
+                    got = _engine_taddhita(eng, st, b, aff)
+                    if got:
+                        return _drv("taddhita", base=b, affix=aff, sutras=got["sutras"],
+                                    meaning=_meaning_rows("taddhita", aff, got["intro"]), source="engine",
+                                    agrees=_agreeing_lines(st, aff), intro=got["intro"],
+                                    varttikas=_varttikas(got["intro"]),
+                                    base_derivation=_short(stem_derivation(b, eng, depth + 1)) if depth < 2 else None,
+                                    lexicon_other=_other_lines(st, {aff}), note=got.get("note"))
+    # 2. the engine's kṛt derivations, a noun's root only where a lexicon names it, the lexicon's affix preferred
+    if eng is not None:
+        ks = _engine_krt(eng, st)
+        dps = set(_lexicon_root_dps(st)) if lines or _lexicon_roots(st) else set()
+        allroots = {dp for dp, _ in _lexicon_roots(st)}
+        named = [k for k in ks if (k["root"] or {}).get("dp") in allroots or k["affix"] in VERBAL_KRT]
+        excluded = []
+        if named:
+            pick = [k for k in named if k["affix"] in lex_aff] or named
+            for k in named:
+                if k not in pick:
+                    excluded.append({"affix": k["affix"], "root": (k["root"] or {}).get("dp"),
+                                     "why": "the lexicons derive the stem with " + "/".join(sorted(lex_aff & {x["affix"] for x in pick}))})
+            for k in list(pick):
+                why = None
+                if k["affix"] == "khal" and not re.match("^(?:īṣat|dus|dur|duḥ|duṣ|su)", st):
+                    why = "khal needs the upapada īṣat, dus or su (3.3.126 īṣadduḥsuṣu kṛcchrākṛcchrārtheṣu khal)"
+                elif k["affix"] == "gha" and "puṃliṅga" not in (lexicon_gender(st) or ["puṃliṅga"]):
+                    why = "gha makes masculine nouns (3.3.118 puṃsi saṃjñāyām); the lexicons give the stem no masculine"
+                if why and len(pick) > 1:
+                    pick.remove(k)
+                    excluded.append({"affix": k["affix"], "root": (k["root"] or {}).get("dp"), "why": why})
+            order = [dp for dp, _ in _lexicon_roots(st)]       # the lexical store's own ranking breaks a tie
+            pick.sort(key=lambda k: ((k["root"] or {}).get("dp") not in dps, k["affix"] not in lex_aff,
+                                     bool((k["root"] or {}).get("sanadi")),
+                                     order.index((k["root"] or {}).get("dp")) if (k["root"] or {}).get("dp") in order else 99))
+            outs = []
+            for k in pick:
+                steps = _stem_steps(eng, k["prati"], st, "kṛt", k["affix"]) or {}
+                outs.append(_drv("kṛt", root=k["root"], affix=k["affix"], sutras=steps.get("sutras") or [],
+                                 meaning=_meaning_rows("kṛt", k["affix"], steps.get("intro")), source="engine",
+                                 agrees=_agreeing_lines(st, k["affix"]), intro=steps.get("intro")))
+            if outs:
+                main = outs[0]
+                rc = _root_choice(st, [o["root"] for o in outs], None, True)
+                if rc:
+                    main["root_choice"] = rc
+                if len(outs) > 1:
+                    main["alternatives"] = [_short(o) for o in outs[1:]]
+                    main["why_open"] = ("the form derives by each of these; " +
+                                        ("the lexicons name " + ", ".join(sorted(lex_aff & {o['affix'] for o in outs}))
+                                         if lex_aff & {o["affix"] for o in outs} else "no lexicon names the affix") +
+                                        "; which entry and affix the word has is not decided by the grammar")
+                used = {o["affix"] for o in outs}
+                main["lexicon_other"] = _other_lines(st, used)
+                if excluded:
+                    main["excluded"] = excluded
+                return main
+    # 3. the lexicon's own derivation (uṇādi asun for manas; ḍa for samagra; ran for agra)
+    stri = {"ṭāp", "ḍāp", "cāp", "ṅīp", "ṅīṣ", "ṅīn", "ūṅ"}
+    for l in sorted(lines, key=lambda l: (not l["source"].startswith("Uṇādi"), not l["affixes"])):
+        aff = next((x for x in l["affixes"] if x not in stri), None)
+        if not aff and not l["source"].startswith("Uṇādi"):
+            continue
+        dps = _lexicon_root_dps(st, l["source"], l)
+        root = _root_by_dp(dps[0]) if dps else None
+        sutras = list(l["sutras"])
+        note = None
+        if aff and l["unadi_pada"] and not any(s.startswith("Uṇ") for s in sutras):
+            g = _unadi_general(l["unadi_pada"], aff)
+            if g:
+                sutras.append(g)
+                note = (f"the lexicon cites Uṇādi pāda {l['unadi_pada']} without a number; {g} is that pāda's "
+                        f"general sūtra for {aff} (sarvadhātubhyaḥ)")
+        unadi = l["source"].startswith("Uṇādi") or bool(l["unadi_pada"]) or (aff in _UNADI_AFFIXES and aff not in
+                                                                              (GS._affix_table().get("krt") or {}))
+        kind = "uṇādi" if unadi else ("kṛt" if root else "taddhita" if aff else "unknown")
+        base = None
+        if kind == "taddhita":
+            pre = l["text"].split(aff)[0] if aff else ""
+            base = next((b for b in reversed(re.findall(r"[a-zāīūṛṝḷṅñṭḍṇśṣṃḥ]+", pre)) if len(b) > 1 and lexicon_entry(b)
+                         and b != st and b not in NIPATA | FUNC | SARVANAMA), None)
+            if base is None:
+                kind = "unknown"
+        if kind == "unknown":
+            continue                          # the line names an affix but neither a root nor a base: not a derivation
+        meaning = [{"id": "3.3.1", "text": (GS.sutra("3.3.1") or {}).get("text"), "artha": "uṇādayo bahulam (an Uṇādi affix)"}] \
+            if kind == "uṇādi" else _meaning_rows(kind, aff, None)
+        d = _drv(kind, base=base, root=dict(root, upasargas=[]) if root and kind != "taddhita" else None, affix=aff,
+                 sutras=sutras, meaning=meaning,
+                 source=_work(l["source"]), text=l["text"][:160], root_options=dps[1:] or None, note=note,
+                 agrees=[w for w in _agreeing_lines(st, aff) if w != _work(l["source"])] if aff else None)
+        if l["source"].startswith("Uṇādi") and not aff:
+            d["note"] = "the Uṇādi vṛtti derives the word under this sūtra; the affix is the sūtra's (see its text)"
+        elif not sutras:
+            d["note"] = "the lexicon names the root and affix but no sūtra; the engine does not derive the stem"
+        d["lexicon_other"] = [o for o in _other_lines(st, {aff} if aff else set()) if o["text"] != l["text"][:120]]
+        return d
+    # 4. a nañ compound the lexicons list as a word (aśeṣa = a + śeṣa)
+    m = re.match(r"^(an)(?=[aāiīuūṛeo])|^(a)(?=[^aāiīuūṛeo])", st)
+    if m and depth < 3:
+        rest = st[len(m.group(1) or m.group(2)):]
+        if lexicon_entry(rest):
+            neg = m.group(1) or m.group(2)
+            mem = [{"stem": neg, "derivation": stem_derivation(neg, eng, depth + 1)},
+                   {"stem": rest, "derivation": _short(stem_derivation(rest, eng, depth + 1))}]
+            return _drv("samāsa", base=[neg, rest], source="rule", note="nañ + a word the lexicons list (2.2.6 nañ)",
+                        members=mem, compound_type_candidates=[
+                            {k: v for k, v in x.items() if k != "sutra_text"}
+                            for x in _type_candidates([neg, rest], mem, lexicon_gender(st) or [], None, eng, st, None)])
+    # 5. a taddhita the engine finds on a base a lexicon lists (pāṇḍu + aṇ, kuntī + ḍhak; tattva + tasi; no lexicon line)
+    if eng is not None:
+        found = _vrddhi_taddhita_search(eng, st)
+        if found:
+            outs = []
+            for b, aff, steps in found:
+                outs.append(_drv("taddhita", base=b, affix=aff, sutras=steps["sutras"],
+                                 meaning=_meaning_rows("taddhita", aff, steps["intro"]), source="engine", intro=steps["intro"],
+                                 varttikas=_varttikas(steps["intro"]),
+                                 base_derivation=_short(stem_derivation(b, eng, depth + 1)) if depth < 2 else None,
+                                 note="the engine's derivation on a base the lexicons list (found by undoing the first "
+                                      "syllable's vṛddhi, 7.2.117); no lexicon states it"))
+            main = outs[0]
+            if len(outs) > 1:
+                main["alternatives"] = [_short(o) for o in outs[1:]]
+            return main
+        for bj, t in eng.kit("_taddhita_candidates", _slp(st)) or []:
+            b = _from_slp(json.loads(bj).get("text") or "")
+            if not lexicon_entry(b):
+                continue
+            aff = _from_slp(t)
+            steps = _stem_steps(eng, {"type": "taddhitanta", "base": json.loads(bj), "taddhita": t}, st, "taddhita", aff)
+            if steps:
+                return _drv("taddhita", base=b, affix=aff, sutras=steps["sutras"],
+                            meaning=_meaning_rows("taddhita", aff, steps["intro"]), source="engine", intro=steps["intro"],
+                            varttikas=_varttikas(steps["intro"]),
+                            base_derivation=_short(stem_derivation(b, eng, depth + 1)) if depth < 2 else None,
+                            note="the engine's taddhita search on a base the lexicons list; no lexicon states it")
+    t = _taddhita_of(st)
+    if t and (t["affix"] in ("matup", "vini", "ini", "tarap", "tamap") or t["base"] in SARVANAMA | NUMERALS | PERSONAL):
+        return _drv("taddhita", base=t["base"], affix=t["affix"], sutras=[t["sutra"]],
+                    meaning=_meaning_rows("taddhita", t["affix"], t["sutra"]), source="rule",
+                    note="the affix's shape on a base the lexicons list; the engine does not derive it")
+    d = _drv("unknown", source="unknown")
+    other = _other_lines(st, set())
+    if other:
+        d["lexicon_other"] = other
+    elif lines:
+        d["note"] = "the lexicons' etymology names no affix: " + "; ".join(l["text"][:80] for l in lines[:2])
+    return d
+
+
+def _short(d: dict | None) -> dict | None:
+    """A nested derivation without its own nesting (one level is shown)."""
+    if not d:
+        return d
+    return {k: v for k, v in d.items() if k not in ("alternatives", "base_derivation", "lexicon_other", "members")} | (
+        {"members": [{"stem": m["stem"], "derivation": _short(m["derivation"])} for m in d["members"]]} if d.get("members") else {})
+
+
+def reading_derivation(r: dict, g: list[dict], dec: dict | None, eng: Engine | None, members: list[str] | None) -> dict | None:
+    """The derivation of a word's reading `r` (its group `g` of same-form derivations): a kṛt/taddhita the reading
+    names (with the engine's own steps for its stem), a compound (members each derived), or the stem's derivation."""
+    if r["kind"] == "tinanta":
+        return None
+    stem = C.nfc(r["stem"] or "")
+    if members and len(members) > 1:
+        return _drv("samāsa", base=list(members), source="engine" if r["members"] else "split word list",
+                    note="each member's derivation is in compound.members")
+    a = r.get("_a") or {}
+    prati = (a.get("engine") or {}).get("pratipadika") or {}
+    rule = (r.get("source") or "").startswith("rule")
+    outs = []
+    for x in [r] + [y for y in g or [] if y.get("id") != r.get("id")]:
+        k = (x["krt"] or {}).get("name")
+        t = (x["taddhita"] or {}).get("name")
+        xa = x.get("_a") or {}
+        xp = (xa.get("engine") or {}).get("pratipadika") or {}
+        xrule = (x.get("source") or "").startswith("rule")
+        if k and x["root"]:
+            steps = None if xrule or xp.get("type") != "krdanta" else _stem_steps(eng, xp, stem, "kṛt", k) if eng else None
+            ek = _from_slp((xp.get("krt") or "").rstrip("_")) if xp.get("type") == "krdanta" else None
+            mism = None
+            if steps and ek and ek != k:
+                rows = GS.affix_meanings("krt", k)
+                mism = (f"the engine derives the stem with {ek} ({steps.get('intro')}); the reading's {k} is introduced "
+                        f"by {rows[0]['sutra'] if rows else 'a sūtra the affix table does not give'}")
+                steps = {"intro": rows[0]["sutra"] if rows else None, "sutras": [rows[0]["sutra"]] if rows else []}
+            if not steps and not xrule:            # no stem derivation from the engine: the affix table's introducing row
+                rows = GS.affix_meanings("krt", k)
+                steps = {"intro": rows[0]["sutra"], "sutras": [rows[0]["sutra"]]} if rows else None
+                mism = mism or ("the engine gives no derivation of the stem alone; the sūtra is the affix table's"
+                                if rows else None)
+            sut = (steps or {}).get("sutras") or []
+            if xrule and x.get("rule"):
+                sut = [c for c in x["rule"].get("steps") or [] if _code_tuple(c)] or sut
+            dm = [{"id": y["sutra"], "text": y.get("text"), "artha": y.get("artha")} for y in (dec or {}).get("affix_meanings") or []
+                  if y.get("kind") == "kṛt" and y.get("sutra")] if x is r else []
+            outs.append(_drv("kṛt", root=x["root"], affix=k, sutras=sut,
+                             meaning=dm or _meaning_rows("kṛt", (x["krt"] or {}).get("substitute") or k, (steps or {}).get("intro")),
+                             source="rule" if xrule else "engine", agrees=_agreeing_lines(stem, k),
+                             intro=(steps or {}).get("intro"), rule=(x.get("rule") or {}).get("name") if xrule else None,
+                             note=mism))
+        elif t:
+            base = (x["taddhita"] or {}).get("base")
+            steps = None if xrule or xp.get("type") != "taddhitanta" else _stem_steps(eng, xp, stem, "taddhita", t) if eng else None
+            if xrule and x.get("rule"):
+                sut = [c for c in x["rule"].get("steps") or [] if _code_tuple(c)]
+            else:
+                sut = (steps or {}).get("sutras") or []
+            if isinstance(base, dict):
+                base = _from_slp(base.get("text") or "")
+            outs.append(_drv("taddhita", base=base, affix=t, sutras=sut,
+                             meaning=_meaning_rows("taddhita", t, (steps or {}).get("intro") or (sut[0] if sut else None)),
+                             source="rule" if xrule else "engine", agrees=_agreeing_lines(stem, t),
+                             intro=(steps or {}).get("intro"), varttikas=_varttikas((steps or {}).get("intro")),
+                             rule=(x.get("rule") or {}).get("name") if xrule else None))
+    if outs:
+        main = outs[0]
+        if len(outs) > 1:
+            main["alternatives"] = [_short(o) for o in outs[1:]]
+        main["lexicon_other"] = _other_lines(stem, {o["affix"] for o in outs})
+        return main
+    if r["avyaya"] and not stem:
+        return None
+    _ = (prati, rule)
+    return stem_derivation(stem, eng)
+
+
+# ---------------------------------------------------------------- compound types with their vigraha
+_DECL: dict = {}
+_VIB_ENG = {"prathamā": "Prathama", "dvitīyā": "Dvitiya", "tṛtīyā": "Trtiya", "caturthī": "Caturthi", "pañcamī": "Panchami",
+            "ṣaṣṭhī": "Sasthi", "saptamī": "Saptami"}
+_LING_ENG = {"puṃliṅga": "Pum", "strīliṅga": "Stri", "napuṃsakaliṅga": "Napumsaka"}
+_PRON_BASE = {"mat": "asmad", "mad": "asmad", "tvat": "yuṣmad", "tvad": "yuṣmad", "tat": "tad", "yat": "yad", "etat": "etad"}
+
+
+def _decline(eng: Engine | None, stem: str, linga: str | None, vib: str) -> str:
+    """The stem in a case (singular) by the engine, for a vigraha; the bare stem with the case named where the
+    engine gives no form."""
+    st = _PRON_BASE.get(stem, stem)
+    lg = linga or "puṃliṅga"
+    key = (st, lg, vib)
+    if st == "mahat" and vib == "prathamā":     # an ugit stem: num and the long vowel (7.1.70, 6.4.10)
+        return {"puṃliṅga": "mahān", "strīliṅga": "mahatī", "napuṃsakaliṅga": "mahat"}[lg]
+    if key not in _DECL:
+        form = None
+        if eng is not None:
+            a = {"id": "decl-" + _hash(list(key)), "kind": "subanta", "pausal": st, "source": "vigraha",
+                 "engine": {"pada_type": "subanta", "pratipadika": {"type": "basic", "text": _slp(st), "is_avyaya": False,
+                                                                    "is_nyap": st[-1:] in "āī" and lg == "strīliṅga"},
+                            "linga": _LING_ENG[lg], "vibhakti": _VIB_ENG[vib], "vacana": "Eka"}}
+            d = eng.derive(a) or {}
+            form = d.get("form_derived") if not d.get("error") else None
+        _DECL[key] = C.nfc(form) if form else f"{st} ({vib})"
+    return _DECL[key]
+
+
+_ADJ_FIRST = {"mahā": "mahat", "mahat": "mahat", "sarva": "sarva", "eka": "eka", "pūrva": "pūrva", "apara": "apara",
+              "parama": "parama", "sat": "sat"}
+
+
+def _mkrt(mrec: dict) -> str | None:
+    """A member's kṛt: the engine member record's, else its derivation's."""
+    d = mrec.get("derivation") or {}
+    return mrec.get("krt") or (d.get("affix") if d.get("kind") == "kṛt" else None)
+
+
+def _gender_of(m: str, prefer: list[str] | None = None) -> str | None:
+    g = lexicon_gender(m) or []
+    for p in prefer or []:
+        if p in g:
+            return p
+    return g[0] if g else None
+
+
+def _is_adj(m: str, mrec: dict) -> bool:
+    lx = lexicon_entry(m) or {}
+    return bool(mrec.get("krt") in PARTICIPLE_KRT or lx.get("adj") and not lx.get("noun"))
+
+
+def _type_candidates(ms: list[str], mrecs: list[dict], g: list[str], vac: str | None, eng: Engine | None,
+                     stem: str, settled: str | None) -> list[dict]:
+    """Each compound type the members allow, with the vigraha it implies and its sūtra; `excluded` with the reason
+    where the word's gender or form rules it out (2.4.26), `stated_by` where a lexicon names the type."""
+    first, last = (_joinv(ms[:-1]) if len(ms) > 2 else ms[0]), ms[-1]
+    lg = _gender_of(last, g)
+    whole = g[0] if g else None
+    rel = {"puṃliṅga": "saḥ", "strīliṅga": "sā", "napuṃsakaliṅga": "tat"}.get(whole or "", "saḥ")
+    mfirst = {} if len(ms) > 2 else (mrecs[0] if mrecs else {})
+    adj1 = _is_adj(first, mfirst) or first in _ADJ_FIRST
+    own = {first: (_gender_of(ms[-2]) if len(ms) > 2 else _gender_of(first)), last: lg}
+
+    def d(m, case, gg=None):
+        return _decline(eng, _ADJ_FIRST.get(m, m), gg or own.get(m) or _gender_of(m), case)
+    c = []
+    if first == "sa":
+        c.append({"type": "bahuvrīhi (saha)", "sutra": "2.2.28", "vigraha": f"{d(last, 'tṛtīyā')} saha vartate yat {rel}",
+                  "gloss": f"together with {last}"})
+    elif first in _NAN:
+        c.append({"type": "nañ-tatpuruṣa", "sutra": "2.2.6", "vigraha": f"na {d(last, 'prathamā')}",
+                  "gloss": f"not {last}, the absence or opposite of {last}"})
+        c.append({"type": "bahuvrīhi (nañ)", "sutra": "2.2.24 + vārttika 'naño 'styarthānāṃ vācyo vā cottarapadalopaḥ'",
+                  "vigraha": f"avidyamānaḥ {d(last, 'prathamā')} yasya {rel}", "gloss": f"one who has no {last}"})
+    elif first in _PRON_BASE or first in PERSONAL:
+        c.append({"type": "ṣaṣṭhī-tatpuruṣa", "sutra": "2.2.8", "vigraha": f"{d(first, 'ṣaṣṭhī')} {d(last, 'prathamā')}",
+                  "gloss": f"{first}'s {last}"})
+        c.append({"type": "bahuvrīhi", "sutra": "2.2.24", "vigraha": f"{d(first, 'prathamā')} {d(last, 'prathamā')} yasya {rel}",
+                  "gloss": f"one whose {last} is {first}"})
+    else:
+        if adj1:
+            c.append({"type": "bahuvrīhi", "sutra": "2.2.24",
+                      "vigraha": f"{d(first, 'prathamā', lg)} {d(last, 'prathamā')} yasya {rel}",
+                      "gloss": f"one whose {last} is {first}"})
+            c.append({"type": "karmadhāraya", "sutra": "2.1.57", "vigraha": f"{d(first, 'prathamā', lg)} {d(last, 'prathamā')}",
+                      "gloss": f"{first} {last}"})
+        elif _mkrt(mrecs[-1] if mrecs else {}) in ("kta", "ktavatu"):
+            for case, sut in (("dvitīyā", "2.1.24"), ("tṛtīyā", "2.1.32"), ("saptamī", "2.1.40")):
+                c.append({"type": f"{case}-tatpuruṣa", "sutra": sut, "vigraha": f"{d(first, case)} {last}",
+                          "gloss": f"{last} ({case} of {first})"})
+            c.append({"type": "bahuvrīhi", "sutra": "2.2.24", "vigraha": f"{d(first, 'prathamā')} {last} yasya {rel}",
+                      "gloss": f"one by whom/for whom {first} is {last}"})
+        else:
+            c.append({"type": "ṣaṣṭhī-tatpuruṣa", "sutra": "2.2.8", "vigraha": f"{d(first, 'ṣaṣṭhī')} {d(last, 'prathamā')}",
+                      "gloss": f"{first}'s {last}"})
+            c.append({"type": "karmadhāraya", "sutra": "2.1.57", "vigraha": f"{d(first, 'prathamā')} {d(last, 'prathamā')}",
+                      "gloss": f"{last} that is {first}"})
+            c.append({"type": "dvandva", "sutra": "2.2.29", "vigraha": f"{d(first, 'prathamā')} ca {d(last, 'prathamā')} ca",
+                      "gloss": f"{first} and {last}"})
+            c.append({"type": "bahuvrīhi", "sutra": "2.2.24", "vigraha": f"{d(first, 'prathamā')} {d(last, 'prathamā')} yasya {rel}",
+                      "gloss": f"one whose {last} is {first}"})
+    if first in _ADJ_FIRST and first != _ADJ_FIRST[first]:
+        for x in c:
+            if not (x["type"].startswith("bahuvrīhi") or x["type"] == "karmadhāraya"):
+                x["excluded"] = (f"{first} is {_ADJ_FIRST[first]} as a first member only in a compound whose members "
+                                 "agree (6.3.46 ān mahataḥ samānādhikaraṇajātīyayoḥ)")
+    lgs = lexicon_gender(last) or []
+    last_adj = bool((lexicon_entry(last) or {}).get("adj"))
+    for x in c:
+        if x["type"].startswith("bahuvrīhi"):
+            continue
+        if g and lgs and not set(g) & set(lgs) and not last_adj and not x["type"].startswith("nañ") \
+                and not (x["type"].endswith("tatpuruṣa") and _mkrt(mrecs[-1] if mrecs else {})):
+            x["excluded"] = (f"2.4.26 paravalliṅgaṃ dvandvatatpuruṣayoḥ: a {x['type']} has {last}'s gender "
+                             f"({'/'.join(lgs)}); the word is {'/'.join(g)}")
+        elif x["type"] == "dvandva" and vac == "ekavacana" and not (lexicon_entry(stem) or {}):
+            pass
+    for typ, w in _type_statements(stem):
+        for x in c:
+            if x["type"].split(" ")[0] == typ.split(" ")[0] or (typ == "nañ-tatpuruṣa" and x["type"] == "nañ-tatpuruṣa"):
+                x.setdefault("stated_by", []).append(w)
+    if settled:
+        for x in c:
+            if not x["type"].startswith(settled.split(" ")[0]) and "excluded" not in x:
+                x["excluded"] = f"the type is settled as {settled}"
+    for x in c:
+        x["sutra_text"] = (GS.sutra(x["sutra"].split(" ")[0]) or {}).get("text")
+    return c
+
+
+# ---------------------------------------------------------------- case roles with their governor
+_ACTION_KRT = {"ktin", "ghañ", "lyuṭ", "ap", "aṅ", "a", "yuc", "ac"}
+_VERBAL_GOV = {"ktvā", "lyap", "śatṛ", "śānac", "tumun"}
+
+
+def _role(role: str, sutra: str, gov: dict | None, case: str, basis: str, text: str | None = None) -> dict:
+    s = GS.sutra(sutra.split(" ")[0]) or {}
+    out = {"case": case, "role": role, "sutra": sutra, "text": text or s.get("text"), "basis": basis}
+    if gov is not None:
+        out["governor"] = {"i": gov["i"], "pada": gov["pada"]} | ({"member": gov["member"]} if gov.get("member") else {})
+    return out
+
+
+def _verbals(clause: list[dict], w: dict) -> list[dict]:
+    """Words of the clause every reading of which is a finite verb or a verbal kṛt (absolutive, present participle,
+    infinitive), with the root and voice that reading has."""
+    out = []
+    for x in clause:
+        if x is w or not x["readings"]:
+            continue
+        rs = x["readings"]
+        if all(r["kind"] == "tinanta" for r in rs) or all((r["krt"] or {}).get("name") in _VERBAL_GOV for r in rs):
+            out.append(x)
+    return out
+
+
+def _case_role(w: dict, words: list[dict]) -> dict | None:
+    """case_role: for each case the word's readings have, the kāraka or upapada role a rule assigns, with the
+    sūtra or vārttika and the governor where code identifies it (one candidate per governor otherwise). Settled when
+    one candidate remains."""
+    rs = [r for r in w["readings"] if r["kind"] != "tinanta" and not r["avyaya"] and r["vibhakti"]]
+    if not rs or any(r["kind"] == "tinanta" for r in w["readings"]):
+        return None
+    clause = [x for x in words if x["half"] == w["half"]]
+    cm = w.get("case_meaning") or {}
+    verbs = _verbals(clause, w)
+    finite = [x for x in verbs if all(r["kind"] == "tinanta" for r in x["readings"])]
+    cands = []
+    for vib in dict.fromkeys(r["vibhakti"] for r in rs):
+        rv = [r for r in rs if r["vibhakti"] == vib]
+        if cm.get("sutra") == "2.3.41" and vib in ("ṣaṣṭhī", "saptamī"):
+            cands.append(_role("nirdhāraṇa: the group the one is singled out from", "2.3.41", cm.get("governor"), vib,
+                               "; ".join(cm.get("premises") or [])))
+            continue
+        if vib == "caturthī":
+            act = any((r["krt"] or {}).get("name") in _ACTION_KRT for r in rv)
+            tell = [x for x in finite if any(_plain_root(y["root"]) in TELLING for y in x["readings"])]
+            for x in tell:
+                tr = sorted({_plain_root(y["root"]) for y in x["readings"] if _plain_root(y["root"]) in TELLING})
+                cands.append(_role("sampradāna: the one addressed or given to", "1.4.32 + 2.3.13", x, vib,
+                                   f"{x['pada']} is a verb of telling or giving (√{'/'.join(tr)}"
+                                   + (" reading)" if len(x["readings"]) > 1 and len(tr) < len({_plain_root(y["root"]) for y in x["readings"]}) else ")"),
+                                   text="karmaṇā yam abhipraiti sa sampradānam; caturthī sampradāne; vārttika "
+                                        "'kriyayā yam abhipraiti sa sampradānam'"))
+            if act and finite:
+                for x in finite:
+                    cands.append(_role("tādarthya: the purpose of the action", "2.3.13 vārttika", x, vib,
+                                       f"{w['pada']} is the dative of an action noun; {x['pada']} the clause's verb",
+                                       text="vārttika under 2.3.13 caturthī sampradāne: 'tādarthye caturthī vaktavyā'"))
+        elif vib == "tṛtīyā":
+            passive = [x for x in words if _is_verb_word(x) and all(r["prayoga"] == "karmaṇi" for r in x["readings"])]
+            saha = [x for x in clause if _avy(x, "saha", "sārdham", "sākam", "samam")]
+            for x in passive:
+                cands.append(_role("kartṛ: the agent of the passive", "2.3.18 + 1.4.54", x, vib,
+                                   f"{x['pada']} is passive (karmaṇi)"))
+                cands.append(_role("karaṇa: the means", "2.3.18 + 1.4.42", x, vib, f"{x['pada']} is passive (karmaṇi)"))
+            for x in saha:
+                cands.append(_role("sahayukta: the one accompanied (upapada)", "2.3.19", x, vib, f"with {x['pada']}"))
+        elif vib == "dvitīyā":
+            for x in verbs:
+                ok = [r for r in x["readings"] if transitive(r["root"]) and not (r["kind"] == "tinanta" and r["prayoga"] != "kartari")
+                      and not (r.get("source") or "").startswith("rule: karmakartṛ")]
+                if not ok:
+                    continue
+                roots = "/".join(sorted({_plain_root(r["root"]) for r in ok}))
+                part = len(ok) < len(x["readings"])
+                cands.append(_role("karman: the object", "1.4.49 + 2.3.2", x, vib,
+                                   f"{x['pada']} (√{roots}) is transitive (root_transitivity) and active"
+                                   + (" in one of its readings" if part else "")))
+            for x in clause:
+                if x is not w and _avy(x, *ACC_INDECL):
+                    cands.append(_role(f"upapada: governed by {x['pada']}", "2.3.2 vārttika / 2.3.8", x, vib,
+                                       f"{x['pada']} governs the accusative"))
+        elif vib == "saptamī":
+            for x in verbs:
+                cands.append(_role("adhikaraṇa: the locus of the action", "1.4.45 + 2.3.36", x, vib,
+                                   f"{x['pada']} is a verbal word of the clause"))
+            for x in clause:
+                if x is w:
+                    continue
+                for k, m in enumerate(_compound_kta_members(x)):
+                    cands.append(_role("adhikaraṇa: the locus of the action", "1.4.45 + 2.3.36",
+                                       {"i": x["i"], "pada": x["pada"], "member": m}, vib,
+                                       f"the member {m} of {x['pada']} is a past participle (kta)"))
+        elif vib == "ṣaṣṭhī":
+            k = next((j for j, x in enumerate(clause) if x is w), None)
+            nxt = clause[k + 1] if k is not None and k + 1 < len(clause) else None
+            if nxt is not None and nxt["readings"] and not _is_verb_word(nxt) and not any(
+                    r["avyaya"] or r["kind"] == "tinanta" or (r["stem"] or "") in CLOSED_STEMS for r in nxt["readings"]):
+                cands.append(_role("śeṣa: a relation to the noun", "2.3.50", nxt, vib,
+                                   f"{nxt['pada']} is the next noun of the clause; ṣaṣṭhī śeṣe names the relation, not its kind"))
+        elif vib == "pañcamī":
+            for x in clause:
+                if x is not w and any((r["stem"] or "") in ("anya", "itara") for r in x["readings"]) or _avy(x, "ṛte", "ārāt"):
+                    cands.append(_role(f"upapada: with {x['pada']}", "2.3.29", x, vib,
+                                       f"{x['pada']} (anya/itara/ṛte/ārāt) governs the ablative"))
+    if not cands:
+        return None
+    one_case = len({r["vibhakti"] for r in rs}) == 1 and not any(r["avyaya"] for r in w["readings"])
+    return {"candidates": cands, "settled": len(cands) == 1 and one_case}
+
+
+def _compound_kta_members(x: dict) -> list[str]:
+    """The kta-participle members (not the last) of a compound word of the clause: āsakta in āsaktamanāḥ."""
+    out = []
+    for r in x["readings"]:
+        for m in (r.get("_a") or {}).get("members") or []:
+            if isinstance(m, dict) and any(_nm(s.get("krt")) == "kta" for s in m.get("stem_analyses") or []):
+                st = C.nfc(m.get("stem") or "")
+                if st and st not in out:
+                    out.append(st)
+    return out
+
+
+# ---------------------------------------------------------------- root echoes across the verse
+def _roots_of(rec: dict) -> list[tuple]:
+    """(dp, plain root, where) of every root in a word record: its reading(s), its derivation and base derivation,
+    its compound members' derivations."""
+    out = []
+
+    def add(rt, where):
+        if isinstance(rt, dict) and rt.get("dp"):
+            out.append((rt["dp"], rt.get("root") or _plain_dhatu(rt.get("dhatu") or ""), where))
+
+    def walk(d, where):
+        if not isinstance(d, dict):
+            return
+        add(d.get("root"), where)
+        if d.get("base_derivation"):
+            walk(d["base_derivation"], f"{where} ← {d.get('base')}")
+        for m in d.get("members") or []:
+            walk(m.get("derivation"), f"{where}: {m.get('stem')}")
+    analyses = [rec.get("analysis")] if rec.get("analysis") else [f.get("analysis") for f in rec.get("forks") or []]
+    for a in analyses:
+        if not a:
+            continue
+        add(a.get("root"), rec["pada"])
+        walk(a.get("derivation"), rec["pada"])
+        for m in (a.get("compound") or {}).get("members") or []:
+            walk(m.get("derivation"), f"{rec['pada']}: {m.get('stem')}")
+    return out
+
+
+def _root_echoes(out_words: list[dict]) -> None:
+    """On each word's analysis (or fork options): `root_echoes` — another word of the verse with the same root
+    (same Dhātupāṭha entry, or the same root from another entry), e.g. aśeṣataḥ (śeṣa ← √śiṣ 07.0014) and
+    avaśiṣyate."""
+    per = [_roots_of(r) for r in out_words]
+    for k, rec in enumerate(out_words):
+        ech = []
+        for dp, root, where in per[k]:
+            for j, other in enumerate(per):
+                if j == k:
+                    continue
+                for dp2, root2, where2 in other:
+                    if dp2 == dp or root2 and root2 == root:
+                        e = {"root": root, "dp": dp, "here": where, "with": out_words[j]["pada"], "there": where2,
+                             "same_entry": dp2 == dp}
+                        if dp2 != dp:
+                            e["dp_there"] = dp2
+                        if e not in ech:
+                            ech.append(e)
+        if not ech:
+            continue
+        targets = [rec["analysis"]] if rec.get("analysis") else [f["analysis"] for f in rec.get("forks") or [] if f.get("analysis")]
+        for a in targets:
+            a["root_echoes"] = ech
+
+
 # ---------------------------------------------------------------- verse
 def _bori(ch: int, v: int) -> dict:
     lk = C.import_lookup()
@@ -2987,7 +4211,10 @@ def verse_grammar(locus: str, engine: Engine | None = None) -> dict:
             break
     for w in words:
         w["case_meaning"] = _case_meaning(w, words)
+    for w in words:
+        w["case_role"] = _case_role(w, words)
     out_words = [_word_record(w, words, eng) for w in words]
+    _root_echoes(out_words)
     for rec in out_words:              # the citation form is the main reading's (śūrā → śūrāḥ, nom. pl.)
         a = rec.get("analysis")
         pz = C.nfc((a or {}).get("pausal") or "")
@@ -3123,6 +4350,9 @@ def _why_open(kind: str, opts: list[dict]) -> str:
                 "which, and the lexicons do not exclude either")
     if kind == "meaning":
         return "the affix's sūtras allow each meaning; which one the verse means is a judgement of meaning"
+    if any(o.get("kind") == "tinanta" for o in opts) and any(o.get("kind") != "tinanta" for o in opts):
+        return ("a finite verb and a nominal read the same surface; the clause has no other finite verb that would "
+                "exclude the verb, and no list joined by ca, agreement or sūtra condition excludes either")
     return ("different words or forms read the same surface; no agreement, government, sūtra condition or lexicon "
             "rule in the verse excludes one")
 
@@ -3286,12 +4516,20 @@ def _word_record(w: dict, words: list[dict], eng: Engine) -> dict:
         if rest:
             rec["variants"] = variants_of(rest)
         _set_members(rec, w, eng)
+        drv = reading_derivation(r, g, rec["decode"], eng, rec.get("members"))
+        if drv:
+            rec["analysis"]["derivation"] = drv
+        if w.get("case_role"):
+            rec["case_role"] = rec["analysis"]["case_role"] = w["case_role"]
         _extras(rec, w, r, eng)
         return rec
     kind = "root" if root_split and all(o["kind"] == "tinanta" for o in options) else "analysis"
     for (r, g), rest in heads:
         fk = {"kind": kind, "reading": describe(r), "warrant": _warrant(r), "analysis": with_case_options(_public(r), rest),
               "decode": _decode(r, eng), "agreement": agreement[id(r)], "meaning_forks": _meaning_forks(r)}
+        drv = reading_derivation(r, g, fk["decode"], eng, r["members"])
+        if drv:
+            fk["analysis"]["derivation"] = drv
         if rest:
             fk["variants"] = variants_of(rest)
         rec["forks"].append(fk)
@@ -3323,9 +4561,11 @@ def _extras(rec: dict, w: dict, r: dict | None, eng: Engine | None) -> None:
     if w.get("case_meaning"):
         rec["case_meaning"] = w["case_meaning"]
     if r is not None:
-        comp = _compound(rec, w, a, r["_a"])
+        comp = _compound(rec, w, a, r["_a"], eng)
         if comp:
             rec["compound"] = comp
+            if rec.get("analysis"):
+                rec["analysis"]["compound"] = comp
         rec["formation"] = _formation(a, rec.get("decode"))
     if a and a.get("root_decision"):
         rec["root_decision"] = a["root_decision"]
@@ -3458,8 +4698,14 @@ def _with_derivations(g: list[dict]) -> dict:
         k = (r["krt"] or {}).get("name") or (r["taddhita"] or {}).get("name")
         return bool(k) and any(k in e["affixes"] for e in _lexicon_etymology(r["stem"] or ""))
 
+    def lrank(r):
+        lr = sorted(_lexicon_roots(r["stem"] or ""), key=lambda c: -len(c[1]))
+        dps = [d for d, _ in lr]
+        dp = (r["root"] or {}).get("dp")
+        return dps.index(dp) if dp in dps else 99
+
     def pref(r):
-        return (bool(r["source"] and r["source"].startswith("rule") and not r.get("affix_rule")), not named(r),
+        return (bool(r["source"] and r["source"].startswith("rule") and not r.get("affix_rule")), not named(r), lrank(r),
                 bool(r["krt"]) and r["krt"]["name"] not in table, bool((r["root"] or {}).get("sanadi")))
     g.sort(key=pref)
     head = dict(g[0])

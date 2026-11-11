@@ -629,5 +629,211 @@ class TestEarlierDefects(unittest.TestCase):
         self.assertIn(["ca", "enam"], G._particle_splits("cainam", eng))
 
 
+# ---------------------------------------------------------------- follow-up: derivations (WORK_grammar.md)
+# Expected values from the sūtras and the lexicon lines named in each comment (read in the prakriya sources and the
+# lexical store), and from the M1 call's open list (run/ch7-v2a 7.1-7.3, 01-M1.a0.raw.txt): every item it asked for.
+KINDS = {"kṛt", "taddhita", "uṇādi", "samāsa", "none", "unknown"}
+
+
+def D(locus: str, pada: str) -> dict:
+    return W(locus, pada)["analysis"]["derivation"]
+
+
+def M(locus: str, pada: str, stem: str) -> dict:
+    return next(m for m in W(locus, pada)["compound"]["members"] if m["stem"] == stem)
+
+
+def ids(d: dict) -> list[str]:
+    return [x["id"] for x in d.get("sutras") or []]
+
+
+class TestDerivations(unittest.TestCase):
+    def test_compound_members_have_their_own_derivations(self):
+        # āsakta: ā + √sañj (ṣañja saṅge 01.1142) + kta, 3.2.102 niṣṭhā (SKD 'āṅ + sañja + kta')
+        d = M("7.1", "āsaktamanāḥ", "āsakta")["derivation"]
+        self.assertEqual((d["kind"], d["affix"], d["root"]["dp"], d["root"]["upasargas"]), ("kṛt", "kta", "01.1142", ["āṅ"]))
+        self.assertIn("3.2.102", ids(d))
+        # manas: √man + asun, an Uṇādi affix (SKD 'man + uṇā0 4 | iti asun'); Uṇ 4.188 sarvadhātubhyo 'sun is pāda 4's
+        # general sūtra for asun; the engine has no asun, so the source is the lexicon
+        d = M("7.1", "āsaktamanāḥ", "manas")["derivation"]
+        self.assertEqual((d["kind"], d["affix"], d["root"]["dp"]), ("uṇādi", "asun", "04.0073"))
+        self.assertEqual(d["source"], "lexicon:Śabdakalpadruma")
+        self.assertIn("Uṇ 4.188", ids(d))
+        # āśraya: ā + √śri (śriñ sevāyām 01.1044) + ac by 3.3.56 erac (SKD 'āṅ + śri + ac'); khal (3.3.126 needs
+        # īṣat/dus/su) and gha are the engine's other derivations, not the lexicons'
+        d = M("7.1", "madāśrayaḥ", "āśraya")["derivation"]
+        self.assertEqual((d["kind"], d["affix"], d["root"]["dp"], d["intro"]), ("kṛt", "ac", "01.1044", "3.3.56"))
+        self.assertEqual({x["affix"] for x in d["excluded"]}, {"khal", "gha"})
+        # saṃśaya: sam + √śī (śīṅ svapne 02.0026) + ac, 3.3.56 (SKD 'saṃ + śī + ac')
+        d = M("7.1", "asaṃśayam", "saṃśaya")["derivation"]
+        self.assertEqual((d["affix"], d["root"]["dp"], d["root"]["upasargas"], d["intro"]), ("ac", "02.0026", ["sam"], "3.3.56"))
+        # vijñāna: vi + √jñā + lyuṭ, 3.3.115 (SKD 'vi + jñā + lyuṭ')
+        d = M("7.2", "savijñānam", "vijñāna")["derivation"]
+        self.assertEqual((d["affix"], d["root"]["dp"], d["intro"]), ("lyuṭ", "09.0043", "3.3.115"))
+        # the first members that no affix forms: mad (7.2.98), nañ (2.2.6), sa for saha (6.3.82)
+        self.assertEqual(M("7.1", "madāśrayaḥ", "mat")["derivation"]["kind"], "none")
+        self.assertIn("2.2.6", M("7.1", "asaṃśayam", "a")["derivation"]["note"])
+        self.assertIn("6.3.82", M("7.2", "savijñānam", "sa")["derivation"]["note"])
+        # agra (in ekāgra, nāsikāgra): the Uṇādi vṛtti derives it under Uṇ 2.29 ṛjrendrāgra…; root left with options
+        d = M("6.13", "nāsikāgram", "agra")["derivation"]
+        self.assertEqual((d["kind"], ids(d)), ("uṇādi", ["Uṇ 2.29"]))
+
+    def test_taddhitas(self):
+        # pārtha: pṛthā + aṇ by 4.1.112 śivādibhyo 'ṇ (VCP 'pṛthāyāḥ kuntyā apatyam śivā0 aṇ'), under 4.1.92
+        # tasyāpatyam; vṛddhi 7.2.117 taddhiteṣv acām ādeḥ; the engine derives it
+        d = D("7.1", "pārtha")
+        self.assertEqual((d["kind"], d["base"], d["affix"], d["intro"], d["source"]), ("taddhita", "pṛthā", "aṇ", "4.1.112", "engine"))
+        self.assertIn("7.2.117", ids(d))
+        self.assertIn("4.1.92", [m["id"] for m in d["meaning_sutra"]])
+        self.assertIn("lexicon:Vācaspatya", d["agrees"])
+        # manuṣya: manu + yat with ṣuk by 4.1.161 manor jātāv añyatau ṣuk ca (SKD 'manu … yat ṣugāgamaś ca')
+        d = D("7.3", "manuṣyāṇām")
+        self.assertEqual((d["base"], d["affix"], d["intro"]), ("manu", "yat", "4.1.161"))
+        # tattvatas: tattva + tasi, 5.4.44 (vārttika there: ādyādibhya upasaṃkhyānam); tattva: tad + tva, 5.1.119
+        d = D("7.3", "tattvataḥ")
+        self.assertEqual((d["base"], d["affix"], d["intro"]), ("tattva", "tasi", "5.4.44"))
+        self.assertTrue(any("ādyādibhya" in v for v in d["varttikas"]))
+        self.assertEqual((d["base_derivation"]["affix"], d["base_derivation"]["intro"]), ("tva", "5.1.119"))
+        # aśeṣatas: aśeṣa + tasi; aśeṣa: nañ + śeṣa (VCP 'na0 ta0', SKD 'nāsti śeṣo yasya'); śeṣa ← √śiṣ 07.0014, the
+        # root of avaśiṣyate: the echo is visible
+        d = D("7.2", "aśeṣataḥ")
+        self.assertEqual((d["base"], d["affix"], d["intro"]), ("aśeṣa", "tasi", "5.4.44"))
+        b = d["base_derivation"]
+        self.assertEqual((b["kind"], b["base"]), ("samāsa", ["a", "śeṣa"]))
+        self.assertEqual({c["type"].split(" ")[0] for c in b["compound_type_candidates"]}, {"nañ-tatpuruṣa", "bahuvrīhi"})
+        self.assertEqual(b["members"][1]["derivation"]["root"]["dp"], "07.0014")
+        ech = W("7.2", "aśeṣataḥ")["analysis"]["root_echoes"]
+        self.assertTrue(any(e["with"] == "avaśiṣyate" and e["dp"] == "07.0014" and e["same_entry"] for e in ech))
+        # bhūyas: bahu + īyasun, 5.3.57; bahu → bhū by 6.4.158 bahor lopo bhū ca bahoḥ (VCP 'atiśayena bahuḥ īyasun')
+        d = D("7.2", "bhūyaḥ")
+        self.assertEqual((d["base"], d["affix"], d["intro"]), ("bahu", "īyasun", "5.3.57"))
+        self.assertIn("6.4.158", ids(d))
+
+    def test_compound_types_with_vigraha(self):
+        c = W("7.1", "āsaktamanāḥ")["compound"]          # manas n., the word m.: 2.4.26 excludes the tatpuruṣas
+        self.assertEqual(c["type"], "bahuvrīhi")
+        live = [x for x in c["compound_type_candidates"] if "excluded" not in x]
+        self.assertEqual([(x["type"], x["vigraha"]) for x in live], [("bahuvrīhi", "āsaktam manaḥ yasya saḥ")])
+        self.assertTrue(any("2.4.26" in x.get("excluded", "") for x in c["compound_type_candidates"]))
+        c = W("7.1", "madāśrayaḥ")["compound"]           # §7: open, both vigrahas grammatical
+        self.assertNotIn("type", c)
+        self.assertEqual({(x["type"], x["vigraha"]) for x in c["compound_type_candidates"]},
+                         {("ṣaṣṭhī-tatpuruṣa", "mama āśrayaḥ"), ("bahuvrīhi", "aham āśrayaḥ yasya saḥ")})
+        c = W("7.1", "asaṃśayam")["compound"]
+        t = {x["type"]: x for x in c["compound_type_candidates"]}
+        self.assertEqual(t["nañ-tatpuruṣa"]["stated_by"], ["lexicon:Vācaspatya"])        # VCP 'abhāve na0 ta0'
+        self.assertIn("naño", t["bahuvrīhi (nañ)"]["sutra"])                              # the vārttika under 2.2.24
+        c = W("7.2", "savijñānam")["compound"]
+        self.assertEqual(c["type"], "bahuvrīhi")
+        self.assertTrue(c["compound_type_candidates"][0]["vigraha"].startswith("vijñānena saha"))
+        # mahā is mahat only in a samānādhikaraṇa compound (6.3.46): no ṣaṣṭhī-tatpuruṣa or dvandva
+        live = [x["type"] for x in W("7.5", "mahābāho")["compound"]["compound_type_candidates"] if "excluded" not in x]
+        self.assertEqual(sorted(live), ["bahuvrīhi", "karmadhāraya"])
+
+    def test_case_roles_with_governor(self):
+        cr = W("7.3", "siddhaye")["case_role"]            # vārttika under 2.3.13: tādarthye caturthī
+        self.assertTrue(cr["settled"])
+        self.assertEqual((cr["candidates"][0]["role"].split(":")[0], cr["candidates"][0]["governor"]["pada"]), ("tādarthya", "yatati"))
+        for p in ("sahasreṣu", "siddhānām"):               # 2.3.41 yataś ca nirdhāraṇam: the group kaḥ is singled out of
+            x = W("7.3", p)["case_role"]["candidates"][0]
+            self.assertEqual((x["sutra"], x["governor"]["pada"]), ("2.3.41", "kaḥ"))
+        cr = W("7.5", "yayā")["case_role"]                # instrumental with the passive dhāryate: agent or means
+        self.assertFalse(cr["settled"])
+        self.assertEqual({x["role"].split(":")[0] for x in cr["candidates"]}, {"kartṛ", "karaṇa"})
+        self.assertEqual({x["governor"]["pada"] for x in cr["candidates"]}, {"dhāryate"})
+        cr = W("7.2", "te")["case_role"]                  # dative/genitive form: the role is a candidate, not settled
+        self.assertFalse(cr["settled"])
+        self.assertEqual(cr["candidates"][0]["governor"]["pada"], "vakṣyāmi")
+        x = W("7.1", "yogam")["case_role"]                # karman of the transitive participle yuñjan (1.4.49, 2.3.2)
+        self.assertEqual((x["settled"], x["candidates"][0]["governor"]["pada"]), (True, "yuñjan"))
+
+    def test_never_invented(self):
+        """Every derivation has a known kind and source; a lexicon-sourced one names its affix in the lexicon's own
+        line; an engine-sourced kṛt names a root; nothing derives a stem no source derives (virāṭa → unknown)."""
+        n = 0
+        for loc in [f"7.{v}" for v in range(1, 13)] + [f"1.{v}" for v in range(1, 48)]:
+            for w in rec(loc)["words"]:
+                ds = [w["analysis"].get("derivation")] if w.get("analysis") else []
+                ds += [m.get("derivation") for m in (w.get("compound") or {}).get("members") or []]
+                for d in ds:
+                    if not d:
+                        continue
+                    n += 1
+                    self.assertIn(d["kind"], KINDS, (loc, w["pada"]))
+                    self.assertTrue(d["source"] in ("engine", "rule", "unknown", "split word list")
+                                    or d["source"].startswith("lexicon:"), (loc, w["pada"], d["source"]))
+                    if d["source"].startswith("lexicon:") and d.get("affix"):
+                        self.assertIn(d["affix"], d["text"], (loc, w["pada"]))
+                    if d["kind"] == "unknown":
+                        self.assertEqual(d["source"], "unknown")
+        self.assertGreater(n, 500)
+        self.assertEqual(D("1.4", "virāṭaḥ")["kind"], "unknown")
+
+    def test_grammar_line_carries_the_new_fields(self):
+        sys.path.insert(0, str(HERE.parents[1] / "translate"))
+        from translate import session as S
+        line = S.grammar_line(W("7.1", "āsaktamanāḥ")["analysis"])
+        for want in ("compound bahuvrīhi", "āsaktam manaḥ yasya saḥ", "member manas: uṇādi asun", "Uṇ 4.188", "3.2.102"):
+            self.assertIn(want, line)
+        self.assertIn("tādarthya", S.grammar_line(W("7.3", "siddhaye")["analysis"]))
+        line = S.grammar_line(W("7.2", "aśeṣataḥ")["analysis"])
+        for want in ("taddhita tasi on aśeṣa", "5.4.44", "07.0014", "root echo", "avaśiṣyate"):
+            self.assertIn(want, line)
+        self.assertIn("taddhita aṇ on pṛthā, 4.1.112", S.grammar_line(W("7.1", "pārtha")["analysis"]))
+        self.assertIn("compound type open", S.grammar_line(W("7.1", "madāśrayaḥ")["analysis"]))
+
+    def test_nominal_roots_need_a_derivation(self):
+        """Bridge review 2026-11-11: a lexicon token that is the stem's own upasarga is no root (abhihita is abhi +
+        √dhā, avaṣṭabhya ava + √stambh); a verbal kṛt keeps a root the engine derives it from; a compound member's
+        root is its derivation's (saha has none)."""
+        self.assertTrue(G._prefix_as_root("abhihita", "abhi~") and G._prefix_as_root("avaṣṭabhya", "ava~"))
+        self.assertEqual(W("2.39", "abhihitā")["analysis"]["root"]["root"], "dhā")
+        self.assertEqual(W("16.9", "avaṣṭabhya")["analysis"]["root"]["dp"], "09.0007")
+        m = next(m for m in W("3.10", "sahayajñāḥ")["compound"]["members"] if m["stem"] == "saha")
+        self.assertNotIn("root", m)
+        for loc in [f"7.{v}" for v in range(1, 13)] + [f"1.{v}" for v in range(1, 48)]:
+            for w in rec(loc)["words"]:
+                for m in (w.get("compound") or {}).get("members") or []:
+                    if m.get("root"):
+                        self.assertEqual(m["root"]["dp"], (m["derivation"].get("root") or {}).get("dp"), (loc, m["stem"]))
+
+
+class TestLeadDecisions(unittest.TestCase):
+    """Lead 2026-11-11: no verb reading chosen over a nominal one without a rule; roots open unless one source
+    states one; bhīmārjunasamāḥ."""
+    def test_verb_never_wins_by_preference(self):
+        w = W("13.5", "pañca")                      # pañcan nom. pl. (1.1.24, 7.1.22, 8.2.7) beside ca in a list
+        self.assertEqual((w["status"], w["analysis"]["stem"]), ("checked", "pañcan"))
+        self.assertIn("coordination.ca-like-items", [e["rule"] for e in w["eliminated"]])
+        w = W("6.40", "tāta")                       # the clause has gacchati with its subject kaś cit
+        self.assertEqual(w["analysis"]["vibhakti"], "sambodhana")
+        self.assertIn("clause.one-finite-verb", [e["rule"] for e in w["eliminated"]])
+        for loc, p in (("8.4", "vara"), ("13.12", "jñeyam")):   # no rule decides: both readings, with why_open
+            w = W(loc, p)
+            self.assertEqual(w["status"], "fork", p)
+            kinds = {f["analysis"]["kind"] == "tinanta" for f in w["forks"]}
+            self.assertEqual(kinds, {True, False}, p)
+            self.assertIn("finite verb and a nominal", w["forks"][0]["why_open"])
+
+    def test_bhimarjunasamah(self):
+        w = W("1.4", "bhīmārjunasamāḥ")            # 1.2.48: no masculine -samā; sama, plural with śūrāḥ
+        a = w["analysis"]
+        self.assertEqual((a["stem"], a["vacana"], w["members"]), ("bhīmārjunasama", "bahuvacana", ["bhīma", "arjuna", "sama"]))
+        self.assertIn("sutra.1.2.48-gostriyor-upasarjanasya", [e["rule"] for e in w["eliminated"]])
+
+    def test_roots_open_unless_one_source_states_one(self):
+        rc = W("2.6", "jayema")["analysis"]["root_choice"]      # ji 01.0642 and 10.0324 both derive it; no source names one
+        self.assertEqual(rc["status"], "open")
+        self.assertEqual({o["dp"] for o in rc["options"]}, {"01.0642", "10.0324"})
+        self.assertTrue(all(o["source"] for o in rc["options"]))
+        sys.path.insert(0, str(HERE.parents[1] / "translate"))
+        from translate import session as S
+        self.assertIn("root open:", S.grammar_line(W("2.6", "jayema")["analysis"]))
+        rc = W("1.7", "viśiṣṭāḥ")["analysis"]["root_choice"]    # śiṣḷ named by the lexicons, śās not: stated
+        self.assertEqual((rc["status"], rc["main"]), ("stated", "07.0014"))
+        d = M("7.1", "āsaktamanāḥ", "āsakta")["derivation"]    # a member's root carries its sources
+        self.assertIn("engine", d["root_choice"]["options"][0]["source"])
+
+
 if __name__ == "__main__":
     unittest.main()
