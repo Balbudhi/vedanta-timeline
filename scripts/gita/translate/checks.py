@@ -164,13 +164,18 @@ def owner_rows(policy: dict) -> list[dict]:
     return rows
 
 
-def _row_hits(row: dict, texts) -> bool:
+def _row_hits(row: dict, texts) -> str | None:
+    """'exact' when a text is the row's term (its key or one of its forms); 'pattern' when only the row's `match`
+    pattern hits (siddh… also hits siddha, a different word); None otherwise."""
+    hit = None
     for t in texts:
         if not t:
             continue
-        if t in row["forms"] or t == row["key"] or (row["match"] and re.search(row["match"], t)):
-            return True
-    return False
+        if t in row["forms"] or t == row["key"]:
+            return "exact"
+        if row["match"] and re.search(row["match"], t):
+            hit = "pattern"
+    return hit
 
 
 def governing(verse: dict, rows: list[dict], row_roots: dict | None = None) -> list[dict]:
@@ -179,14 +184,19 @@ def governing(verse: dict, rows: list[dict], row_roots: dict | None = None) -> l
     out, roots = [], {k: set(v) for k, v in (row_roots or {}).items()}
     for w in verse["words"]:
         for r in rows:
-            if _row_hits(r, (w.get("stem"), w.get("pada"), w.get("form"))):
+            h = _row_hits(r, (w.get("stem"), w.get("pada"), w.get("form")))
+            if h == "exact":
                 out.append({"row": r, "word_i": w["ref"]["i"], "via": "word", "ref": w["ref"]})
                 if w.get("root_id"):
                     roots.setdefault(r["key"], set()).add(w["root_id"])
                 continue
-            for m in w.get("members") or []:
-                if _row_hits(r, (m.get("stem"),)):
-                    out.append({"row": r, "word_i": w["ref"]["i"], "via": "member", "ref": m["ref"]})
+            hm = [(m, _row_hits(r, (m.get("stem"),))) for m in w.get("members") or []]
+            exact = [m for m, x in hm if x == "exact"]
+            for m in exact:
+                out.append({"row": r, "word_i": w["ref"]["i"], "via": "member", "ref": m["ref"]})
+            if not exact and (h == "pattern" or any(x == "pattern" for _, x in hm)):
+                # a word that only resembles the term: its forbidden English is still forbidden, nothing is required
+                out.append({"row": r, "word_i": w["ref"]["i"], "via": "pattern", "ref": w["ref"]})
     direct = {(g["row"]["row_id"], g["word_i"]) for g in out}
     for w in verse["words"]:
         for r in rows:
@@ -279,6 +289,10 @@ class Ctx:
         if info and (info.get("head") or "").lower() in self.lookups.heads_of(word):
             return info
         return None
+
+    def needs_citation(self, rs: str) -> bool:
+        rich = {K.ref_str(K.ref_key(w["ref"])) for w in self.m1.get("words", []) if w.get("rich")}
+        return rs in rich or bool((self.writer_words.get(rs) or {}).get("candidates"))
 
     def fork_options(self) -> dict:
         return {f["fork_id"]: {o["option_id"] for o in f["options"]} for v in self.verses.values() for f in v["forks"]}
@@ -377,7 +391,7 @@ def verse_errors(loc: str, st: dict, ctx: Ctx) -> list[dict]:
                 if contains_word(text, bad):
                     errs.append(_f("owner_row", loc, g["ref"], f"{which} line: '{bad}' in the rendering {text!r} of "
                                    f"word {i} breaks owner row {row['row_id']} ({row['policy']}, via {g['via']})"))
-            if g["via"] == "same_root":
+            if g["via"] in ("same_root", "pattern"):
                 continue
             if row["policy"] == "preserve" and row["forms"] and not any(contains_word(text, f) for f in row["forms"]):
                 errs.append(_f("owner_row", loc, g["ref"], f"{which} line: owner row {row['row_id']} keeps "
@@ -388,7 +402,7 @@ def verse_errors(loc: str, st: dict, ctx: Ctx) -> list[dict]:
     # decisions
     owner_by_ref = {}
     for g in ctx.governed.get(loc, []):
-        if g["via"] != "same_root":
+        if g["via"] not in ("same_root", "pattern"):
             owner_by_ref.setdefault(K.ref_str(K.ref_key(g["ref"])), []).append(g["row"])
     for d in st["decisions"]:
         rs = K.ref_str(K.ref_key(d["ref"]))
@@ -408,7 +422,10 @@ def verse_errors(loc: str, st: dict, ctx: Ctx) -> list[dict]:
             if follows and d["sense_cited"] == prec.get("sense_cited"):
                 continue
             if not d["sense_cited"]:
-                errs.append(_f("sense", loc, ref, f"translate decision {d['english']!r} cites no dictionary sense"))
+                # a citation is required where the dictionary was in the choosing: a word M1 found rich, or one the
+                # writer named candidates for in Turn A. A plain word ('thousand') needs none.
+                if ctx.needs_citation(rs):
+                    errs.append(_f("sense", loc, ref, f"translate decision {d['english']!r} cites no dictionary sense"))
             elif ctx.sense_of_word(d["sense_cited"], d["english"]) is None:
                 errs.append(_f("sense", loc, ref, f"cited sense {d['sense_cited']!r} is not a sense of "
                                f"{d['english']!r} in the dictionary records code retrieved"))

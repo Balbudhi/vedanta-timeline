@@ -321,6 +321,9 @@ def _analysis_view(a: dict | None) -> dict | None:
 
 
 def grammar_line(a: dict | None) -> str:
+    """One line per word: the analysis view, then (where the grammar record has them) the stem's derivation, the
+    compound's type or type candidates with their vigraha and each member's derivation, the case role with its
+    sūtra and governor, and the verse's root echoes. Sūtras by number; the introducing and meaning sūtras with text."""
     v = _analysis_view(a) or {}
     root = v.pop("root", None)
     s = "; ".join(f"{k} {json.dumps(x, ensure_ascii=False) if not isinstance(x, str) else x}" for k, x in v.items())
@@ -328,7 +331,112 @@ def grammar_line(a: dict | None) -> str:
         s += f"; root {root.get('dhatu')} ({root.get('dp')}, {root.get('artha')})"
         if root.get("upasargas"):
             s += f" with {'+'.join(root['upasargas'])}"
-    return s
+    a = a if isinstance(a, dict) else {}
+
+    def src(d):
+        out = str(d.get("source") or "unknown").replace("lexicon:", "")
+        ag = [x.replace("lexicon:", "") for x in d.get("agrees") or []]
+        return out + (f", agrees {'+'.join(ag)}" if ag else "")
+
+    def rt(r):
+        if not isinstance(r, dict):
+            return ""
+        ups = "+".join(r.get("upasargas") or [])
+        return f"{ups + '+' if ups else ''}√{r.get('root')} {r.get('dp')} '{r.get('artha')}'"
+
+    def drv(d, depth=0):
+        if not isinstance(d, dict):
+            return "unknown"
+        k = d.get("kind")
+        if k in ("unknown", None):
+            lo = d.get("lexicon_other") or []
+            return "unknown" + (" (lexicon names " + "; ".join(
+                f"{o['source'].replace('lexicon:', '')} {'+'.join(o['affixes'])}" for o in lo[:2]) + ")" if lo else "")
+        if k == "none":
+            return "none (" + str(d.get("note") or "") + ")"
+        if k == "samāsa":
+            mem = d.get("members") or []
+            t = "samāsa " + " + ".join(str(m.get("stem")) for m in mem) if mem else "samāsa " + " + ".join(d.get("base") or [])
+            ct = d.get("compound_type_candidates") or []
+            if ct:
+                t += " [" + " | ".join(f"{c.get('type')} {c.get('vigraha') or ''}".strip()
+                                       + (" (stated by " + "+".join(x.replace("lexicon:", "") for x in (
+                                           [c["stated_by"]] if isinstance(c["stated_by"], str) else c["stated_by"])) + ")"
+                                          if c.get("stated_by") else "") for c in ct) + "]"
+            for m in mem:
+                md = m.get("derivation") or {}
+                if md.get("kind") not in ("none",):
+                    t += f"; {m.get('stem')}: {drv(md, depth + 1)}"
+            return t
+        sut = [x.get("id") for x in d.get("sutras") or [] if x.get("id")]
+        intro = d.get("intro") or (sut[0] if sut else None)
+        it = next((x.get("text") for x in d.get("sutras") or [] if x.get("id") == intro), None)
+        t = (f"(as {d['of']}) " if d.get("of") else "") + f"{k} {d.get('affix') or '(the affix of the sūtra below)'}"
+        if d.get("base"):
+            t += f" on {d['base']}"
+        if d.get("root"):
+            t += f" on {rt(d['root'])}"
+        if intro:
+            t += f", {intro}" + (f" {it}" if it else "")
+            rest = [c for c in sut if c != intro]
+            if rest:
+                t += " (+ " + ", ".join(rest) + ")"
+        elif not sut:
+            t += ", no sūtra named"
+        ms = d.get("meaning_sutra") or []
+        if ms:
+            t += "; meaning " + " | ".join(
+                f"{m.get('id')} " + (f"{m.get('text')} ({m['artha'][4:]})" if (m.get("artha") or "").startswith("the ")
+                                     else str(m.get("artha") or m.get("text") or "")) for m in ms)
+        if d.get("varttikas"):
+            t += "; vārttika " + " | ".join(d["varttikas"][:2])
+        t += f" [{src(d)}]"
+        for alt in (d.get("alternatives") or [])[:3]:
+            t += f"; or {alt.get('affix')} on {rt(alt.get('root')) or alt.get('base')} [{src(alt)}]"
+        if len(d.get("alternatives") or []) > 3:
+            t += f"; +{len(d['alternatives']) - 3} more"
+        for o in d.get("lexicon_other") or []:
+            t += f"; lexicon {o['source'].replace('lexicon:', '')} also: {'+'.join(o['affixes'])}" + (
+                f" on {'/'.join(o['roots'])}" if o.get("roots") else "")
+        if d.get("base_derivation") and depth < 2 and (d["base_derivation"].get("kind") not in ("unknown", None, "none")
+                                                         or d["base_derivation"].get("lexicon_other")):
+            t += f"; {d['base']} ← {drv(d['base_derivation'], depth + 1)}"
+        return t
+
+    extra = []
+    d = a.get("derivation")
+    if isinstance(d, dict) and d.get("kind") not in ("samāsa", "none"):
+        extra.append("derivation " + drv(d))
+    c = a.get("compound")
+    if isinstance(c, dict):
+        cs = c.get("compound_type_candidates") or []
+        live = [x for x in cs if not x.get("excluded")]
+        head = (f"compound {c['type']}" if c.get("type") else "compound type open")
+        head += " [" + " | ".join(f"{x.get('type')} ({x.get('sutra')}): {x.get('vigraha') or '-'}"
+                                  + (", stated by " + "+".join(y.replace("lexicon:", "") for y in x["stated_by"])
+                                     if x.get("stated_by") else "") for x in live) + "]"
+        exc = [x for x in cs if x.get("excluded")]
+        if exc:
+            head += "; excluded " + " | ".join(f"{x.get('type')}: {x['excluded']}" for x in exc[:2])
+        extra.append(head)
+        for m in c.get("members") or []:
+            extra.append(f"member {m.get('stem')}: {drv(m.get('derivation'))}")
+    cr = a.get("case_role")
+    if isinstance(cr, dict) and cr.get("candidates"):
+        parts = []
+        for x in cr["candidates"]:
+            g = x.get("governor") or {}
+            gv = (f" (governor {g.get('pada')}" + (f", member {g['member']})" if g.get("member") else ")")) if g else ""
+            parts.append(f"{x.get('case')} {x.get('role')}{gv}, {x.get('sutra')}")
+        extra.append(("case role " if cr.get("settled") else "case role candidates ") + " | ".join(parts))
+    ech = a.get("root_echoes") or []
+    if ech:
+        by = {}
+        for e in ech:
+            by.setdefault((e.get("root"), e.get("dp"), e.get("here")), []).append(
+                str(e.get("there")) + ("" if e.get("same_entry") else f" {e.get('dp_there')}"))
+        extra.append("root echo " + " | ".join(f"√{r} {dp} ({h}) with {', '.join(dict.fromkeys(w))}" for (r, dp, h), w in by.items()))
+    return s + "".join("; " + e for e in extra)
 
 
 def normalize_word(locus: str, w: dict, lx=None) -> dict:
@@ -483,7 +591,7 @@ class SourceProvider:
             verse = {"locus": loc, "text": rec.get("text"), "words": words, "forks": forks, "form_facts": ff}
             verses.append(verse)
             governed = {K.ref_str(K.ref_key(K.word_ref(loc, g["word_i"]))) for g in C.governing(verse, owner)
-                        if g["via"] != "same_root"}
+                        if g["via"] not in ("same_root", "pattern")}
             fork_is = {f["ref"]["i"] for f in forks}
             layers["grammar"].append({"locus": loc, "id": f"gram:{loc}",
                                       "evidence": [{"id": f"gram:{loc}#{w['ref']['i']}", "work": "grammar",
@@ -1183,7 +1291,7 @@ class Passage:
                   {m["lexeme_id"] for v in prepared["verses"] for w in v["words"] for m in w.get("members") or []}
         known = {}
         for g in (x for v in prepared["verses"] for x in C.governing(v, self.owner, self.row_roots)):
-            if g["via"] != "same_root":
+            if g["via"] not in ("same_root", "pattern"):
                 w = C.Ctx(prepared).word_of(g["ref"]) or {}
                 known.setdefault(w.get("lexeme_id"), []).append({"sense_id": g["row"]["sense_id"], "source": "owner row"})
         for lex, ps in L.precedents(lexemes, book_rows, run_rows).items():
@@ -1226,7 +1334,7 @@ class Passage:
                 owner_view.append({"ref": g["ref"], "via": g["via"], "row_id": r["row_id"], "policy": r["policy"],
                                    "keep": r["forms"], "english": r["english"], "forbidden": r["forbidden"]})
                 rs = K.ref_str(K.ref_key(g["ref"]))
-                if g["via"] != "same_root" and (r["policy"] == "preserve" or r["english"]):
+                if g["via"] not in ("same_root", "pattern") and (r["policy"] == "preserve" or r["english"]):
                     decided[rs] = {"by": r["row_id"], "english": r["english"][0] if r["english"] else r["forms"][0],
                                    "how": "translate" if r["policy"] == "translate" else "keep"}
         for rs in content:

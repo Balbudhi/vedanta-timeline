@@ -135,7 +135,29 @@ class Decisions(unittest.TestCase):
         errs = C.hard_errors(state(v), ctx())
         self.assertTrue(any("'wiktionary:son/noun#9' is not a sense of 'son'" in e["msg"] for e in errs))
         v["decisions"][1]["sense_cited"] = None
-        self.assertTrue(any("cites no dictionary sense" in e["msg"] for e in C.hard_errors(state(v), ctx())))
+        rs = K.ref_str(K.ref_key(v["decisions"][1]["ref"]))
+        m1_plain = copy.deepcopy(F.M1_GOOD)
+        for w in m1_plain["words"]:
+            w["rich"] = False
+        # a plain word needs no citation; one the writer weighed candidates for, or M1 found rich, does
+        self.assertFalse(any("cites no dictionary sense" in e["msg"] for e in C.hard_errors(state(v), ctx(m1=m1_plain))))
+        self.assertTrue(any("cites no dictionary sense" in e["msg"] for e in
+                            C.hard_errors(state(v), ctx(m1=m1_plain, writer_words={rs: {"candidates": ["son"]}}))))
+        m1_rich = copy.deepcopy(m1_plain)
+        for w in m1_rich["words"]:
+            if K.ref_str(K.ref_key(w["ref"])) == rs:
+                w["rich"] = True
+        self.assertTrue(any("cites no dictionary sense" in e["msg"] for e in C.hard_errors(state(v), ctx(m1=m1_rich))))
+
+    def test_owner_row_pattern_hit_forbids_but_requires_nothing(self):
+        row = {"row_id": "siddhi.perfection", "key": "siddhi", "sense_id": "perfection", "match": "(^|-)siddh",
+               "policy": "translate", "forms": [], "english": ["perfection"], "forbidden": ["success"]}
+        verse = {"words": [{"ref": {"locus": "7.3", "i": 8, "member_path": []}, "stem": "siddha", "pada": "siddhānām",
+                            "form": "siddhānāṃ", "members": []}]}
+        g = C.governing(verse, [row])
+        self.assertEqual([x["via"] for x in g], ["pattern"])
+        verse["words"][0]["stem"] = "siddhi"
+        self.assertEqual([x["via"] for x in C.governing(verse, [row])], ["word"])
 
     def test_form_or_keep_needs_candidates_checked(self):
         v = F.good_verse()
