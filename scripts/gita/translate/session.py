@@ -72,7 +72,7 @@ M1_BUDGET = 35_000          # chars of M1 material per verse (coordinator, 2026-
 DICT_BUDGET = 12_000        # chars of dictionary answers per verse
 MAX_FIX = 2                 # M2-C rounds on hard errors
 RULES = {"M1": ["U1", "U2", "U3", "U4", "U5", "U6", "U7", "U9"],
-         "M2": ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10", "R11",
+         "M2": ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9", "R10", "R11", "R12",
                 "L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "L10"],
          "M4": ["U8", "U9"],
          "M5": ["J1", "J2", "J3"]}
@@ -704,13 +704,17 @@ def _head(call: str, pid: str, rule_text: str | None) -> str:
 
 def prompt_m1(pid, material, sha, rule_text=None) -> str:
     return (_head("M1 — UNDERSTAND THE SANSKRIT", pid, rule_text) +
-            "You read the Sanskrit on its own terms. Work through the material in the owner's order — grammar, then "
+            "You read the Sanskrit on its own terms. Work through the material in the tradition's order — grammar, then "
             "morphemes (root and affix meanings), then the Sanskrit lexical texts, then usage — settling each before the "
             "next. Every sense you name cites the evidence ids (from the material) that give it; where your reading goes "
             "beyond every source, say so in its text. Several chosen option ids for a fork mean both readings hold.\n"
-            "Answer every content word (members may be added), every fork, and any open question (a blocking one "
-            "stops the writing). Reuse a known sense id when it is the same sense. Ask for usage sheets in "
-            "usage_requests only if a sense stays in doubt; you get one follow-up.\n\n"
+            "You know Sanskrit grammar and the tradition (U7). Where the material lacks a derivation, an affix rule or a "
+            "case meaning, supply it from your own knowledge and mark it as yours; a gap in the material is never a "
+            "reason to stop or to ask. Answer every content word (members may be added) and every fork. Put in `open` "
+            "only what stays genuinely undecided after that, so the writer keeps every live reading; set `blocking` "
+            "only if no faithful line could be written at all without the answer. Reuse a known sense id when it is the "
+            "same sense. Ask for usage sheets in usage_requests only if a sense stays in doubt; you get one follow-up."
+            "\n\n"
             f"RULES (from the rulebook, verbatim):\n{rulebook_rules(RULES['M1'], rule_text)}\n\n"
             f"MATERIAL:\n{_j(material)}\n\n" + K.contract_text("M1", pid, sha, K.M1))
 
@@ -1206,9 +1210,10 @@ class Passage:
             sha = K.sha256(sheets)
             self.m1, _ = self.call("M1U", "M1", prompt_m1u(self.pid, sheets, sha), sha, m1ctx, m1_thread)
         self.record["m1"] = self.m1
-        blocking = [o for o in self.m1["open"] if o["blocking"]]
-        if blocking:
-            raise Blocked(f"M1 left blocking questions: {[o['question'] for o in blocking]}")
+        # Open questions never stop the passage (the owner is not waited on): they go to the writer and the reviewer
+        # so the line keeps every live reading, and they are reported. A 'blocking' one is recorded for the report.
+        self.record["m1_open"] = self.m1["open"]
+        self.record["m1_blocking_reported"] = [o for o in self.m1["open"] if o["blocking"]]
 
         # ---- precedents and owner rows for the writer
         senses = self.m1_senses()
@@ -1303,7 +1308,7 @@ class Passage:
         cited = {d["sense_cited"]: ctx.sense_info(d["sense_cited"]) for st in self.states.values()
                  for d in st["decisions"] if d.get("sense_cited")}
         r_material = {"verses": [{"locus": v["locus"], "text": v["text"]} for v in prepared["verses"]],
-                      "interpretation": {"construal": self.m1["verses"], "forks": self.m1["forks"], "words": self.m1["words"],
+                      "interpretation": {"construal": self.m1["verses"], "forks": self.m1["forks"], "words": self.m1["words"], "open": self.m1["open"],
                                          "readings": self.record["readings"]},
                       "owner_rows": owner_view, "lines": self.lines_view(with_sha=True), "cited_senses": cited,
                       "facts": self.facts, "line_form": compact_form(self.line_form())}

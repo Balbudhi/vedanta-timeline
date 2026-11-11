@@ -249,13 +249,15 @@ class Corrections(Base):
         self.assertTrue(p.record["hard_errors"])
         self.assertFalse((self.runs / "r/library/rows.json").exists())
 
-    def test_blocking_open_question_stops_the_writing(self):
+    def test_open_question_goes_to_the_writer_and_is_reported_not_blocking(self):
         m1 = copy.deepcopy(F.M1_GOOD)
         m1["open"] = [{"ref": F.ref(2), "question": "vocative or not?", "blocking": True}]
         m = F.Script(M1=m1)
         p = self.passage(m)
-        self.assertEqual(p.record["status"], "blocked")
-        self.assertEqual([c[0] for c in m.log], ["M1"])
+        self.assertEqual(p.record["status"], "committed")
+        self.assertEqual([o["question"] for o in p.record["m1_blocking_reported"]], ["vocative or not?"])
+        m2a = next(c for c in m.log if c[0] == "M2A")
+        self.assertIn("vocative or not?", m2a[3])
 
     def test_usage_follow_up_once_in_m1s_thread(self):
         m1 = copy.deepcopy(F.M1_GOOD)

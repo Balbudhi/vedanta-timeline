@@ -215,6 +215,10 @@ def cost(recs, run_dir: Path | None = None) -> dict:
 
 # ------------------------------------------------------------------ check 1: the blind packet
 def baseline_lines(name: str = "A") -> dict:
+    """'A': the 2026-11-10 text-only experiment arm; any other name: run/<name>/baseline.json (baseline.py)."""
+    b = RUNS / name / "baseline.json"
+    if name != "A":
+        return json.loads(b.read_text(encoding="utf-8"))["verses"]
     f = {"A": "out_A_text_only.txt"}[name]
     raw = (EXP / f).read_text(encoding="utf-8")
     d = json.loads(re.search(r"\{.*\}", raw, re.S).group(0))
