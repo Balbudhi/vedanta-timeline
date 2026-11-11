@@ -321,3 +321,150 @@ def test_build_manifest_covers_the_named_lemmas():
         assert (L.OUT_DIR / e["file"]).exists()
     assert m["lemmas"]["jīvabhūta"]["members"] == ["jīva", "bhūta"]
     assert len(m["roots"]) == 2259
+
+
+# ---------------------------------------------------------------- audit 2 (2026-11-10): SKD/VCP whole, naming, splits
+def _skd_vcp(r, work):
+    return [x for x in r["senses"]["skd_vcp"] if x["work"] == work]
+
+
+def test_tattva_vcp_head_with_bracketed_variant(rec):
+    """VCP files tattva under the head 'तत्त्व(त्व)' and SKD under 'त(त्व)त्त्वं'; both were dropped as head
+    mismatches. VCP's senses are 1 yāthārthye, 2 svarūpe, 3 brahmaṇi (vcp.json#21955)."""
+    r = rec("tattva")
+    v = _skd_vcp(r, "Vācaspatya")
+    assert v and v[0]["locus"].endswith("#21955 (3210,a)") and v[0]["head"] == "tattva"
+    glosses = {s["n"]: s["gloss"] for s in v[0]["senses"]}
+    assert glosses[1].startswith("yāthārthye") and glosses[2].startswith("svarūpe") and "brahmaṇi" in glosses[3]
+    assert len(v[0]["senses"]) >= 8                        # … 8 sāṅkhyokteṣu prakṛtyādiṣu
+    assert _skd_vcp(r, "Śabdakalpadruma")
+
+
+@pytest.mark.parametrize("lemma,n_min,first,later", [
+    ("karman", 5, "vyākaraṇaparibhāṣite", (4, "śāstravihite")),   # sense 1 is unnumbered in the source
+    ("siddhi", 12, "ṛddhināmauṣadhe", (8, "mokṣe")),               # '१ऋद्धि…': no space after the digit
+])
+def test_long_vcp_entries_keep_their_numbered_senses(rec, lemma, n_min, first, later):
+    """65 VCP entries over 2,000 characters had collapsed to one unnumbered sense (karman 27,036 chars)."""
+    v = _skd_vcp(rec(lemma), "Vācaspatya")[0]
+    assert not v.get("unnumbered") and len(v["senses"]) >= n_min
+    assert v["senses"][0]["n"] == 1 and v["senses"][0]["gloss"].startswith(first)
+    assert any(s["n"] == later[0] and s["gloss"].startswith(later[1]) for s in v["senses"])
+
+
+@pytest.mark.parametrize("lemma", ["karman", "pāṇḍu", "tattva", "siddhi", "adhikāra", "dhanaṃjaya"])
+def test_skd_vcp_entries_are_whole(rec, lemma):
+    """The record keeps the whole text of every entry it cites: head, etymology, preamble and senses
+    together hold every letter of the entry (was 7.1% of the text over the 115 entries the studies cite)."""
+    for e in rec(lemma)["senses"]["skd_vcp"]:
+        work = "skd" if e["work"] == "Śabdakalpadruma" else "vcp"
+        i = re.search(r"#(\d+)", e["locus"]).group(1)
+        full = L._iast_letters(L.iast(L._dict(work)["text"][i][0]))
+        kept = L._iast_letters(" ".join([e["head"], e["gender"], e.get("etymology") or "", e.get("preamble") or ""] +
+                                        [s["text"] for s in e["senses"]]))
+        assert len(kept) >= 0.97 * len(full), (lemma, e["locus"], len(kept), len(full))
+        assert all("truncated_chars" not in s for s in e["senses"])
+
+
+@pytest.mark.parametrize("lemma", ["karman", "āśraya", "yoga", "siddhi", "pāṇḍu", "tattva", "anala", "puṇya"])
+def test_skd_head_is_the_entry_head(rec, lemma):
+    """The SKD 'head' was overwritten by the last sense segment ('anīpsitañca 4 yathā pāpaṃ…')."""
+    for e in _skd_vcp(rec(lemma), "Śabdakalpadruma"):
+        assert L._head_key(L.deva(e["head"])) in {L._degeminate(k) for k in L._lemma_keys(lemma)} | \
+            {L._degeminate(k).rstrip("ःं") for k in L._lemma_keys(lemma)}, (lemma, e["head"])
+
+
+def test_skd_head_with_a_space_is_another_word(rec):
+    """SKD 'पाण्डु रः' (#21065) is pāṇḍura; it was filed under pāṇḍu by its first space-separated word."""
+    assert not any("#21065 " in e["locus"] for e in rec("pāṇḍu")["senses"]["skd_vcp"])
+
+
+def test_naming_passages_of_pandu(rec):
+    """Vyāsa's naming of Pāṇḍu sits in SKD #21051 and VCP #31573 and in the epic at 1.100.17; the record
+    dropped it, and the pāṇḍu study said the explanation was not available."""
+    r = rec("pāṇḍu")
+    srcs = {(x["source"], x.get("ref")) for x in r["naming"]}
+    assert ("Śabdakalpadruma", None) in srcs and ("Vācaspatya", None) in srcs
+    assert any(x.get("ref", "").startswith("MBh 1.100.") for x in r["naming"])
+    for x in r["naming"]:
+        t = x.get("text") or " ".join(v["text"] for v in x["verses"])
+        assert "pāṇḍutvam" in t or "pāṇḍutva" in t.replace("-", ""), x
+
+
+def test_naming_passages_of_dhanamjaya_and_pancajanya(rec):
+    d = rec("dhanaṃjaya")["naming"]
+    assert any("tenāhurmāṃ dhanañjayam" in (x.get("text") or "") for x in d)          # SKD #17570 nirukti
+    assert any(x.get("ref", "").startswith("MBh 4.39.") for x in d)
+    p = rec("pāñcajanya")["naming"]
+    assert any("pāñcajanya iti śrutaḥ" in (x.get("text") or "") for x in p)          # Harivaṃśa via VCP/SKD
+
+
+@pytest.mark.parametrize("lemma", ["karman", "siddhi", "manas"])
+def test_definitions_are_not_naming(rec, lemma):
+    """A quotation that defines or classifies ('karma kīrtyate', 'siddhayo 'ṣṭādaśa smṛtāḥ', 'pāṇḍurogāḥ
+    smṛtāḥ pañca') is a sense, not a naming passage."""
+    for x in rec(lemma)["naming"]:
+        assert x["source"].startswith("Mahābhārata") or x["why"].startswith("labelled"), x
+
+
+@pytest.mark.parametrize("lemma", ["sahasra", "vāyu", "anala", "apara", "mattaḥ", "yathā"])
+def test_split_compound_leaves_plain_words_whole(lemma):
+    """sahasra -> hasra, vāyu -> ayu, anala -> ala, apara -> ara, mattaḥ -> taḥ, yathā -> hā were fed to
+    the session as compound members."""
+    assert L.split_compound(lemma) is None
+
+
+@pytest.mark.parametrize("lemma,members", [
+    ("dharmakṣetra", ("dharma", "kṣetra")), ("dhanaṃjaya", ("dhana", "jaya")), ("asaṃśaya", ("a", "saṃśaya")),
+    ("akarman", ("a", "karman")), ("hṛṣīkeśa", ("hṛṣīka", "īśa")), ("pāṇḍuputra", ("pāṇḍu", "putra")),
+    ("yogeśvara", ("yoga", "īśvara")),
+])
+def test_split_compound_finds_real_members(lemma, members):
+    assert L.split_compound(lemma) == members
+
+
+# ---------------------------------------------------------------- the epic's own name derivations
+NAMES = json.loads((HERE / "fixtures/name_passages_20_names.json").read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="module")
+def name_hits():
+    out = {}
+    for n in NAMES["names"]:
+        out[n] = {v["ref"]: v for p in L.name_passages(n)["passages"] for v in p["verses"] if v["hit"]}
+    return out
+
+
+def test_name_passages_hits_are_hand_labelled(name_hits):
+    """Every hit for the 20 names was read and labelled; a new hit must be labelled before it is trusted."""
+    for n, hits in name_hits.items():
+        assert set(hits) <= set(NAMES["labels"][n]), (n, sorted(set(hits) - set(NAMES["labels"][n])))
+
+
+def test_name_passages_precision_and_reference_recall(name_hits):
+    """Measured by hand: of the hits, derivations (D) and namings without a reason (N) ≥ 80%; derivations
+    alone ≥ 55%; of the 22 reference derivations, ≥ 19 found."""
+    labels = [NAMES["labels"][n][r] for n, hits in name_hits.items() for r in hits]
+    assert labels.count("D") + labels.count("N") >= 0.8 * len(labels)
+    assert labels.count("D") >= 0.55 * len(labels)
+    ref = [(n, r) for n, rs in NAMES["reference"].items() for r in rs]
+    assert sum(1 for n, r in ref if r in name_hits[n]) >= 19
+
+
+def test_name_passages_known_derivations(name_hits):
+    for n, r in [("arjuna", "MBh 4.39.18"), ("dhanaṃjaya", "MBh 4.39.11"), ("pāṇḍu", "MBh 1.100.17"),
+                 ("keśava", "MBh 12.328.43"), ("vāsudeva", "MBh 5.68.3"), ("acyuta", "MBh 12.330.16"),
+                 ("madhusūdana", "MBh 6.63.13"), ("saṃjaya", "MBh 5.132.7"), ("hṛṣīkeśa", "MBh 5.68.9")]:
+        assert r in name_hits[n], (n, r)
+    v = name_hits["arjuna"]["MBh 4.39.18"]
+    assert "tena mām arjunaṃ viduḥ" in v["text"] and re.search(r"mahabharata_bori_constituted_iast\.txt:\d+", v["locus"])
+
+
+def test_name_passages_never_count_addresses_or_the_gita():
+    """pārtha and kaunteya are vocatives thousands of times; an address is not a naming. The Gītā
+    (MBh 6.23–6.40) is not searched."""
+    assert L.name_passages("pārtha")["passages"] == []
+    for p in L.name_passages("arjuna")["passages"] + L.name_passages("kṛṣṇa")["passages"]:
+        assert not re.match(r"MBh 6\.(2[3-9]|3\d|40)\.", p["ref"])
+    with pytest.raises(ValueError):
+        L.name_passages("")

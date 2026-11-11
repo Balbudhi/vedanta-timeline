@@ -10,6 +10,11 @@ verse_witnesses(locus: str) -> dict
     is absent (the commentaries are never silently dropped). A work that has nothing on the verse is listed
     under `no_comment` with its reason; a work whose source lacks the verse is listed with status "missing".
 
+glosses_for_word(locus, form, stem=None, members=None, occurrence=0) -> list[dict]
+    The word glosses of one verse word as another layer splits the verse (the grammar layer splits sandhi
+    that the commentary record keeps as one token), aligned by the word and the gloss's pratīka, never by
+    token index (see its docstring).
+
 term_passages(term: str) -> dict
     Input: a Gītā term in IAST (a headword such as "prakṛti" or one of its listed forms).
     Output: {"term", "forms", "gita_verses", "defining_passages": [{work_id, locus, quote, kind, gita,
@@ -41,6 +46,16 @@ Invariants
   (kind "siglum"); Bengali-range daṇḍas are mapped; CSS, `=====` rules, page tags and placeholders are gone.
 - A word gloss's `span` is a [start, end) character range in `passages[passage].text`; `pratika` is the
   commentary word that names the verse word, `gloss` the commentary text that explains it.
+- A gloss is cut at the commentator's own markers (cut_gloss): before 'ity arthaḥ' / 'iti bhāvaḥ' and a
+  standalone iti, at the daṇḍa, at a later '–', '=', '?' or ';' ('X – Y': Y glosses X); a bahuvrīhi vigraha
+  is kept to its correlative ('mano yasya saḥ'); otherwise only the words in the pratīka's case and number
+  (Vidyut kosha readings) with their dependents are kept ('udapāne kṣudrajalāśaye'). A gloss that is only a
+  verb, particle, pronoun or conjunction ('bhavati', "'stu", 'eva', 'hi yasmāt') is dropped, and so is one
+  whose pratīka is another case of the word (phalāt for phaleṣu) or a compound the word begins. Disputes,
+  and statements about a word cited as a word ('tuśabdaḥ …'), are cut at the markers only. Measured by hand
+  on 200 random glosses before and after (tests/fixtures/commentary_gloss_labels_200.json).
+- `token` indexes the BORI padas, which split sandhi differently from the grammar layer (mayānagha is one
+  token, two grammar words); join a gloss to another layer's word with glosses_for_word, never by index.
 - `kind` is one of sense, vigraha, derivation, construal, dispute; `against` names the work (or "unnamed")
   a dispute argues against.
 """
@@ -1326,13 +1341,16 @@ def _known(form: str) -> bool:
 FUSION_WORDS = {"ca", "na", "iti", "eva", "api", "iva", "tu", "hi", "iha", "iyam", "idam", "ayam", "aham", "asmi",
                 "atha", "atra", "evam", "eṣaḥ", "eṣa", "etat", "ete", "ime", "imāḥ", "imam", "imām", "u"}
 _FUSION_F = {norm_final(x) for x in FUSION_WORDS}
+# personal pronoun forms that fuse with a following vocative or noun (mayānagha, tvayaitad)
+_FUSED_PRON_F = {norm_final(x) for x in ("mayā", "tvayā", "mama", "tava", "me", "te", "mām", "tvām")}
 
 
 @functools.lru_cache(maxsize=None)
 def vowel_split(word: str) -> tuple[tuple[str, ...], str]:
     """Parts of a pada fused by vowel sandhi, by Vidyut's sandhi splitter. Returns (parts, how):
     - how "words": a function word is fused with a neighbour (caiva -> ca, eva; yayedaṃ -> yayā, idam;
-      apareyam -> aparā, iyam): one part is in FUSION_WORDS and the other is a form in Vidyut's kosha;
+      apareyam -> aparā, iyam): one part is in FUSION_WORDS and the other is a form in Vidyut's kosha; or a
+      personal pronoun before a known word of four letters or more (mayānagha -> mayā, anagha);
     - how "members": a compound unknown to the kosha splits at a vowel junction into a stem of 4+ letters
       ending in a/ā and a known form of 5+ letters (dharmāviruddhaḥ -> dharma, aviruddhaḥ);
     - how "whole": no split. The second part is split again (at most three parts)."""
@@ -1349,7 +1367,8 @@ def vowel_split(word: str) -> tuple[tuple[str, ...], str]:
                 continue
             fa, fb = norm_final(a), norm_final(b)
             if (fa in _FUSION_F and _known(b)) or (fb in _FUSION_F and _known(a)) or \
-                    (fa in _FUSION_F and len(vowel_split(b)[0]) > 1):
+                    (fa in _FUSION_F and len(vowel_split(b)[0]) > 1) or \
+                    (fa in _FUSED_PRON_F and len(b) >= 4 and _known(b)):    # mayānagha -> mayā, anagha
                 rest, how = vowel_split(b)
                 return ((a,) + (rest if how == "words" else (b,))), "words"
     if not whole_known or len(w0) >= 9:
@@ -1538,7 +1557,8 @@ DERIVATION = re.compile(r"dhātu|pratyay|vyutpatti|\bitivat\b|yaugik|rūḍh|nir
                         r"\bkarttari\b|\bkartari\b|\bbhāve\b|kṛdant|taddhit|samāsa|\bupasarga")
 CONSTRUAL = re.compile(r"kriyāviśeṣaṇ|viśeṣaṇ|sambandh|saṃbandh|anvay|adhyāhār|\bśeṣaḥ|ṣaṣṭhī|saptamī|pañcamī|"
                        r"nirdhāraṇ|kartṛ|karman[iī]|\bvākya")
-STOP = {"iti", "ity", "ca", "tu", "eva", "hi", "api", "vā", "āha", "arthaḥ", "ity arthaḥ", "bhāvaḥ", "atra", "tatra",
+STOP = {"he", "cet", "ced", "ityanena", "anena", "ityādi", "ityādinā", "rūpam", "rūpaṃ",
+        "iti", "ity", "ca", "tu", "eva", "hi", "api", "vā", "āha", "arthaḥ", "ity arthaḥ", "bhāvaḥ", "atra", "tatra",
         "punaḥ", "evaṃ", "evam", "ucyate", "uktam", "uktaṃ", "yathā", "tathā", "iva", "na", "saḥ", "sa", "san"}
 FORMULA_PREV = {"iti", "ity", "ayaṃ", "atrāyaṃ", "ayam", "atrāyam", "ityayaṃ"}
 FORMULA_WORDS = {"bhāvaḥ", "arthaḥ", "abhiprāyaḥ", "āśayaḥ", "tātparyam", "tātparyaṃ"}
@@ -1783,6 +1803,304 @@ class Matcher:
         return got[0] if got else None
 
 
+# ------------------------------------------------------------------------------------------- gloss cutting
+# A gloss is cut at the commentator's own markers and kept only while it is about its word: Sanskrit
+# commentary glosses a word by a word in the same case (udapāne kṣudrajalāśaye; te tubhyam), by a
+# vigraha (āsaktaṃ mano yasya saḥ), or by a sentence it closes with 'ity arthaḥ'.
+GLOSS_SEP = re.compile(r"[–=?;]")                 # 'X – Y', 'X = Y': a later dash or '=' starts another pair
+# the relative forms of a bahuvrīhi vigraha (… yasya saḥ); the nominative yaḥ/yat is more often a clause
+RELATIVE = {"yasya", "yasyāḥ", "yasmin", "yasyāṃ", "yasyām", "yena", "yayā", "yeṣāṃ", "yeṣām", "yāsāṃ", "yāsām",
+            "yābhyāṃ", "yābhyām", "yasmāt", "yasmād", "yatra", "yaiḥ", "yebhyaḥ", "yeṣu"}
+RELATIVE_NOM = {"yo", "yaḥ", "yā", "yat", "yad", "ye", "yāni", "yān", "yam", "yaṃ"}   # only with a correlative after
+CORRELATIVE = {"sa", "saḥ", "so", "sā", "tat", "tad", "te", "tāḥ", "tāni", "tam", "taṃ", "tām", "tāṃ", "tasya", "tena",
+               "tasmin", "teṣāṃ", "teṣām", "tān", "tathā", "tādṛśaḥ", "tādṛśaṃ", "tādṛk", "tatra", "evam", "evaṃ"}
+CONNECTIVE = {"ca", "vā", "eva", "api", "tu", "iva", "hi", "cāpi", "caiva", "vai", "athavā", "yadvā", "ādi", "ādayaḥ",
+              "punaḥ", "punar"}
+# what a fused word may continue with that is not a gloss: iti, a 'word'/'term' label, an abstract suffix
+_FUSED_MARKER = re.compile(r"(?:iti|ity|īti|īty|eti|ety|ūti|śabd|pad|tv|tā|arth|ādi|mity|miti|vā$)")
+
+
+# a pratīka that cites the word as a word ('tuśabdaḥ', 'vrataśabdaḥ', 'anantavīryeti', 'proktapadam')
+_CITED = re.compile(r"(?:śabd|pada|padasya|padena|iti|īti|eti|ūti)[a-zāīūṛṝḷṃḥṅñṭḍṇśṣ]*$")
+
+
+def _fused_gloss(word: str, form: str, pada: str, verse_forms: set[str]) -> bool:
+    """A commentary word that is the verse form fused by sandhi with its gloss (kāryam avaśyakartavyam
+    written kāryamavaśyakartavyaṃ; atrāsminn arthe): the rest after the form is a word of four letters or
+    more, not iti or a 'word' label at the junction, not another word of the verse, not a verb, and in the
+    same case as the verse word or in the nominative, the commentators' citation form (vibhāvasur agniḥ for
+    vibhāvasau); an indeclinable verse word takes any nominal."""
+    raw = unicodedata.normalize("NFC", word).lower().replace("ṁ", "ṃ")
+    w = norm_word(word)
+    if not w.startswith(form):
+        form = form.rstrip("ḥṃm")                  # niṣṭhāḥ -> niṣṭhā: the visarga is not in the fused word
+    if not w.startswith(form[:-1]):
+        return False
+    for cut in (len(form) - 1, len(form), len(form) + 1):
+        if _FUSED_MARKER.match(w[cut:cut + 4] if cut >= 0 else w):
+            return False
+    rest = w[len(form):]
+    merged = w[len(form) - 1:len(form)] in tuple("āīūeo") and form[-1:] in tuple("aāiīuū") and \
+        w[len(form) - 1] != form[-1]
+    if not (rest[:1] in tuple("aāiīuūeo") or merged or
+            (rest[:1] == "r" and form.endswith(("u", "i")) and rest[1:2] in tuple("aāiīuūeo"))):
+        return False                             # a compound (karma-mātram, jñāna-svarūpam), not two words
+    if rest[:1] == "r" and len(rest) > 4 and rest[1] in "aāiīuūeo":
+        rest = rest[1:]                          # vibhāvasur agniḥ: the visarga as r before a vowel
+    k = raw.find("'")
+    if 0 < k and len(norm_word(raw[:k])) in (len(form) - 1, len(form)):
+        rest = "a" + norm_word(raw[k + 1:])      # loke'smin: the avagraha is an elided a
+    if rest[:1] in "āīū" and form[-1:] in "aāiīuū" and not morph(_strip_iti(rest)):
+        rest = {"ā": "a", "ī": "i", "ū": "u"}[rest[0]] + rest[1:]     # anaghāpāpa: anagha + apāpa
+    rest = _strip_iti(rest)
+    if len(rest) < 4 or norm_final(rest) in verse_forms or _verbal(rest) or \
+            re.match(r"(?:eva|ev|api|cā|ca|tu|hi|iti|ity|eti|ety)", rest):
+        return False
+    mr, mp = morph(rest), morph(pada)
+    if not mr:
+        return False
+    return not mp or all(t[0] == "avy" for t in mp) or _agrees(mr, mp) or \
+        any(t[0] == "sup" and t[1] == "praTamA" for t in mr) and not any(t[0] == "tin" for t in mr)
+_FINITE = re.compile(r"(?:stu|syāt|syuḥ|bhavet|bhavati|bhavanti|asti|santi|karoti|kurute|āha|āhuḥ|ucyate|ityāha)$")
+
+
+def _strip_iti(w: str) -> str:
+    """A pratīka without its fused iti: mayīti -> mayi, pārtheti -> pārtha, yuñjanniti -> yuñjan."""
+    w = norm_word(w)
+    for suf, add in (("īti", "i"), ("ūti", "u"), ("eti", "a"), ("ity", ""), ("iti", "")):
+        if w.endswith(suf) and len(w) > len(suf) + 2:
+            base = w[: -len(suf)] + add
+            return base[:-1] if suf == "iti" and base.endswith(("nn", "tt")) else base
+    return w
+
+
+@functools.lru_cache(maxsize=None)
+def morph(word: str) -> frozenset:
+    """Grammatical readings of a commentary word from Vidyut's kosha: ('sup', vibhakti, vacana),
+    ('tin', puruṣa, vacana) or ('avy',). A word the kosha does not know (a compound) takes the readings of
+    its longest known final part of three letters or more (kṣudrajalāśaye -> āśaye). Sandhi-variable finals
+    are restored only when the word as written has no reading (o -> aḥ, r -> ḥ, ṃ -> m)."""
+    sp, to, back = _splitter()
+    w = norm_word(word)
+    if not re.fullmatch(rf"[{IAST_LETTERS}]+", w or "-"):
+        return frozenset()
+
+    def readings(f):
+        out = set()
+        if f.endswith("ḥ"):
+            f = f[:-1] + "s"                        # the kosha keys a final visarga as s (devas)
+        f = f[:-1] + "m" if f.endswith("ṃ") else f
+        for e in _kosha().get(to(f)):
+            if getattr(e, "purusha", None) is not None:
+                out.add(("tin", str(e.purusha), str(e.vacana)))
+            elif getattr(e, "is_avyaya", False) or getattr(getattr(e, "pratipadika_entry", None), "is_avyaya", False):
+                out.add(("avy",))
+            elif getattr(e, "vibhakti", None) is not None:
+                out.add(("sup", str(e.vibhakti), str(e.vacana)))
+        return out
+
+    if w in PRONOUN_MORPH or norm_final(w) in PRONOUN_MORPH:
+        return frozenset(PRONOUN_MORPH.get(w) or PRONOUN_MORPH[norm_final(w)])
+    tags = readings(w)                              # the word as written first: pārtha is a vocative,
+    if not tags:                                    # not pārthaḥ with its visarga lost
+        for f in _restore(w):
+            tags |= readings(f)
+    if not tags and len(w) >= 7 and _VERB_END.search(w):
+        return frozenset({("tin", "?", "?")})            # tadupapādayati, prakaṭayati: a verb with a prefix
+    if not tags:
+        for i in range(1, len(w) - 3):
+            for f in _restore(w[i:]):
+                tags |= {t for t in readings(f) if t[0] == "sup"}
+            if tags:
+                break
+    if not tags:
+        nf = norm_final(w)
+        nf = nf[:-1] + "m" if nf.endswith("ṃ") else nf
+        for end, vib in sorted(_A_STEM_CASES, key=lambda x: -len(x[0])):
+            e = end.replace("aṃ", "am")
+            if nf.endswith(e) and len(nf) > len(e) + 2:
+                tags |= {("sup",) + x for x in vib}
+                break
+    return frozenset(tags)
+
+
+_VERB_END = re.compile(r"(?:ayati|ayanti|ayate|yate|yante|āmi|āmaḥ|ayasi|ayāmi)$")
+_S = "praTamA dvitIyA tftIyA caturTI paYcamI zazWI saptamI samboDanam".split()
+# readings of an unknown word by its ending (a-, ā-, i- and u-stems; the head of a compound the kosha does not
+# hold), longest ending first
+_A_STEM_CASES = [
+    ("ebhyaḥ", [(_S[3], "bahu"), (_S[4], "bahu")]), ("ānām", [(_S[5], "bahu")]), ("āṇām", [(_S[5], "bahu")]),
+    ("āyāḥ", [(_S[4], "eka"), (_S[5], "eka")]), ("āyām", [(_S[6], "eka")]), ("āyai", [(_S[3], "eka")]),
+    ("ibhiḥ", [(_S[2], "bahu")]), ("ubhiḥ", [(_S[2], "bahu")]), ("īnām", [(_S[5], "bahu")]),
+    ("ūnām", [(_S[5], "bahu")]), ("ayā", [(_S[2], "eka")]), ("iṣu", [(_S[6], "bahu")]), ("uṣu", [(_S[6], "bahu")]),
+    ("inā", [(_S[2], "eka")]), ("unā", [(_S[2], "eka")]), ("ayaḥ", [(_S[0], "bahu")]), ("avaḥ", [(_S[0], "bahu")]),
+    ("iḥ", [(_S[0], "eka")]), ("uḥ", [(_S[0], "eka")]), ("ām", [(_S[1], "eka"), (_S[5], "bahu")]),
+    ("im", [(_S[1], "eka")]), ("um", [(_S[1], "eka")]), ("īḥ", [(_S[0], "bahu"), (_S[1], "bahu")]),
+    ("asya", [(_S[5], "eka")]), ("ena", [(_S[2], "eka")]), ("eṇa", [(_S[2], "eka")]), ("āya", [(_S[3], "eka")]),
+    ("eṣu", [(_S[6], "bahu")]), ("aiḥ", [(_S[2], "bahu")]), ("āni", [(_S[0], "bahu"), (_S[1], "bahu")]),
+    ("āṇi", [(_S[0], "bahu"), (_S[1], "bahu")]), ("āt", [(_S[4], "eka")]), ("aḥ", [(_S[0], "eka")]),
+    ("āḥ", [(_S[0], "bahu")]), ("ān", [(_S[1], "bahu")]), ("aṃ", [(_S[1], "eka"), (_S[0], "eka")]),
+    ("e", [(_S[6], "eka")]), ("ā", [(_S[0], "eka"), (_S[2], "eka")]),
+]
+# the personal pronouns, whose forms the kosha reads too widely (mayi is only the locative)
+PRONOUN_MORPH = {}
+for _forms, _vib in (("aham tvam", (_S[0], "eka")), ("mām mā tvām tvā", (_S[1], "eka")), ("mayā tvayā", (_S[2], "eka")),
+                     ("mahyam tubhyam", (_S[3], "eka")), ("mat tvat mattaḥ tvattaḥ", (_S[4], "eka")),
+                     ("mama tava", (_S[5], "eka")), ("mayi tvayi", (_S[6], "eka")), ("vayam yūyam", (_S[0], "bahu")),
+                     ("asmān yuṣmān", (_S[1], "bahu")), ("asmākam yuṣmākam", (_S[5], "bahu"))):
+    for _f in _forms.split():
+        PRONOUN_MORPH.setdefault(norm_final(_f), set()).add(("sup",) + _vib)
+for _f in ("me", "te"):
+    PRONOUN_MORPH[_f] = {("sup", _S[3], "eka"), ("sup", _S[5], "eka")}
+PRONOUN_MORPH = {k: frozenset(v) for k, v in PRONOUN_MORPH.items()}
+
+
+@functools.lru_cache(maxsize=None)
+def morph_any(word: str) -> frozenset:
+    """The readings of every sandhi restoration of a word together (for a verse word: bhāvā = bhāvāḥ)."""
+    out = set(morph(word))
+    for f in _restore(word):
+        out |= morph(f)
+    return frozenset(out)
+
+
+def _agrees(a: frozenset, b: frozenset) -> bool:
+    """Same case and number (nominal), or same person and number (verbal)."""
+    return bool({t for t in a if t[0] != "avy"} & {t for t in b if t[0] != "avy"})
+
+
+def _verbal(w: str) -> bool:
+    """A finite verb ('bhavati', ''stu', 'syāt tadā' -> syāt): a kosha verb reading, or a common finite form."""
+    n = norm_word(w)
+    return _FINITE.search(n) is not None or any(t[0] == "tin" for t in morph(n))
+
+
+def cut_gloss(pratika: str, pada: str, gl: list, text: str, member: str | None = None,
+              phrase: bool = False, verse_forms: set | None = None) -> tuple[list, str]:
+    """The words of a gloss that are about its word, and how they were cut.
+
+    pratika: the commentary word that names the verse word; pada: the verse word; gl: the gloss words
+    [(start, end, word)] in order, as found up to the next verse word; text: the passage text; member: the
+    compound member the pratīka names, if any; phrase: the verse word is a pronoun or particle phrase
+    ('na tv ahaṃ teṣu'), whose gloss is a paraphrase cut only at the markers. A leading iti is the pratīka's
+    own. A whole-word pratīka in an oblique case other than the verse word's (karmaṇā for karmaṇi) does
+    not gloss it, unless the gloss is a vigraha or closes with 'ity arthaḥ'; a nominative is the citation
+    form and may. When the gloss repeats the verse word (svayaṃ ca … madāśrayaḥ madekādhāraḥ), the cut
+    starts after the repetition.
+    Returns (kept words, mode) where mode is
+    - "closer": the gloss runs to the commentator's 'ity arthaḥ' / 'iti bhāvaḥ' / 'iti yāvat' (cut before it);
+    - "iti": cut before a standalone iti (the next pratīka or quotation begins);
+    - "vigraha": a relative clause (… yasya saḥ) kept to its correlative and the compound repeated after it;
+    - "apposition": words agreeing in case and number (or person and number) with the pratīka, with the
+      nominals before a following agreeing word (within three words; four at most in a row), and
+      connectives; an absolutive, an indeclinable or a verb that does not agree ends it;
+    - "adverbial": 'yathā … tathā' (asaṃśayaṃ yathā syāt tathā), the commentators' idiom for an adverb;
+    - "none": no word is about the pratīka (the gloss is dropped).
+    A dash, '=', '?' or ';' after the first gloss word ends the gloss (it opens another 'X – Y' pair)."""
+    while gl and (norm_word(gl[0][2]) in ("iti", "ity", "he", "ityanena", "anena")):
+        gl = gl[1:]                               # 'X iti | …': the pratīka's own iti; 'he' before a vocative
+    if not gl:
+        return [], "none"
+    cut = []
+    for k, w in enumerate(gl):
+        if k and GLOSS_SEP.search(text[gl[k - 1][1]:w[0]]):
+            break
+        cut.append(w)
+    gl = cut
+    words = [norm_word(w[2]) for w in gl]
+    # 'X Y ity arthaḥ' / 'X Y iti bhāvaḥ': the commentator's own statement of the meaning
+    for k, w in enumerate(words):
+        if k and (re.search(r"(?:tyarthaḥ|tibhāvaḥ|tyabhiprāyaḥ|tiyāvat)$", w) or
+                  (w in ("iti", "ity") and k + 1 < len(words) and
+                   re.match(r"(?:arthaḥ|bhāvaḥ|abhiprāyaḥ|yāvat|āśayaḥ)$", words[k + 1]))):
+            fused = re.search(r"(?:tyarthaḥ|tibhāvaḥ|tyabhiprāyaḥ|tiyāvat)$", w)
+            return (gl[:k + 1] if fused else gl[:k]), "closer"
+    iti = next((k for k, w in enumerate(words) if w in ("iti", "ity")), None)
+    if iti is not None:
+        gl, words = gl[:iti], words[:iti]
+        if not gl:
+            return [], "none"
+    if phrase:
+        return gl[:8], "phrase"
+    key = _letters(pada)[:max(4, len(_letters(pada)) - 2)]
+    rep = [k for k, w in enumerate(words[:-1]) if k and len(key) >= 4 and _letters(w).startswith(key)]
+    if rep:                                       # the verse word repeated: its gloss follows the repetition
+        r = rep[-1]
+        pratika, gl, words = gl[r][2], gl[r + 1:], words[r + 1:]
+    rel = next((k for k, w in enumerate(words[:6]) if w in RELATIVE or w in RELATIVE_NOM), None)
+    if rel is not None:
+        cor = next((k for k in range(rel + 1, min(len(words), rel + 8)) if words[k] in CORRELATIVE), None)
+        if cor is None and words[rel] in RELATIVE_NOM:
+            rel = None                            # 'yad uktam …': a clause, not a vigraha
+    if rel is not None:
+        end = cor + 1 if cor is not None else rel + 1
+        if end < len(words) and (words[end] == norm_word(pada) or _sim(words[end], norm_word(pada)) > 0.8):
+            end += 1
+        return gl[:end], "vigraha"
+    sah = next((k for k, w in enumerate(words[:5]) if re.match(r"(?:sahit|yukt|saṃyukt|viśiṣṭ|rahit|varjit)", w)
+                or w == "saha"), None)
+    if sah is not None and any(w in ("tena", "tayā", "taiḥ", "tābhyāṃ") or w.endswith(("ena", "eṇa", "ayā", "aiḥ"))
+                               for w in words[:sah]):
+        return gl[:sah + 1], "vigraha"            # 'tena vijñānena sahitam': the vigraha of a sa- compound
+    if words and words[0] in ("yathā", "yena") and \
+            (t := next((k for k, w in enumerate(words[:6]) if k and ("tathā" in w or w.startswith(("tena", "evam", "evaṃ")))),
+                       None)):
+        return gl[:t + 1], "adverbial"            # 'asaṃśayaṃ yathā syāt tathā': the commentators' adverb idiom
+    v = morph_any(pada)                         # a verse word in sandhi (bhāvā before r) may be any of its forms
+    sp = _strip_iti(pratika)
+    p = morph(sp) or v
+    if sp.endswith(("a", "ā")) and norm_word(gl[0][2])[:1] in tuple("āiīuūeo"):
+        p = p | morph(sp + "ḥ")                   # gatavyatha ādhiśūnyaḥ: the visarga lost before a vowel
+    if member is None and p and v and any(t[0] == "sup" for t in v) and any(t[0] == "sup" for t in p) \
+            and not _agrees(p, v) and \
+            not all(t[1] in ("praTamA", "samboDanam") for t in p if t[0] == "sup"):
+        return [], "none"         # another case of the word (karmaṇā for karmaṇi): not a gloss of this one
+    if member is None and len(_letters(sp)) > len(_letters(pada)) + 4 and _sim(sp, pada) < 0.75 and \
+            _letters(sp)[:3] == _letters(pada)[:3] and \
+            not any(len(f) >= 4 and _letters(sp).endswith(_letters(f)[:-1]) for f in (verse_forms or ())):
+        return [], "none"         # the pratīka is a compound the word begins (māyāniyantāram for māyā), not
+                                  # the verse's own words joined (sāttvikabhāvāḥ for sāttvikā bhāvāḥ)
+    if not p or all(t[0] == "avy" for t in p):
+        # an indeclinable, absolutive or unknown pratīka: glossed by an indeclinable or adverb (tataḥ ->
+        # tasmāt), or by a phrase that ends in an absolutive (dṛṣṭvā -> … sākṣātkṛtya)
+        absol = next((k for k, w in enumerate(words[:6]) if re.search(r"(?:tvā|ya|tya)$", w) and
+                      any(t[0] == "avy" for t in morph(w))), None)
+        if absol is not None and re.search(r"(?:tvā|ya)$", _strip_iti(pratika)):
+            return gl[:absol + 1], "apposition"
+        keep = []
+        for k, w in enumerate(words[:4]):
+            m = morph(w)
+            if _verbal(w) or (m and not any(t[0] == "avy" for t in m) and
+                              not re.search(r"(?:tayā|tvāt|tvena|taḥ|vat|am|aṃ)$", w)):
+                break
+            keep.append(gl[k])
+        return (keep, "apposition") if keep else ([], "none")
+    verb = any(t[0] == "tin" for t in p)
+    pend = _strip_iti(pratika)[-1:]
+
+    def agrees(w):
+        shared = {t for t in morph(w) if t[0] != "avy"} & {t for t in p if t[0] != "avy"}
+        if shared and all(t[1] == "samboDanam" for t in shared):
+            return w[-1:] == pend          # a vocative glosses a vocative of the same stem class (anagha niṣpāpa)
+        return bool(shared)
+
+    keep, last = [], -1
+    for k, w in enumerate(words):
+        if w in CONNECTIVE:
+            continue
+        if agrees(w) and (verb or not _verbal(w)):
+            last = k
+            continue
+        m = morph(w)
+        dependent = (not m or all(t[0] == "sup" for t in m)) and k - last <= 5 and not _verbal(w)
+        if dependent and any(agrees(x) and (verb or not _verbal(x)) for x in words[k + 1:k + 5]):
+            continue          # a nominal before its head within three words (maddāsya…ekatamena bhāvena … gataḥ)
+        break
+    if last < 0:
+        return [], "none"
+    return gl[:last + 1], ("iti" if iti is not None else "apposition")
+
+
 # ------------------------------------------------------------------------------------------- glosses
 CLAUSE_END = re.compile(r"\|\||\||//|/|॥|।")
 
@@ -1824,11 +2142,25 @@ def _kind(text: str, context: str) -> tuple[str, str | None]:
 
 
 def _content(words: list[str], verse_forms: set[str]) -> bool:
+    """Some word of the gloss is neither a stop word, a conjunction (GLUE), a word of the verse, a citation,
+    a pronoun nor a finite verb: a gloss that is only 'bhavati', ''stu', 'syāt tadā', 'hi yasmāt' or 'eveti'
+    (iti stripped) says nothing about its word."""
     for w in words:
         n = norm_word(w)
-        if n and n not in STOP and norm_final(n) not in verse_forms and not n.startswith("[") and len(n) > 1:
+        n = "a" + n[1:] if w.startswith("'") else n
+        b = _strip_iti(n) if len(n) > 4 else n
+        if n and n not in STOP and b not in STOP and n not in GLUE and b not in GLUE and \
+                norm_final(n) not in verse_forms and not n.startswith("[") and len(n) > 1 \
+                and n not in _PRON_F and norm_final(n) not in _PRON_F and not _verbal(n):
             return True
     return False
+
+
+# conjunctions, interrogatives and the copula that hold a sentence together but gloss nothing
+GLUE = {"yasmāt", "yasmād", "tasmāt", "tasmād", "yataḥ", "yato", "ataḥ", "ato", "ata", "ityata", "ityataḥ", "tataḥ",
+        "tato", "kīdṛśam", "kīdṛśaṃ", "kīdṛśaḥ", "kīdṛśī", "katham", "kathaṃ", "kim", "kiṃ", "kutaḥ", "kuta", "asi", "si",
+        "asmi", "smi", "ca", "cāpi", "cāpy", "caiva", "eva", "ev", "api", "apy", "hi", "tu", "vā", "na", "yadi", "tarhi",
+        "yathā", "tathā", "iva", "tadā", "yadā", "atha", "athavā", "punaḥ", "punar", "sati", "śeṣaḥ", "jātaḥ", "jāto"}
 
 
 MAX_GLOSS_WORDS = 30
@@ -1861,7 +2193,7 @@ def passage_glosses(p: Passage, pi: int, units: list[Unit], matcher: Matcher, ve
        - '… ityādayaḥ X': the list before X;
        - a fused word (vibhāvasur atrāgniḥ written as one) with nothing after it: the word itself;
        - 'X Y iti …' and a clause opening 'X Y …' in verse order: the gloss belongs to each;
-       - 'kaścid eva': the added eva is the gloss.
+       - a gloss that is only a particle ('kaścid eva'), a verb ('bhavati') or a conjunction is dropped.
     5. A gloss that only introduces the next pratīka ('… ity āśaṅkyāha Y iti') is dropped; a record needs a
        content word, unless it is a dispute. A clause with no hit that argues against a reading is a dispute
        on the unit glossed in the clause before it."""
@@ -2022,20 +2354,40 @@ def passage_glosses(p: Passage, pi: int, units: list[Unit], matcher: Matcher, ve
                 if prat or alone or closer:
                     gl = gl + next_clause(ci, h.unit)
             gl = gl[:MAX_GLOSS_WORDS]
+            gl_raw = gl
+            cut_mode = None
+            if gl and not before:
+                mm0 = {x for x in members if x}
+                ctx0 = text[ca:cb]
+                if ci and re.search(r"\bsati\b|\bsyāt\b", ctx0):
+                    ctx0 += " " + text[clauses[ci - 1][0]:clauses[ci - 1][1]]
+                kind0, _ag = _kind(words[j][2] + " " + text[gl[0][0]:gl[-1][1]], ctx0)
+                # a statement about the word (a dispute, its derivation, its construal) is cut only at the
+                # markers; a sense must be about the word by case agreement, vigraha or 'ity arthaḥ'
+                gl, cut_mode = cut_gloss(words[j][2], u.pada, gl, text,
+                                         member=(min(mm0) if mm0 else (h.member or None)),
+                                         phrase=(u.kind != "content" or h.how in ("phrase", "pronoun")
+                                                 or kind0 == "dispute"
+                                                 or (kind0 in ("derivation", "construal") and
+                                                     _CITED.search(nw(words[j])) is not None)),
+                                         verse_forms=verse_forms)
+                if not gl and not lead:
+                    gl_raw = []
             gl_words = [w[2] for w in lead + before + gl]
+            # the adverb idiom (yathā syāt tathā), or a paraphrase of a phrase unit ('na tv ahaṃ teṣu' -> 'na
+            # varte'), may be verbs and particles; a single pronoun's 'gloss' of that kind (te -> 'syāt tadā') not
+            idiom = bool(gl) and not before and any(norm_word(w[2]) not in STOP for w in gl) and \
+                (cut_mode == "adverbial" or (cut_mode == "phrase" and (len(u.tokens) > 1 or h.how == "phrase")))
             fused = False
             if not _content(gl_words, verse_forms):
                 wd = nw(words[j])
-                fs = [f for f in u.forms | u.pforms | set(u.stems) if len(f) >= 3 and wd.startswith(f[:-1])]
+                fs = sorted(f for f in u.forms | u.pforms | set(u.stems) if len(f) >= 3 and wd.startswith(f[:-1]))
                 if fs:
                     f = max(fs, key=len)
                     rests = [wd[len(f) - 1:], wd[len(f):], wd[len(f) + 1:]]
                     tail_named = any(len(r) >= 3 and matcher.match_all(r) for r in rests)
-                    if len(wd) >= len(f) + 5 and not tail_named:
+                    if len(wd) >= len(f) + 5 and not tail_named and _fused_gloss(wd, f, u.pada, verse_forms):
                         fused = True                          # the word carries its own gloss
-                if h.how == "inside":
-                    fused = True
-            eva = len(u.tokens) > 1 and gl and nw(gl[0]) == "eva"
             pieces = [text[x[0][0]:x[-1][1]] for x in (lead, before) if x]
             gl_text = " … ".join(pieces + ([text[gl[0][0]:gl[-1][1]]] if gl else []))
             if fused and not gl_text:
@@ -2046,13 +2398,13 @@ def passage_glosses(p: Passage, pi: int, units: list[Unit], matcher: Matcher, ve
             if ci and re.search(r"\bsati\b|\bsyāt\b", ctx):
                 ctx += " " + text[clauses[ci - 1][0]:clauses[ci - 1][1]]
             kind, against = _kind(words[j][2] + " " + gl_text, ctx)
-            aha_at = [q for q, w in enumerate(gl) if _AHA.search(nw(w))]
+            aha_at = [q for q, w in enumerate(gl_raw) if _AHA.search(nw(w))]
             lead_in = bool(aha_at) and (
-                (m < len(hits) and aha_at[-1] == len(gl) - 1 and
+                (m < len(hits) and aha_at[-1] == len(gl_raw) - 1 and
                  (hits[m][1].pratika or (hits[m][0] + 1 < len(words) and _is_iti(words[hits[m][0] + 1][2]))))
-                or (len(gl) - aha_at[-1] <= 2 and aha_at[-1] < len(gl) - 1 and
-                    re.search(r"(?:iti|eti|īti|ity)$", nw(gl[-1]))))
-            ok = (_content(gl_words, verse_forms) or fused or eva) and not (lead_in and not lead)
+                or (len(gl_raw) - aha_at[-1] <= 2 and aha_at[-1] < len(gl_raw) - 1 and
+                    re.search(r"(?:iti|eti|īti|ity)$", nw(gl_raw[-1]))))
+            ok = (_content(gl_words, verse_forms) or fused or idiom) and not (lead_in and not lead)
             mm = {x for x in members if x}
             member = mm.pop() if len(mm) == 1 and None not in members else None
             if (ok or kind == "dispute") and gl_text.strip():
@@ -2068,7 +2420,13 @@ def passage_glosses(p: Passage, pi: int, units: list[Unit], matcher: Matcher, ve
                                      for (_x, a), (_y, b) in zip(pending, pending[1:] + [(j, h)])))
                 if share:
                     for (pj, ph) in pending:
-                        out.append(_rec(units[ph.unit], ph.member, p, pi, words[pj][2], rec["gloss"], kind, against,
+                        g2 = rec["gloss"]
+                        if kind != "dispute" and gl:          # the shared words must be about this word too
+                            kept, _mode = cut_gloss(words[pj][2], units[ph.unit].pada, gl, text)
+                            if not kept or not _content([w[2] for w in kept], verse_forms):
+                                continue
+                            g2 = text[kept[0][0]:kept[-1][1]]
+                        out.append(_rec(units[ph.unit], ph.member, p, pi, words[pj][2], g2, kind, against,
                                         words[pj][0], end))
                 pending = []
             elif not gl and m < len(hits) and hits[m][0] == jlast + 1 and units[h.unit].kind == "content":
@@ -2175,6 +2533,65 @@ def verse_witnesses(locus: str) -> dict:
     if f.exists():
         return json.loads(f.read_text(encoding="utf-8"))
     return build_record(ref)
+
+
+# ------------------------------------------------------------------------------------------- word alignment
+def _letters(s: str) -> str:
+    return re.sub(rf"[^{IAST_LETTERS}]", "", norm_word("a" + s[1:] if s.startswith("'") else s))
+
+
+def _names(pratika: str, keys: list[str]) -> bool:
+    """The pratīka (its iti removed) begins with, or as a compound contains, one of the word's keys."""
+    p = _letters(_strip_iti(pratika))
+    p = p[2:] if p.startswith("he") and len(p) > 5 else p
+    return any(p.startswith(k) or (len(k) >= 5 and k in p) for k in keys)
+
+
+def glosses_for_word(locus: str, form: str, stem: str | None = None, members=None, occurrence: int = 0,
+                     record: dict | None = None) -> list[dict]:
+    """The word glosses of one verse word, aligned by the word itself, never by token index.
+
+    Input: a BORI locus "C.V"; `form`: the verse word as another layer writes it (the grammar layer splits
+    sandhi differently: 'mayā', 'anagha' where the commentary record has one token 'mayānagha'); `stem`
+    and `members`: its stem and compound members, if known; `occurrence`: which occurrence of the form in
+    the verse (0 = first); `record`: the verse's witness record (read when None).
+    Output: the record's word_glosses that belong to this word, each with `aligned_by`:
+    - "token": the commentary token is this word alone (its letters equal the form's, sandhi aside, and the
+      stem, when given, begins it: given form 'mayānagha' and stem 'anagha', the token holds two words);
+    - "pratika": the token holds this word with others, and the gloss's pratīka names this word (begins
+      with its stem or form, or contains a compound member of five letters or more), or its `member` is
+      one of the word's members.
+    A gloss of another word in the same token is left out; a word that no token holds has no glosses.
+    Failure: ValueError for a malformed locus or an empty form."""
+    if not form or not form.strip():
+        raise ValueError("form must be a non-empty IAST word")
+    rec = record or verse_witnesses(locus)
+    f = _letters(form)
+    restored = {_letters(x) for x in _restore(form)} | {f}
+    core = f[:-1] if len(f) > 3 else f                  # the last letter changes in sandhi
+    # vowel length folded: a word whose first vowel merged with the last of the word before (mayā + anagha
+    # written mayānagha) is found inside the token
+    cands = [t for t in rec["tokens"] if core and _fold(core) in _fold(_letters(t["pada"]))]
+    if not cands:
+        return []
+    tok = cands[min(occurrence, len(cands) - 1)]
+    whole = bool({_letters(x) for x in _restore(tok["pada"])} & restored) or _letters(tok["pada"]) == f
+    if whole and stem and len(_letters(stem)) >= 3 and \
+            not _fold(_letters(tok["pada"])).startswith(_fold(_letters(stem))[:3]):
+        whole = False             # the form is the whole token but the stem starts inside it (mayānagha, anagha)
+    keys = [k for k in {_letters(stem or "")[:-1] if stem and len(stem) > 3 else _letters(stem or ""),
+                        core, *[_letters(m) for m in (members or []) if len(m) >= 3]} if len(k) >= 2]
+    mem = set(members or []) | ({stem} if stem else set())
+    out = []
+    for g in rec["word_glosses"]:
+        toks = set(g.get("tokens") or []) | {g["token"]}
+        if tok["i"] not in toks:
+            continue
+        if whole:
+            out.append({**g, "aligned_by": "token"})
+        elif (g.get("member") and g["member"] in mem) or _names(g["pratika"], keys):
+            out.append({**g, "aligned_by": "pratika"})
+    return out
 
 
 # ------------------------------------------------------------------------------------------- terms

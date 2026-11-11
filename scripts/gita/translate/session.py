@@ -301,6 +301,27 @@ def compound_members(lx, w: dict, stem: str) -> list[str]:
 STAGE3_KEEP = ("lemma", "devanagari", "derivations", "senses", "naming", "members")
 
 
+def _entry_view(e):
+    """A dictionary entry without repeated text: a sense's `gloss` when its `text` already contains it, a sense's
+    locus when it is the entry's, and the entry's character count."""
+    if not isinstance(e, dict):
+        return e
+    out = {k: v for k, v in e.items() if k != "full_chars"}
+    if isinstance(out.get("senses"), list):
+        senses = []
+        for x in out["senses"]:
+            if isinstance(x, dict):
+                x = dict(x)
+                g = (x.get("gloss") or "").strip(" (")
+                if g and g in (x.get("text") or ""):
+                    x.pop("gloss")
+                if x.get("locus") == out.get("locus"):
+                    x.pop("locus")
+            senses.append(x)
+        out["senses"] = senses
+    return out
+
+
 def stage3_record(rec: dict) -> dict:
     """A lexical record as stage 3 reads it: derivations, senses, naming passages and members' records, with
     nothing empty and no bookkeeping (schema, exclusions, reasons a field is empty, guessed roots; the roots
@@ -309,7 +330,7 @@ def stage3_record(rec: dict) -> dict:
     for k in STAGE3_KEEP:
         v = rec.get(k)
         if isinstance(v, dict) and k == "senses":
-            v = {src: xs for src, xs in v.items() if xs}
+            v = {src: [_entry_view(e) for e in xs] for src, xs in v.items() if xs}
         if k == "members" and isinstance(v, (list, dict)):
             items = v.items() if isinstance(v, dict) else enumerate(v)
             v = {(m.get("lemma") if isinstance(m, dict) else k2): stage3_record(m) if isinstance(m, dict) else m

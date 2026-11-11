@@ -1,0 +1,3617 @@
+{
+ "_about": "Hand labels of word glosses (workstream E, 2026-11-10). A gloss is 'usable' when its text, read as what the commentator says the verse word means or is, is about that word: a synonym, paraphrase, vigraha, derivation, the word's construal or function, or the commentator's sentence closed by 'ity arthaḥ' — with at most a few extra words. Not usable: another word's gloss, the next words of the sentence, a verb or particle alone ('bhavati', \"'stu\"), a quotation, a lead-in ('ity ata āha'), the pratīka repeated. 'before': 200 glosses drawn at random (random.seed(20261110), random.sample over all word_glosses of the 700 records in verse order) from the store built before the fix (65,618 glosses). 'after': 200 drawn the same way with seed 20261111 from the store after the fix, drawn once after the last change to the cutting rules that adds glosses; later changes only removed glosses (GLUE words) or the multi-word token rule of glosses_for_word. Labelled by one reader (Claude), not blind to the condition.",
+ "before": {
+  "store_glosses": 65618,
+  "seed": 20261110,
+  "rows": [
+   {
+    "verse": "3.10",
+    "token": 0,
+    "pada": "sahayajñāḥ",
+    "work": "desika.tc",
+    "pratika": "yajñaiḥ",
+    "gloss": "iti nirdiṣṭaḥ",
+    "usable": false
+   },
+   {
+    "verse": "17.2",
+    "token": 3,
+    "pada": "dehināṃ",
+    "work": "desika.tc",
+    "pratika": "dehināṃ",
+    "gloss": "ityanena tattaddehānurūpamadhikārivaicitryaṃ vivakṣitamityabhiprāyeṇā''hasarveṣāmiti",
+    "usable": true
+   },
+   {
+    "verse": "8.5",
+    "token": 13,
+    "pada": "atra",
+    "work": "dhanapati.bhd",
+    "pratika": "atrāsminnarthe",
+    "gloss": "atrāsminnarthe",
+    "usable": true
+   },
+   {
+    "verse": "5.13",
+    "token": 5,
+    "pada": "navadvāre",
+    "work": "nilakantha",
+    "pratika": "navadvārāṇi",
+    "gloss": "cakṣuḥśrotranāsābiladvandvāni ṣaṭ saptamaṃ mukhaṃ adhastane dve iti",
+    "usable": true
+   },
+   {
+    "verse": "3.34",
+    "token": 2,
+    "pada": "vyavasthitau",
+    "work": "ramanuja.gbh",
+    "pratika": "vyavasthitaḥ",
+    "gloss": "tāv evaṃ jñānayogāya yatamānaṃ niyamitasarvendriyaṃ svavaśe kṛtvā prasahya svakāryeṣu saṃyojayataḥ",
+    "usable": false
+   },
+   {
+    "verse": "17.27",
+    "token": 7,
+    "pada": "cocyate",
+    "work": "madhusudana.gud",
+    "pratika": "ucyate",
+    "gloss": "vidvadbhiḥ",
+    "usable": false
+   },
+   {
+    "verse": "3.42",
+    "token": 4,
+    "pada": "paraṃ",
+    "work": "nilakantha",
+    "pratika": "paraṃ",
+    "gloss": "hyeva paśyati",
+    "usable": false
+   },
+   {
+    "verse": "18.64",
+    "token": 5,
+    "pada": "vacaḥ",
+    "work": "dhanapati.bhd",
+    "pratika": "vaco",
+    "gloss": "vākyaṃ śruṇu",
+    "usable": true
+   },
+   {
+    "verse": "3.42",
+    "token": 11,
+    "pada": "buddheḥ",
+    "work": "madhusudana.gud",
+    "pratika": "buddher",
+    "gloss": "ātmā mahān",
+    "usable": false
+   },
+   {
+    "verse": "6.23",
+    "token": 2,
+    "pada": "duḥkhasaṃyogaviyogaṃ",
+    "work": "sridhara.sub",
+    "pratika": "duḥkhasya",
+    "gloss": "saṃyogena saṃsparśamātreṇāpi viyogo yasmin tam avasthāviśeṣaṃ",
+    "usable": true
+   },
+   {
+    "verse": "15.13",
+    "token": 12,
+    "pada": "rasātmakaḥ",
+    "work": "anandagiri.tika",
+    "pratika": "rasātmakasomarūpatāpattāvapi",
+    "gloss": "kathamoṣadhīrīśvaraḥ",
+    "usable": false
+   },
+   {
+    "verse": "4.28",
+    "token": 2,
+    "pada": "yogayajñās",
+    "work": "sankara.gbh",
+    "pratika": "yogayajñāḥ",
+    "gloss": "prāṇāyāmapratyāhārādilakṣaṇo yogo yajño yeṣāṃ te yogayajñāḥ",
+    "usable": true
+   },
+   {
+    "verse": "7.6",
+    "token": 1,
+    "pada": "bhūtāni",
+    "work": "desika.tc",
+    "pratika": "bhūtāni",
+    "gloss": "iti cidacinmayakāryanirdeśāt",
+    "usable": true
+   },
+   {
+    "verse": "6.21",
+    "token": 1,
+    "pada": "ātyantikaṃ",
+    "work": "desika.tc",
+    "pratika": "yattacchabdānvayaprakāramajānantaḥsukhamātyantikaṃ",
+    "gloss": "iti paṭhantivetti yatra iti yatraśabdaḥ pūrvottaravākyasādhāraṇatayā madhye prayuktaḥ",
+    "usable": false
+   },
+   {
+    "verse": "18.56",
+    "token": 2,
+    "pada": "sadā",
+    "work": "nilakantha",
+    "pratika": "sadā'sakṛtkurvāṇo'pi",
+    "gloss": "sadā'sakṛtkurvāṇo'pi",
+    "usable": true
+   },
+   {
+    "verse": "17.20",
+    "token": 5,
+    "pada": "'nupakāriṇe",
+    "work": "purusottama",
+    "pratika": "anupakāriṇe",
+    "gloss": "pratyupakārāsamarthāya dīnāyasīdatkuṭumbebhyaḥ ityādyuktadharmaviśiṣṭāya yaddānaṃ",
+    "usable": true
+   },
+   {
+    "verse": "9.4",
+    "token": 7,
+    "pada": "sarvabhūtāni",
+    "work": "visvanatha.ssv",
+    "pratika": "bhūteṣu",
+    "gloss": "nāham",
+    "usable": false
+   },
+   {
+    "verse": "18.32",
+    "token": 6,
+    "pada": "sarvārthān",
+    "work": "dhanapati.bhd",
+    "pratika": "sarvārthāneva",
+    "gloss": "jñeyapadārthān",
+    "usable": true
+   },
+   {
+    "verse": "16.1",
+    "token": 8,
+    "pada": "svādhyāyas",
+    "work": "baladeva.gbh",
+    "pratika": "svādhyāyo",
+    "gloss": "brahmayajñaḥ śaktimato bhagavataḥ pratipādako 'yam apauruṣeyo 'kṣararāśir ity anusandhāya vedābhyāsaniṣṭhatety ekam",
+    "usable": true
+   },
+   {
+    "verse": "16.3",
+    "token": 5,
+    "pada": "nātimānitā",
+    "work": "nilakantha",
+    "pratika": "nātimānitā",
+    "gloss": "atyantaṃ mānarāhityam",
+    "usable": true
+   },
+   {
+    "verse": "18.34",
+    "token": 3,
+    "pada": "dhṛtyā",
+    "work": "madhusudana.gud",
+    "pratika": "dhṛtyā",
+    "gloss": "dharmaṃ kāmamarthaṃ ca",
+    "usable": false
+   },
+   {
+    "verse": "2.39",
+    "token": 1,
+    "pada": "te",
+    "work": "sankara.gbh",
+    "pratika": "te",
+    "gloss": "tubhyam",
+    "usable": true
+   },
+   {
+    "verse": "11.49",
+    "token": 15,
+    "pada": "tad",
+    "work": "dhanapati.bhd",
+    "pratika": "tadeva",
+    "gloss": "sveṣṭaṃ caturbhujaṃ śaṅkhacakragadāpadmadharaṃ śayāmaghanaṃ mama rupamidaṃ mayā pratyakṣīkṛtaṃ prakarṣeṇa viśvarupadarśanajanitavyathādinivṛttyarthaṃ paśya",
+    "usable": true
+   },
+   {
+    "verse": "12.1",
+    "token": 0,
+    "pada": "evaṃ",
+    "work": "vallabha",
+    "pratika": "evamiti",
+    "gloss": "matkarmakṛt [cite 11.55] ityādinoktaprakāreṇa",
+    "usable": true
+   },
+   {
+    "verse": "3.19",
+    "token": 3,
+    "pada": "kāryaṃ",
+    "work": "nilakantha",
+    "pratika": "kāryamavaśyakartavyaṃ",
+    "gloss": "kāryamavaśyakartavyaṃ",
+    "usable": true
+   },
+   {
+    "verse": "9.18",
+    "token": 3,
+    "pada": "sākṣī",
+    "work": "desika.tc",
+    "pratika": "sākṣiśabdo'nuśiṣyate",
+    "gloss": "vāsasthānamiti – atra bhāvādiparatvānaucityādadhikaraṇārtho'yaṃ ghañiti bhāvaḥ",
+    "usable": false
+   },
+   {
+    "verse": "11.27",
+    "token": 5,
+    "pada": "bhayānakāni",
+    "work": "desika.tc",
+    "pratika": "bhayaṃ",
+    "gloss": "cāsya karotyeṣa mohayaṃśca muhurmuhuḥ",
+    "usable": false
+   },
+   {
+    "verse": "12.3",
+    "token": 4,
+    "pada": "avyaktaṃ",
+    "work": "desika.tc",
+    "pratika": "ityuktaprakāreṇāvyaktajīvātmāsaktacetasāṃ",
+    "gloss": "kleśastvadhikataraḥ? mayyāveśitacetastvābhāvāt",
+    "usable": false
+   },
+   {
+    "verse": "17.8",
+    "token": 6,
+    "pada": "sāttvikapriyāḥ",
+    "work": "baladeva.gbh",
+    "pratika": "sāttvikānāṃ",
+    "gloss": "priyās tair upādeyā ity arthaḥ",
+    "usable": true
+   },
+   {
+    "verse": "5.4",
+    "token": 12,
+    "pada": "phalam",
+    "work": "dhanapati.bhd",
+    "pratika": "phalato'pi",
+    "gloss": "virodhasyocitatvāt",
+    "usable": false
+   },
+   {
+    "verse": "18.9",
+    "token": 14,
+    "pada": "sāttviko",
+    "work": "sankara.gbh",
+    "pratika": "sāttvikatvena",
+    "gloss": "stūyate sa",
+    "usable": false
+   },
+   {
+    "verse": "9.11",
+    "token": 2,
+    "pada": "mūḍhā",
+    "work": "dhanapati.bhd",
+    "pratika": "mūḍhā",
+    "gloss": "bhagavadavajñāyāṃ kāraṇamāha … iti| viparītajñānāḥ",
+    "usable": true
+   },
+   {
+    "verse": "17.3",
+    "token": 0,
+    "pada": "sattvānurūpā",
+    "work": "madhusudana.gud",
+    "pratika": "sattvavaicitryād",
+    "gloss": "vicitrā",
+    "usable": false
+   },
+   {
+    "verse": "13.11",
+    "token": 3,
+    "pada": "jñānam",
+    "work": "ramanuja.gbh",
+    "pratika": "jñānam",
+    "gloss": "ātmajñānasādhanam ityarthaḥ; kṣetrasaṃbandhinaḥ puruṣasyāmānitvādikam uktaṃ guṇabṛnham evātmajñānopayogi, etadvyatiriktaṃ sarvaṃ kṣetrakāryam ātmajñānavirodhīti",
+    "usable": true
+   },
+   {
+    "verse": "18.49",
+    "token": 4,
+    "pada": "naiṣkarmyasiddhiṃ",
+    "work": "purusottama",
+    "pratika": "naiṣkarmyasiddhiṃ",
+    "gloss": "karmanivṛttiphalarūpāṃ siddhiṃ adhigacchati prāpnotītyarthaḥ",
+    "usable": true
+   },
+   {
+    "verse": "8.3",
+    "token": 1,
+    "pada": "brahma",
+    "work": "nilakantha",
+    "pratika": "brahmaṇaḥ",
+    "gloss": "pratidehaṃ pratyagātmabhāvaḥ svo bhāvaḥ",
+    "usable": false
+   },
+   {
+    "verse": "7.18",
+    "token": 1,
+    "pada": "sarva",
+    "work": "anandagiri.tika",
+    "pratika": "sarveṣāṃ",
+    "gloss": "bhagavadabhimukhatvādutkarṣe'pi",
+    "usable": false
+   },
+   {
+    "verse": "12.5",
+    "token": 8,
+    "pada": "dehavadbhir",
+    "work": "ramanuja.gbh",
+    "pratika": "dehavadbhiḥ",
+    "gloss": "dehātmābhimānayuktaiḥ",
+    "usable": true
+   },
+   {
+    "verse": "14.4",
+    "token": 8,
+    "pada": "yonir",
+    "work": "madhusudana.gud",
+    "pratika": "yonir",
+    "gloss": "mātṛsthānīyā",
+    "usable": true
+   },
+   {
+    "verse": "10.32",
+    "token": 10,
+    "pada": "pravadatām",
+    "work": "madhusudana.gud",
+    "pratika": "pravadatāṃ",
+    "gloss": "pravadatsambandhināṃ kathābhedānāṃ vādajalpavitaṇḍātmakānāṃ",
+    "usable": true
+   },
+   {
+    "verse": "12.3",
+    "token": 6,
+    "pada": "sarvatragam",
+    "work": "abhinava.gas",
+    "pratika": "sarvatragam",
+    "gloss": "ityādibhirviśeṣaṇaiḥ ātmanaḥ sarve īśvaradharmā āropyante",
+    "usable": true
+   },
+   {
+    "verse": "2.46",
+    "token": 2,
+    "pada": "udapāne",
+    "work": "madhusudana.gud",
+    "pratika": "udapāne",
+    "gloss": "kṣudrajalāśaye",
+    "usable": true
+   },
+   {
+    "verse": "4.30",
+    "token": 3,
+    "pada": "prāṇeṣu",
+    "work": "dhanapati.bhd",
+    "pratika": "prāṇāpānagatī",
+    "gloss": "ruddhvā prāṇāyāmaparāyaṇāḥ santaḥ prāṇānindriyāṇi prāṇeṣu",
+    "usable": false
+   },
+   {
+    "verse": "15.19",
+    "token": 2,
+    "pada": "evam",
+    "work": "desika.tc",
+    "pratika": "evamasammūḍhaśabdena",
+    "gloss": "parābhimatajīveśvaraikyavedanasya bhrāntirūpatvaṃ prakṛtipuruṣeśvarabhedasya pāramārthikatvaṃ ca vyañjitam",
+    "usable": false
+   },
+   {
+    "verse": "18.50",
+    "token": 10,
+    "pada": "jñānasya",
+    "work": "anandagiri.tika",
+    "pratika": "jñānaṃ",
+    "gloss": "nānumeyaṃ viṣayāvagatyā tadanumitāvitaretarāśrayāditi bhāvaḥ",
+    "usable": false
+   },
+   {
+    "verse": "9.4",
+    "token": 1,
+    "pada": "tatam",
+    "work": "purusottama",
+    "pratika": "tataṃ",
+    "gloss": "vyāptaṃ? matkrīḍārthaṃ madātmakaṃ mayā sṛṣṭamityarthaḥ",
+    "usable": true
+   },
+   {
+    "verse": "3.15",
+    "token": 8,
+    "pada": "yajñe",
+    "work": "abhinava.gas",
+    "pratika": "yajñaḥ",
+    "gloss": "ṣaḍaraṃ cakraṃ vāhayan tatra arātrayasaṃdhānādapavargam arātrayatantraṇāt vyavahāramāsūtrayati iti vidyāvidyollāsataraṃgasubhagaṃ",
+    "usable": false
+   },
+   {
+    "verse": "15.1",
+    "token": 0,
+    "pada": "ūrdhvamūlam",
+    "work": "madhusudana.gud",
+    "pratika": "atahvordhvaṃ",
+    "gloss": "sarvasaṃsārabādhe 'py abādhitaṃ sarvasaṃsārabhramādhiṣṭhānaṃ brahma tad eva māyayā mūlam asyety ūrdhvamūlam",
+    "usable": true
+   },
+   {
+    "verse": "11.8",
+    "token": 14,
+    "pada": "aiśvaram",
+    "work": "desika.tc",
+    "pratika": "aiśvarapadābhipretamāhamadasādhāraṇamiti",
+    "gloss": "prakaraṇādiphalitamaiśvarapadānugṛhītaṃ ca yogaśabdārthamāhaananteti",
+    "usable": false
+   },
+   {
+    "verse": "18.48",
+    "token": 1,
+    "pada": "karma",
+    "work": "dhanapati.bhd",
+    "pratika": "sarvakarmaṇāṃ",
+    "gloss": "doṣavattvāddoṣānnaivamucyate",
+    "usable": false
+   },
+   {
+    "verse": "11.23",
+    "token": 0,
+    "pada": "rūpaṃ",
+    "work": "madhusudana.gud",
+    "pratika": "rūpam",
+    "gloss": "iti | he",
+    "usable": false
+   },
+   {
+    "verse": "2.59",
+    "token": 9,
+    "pada": "dṛṣṭvā",
+    "work": "madhusudana.gud",
+    "pratika": "dṛṣṭvā",
+    "gloss": "tad evāham asmīti sākṣātkṛtya sthitasya",
+    "usable": true
+   },
+   {
+    "verse": "10.15",
+    "token": 7,
+    "pada": "devadeva",
+    "work": "purusottama",
+    "pratika": "devadeva",
+    "gloss": "pūjyānāmapi pūjya tatpūjādisantuṣṭastathā karotīti bhāvaḥ",
+    "usable": true
+   },
+   {
+    "verse": "3.29",
+    "token": 7,
+    "pada": "kṛtsnavin",
+    "work": "baladeva.gbh",
+    "pratika": "kṛtsnavit",
+    "gloss": "pūrṇātmajñāno na",
+    "usable": true
+   },
+   {
+    "verse": "10.28",
+    "token": 9,
+    "pada": "sarpāṇām",
+    "work": "anandagiri.tika",
+    "pratika": "sarpā",
+    "gloss": "nāgāśca jātibhedādbhidyante",
+    "usable": true
+   },
+   {
+    "verse": "7.8",
+    "token": 7,
+    "pada": "sarvavedeṣu",
+    "work": "vallabha",
+    "pratika": "sarvakāraṇatvaṃ",
+    "gloss": "sarvarūpatvātsarvaśaktitvātsahakārinirapekṣatvācca kāmadhenvādivat",
+    "usable": false
+   },
+   {
+    "verse": "18.19",
+    "token": 0,
+    "pada": "jñānaṃ",
+    "work": "desika.tc",
+    "pratika": "jñānāderanupraveśābhāvātguṇakāryagaṇana",
+    "gloss": "ityuktam",
+    "usable": false
+   },
+   {
+    "verse": "2.19",
+    "token": 2,
+    "pada": "vetti",
+    "work": "visvanatha.ssv",
+    "pratika": "vetti",
+    "gloss": "bhīṣmādīn arjuno",
+    "usable": false
+   },
+   {
+    "verse": "8.20",
+    "token": 7,
+    "pada": "sanātanaḥ",
+    "work": "sankara.gbh",
+    "pratika": "sanātanaś",
+    "gloss": "cirantano",
+    "usable": true
+   },
+   {
+    "verse": "5.28",
+    "token": 2,
+    "pada": "mokṣaparāyaṇaḥ",
+    "work": "dhanapati.bhd",
+    "pratika": "mokṣaparāyaṇasya",
+    "gloss": "yoginaḥ svarupanirupaṇamiti vivekaḥ",
+    "usable": false
+   },
+   {
+    "verse": "17.14",
+    "token": 0,
+    "pada": "devadvijaguruprājñapūjanaṃ",
+    "work": "purusottama",
+    "pratika": "devadvijeti",
+    "gloss": "trayeṇa",
+    "usable": false
+   },
+   {
+    "verse": "8.26",
+    "token": 0,
+    "pada": "śuklakṛṣṇe",
+    "work": "desika.tc",
+    "pratika": "śuklakṛṣṇaśabdopacāraḥ",
+    "gloss": "śuklakṛṣṇaśabdopacāraḥ",
+    "usable": false
+   },
+   {
+    "verse": "18.16",
+    "token": 0,
+    "pada": "tatraivaṃ",
+    "work": "madhusudana.gud",
+    "pratika": "evaṃ",
+    "gloss": "paśyannapi na",
+    "usable": false
+   },
+   {
+    "verse": "7.25",
+    "token": 2,
+    "pada": "sarvasya",
+    "work": "ramanuja.gbh",
+    "pratika": "sarveśvaraṃ",
+    "gloss": "māṃ sarvasamāśrayaṇīyatvāya manuṣyatvasaṃsthānam āsthitaṃ",
+    "usable": false
+   },
+   {
+    "verse": "1.8",
+    "token": 8,
+    "pada": "aśvatthāmā",
+    "work": "purusottama",
+    "pratika": "aśvatthāmā",
+    "gloss": "tvatputraḥ",
+    "usable": true
+   },
+   {
+    "verse": "2.5",
+    "token": 14,
+    "pada": "bhogān",
+    "work": "anandagiri.tika",
+    "pratika": "bhogāstānrudhirapradigdhāṃllohitaliptānivātyantagarhitān",
+    "gloss": "atobhogānguruvadhādisādhyānparityajya bhikṣāśanameva yuktamityarthaḥ",
+    "usable": false
+   },
+   {
+    "verse": "1.14",
+    "token": 0,
+    "pada": "tataḥ",
+    "work": "desika.tc",
+    "pratika": "tata",
+    "gloss": "iti vyākhyeyapadam",
+    "usable": false
+   },
+   {
+    "verse": "2.63",
+    "token": 2,
+    "pada": "saṃmohaḥ",
+    "work": "sridhara.sub",
+    "pratika": "saṃmohaḥ",
+    "gloss": "kāryākāryavivekābhāvaḥ",
+    "usable": true
+   },
+   {
+    "verse": "3.37",
+    "token": 0,
+    "pada": "kāma",
+    "work": "visvanatha.ssv",
+    "pratika": "kāma",
+    "gloss": "eva viṣayābhilāṣātmakaḥ puruṣaṃ pāpe pravartayati tenaiva prayuktaḥ puruṣaḥ pāpaṃ caratīty arthaḥ",
+    "usable": true
+   },
+   {
+    "verse": "6.34",
+    "token": 5,
+    "pada": "balavad",
+    "work": "madhusudana.gud",
+    "pratika": "balavat",
+    "gloss": "abhipretād viṣayāt kenāpy upāyena nivārayitum aśakyam",
+    "usable": true
+   },
+   {
+    "verse": "17.9",
+    "token": 3,
+    "pada": "duḥkhaśokāmayapradāḥ",
+    "work": "desika.tc",
+    "pratika": "duḥkhādihetutvaṃ",
+    "gloss": "ca prāyaśo'nvayavyatirekayogyamāyurvedaviśodhitaṃ ca",
+    "usable": false
+   },
+   {
+    "verse": "4.27",
+    "token": 0,
+    "pada": "sarvāṇīndriyakarmāṇi",
+    "work": "sridhara.sub",
+    "pratika": "karmāṇi",
+    "gloss": "śravaṇadarśanādīni",
+    "usable": true
+   },
+   {
+    "verse": "11.37",
+    "token": 17,
+    "pada": "tatparaṃ",
+    "work": "madhusudana.gud",
+    "pratika": "tatparaṃ",
+    "gloss": "tābhyāṃ",
+    "usable": false
+   },
+   {
+    "verse": "11.10",
+    "token": 0,
+    "pada": "anekavaktranayanam",
+    "work": "baladeva.gbh",
+    "pratika": "anekānām",
+    "gloss": "adbhutānāṃ darśanam yatra tat divyo gandho yatra tādṛg anulepanaṃ yasya tat",
+    "usable": false
+   },
+   {
+    "verse": "1.32",
+    "token": 1,
+    "pada": "kāṅkṣe",
+    "work": "dhanapati.bhd",
+    "pratika": "kāṅkṣa",
+    "gloss": "iti dhvanayati",
+    "usable": false
+   },
+   {
+    "verse": "8.21",
+    "token": 13,
+    "pada": "dhāma",
+    "work": "desika.tc",
+    "pratika": "dhāma",
+    "gloss": "mama – maccheṣabhūtam – iti vākyārthaḥ",
+    "usable": false
+   },
+   {
+    "verse": "11.34",
+    "token": 6,
+    "pada": "karṇaṃ",
+    "work": "purusottama",
+    "pratika": "karṇaṃ",
+    "gloss": "ca kuntīputramapi tathābhūtānanyānapi",
+    "usable": true
+   },
+   {
+    "verse": "15.13",
+    "token": 3,
+    "pada": "bhūtāni",
+    "work": "desika.tc",
+    "pratika": "bhūtadhāriṇyā",
+    "gloss": "dhārakatvaśaktirmadīyeti",
+    "usable": false
+   },
+   {
+    "verse": "12.8",
+    "token": 7,
+    "pada": "nivasiṣyasi",
+    "work": "ramanuja.gbh",
+    "pratika": "nivasiṣyasītyarthaḥ",
+    "gloss": "nivasiṣyasītyarthaḥ",
+    "usable": false
+   },
+   {
+    "verse": "6.35",
+    "token": 5,
+    "pada": "abhyāsena",
+    "work": "sridhara.sub",
+    "pratika": "abhyāsena",
+    "gloss": "layapratibandhād",
+    "usable": true
+   },
+   {
+    "verse": "11.44",
+    "token": 4,
+    "pada": "prasādaye",
+    "work": "sridhara.sub",
+    "pratika": "prasādaye",
+    "gloss": "prasādayāmi",
+    "usable": true
+   },
+   {
+    "verse": "10.13",
+    "token": 2,
+    "pada": "ṛṣayaḥ",
+    "work": "vallabha",
+    "pratika": "ṛṣayaḥ",
+    "gloss": "tathā mahābhagavadīyo maryādāpuṣṭibhaktaḥ",
+    "usable": false
+   },
+   {
+    "verse": "18.73",
+    "token": 2,
+    "pada": "smṛtir",
+    "work": "purusottama",
+    "pratika": "smṛtiḥ",
+    "gloss": "tatsvarūpātmikā",
+    "usable": true
+   },
+   {
+    "verse": "16.13",
+    "token": 8,
+    "pada": "astīdam",
+    "work": "sankara.gbh",
+    "pratika": "idaṃ",
+    "gloss": "cānyat",
+    "usable": false
+   },
+   {
+    "verse": "6.28",
+    "token": 0,
+    "pada": "yuñjann",
+    "work": "nilakantha",
+    "pratika": "yuñjanniti",
+    "gloss": "asya phalamāha",
+    "usable": false
+   },
+   {
+    "verse": "10.39",
+    "token": 0,
+    "pada": "yac",
+    "work": "sankara.gbh",
+    "pratika": "yac",
+    "gloss": "cāpi",
+    "usable": false
+   },
+   {
+    "verse": "8.4",
+    "token": 3,
+    "pada": "puruṣaś",
+    "work": "madhusudana.gud",
+    "pratika": "puruṣo",
+    "gloss": "hiraṇyagarbhaḥ samaṣṭiliṅgātmā vyaṣṭisarvakaraṇānugrāhakaḥ ātmaivedam agra āsīt puruṣavidhaḥ ity upakramya sa yat pūrvo 'smāt sarvasvmāt sarvān pāpmana auṣattasmāt puruṣaḥ ity ādiśrutyā pratipāditaḥ",
+    "usable": true
+   },
+   {
+    "verse": "18.69",
+    "token": 3,
+    "pada": "manuṣyeṣu",
+    "work": "baladeva.gbh",
+    "pratika": "manuṣyeṣu",
+    "gloss": "madhye mama",
+    "usable": false
+   },
+   {
+    "verse": "17.3",
+    "token": 0,
+    "pada": "sattvānurūpā",
+    "work": "abhinava.gas",
+    "pratika": "sattvānurūpā",
+    "gloss": "ityatra sattvaśabdaḥ svabhāvaparyāyaḥ",
+    "usable": true
+   },
+   {
+    "verse": "18.63",
+    "token": 2,
+    "pada": "jñānam",
+    "work": "anandagiri.tika",
+    "pratika": "jñānaṃ",
+    "gloss": "karma vā yadiṣṭaṃ tadanutiṣṭhetyarthaḥ",
+    "usable": false
+   },
+   {
+    "verse": "3.6",
+    "token": 3,
+    "pada": "āste",
+    "work": "ramanuja.gbh",
+    "pratika": "āste",
+    "gloss": "anyathā saṃkalpya anyathā caratīti sa",
+    "usable": false
+   },
+   {
+    "verse": "6.21",
+    "token": 4,
+    "pada": "buddhigrāhyam",
+    "work": "purusottama",
+    "pratika": "buddhigrāhyaṃ",
+    "gloss": "bhāvātmakasvarūpātmabuddhigrāhyamatīndriyaṃ laukikendriyasambandhāviṣayaṃ",
+    "usable": true
+   },
+   {
+    "verse": "11.9",
+    "token": 1,
+    "pada": "uktvā",
+    "work": "madhusudana.gud",
+    "pratika": "uktvety",
+    "gloss": "ādibhiḥ ṣaḍbhiḥ ślokair dhṛtarāṣṭraṃ prati saṃjaya uvāceti",
+    "usable": false
+   },
+   {
+    "verse": "7.4",
+    "token": 9,
+    "pada": "ahaṃkāra",
+    "work": "anandagiri.tika",
+    "pratika": "khalvahaṃkārābhāve",
+    "gloss": "saṃkalpavikalpayorasaṃbhavāttadātmakaṃ",
+    "usable": false
+   },
+   {
+    "verse": "12.2",
+    "token": 7,
+    "pada": "śraddhayā",
+    "work": "dhanapati.bhd",
+    "pratika": "śraddhayā",
+    "gloss": "parayā prakṛṣṭayā īśvarabhajanādevoddhāra iti niścayāpannā",
+    "usable": true
+   },
+   {
+    "verse": "10.36",
+    "token": 10,
+    "pada": "sattvaṃ",
+    "work": "madhusudana.gud",
+    "pratika": "sattvakāryam",
+    "gloss": "evātra sattvam",
+    "usable": true
+   },
+   {
+    "verse": "13.20",
+    "token": 2,
+    "pada": "prakṛtir",
+    "work": "nilakantha",
+    "pratika": "prakṛtiḥ",
+    "gloss": "kutropayujyeta",
+    "usable": false
+   },
+   {
+    "verse": "6.21",
+    "token": 7,
+    "pada": "yatra",
+    "work": "desika.tc",
+    "pratika": "yatra",
+    "gloss": "iti paṭhantivetti yatra iti yatraśabdaḥ pūrvottaravākyasādhāraṇatayā madhye prayuktaḥ",
+    "usable": true
+   },
+   {
+    "verse": "18.55",
+    "token": 5,
+    "pada": "cāsmi",
+    "work": "sridhara.sub",
+    "pratika": "yaś",
+    "gloss": "saccidānandaghanas tathābhutaṃ",
+    "usable": true
+   },
+   {
+    "verse": "2.13",
+    "token": 0,
+    "pada": "dehino",
+    "work": "jayatirtha.prd",
+    "pratika": "dehina",
+    "gloss": "dvitīye doṣamāha … iti| dehino dehavato dehātiriktasyātmano bhāve sadbhāve etannityatvānumānaṃ sambhavati dehapakṣoktadoṣābhāvāt kintu dehātiriktātmasattvamevāsiddham pramāṇābhāvāt",
+    "usable": true
+   },
+   {
+    "verse": "3.37",
+    "token": 0,
+    "pada": "kāma",
+    "work": "sridhara.sub",
+    "pratika": "kāma",
+    "gloss": "iti | yas tvayā pṛṣṭo hetur eva",
+    "usable": true
+   },
+   {
+    "verse": "13.20",
+    "token": 4,
+    "pada": "puruṣaḥ",
+    "work": "sankara.gbh",
+    "pratika": "puruṣasya",
+    "gloss": "tadviparītasya",
+    "usable": true
+   },
+   {
+    "verse": "12.16",
+    "token": 4,
+    "pada": "gatavyathaḥ",
+    "work": "sridhara.sub",
+    "pratika": "gatavyatha",
+    "gloss": "ādhiśūnyaḥ",
+    "usable": true
+   },
+   {
+    "verse": "5.21",
+    "token": 0,
+    "pada": "bāhyasparśeṣv",
+    "work": "jayatirtha.prd",
+    "pratika": "bāhyasparśeṣvasaktātmā",
+    "gloss": "ityasyārthaḥ kāmarahita iti",
+    "usable": true
+   },
+   {
+    "verse": "18.14",
+    "token": 10,
+    "pada": "caivātra",
+    "work": "madhusudana.gud",
+    "pratika": "atra",
+    "gloss": "ca",
+    "usable": false
+   },
+   {
+    "verse": "6.6",
+    "token": 2,
+    "pada": "tasya",
+    "work": "dhanapati.bhd",
+    "pratika": "tasyātmanaḥ",
+    "gloss": "ātmā deho",
+    "usable": false
+   },
+   {
+    "verse": "14.12",
+    "token": 5,
+    "pada": "spṛhā",
+    "work": "ramanuja.gbh",
+    "pratika": "spṛhā",
+    "gloss": "viṣayecchā",
+    "usable": true
+   },
+   {
+    "verse": "18.45",
+    "token": 6,
+    "pada": "naraḥ",
+    "work": "purusottama",
+    "pratika": "naro",
+    "gloss": "manuṣyaḥ",
+    "usable": true
+   },
+   {
+    "verse": "18.10",
+    "token": 7,
+    "pada": "sattvasamāviṣṭo",
+    "work": "dhanapati.bhd",
+    "pratika": "sattvasamāviṣṭaḥ",
+    "gloss": "sāttvikatyāgī",
+    "usable": true
+   },
+   {
+    "verse": "12.1",
+    "token": 8,
+    "pada": "akṣaram",
+    "work": "visvanatha.ssv",
+    "pratika": "akṣaraṃ",
+    "gloss": "gārgi brāhmaṇā abhivadanty asthūlam anaṇv ahrasvam [cite bau 3.8.9] ity ādiśrutyuktaṃ brahma upāsate",
+    "usable": true
+   },
+   {
+    "verse": "9.8",
+    "token": 10,
+    "pada": "prakṛter",
+    "work": "purusottama",
+    "pratika": "prakṛtervaśāt",
+    "gloss": "krīḍātmakasvarūpavaśāt sṛjāmi",
+    "usable": true
+   },
+   {
+    "verse": "18.67",
+    "token": 8,
+    "pada": "vācyaṃ",
+    "work": "desika.tc",
+    "pratika": "vācyamityuktaṃ",
+    "gloss": "bhavati",
+    "usable": false
+   },
+   {
+    "verse": "17.8",
+    "token": 0,
+    "pada": "āyuḥsattvabalārogyasukhaprītivivardhanāḥ",
+    "work": "ramanuja.gbh",
+    "pratika": "sukhaprītyor",
+    "gloss": "api vivardhanāḥ – pariṇāmakāle svayam eva sukhasya vivardhanāḥ ;tathā prītihetubhūtakarmārambhadvāreṇa prītivardhanāḥ",
+    "usable": true
+   },
+   {
+    "verse": "7.16",
+    "token": 3,
+    "pada": "janāḥ",
+    "work": "madhusudana.gud",
+    "pratika": "janāḥ",
+    "gloss": "saphalajanmānas ta eva nānye te māṃ",
+    "usable": true
+   },
+   {
+    "verse": "11.38",
+    "token": 16,
+    "pada": "tataṃ",
+    "work": "purusottama",
+    "pratika": "tataṃ",
+    "gloss": "vyāptaṃ tvadrūpamevetyarthaḥ",
+    "usable": true
+   },
+   {
+    "verse": "18.10",
+    "token": 6,
+    "pada": "tyāgī",
+    "work": "dhanapati.bhd",
+    "pratika": "tyāgītyanena",
+    "gloss": "yajño dānamityuktātyāgātpūrvārdhena kāyetyuktādrājasāttayāgādyvavṛttirityanye",
+    "usable": false
+   },
+   {
+    "verse": "5.20",
+    "token": 11,
+    "pada": "sthitaḥ",
+    "work": "baladeva.gbh",
+    "pratika": "sthitaḥ",
+    "gloss": "prārabdhākṛṣṭaṃ",
+    "usable": false
+   },
+   {
+    "verse": "9.9",
+    "token": 7,
+    "pada": "udāsīnavad",
+    "work": "dhanapati.bhd",
+    "pratika": "udāsīnavadāsīnamityādinā",
+    "gloss": "māmīśvaraṃ tāni bhūtasamudāyasya viṣṭambhavisarganimittāni karmāṇi na nibandhanti yathā yudhiṣṭhirarājasūryārthaṃ dhanaṃ jetuṃ pravṛttaṃ tvāṃ tatra tatra kṛtāni nigrahānugrahādīni karmāṇi na nibandhanti tattadrājñaḥ karmānusāreṇa niragrahānugrahādīnāṃ tvayā saṃpāditatvāditi dhanaṃjayeti saṃbodhanābhisaṃdhiḥ … tathāca",
+    "usable": false
+   },
+   {
+    "verse": "10.16",
+    "token": 7,
+    "pada": "vibhūtibhir",
+    "work": "purusottama",
+    "pratika": "vibhūtijñānamapi",
+    "gloss": "nānyasya? yatra tatra sākṣāt tvadajñāne kiṃ vācyamiti vyañjitam",
+    "usable": false
+   },
+   {
+    "verse": "18.7",
+    "token": 3,
+    "pada": "karmaṇo",
+    "work": "baladeva.gbh",
+    "pratika": "karmaṇaḥ",
+    "gloss": "sannyāsas tyāgo",
+    "usable": false
+   },
+   {
+    "verse": "10.4",
+    "token": 7,
+    "pada": "sukhaṃ",
+    "work": "ramanuja.gbh",
+    "pratika": "sukham",
+    "gloss": "ātmānukūlānubhavaḥ",
+    "usable": true
+   },
+   {
+    "verse": "4.6",
+    "token": 7,
+    "pada": "san",
+    "work": "baladeva.gbh",
+    "pratika": "san",
+    "gloss": "svetareṣāṃ jīvānāṃ niyantaiva san ity arthaḥ",
+    "usable": true
+   },
+   {
+    "verse": "12.12",
+    "token": 5,
+    "pada": "dhyānaṃ",
+    "work": "desika.tc",
+    "pratika": "dhyānasādhyatvena",
+    "gloss": "vivakṣitatvādaparokṣākāramityabhiprāyeṇaakṣarayāthātmyānusandhānapūrvakaṃ tadāparokṣyajñānamityuktam",
+    "usable": false
+   },
+   {
+    "verse": "4.30",
+    "token": 1,
+    "pada": "niyatāhārāḥ",
+    "work": "jayatirtha.prd",
+    "pratika": "niyatāhāratveneti",
+    "gloss": "niyatāhāratveneti",
+    "usable": false
+   },
+   {
+    "verse": "3.30",
+    "token": 0,
+    "pada": "mayi",
+    "work": "madhusudana.gud",
+    "pratika": "mayīti",
+    "gloss": "mayi bhagavati vāsudeve parameśvare",
+    "usable": true
+   },
+   {
+    "verse": "9.20",
+    "token": 9,
+    "pada": "puṇyam",
+    "work": "sridhara.sub",
+    "pratika": "puṇyaphalarūpaṃ",
+    "gloss": "surendralokaṃ svargam",
+    "usable": false
+   },
+   {
+    "verse": "6.6",
+    "token": 5,
+    "pada": "anātmanas",
+    "work": "jayatirtha.prd",
+    "pratika": "anātmana",
+    "gloss": "iti nañsamāso bahuvrīhirvā syāt",
+    "usable": true
+   },
+   {
+    "verse": "6.46",
+    "token": 5,
+    "pada": "mato",
+    "work": "madhusudana.gud",
+    "pratika": "mato",
+    "gloss": "mama saṃyataḥ",
+    "usable": false
+   },
+   {
+    "verse": "14.4",
+    "token": 9,
+    "pada": "ahaṃ",
+    "work": "madhusudana.gud",
+    "pratika": "ahaṃ",
+    "gloss": "parameśvaro",
+    "usable": true
+   },
+   {
+    "verse": "2.21",
+    "token": 10,
+    "pada": "kaṃ",
+    "work": "desika.tc",
+    "pratika": "kamiti",
+    "gloss": "nirdhāraṇasyānirdhāritānekavyaktisāpekṣatvādāhadevamanuṣyetyādi",
+    "usable": false
+   },
+   {
+    "verse": "13.16",
+    "token": 0,
+    "pada": "avibhaktaṃ",
+    "work": "sridhara.sub",
+    "pratika": "avibhaktaṃ",
+    "gloss": "kāraṇātmanābhinnaṃ kāryātmanā",
+    "usable": true
+   },
+   {
+    "verse": "18.68",
+    "token": 12,
+    "pada": "asaṃśayaḥ",
+    "work": "desika.tc",
+    "pratika": "saṃśaya",
+    "gloss": "iti|asaṃśayaḥ iti saṃśaya eva vā niṣidhyate",
+    "usable": true
+   },
+   {
+    "verse": "8.7",
+    "token": 11,
+    "pada": "asaṃśayaḥ",
+    "work": "abhinava.gas",
+    "pratika": "asaṃśayamiti",
+    "gloss": "nātra saṃdegdhavyamiti [tātparyam]",
+    "usable": true
+   },
+   {
+    "verse": "18.55",
+    "token": 6,
+    "pada": "tattvataḥ",
+    "work": "ramanuja.gbh",
+    "pratika": "tattvataḥ",
+    "gloss": "praveśahetutvābhidhānāt",
+    "usable": false
+   },
+   {
+    "verse": "2.20",
+    "token": 6,
+    "pada": "nāyaṃ",
+    "work": "baladeva.gbh",
+    "pratika": "ayam",
+    "gloss": "ātmā jīvaḥ",
+    "usable": true
+   },
+   {
+    "verse": "10.34",
+    "token": 12,
+    "pada": "medhā",
+    "work": "sankara.gbh",
+    "pratika": "medhā",
+    "gloss": "ity etā uttamāḥ strīṇām aham asmi, yāsām ābhāsamātrasaṃbandhenāpi lokaḥ kṛtārtham ātmānaṃ manyate",
+    "usable": false
+   },
+   {
+    "verse": "11.35",
+    "token": 11,
+    "pada": "sagadgadaṃ",
+    "work": "sridhara.sub",
+    "pratika": "gadgadena",
+    "gloss": "kaṇṭhakampanena saha vartate iti sagadgadaṃ yathā syāt tathā",
+    "usable": true
+   },
+   {
+    "verse": "3.27",
+    "token": 2,
+    "pada": "guṇaiḥ",
+    "work": "desika.tc",
+    "pratika": "guṇatvādevamuktam",
+    "gloss": "guṇatvādevamuktam",
+    "usable": false
+   },
+   {
+    "verse": "14.21",
+    "token": 3,
+    "pada": "guṇān",
+    "work": "purusottama",
+    "pratika": "guṇāniti",
+    "gloss": "bhagavatoktaṃ? tenānye'pi guṇāḥ santi? yairetadatikramo",
+    "usable": false
+   },
+   {
+    "verse": "2.58",
+    "token": 3,
+    "pada": "kūrmo",
+    "work": "sankara.gbh",
+    "pratika": "kūrmo",
+    "gloss": "'ṅgāni iva yathā kūrmo bhayāt svāny aṅgāni",
+    "usable": false
+   },
+   {
+    "verse": "4.21",
+    "token": 3,
+    "pada": "śārīraṃ",
+    "work": "desika.tc",
+    "pratika": "śārīraṃ",
+    "gloss": "śarīrasambandhi śarīriṇo dustyajamiti bhāvaḥ",
+    "usable": true
+   },
+   {
+    "verse": "3.23",
+    "token": 7,
+    "pada": "atandritaḥ",
+    "work": "sridhara.sub",
+    "pratika": "atandrito",
+    "gloss": "'nalasaḥ san",
+    "usable": true
+   },
+   {
+    "verse": "18.9",
+    "token": 4,
+    "pada": "karma",
+    "work": "nilakantha",
+    "pratika": "karmāṇyapi",
+    "gloss": "yajñādīni kartṛtvābhimānaṃ",
+    "usable": true
+   },
+   {
+    "verse": "12.16",
+    "token": 3,
+    "pada": "udāsīno",
+    "work": "madhusudana.gud",
+    "pratika": "udāsīno",
+    "gloss": "na kasyacin mitrādeḥ pakṣaṃ bhajate yaḥ",
+    "usable": true
+   },
+   {
+    "verse": "5.3",
+    "token": 11,
+    "pada": "sukhaṃ",
+    "work": "nilakantha",
+    "pratika": "sukhaṃ",
+    "gloss": "karmakaraṇāyāsaṃvināpi",
+    "usable": true
+   },
+   {
+    "verse": "8.16",
+    "token": 1,
+    "pada": "brahmabhuvanāl",
+    "work": "madhusudana.gud",
+    "pratika": "brahmalokena",
+    "gloss": "saha sarve 'pi",
+    "usable": false
+   },
+   {
+    "verse": "9.2",
+    "token": 9,
+    "pada": "avyayam",
+    "work": "madhusudana.gud",
+    "pratika": "avyayam",
+    "gloss": "akṣayaphalam ity arthaḥ",
+    "usable": true
+   },
+   {
+    "verse": "13.3",
+    "token": 2,
+    "pada": "yac",
+    "work": "desika.tc",
+    "pratika": "tadyadvikāri",
+    "gloss": "tātparyamiti prakāśanāyaye cāsya vikārā ityuktam",
+    "usable": false
+   },
+   {
+    "verse": "6.10",
+    "token": 5,
+    "pada": "sthitaḥ",
+    "work": "desika.tc",
+    "pratika": "sthitaḥ",
+    "gloss": "ca iti viśeṣaṇāt sannyāsaṃ kṛtvetyarthaḥ itiśaṅkaroktaṃ pratyuktam",
+    "usable": false
+   },
+   {
+    "verse": "3.27",
+    "token": 3,
+    "pada": "karmāṇi",
+    "work": "baladeva.gbh",
+    "pratika": "karmāṇi",
+    "gloss": "laukikāni vaidikāni ca",
+    "usable": true
+   },
+   {
+    "verse": "8.17",
+    "token": 0,
+    "pada": "sahasrayugaparyantam",
+    "work": "desika.tc",
+    "pratika": "sahasrayugāni",
+    "gloss": "paryantaṃ yasya tatsahasrayugaparyantam",
+    "usable": true
+   },
+   {
+    "verse": "11.8",
+    "token": 7,
+    "pada": "divyaṃ",
+    "work": "sankara.gbh",
+    "pratika": "divyena",
+    "gloss": "tad divyaṃ",
+    "usable": false
+   },
+   {
+    "verse": "10.2",
+    "token": 7,
+    "pada": "aham",
+    "work": "baladeva.gbh",
+    "pratika": "ahaṃ",
+    "gloss": "teṣām",
+    "usable": false
+   },
+   {
+    "verse": "1.1",
+    "token": 9,
+    "pada": "saṃjaya",
+    "work": "madhusudana.gud",
+    "pratika": "saṃjayaṃ",
+    "gloss": "prati",
+    "usable": false
+   },
+   {
+    "verse": "9.28",
+    "token": 1,
+    "pada": "evaṃ",
+    "work": "dhanapati.bhd",
+    "pratika": "evaṃ",
+    "gloss": "maduktaṃ kurvan",
+    "usable": true
+   },
+   {
+    "verse": "5.4",
+    "token": 1,
+    "pada": "pṛthag",
+    "work": "anandagiri.tika",
+    "pratika": "pṛthagityasyārthamāha",
+    "gloss": "viruddheti",
+    "usable": true
+   },
+   {
+    "verse": "2.18",
+    "token": 2,
+    "pada": "dehā",
+    "work": "ramanuja.gbh",
+    "pratika": "dehe",
+    "gloss": "aham idaṃ jānāmi\" iti dehasya cānyasya ca pramātṛtayaikarūpeṇopalabdheḥ",
+    "usable": false
+   },
+   {
+    "verse": "5.10",
+    "token": 5,
+    "pada": "karoti",
+    "work": "baladeva.gbh",
+    "pratika": "karoti",
+    "gloss": "sa tādṛg dehādimattayā sann api dehādyātmābhimānena",
+    "usable": false
+   },
+   {
+    "verse": "11.37",
+    "token": 7,
+    "pada": "brahmaṇo",
+    "work": "sankara.gbh",
+    "pratika": "brahmaṇo",
+    "gloss": "hiraṇyagarbhasyāpi ādikartā kāraṇam atas tasmād",
+    "usable": true
+   },
+   {
+    "verse": "6.37",
+    "token": 0,
+    "pada": "ayatiḥ",
+    "work": "dhanapati.bhd",
+    "pratika": "ayatiḥ",
+    "gloss": "saṃnyāsamocakajñānapaṃpannaḥ he",
+    "usable": false
+   },
+   {
+    "verse": "6.15",
+    "token": 6,
+    "pada": "nirvāṇaparamāṃ",
+    "work": "jayatirtha.prd",
+    "pratika": "",
+    "gloss": "upaśānteryogakāraṇatvāt yogaphalatvamanupapannam",
+    "usable": false
+   },
+   {
+    "verse": "15.10",
+    "token": 0,
+    "pada": "utkrāmantaṃ",
+    "work": "baladeva.gbh",
+    "pratika": "utkrāmantaṃ",
+    "gloss": "tatraiva",
+    "usable": false
+   },
+   {
+    "verse": "10.1",
+    "token": 10,
+    "pada": "prīyamāṇāya",
+    "work": "nilakantha",
+    "pratika": "prīyamāṇāya",
+    "gloss": "amṛtapānādivanmadvacanātprītimanubhavate",
+    "usable": true
+   },
+   {
+    "verse": "7.22",
+    "token": 10,
+    "pada": "kāmān",
+    "work": "purusottama",
+    "pratika": "kāmān",
+    "gloss": "svamanoratharūpān",
+    "usable": true
+   },
+   {
+    "verse": "18.57",
+    "token": 9,
+    "pada": "bhava",
+    "work": "visvanatha.ssv",
+    "pratika": "bhavāmi",
+    "gloss": "kiṃ vānantaroktalakṣaṇaḥ sakāmabhakta eva",
+    "usable": false
+   },
+   {
+    "verse": "18.18",
+    "token": 6,
+    "pada": "karma",
+    "work": "madhva.gbh",
+    "pratika": "karmavidhiriti",
+    "gloss": "karmavidhiriti",
+    "usable": false
+   },
+   {
+    "verse": "18.18",
+    "token": 6,
+    "pada": "karma",
+    "work": "dhanapati.bhd",
+    "pratika": "karmaṇāstriṣu",
+    "gloss": "samavetatvāt ayaṃ",
+    "usable": false
+   },
+   {
+    "verse": "6.40",
+    "token": 12,
+    "pada": "tāta",
+    "work": "madhusudana.gud",
+    "pratika": "tāteti",
+    "gloss": "sambodhanaṃ kṛpātiśayasūcanārtham",
+    "usable": true
+   },
+   {
+    "verse": "16.23",
+    "token": 13,
+    "pada": "gatim",
+    "work": "sankara.gbh",
+    "pratika": "gatiṃ",
+    "gloss": "svargaṃ mokṣaṃ vā",
+    "usable": true
+   },
+   {
+    "verse": "13.3",
+    "token": 2,
+    "pada": "yac",
+    "work": "dhanapati.bhd",
+    "pratika": "yannirdiṣṭaṃ",
+    "gloss": "parāmṛśati",
+    "usable": false
+   },
+   {
+    "verse": "2.26",
+    "token": 2,
+    "pada": "nityajātaṃ",
+    "work": "visvanatha.ssv",
+    "pratika": "nityajātaṃ",
+    "gloss": "dehe jāte saty enaṃ",
+    "usable": true
+   },
+   {
+    "verse": "14.26",
+    "token": 9,
+    "pada": "brahmabhūyāya",
+    "work": "nilakantha",
+    "pratika": "brahmabhūyāya",
+    "gloss": "brahmabhāvāya",
+    "usable": true
+   },
+   {
+    "verse": "7.2",
+    "token": 0,
+    "pada": "jñānaṃ",
+    "work": "baladeva.gbh",
+    "pratika": "jñānaṃ",
+    "gloss": "tena sahitaṃ te tubhyaṃ",
+    "usable": false
+   },
+   {
+    "verse": "7.16",
+    "token": 7,
+    "pada": "jijñāsur",
+    "work": "baladeva.gbh",
+    "pratika": "jijñāsutāsampattaye",
+    "gloss": "tayor antarāle jijñāsor upanyāsaḥ",
+    "usable": false
+   },
+   {
+    "verse": "16.20",
+    "token": 7,
+    "pada": "aprāpyaiva",
+    "work": "ramanuja.gbh",
+    "pratika": "aprāpyaiva",
+    "gloss": "asti bhagavān sarveśvaro vāsudevaḥ\" iti jñānam aprāpya",
+    "usable": true
+   },
+   {
+    "verse": "14.18",
+    "token": 0,
+    "pada": "ūrdhvaṃ",
+    "work": "dhanapati.bhd",
+    "pratika": "ūrdhvamiti",
+    "gloss": "atra tamasi vṛttaśabdaprayogāt sattvarajasorapi vṛttameva vivakṣitaṃ",
+    "usable": false
+   },
+   {
+    "verse": "18.9",
+    "token": 9,
+    "pada": "tyaktvā",
+    "work": "sankara.gbh",
+    "pratika": "tyaktvā",
+    "gloss": "ityanena",
+    "usable": false
+   },
+   {
+    "verse": "18.17",
+    "token": 2,
+    "pada": "bhāvo",
+    "work": "sankara.gbh",
+    "pratika": "bhāvaḥ",
+    "gloss": "bhāvanā pratyayaḥ – ete eva pañca adhiṣṭhānādayaḥ avidyayā ātmani kalpitāḥ sarvakarmaṇāṃ kartāraḥ? na aham? ahaṃ tu tadvyāpārāṇāṃ sākṣibhūtaḥ aprāṇo hyamanāḥ śubhro hyakṣarātparataḥ paraḥ [cite mu. u. 2.1.2] kevalaḥ avikriyaḥ ityevaṃ paśyatīti etat",
+    "usable": true
+   },
+   {
+    "verse": "5.3",
+    "token": 11,
+    "pada": "sukhaṃ",
+    "work": "dhanapati.bhd",
+    "pratika": "sukhaṃ",
+    "gloss": "tatsādhanaṃ ca nākāṅkṣati rāgadveṣarāhityarupasaṃnyāsaguṇayogāt ayamapi",
+    "usable": false
+   },
+   {
+    "verse": "6.10",
+    "token": 0,
+    "pada": "yogī",
+    "work": "nilakantha",
+    "pratika": "yogīti",
+    "gloss": "yogī yogābhyāsaparaḥ",
+    "usable": true
+   },
+   {
+    "verse": "6.20",
+    "token": 8,
+    "pada": "tuṣyati",
+    "work": "madhusudana.gud",
+    "pratika": "tuṣyati",
+    "gloss": "na dehendriyasaṃghāte, na vā tadbhogye 'nyatra",
+    "usable": false
+   },
+   {
+    "verse": "2.52",
+    "token": 5,
+    "pada": "tadā",
+    "work": "sridhara.sub",
+    "pratika": "tad",
+    "gloss": "eva kalilaṃ gahanam",
+    "usable": false
+   },
+   {
+    "verse": "14.12",
+    "token": 0,
+    "pada": "lobhaḥ",
+    "work": "baladeva.gbh",
+    "pratika": "lobhaḥ",
+    "gloss": "svadravyātyāgaparatā",
+    "usable": true
+   },
+   {
+    "verse": "2.67",
+    "token": 4,
+    "pada": "mano",
+    "work": "sankara.gbh",
+    "pratika": "mano",
+    "gloss": "viṣayaviṣayāṃ karoti",
+    "usable": false
+   },
+   {
+    "verse": "13.6",
+    "token": 8,
+    "pada": "kṣetraṃ",
+    "work": "baladeva.gbh",
+    "pratika": "kṣetraṃ",
+    "gloss": "yac ca ity ādyārdhakena vaktuṃ pratijñātaṃ kṣetrasvarūpam āha – mahābhūtānīti dvābhyām",
+    "usable": false
+   },
+   {
+    "verse": "11.37",
+    "token": 16,
+    "pada": "asat",
+    "work": "sridhara.sub",
+    "pratika": "asadvyaktaṃ",
+    "gloss": "tābhyāṃ paraṃ mūlakāraṇaṃ",
+    "usable": false
+   },
+   {
+    "verse": "9.22",
+    "token": 0,
+    "pada": "ananyāś",
+    "work": "purusottama",
+    "pratika": "ananyā",
+    "gloss": "iti| ananyāḥ na vidyate anyo laukikālaukikādiṣu prārthyatvena yeṣāṃ? vā matsevanātiriktaṃ phalaṃ yeṣāṃ te tathābhūtāḥ santo",
+    "usable": true
+   },
+   {
+    "verse": "6.37",
+    "token": 6,
+    "pada": "kāṃ",
+    "work": "purusottama",
+    "pratika": "kāṃ",
+    "gloss": "pṛṣṭavān",
+    "usable": false
+   },
+   {
+    "verse": "2.54",
+    "token": 7,
+    "pada": "prabhāṣeta",
+    "work": "dhanapati.bhd",
+    "pratika": "prabhāṣeta",
+    "gloss": "kiṃ prabhāṣaṇamāsanaṃ brajanaṃ vā tasya kathamityarthaḥ",
+    "usable": true
+   },
+   {
+    "verse": "18.59",
+    "token": 6,
+    "pada": "manyase",
+    "work": "dhanapati.bhd",
+    "pratika": "manyase",
+    "gloss": "niścayaṃ karoṣi",
+    "usable": true
+   },
+   {
+    "verse": "1.40",
+    "token": 0,
+    "pada": "kulakṣaye",
+    "work": "sridhara.sub",
+    "pratika": "kulakṣaya",
+    "gloss": "tam eva doṣaṃ darśayati … ity ādi",
+    "usable": false
+   },
+   {
+    "verse": "18.2",
+    "token": 1,
+    "pada": "karmaṇāṃ",
+    "work": "baladeva.gbh",
+    "pratika": "kāmyakarmaṇāṃ",
+    "gloss": "svarūpatas",
+    "usable": false
+   },
+   {
+    "verse": "16.21",
+    "token": 5,
+    "pada": "kāmaḥ",
+    "work": "ramanuja.gbh",
+    "pratika": "kāmaḥ",
+    "gloss": "iti trayāṇāṃ svarūpaṃ pūrvam eva vyākhyātam",
+    "usable": false
+   },
+   {
+    "verse": "10.5",
+    "token": 2,
+    "pada": "tuṣṭis",
+    "work": "sankara.gbh",
+    "pratika": "tuṣṭiḥ",
+    "gloss": "saṃtoṣaḥ paryāptabuddhir lābheṣu",
+    "usable": true
+   },
+   {
+    "verse": "10.16",
+    "token": 2,
+    "pada": "aśeṣeṇa",
+    "work": "vallabha",
+    "pratika": "aśeṣeṇa",
+    "gloss": "vada",
+    "usable": false
+   },
+   {
+    "verse": "13.12",
+    "token": 7,
+    "pada": "anādimat",
+    "work": "nilakantha",
+    "pratika": "anādimaditi",
+    "gloss": "tasya svarūpaṃ tāvadāha … ādimat avyaktamtasmādavyaktamutpannam iti tadutpattismaraṇāt",
+    "usable": false
+   },
+   {
+    "verse": "4.4",
+    "token": 11,
+    "pada": "proktavān",
+    "work": "dhanapati.bhd",
+    "pratika": "proktavāniti",
+    "gloss": "vākyaśeṣavirodhādupekṣyam",
+    "usable": false
+   },
+   {
+    "verse": "18.63",
+    "token": 8,
+    "pada": "aśeṣeṇa",
+    "work": "abhinava.gas",
+    "pratika": "etaccāśeṣeṇa",
+    "gloss": "tātparyamatra vicāryetyarthaḥ",
+    "usable": false
+   },
+   {
+    "verse": "10.32",
+    "token": 7,
+    "pada": "adhyātmavidyā",
+    "work": "nilakantha",
+    "pratika": "adhyātmavidyā",
+    "gloss": "bandhacchedahetutvāt",
+    "usable": false
+   },
+   {
+    "verse": "7.1",
+    "token": 0,
+    "pada": "mayy",
+    "work": "sridhara.sub",
+    "pratika": "mayīti",
+    "gloss": "mayi parameśvara",
+    "usable": true
+   }
+  ],
+  "usable": 97
+ },
+ "after": {
+  "store_glosses_at_draw": 38947,
+  "seed": 20261111,
+  "rows": [
+   {
+    "verse": "5.28",
+    "token": 2,
+    "pada": "mokṣaparāyaṇaḥ",
+    "work": "nilakantha",
+    "pratika": "mokṣākhyaḥ",
+    "gloss": "paramayanaṃ prāpyaṃ sthānaṃ",
+    "usable": true
+   },
+   {
+    "verse": "18.63",
+    "token": 7,
+    "pada": "vimṛśyaitad",
+    "work": "madhusudana.gud",
+    "pratika": "vimṛśya",
+    "gloss": "paryālocya",
+    "usable": true
+   },
+   {
+    "verse": "2.8",
+    "token": 6,
+    "pada": "ucchoṣaṇam",
+    "work": "madhusudana.gud",
+    "pratika": "ucchoṣaṇam",
+    "gloss": "sarvadā santāpakaram",
+    "usable": true
+   },
+   {
+    "verse": "14.6",
+    "token": 3,
+    "pada": "prakāśakam",
+    "work": "sridhara.sub",
+    "pratika": "prakāśakatvāc",
+    "gloss": "ca svakāryeṇa jñānena yaḥ saṅgas tena",
+    "usable": false
+   },
+   {
+    "verse": "6.15",
+    "token": 3,
+    "pada": "yogī",
+    "work": "madhusudana.gud",
+    "pratika": "yoginā",
+    "gloss": "mahān prayatna āstheya",
+    "usable": false
+   },
+   {
+    "verse": "2.43",
+    "token": 1,
+    "pada": "svargaparā",
+    "work": "sankara.gbh",
+    "pratika": "svargaparāḥ",
+    "gloss": "svargapradhānāḥ",
+    "usable": true
+   },
+   {
+    "verse": "9.5",
+    "token": 4,
+    "pada": "paśya",
+    "work": "anandagiri.tika",
+    "pratika": "paśyeti",
+    "gloss": "nacetyatra cakāro'vadhāraṇārthaḥ",
+    "usable": false
+   },
+   {
+    "verse": "13.16",
+    "token": 0,
+    "pada": "avibhaktaṃ",
+    "work": "desika.tc",
+    "pratika": "avibhaktaṃ",
+    "gloss": "svarūpeṇa devatvādivibhāgarahitamityarthaḥ",
+    "usable": true
+   },
+   {
+    "verse": "16.12",
+    "token": 1,
+    "pada": "baddhāḥ",
+    "work": "madhusudana.gud",
+    "pratika": "baddhā",
+    "gloss": "iva śreyasaḥ pacyāvyetas",
+    "usable": false
+   },
+   {
+    "verse": "11.42",
+    "token": 14,
+    "pada": "aprameyam",
+    "work": "dhanapati.bhd",
+    "pratika": "aprameyamiti",
+    "gloss": "athavā samakṣaṃ pratyakṣamapi yat asatkṛtosi parokṣaṃ vā pratyakṣaṃ vā tadasatkaraṇaṃ yanmayā paribhūto'si tatsarvamaparādhajāte tvāmahaṃ kṣāmaye kṣamāṃ kāraye",
+    "usable": false
+   },
+   {
+    "verse": "10.42",
+    "token": 6,
+    "pada": "viṣṭabhyāham",
+    "work": "nilakantha",
+    "pratika": "viṣṭabhya",
+    "gloss": "vyāpya",
+    "usable": true
+   },
+   {
+    "verse": "6.32",
+    "token": 0,
+    "pada": "ātmaupamyena",
+    "work": "dhanapati.bhd",
+    "pratika": "ātmā",
+    "gloss": "svayameva upamāyā",
+    "usable": true
+   },
+   {
+    "verse": "6.35",
+    "token": 5,
+    "pada": "abhyāsena",
+    "work": "abhinava.gas",
+    "pratika": "abhyāsena",
+    "gloss": "mokṣapakṣaḥ",
+    "usable": false
+   },
+   {
+    "verse": "18.45",
+    "token": 8,
+    "pada": "siddhiṃ",
+    "work": "purusottama",
+    "pratika": "siddhiḥ",
+    "gloss": "ityata",
+    "usable": false
+   },
+   {
+    "verse": "14.13",
+    "token": 1,
+    "pada": "'pravṛttiś",
+    "work": "ramanuja.gbh",
+    "pratika": "akāryapravṛttiphalam",
+    "gloss": "anavadhānam",
+    "usable": false
+   },
+   {
+    "verse": "2.15",
+    "token": 7,
+    "pada": "samaduḥkhasukhaṃ",
+    "work": "nilakantha",
+    "pratika": "sukhāya",
+    "gloss": "duḥkhāya",
+    "usable": false
+   },
+   {
+    "verse": "3.26",
+    "token": 4,
+    "pada": "karmasaṅginām",
+    "work": "sridhara.sub",
+    "pratika": "karmasaṅgināṃ",
+    "gloss": "karmāsaktānām",
+    "usable": true
+   },
+   {
+    "verse": "13.2",
+    "token": 9,
+    "pada": "taj",
+    "work": "dhanapati.bhd",
+    "pratika": "tatsvarupāvasthāneneti",
+    "gloss": "gṛhāṇa",
+    "usable": false
+   },
+   {
+    "verse": "18.67",
+    "token": 1,
+    "pada": "te",
+    "work": "madhusudana.gud",
+    "pratika": "te",
+    "gloss": "tava saṃsāravicchittaye mayoktaṃ nātapaskāyāsaṃyetendriyāya na",
+    "usable": true
+   },
+   {
+    "verse": "9.10",
+    "token": 0,
+    "pada": "mayādhyakṣeṇa",
+    "work": "anandagiri.tika",
+    "pratika": "mayetyādinā",
+    "gloss": "tṛtīyādvayaṃ samānādhikaraṇamityabhyupetya vyācaṣṭe",
+    "usable": false
+   },
+   {
+    "verse": "16.8",
+    "token": 8,
+    "pada": "anyat",
+    "work": "purusottama",
+    "pratika": "anyat",
+    "gloss": "etadatiriktaṃ kiṃ kāraṇam na kimapītyarthaḥ",
+    "usable": true
+   },
+   {
+    "verse": "11.45",
+    "token": 11,
+    "pada": "me",
+    "work": "sankara.gbh",
+    "pratika": "me",
+    "gloss": "mama",
+    "usable": true
+   },
+   {
+    "verse": "17.11",
+    "token": 5,
+    "pada": "yaṣṭavyam",
+    "work": "sankara.gbh",
+    "pratika": "yaṣṭavyam",
+    "gloss": "eveti",
+    "usable": false
+   },
+   {
+    "verse": "11.53",
+    "token": 9,
+    "pada": "evaṃvidho",
+    "work": "purusottama",
+    "pratika": "evaṃvidhaḥ",
+    "gloss": "puruṣottamo'haṃ",
+    "usable": false
+   },
+   {
+    "verse": "11.12",
+    "token": 10,
+    "pada": "bhāsas",
+    "work": "sridhara.sub",
+    "pratika": "bhāsaḥ",
+    "gloss": "prabhāyā",
+    "usable": true
+   },
+   {
+    "verse": "6.29",
+    "token": 3,
+    "pada": "cātmani",
+    "work": "ramanuja.gbh",
+    "pratika": "ātmani",
+    "gloss": "dṛṣṭe",
+    "usable": false
+   },
+   {
+    "verse": "2.45",
+    "token": 0,
+    "pada": "traiguṇyaviṣayā",
+    "work": "nilakantha",
+    "pratika": "traiguṇyeti",
+    "gloss": "kasya tarhi samādhau buddhirbhavatītyata āha … traiguṇyaṃ guṇatrayakāryamūrdhvamadhyādhogatirūpaṃ saṃsaraṇaṃ tadeva",
+    "usable": true
+   },
+   {
+    "verse": "12.10",
+    "token": 0,
+    "pada": "abhyāse",
+    "work": "nilakantha",
+    "pratika": "abhyāse",
+    "gloss": "pūrvaślokokte",
+    "usable": true
+   },
+   {
+    "verse": "13.15",
+    "token": 6,
+    "pada": "eva",
+    "work": "purusottama",
+    "pratika": "evakāreṇa",
+    "gloss": "sthāvaratvasahitameva jaṅgamatvaṃ jaṅgamatvasahitameva sthāvaratvaṃ",
+    "usable": true
+   },
+   {
+    "verse": "3.26",
+    "token": 8,
+    "pada": "yuktaḥ",
+    "work": "purusottama",
+    "pratika": "yukto",
+    "gloss": "māṃ hṛdi sthāpya madyuktaḥ svayaṃ",
+    "usable": true
+   },
+   {
+    "verse": "4.8",
+    "token": 7,
+    "pada": "yuge",
+    "work": "sridhara.sub",
+    "pratika": "yuge",
+    "gloss": "yuge tattadavasare",
+    "usable": true
+   },
+   {
+    "verse": "18.28",
+    "token": 0,
+    "pada": "ayuktaḥ",
+    "work": "desika.tc",
+    "pratika": "siddherayuktaśabdena",
+    "gloss": "anarhatvaṃ vivakṣitamityāhaśāstrīyeti",
+    "usable": true
+   },
+   {
+    "verse": "18.45",
+    "token": 9,
+    "pada": "yathā",
+    "work": "purusottama",
+    "pratika": "yathā",
+    "gloss": "yena prakāreṇa",
+    "usable": true
+   },
+   {
+    "verse": "2.3",
+    "token": 11,
+    "pada": "paraṃtapa",
+    "work": "nilakantha",
+    "pratika": "paraṃtapa",
+    "gloss": "śatrutāpana",
+    "usable": true
+   },
+   {
+    "verse": "6.45",
+    "token": 1,
+    "pada": "yatamānas",
+    "work": "sridhara.sub",
+    "pratika": "yatamāno",
+    "gloss": "yatnaṃ kurvan",
+    "usable": true
+   },
+   {
+    "verse": "6.27",
+    "token": 0,
+    "pada": "praśāntamanasaṃ",
+    "work": "sridhara.sub",
+    "pratika": "praśāntaṃ",
+    "gloss": "mano yasya tam",
+    "usable": true
+   },
+   {
+    "verse": "6.23",
+    "token": 5,
+    "pada": "niścayena",
+    "work": "sankara.gbh",
+    "pratika": "niścayenādhyavasāyena",
+    "gloss": "niścayenādhyavasāyena",
+    "usable": true
+   },
+   {
+    "verse": "13.4",
+    "token": 6,
+    "pada": "brahmasūtrapadaiś",
+    "work": "vallabha",
+    "pratika": "brahmasūtrapadaiśca",
+    "gloss": "vyāsakṛtaiḥ",
+    "usable": true
+   },
+   {
+    "verse": "17.16",
+    "token": 8,
+    "pada": "mānasam",
+    "work": "baladeva.gbh",
+    "pratika": "mānasā",
+    "gloss": "nirvartyaṃ",
+    "usable": true
+   },
+   {
+    "verse": "15.16",
+    "token": 4,
+    "pada": "kṣaraś",
+    "work": "anandagiri.tika",
+    "pratika": "kṣarākhyasyeti",
+    "gloss": "kṣarākhyasyeti",
+    "usable": false
+   },
+   {
+    "verse": "15.16",
+    "token": 0,
+    "pada": "dvāv",
+    "work": "purusottama",
+    "pratika": "dvāvimāviti",
+    "gloss": "atha svajñāpitasvarūpajñānārthaṃ saparikaraṃ svasvarūpamāha",
+    "usable": false
+   },
+   {
+    "verse": "4.35",
+    "token": 12,
+    "pada": "ātmany",
+    "work": "desika.tc",
+    "pratika": "svātmani",
+    "gloss": "sarveśvare",
+    "usable": false
+   },
+   {
+    "verse": "3.17",
+    "token": 5,
+    "pada": "ātmatṛptaś",
+    "work": "sridhara.sub",
+    "pratika": "ātmatṛptaś",
+    "gloss": "ceti",
+    "usable": false
+   },
+   {
+    "verse": "16.2",
+    "token": 8,
+    "pada": "aloluptvaṃ",
+    "work": "purusottama",
+    "pratika": "aloluptvaṃ",
+    "gloss": "bhogecchayā manodhāvanatvābhāvaḥ",
+    "usable": true
+   },
+   {
+    "verse": "6.3",
+    "token": 7,
+    "pada": "tasyaiva",
+    "work": "madhusudana.gud",
+    "pratika": "tasyaiva",
+    "gloss": "pūrvaṃ karmiṇo 'pi sataḥ",
+    "usable": true
+   },
+   {
+    "verse": "6.8",
+    "token": 2,
+    "pada": "vijitendriyaḥ",
+    "work": "nilakantha",
+    "pratika": "vijitendriya",
+    "gloss": "asya lokaprasiddhaṃ lakṣaṇamāha",
+    "usable": false
+   },
+   {
+    "verse": "16.3",
+    "token": 8,
+    "pada": "daivīm",
+    "work": "ramanuja.gbh",
+    "pratika": "daivī",
+    "gloss": "devā bhagavadājñānuvṛttiśīlāḥ",
+    "usable": true
+   },
+   {
+    "verse": "4.32",
+    "token": 5,
+    "pada": "mukhe",
+    "work": "visvanatha.ssv",
+    "pratika": "mukhena",
+    "gloss": "vedena svamukhenaiva spaṣṭam uktā",
+    "usable": true
+   },
+   {
+    "verse": "2.14",
+    "token": 0,
+    "pada": "mātrāsparśās",
+    "work": "madhva.gbh",
+    "pratika": "sparśāḥ",
+    "gloss": "sambandhāḥ",
+    "usable": true
+   },
+   {
+    "verse": "10.33",
+    "token": 3,
+    "pada": "dvaṃdvaḥ",
+    "work": "nilakantha",
+    "pratika": "dvandvaṃ",
+    "gloss": "rahasya",
+    "usable": true
+   },
+   {
+    "verse": "14.1",
+    "token": 3,
+    "pada": "jñānānāṃ",
+    "work": "jayatirtha.prd",
+    "pratika": "jñānasādhanamuktam",
+    "gloss": "tatretikartavyatāṃśamuttarairadhyāyaiḥ prapañcayatītyarthaḥ",
+    "usable": false
+   },
+   {
+    "verse": "18.65",
+    "token": 1,
+    "pada": "bhava",
+    "work": "sankara.gbh",
+    "pratika": "bhava",
+    "gloss": "maccittaḥ bhava",
+    "usable": false
+   },
+   {
+    "verse": "5.6",
+    "token": 8,
+    "pada": "brahma",
+    "work": "anandagiri.tika",
+    "pratika": "brahmaśabdaḥ",
+    "gloss": "prayujyate dvayorapi paratvāviśeṣādityāha brahma hīti",
+    "usable": true
+   },
+   {
+    "verse": "4.24",
+    "token": 0,
+    "pada": "brahmārpaṇaṃ",
+    "work": "ramanuja.gbh",
+    "pratika": "brahmārpaṇaṃ",
+    "gloss": "haviḥ",
+    "usable": false
+   },
+   {
+    "verse": "14.17",
+    "token": 10,
+    "pada": "'jñānam",
+    "work": "purusottama",
+    "pratika": "cājñānameva",
+    "gloss": "bhavatītyarthaḥ",
+    "usable": false
+   },
+   {
+    "verse": "13.24",
+    "token": 8,
+    "pada": "yogena",
+    "work": "jayatirtha.prd",
+    "pratika": "yogena",
+    "gloss": "ityatra kāpilatantroktaprakṛtipuruṣavivekajñānaṃ",
+    "usable": false
+   },
+   {
+    "verse": "18.62",
+    "token": 11,
+    "pada": "śāśvatam",
+    "work": "madhusudana.gud",
+    "pratika": "śāśvataṃ",
+    "gloss": "nityaṃ",
+    "usable": true
+   },
+   {
+    "verse": "10.27",
+    "token": 5,
+    "pada": "airāvataṃ",
+    "work": "dhanapati.bhd",
+    "pratika": "airāvate'pi",
+    "gloss": "saṃbandhanīyam",
+    "usable": false
+   },
+   {
+    "verse": "4.18",
+    "token": 6,
+    "pada": "karma",
+    "work": "anandagiri.tika",
+    "pratika": "",
+    "gloss": "asataḥ sadrūpeṇa bhavanamabhavanaṃ ca niḥsvarūpatvādanupapannaṃ nirastasamastatattvasya kiṃcittattvābhyupagame sarvapramāṇānāmaprāmāṇyaprasaṅgādityāha tacceti",
+    "usable": false
+   },
+   {
+    "verse": "3.42",
+    "token": 8,
+    "pada": "parā",
+    "work": "visvanatha.ssv",
+    "pratika": "parā",
+    "gloss": "prabalā",
+    "usable": true
+   },
+   {
+    "verse": "11.34",
+    "token": 2,
+    "pada": "bhīṣmaṃ",
+    "work": "madhusudana.gud",
+    "pratika": "bhīṣmaḥ",
+    "gloss": "svacchandamṛtyur divyāstrasampannaś ca parāśurāmeṇa dvandvayuddham upagamyāpi na parājitas",
+    "usable": true
+   },
+   {
+    "verse": "2.60",
+    "token": 0,
+    "pada": "yatato",
+    "work": "sankara.gbh",
+    "pratika": "yatataḥ",
+    "gloss": "prayatnaṃ kurvataḥ hi yasmāt",
+    "usable": true
+   },
+   {
+    "verse": "8.27",
+    "token": 4,
+    "pada": "yogī",
+    "work": "vallabha",
+    "pratika": "yoge",
+    "gloss": "uktarūpe",
+    "usable": false
+   },
+   {
+    "verse": "17.3",
+    "token": 1,
+    "pada": "sarvasya",
+    "work": "baladeva.gbh",
+    "pratika": "sarvasya",
+    "gloss": "prāṇijātasya",
+    "usable": true
+   },
+   {
+    "verse": "7.1",
+    "token": 9,
+    "pada": "yathā",
+    "work": "anandagiri.tika",
+    "pratika": "yathoktadhyānaniṣṭhapuruṣavadeva",
+    "gloss": "mayyāsaktamanā yastvaṃ sa tvaṃ tathāvidhaḥ sannasaṃśayamavidyamānaḥ",
+    "usable": false
+   },
+   {
+    "verse": "16.8",
+    "token": 1,
+    "pada": "apratiṣṭhaṃ",
+    "work": "sankara.gbh",
+    "pratika": "apratiṣṭhaṃ",
+    "gloss": "ca nāsya dharmādharmau pratiṣṭhāto 'pratiṣṭhaṃ ceti",
+    "usable": true
+   },
+   {
+    "verse": "5.29",
+    "token": 2,
+    "pada": "sarvalokamaheśvaram",
+    "work": "desika.tc",
+    "pratika": "sarveśvareśvaraḥ",
+    "gloss": "kṛṣṇaḥ",
+    "usable": false
+   },
+   {
+    "verse": "2.72",
+    "token": 2,
+    "pada": "sthitiḥ",
+    "work": "madhusudana.gud",
+    "pratika": "sthitir",
+    "gloss": "niṣṭhā sarvakarmasaṃnyāsapūrvakaparamātmajñānalakṣaṇā",
+    "usable": true
+   },
+   {
+    "verse": "7.14",
+    "token": 11,
+    "pada": "māyām",
+    "work": "dhanapati.bhd",
+    "pratika": "māyāṃ",
+    "gloss": "jīvamohinīṃ kenopāyenātikrāmantītyapaikṣāyāmāha",
+    "usable": true
+   },
+   {
+    "verse": "4.34",
+    "token": 2,
+    "pada": "praṇipātena",
+    "work": "desika.tc",
+    "pratika": "praṇipātāderitaretarayogo",
+    "gloss": "praṇipātāderitaretarayogo",
+    "usable": false
+   },
+   {
+    "verse": "2.13",
+    "token": 8,
+    "pada": "dehāntaraprāptir",
+    "work": "sankara.gbh",
+    "pratika": "dehāntaram",
+    "gloss": "tasya prāptiḥ dehāntaraprāptiḥ avikriyasyaiva ātmana",
+    "usable": true
+   },
+   {
+    "verse": "18.11",
+    "token": 3,
+    "pada": "śakyaṃ",
+    "work": "vallabha",
+    "pratika": "śakyanta",
+    "gloss": "ityarthe śakyamavyayam",
+    "usable": true
+   },
+   {
+    "verse": "1.8",
+    "token": 3,
+    "pada": "karṇaś",
+    "work": "madhusudana.gud",
+    "pratika": "karṇādanantaraṃ",
+    "gloss": "gaṇyamānatvena tasya kopamāśaṅkya tannirāsārtham",
+    "usable": false
+   },
+   {
+    "verse": "18.42",
+    "token": 9,
+    "pada": "vijñānam",
+    "work": "dhanapati.bhd",
+    "pratika": "vijñānaṃ",
+    "gloss": "śāstrārthasyānubhavāruḍhatāpādanam",
+    "usable": true
+   },
+   {
+    "verse": "2.9",
+    "token": 11,
+    "pada": "babhūva",
+    "work": "madhusudana.gud",
+    "pratika": "babhūva",
+    "gloss": "bāhyendriyavyāpārasya yuddhārthaṃ pūrvaṃ kṛtasya nivṛttyā nirvyāpāro jāta",
+    "usable": true
+   },
+   {
+    "verse": "8.26",
+    "token": 4,
+    "pada": "jagataḥ",
+    "work": "madhusudana.gud",
+    "pratika": "jagataḥ",
+    "gloss": "sarvasyāpi śāstrajñasya",
+    "usable": true
+   },
+   {
+    "verse": "6.36",
+    "token": 8,
+    "pada": "yatatā",
+    "work": "dhanapati.bhd",
+    "pratika": "yatatā",
+    "gloss": "prayatnaṃ kurvatā",
+    "usable": true
+   },
+   {
+    "verse": "18.64",
+    "token": 4,
+    "pada": "paramaṃ",
+    "work": "dhanapati.bhd",
+    "pratika": "paramaṃ",
+    "gloss": "prakṛṣṭaṃ",
+    "usable": true
+   },
+   {
+    "verse": "1.22",
+    "token": 5,
+    "pada": "avasthitān",
+    "work": "purusottama",
+    "pratika": "avasthitān",
+    "gloss": "avāṅmukhasthityā sthitān",
+    "usable": true
+   },
+   {
+    "verse": "17.23",
+    "token": 15,
+    "pada": "purā",
+    "work": "ramanuja.gbh",
+    "pratika": "purā",
+    "gloss": "mayaiva nirmitā ityarthaḥ",
+    "usable": false
+   },
+   {
+    "verse": "9.7",
+    "token": 4,
+    "pada": "māmikām",
+    "work": "desika.tc",
+    "pratika": "pravṛttiścetyarthasiddhoktiḥmāmikām",
+    "gloss": "śeṣatvaṃ siddham tacca śarīratayetyatrāvagataṃyasya tamaḥ śarīram",
+    "usable": false
+   },
+   {
+    "verse": "14.6",
+    "token": 8,
+    "pada": "cānagha",
+    "work": "madhusudana.gud",
+    "pratika": "anagha",
+    "gloss": "avyasana",
+    "usable": true
+   },
+   {
+    "verse": "4.26",
+    "token": 1,
+    "pada": "anye",
+    "work": "baladeva.gbh",
+    "pratika": "anye",
+    "gloss": "naiṣṭhikabrahmacāriṇaḥ",
+    "usable": true
+   },
+   {
+    "verse": "15.8",
+    "token": 2,
+    "pada": "avāpnoti",
+    "work": "ramanuja.gbh",
+    "pratika": "avāpnoti",
+    "gloss": "yamāc charīrād utkrāmati",
+    "usable": false
+   },
+   {
+    "verse": "7.24",
+    "token": 7,
+    "pada": "bhāvam",
+    "work": "visvanatha.ssv",
+    "pratika": "bhāvaṃ",
+    "gloss": "svarūpam",
+    "usable": true
+   },
+   {
+    "verse": "2.31",
+    "token": 0,
+    "pada": "svadharmam",
+    "work": "desika.tc",
+    "pratika": "dharmayuddhavyatiriktasya",
+    "gloss": "kasyacidanyasya",
+    "usable": false
+   },
+   {
+    "verse": "13.2",
+    "token": 8,
+    "pada": "yat",
+    "work": "desika.tc",
+    "pratika": "yadidamiti",
+    "gloss": "prastutaviviktākāraviśiṣṭayoreva hi",
+    "usable": false
+   },
+   {
+    "verse": "3.42",
+    "token": 2,
+    "pada": "āhur",
+    "work": "dhanapati.bhd",
+    "pratika": "pṛkṛṣṭānyāhuḥ",
+    "gloss": "paṇḍitā",
+    "usable": false
+   },
+   {
+    "verse": "8.4",
+    "token": 1,
+    "pada": "kṣaro",
+    "work": "baladeva.gbh",
+    "pratika": "kṣaraḥ",
+    "gloss": "pratikṣaṇapariṇāmī",
+    "usable": true
+   },
+   {
+    "verse": "18.50",
+    "token": 10,
+    "pada": "jñānasya",
+    "work": "anandagiri.tika",
+    "pratika": "jñānasya",
+    "gloss": "niṣṭhāyāḥ sāpekṣatvātpratisaṃbandhi pratinirdeṣṭavyamityāha – kasyeti",
+    "usable": false
+   },
+   {
+    "verse": "2.12",
+    "token": 3,
+    "pada": "jātu",
+    "work": "purusottama",
+    "pratika": "jātu",
+    "gloss": "kadācidapi",
+    "usable": true
+   },
+   {
+    "verse": "7.1",
+    "token": 7,
+    "pada": "samagraṃ",
+    "work": "sridhara.sub",
+    "pratika": "samagraṃ",
+    "gloss": "vibhūtibalaiśvaryādisahitaṃ",
+    "usable": true
+   },
+   {
+    "verse": "5.1",
+    "token": 8,
+    "pada": "chreya",
+    "work": "purusottama",
+    "pratika": "śreyorūpaṃ",
+    "gloss": "bhaktirūpaṃ",
+    "usable": true
+   },
+   {
+    "verse": "11.21",
+    "token": 3,
+    "pada": "surasaṃghā",
+    "work": "purusottama",
+    "pratika": "surasaṅghāḥ",
+    "gloss": "devasamūhāḥ tvāṃ tvatsamīpe viśanti śaraṇamāgacchantītyarthaḥ",
+    "usable": true
+   },
+   {
+    "verse": "11.45",
+    "token": 6,
+    "pada": "pravyathitaṃ",
+    "work": "vallabha",
+    "pratika": "pravyathitaṃ",
+    "gloss": "yataḥ",
+    "usable": false
+   },
+   {
+    "verse": "12.20",
+    "token": 4,
+    "pada": "yathoktaṃ",
+    "work": "anandagiri.tika",
+    "pratika": "yathoktaṃ",
+    "gloss": "dharmajātaṃ jñānavato lakṣaṇaṃ tathāpi jijñāsūnāṃ jñānopāyatvena yatnādanuṣṭheyamiti",
+    "usable": true
+   },
+   {
+    "verse": "3.12",
+    "token": 1,
+    "pada": "bhogān",
+    "work": "madhusudana.gud",
+    "pratika": "bhogān",
+    "gloss": "paśvannahiraṇyādīn",
+    "usable": true
+   },
+   {
+    "verse": "7.8",
+    "token": 8,
+    "pada": "śabdaḥ",
+    "work": "vallabha",
+    "pratika": "śabdo",
+    "gloss": "guṇāḥ",
+    "usable": false
+   },
+   {
+    "verse": "10.14",
+    "token": 12,
+    "pada": "vyaktiṃ",
+    "work": "desika.tc",
+    "pratika": "vyakti",
+    "gloss": "ityādiṣviva na vigrahādiparaḥ",
+    "usable": true
+   },
+   {
+    "verse": "13.21",
+    "token": 1,
+    "pada": "prakṛtistho",
+    "work": "dhanapati.bhd",
+    "pratika": "prakṛtistho",
+    "gloss": "vidvānvā",
+    "usable": false
+   },
+   {
+    "verse": "18.69",
+    "token": 7,
+    "pada": "priyakṛttamaḥ",
+    "work": "anandagiri.tika",
+    "pratika": "priyakṛttamo",
+    "gloss": "nāpyatīteṣu tādṛkkaścidāsīditi śeṣaḥ",
+    "usable": false
+   },
+   {
+    "verse": "13.12",
+    "token": 0,
+    "pada": "jñeyaṃ",
+    "work": "sankara.gbh",
+    "pratika": "jñeyaṃ",
+    "gloss": "jñātavyaṃ",
+    "usable": true
+   },
+   {
+    "verse": "16.18",
+    "token": 7,
+    "pada": "mām",
+    "work": "jayatirtha.prd",
+    "pratika": "māmiti",
+    "gloss": "kuto na kārayitā yadi syāttarhīdānīmakurvāṇaṃ māmapi kārayatu",
+    "usable": false
+   },
+   {
+    "verse": "6.19",
+    "token": 10,
+    "pada": "ātmanaḥ",
+    "work": "desika.tc",
+    "pratika": "punarapiātmanaḥ",
+    "gloss": "ityuktamityabhiprāyeṇaātmasvarūpasya",
+    "usable": false
+   },
+   {
+    "verse": "15.2",
+    "token": 6,
+    "pada": "viṣayapravālāḥ",
+    "work": "visvanatha.ssv",
+    "pratika": "viṣayā",
+    "gloss": "śabdādayaḥ pravālāḥ pallavasthānīyā yāsāṃ tāḥ",
+    "usable": true
+   },
+   {
+    "verse": "7.8",
+    "token": 0,
+    "pada": "raso",
+    "work": "madhusudana.gud",
+    "pratika": "raso",
+    "gloss": "'ham",
+    "usable": false
+   },
+   {
+    "verse": "18.46",
+    "token": 2,
+    "pada": "bhūtānāṃ",
+    "work": "madhusudana.gud",
+    "pratika": "bhūtānāṃ",
+    "gloss": "bhavanadharmaṇāmākāśādīnāṃ",
+    "usable": true
+   },
+   {
+    "verse": "11.36",
+    "token": 6,
+    "pada": "anurajyate",
+    "work": "madhusudana.gud",
+    "pratika": "anurajyate",
+    "gloss": "ca tadviṣayam anurāgam upaitīti ca yat tad",
+    "usable": true
+   },
+   {
+    "verse": "6.1",
+    "token": 9,
+    "pada": "yogī",
+    "work": "baladeva.gbh",
+    "pratika": "yogī",
+    "gloss": "cāṣṭāṅgayoganiṣṭhaḥ sa",
+    "usable": true
+   },
+   {
+    "verse": "16.12",
+    "token": 3,
+    "pada": "īhante",
+    "work": "sankara.gbh",
+    "pratika": "īhante",
+    "gloss": "ceṣṭante",
+    "usable": true
+   },
+   {
+    "verse": "3.8",
+    "token": 10,
+    "pada": "te",
+    "work": "desika.tc",
+    "pratika": "te",
+    "gloss": "sāmānādhikaraṇyāditi",
+    "usable": false
+   },
+   {
+    "verse": "8.3",
+    "token": 1,
+    "pada": "brahma",
+    "work": "dhanapati.bhd",
+    "pratika": "brahma",
+    "gloss": "vivikṣitamiti",
+    "usable": false
+   },
+   {
+    "verse": "18.77",
+    "token": 9,
+    "pada": "mahān",
+    "work": "purusottama",
+    "pratika": "mahān",
+    "gloss": "jātaḥ",
+    "usable": false
+   },
+   {
+    "verse": "18.9",
+    "token": 5,
+    "pada": "niyataṃ",
+    "work": "visvanatha.ssv",
+    "pratika": "niyataṃ",
+    "gloss": "yathā bhavati, tathā",
+    "usable": true
+   },
+   {
+    "verse": "18.62",
+    "token": 11,
+    "pada": "śāśvatam",
+    "work": "nilakantha",
+    "pratika": "śāśvataṃ",
+    "gloss": "nityaṃ",
+    "usable": true
+   },
+   {
+    "verse": "13.12",
+    "token": 9,
+    "pada": "brahma",
+    "work": "ramanuja.gbh",
+    "pratika": "brahma",
+    "gloss": "kāraṇāvastham",
+    "usable": true
+   },
+   {
+    "verse": "5.15",
+    "token": 0,
+    "pada": "nādatte",
+    "work": "visvanatha.ssv",
+    "pratika": "nādatta",
+    "gloss": "yasmād asādhusādhukarmaṇām īśvaro na kārayitā, tasmād eva na tasya pāpapuṇyabhāgitvam ity āha … nādatte na",
+    "usable": true
+   },
+   {
+    "verse": "7.16",
+    "token": 0,
+    "pada": "caturvidhā",
+    "work": "baladeva.gbh",
+    "pratika": "caturvidhā",
+    "gloss": "- tarhi tvāṃ ke prapadyante tatrāha",
+    "usable": false
+   },
+   {
+    "verse": "9.28",
+    "token": 3,
+    "pada": "karmabandhanaiḥ",
+    "work": "nilakantha",
+    "pratika": "karmalepo",
+    "gloss": "nāstītyarthaḥ",
+    "usable": false
+   },
+   {
+    "verse": "4.17",
+    "token": 12,
+    "pada": "gatiḥ",
+    "work": "desika.tc",
+    "pratika": "gatiḥ",
+    "gloss": "ityatra gatiśabdo",
+    "usable": false
+   },
+   {
+    "verse": "16.10",
+    "token": 6,
+    "pada": "pravartante",
+    "work": "dhanapati.bhd",
+    "pratika": "pravartante",
+    "gloss": "etādṛśā asurā janā iha loke santītyarthaḥ",
+    "usable": false
+   },
+   {
+    "verse": "18.67",
+    "token": 0,
+    "pada": "idaṃ",
+    "work": "baladeva.gbh",
+    "pratika": "idaṃ",
+    "gloss": "śāstraṃ",
+    "usable": true
+   },
+   {
+    "verse": "2.58",
+    "token": 1,
+    "pada": "saṃharate",
+    "work": "sankara.gbh",
+    "pratika": "saṃharate",
+    "gloss": "samyag upasaṃharate",
+    "usable": true
+   },
+   {
+    "verse": "18.64",
+    "token": 4,
+    "pada": "paramaṃ",
+    "work": "visvanatha.ssv",
+    "pratika": "paramaṃ",
+    "gloss": "sarvaśāstrārthasārasya gītāśāstrasyāpi sāraṃ guhyatamam iti nātaḥ paraṃ kiñcana guhyam asti kvacit kutaścit katham api akhaṇḍam",
+    "usable": true
+   },
+   {
+    "verse": "18.3",
+    "token": 0,
+    "pada": "tyājyaṃ",
+    "work": "anandagiri.tika",
+    "pratika": "tyājyamiti",
+    "gloss": "kāmyāni varjayitvā nityanaimittikāni phalābhilāṣādṛte kartavyānītyuktaṃ pakṣaṃ pratipakṣanirāśena draḍhayituṃ vipratipattimāha",
+    "usable": false
+   },
+   {
+    "verse": "8.12",
+    "token": 8,
+    "pada": "prāṇam",
+    "work": "desika.tc",
+    "pratika": "prāṇādhānam",
+    "gloss": "tyajan yaḥ prayātīti tyaktvā yaḥ prayātītyarthaḥ",
+    "usable": false
+   },
+   {
+    "verse": "18.34",
+    "token": 5,
+    "pada": "'rjuna",
+    "work": "purusottama",
+    "pratika": "arjuna",
+    "gloss": "nāmnaiva muktyadhikārin yayā",
+    "usable": true
+   },
+   {
+    "verse": "17.8",
+    "token": 4,
+    "pada": "hṛdyā",
+    "work": "dhanapati.bhd",
+    "pratika": "hṛdyāḥ",
+    "gloss": "dṛṣṭādṛṣṭadoṣaśūnyā hṛdayapriyāḥ",
+    "usable": true
+   },
+   {
+    "verse": "2.53",
+    "token": 0,
+    "pada": "śrutivipratipannā",
+    "work": "nilakantha",
+    "pratika": "śrutibhirnānāvidhaśāstraśravaṇairvipratipannā",
+    "gloss": "ātmā nityo'nityo vā nityo'pi kartā'kartā vā akartāpyeko'neko vetyevamādisaṃśayagrastā satī",
+    "usable": true
+   },
+   {
+    "verse": "10.35",
+    "token": 10,
+    "pada": "kusumākaraḥ",
+    "work": "desika.tc",
+    "pratika": "kusumākaraśabdenaiva",
+    "gloss": "vasantasya pratyakṣasiddhaḥ sarvaprāṇisukhaheturatiśayo dyotitaḥ",
+    "usable": true
+   },
+   {
+    "verse": "3.29",
+    "token": 7,
+    "pada": "kṛtsnavin",
+    "work": "madhusudana.gud",
+    "pratika": "'kṛtsnavido",
+    "gloss": "paripūrṇātmavit svayaṃ na",
+    "usable": true
+   },
+   {
+    "verse": "8.25",
+    "token": 1,
+    "pada": "rātris",
+    "work": "madhusudana.gud",
+    "pratika": "rātriṃ",
+    "gloss": "rātrer aparapakṣam aparakṣīyamāṇapakṣād yān ṣaḍdakṣiṇaiti māsāṃs tān",
+    "usable": false
+   },
+   {
+    "verse": "10.5",
+    "token": 3,
+    "pada": "tapo",
+    "work": "purusottama",
+    "pratika": "tapo",
+    "gloss": "madarthakleśasahanaṃ",
+    "usable": true
+   },
+   {
+    "verse": "16.19",
+    "token": 1,
+    "pada": "ahaṃ",
+    "work": "nilakantha",
+    "pratika": "sarvabhūtasamo'pyahaṃ",
+    "gloss": "vedoktaśāsanātigān bhūtadrohakartṛn",
+    "usable": false
+   },
+   {
+    "verse": "18.15",
+    "token": 2,
+    "pada": "karma",
+    "work": "desika.tc",
+    "pratika": "karma",
+    "gloss": "sarvaḥ",
+    "usable": false
+   },
+   {
+    "verse": "4.28",
+    "token": 4,
+    "pada": "svādhyāyajñānayajñāś",
+    "work": "dhanapati.bhd",
+    "pratika": "svādhyāyo",
+    "gloss": "vidhivadvedābhyāso yajño yeṣāṃ te",
+    "usable": true
+   },
+   {
+    "verse": "7.7",
+    "token": 1,
+    "pada": "parataraṃ",
+    "work": "baladeva.gbh",
+    "pratika": "parataraḥ",
+    "gloss": "śreṣṭham",
+    "usable": true
+   },
+   {
+    "verse": "10.24",
+    "token": 5,
+    "pada": "pārtha",
+    "work": "dhanapati.bhd",
+    "pratika": "pārtheti",
+    "gloss": "purodhasāṃ rājapurohitānāṃ indrapurohitatvānmukhyaṃ purohitaṃ bṛhaspatiṃ jānīhi … senāpatīnāṃ kārtikeya devasenāpatiḥ",
+    "usable": false
+   },
+   {
+    "verse": "2.11",
+    "token": 0,
+    "pada": "aśocyān",
+    "work": "visvanatha.ssv",
+    "pratika": "aśocyān",
+    "gloss": "bho arjuna ! tavāyaṃ bandhavadhahetukaḥ śoko bhramamūlaka eva, tathā kathaṃ bhīṣmam ahaṃ saṅkhye ity ādiko vivekaś cāprajñāmūlaka evety āha",
+    "usable": false
+   },
+   {
+    "verse": "15.14",
+    "token": 3,
+    "pada": "prāṇināṃ",
+    "work": "madhusudana.gud",
+    "pratika": "prāṇināṃ",
+    "gloss": "sarveṣāṃ",
+    "usable": false
+   },
+   {
+    "verse": "9.19",
+    "token": 7,
+    "pada": "amṛtaṃ",
+    "work": "dhanapati.bhd",
+    "pratika": "amṛtaṃ",
+    "gloss": "caivāhameva",
+    "usable": false
+   },
+   {
+    "verse": "7.14",
+    "token": 7,
+    "pada": "mām",
+    "work": "madhva.gbh",
+    "pratika": "māmeveti",
+    "gloss": "tarhi na kathaṃcidatyetuṃ śakyate ityata āha … anyat sarvaṃ parityajya",
+    "usable": false
+   },
+   {
+    "verse": "7.9",
+    "token": 6,
+    "pada": "vibhāvasau",
+    "work": "dhanapati.bhd",
+    "pratika": "vibhāvasuragniḥ",
+    "gloss": "vibhāvasuragniḥ",
+    "usable": true
+   },
+   {
+    "verse": "11.37",
+    "token": 0,
+    "pada": "kasmāc",
+    "work": "madhva.gbh",
+    "pratika": "kasmādityādinā",
+    "gloss": "kathaṃ sthāna iti ? tadāha",
+    "usable": false
+   },
+   {
+    "verse": "4.12",
+    "token": 0,
+    "pada": "kāṅkṣantaḥ",
+    "work": "nilakantha",
+    "pratika": "kāṅkṣanta",
+    "gloss": "hi yasmāt",
+    "usable": false
+   },
+   {
+    "verse": "2.34",
+    "token": 8,
+    "pada": "maraṇād",
+    "work": "desika.tc",
+    "pratika": "maraṇaṃ",
+    "gloss": "tu tata eva svargāya syāditi",
+    "usable": false
+   },
+   {
+    "verse": "18.5",
+    "token": 7,
+    "pada": "dānaṃ",
+    "work": "nilakantha",
+    "pratika": "dānamiti",
+    "gloss": "prathamastapa eva dvitīyo brahmacaryācāryakulavāsī tṛtīyaḥ",
+    "usable": false
+   },
+   {
+    "verse": "18.43",
+    "token": 2,
+    "pada": "dhṛtir",
+    "work": "ramanuja.gbh",
+    "pratika": "dhṛtir",
+    "gloss": "cāpy",
+    "usable": false
+   },
+   {
+    "verse": "10.16",
+    "token": 1,
+    "pada": "arhasy",
+    "work": "purusottama",
+    "pratika": "tvamevārhasi",
+    "gloss": "yogyo'si",
+    "usable": true
+   },
+   {
+    "verse": "7.25",
+    "token": 6,
+    "pada": "nābhijānāti",
+    "work": "baladeva.gbh",
+    "pratika": "nābhijānāti",
+    "gloss": "kīdṛśam",
+    "usable": false
+   },
+   {
+    "verse": "10.22",
+    "token": 1,
+    "pada": "sāmavedo",
+    "work": "ramanuja.gbh",
+    "pratika": "sāmavedaḥ",
+    "gloss": "so 'ham",
+    "usable": false
+   },
+   {
+    "verse": "18.18",
+    "token": 5,
+    "pada": "karaṇaṃ",
+    "work": "madhusudana.gud",
+    "pratika": "karaṇaṃ",
+    "gloss": "sādhakatamaṃ bāhyaṃ śrotrādyantasthaṃ",
+    "usable": true
+   },
+   {
+    "verse": "18.14",
+    "token": 3,
+    "pada": "karaṇaṃ",
+    "work": "visvanatha.ssv",
+    "pratika": "karaṇaṃ",
+    "gloss": "cakṣuḥśrotrādi",
+    "usable": true
+   },
+   {
+    "verse": "11.7",
+    "token": 9,
+    "pada": "cānyad",
+    "work": "visvanatha.ssv",
+    "pratika": "cānyat",
+    "gloss": "svajayaparājayādikaṃ ca",
+    "usable": true
+   },
+   {
+    "verse": "2.67",
+    "token": 0,
+    "pada": "indriyāṇāṃ",
+    "work": "desika.tc",
+    "pratika": "bāhyendriyānuvidhāne",
+    "gloss": "sarvendriyasādhāraṇyena vaktavye",
+    "usable": false
+   },
+   {
+    "verse": "9.17",
+    "token": 7,
+    "pada": "pavitram",
+    "work": "nilakantha",
+    "pratika": "pavitraṃ",
+    "gloss": "pāvanaṃ",
+    "usable": true
+   },
+   {
+    "verse": "6.17",
+    "token": 4,
+    "pada": "yogo",
+    "work": "ramanuja.gbh",
+    "pratika": "yogaḥ",
+    "gloss": "saṃpanno",
+    "usable": false
+   },
+   {
+    "verse": "18.11",
+    "token": 11,
+    "pada": "tyāgīty",
+    "work": "anandagiri.tika",
+    "pratika": "tyāgitvavacanaṃ",
+    "gloss": "phalatyāgastutyarthamityarthaḥ",
+    "usable": true
+   },
+   {
+    "verse": "17.26",
+    "token": 3,
+    "pada": "sad",
+    "work": "dhanapati.bhd",
+    "pratika": "saditi",
+    "gloss": "sataḥ",
+    "usable": false
+   },
+   {
+    "verse": "9.16",
+    "token": 4,
+    "pada": "svadhāham",
+    "work": "ramanuja.gbh",
+    "pratika": "ahaṃ",
+    "gloss": "jyotiṣṭomādikaḥ",
+    "usable": false
+   },
+   {
+    "verse": "18.40",
+    "token": 9,
+    "pada": "sattvaṃ",
+    "work": "sankara.gbh",
+    "pratika": "sattvaṃ",
+    "gloss": "prāṇijātam anyadvā aprāṇi",
+    "usable": true
+   },
+   {
+    "verse": "2.45",
+    "token": 6,
+    "pada": "niryogakṣema",
+    "work": "nilakantha",
+    "pratika": "kṣemaḥ",
+    "gloss": "etadvayamapi prārabdhakarmādhīnamiti tato'pi nirgata ityarthaḥ",
+    "usable": false
+   },
+   {
+    "verse": "14.27",
+    "token": 7,
+    "pada": "dharmasya",
+    "work": "visvanatha.ssv",
+    "pratika": "dharmasya",
+    "gloss": "sādhanaphaladaśayor api nityasthitasya bhaktyākhyasya",
+    "usable": true
+   },
+   {
+    "verse": "6.6",
+    "token": 0,
+    "pada": "bandhur",
+    "work": "dhanapati.bhd",
+    "pratika": "bandhuḥ",
+    "gloss": "yenātmanā vivekayuktena manasā ātmā deho",
+    "usable": false
+   },
+   {
+    "verse": "3.30",
+    "token": 8,
+    "pada": "vigatajvaraḥ",
+    "work": "dhanapati.bhd",
+    "pratika": "vigatajvaro",
+    "gloss": "vigataśokaḥ san",
+    "usable": true
+   },
+   {
+    "verse": "7.14",
+    "token": 11,
+    "pada": "māyām",
+    "work": "baladeva.gbh",
+    "pratika": "māyāṃ",
+    "gloss": "tu prakṛtiṃ vidyān māyinaṃ tu maheśvaram",
+    "usable": false
+   },
+   {
+    "verse": "3.24",
+    "token": 5,
+    "pada": "karma",
+    "work": "ramanuja.gbh",
+    "pratika": "karmaṇy",
+    "gloss": "atandritas sarvadā",
+    "usable": false
+   },
+   {
+    "verse": "8.11",
+    "token": 6,
+    "pada": "yatayo",
+    "work": "dhanapati.bhd",
+    "pratika": "yatayo",
+    "gloss": "yatnaśīlāḥ saṃnyāsino",
+    "usable": true
+   },
+   {
+    "verse": "3.25",
+    "token": 10,
+    "pada": "lokasaṃgraham",
+    "work": "desika.tc",
+    "pratika": "lokasya",
+    "gloss": "karmayogajñānayogayoradhikārānadhikāraprakāraḥ",
+    "usable": false
+   },
+   {
+    "verse": "15.10",
+    "token": 7,
+    "pada": "nānupaśyanti",
+    "work": "vallabha",
+    "pratika": "nānupaśyanti",
+    "gloss": "tamenaṃ sattvādiguṇamayaprakṛtipariṇāmaviśeṣamanuṣyatvādisaṃsthānapiṇḍasaṃsṛṣṭaṃ piṇḍaviśeṣādutkrāmantaṃ piṇḍaviśeṣe'vasthitaṃ",
+    "usable": false
+   },
+   {
+    "verse": "7.24",
+    "token": 2,
+    "pada": "āpannaṃ",
+    "work": "madhva.gbh",
+    "pratika": "kāryadehādyāpannam",
+    "gloss": "taccoktam",
+    "usable": false
+   },
+   {
+    "verse": "15.15",
+    "token": 0,
+    "pada": "sarvasya",
+    "work": "ramanuja.gbh",
+    "pratika": "sarvaṃ",
+    "gloss": "matsaṃkalpena niyacchan",
+    "usable": false
+   },
+   {
+    "verse": "5.25",
+    "token": 2,
+    "pada": "ṛṣayaḥ",
+    "work": "purusottama",
+    "pratika": "ṛṣayaḥ",
+    "gloss": "phaladarśino'gnikumārāditulyāḥ",
+    "usable": true
+   },
+   {
+    "verse": "1.10",
+    "token": 3,
+    "pada": "balaṃ",
+    "work": "desika.tc",
+    "pratika": "balamiti",
+    "gloss": "tato'trāpi tathaiva vacanavyaktirucitā",
+    "usable": false
+   },
+   {
+    "verse": "3.4",
+    "token": 3,
+    "pada": "naiṣkarmyaṃ",
+    "work": "baladeva.gbh",
+    "pratika": "naiṣkarmyaṃ",
+    "gloss": "nikhilendriyavyāpārarūpakarmaviratiṃ jñānaniṣṭhām",
+    "usable": true
+   },
+   {
+    "verse": "2.20",
+    "token": 4,
+    "pada": "kadā",
+    "work": "madhusudana.gud",
+    "pratika": "kadācin",
+    "gloss": "nāyaṃ",
+    "usable": false
+   },
+   {
+    "verse": "5.22",
+    "token": 12,
+    "pada": "budhaḥ",
+    "work": "sankara.gbh",
+    "pratika": "budho",
+    "gloss": "viveky avagataparamārthatattvaḥ",
+    "usable": true
+   },
+   {
+    "verse": "10.14",
+    "token": 7,
+    "pada": "keśava",
+    "work": "madhusudana.gud",
+    "pratika": "keśau",
+    "gloss": "brahmarudrau",
+    "usable": true
+   },
+   {
+    "verse": "18.73",
+    "token": 5,
+    "pada": "mayācyuta",
+    "work": "dhanapati.bhd",
+    "pratika": "acyutābhinnatvātsvarupātkadāpyapracyutaḥ",
+    "gloss": "jarāmaraṇādivarjitakartṛtvabhoktṛtvādivinirmukta ityātmatattvaviṣayā sarvagranthyādivipramokṣahetubhūtā",
+    "usable": false
+   },
+   {
+    "verse": "18.4",
+    "token": 0,
+    "pada": "niścayaṃ",
+    "work": "baladeva.gbh",
+    "pratika": "niścayam",
+    "gloss": "evaṃ matabhedam upavarṇya svamatam āha",
+    "usable": false
+   },
+   {
+    "verse": "10.17",
+    "token": 11,
+    "pada": "cintyo",
+    "work": "ramanuja.gbh",
+    "pratika": "cintyo",
+    "gloss": "'si",
+    "usable": false
+   },
+   {
+    "verse": "18.26",
+    "token": 0,
+    "pada": "muktasaṅgo",
+    "work": "visvanatha.ssv",
+    "pratika": "muktasaṅga",
+    "gloss": "trividhaṃ karmoktam",
+    "usable": false
+   },
+   {
+    "verse": "18.44",
+    "token": 3,
+    "pada": "paricaryātmakaṃ",
+    "work": "desika.tc",
+    "pratika": "paricaryetyeva",
+    "gloss": "vaktavyam naca niṣprayojanādhikagrahaṇaṃ yuktam",
+    "usable": false
+   },
+   {
+    "verse": "18.67",
+    "token": 0,
+    "pada": "idaṃ",
+    "work": "vallabha",
+    "pratika": "idamiti",
+    "gloss": "gītaṃ jñānaṃ",
+    "usable": true
+   },
+   {
+    "verse": "8.21",
+    "token": 12,
+    "pada": "tad",
+    "work": "madhusudana.gud",
+    "pratika": "taddhāma",
+    "gloss": "svarūpaṃ",
+    "usable": true
+   },
+   {
+    "verse": "2.28",
+    "token": 4,
+    "pada": "avyaktanidhanāny",
+    "work": "baladeva.gbh",
+    "pratika": "avyakte",
+    "gloss": "tādṛśi pradhāne nidhanaṃ nāmarūpavimardanalakṣaṇo nāśo yeṣāṃ tāni",
+    "usable": true
+   },
+   {
+    "verse": "10.4",
+    "token": 9,
+    "pada": "bhavo",
+    "work": "visvanatha.ssv",
+    "pratika": "bhavābhāvau",
+    "gloss": "bhavābhāvau",
+    "usable": false
+   },
+   {
+    "verse": "2.50",
+    "token": 2,
+    "pada": "ubhe",
+    "work": "vallabha",
+    "pratika": "ubhe",
+    "gloss": "puṇyapāpe svarṇalohabandhanatulye",
+    "usable": true
+   },
+   {
+    "verse": "7.9",
+    "token": 5,
+    "pada": "cāsmi",
+    "work": "jayatirtha.prd",
+    "pratika": "caśabdaḥ",
+    "gloss": "anyonyasamuccaye",
+    "usable": true
+   },
+   {
+    "verse": "10.19",
+    "token": 3,
+    "pada": "divyā",
+    "work": "sankara.gbh",
+    "pratika": "divyā",
+    "gloss": "divi bhavā",
+    "usable": true
+   },
+   {
+    "verse": "9.31",
+    "token": 0,
+    "pada": "kṣipraṃ",
+    "work": "anandagiri.tika",
+    "pratika": "kṣipramiti",
+    "gloss": "hetvarthameva prapañcayati – utsṛjyeti … sati durācāre kathaṃ dharmacittatvaṃ",
+    "usable": false
+   },
+   {
+    "verse": "3.29",
+    "token": 0,
+    "pada": "prakṛter",
+    "work": "purusottama",
+    "pratika": "prakṛteriti",
+    "gloss": "nanu te ajñātvā tathā kurvantīti tān śikṣayet na tu punastathaiva prerayedityata āha … prakṛterguṇaiḥ sammūḍhāḥ karmaphalābhilāṣiṇo",
+    "usable": false
+   },
+   {
+    "verse": "15.19",
+    "token": 2,
+    "pada": "evam",
+    "work": "madhusudana.gud",
+    "pratika": "evaṃ",
+    "gloss": "nāmanirvacanajñāne phalam",
+    "usable": false
+   },
+   {
+    "verse": "18.42",
+    "token": 3,
+    "pada": "śaucaṃ",
+    "work": "madhusudana.gud",
+    "pratika": "śaucaṃ",
+    "gloss": "saṃkaravarjanam",
+    "usable": true
+   },
+   {
+    "verse": "9.12",
+    "token": 5,
+    "pada": "āsurīṃ",
+    "work": "desika.tc",
+    "pratika": "āsurīmasurasambandhinīṃ",
+    "gloss": "rājasīṃ krodhalobhādimayīmityarthaḥ",
+    "usable": true
+   },
+   {
+    "verse": "4.18",
+    "token": 6,
+    "pada": "karma",
+    "work": "anandagiri.tika",
+    "pratika": "karmadarśanamaviruddhamiti",
+    "gloss": "śeṣaḥ",
+    "usable": false
+   },
+   {
+    "verse": "14.24",
+    "token": 4,
+    "pada": "dhīras",
+    "work": "sankara.gbh",
+    "pratika": "dhīro",
+    "gloss": "dhīmān",
+    "usable": true
+   },
+   {
+    "verse": "16.1",
+    "token": 4,
+    "pada": "damaś",
+    "work": "dhanapati.bhd",
+    "pratika": "damaśca",
+    "gloss": "bāhyakaraṇānāmupaśamo'ntaḥkaraṇasyopaśamaṃ",
+    "usable": true
+   },
+   {
+    "verse": "13.22",
+    "token": 8,
+    "pada": "dehe",
+    "work": "vallabha",
+    "pratika": "dehe",
+    "gloss": "dvā suparṇā sayujā sakhāyā samānaṃ vṛkṣaṃ pariṣasvajāte",
+    "usable": false
+   },
+   {
+    "verse": "2.49",
+    "token": 4,
+    "pada": "buddhiyogād",
+    "work": "madhva.gbh",
+    "pratika": "buddhiyogāt",
+    "gloss": "jñānalakṣaṇādupāyāt",
+    "usable": true
+   }
+  ],
+  "usable": 106
+ }
+}

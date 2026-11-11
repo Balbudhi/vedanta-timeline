@@ -23,6 +23,15 @@ Two query functions, one module:
     ``dhatuvrtti``; no English or Hindi gloss appears anywhere.
     Failure: ``ValueError`` for a malformed number, ``KeyError`` for a number not in the Dhātupāṭha.
 
+``name_passages(name)`` -- the Mahābhārata's own derivations of a name, found by code in the BORI
+    constituted text (the Gītā excluded): verses that name the stem (nominative/accusative, or with iti)
+    near a naming word (nāma, viduḥ, āhuḥ, ucyate, smṛtaḥ …) with a cause (tena, tasmāt, yasmāt, an
+    ablative of reason) or a word of the name's own parts, grouped into passages with their loci. Verified
+    by hand for the Gītā's 20 main names (tests/fixtures/name_passages_20_names.json).
+
+``split_compound(lemma)`` -- members of a compound stem; a stem a source files as a headword is split only
+    into plain kośa words (sahasra, vāyu, anala, yathā are not split).
+
 ``lexical_record(lemma, members=None, base=None)`` -- the lexical record of ONE lemma (stem).
     Input:  the stem in IAST (``"anala"``, ``"śaśin"``, ``"vijñāna"``); for a compound, ``members`` the
             member stems; for a derived word, ``base`` the stem it is derived from (pauruṣa -> puruṣa,
@@ -39,7 +48,16 @@ Two query functions, one module:
         nominative where the JSON has no analysis of it is shown with ``match`` saying so; SKD and VCP records whose
         own head is the lemma, with VCP's numbered senses; Nirukta (nirvacana, gloss and doctrinal
         sentences) and Nighaṇṭu groups; Kṣīrasvāmin and Sarvānanda glosses cut from the commentary unit
-        aligned to the lemma's Amara verse;
+        aligned to the lemma's Amara verse. Each SKD/VCP entry is kept whole: `etymology`, `preamble` (the
+        text before sense 1) and every sense in source order with its full `text`, a short `gloss` (its
+        defining words, ≤ 160 characters) and `locus`; VCP senses by their numbers (a first sense left
+        unnumbered before २ is sense 1; '१ऋद्धि' with no space counts), SKD senses by its '॥'-closed groups
+        (kind 'note' after '॥ * ॥'); a head with a bracketed variant (तत्त्व(त्व), त(त्व)त्त्वं) is matched
+        without it; each entry carries its own `naming` passages;
+      - ``naming``: the passages that say why the word or name means what it does -- the SKD/VCP
+        passages labelled as its nirukti or naming ('asya niruktir yathā', 'tannāmatākāraṇaṃ') or quoted
+        verses that name it with a naming word and a cause, and the Mahābhārata's own derivations
+        (``name_passages``, best 6), each with its locus;
       - ``reverse_senses``: nānārtha entries in which the lemma is the sense of another word;
       - ``members`` / ``base``: the records of the members and of the base (one level, not recursive);
       - ``excluded``: counts of what was found and not shown, by reason (mentions in verse text that are
@@ -853,29 +871,76 @@ def _degeminate(s: str) -> str:
 
 _VCP_GENDER = re.compile(r"^(\S+)\s+((?:पु०|स्त्री०|न०|त्रि०|अव्य०|क्ली०)(?:\s*(?:पु०|स्त्री०|न०|त्रि०|क्ली०))*)")
 _VCP_ROOT = re.compile(r"^\S+\s+[^०।]{1,60}?\s+(भ्वा|अदा|जुहो|ह्वा|दि|स्वा|तु|रु|तना|क्र्या|चु)०")
+# a VCP sense number: one or two Devanāgarī digits after a space, daṇḍa or comma, followed by a space or a
+# letter (१ऋद्धि…), never by another digit (१०६ is a chapter number)
+_VCP_NUM = re.compile(r"(?:^|[\s।,|])([०-९]{1,2})(?=\s|[ऀ-ॣ])")
+GLOSS_CHARS = 160
 
 
-def _vcp_senses(t: str) -> list[dict]:
-    masked = re.sub(r"“[^”]*”", lambda m: " " * len(m.group(0)), t)
-    nums = [(int(m.group(1).translate(DEVA_DIGITS)), m.start(1), m.end(1))
-            for m in re.finditer(r"(?:^|[\s।,])([०-९]{1,2})(?=\s)", masked)]
+def _head_key(head_deva: str) -> str:
+    """A dictionary head as a lookup key: a bracketed variant dropped (तत्त्व(त्व), त(त्व)त्त्वं), spaces and
+    a final visarga/anusvāra/comma removed, an r-doubled consonant undoubled."""
+    h = re.sub(r"\([^)]*\)", "", nfc(head_deva)).replace(" ", "")
+    return _degeminate(h).rstrip("ःं,")
+
+
+def _mask_quotes(t: str) -> str:
+    return re.sub(r"“[^“”]*”", lambda m: " " * len(m.group(0)), t)     # an unclosed “ masks nothing
+
+
+def _sense(n, seg_deva: str, locus: str, kind: str | None = None) -> dict:
+    """One numbered sense: `gloss` is its defining words (up to the first quotation or example, at most
+    GLOSS_CHARS characters, the cut recorded), `text` the whole segment, verbatim IAST."""
+    seg = re.sub(r"\s+", " ", seg_deva).strip(" ।,॥")
+    cut = re.search(r"“|\(\s*(?:यथा|तथा)|(?:यथा|तथा च)\s*[,।]", seg)
+    g = _quote(seg[:cut.start()].strip(" ,।-") if cut and cut.start() > 1 else seg, GLOSS_CHARS)
+    out = {"n": n, "gloss": g["text"], "text": iast(seg), "locus": locus}
+    if "truncated_chars" in g:
+        out["gloss_cut_chars"] = g["truncated_chars"]
+    if kind:
+        out["kind"] = kind
+    return out
+
+
+def _vcp_parse(t: str, locus: str) -> dict:
+    """A Vācaspatya entry, whole: head, gender, the etymology sentence, the preamble before sense 1, and
+    every numbered sense with its full text. VCP numbers its senses १ २ ३ …; when the first sense is left
+    unnumbered (कर्मन्: the grammatical sense, then २ वैशेषिक…), the text between the etymology and २ is
+    sense 1. An entry with no numbering is one sense (n None) holding the whole body."""
+    m = _VCP_GENDER.match(t)
+    head = m.group(1) if m else t.split()[0]
+    gender = m.group(2) if m else ""
+    body0 = m.end() if m else len(head)
+    after = t[body0:]
+    first_danda = after.find("।")
+    etym = after[:first_danda].strip() if 0 <= first_danda < 300 else ""
+    masked = _mask_quotes(t)
     seq, k = [], 1
-    for n, a, b in nums:
-        if n == k and not re.match(r"\s*(त०|अ०|पु०\s*\d)", masked[b:b + 4]):
-            seq.append((n, a, b))
-            k += 1
-    out = []
+    for x in _VCP_NUM.finditer(masked, body0):
+        n = int(x.group(1).translate(DEVA_DIGITS))
+        if re.match(r"\s*(त०|अ०|पु०\s*\d)", masked[x.end(1):x.end(1) + 4]):
+            continue
+        if n == k or (k == 1 and n == 2 and not seq):
+            seq.append((n, x.start(1), x.end(1)))
+            k = n + 1
+    senses = []
+    pre_end = seq[0][1] if seq else len(t)
+    etym_end = body0 + (first_danda + 1 if etym else 0)
+    if seq and seq[0][0] == 2:
+        if t[etym_end:pre_end].strip(" ।,"):
+            senses.append(_sense(1, t[etym_end:pre_end], locus, "unnumbered in the source"))
+        pre_end = etym_end
+    preamble = t[body0:pre_end]
     for j, (n, a, b) in enumerate(seq):
         e = seq[j + 1][1] if j + 1 < len(seq) else len(t)
-        seg = t[b:e]
-        cut = seg.find("“")
-        if cut >= 0:
-            seg = seg[:cut]
-        seg = seg.strip(" ।,")
-        q = _quote(seg, 240)
-        out.append({"n": n, "gloss": q["text"], **({"truncated_chars": q["truncated_chars"]}
-                                                     if "truncated_chars" in q else {})})
-    return out
+        senses.append(_sense(n, t[b:e], locus))
+    if not seq:
+        body = t[etym_end:] if etym else after
+        if body.strip(" ।,"):
+            senses.append(_sense(None, body, locus))
+        preamble = t[body0:etym_end]
+    return {"head": head, "gender": gender, "etym": etym, "preamble": preamble.strip(" ।,"), "senses": senses,
+            "numbered": bool(seq)}
 
 
 def _split_outside_quotes(t: str, sep: str) -> list[str]:
@@ -894,11 +959,15 @@ def _split_outside_quotes(t: str, sep: str) -> list[str]:
     return out
 
 
-def _skd_parse(t: str) -> dict:
+def _skd_parse(t: str, locus: str) -> dict:
+    """A Śabdakalpadruma entry, whole: head (the words before the first comma), gender, the bracketed
+    etymology, and every '॥'-closed group as one sense with its full text (SKD does not number senses; a
+    group is a sense or a set of senses closed by its source, 'इति मेदिनी ॥'). Groups after the '॥ * ॥'
+    rule are the encyclopedic notes (kind 'note')."""
     m = re.match(r"^([^,]+),\s*(?:\[[^\]]*\]\s*)?([^,(]{0,25}?),\s*", t)
     head = m.group(1).strip() if m else t.split()[0]
     gender = m.group(2).strip() if m else ""
-    rest = t[m.end():] if m else t
+    rest = t[m.end():] if m else t[len(head):]
     etym = None
     if rest.startswith("("):
         depth, j = 0, 0
@@ -908,25 +977,391 @@ def _skd_parse(t: str) -> dict:
             if depth == 0:
                 break
         etym, rest = rest[1:j], rest[j + 1:]
-    senses, dropped = [], 0
-    for seg in _split_outside_quotes(rest.split("॥ * ॥")[0], "॥"):
-        seg = seg.strip(" ।")
-        if not seg or seg == "*":
+    senses, note = [], False
+    for seg in _split_outside_quotes(rest, "॥"):
+        s = seg.strip(" ।")
+        if not s:
             continue
-        cut = re.search(r"\(\s*(?:यथा|तथा)|(?:यथा|तथा च)\s*[,।]|[‘“]", seg)
-        head = seg[:cut.start()].strip(" ,।-") if cut else seg
-        if len(senses) < 8 and len(head) >= 2 and not head.startswith("(") and (
-                re.search(r"इति\s+\S+", seg) or len(head) < 160):
-            q = _quote(head, 260)
-            senses.append({"n": len(senses) + 1, "gloss": q["text"],
-                           **({"truncated_chars": q["truncated_chars"]} if "truncated_chars" in q else {})})
+        if s == "*":
+            note = True
+            continue
+        senses.append(_sense(len(senses) + 1, s, locus, "note" if note else None))
+    return {"head": head, "gender": gender, "etym": etym, "senses": senses}
+
+
+# ------------------------------------------------------------------ naming passages
+# Why a word or name means what it does, in the sources' own words: the dictionaries' labelled nirukti
+# passages and quotations, and the Mahābhārata's own name derivations (name_passages).
+NAMING_LABEL = re.compile(r"niruktiḥ|niruktir|niruktiś|nāmatā|nāmanirukt|nāmakāraṇ|nāmanirvacan|saṃjñākāraṇ|"
+                          r"nāmahetu")
+_L = "a-zāīūṛṝḷṃḥṅñṭḍṇśṣ"
+# naming words; the lookbehinds admit a cause fused before them (tenāhur, tato'sau)
+# naming words, matched against a whole folded token (a cause may be fused before: tenāhur)
+NAMING_RX = re.compile(r"(?:ten|tasmān|tasmād|m)?(?:nām(?:a|nā|ata[ḥsś]?|ato|adheya[a-zāīūṛṝḷṃḥṅñṭḍṇśṣ]*|ā[a-zāīūṛṝḷṃḥṅñṭḍṇśṣ]*|"
+                       r"ai[a-zāīūṛṝḷṃḥṅñṭḍṇśṣ]*)|vidu[ḥrsś]|āhu[ḥrsś]|ucyate|ucyase|ucyante|procyate|procyase|"
+                       r"smṛta[ḥsś]?|smṛto|smṛtā[ḥsś]?|smṛtam|smṛtaṃ|smṛtau|abhidhīyate|kīrtyate|"
+                       r"(?:abhi)?saṃjñit[aoā][ḥsśṃm]?|(?:vi|pra)?khyāt[aoā][ḥsśṃm]?|prathit[aoā][ḥsśṃm]?|pracakṣate|"
+                       r"vedy[aoā][ḥsśṃm]?)")
+# 'śrutaḥ' (heard) names only after iti: 'vāsudeva iti śrutaḥ'
+ITI_NAMING_RX = re.compile(r"(?:vi)?śrut[aoā][ḥsśṃm]?")
+# causes, matched against a whole folded token; tataḥ/tato (also 'then') counts only beside the name
+CAUSE_RX = re.compile(r"(?:tena|tenā[a-zāīūṛṝḷṃḥṅñṭḍṇśṣ]*|tenai[a-zāīūṛṝḷṃḥṅñṭḍṇśṣ]*|teno|tasmā[tdcjnl]|yasmā[tdcjnl]|"
+                      r"asmā[tdcjnl]|ata[ḥsś]|ato|yata[ḥsś]|yato|[a-zāīūṛṝḷṃḥṅñṭḍṇśṣ]*hetu[a-zāīūṛṝḷṃḥṅñṭḍṇśṣ]*|"
+                      r"kāraṇ[a-zāīūṛṝḷṃḥṅñṭḍṇśṣ]*)")
+THEN_RX = re.compile(r"tata[ḥsś]|tato")
+BY_NAME_RX = re.compile(r"nāmata[ḥsś]?|nāmato|nāmnā")
+INTERROGATIVE = {"kathaṃ", "katham", "kiṃ", "kim", "kva", "ko", "kaḥ", "kā", "kas", "kaś"}
+ITI_RX = re.compile(r"(?:iti|ity)")
+# an ablative of reason by its formation: action noun (vasanāt, vikramaṇād), abstract (vasutvād), -bhāvāt,
+# -yogāt; other ablatives count only in pairs ('maunād dhyānāc ca yogāc ca')
+STRICT_REASON = re.compile(r".*(?:an|aṇ|tv|bhāv|yog)ā[tdcjn]")
+# ablatives that are adverbs, not reasons
+_NOT_REASON = {"paścāt", "paścād", "sākṣāt", "sākṣād", "akasmāt", "akasmād", "kasmāt", "kasmād", "sakāśāt", "sakāśād",
+               "purastāt", "purastād", "adhastāt", "adhastād", "upariṣṭāt", "upariṣṭād", "dūrāt", "dūrād", "ārāt",
+               "samantāt", "samantād", "balāt", "balād", "tasmāt", "tasmād", "yasmāt", "yasmād", "asmāt", "asmād",
+               "antikāt", "antikād", "sthānāt", "sthānād", "śāsanāt", "śāsanād", "vacanāt", "vacanād", "niyogāt",
+               "niyogād", "nideśāt", "nideśād", "ādeśāt", "ādeśād"}
+
+
+def _fold(s: str) -> str:
+    """IAST for matching only: lower case, no hyphens, a nasal before a consonant written ṃ, a consonant
+    doubled after r undoubled (SKD's sarvva, arjjuna), tt before r single (puttra)."""
+    t = nfc(s).lower().replace("-", "").replace("ṁ", "ṃ").replace("~", "")
+    t = re.sub(r"[ṅñṇnm](?=[kgcjṭḍtdpbśṣsh])", "ṃ", t)
+    t = re.sub(r"(?<=r)(kh|gh|ch|jh|ṭh|ḍh|th|dh|ph|bh|[kgcjṭḍtdpbmyvlśṣsn])\1", r"\1", t)
+    return t.replace("ttr", "tr")
+
+
+def _ftokens(text: str) -> list[str]:
+    return [("a" + w[1:]) if w.startswith("'") else w for w in re.findall(rf"[{_L}']+", _fold(text))]
+
+
+_NOM_ACC = {  # stem class -> endings of the nominative and accusative, and the vocative fused with iti
+    "a": "aḥ o as aś aṣ ar am aṃ eti ā āḥ ās āś au ān āṃ",
+    "ā": "ā ām āṃ eti āḥ",
+    "i": "iḥ ir is iś iṣ im iṃ īti ayaḥ ayo",
+    "ī": "ī īm īṃ īti yaḥ",
+    "u": "uḥ ur us uś uṣ um uṃ ūti",
+    "in": "ī īti inam inaṃ inaḥ ino inau",
+    "an": "ā ānam ānaṃ",
+}
+
+
+_VOC = {"a": "a", "ā": "e", "i": "e", "ī": "i", "u": "o", "in": "in", "an": "an"}
+
+
+@functools.lru_cache(maxsize=20_000)
+def _name_rx(lemma: str) -> tuple[re.Pattern, frozenset[str]] | None:
+    """(a regex for a folded token that names the stem in the nominative or accusative, iti fused or not,
+    or as the first member of '…-nāma-' or of its abstract in -tva/-tā (pāṇḍutvam); the vocative forms, which
+    name only before iti). None for a stem too short to search (under four letters)."""
+    f = _fold(lemma)
+    if len(f) < 4:
+        return None
+    if f.endswith(("in", "an")) and len(f) > 4:
+        base, cls = f[:-2], f[-2:]
+    elif f[-1] in "aāiīu":
+        base, cls = f[:-1], f[-1]
+    else:
+        base, cls = f, None
+    ends = "|".join(sorted(map(re.escape, _NOM_ACC[cls].split()), key=len, reverse=True)) if cls else ""
+    whole = rf"{re.escape(base)}(?:{ends})" if cls else re.escape(f)
+    voc = frozenset({base + _VOC[cls]} if cls else {f})
+    return re.compile(rf"(?:{whole}|{re.escape(f)}(?:nām|tv|tā)[{_L}]*)"), voc
+
+
+def _is_reason(tok: str) -> bool:
+    """An ablative (-āt/-ād/-āc/-āj) of five letters or more: not an adverb (paścāt) nor a short optative
+    in -yāt (syāt, dadyāt, kuryāt)."""
+    return len(tok) >= 5 and tok[-2:] in ("āt", "ād", "āc", "āj") and tok not in _NOT_REASON \
+        and not (len(tok) <= 6 and tok.endswith(("yāt", "yād", "yāc", "yāj")))
+
+
+_PRONOUN_INSTR = ("ena", "eṇa", "inā", "iṇā", "unā", "uṇā", "anā", "aṇā", "ayā", "ā")
+
+
+@functools.lru_cache(maxsize=20_000)
+def _echo_keys(lemma: str) -> tuple[str, ...]:
+    """Beginnings of the name's own parts, to find the words a derivation explains it by: each member of
+    its compound split (dhana, jaya), or the stem itself, cut to all but its last two letters (at least
+    four: keśa, bībhat); a privative's stem without its a- (acyuta -> cyut); a vṛddhi derivative's
+    base (pāñcajanya -> pañcajan)."""
+    parts = list(split_compound(lemma) or ()) or [lemma]
+    keys = set()
+    for m in parts:
+        f = _fold(m)
+        if len(f) >= 4 and m not in CLOSED_FIRST_MEMBERS:
+            keys.add(f[:max(4, len(f) - 2)])
+    f = _fold(lemma)
+    if f.startswith("a") and len(f) >= 5:
+        keys.add(f[1:5])
+    for k in list(keys):                     # a vṛddhi derivative echoes its base: pāñcajanya <- pañcajana
+        m = re.match(r"([^aāiīuūṛeo]*)(ā|ai|au|ār)(.*)", k)
+        if m:
+            for b in {"ā": ("a",), "ai": ("i", "e"), "au": ("u", "o"), "ār": ("ṛ",)}[m.group(2)]:
+                keys.add(m.group(1) + b + m.group(3))
+    return tuple(sorted(keys))
+
+
+def _initial_variants(w: str) -> tuple[str, ...]:
+    """A folded token and its form before an initial consonant sandhi: dhṛṣīkeśa (after -d) -> hṛṣīkeśa,
+    ch- -> ś-."""
+    if w.startswith("dh"):
+        return w, w[1:]
+    if w.startswith("ch"):
+        return w, "ś" + w[2:]
+    return (w,)
+
+
+def _naming_score(tokens: list[str], lemma: str) -> tuple[int, str]:
+    """How plainly a passage (its folded tokens) says why a name is given.
+    3: a token names the stem (nominative or accusative, or with iti) within four tokens of a naming word
+       (nāma, viduḥ, āhuḥ, ucyate, smṛtaḥ, saṃjñitaḥ, vedyaḥ …), and the passage gives a reason: a cause
+       within six tokens (tena — not the pronoun of a following instrumental —, tasmāt, yasmāt, ataḥ, yataḥ,
+       hetu, kāraṇa, an action-noun or abstract ablative, tataḥ beside both; or any ablative of reason up
+       to eight tokens before the naming word: 'tasya vadhād … madhusūdanam ity āhuḥ'), a word echoing the name's own
+       parts (karma bībhatsaṃ … bībhatsuḥ; keśa-saṃjñitāḥ … keśavam), or iti on the name
+       ('tena mām arjunaṃ viduḥ', 'keśavaṃ tasmān mām āhuḥ', 'vāsudevas tato vedyaḥ'); the naming word
+       may be four tokens away ('kṛṣṇa ity eva daśamaṃ nāma');
+       or a cause up to four tokens before the name with an echo earlier ('tasmān na cyutapūrvo 'ham
+       acyutaḥ'; 'āpo nārā iti proktā … ato nārāyaṇaḥ').
+    2: the name with iti and a naming word, without a reason ('vāsudeva iti śrutaḥ': known as); the name
+       beside 'by name' ('saṃjayo nāmataś ca tvaṃ na ca paśyāmi tat tvayi', 5.132.7);
+       or ablatives of reason by the name ('tadbhāvāt puṇḍarīkākṣo dasyutrāsāj janārdanaḥ': two of them, or
+       one action noun, abstract, -bhāva or -yoga; an ablative within four tokens of the name), kind
+       'ablatives', which name_passages keeps only in a chapter of names.
+    0 otherwise. A bare vocative (pārtha, keśava) is not a name mention: addresses are not namings."""
+    n = len(tokens)
+    nr = _name_rx(lemma)
+    if nr is None:
+        return 0, ""
+    rx, voc = nr
+    pos = [k for k, w in enumerate(tokens) if any(rx.fullmatch(x) for x in _initial_variants(w))
+           or (w in voc and k + 1 < n and ITI_RX.fullmatch(tokens[k + 1]))]
+    if not pos:
+        return 0, ""
+    iti_at = {k for k in pos if tokens[k].endswith(("īti", "eti", "ūti")) or
+              (k + 1 < n and ITI_RX.fullmatch(tokens[k + 1]))}
+    namings = [k for k, w in enumerate(tokens)
+               if (NAMING_RX.fullmatch(w) and not (w.startswith("nām") and k and tokens[k - 1] in INTERROGATIVE))
+               or (k >= 1 and (k - 1 in iti_at or k - 2 in iti_at) and ITI_NAMING_RX.fullmatch(w))]
+    reasons = [k for k, w in enumerate(tokens) if _is_reason(w) and k not in pos]
+    strict = [k for k in reasons if STRICT_REASON.fullmatch(tokens[k])]
+    causes = [k for k, w in enumerate(tokens)
+              if (CAUSE_RX.fullmatch(w) and not (w == "tena" and k + 1 < n and tokens[k + 1].endswith(_PRONOUN_INSTR)))
+              or (THEN_RX.fullmatch(w) and any(abs(k - p) <= 2 for p in pos) and any(abs(k - x) <= 2 for x in namings))]
+    causes += strict
+    keys = _echo_keys(lemma)
+    base = _fold(lemma)[:-1] if _fold(lemma)[-1:] in "aāiīuū" else _fold(lemma)
+    echoes = [k for k, w in enumerate(tokens) if k not in pos and not w.startswith(base)
+              and any(w.startswith(x) for x in keys)]
+    for p in pos:
+        for w in namings:
+            if abs(w - p) > 4:
+                continue
+            if any(min(abs(c - p), abs(c - w)) <= 6 for c in causes if c not in (p, w)) or \
+                    any(r < w and w - r <= 8 for r in reasons):
+                return 3, "the name, a naming word and a cause"
+            if any(abs(e - p) <= 8 for e in echoes):
+                return 3, "the name, a naming word and a word of its own parts"
+        if any(0 < p - c <= 4 for c in causes) and any(e < p for e in echoes):
+            return 3, "a word of the name's own parts, a cause, then the name"
+    if any(abs(w - p) <= 3 for p in iti_at for w in namings):
+        return 2, "known by the name (iti and a naming word, no reason given)"
+    if any(abs(k - p) <= 1 and BY_NAME_RX.fullmatch(tokens[k]) for p in pos for k in range(max(p - 1, 0), min(p + 2, n))):
+        return 2, "the name with 'by name' (nāmataḥ, nāmnā): the name taken at its word"
+    if (strict or len(reasons) >= 2) and any(abs(r - p) <= 4 for r in reasons for p in pos):
+        return 2, "ablatives"
+    return 0, ""
+
+
+def _naming_in_entry(text_iast: str, lemma: str) -> list[dict]:
+    """Passages of a dictionary entry that say why the word means what it does: a labelled one ('asya
+    niruktir yathā', 'tannāmatākāraṇañ ca uktaṃ yathā', 'nāmaniruktyādikaṃ'), from the sentence of its label
+    to the end of the first quotation after it that holds a naming verse (else the first quotation; at most
+    3,000 characters); and any verse of a quotation “…” that names the lemma as _naming_score scores 3 (a
+    naming word near the name, and a cause or iti). Definitions without a naming word are senses."""
+    out, covered = [], []
+    t = text_iast
+    rx = _name_rx(lemma)
+    for m in NAMING_LABEL.finditer(t):
+        if any(a <= m.start() < b for a, b in covered):
+            continue
+        a = max(t.rfind("|", 0, m.start()), t.rfind("(", 0, m.start()), t.rfind("”", 0, m.start())) + 1
+        end = None
+        for q in re.finditer(r"“([^“”]*)”", t[m.end():m.end() + 3000]):
+            qb = m.end() + q.end()
+            if end is None:
+                end = qb
+            if rx and any(_naming_score(_ftokens(h), lemma)[0] >= 2 for h in _verses_of(q.group(1))):
+                end = qb
+                break
+        if end is None:
+            nxt = t.find("|", m.end())
+            end = nxt if nxt > 0 else min(len(t), m.end() + 400)
+        out.append({"text": t[a:end].strip(" |"), "why": f"labelled '{m.group(0)}'"})
+        covered.append((a, end))
+    if rx is None:
+        return out
+    for q in re.finditer(r"“([^“”]*)”", t):
+        if any(a <= q.start() < b for a, b in covered):
+            continue
+        halves = [h.strip() for h in re.split(r"\|+", q.group(1)) if h.strip()]
+        hit = [k for k in range(len(halves)) if _naming_score(_ftokens(" ".join(halves[k:k + 3])), lemma)[0] >= 3]
+        if not hit:
+            continue
+        if len(halves) <= 6:
+            text = q.group(0)
         else:
-            dropped += 1
-    return {"head": head, "gender": gender, "etym": etym, "senses": senses, "dropped_segments": dropped}
+            a, b = max(hit[0] - 1, 0), min(hit[-1] + 4, len(halves))
+            text = ("… " if a else "") + " | ".join(halves[a:b]) + (" …" if b < len(halves) else "")
+        tail = re.match(r"[^|“(]{0,40}", t[q.end():]).group(0).rstrip()
+        out.append({"text": (text + " " + tail).strip(), "why": "a quotation that names the word and says why"})
+        covered.append((q.start(), q.end()))
+    return out
+
+
+def _verses_of(quote: str) -> list[str]:
+    halves = [h.strip() for h in re.split(r"\|+", quote) if h.strip()]
+    return [" ".join(halves[k:k + 3]) for k in range(len(halves))] or [quote]
+
+
+P_MBH = PRAKRIYA / "corpus/acquisition-20261109/itihasa/mahabharata_bori_gretil/mahabharata_bori_constituted_iast.txt"
+_MBH_LINE = re.compile(r"^(\d+)\.(\d+)\.(\d+)([a-f]?)\t(.*)$")
+
+
+@functools.lru_cache(maxsize=1)
+def _mbh() -> dict:
+    """The BORI constituted Mahābhārata by verse, the Gītā (6.23–6.40) left out: verses [(locus, [(line_no,
+    half_locus, text)])], their folded tokens, and an index token -> verse numbers."""
+    verses, toks, index = [], [], collections.defaultdict(list)
+    cur = None
+    for no, line in enumerate(_lines(P_MBH), 1):
+        m = _MBH_LINE.match(line)
+        if not m or not m.group(4):            # speaker lines ('arjuna uvāca') and prose headers
+            continue
+        p, a, v = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        if p == 6 and 23 <= a <= 40:
+            continue
+        loc = f"{p}.{a}.{v}"
+        if cur is None or verses[cur][0] != loc:
+            verses.append((loc, []))
+            toks.append([])
+            cur = len(verses) - 1
+        verses[cur][1].append((no, loc + m.group(4), m.group(5)))
+        toks[cur] += _ftokens(m.group(5))
+    for k, ts in enumerate(toks):
+        for w in set(ts):
+            index[w].append(k)
+    return {"verses": verses, "tokens": toks, "index": dict(index), "vocab": sorted(index)}
+
+
+NAMES_CHAPTER = re.compile(r"nām(?:anirvacan|ahetav|akarm|adheyāni|āni)[a-zāīūṛṝḷṃḥṅñṭḍṇśṣ]*")
+
+
+@functools.lru_cache(maxsize=1)
+def _naming_chapters() -> frozenset[str]:
+    """Adhyāyas that announce a list of names or their reasons (5.68 'nāmanirvacanaṃ', 4.39 'nāmahetavaḥ',
+    'nāmāni', 'nāmadheyāni'): there a name beside ablatives of reason is a derivation."""
+    M = _mbh()
+    return frozenset(M["verses"][k][0].rsplit(".", 1)[0] for w, ks in M["index"].items()
+                     if NAMES_CHAPTER.fullmatch(w) for k in ks)
+
+
+def name_passages(name: str, context: int = 1, merge_gap: int = 8, limit: int | None = None) -> dict:
+    """The Mahābhārata's own derivations of a name (its nirvacana), found by code in the BORI constituted
+    text (the Gītā excluded).
+
+    Input: a stem in IAST ("arjuna", "dhanaṃjaya", "pāṇḍu", "savyasācin"). A stem under four letters is not
+    searched.
+    Output: {"name", "source", "method", "passages": [{"ref": "MBh 4.39.17–19", "locus": "path:line-line",
+    "score", "hits", "verses": [{"ref": "MBh 4.39.18", "text", "locus": "path:line-line", "hit": bool,
+    "why"}]}]}, best first. A verse is a hit when it
+    names the stem in the nominative, accusative or vocative (or as '…nāma…', or its abstract -tva) and
+    _naming_score gives it 2 or 3 (scored with the first line of the next verse, where a sentence may end:
+    1.100.17–18): a naming word (nāma, viduḥ, āhuḥ, ucyate, smṛtaḥ, iti śrutaḥ …) near
+    the name with a cause (tena, tasmāt, yasmāt, ataḥ, hetu, an ablative of reason) or iti, or the name
+    beside an ablative of reason (5.68: 'dasyutrāsāj janārdanaḥ'). Hits of one adhyāya within `merge_gap`
+    verses of each other form one passage, with `context` verses around it. Passages are ranked by their
+    best score, then by their number of hits.
+    Failure: ValueError for an empty or non-IAST name; FileNotFoundError when the BORI text is absent."""
+    name = _validate_lemma(name)
+    rx = _name_rx(name)
+    out = {"name": name, "source": rel(P_MBH), "passages": [],
+           "method": "name (nom/acc/voc, iti-fused, -nāma-, -tva) + naming word + cause or iti in one verse; "
+                     "or the name beside an ablative of reason"}
+    if rx is None:
+        out["empty_reason"] = "a stem under four letters is not searched (too many unrelated words)"
+        return out
+    M = _mbh()
+    pat, voc = rx
+    chapters = _naming_chapters()
+    f = _fold(name)
+    prefixes = {f[:4]} | ({"d" + f[:4]} if f.startswith("h") else set()) | ({"ch" + f[1:4]} if f.startswith("ś") else set())
+    vocab = M["vocab"]
+    words = set()
+    for pre in prefixes:
+        i = bisect.bisect_left(vocab, pre)
+        while i < len(vocab) and vocab[i].startswith(pre):
+            words.add(vocab[i])
+            i += 1
+    cand = sorted({k for w in words if any(pat.fullmatch(x) for x in _initial_variants(w)) or w in voc
+                   for k in M["index"][w]})
+    hits = {}
+    for k in cand:
+        win = M["tokens"][k]
+        nxt = k + 1 < len(M["verses"]) and M["verses"][k + 1][0].rsplit(".", 1)[0] == M["verses"][k][0].rsplit(".", 1)[0]
+        if nxt:                      # a naming sentence may run into the next verse (1.100.17–18)
+            win = win + _ftokens(M["verses"][k + 1][1][0][2])
+        sc, why = _naming_score(win, name)
+        if why == "ablatives":
+            if M["verses"][k][0].rsplit(".", 1)[0] not in chapters:
+                continue
+            why = "the name with ablatives of reason, in a chapter of names"
+        if sc >= 2:
+            hits[k] = (sc, why)
+    groups = []
+    for k in sorted(hits):
+        sec = M["verses"][k][0].rsplit(".", 1)[0]
+        if groups and groups[-1]["sec"] == sec and k - groups[-1]["last"] <= merge_gap:
+            groups[-1]["last"] = k
+            groups[-1]["hits"].append(k)
+        else:
+            groups.append({"sec": sec, "first": k, "last": k, "hits": [k]})
+    for g in groups:
+        sec = g["sec"]
+        lo, hi = g["first"], g["last"]
+        while lo > 0 and g["first"] - lo < context and M["verses"][lo - 1][0].rsplit(".", 1)[0] == sec:
+            lo -= 1
+        while hi + 1 < len(M["verses"]) and hi - g["last"] < context and M["verses"][hi + 1][0].rsplit(".", 1)[0] == sec:
+            hi += 1
+        vs = []
+        for k in range(lo, hi + 1):
+            loc, lines = M["verses"][k]
+            v = {"ref": f"MBh {loc}", "text": " / ".join(x[2] for x in lines),
+                 "locus": f"{rel(P_MBH)}:{lines[0][0]}" + (f"-{lines[-1][0]}" if len(lines) > 1 else ""),
+                 "hit": k in hits}
+            if k in hits:
+                v["why"] = hits[k][1]
+            vs.append(v)
+        a, b = M["verses"][lo][0], M["verses"][hi][0]
+        first, last = M["verses"][lo][1][0][0], M["verses"][hi][1][-1][0]
+        out["passages"].append({"ref": f"MBh {a}" + (f"–{b.rsplit('.', 1)[1]}" if b != a else ""),
+                                "locus": f"{rel(P_MBH)}:{first}-{last}",
+                                "score": max(hits[k][0] for k in g["hits"]), "hits": len(g["hits"]), "verses": vs})
+    out["passages"].sort(key=lambda p: (-p["score"], -p["hits"]))
+    if limit is not None:
+        out["passages_found"] = len(out["passages"])
+        out["passages"] = out["passages"][:limit]
+    if not out["passages"]:
+        out["empty_reason"] = "no verse of the epic names this stem with a naming word and a cause"
+    return out
 
 
 def dictionary_senses(lemma: str) -> tuple[list[dict], list[dict], collections.Counter]:
-    """SKD and VCP records whose own head is the lemma. Returns (records, etymologies, excluded)."""
+    """SKD and VCP records whose own head is the lemma, each whole: its senses in source order with their
+    full text, the text before sense 1 (`preamble`), and its naming passages. Returns (records,
+    etymologies, excluded)."""
     keys = _lemma_keys(lemma)
     keyset = {_degeminate(k) for k in keys} | {k.rstrip("ःं") for k in keys}
     recs, etyms, excl = [], [], collections.Counter()
@@ -945,43 +1380,28 @@ def dictionary_senses(lemma: str) -> tuple[list[dict], list[dict], collections.C
             if name == "skd" and "कविकल्पद्रुमः" in t[:250]:
                 excl["skd_root_entries_left_to_root_record"] += 1
                 continue
-            head0 = re.split(r"[,\s]", t, maxsplit=1)[0]
-            h = _degeminate(nfc(head0)).rstrip("ःं,")
-            if h not in keyset and _degeminate(nfc(head0)) not in keyset and h.replace(" ", "") not in keyset:
+            head0 = (t.split(",", 1)[0] if name == "skd" else re.split(r"\s", t, maxsplit=1)[0])
+            if _head_key(head0) not in keyset:
                 excl[f"{name}_key_head_mismatch"] += 1
                 continue
             locus = f"{rel(P_SKD if name == 'skd' else P_VCP)}#{i} ({where})"
-            if name == "skd":
-                p = _skd_parse(t)
-                rec = {"work": "Śabdakalpadruma", "head": iast(p["head"]), "gender": iast(p["gender"]),
-                       "senses": p["senses"], "locus": locus, "full_chars": len(t)}
-                if p["dropped_segments"]:
-                    excl["skd_quotation_or_encyclopedic_segments"] += p["dropped_segments"]
-                if p["etym"]:
-                    etyms.append({"source": "Śabdakalpadruma", **_quote(p["etym"], 400), "locus": locus,
-                                  "_deva": p["etym"]})
-            else:
-                m = _VCP_GENDER.match(t)
-                head = m.group(1) if m else t.split()[0]
-                gender = m.group(2) if m else ""
-                after = t[m.end():] if m else t[len(head):]
-                first_num = re.search(r"(?:^|\s)१\s", after)
-                etym = re.split(r"।", after[: first_num.start()] if first_num else after, maxsplit=1)[0].strip()
-                senses = _vcp_senses(t)
-                rec = {"work": "Vācaspatya", "head": iast(head), "gender": iast(gender), "senses": senses,
-                       "locus": locus, "full_chars": len(t)}
-                if not senses:
-                    body = after[len(etym):] if etym and after.startswith(etym) else after
-                    body = body.split("“")[0].strip(" ।,")
-                    if body:
-                        q = _quote(body, 240)
-                        senses = [{"n": None, "gloss": q["text"],
-                                   **({"truncated_chars": q["truncated_chars"]} if "truncated_chars" in q else {})}]
-                        rec["senses"] = senses
-                        rec["unnumbered"] = True
-                if etym and len(etym) < 200:
-                    etyms.append({"source": "Vācaspatya", **_quote(etym), "locus": locus, "_deva": etym})
+            p = _skd_parse(t, locus) if name == "skd" else _vcp_parse(t, locus)
+            rec = {"work": "Śabdakalpadruma" if name == "skd" else "Vācaspatya", "head": iast(_head_key(p["head"])),
+                   "gender": iast(p["gender"]), "locus": locus, "full_chars": len(t)}
+            if p["etym"]:
+                rec["etymology"] = iast(p["etym"])
+            if p.get("preamble"):
+                rec["preamble"] = iast(p["preamble"])
+            rec["senses"] = p["senses"]
+            if name == "vcp" and not p["numbered"]:
+                rec["unnumbered"] = True
+            rec["naming"] = _naming_in_entry(iast(t), lemma)
             recs.append(rec)
+            if name == "skd" and p["etym"]:
+                etyms.append({"source": "Śabdakalpadruma", **_quote(p["etym"], 400), "locus": locus,
+                              "_deva": p["etym"]})
+            if name == "vcp" and p["etym"] and len(p["etym"]) < 200:
+                etyms.append({"source": "Vācaspatya", **_quote(p["etym"]), "locus": locus, "_deva": p["etym"]})
     return recs, etyms, excl
 
 
@@ -1528,6 +1948,9 @@ def _clean_internal(items: list[dict]) -> list[dict]:
     return [{k: v for k, v in x.items() if not k.startswith("_")} for x in items]
 
 
+EPIC_NAMING_LIMIT = 6   # epic naming passages kept in a record (best first); name_passages() gives all
+
+
 def _lexical_core(lemma: str) -> dict:
     lemma = _validate_lemma(lemma)
     excl = collections.Counter()
@@ -1564,6 +1987,11 @@ def _lexical_core(lemma: str) -> dict:
                 root_cands[dp].append(f"artha '{st}' named in the derivations or commentaries")
                 break
     derivations = (_clean_internal([{**x, "kind": "etymology"} for x in d_etyms]) + n_ders + ders)
+    naming = [{"source": r["work"], "locus": r["locus"], **x} for r in d_recs for x in r.get("naming", [])]
+    epic = name_passages(lemma, limit=EPIC_NAMING_LIMIT)
+    naming += [{"source": "Mahābhārata (BORI constituted text)", "ref": p["ref"], "locus": p["locus"], "score": p["score"],
+                "why": "; ".join(sorted({v["why"] for v in p["verses"] if v["hit"]})), "verses": p["verses"]}
+               for p in epic["passages"]]
     rec = {
         "schema": SCHEMA_LEMMA, "lemma": lemma, "devanagari": deva(lemma),
         "derivations": derivations,
@@ -1573,6 +2001,7 @@ def _lexical_core(lemma: str) -> dict:
         "senses": {"kosha": k_senses, "skd_vcp": d_recs, "nirukta": n_senses, "nighantu": gh,
                    "amara_commentaries": comm},
         "reverse_senses": reverse,
+        "naming": naming,
         "excluded": {k: v for k, v in sorted(excl.items()) if v},
         "missing": dict(ALWAYS_MISSING),
     }
@@ -1594,6 +2023,11 @@ def _lexical_core(lemma: str) -> dict:
         rec["empty_reason"]["derivations"] = "no Uṇādi vṛtti, SKD/VCP etymology, Kāśikā udāharaṇa, nirvacana or Dhātuvṛtti derivative list names it"
     if not reverse:
         rec["empty_reason"]["reverse_senses"] = "no nānārtha entry gives this word as the sense of another"
+    if not naming:
+        rec["empty_reason"]["naming"] = ("no SKD/VCP passage labelled or quoted as the word's nirukti, and " +
+                                         epic.get("empty_reason", "no epic naming verse"))
+    if epic.get("passages_found", 0) > EPIC_NAMING_LIMIT:
+        rec["excluded"]["epic_naming_passages_beyond_limit"] = epic["passages_found"] - EPIC_NAMING_LIMIT
     return rec
 
 
@@ -1715,29 +2149,58 @@ def _part_candidates(left: str) -> list[str]:
         c.append(left[:-1] + "t")
     if left.endswith("ā"):
         c.append(left[:-1] + "a")
+    if left.endswith("aṃ") and len(left) > 3:          # aluk: dhanaṃ-jaya, paraṃ-tapa
+        c.append(left[:-1])
     return c
 
 
+VOWELS_IAST = "aāiīuūṛṝḷeo"
 # closed-class first members (pronominal compound stems and nominal prefixes); no kośa files them
 CLOSED_FIRST_MEMBERS = {"mad", "mat", "tvad", "tvat", "asmad", "yuṣmad", "tad", "tat", "yad", "yat", "etad", "etat",
                         "sa", "a", "an", "su", "dus", "dur", "nis", "nir", "sva"}
+PRIVATIVE = {"a", "an"}
+
+
+def _phonemes(s: str) -> int:
+    """Letters of an IAST word, an aspirate counting as one (gha is two, hasra five)."""
+    return len(re.sub(r"([kgcjṭḍtdpb])h", r"\1", s))
+
+
+def _kosha_head(stem: str) -> bool:
+    return bool(_lemma_keys(stem) & _kosha_heads())
+
+
+def _plain_member(m: str, first: bool) -> bool:
+    """A member a split of a headword may have: a kośa headword (Amarakośa, Halāyudha, Vaijayantī) of at
+    least three letters, or a privative a-/an- before a kośa headword of five (checked by the caller)."""
+    return (first and m in PRIVATIVE) or (m not in CLOSED_FIRST_MEMBERS and _phonemes(m) >= 3 and _kosha_head(m))
 
 
 @functools.lru_cache(maxsize=50_000)
 def split_compound(lemma: str, max_parts: int = 4) -> tuple[str, ...] | None:
-    """Members of a compound stem that no source files as a headword, by splitting it into attested
-    stems. Among all splits into at most ``max_parts`` attested stems the one with fewest parts wins, then
-    the one whose shortest part is longest, then the longest total (sandhi undone). Vowel sandhi at the
-    junction is undone for a long ā (a+a, a+ā); n-stems are tried for a first member in -a/-i
-    (ātma -> ātman). Returns None when no split is attested."""
-    if max_parts < 2 or len(lemma) < 4:
+    """Members of a compound stem, by splitting it into attested stems. Among all splits into at most
+    ``max_parts`` attested stems the one with fewest parts wins, then the one with fewest sandhi changes,
+    then the one whose shortest part is longest, then the longest total (sandhi undone). Vowel sandhi at
+    the junction is undone for a long ā (a+a, a+ā) and for e/o (a+ī, a+u: hṛṣīk-eśa -> hṛṣīka, īśa);
+    n-stems are tried for a first member in -a/-i (ātma -> ātman) and an aluk -aṃ is read as -a (dhanaṃjaya
+    -> dhana, jaya).
+    A stem that a source files as a headword (sahasra, vāyu, anala, yathā) is split only into plain words:
+    every member a kośa headword of three letters or more, a closed pronominal stem never, a privative a-/an-
+    only before a kośa headword of five letters or more (asaṃśaya -> a, saṃśaya; akarman -> a, karman; never
+    sa-hasra, va-ayu, an-ala, a-nala, a-para, yat-hā). Returns None when no split qualifies, and for an
+    inflected form (final ḥ or ṃ)."""
+    if max_parts < 2 or len(lemma) < 4 or lemma[-1] in "ḥṃ":
         return None
+    strict = exact_stem_attested(lemma)
     options = []
     for i in range(1, len(lemma) - 1):
         left, right = lemma[:i], lemma[i:]
         pairs = [(lc, right, int(lc != left)) for lc in _part_candidates(left)]
         if left.endswith("ā"):
             pairs += [(left[:-1] + "a", "a" + right, 1), (left[:-1] + "a", "ā" + right, 1)]
+        if right[:1] in ("e", "o") and left[-1:] not in VOWELS_IAST and len(right) > 2:
+            for v in (("ī", "i") if right[0] == "e" else ("u", "ū")):
+                pairs.append((left + "a", v + right[1:], 1))
         for lc, rc, changed in pairs:
             if lc not in CLOSED_FIRST_MEMBERS and (len(lc) < 2 or reject_reason(lc)):
                 continue
@@ -1747,6 +2210,10 @@ def split_compound(lemma: str, max_parts: int = 4) -> tuple[str, ...] | None:
                 sub = split_compound(rc, max_parts - 1)
                 if sub:
                     options.append(((lc,) + sub, changed + 1))
+    if strict:
+        options = [(o, ch) for o, ch in options
+                   if all(_plain_member(m, k == 0) for k, m in enumerate(o))
+                   and not (o[0] in PRIVATIVE and _phonemes(o[1]) < 5)]
     if not options:
         return None
     return max(options, key=lambda o: (-len(o[0]), -o[1], min(len(x) for x in o[0]), sum(len(x) for x in o[0]),
