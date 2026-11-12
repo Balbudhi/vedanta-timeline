@@ -14,7 +14,7 @@
             "discipline"
           ],
           "glossaryKey": "yoga",
-          "note": "12.1 yogavittamāḥ, 12.6 ananyena yogena, 12.9 abhyāsa-yogena, 12.11 mad-yogam: the Gītā's own term; no English carries it.",
+          "note": "Owner decision 2026-11-11: yoga is kept in Sanskrit wherever it is the Gītā's own term, which is one concept the text defines (2.48, 2.50), compounds (karma-, buddhi-, jñāna-, bhakti-, dhyāna-, abhyāsa-yoga) and names Kṛṣṇa by (yogeśvara; 9.5 yogam aiśvaram). It is never split into English words by context. yogin is kept likewise. The verb √yuj is translated (yukta row, 'yoked'), so 7.1 yogaṃ yuñjan keeps its root echo as 'yoking yoga'. Open: yogakṣema (2.45, 9.22), where the kośas give a separate sense, prāpti 'acquisition', not yet decided. Earlier note: 12.1 yogavittamāḥ, 12.6 ananyena yogena, 12.9 abhyāsa-yogena, 12.11 mad-yogam.",
           "iast_forms": [
             "yoga",
             "yogī",
@@ -1341,6 +1341,12 @@
       "version": "2-ch12-meaning",
       "by": "owner decision 2026-08-01, reaffirmed 2026-11-10",
       "changes": "krodha → preserve (kept in Sanskrit like kāma; sense id 'system'); 'anger', 'angry', 'wrath', 'rage' forbidden; the match no longer includes kopa. The 2026-11-08 entry 'krodha row added (anger)', made by the lead, was wrong: it contradicted the owner's decision."
+    },
+    {
+      "date": "2026-11-11",
+      "version": "2-ch12-meaning",
+      "by": "owner decision 2026-11-11",
+      "changes": "yoga: preserve confirmed for the Gītā's term in all its places and compounds (practice, concentration, union, Kṛṣṇa's yoga); not split by context. The check that every governed place prints 'yoga' enforces it; no forbidden words added, because compounds such as abhyāsa-yoga ('practice') and yoga-bala ('power') render their other member in the same place. yogakṣema left open as a separate sense. Follows the word-first test in which split English renderings ('self-yoking discipline', 'mind-yoking concentration') were rejected."
     }
   ]
 }
