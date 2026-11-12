@@ -14,7 +14,7 @@
             "discipline"
           ],
           "glossaryKey": "yoga",
-          "note": "Owner decision 2026-11-11: yoga is kept in Sanskrit wherever it is the Gītā's own term, which is one concept the text defines (2.48, 2.50), compounds (karma-, buddhi-, jñāna-, bhakti-, dhyāna-, abhyāsa-yoga) and names Kṛṣṇa by (yogeśvara; 9.5 yogam aiśvaram). It is never split into English words by context. yogin is kept likewise. The verb √yuj is translated (yukta row, 'yoked'), so 7.1 yogaṃ yuñjan keeps its root echo as 'yoking yoga'. Open: yogakṣema (2.45, 9.22), where the kośas give a separate sense, prāpti 'acquisition', not yet decided. Earlier note: 12.1 yogavittamāḥ, 12.6 ananyena yogena, 12.9 abhyāsa-yogena, 12.11 mad-yogam.",
+          "note": "Owner decision 2026-11-11: yoga is kept in Sanskrit wherever it is the Gītā's own term, which is one concept the text defines (2.48, 2.50), compounds (karma-, buddhi-, jñāna-, bhakti-, dhyāna-, abhyāsa-yoga) and names Kṛṣṇa by (yogeśvara; 9.5 yogam aiśvaram). It is never split into English words by context. Owner, 2026-11-11: the other words built on yoga that are not the term itself (saṃyoga, viyoga, yogakṣema, and the like) are rendered in English: a word of the yoke family (yoke, conjunction, disjunction, junction; same root *yewg-), a formation or a phrase, decided per word in the word stage. Open: yogin, and whether a compound holding the term (karma-yoga, yogeśvara) keeps 'yoga' for that member. The verb √yuj is translated (yukta row, 'yoked'), so 7.1 yogaṃ yuñjan keeps its root echo as 'yoking yoga'. yogakṣema (2.45, 9.22) has the kośas' separate sense prāpti 'acquisition'. Earlier note: 12.1 yogavittamāḥ, 12.6 ananyena yogena, 12.9 abhyāsa-yogena, 12.11 mad-yogam.",
           "iast_forms": [
             "yoga",
             "yogī",
@@ -1347,6 +1347,12 @@
       "version": "2-ch12-meaning",
       "by": "owner decision 2026-11-11",
       "changes": "yoga: preserve confirmed for the Gītā's term in all its places and compounds (practice, concentration, union, Kṛṣṇa's yoga); not split by context. The check that every governed place prints 'yoga' enforces it; no forbidden words added, because compounds such as abhyāsa-yoga ('practice') and yoga-bala ('power') render their other member in the same place. yogakṣema left open as a separate sense. Follows the word-first test in which split English renderings ('self-yoking discipline', 'mind-yoking concentration') were rejected."
+    },
+    {
+      "date": "2026-11-11",
+      "version": "2-ch12-meaning",
+      "by": "owner decision 2026-11-11",
+      "changes": "yoga note: words built on yoga that are not the term are rendered in English (yoke-family cognates, formations or phrases). The earlier note 'yogin is kept likewise' was the lead's inference, not the owner's; yogin is open."
     }
   ]
 }
