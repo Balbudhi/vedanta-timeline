@@ -376,23 +376,12 @@ Highest-value MISSING Sanskrit texts that are most-cited by major thinkers and m
   818,875  data/sources/english/whitehead/b30010238.txt
   721,295  data/sources/english/whitehead/in.ernet.dli.2015.506439.txt
 1,263,098  data/sources/english/whitehead/processrealityes0000unse.txt
-  765,389  data/sources/german/adorno/DialecticOfEnlightenmentTheodorW.AdornoMaxHorkheimer.txt
-  956,058  data/sources/german/adorno/TheodorAdorno-NegativeDialektik.txt
-  309,761  data/sources/german/adorno/adorno_jargon.txt
-  972,220  data/sources/german/adorno/theodor-adorno-dialectica-negativa-1975.txt
 1,782,434  data/sources/german/freud/Freud1919Traumdeutung5teK.txt
 1,117,600  data/sources/german/freud/Freud_1900_Die_Traumdeutung_k.txt
 1,457,578  data/sources/german/freud/b3136696x.txt
 1,226,133  data/sources/german/hegel/phaenomenologie_des_geistes.txt
 1,391,964  data/sources/german/hegel/wissenschaft_der_logik.txt
-1,769,757  data/sources/german/heidegger/being-and-time-martin-heidegger-1962.txt
-  423,797  data/sources/german/heidegger/heidegger-what-is-metaphysics-1928.txt
-1,166,672  data/sources/german/heidegger/heideggermartinseinundzeit_20200121.txt
-1,439,373  data/sources/german/heidegger/martin-heidegger-ser-y-tiempo-sein-und-zeit-1927.txt
-  512,520  data/sources/german/heidegger/martinheideggerparmenides.txt
   925,778  data/sources/german/husserl/HusserlErfahrungUndUrteil.txt
-1,137,962  data/sources/german/husserl/IdeasPartIi.txt
-  430,550  data/sources/german/husserl/husserl-edmund.-meditaciones-cartesianas-ocr-1996.txt
 1,203,690  data/sources/german/husserl/ideenzueinerrein00unse.txt
 1,096,854  data/sources/german/husserl/in.ernet.dli.2015.188260.txt
 1,785,110  data/sources/german/husserl/logischeuntersuc00hussuoft.txt

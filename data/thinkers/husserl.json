@@ -86,19 +86,6 @@
       "summary": "This on-disk text is being wired into the Source tab as a citation witness for Edmund Husserl, k Printed in Germany. The entry is intentionally minimal: it records the routed file and basic bibliographic shape so the site can surface the source while fuller review waits. A later pass should tighten the title, edition, and passage coverage against the on-disk witness.",
       "entry_status": "wired-on-disk",
       "key_passage_ids": []
-    },
-    {
-      "work_id": "husserl-edmund-meditaciones-cartesianas-ocr-1996",
-      "title": "Husserl Edmund. Meditaciones Cartesianas Ocr 1996",
-      "title_iast": "Husserl Edmund. Meditaciones Cartesianas Ocr 1996",
-      "language": "german",
-      "source_status": "acceptable-on-disk",
-      "ascription_tier": "securely-authored",
-      "ascription_notes": "Routed from the 2026-05-10 Tier-1 publication backlog as an on-disk source witness.",
-      "genre": "monograph",
-      "summary": "This on-disk text is being wired into the Source tab as a citation witness for Edmund Husserl, Husserl Edmund. Meditaciones Cartesianas Ocr 1996. The entry is intentionally minimal: it records the routed file and basic bibliographic shape so the site can surface the source while fuller review waits. A later pass should tighten the title, edition, and passage coverage against the on-disk witness.",
-      "entry_status": "wired-on-disk",
-      "key_passage_ids": []
     }
   ],
   "entry_status": "stub-from-backlog",
