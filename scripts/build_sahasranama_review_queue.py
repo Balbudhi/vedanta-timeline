@@ -32,7 +32,7 @@ def walk(blocks: list[dict], pointer: str):
     for index, block in enumerate(blocks):
         location = f"{pointer}/{index}"
         yield block, location
-        if block.get("type") == "footnote":
+        if block.get("type") in {"footnote", "reviewed-passage-group"}:
             yield from walk(block.get("blocks", []), f"{location}/blocks")
 
 
@@ -40,7 +40,7 @@ def surfaces(blocks: list[dict], pointer: str):
     """Select renderer-consumed payloads; don't count hidden alternate copies."""
     for index, block in enumerate(blocks):
         location = f"{pointer}/{index}"
-        if block.get("type") == "footnote":
+        if block.get("type") in {"footnote", "reviewed-passage-group"}:
             if block.get("formula_payload"):
                 yield block["formula_payload"], f"{location}/formula_payload", block
             else:
@@ -51,7 +51,7 @@ def surfaces(blocks: list[dict], pointer: str):
                 yield payload, f"{location}/display_payload", block
             else:
                 yield {"words": block.get("display_words", [])}, f"{location}/display_words", block
-        elif block.get("type") in {"gita-quote", "sanskrit-quote"}:
+        elif block.get("type") in {"gita-quote", "sanskrit-quote", "sanskrit-unit"}:
             yield block, location, block
         else:
             for annotation_index, annotation in enumerate(block.get("inline_sanskrit", [])):
@@ -111,7 +111,11 @@ def build_report(source: dict, reader: dict) -> dict:
             if not words:
                 issue(number, location, "EMPTY_PUBLIC_WORD_PAYLOAD", "Renderer-selected Sanskrit payload has no words.")
                 continue
-            unit_hash = digest(json.dumps({"payload": payload, "context": block.get("text", "")},
+            unit_hash = digest(json.dumps({"payload": payload, "context": block.get("text", ""),
+                                          "display_devanagari": block.get("display_devanagari"),
+                                          "display_translation": block.get("display_translation"),
+                                          "site_literal": block.get("site_literal"),
+                                          "evidence_role": block.get("evidence_role")},
                                          ensure_ascii=False, sort_keys=True).encode())
             unit_id = f"unit-{number}-{digest(location.encode())[:12]}"
             unit_ids.append(unit_id)

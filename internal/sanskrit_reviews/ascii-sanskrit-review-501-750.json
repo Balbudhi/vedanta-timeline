@@ -54,6 +54,8 @@
     "name-554-paragraph-0-ascii-0",
     "name-554-paragraph-0-ascii-1",
     "name-555-paragraph-0-ascii-0",
+    "name-555-paragraph-2-ascii-0",
+    "name-555-paragraph-2-ascii-1",
     "name-558-paragraph-0-ascii-0",
     "name-558-paragraph-0-ascii-1",
     "name-563-paragraph-0-ascii-0",
@@ -347,6 +349,43 @@
     "name-750-paragraph-0-ascii-0"
   ],
   "rows": {
+    "name-555-paragraph-2-ascii-0": {
+      "decision": "accept",
+      "canonical_iast": "aśvattha",
+      "popup": {
+        "english": "aśvattha tree",
+        "english_slots": "{0:aśvattha tree}",
+        "english_source": "site-literal-translation",
+        "words": [{
+          "i": 0, "deva": "अश्वत्थ", "iast": "aśvattha",
+          "gloss": "aśvattha tree",
+          "parts": [{"form": "aśvattha", "gloss": "aśvattha tree"}],
+          "stem": "aśvattha-", "root": null,
+          "affix": "Uninflected Sanskrit name used within the author's English translation",
+          "morph": "Masculine nominal stem quoted in English; no Sanskrit case ending is printed here",
+          "derivation_scope": {"status": "withheld", "reason": "This occurrence identifies the tree in the translation; its deeper etymological analysis remains in the independent linguistic-review queue."},
+          "evidence": {"text_witness": "Chinmayananda, Thousand Ways to the Transcendental, PDF p. 153 / printed p. 149; restored English translation and adjacent Kaṭha 2.3.1 fragment", "grammar_witnesses": ["Aṣṭādhyāyī 1.2.45 अर्थवदधातुरप्रत्ययः प्रातिपदिकम्; primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt line 120 and paired raw/panini/sutrapatha/ashtadhyayi.json record 12045; nominal-stem classification only"], "review_method": "scan-checked occurrence and nominal-stem identification; not a completed etymological review"}
+        }]
+      }
+    },
+    "name-555-paragraph-2-ascii-1": {
+      "decision": "accept",
+      "canonical_iast": "Kaṭha",
+      "popup": {
+        "english": "Kaṭha Upaniṣad",
+        "english_slots": "{0:Kaṭha Upaniṣad}",
+        "english_source": "site-literal-translation",
+        "words": [{
+          "i": 0, "deva": "कठ", "iast": "Kaṭha",
+          "gloss": "Kaṭha Upaniṣad",
+          "parts": [{"form": "Kaṭha", "gloss": "short title of the Kaṭha Upaniṣad"}],
+          "stem": "kaṭha-", "root": null,
+          "affix": "Uninflected short title in an English bibliographic reference",
+          "morph": "Proper name of a work; the citation supplies no Sanskrit case ending",
+          "evidence": {"text_witness": "Chinmayananda, Thousand Ways to the Transcendental, PDF p. 153 / printed p. 149: Katha Ch. II-VI-1; local Kaṭha-bhāṣya witness kau_6.1/2,3.1", "grammar_witnesses": ["Aṣṭādhyāyī 1.2.45 अर्थवदधातुरप्रत्ययः प्रातिपदिकम्; primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt line 120 and paired raw/panini/sutrapatha/ashtadhyayi.json record 12045; nominal-stem classification only"], "review_method": "scan-checked bibliographic occurrence; no verbal derivation asserted"}
+        }]
+      }
+    },
     "name-501-paragraph-0-ascii-0": {
       "decision": "accept",
       "canonical_iast": "kapiḥ",

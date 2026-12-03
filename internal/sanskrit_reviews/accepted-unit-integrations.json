@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "scope": "Five independently accepted units in three names; not complete-reader approval",
+  "batches": [
+    {
+      "name_number": 403,
+      "producer": {
+        "path": "internal/sanskrit_reviews/verified-pilot/name-0403.json",
+        "sha256": "59a02582a08b302fc4bc79a9a81af238ffffb2b4cdd3903147b9a168cb37ff1a"
+      },
+      "packet": {
+        "path": "internal/sanskrit_reviews/reader-packets/name-0403.json",
+        "sha256": "4c4afb5192877d68779e919e80f220cb091a09a2ce3e241046bcfd07d9115c1c"
+      },
+      "review": {
+        "path": "internal/sanskrit_reviews/verified-pilot/independent-review-0011-0403.json",
+        "sha256": "2acaf58708d9d605f3b488ef4198354296ca05b5513646f86b8ce82eabe1fb6a"
+      },
+      "unit_ids": [
+        "name-0403-dharayati-iti-dharmah",
+        "name-0403-katha-1-1-21-fragment"
+      ],
+      "targets": [
+        {
+          "footnote_id": "cm-vs-fn-p122-n01",
+          "source_paragraph_index": 3,
+          "source_text": "“धारयति इति धर्मः।” “देवैरत्रापि विचिकित्सितं पुरा नहि सुविज्ञेयमणुरेष धर्मः।” — Kaṭhopaniṣad.",
+          "parts": [
+            {
+              "kind": "format",
+              "text": "“"
+            },
+            {
+              "kind": "unit",
+              "text": "धारयति इति धर्मः।",
+              "unit_id": "name-0403-dharayati-iti-dharmah",
+              "presentation_kind": "formula",
+              "citation": null
+            },
+            {
+              "kind": "format",
+              "text": "” “"
+            },
+            {
+              "kind": "unit",
+              "text": "देवैरत्रापि विचिकित्सितं पुरा नहि सुविज्ञेयमणुरेष धर्मः।",
+              "unit_id": "name-0403-katha-1-1-21-fragment",
+              "presentation_kind": "quotation",
+              "citation": {
+                "label": "Kaṭha 1.1.21",
+                "printed_label": "Kaṭhopaniṣad"
+              }
+            },
+            {
+              "kind": "format",
+              "text": "” — "
+            },
+            {
+              "kind": "attribution",
+              "text": "Kaṭhopaniṣad.",
+              "unit_id": "name-0403-katha-1-1-21-fragment"
+            }
+          ]
+        }
+      ],
+      "evidence_inputs": [
+        {
+          "path": "data/sources/sanskrit/vedic/katha_upanisad_sankara_bhasya_gretil.txt",
+          "sha256": "3054f718c80eca0f3a1df050e0564e42ef6c04af0b5f891c82b51639721cadcc",
+          "review_key": "katha_upanisad_sankara_bhasya_gretil"
+        },
+        {
+          "path": "internal/sanskrit_reviews/verified-pilot/witnesses/katha-1-1-21-collation.md",
+          "sha256": "e911c1a7b1e373c04dd3d511d037fbbdd7fb99edc52ab1a45120e087edc4359b",
+          "review_key": "katha_1_1_21_collation"
+        }
+      ]
+    },
+    {
+      "name_number": 836,
+      "producer": {
+        "path": "internal/sanskrit_reviews/verified-pilot/name-0836.json",
+        "sha256": "e41380e492fd184fe58e75883d4fcf54e1892f1c5627d4f0959aa62308bda1d2"
+      },
+      "packet": {
+        "path": "internal/sanskrit_reviews/reader-packets/name-0836.json",
+        "sha256": "6d237c8464d74d00c3318fd0f2216b3c190e1541d138315cb1e4139d339260ef"
+      },
+      "review": {
+        "path": "internal/sanskrit_reviews/verified-pilot/independent-review-0836.json",
+        "sha256": "e1dea968e1e9e395de00f01235ac23aa3d02e88aa87eea5a4ce6b02c2cd68b06"
+      },
+      "unit_ids": [
+        "name-0836-katha-1-2-20-fragment"
+      ],
+      "targets": [
+        {
+          "footnote_id": "cm-vs-fn-p217-n04",
+          "source_paragraph_index": 1,
+          "source_text": "“अणोरणीयान् महतो महीयान् आत्मास्य जन्तोर्निहितं गुहायाम् ।” (Anoraneeyaan mahato maheeyaan aatmaasya jantornihitam guhaayaam.) -Kaṭhopaniṣad I-ii-20.",
+          "parts": [
+            {
+              "kind": "format",
+              "text": "“"
+            },
+            {
+              "kind": "unit",
+              "text": "अणोरणीयान् महतो महीयान् आत्मास्य जन्तोर्निहितं गुहायाम् ।",
+              "unit_id": "name-0836-katha-1-2-20-fragment",
+              "presentation_kind": "quotation",
+              "citation": {
+                "label": "Kaṭha 1.2.20",
+                "printed_label": "Kaṭhopaniṣad I-ii-20"
+              },
+              "editorial_note": "The Sahasranāma print has a neuter/accusative ending here. The cited verse and Chinmayananda’s Kaṭha commentary give the masculine ending required by “the Self”. The printed wording remains preserved in the source record."
+            },
+            {
+              "kind": "format",
+              "text": "” "
+            },
+            {
+              "kind": "alternate",
+              "text": "(Anoraneeyaan mahato maheeyaan aatmaasya jantornihitam guhaayaam.)",
+              "unit_id": "name-0836-katha-1-2-20-fragment"
+            },
+            {
+              "kind": "format",
+              "text": " -"
+            },
+            {
+              "kind": "attribution",
+              "text": "Kaṭhopaniṣad I-ii-20.",
+              "unit_id": "name-0836-katha-1-2-20-fragment"
+            }
+          ]
+        }
+      ],
+      "evidence_inputs": [
+        {
+          "path": "data/sources/sanskrit/vedic/katha_upanisad_sankara_bhasya_gretil.txt",
+          "sha256": "3054f718c80eca0f3a1df050e0564e42ef6c04af0b5f891c82b51639721cadcc",
+          "review_key": "gretel_katha_bhasya"
+        }
+      ]
+    },
+    {
+      "name_number": 1,
+      "producer": {
+        "path": "internal/sanskrit_reviews/verified-pilot/name-0001-inline-quotes.json",
+        "sha256": "03d3dddd14b45b64fdd18e2a8c01f5913476b9b753972e72cc0ffca86c4e700b"
+      },
+      "packet": {
+        "path": "internal/sanskrit_reviews/reader-packets/name-0001.json",
+        "sha256": "2429a1df63200a82a2964b5ea51def27d9d69d55fe762b2a822be17cfa075423"
+      },
+      "review": {
+        "path": "internal/sanskrit_reviews/verified-pilot/independent-review-0001-inline-quotes.json",
+        "sha256": "0b9202a9d32d567ff0a55ad03b439e3331faf7278c5c3eed7bde0c022a833b1d"
+      },
+      "unit_ids": [
+        "name-0001-mandukya-1-fragment",
+        "name-0001-gita-8-13-fragment"
+      ],
+      "targets": [
+        {
+          "container": "body",
+          "target_id": "name-0001-closing-quotations",
+          "source_paragraph_index": 0,
+          "source_start": 686,
+          "source_end": 1062,
+          "source_text": "It is only when intellectually, we view the Lord that we come to recognise Him as the 'cause' for the universe. When viewed through contemplation, since the effect is nothing other than the cause, there can be no world other than Him. In fact, there is nothing other than the Supreme. In the Māṇḍūkya Upaniṣad we read 'oṃkāra evedam sarvam'. In Gītā 'oṃ ity ekākṣaraṃ brahma'.",
+          "parts": [
+            {
+              "kind": "prose",
+              "text": "It is only when intellectually, we view the Lord that we come to recognise Him as the 'cause' for the universe. When viewed through contemplation, since the effect is nothing other than the cause, there can be no world other than Him. In fact, there is nothing other than the Supreme. In the Māṇḍūkya Upaniṣad we read ",
+              "display_text": "It is only when intellectually, we view the Lord that we come to recognise Him as the 'cause' for the universe. When viewed through contemplation, since the effect is nothing other than the cause, there can be no world other than Him. In fact, there is nothing other than the Supreme. In the Māṇḍūkya Upaniṣad we read:"
+            },
+            {
+              "kind": "format",
+              "text": "'"
+            },
+            {
+              "kind": "unit",
+              "text": "oṃkāra evedam sarvam",
+              "unit_id": "name-0001-mandukya-1-fragment",
+              "presentation_kind": "quotation",
+              "citation": {
+                "label": "Māṇḍūkya 1 · Śaṅkara’s commentary",
+                "printed_label": "Māṇḍūkya Upaniṣad"
+              }
+            },
+            {
+              "kind": "format",
+              "text": "'. "
+            },
+            {
+              "kind": "prose",
+              "text": "In Gītā ",
+              "display_text": "In Gītā:"
+            },
+            {
+              "kind": "format",
+              "text": "'"
+            },
+            {
+              "kind": "unit",
+              "text": "oṃ ity ekākṣaraṃ brahma",
+              "unit_id": "name-0001-gita-8-13-fragment",
+              "presentation_kind": "quotation",
+              "citation": {
+                "label": "Gītā 8.13",
+                "printed_label": "Gītā"
+              }
+            },
+            {
+              "kind": "format",
+              "text": "'."
+            }
+          ]
+        }
+      ],
+      "evidence_inputs": [
+        {
+          "path": "data/sources/sanskrit/vedic/mandukya_upanisad_gretil.txt",
+          "sha256": "2e8ce06926ea3656e3aa8c04f855d5b22421aaabff72aed508454d28ee758f35",
+          "review_key": "mandukya_gretil"
+        },
+        {
+          "path": "data/sources/sanskrit/vedanta/bhagavadgita_mula_bori.txt",
+          "sha256": "da795ffd6b3b21eb03c6fbd36f80f5690a1bd4d1d4799816af7268a9e332de41",
+          "review_key": "bhagavadgita_mula_bori"
+        },
+        {
+          "path": "data/sources/sanskrit/vedanta/shankara_gita_bhasya.txt",
+          "sha256": "fe767c12f60516ae5762f35d3763df5ee5bbaa4cc04c49af5c2a5e5754da65d7",
+          "review_key": "shankara_gita_bhasya"
+        }
+      ]
+    }
+  ]
+}

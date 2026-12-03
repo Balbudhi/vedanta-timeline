@@ -58,6 +58,19 @@ extra competing translation in the main reading flow.
    corroborates use of that reading in another modern commentary; it does not
    establish independent manuscript transmission.
 
+5. **Chinmayananda, Kaṭhopaniṣad**, revised edition, publisher's note dated
+   1 January 2015. Local file:
+   `/Users/eeshan/Zotero/storage/JDZIMFF2/Swami Chinmayananda - Katha Upanishad.pdf`.
+   SHA-256:
+   `dce4139dac2f08fd06966c55b514f8d8abc4f957ebeb3aa44b232b22d9a3521d`.
+   PDF page 72 / printed page 46 was rendered and visually inspected. Mantra
+   1.1.21 prints **सुविज्ञेयम्** in its continuous Sanskrit and Roman text;
+   its separate word gloss says **easy to understand**. His translation treats
+   the subject as subtle and difficult to understand. This confirms use of the
+   reading in his own Upaniṣad commentary. It is evidence of the author's
+   reading and interpretation, not a reason to replace the site's literal
+   translation with an unattributed excerpt from a different book.
+
 ## Required consequence for the candidate data
 
 - Keep the printed string unchanged in `source_text`.

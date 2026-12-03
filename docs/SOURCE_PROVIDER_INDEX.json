@@ -1,0 +1,1303 @@
+{
+  "scope": "Union of all 91 provider rows in the four named local registry/intake documents; repeats preserved. Audit scopes explicit; not a global database census.",
+  "rows": [
+    {
+      "id": "provider-row-001",
+      "label": "E-Bharatisampat",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 49,
+      "description": "9,519 uploaded books; 5,576 searchable records; public metadata, Unicode readers, and account-gated e-books | Primary catalogue and authenticated-download queue; do not confuse e-book reader with clean text | Complete title sweep for all 368 current Sanskrit gaps, 2026-08-19",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "local-direct",
+      "jyotish_absence_claim": false,
+      "search_scope": "Complete retained 4241-row Unicode title catalog screened; 46 selected title candidates inspected; 41 curated request outcomes plus eight paged readers recorded. Not all scan-only metadata searched.",
+      "evidence_catalog": "expanded-ebs-inspection.json"
+    },
+    {
+      "id": "provider-row-002",
+      "label": "SARIT",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 50,
+      "description": "Named-edition TEI, per-file editorial headers and licences | First-choice scholarly digital witness; preserve TEI header | Complete 88-file corpus sweep",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-003",
+      "label": "GRETIL",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 51,
+      "description": "Large Sanskrit corpus with mixed legacy/TEI quality | Candidate discovery; assess each header/edition, never infer proofing from format | Existing full catalogue/filename sweep; use recorded candidates",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-004",
+      "label": "Muktabodha",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 52,
+      "description": "Śaiva/Śākta/Tantra corpus with IAST/Devanāgarī downloads and catalogue metadata | Direct paired-witness intake for relevant named thinkers; retain both scripts | Full local 569-record catalogue audit",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "traditional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-traditional.json"
+    },
+    {
+      "id": "provider-row-005",
+      "label": "Sanskrit Wikisource",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 53,
+      "description": "Revisioned Unicode community transcription | Candidate source, capture revision/oldid and collate | Full 32,430-title dump compared to current gaps",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "traditional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-traditional.json"
+    },
+    {
+      "id": "provider-row-006",
+      "label": "Sanskrit Documents",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 54,
+      "description": "Volunteer Unicode HTML/ITX with contributor fields | Candidate/discovery source; respect page permission notice and collate | Full 87-page sitemap, 9,823 records compared to current gaps",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "traditional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-traditional.json"
+    },
+    {
+      "id": "provider-row-007",
+      "label": "Ambuda",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 55,
+      "description": "Readable/downloadable Sanskrit texts with proofing indicators | Working witness only when source identity and proofing status are retained | Targeted validated route; expand through work partitions",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "traditional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-traditional.json"
+    },
+    {
+      "id": "provider-row-008",
+      "label": "DSBC",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 56,
+      "description": "Buddhist Digital Sanskrit Canon reader/transcriptions | Read/collate/bibliography only; its policy does not authorise republication | Buddhist gap sweep complete",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "supporting",
+      "jyotish_absence_claim": false,
+      "search_scope": "Actual entrypoint/retained corpus description reviewed. Buddhist, Dharma/Vedic, grammatical/lexical or translation-recovery scope; no named priority Jyotish body established in this inspection. Not a claim of absence from all holdings; task-specific lead required before deeper search.",
+      "evidence_catalog": "provider-access.json"
+    },
+    {
+      "id": "provider-row-009",
+      "label": "JainQQ / Jain eLibrary",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 57,
+      "description": "Large Jain scan library with page images, download controls, Book Text, and Romanized Text | Downloadable scan/OCR intake and edition/collation source; do not mistake its raw OCR/romanization for a proofread clean witness | Jain gap sweep complete",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "traditional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-traditional.json"
+    },
+    {
+      "id": "provider-row-010",
+      "label": "Project Madurai",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 58,
+      "description": "Headered Unicode Tamil originals | Native-language primary witness candidate; retain header and follow redistribution condition | Relevant Tamil thinker sweep complete",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "traditional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-traditional.json"
+    },
+    {
+      "id": "provider-row-011",
+      "label": "Marathi Wikisource",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 59,
+      "description": "Revisioned Marathi public transcription | Native-language primary witness candidate; capture revision and sample | Relevant Marathi thinker sweep complete",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "traditional",
+      "jyotish_absence_claim": false,
+      "search_scope": "Regional Wikisource search documented in specialist audit; no whole-site absence claim.",
+      "evidence_catalog": "audit-traditional.json"
+    },
+    {
+      "id": "provider-row-012",
+      "label": "Vachana Sanchaya",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 60,
+      "description": "Research Vachana corpus with author/verse citations | Allama discovery/collation route; text-data licence still unclear | Relevant Kannada thinker sweep complete",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "traditional",
+      "jyotish_absence_claim": false,
+      "search_scope": "Actual tradition-specific entrypoint reviewed; not a target-title holdings search. No relevant original-language lead established; retain as conditional regional/tradition collection, not searched-absent.",
+      "evidence_catalog": "audit-traditional.json"
+    },
+    {
+      "id": "provider-row-013",
+      "label": "madhva.in",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 61,
+      "description": "Structured Madhva Sanskrit/roman reader | Comparison/source-provenance lead; site-wide rights notice prevents automatic copying | Relevant Sarvamūla subset checked",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "traditional",
+      "jyotish_absence_claim": false,
+      "search_scope": "Actual tradition-specific entrypoint reviewed; not a target-title holdings search. No relevant original-language lead established; retain as conditional regional/tradition collection, not searched-absent.",
+      "evidence_catalog": "audit-traditional.json"
+    },
+    {
+      "id": "provider-row-014",
+      "label": "Tattvavada E-LIB",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 62,
+      "description": "Multilingual bibliographic directory | Discover print/Drive links only; current typed links are stubs | Madhva bibliography checked",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "traditional",
+      "jyotish_absence_claim": false,
+      "search_scope": "Actual tradition-specific entrypoint reviewed; not a target-title holdings search. No relevant original-language lead established; retain as conditional regional/tradition collection, not searched-absent.",
+      "evidence_catalog": "audit-traditional.json"
+    },
+    {
+      "id": "provider-row-015",
+      "label": "Acharya.org",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 63,
+      "description": "Śrīvaiṣṇava catalogue | Bibliographic only for the missing primary works | Śrīvaiṣṇava catalogue checked",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "traditional",
+      "jyotish_absence_claim": false,
+      "search_scope": "Actual tradition-specific entrypoint reviewed; not a target-title holdings search. No relevant original-language lead established; retain as conditional regional/tradition collection, not searched-absent.",
+      "evidence_catalog": "audit-traditional.json"
+    },
+    {
+      "id": "provider-row-016",
+      "label": "raw_etexts / GitHub aggregators",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 64,
+      "description": "Broad raw/derived corpora | Discovery metadata only, unless traced to a direct authorised source | GitHub audit complete",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-017",
+      "label": "ashtadhyayi.com data",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 65,
+      "description": "Structured grammatical texts, root/list and lexical data | Already used by Prakriya; distinguish textual witnesses, merged layers and generated resources | September 21 acquisition recorded in Prakriya commit `e9450010`; resolve repository URLs from its source manifest",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "supporting",
+      "jyotish_absence_claim": false,
+      "search_scope": "Actual entrypoint/retained corpus description reviewed. Buddhist, Dharma/Vedic, grammatical/lexical or translation-recovery scope; no named priority Jyotish body established in this inspection. Not a claim of absence from all holdings; task-specific lead required before deeper search.",
+      "evidence_catalog": "provider-access.json"
+    },
+    {
+      "id": "provider-row-018",
+      "label": "Samsaadhanii SCL",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 66,
+      "description": "Sanskrit computational resources, including dhātu/kośa texts | Use named textual files and edition provenance; analyzers/generated output are not source witnesses | Prakriya already holds root-commentary and lexical inputs; adding this row is not a new acquisition",
+      "urls": [
+        "https://github.com/samsaadhanii/scl"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "supporting",
+      "jyotish_absence_claim": false,
+      "search_scope": "Actual entrypoint/retained corpus description reviewed. Buddhist, Dharma/Vedic, grammatical/lexical or translation-recovery scope; no named priority Jyotish body established in this inspection. Not a claim of absence from all holdings; task-specific lead required before deeper search.",
+      "evidence_catalog": "provider-access.json"
+    },
+    {
+      "id": "provider-row-019",
+      "label": "sanskrit-kosha",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 67,
+      "description": "Sanskrit lexical texts with source metadata | Compare exact editions and retain computational annotations separately in reproducible derivatives | September 21 Prakriya acquisition already recorded Vaijayantī/Halāyudha copies; use that result",
+      "urls": [
+        "https://github.com/sanskrit-kosha/kosha"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-020",
+      "label": "NDLI",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 95,
+      "description": "Federated edition, scan and regional-language discovery; DLI is one underlying provider | Browser queries and login gate tested; route source IDs to original provider; no current public search API verified",
+      "urls": [
+        "https://www.ndl.gov.in/ndl_ch"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "traditional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-traditional.json"
+    },
+    {
+      "id": "provider-row-021",
+      "label": "PANDiT",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 96,
+      "description": "Author/work/commentary identities, manuscript shelfmarks, catalog extracts and edition references | Live work page and export control inspected after user verification; full published metadata snapshot audited; catalog leads only",
+      "urls": [
+        "https://panditproject.org/search"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-022",
+      "label": "Pāṇḍitya / SETI",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 97,
+      "description": "Work-ID joins, e-text locations and bounded graph exploration | Documented API tested; 2025-11-07 snapshots retrieved and structurally audited; first recommended automation adapter, not installed",
+      "urls": [
+        "https://panditya.info/seti"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-023",
+      "label": "Gyan Bharatam",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 98,
+      "description": "Institutional manuscript discovery, extent and item-specific image access | Search and one detailed private/incomplete record tested; `.com` redirected to `.gov.in`; post-login access unverified",
+      "urls": [
+        "https://gyanbharatam.gov.in/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "traditional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-traditional.json"
+    },
+    {
+      "id": "provider-row-024",
+      "label": "NMM / Pandulipi Patala",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 99,
+      "description": "Legacy manuscript catalog leads and repository identification | NMM timeout; Pandulipi Patala certificate failure; no search coverage claimed, migration completeness unknown",
+      "urls": [
+        "https://www.namami.gov.in/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "traditional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-traditional.json"
+    },
+    {
+      "id": "provider-row-025",
+      "label": "Shodhganga / IndCat",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 100,
+      "description": "Theses, embedded-edition leads, university holdings and bibliographies | Both browser searches tested; IndCat metadata-only thesis and Shodhganga chapter-file list inspected; no thesis acquired",
+      "urls": [
+        "https://shodhganga.inflibnet.ac.in/",
+        "https://indcat.inflibnet.ac.in/index.php/main/theses"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "traditional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-traditional.json"
+    },
+    {
+      "id": "provider-row-026",
+      "label": "IFP Digital Collections",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 101,
+      "description": "Śaiva and other manuscript/transcript witnesses; bundle-level provenance | Catalog search, T0179 candidate and T0962c control inspected; T0179 PDF header available; item-level rights and full page verification still required",
+      "urls": [
+        "https://digitalcollections.ifpindia.org/s/manuscripts/page/index-list"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "traditional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-traditional.json"
+    },
+    {
+      "id": "provider-row-027",
+      "label": "IGNCA Kalānidhi",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 102,
+      "description": "Cross-institution catalogs, microfilm identifiers and copy-request routes | Official descriptions inspected; several live requests timed out; distinguish holdings metadata from downloadable images",
+      "urls": [
+        "https://ignca.gov.in/online-digital-resources/manuscripts/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "traditional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-traditional.json"
+    },
+    {
+      "id": "provider-row-028",
+      "label": "Vedic Heritage",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 103,
+      "description": "Vedic text/recension and recitation comparison | Indexed Kaṭha text inspected, encoding issue observed; direct fetch denied; no clean witness admitted",
+      "urls": [
+        "https://vedicheritage.gov.in/upanishads/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-029",
+      "label": "Internet Archive",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 104,
+      "description": "Existing scan intake, including DLI-origin materials | Already used locally; metadata/file-list API tested on an NDLI result; scan/OCR derivatives remain one witness family",
+      "urls": [
+        "https://archive.org/developers/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "traditional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-traditional.json"
+    },
+    {
+      "id": "provider-row-030",
+      "label": "HathiTrust",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 105,
+      "description": "Edition and volume identity plus rights metadata | Identifier API tested; not a keyword-search or full-book-download API",
+      "urls": [
+        "https://www.hathitrust.org/member-libraries/resources-for-librarians/data-resources/bibliographic-api/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "supporting",
+      "jyotish_absence_claim": false,
+      "search_scope": "Bibliographic/edition route; direct Hathi API-doc route returned403, web discovery checked named Sarvartha variants without a qualifying typed original. Account holdings not searched.",
+      "evidence_catalog": "provider-access.json"
+    },
+    {
+      "id": "provider-row-031",
+      "label": "HANSEL",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 106,
+      "description": "Versioned TXT/TEI candidates with detailed edition and digitization metadata | Updated Sep 30: all nine metadata entries assessed; Prameyasaṃgraha original/intermediate/project texts retrieved as a supplementary grammar candidate. Preserve damage, uncertainty brackets and item license",
+      "urls": [
+        "https://github.com/tylergneill/hansel-data"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-032",
+      "label": "DiPAL / DCV",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 107,
+      "description": "Digambara philosopher bibliography and encoded Sanskrit texts | Updated Sep 30: Aṣṭasahasrī and selected Tattvārthaślokavārttika body retrieved. TEI is embedded in `script#sample-xml`; retain author layers and header. Earlier web-tool failure did not mean unavailable text",
+      "urls": [
+        "https://www.dipal.org/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-033",
+      "label": "Vātāyana / Pramāṇa NLP",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 108,
+      "description": "Searchable philosophical Sanskrit, parallels and source metadata | Updated Sep 30: typed Nyāyakandalī, Vyomavatī, Candrānanda, Muktivāda and selected bodies retrieved. Proofreading/extent limits apply; Tattvacintāmaṇi metadata lags its body. Pin commit and retain original provenance",
+      "urls": [
+        "https://github.com/tylergneill/pramana-nlp"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-034",
+      "label": "DCS",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 109,
+      "description": "Typed source passages and annotated-corpus leads | Oct 2: official repository inventoried (271 exported work folders); 82 selected files projected from literal source text, with sentence-ID/span replay. Partial coverage; reconstructed/model annotations excluded. Old full-dump Drive link returns 404",
+      "urls": [
+        "https://github.com/OliverHellwig/sanskrit/tree/master/dcs"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-035",
+      "label": "Sanskrit Library / TITUS",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 110,
+      "description": "Typed scholarly text, edition and Vedic-recension discovery | Oct 2: actual public text-service requests recovered from its client; Aṣṭādhyāyī/Kāśikā/Mahābhāṣya/Ṛgveda-Prātiśākhya bodies retained with source IDs/apparatus. Five other reader bodies fail; catalogue presence is not successful acquisition. Native accent notation retained, unqualified",
+      "urls": [
+        "https://www.sanskritlibrary.org/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-036",
+      "label": "UT Austin Sanskrit resources",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 111,
+      "description": "Named-edition Dharmaśāstra and Upaniṣad transcriptions | Official resource pages inspected; linked documents not acquired",
+      "urls": [
+        "https://sites.utexas.edu/sanskrit/resources/dharmasastra/dharmasutras/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "supporting",
+      "jyotish_absence_claim": false,
+      "search_scope": "Actual entrypoint/retained corpus description reviewed. Buddhist, Dharma/Vedic, grammatical/lexical or translation-recovery scope; no named priority Jyotish body established in this inspection. Not a claim of absence from all holdings; task-specific lead required before deeper search.",
+      "evidence_catalog": "provider-access.json"
+    },
+    {
+      "id": "provider-row-037",
+      "label": "NGMCP",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 112,
+      "description": "Nepalese Sanskrit manuscripts, reel/shelfmark identity and copy routes | Official current catalog pointers verified; already present in archive audit; no new work sweep",
+      "urls": [
+        "https://www.aai.uni-hamburg.de/en/forschung/ngmcp.html"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "traditional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-traditional.json"
+    },
+    {
+      "id": "provider-row-038",
+      "label": "rKTs / BDRC / CBETA / SAT and related archives",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 113,
+      "description": "Translation-preserved works and quotations | Reuse the [existing assessment](../audit/tibetan-chinese-recovery-2026-09-16/ARCHIVES.md) and PHASE3 results; not re-tested here",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "supporting",
+      "jyotish_absence_claim": false,
+      "search_scope": "Actual entrypoint/retained corpus description reviewed. Buddhist, Dharma/Vedic, grammatical/lexical or translation-recovery scope; no named priority Jyotish body established in this inspection. Not a claim of absence from all holdings; task-specific lead required before deeper search.",
+      "evidence_catalog": "provider-access.json"
+    },
+    {
+      "id": "provider-row-039",
+      "label": "JNU Computational Linguistics",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 125,
+      "description": "Lexical/text search, prose corpus, tagged samples and grammar lessons actually followed; no complete export of the outstanding classical commentaries established",
+      "urls": [
+        "https://sanskrit.jnu.ac.in/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "institutional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-institutional.json"
+    },
+    {
+      "id": "provider-row-040",
+      "label": "TDIL / Hyderabad tagged data",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 126,
+      "description": "Direct TDIL requests timed out; funded corpus/data download routes preserved via Hyderabad; datasets and underlying textual sources checked separately",
+      "urls": [
+        "https://tdil-dc.in/",
+        "https://sanskrit.uohyd.ac.in/scl/GOLD_DATA/tagged_data.html"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "institutional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-institutional.json"
+    },
+    {
+      "id": "provider-row-041",
+      "label": "LDC-IL Sanskrit release",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 127,
+      "description": "September 2026 parallel corpus; description and public sample retained. Full dataset not acquired; not a named classical-commentary recovery",
+      "urls": [
+        "https://data.ldcil.org/products/sanskrit-parallel-text-corpus-linguistic-features-and-structures"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "institutional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-institutional.json"
+    },
+    {
+      "id": "provider-row-042",
+      "label": "Bharatavani Sanskrit",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 128,
+      "description": "Actual grammar/language book records and category pages retained; 22 inspected records explicitly say Login to Read, with edition/language qualifications",
+      "urls": [
+        "https://bharatavani.in/sanskrit/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "institutional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-institutional.json"
+    },
+    {
+      "id": "provider-row-043",
+      "label": "LINGUINDIC",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 129,
+      "description": "76 returned work records and 102 passage records retained; author/work/edition bibliography leads. Prakriyākaumudī, Rūpāvatāra, Pradīpa/Uddyota work records were not full Sanskrit bodies",
+      "urls": [
+        "https://www.linguindic.com/data/api/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "institutional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-institutional.json"
+    },
+    {
+      "id": "provider-row-044",
+      "label": "Central Sanskrit University e-books / library index",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 130,
+      "description": "Actual grammatical/semantic PDFs and Śābdikābharaṇam Unicode pages captured. Legacy-font extraction and editorial contamination remain explicit; campus-produced PDFs are not automatically clean text",
+      "urls": [
+        "https://www.sanskrit.nic.in/ebooks.php",
+        "https://library.sanskrit.ac.in/ebooks.php"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "institutional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-institutional.json"
+    },
+    {
+      "id": "provider-row-045",
+      "label": "University of Hyderabad Digital Resources",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 131,
+      "description": "All 91 catalogue rows retained; selected original/proofread branches and typed archives captured with credits. Sandhi split, tagging and generated tools are comparison data",
+      "urls": [
+        "https://sanskrit.uohyd.ac.in/Corpus/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "institutional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-institutional.json"
+    },
+    {
+      "id": "provider-row-046",
+      "label": "Digital KoshaSHRI, Deccan College",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 132,
+      "description": "Source bibliography and historical quotation leads; not complete copies of the cited works",
+      "urls": [
+        "https://koshashri-dc.ac.in/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-047",
+      "label": "NSU publications, TTD e-books, Osmania Sanskrit Academy",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 133,
+      "description": "Publication/catalogue and acquisition routes inspected; item-level typed-text availability must be checked",
+      "urls": [
+        "https://nsktu.ac.in/storage/2025/09/OUR-PUBLICATIONS-09.09.2025.pdf",
+        "https://ebooks.tirumala.org/",
+        "https://sanskritacademy.net/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "institutional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-institutional.json"
+    },
+    {
+      "id": "provider-row-048",
+      "label": "Somnath institutional repository guide, SRSRI",
+      "origin": "vedanta-timeline/docs/SOURCE_DATABASE_REGISTRY.md",
+      "line": 134,
+      "description": "Additional publication/manuscript/scan leads; provider-wide body coverage is not claimed",
+      "urls": [
+        "https://sites.google.com/view/sssulibrary/jyotih-institutional-repository",
+        "https://srsri.org/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "institutional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-institutional.json"
+    },
+    {
+      "id": "provider-row-049",
+      "label": "HANSEL",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 16,
+      "description": "Prameyasaṃgraha original/intermediate/project text; ending missing, related editorial representations. Current project body checked unchanged.",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-050",
+      "label": "Vātāyana / Pramāṇa NLP",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 17,
+      "description": "Actual philosophical Sanskrit bodies and metadata; 13 meaning/grammar-philosophy comparisons consolidated. Not the missing full Pāṇinian commentaries.",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-051",
+      "label": "DiPAL / DCV",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 18,
+      "description": "Encoded Vidyānanda text and Alaṅkāra layers retained with provenance; selected coverage/layer qualification pending.",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-052",
+      "label": "Pāṇḍitya / SETI / PANDiT",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 19,
+      "description": "Work/author identities and text-location joins; catalogue records are not book bodies. Snapshot/live-query scope retained.",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-053",
+      "label": "Sanskrit Library / TITUS",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 20,
+      "description": "Actual public reader service supplies Aṣṭādhyāyī, Kāśikā, Mahābhāṣya and Ṛgveda-Prātiśākhya; IDs/apparatus/native accents preserved. Five tested bodies fail; full coverage/reading quality unproved.",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-054",
+      "label": "DCS",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 21,
+      "description": "Official downloadable typed source passages work; 82 selected export files, explicit partial extent. Model/reconstructed annotation fields excluded.",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-055",
+      "label": "Hyderabad / CIIL / TDIL-funded resources",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 22,
+      "description": "Original/proofread Unicode bodies and DOC resources; nine body variants projected with source maps. Directory/metadata/extent/artifact limits retained.",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "institutional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-institutional.json"
+    },
+    {
+      "id": "provider-row-056",
+      "label": "JNU, LDC-IL, Bharatavani, CSU, IIT Bombay/Kanpur, LINGUINDIC and other institutions",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 23,
+      "description": "Current register supplies actual links and access results. NLP/lexical datasets, typed texts, bibliographic records, gates and failed routes are distinct; relevant item/body sweeps remain open.",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "institutional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-institutional.json"
+    },
+    {
+      "id": "provider-row-057",
+      "label": "Central Sanskrit University",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 75,
+      "description": "Unicode framed book pages plus PDF text layers/legacy-font editions; retain campus and edition credits",
+      "urls": [
+        "https://www.sanskrit.nic.in/ebooks.php"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "institutional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-institutional.json"
+    },
+    {
+      "id": "provider-row-058",
+      "label": "University of Hyderabad Digital Resources",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 76,
+      "description": "Named raw/proofread texts and zipped typed files; split/tagged analyses are separate derivatives",
+      "urls": [
+        "https://sanskrit.uohyd.ac.in/Corpus/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "institutional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-institutional.json"
+    },
+    {
+      "id": "provider-row-059",
+      "label": "Deccan College Digital KoshaSHRI",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 77,
+      "description": "Historical dictionary's bibliography and source/quotation discovery; not full replacements for cited books",
+      "urls": [
+        "https://koshashri-dc.ac.in/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-060",
+      "label": "National Sanskrit University publications",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 78,
+      "description": "Edition and publication leads; a catalogue is not a clean-text download",
+      "urls": [
+        "https://nsktu.ac.in/storage/2025/09/OUR-PUBLICATIONS-09.09.2025.pdf"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "institutional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-institutional.json"
+    },
+    {
+      "id": "provider-row-061",
+      "label": "E-Bharatisampat",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 95,
+      "description": "Broad Sanskrit catalogue: Unicode downloads for some titles and page/PDF editions for many others. | Unicode text, page PDF, catalogue metadata. | First-pass source and page-witness acquisition; signed-in browser access may expose routes that public download calls do not.",
+      "urls": [
+        "https://www.ebharatisampat.in/about"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "local-direct",
+      "jyotish_absence_claim": false,
+      "search_scope": "Complete retained 4241-row Unicode title catalog screened; 46 selected title candidates inspected; 41 curated request outcomes plus eight paged readers recorded. Not all scan-only metadata searched.",
+      "evidence_catalog": "expanded-ebs-inspection.json"
+    },
+    {
+      "id": "provider-row-062",
+      "label": "Sanskrit Wikisource",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 96,
+      "description": "Community Devanāgarī transcription with revision/page context. | MediaWiki API/wikitext/page transcription. | Typed parallel witness and page-alignment source; clean projection still needs transport cleanup/collation.",
+      "urls": [
+        "https://sa.wikisource.org/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "traditional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-traditional.json"
+    },
+    {
+      "id": "provider-row-063",
+      "label": "GRETIL",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 97,
+      "description": "Scholarly e-texts, especially IAST/TEI. | Plaintext/TEI/HTML. | Parallel reading, transliteration and collation source; not automatic authority over another edition.",
+      "urls": [
+        "https://gretil.sub.uni-goettingen.de/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-064",
+      "label": "Samsaadhanii / SCL",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 98,
+      "description": "Structured root/lexical texts, page-linked tools and transcriptions. | XML/HTML/WX/JSON. | Root, dhātu and lexical witness acquisition; preserve source attributes in apparatus.",
+      "urls": [
+        "https://github.com/samsaadhanii/scl"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "supporting",
+      "jyotish_absence_claim": false,
+      "search_scope": "Actual entrypoint/retained corpus description reviewed. Buddhist, Dharma/Vedic, grammatical/lexical or translation-recovery scope; no named priority Jyotish body established in this inspection. Not a claim of absence from all holdings; task-specific lead required before deeper search.",
+      "evidence_catalog": "provider-access.json"
+    },
+    {
+      "id": "provider-row-065",
+      "label": "Sanskrit Library",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 99,
+      "description": "Scholarly indices, grammar relation data, page routes, variant/edition information. | Web index/page images/structured data. | Locator and independent checking; do not mistake indices for complete prose texts.",
+      "urls": [
+        "https://samagra.sanskritlibrary.org/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-066",
+      "label": "Internet Archive / DLI",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 100,
+      "description": "Historical scans, JP2/PDF, hOCR, DjVu XML/OCR. | Page scan plus derived OCR. | Primary page-witness recovery source for long works; OCR only locates passages.",
+      "urls": [
+        "https://archive.org/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "traditional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-traditional.json"
+    },
+    {
+      "id": "provider-row-067",
+      "label": "SARIT",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 101,
+      "description": "Curated TEI scholarly editions. | TEI/XML/EPUB/PDF. | Prefer when a title exists; preserve TEI rather than flattening it.",
+      "urls": [
+        "https://sarit.indology.info/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-068",
+      "label": "Muktabodha / IFP",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 102,
+      "description": "E-texts, manuscript and page collections. | E-text/manuscript image/catalogue. | Discovery and manuscript recovery, especially beyond core Pāṇinian material.",
+      "urls": [
+        "https://muktabodha.org/digital-library/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "traditional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-traditional.json"
+    },
+    {
+      "id": "provider-row-069",
+      "label": "SanskritDocuments",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 103,
+      "description": "Public text/transcription leads, including accent material. | ITRANS/Devanāgarī/HTML. | Candidate/parallel witness; record its source and terms before corpus admission.",
+      "urls": [
+        "https://sanskritdocuments.org/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "traditional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-traditional.json"
+    },
+    {
+      "id": "provider-row-070",
+      "label": "Ambuda",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 104,
+      "description": "Digital library/reader and community texts. | Web text/reader data. | Title-specific discovery and potential parallel text.",
+      "urls": [
+        "https://ambuda.org/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "traditional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-traditional.json"
+    },
+    {
+      "id": "provider-row-071",
+      "label": "NGMCP / IGNCA",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 105,
+      "description": "Manuscript catalogues, incipits, folios, occasionally images. | Catalogue/manuscript metadata/image. | Recension and manuscript evidence; not a complete text unless images cover it.",
+      "urls": [
+        "https://www-archiv.fdm.uni-hamburg.de/ngmcp/",
+        "https://ignca.gov.in/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "traditional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-traditional.json"
+    },
+    {
+      "id": "provider-row-072",
+      "label": "CDSL / DCS",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 106,
+      "description": "Dictionaries, lemmata, annotated text. | Database/annotation. | Lexical and evaluation comparison; never an edition or runtime rule authority.",
+      "urls": [
+        "https://www.sanskrit-lexicon.uni-koeln.de/",
+        "https://dcs.uni-hd.de/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-073",
+      "label": "IIT Kanpur / Sanskrit Heritage",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 107,
+      "description": "NLP/morphology and Sanskrit tools. | Tool output/models. | Evaluation and comparison only; not a source-text authority.",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-074",
+      "label": "Tibetan/Chinese digital collections",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 108,
+      "description": "Possible translations/manuscripts of texts absent in Indic sources. | Translation/manuscript/catalogue. | Targeted recovery only; translation cannot silently replace Sanskrit witness text.",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "supporting",
+      "jyotish_absence_claim": false,
+      "search_scope": "Actual entrypoint/retained corpus description reviewed. Buddhist, Dharma/Vedic, grammatical/lexical or translation-recovery scope; no named priority Jyotish body established in this inspection. Not a claim of absence from all holdings; task-specific lead required before deeper search.",
+      "evidence_catalog": "provider-access.json"
+    },
+    {
+      "id": "provider-row-075",
+      "label": "GitHub / GitLab public repositories",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 109,
+      "description": "Source repositories, mirrors, data releases and code-searchable transcriptions. | Repository/file tree/API. | Typed-witness discovery; record commit/path and distinguish mirrors from independent editions.",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-076",
+      "label": "HathiTrust / Google Books / WorldCat / MIT discovery / JSTOR",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 110,
+      "description": "Institutional holdings, scans, scholarly editions and bibliographic routes. | Catalogue, page image, restricted text. | Authenticated and institutional acquisition lane; record exact logged query/result, never infer absence from a public search.",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "supporting",
+      "jyotish_absence_claim": false,
+      "search_scope": "Bibliographic/edition route; direct Hathi API-doc route returned403, web discovery checked named Sarvartha variants without a qualifying typed original. Account holdings not searched.",
+      "evidence_catalog": "provider-access.json"
+    },
+    {
+      "id": "provider-row-077",
+      "label": "eGangotri and institutional scan routes",
+      "origin": "prakriya/docs/SANSKRIT_SOURCE_DATABASE_LEDGER.md",
+      "line": 111,
+      "description": "Additional Indic-language and institutional digitisation discovery. | Catalogue/page scan/metadata. | Included from the Vedānta Timeline acquisition methodology; grammar-title coverage remains query-recorded work.",
+      "urls": [
+        "https://egangaotripublisher.com/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "traditional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-traditional.json"
+    },
+    {
+      "id": "provider-row-078",
+      "label": "Hyderabad Digital Resources / government-funded tagged data",
+      "origin": "prakriya/research/recovery-v1/source-readiness-20261002/institutional/README.md",
+      "line": 18,
+      "description": "Consumed the earlier 91-row acquisition and followed annotation/download links. The raw/proofread texts, typed archives, POS, dependency and split-data branches differ | Source texts remain usable acquisition candidates; annotations are separate comparison/evaluation data. The item “Pāṇinīyavyākaraṇam” is a mixed English/Sanskrit discussion of Patañjali, not a complete Mahābhāṣya replacement",
+      "urls": [
+        "https://sanskrit.uohyd.ac.in/Corpus/",
+        "https://sanskrit.uohyd.ac.in/scl/GOLD_DATA/tagged_data.html"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "institutional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-institutional.json"
+    },
+    {
+      "id": "provider-row-079",
+      "label": "JNU Computational Linguistics",
+      "origin": "prakriya/research/recovery-v1/source-readiness-20261002/institutional/README.md",
+      "line": 19,
+      "description": "Followed lexical resources, Vedānta search, modern prose corpus, tagsets and grammar teaching pages; retained an actual tagged text sample | The inspected search menu includes Vedic/philosophical/lexical collections; the grammar teaching page lists lessons. The tested Nirukta GET response is retained but no successful whole-work export is established",
+      "urls": [
+        "https://sanskrit.jnu.ac.in/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "institutional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-institutional.json"
+    },
+    {
+      "id": "provider-row-080",
+      "label": "LDC-IL dataset release",
+      "origin": "prakriya/research/recovery-v1/source-readiness-20261002/institutional/README.md",
+      "line": 20,
+      "description": "Public description identifies a 15 September 2026 Sanskrit release: 5,332 sentences/phrases, 159 grammatical categories. Documentation and sample downloaded | This is a recent structural parallel corpus; not evidence that the listed missing classical commentaries are included. Public sample: 7,400 lines, 50 explicitly Sanskrit-labelled lines. Whole dataset not purchased or acquired",
+      "urls": [
+        "https://data.ldcil.org/products/sanskrit-parallel-text-corpus-linguistic-features-and-structures"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "institutional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-institutional.json"
+    },
+    {
+      "id": "provider-row-081",
+      "label": "Bharatavani Sanskrit",
+      "origin": "prakriya/research/recovery-v1/source-readiness-20261002/institutional/README.md",
+      "line": 21,
+      "description": "Catalogue/category pages and 22 actual grammar/language-related book records captured, including Kāśikā and Siddhāntakaumudī-related editions | All 22 inspected book pages explicitly say “Login to Read.” Several list Bengali, Hindi or multilingual editions. Source layers and actual accessible bodies remain unverified; not “no text” or clean Sanskrit replacements",
+      "urls": [
+        "https://bharatavani.in/sanskrit/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "institutional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-institutional.json"
+    },
+    {
+      "id": "provider-row-082",
+      "label": "Central Sanskrit University digital library",
+      "origin": "prakriya/research/recovery-v1/source-readiness-20261002/institutional/README.md",
+      "line": 22,
+      "description": "All 24 linked alphabetic directories inspected in addition to the previous e-book route. Retrieved A Concordance of Sanskrit Dhātupāṭhas, Dhātukośa and Bṛhad-Dhāturūpāvalī PDFs | Page/transcription comparison candidates. The concordance has no extracted text layer; its rendered cover names Gajanan Balkrishna Palsule, 1955, with an index of meanings. No new source is proofread/admitted",
+      "urls": [
+        "https://sanskrit.nic.in/DigitalBook/index.htm"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "institutional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-institutional.json"
+    },
+    {
+      "id": "provider-row-083",
+      "label": "IIT Kanpur / IIT Bombay CFILT",
+      "origin": "prakriya/research/recovery-v1/source-readiness-20261002/institutional/README.md",
+      "line": 23,
+      "description": "Dedicated `sanskrit.iitk.ac.in` URL failed DNS; current Gita Supersite and CFILT homepages were captured successfully | Preserve the distinct routes. Dedicated-host failure is not absence of material across an IIT. The underlying text/dataset inventories still need work-specific reconciliation",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "institutional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-institutional.json"
+    },
+    {
+      "id": "provider-row-084",
+      "label": "TDIL",
+      "origin": "prakriya/research/recovery-v1/source-readiness-20261002/institutional/README.md",
+      "line": 24,
+      "description": "Direct entry points timed out; their descriptions and Hyderabad's funded-corpus page supply routing evidence | Access remains unresolved. No negative title/availability result is inferred from timeout",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "institutional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-institutional.json"
+    },
+    {
+      "id": "provider-row-085",
+      "label": "Oxford LINGUINDIC",
+      "origin": "prakriya/research/recovery-v1/source-readiness-20261002/institutional/README.md",
+      "line": 25,
+      "description": "New useful bibliography/reference route; full returned work/passages API populations captured, including explicit Prakriyākaumudī, Rūpāvatāra, Pradīpa and Uddyota records | Those four work records link bibliographic references; no complete Sanskrit bodies were present, and none of the 102 passage records linked these four IDs. Metadata and curated linguistic categories are research/evaluation leads, not builder rules or a recovered whole book",
+      "urls": [
+        "https://www.linguindic.com/data/api/"
+      ],
+      "review": "scoped_provider_review",
+      "audit_group": "institutional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-institutional.json"
+    },
+    {
+      "id": "provider-row-086",
+      "label": "Sanskrit Library",
+      "origin": "prakriya/research/recovery-v1/typed-databases-20261002/README.md",
+      "line": 23,
+      "description": "**Aṣṭādhyāyī, Kāśikāvṛtti, Mahābhāṣya, Ṛgveda-Prātiśākhya**; extracted 11,139 provider-addressed units from the actual text service | Native SLP1 retained; source text separated from IDs, page labels and explicitly labelled English apparatus. Mahābhāṣya addresses span 1.1.1–8.4.68, but the first body is at Kielhorn I.37; the introductory āhnika is not established here. Completeness is not inferred from the final address. `[?]` uncertainties and native accent notation remain explicit; no unqualified Unicode accent conversion.",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-087",
+      "label": "University of Hyderabad / CIIL",
+      "origin": "prakriya/research/recovery-v1/typed-databases-20261002/README.md",
+      "line": 24,
+      "description": "**Pāribhāṣikapadārthasaṅgraha, Pariṣkāradarpaṇa, Śābdataraṅgiṇī, Śābdabodhavimarśa, Śabdalakṣaṇaprakāśikā, Vyutpattivādasiddhāntamālā, Vyutpattivāda**, plus two **Sāmānyanirukti** body variants | Native Devanāgarī text with source-header metadata moved to sidecars. The two Vyutpatti files have zero Latin-letter residue/replacement characters; that is a format observation, not proofreading. The Vyutpattivāda file ends at **द्वितीया प्रथमखण्डः**, so a whole-work claim is forbidden. The Siddhāntamālā ends with seventh-case completion and its Godavarman colophon. Other bodies retain `s`/`ss`, `OB`, or `refer text` artifacts requiring evidence-based repair. Sāmānyanirukti is a Nyāya work, not Yāska's Nirukta; its two files are variants, not proven consecutive parts or independent editions.",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "institutional",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-institutional.json"
+    },
+    {
+      "id": "provider-row-088",
+      "label": "DCS official repository",
+      "origin": "prakriya/research/recovery-v1/typed-databases-20261002/README.md",
+      "line": 25,
+      "description": "Literal Sanskrit `# text` fields extracted from all 82 selected files: Kāśikā (45), Nirukta (31), Amarakośa (2), Abhidhānacintāmaṇi (3), Paramānandīyanāmamālā (1) | 3,918 source sentences, sentence IDs, raw codepoint positions and Git blob verification. Excludes lemmas, reconstructed unsandhied forms and model dependency trees. Kāśikā is chiefly 1.1 plus 6.1.90; Nirukta covers selected I–II divisions; the kośas are selected divisions. Useful literal comparison text, not whole-commentary recovery. Provider explicitly says most commentaries are omitted from this export.",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-089",
+      "label": "HANSEL",
+      "origin": "prakriya/research/recovery-v1/typed-databases-20261002/README.md",
+      "line": 26,
+      "description": "Prameyasaṃgraha project/original/intermediate text representations consolidated | Current HEAD checked; project body byte-identical to September's capture. Its missing ending and uncertainty policy remain unresolved. Three editorial representations do not independently corroborate one another.",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-090",
+      "label": "Pramāṇa NLP",
+      "origin": "prakriya/research/recovery-v1/typed-databases-20261002/README.md",
+      "line": 27,
+      "description": "13 already-retrieved word-meaning/grammar-philosophy comparison bodies consolidated, including Nyāyakandalī, Vyomavatī, Candrānanda, Tattvacintāmaṇi, Śābarabhāṣya, Ślokavārttika/Kāśikā and Maṇḍana texts | Current repository commit unchanged. Inspect item metadata and root/commentary boundaries; these are supplementary sources, not replacements for the missing Pāṇinian commentaries. This consolidation is not a claim of 13 newly discovered works.",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    },
+    {
+      "id": "provider-row-091",
+      "label": "DiPAL/DCV",
+      "origin": "prakriya/research/recovery-v1/typed-databases-20261002/README.md",
+      "line": 28,
+      "description": "Aṣṭasahasrī, Tattvārthaślokavārttika and Alaṅkāra representation consolidated with prior raw/mapping evidence | Encoded philosophical Sanskrit useful for meaning/argument comparisons; distinct author layers and incomplete selected-representation coverage remain open. No Pradīpa/Uddyota substitution.",
+      "urls": [],
+      "review": "scoped_provider_review",
+      "audit_group": "typed-corpora",
+      "jyotish_absence_claim": false,
+      "search_scope": "See specialist audit and exact per-provider outcomes; entrypoint receipt alone is not title coverage.",
+      "evidence_catalog": "audit-typed-corpora.json"
+    }
+  ]
+}

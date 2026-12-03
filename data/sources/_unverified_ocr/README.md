@@ -49,3 +49,17 @@ licence at all and this repository is public:
 
 Both are also raw OCR. The underlying compositions are long out of copyright;
 what is unestablished is the status of these particular scans.
+
+## Language/tradition/thinker folders (added 2026-12-01)
+
+`german/`, `greek/`, `hindi/`, `latin/` and `sanskrit/` mirror the clean corpus
+layout (`data/sources/<language>/<tradition>/<thinker>/`). They hold raw
+archive.org OCR (`*_djvu.txt`, `*ocr*`) of public-domain printings (1785–1930) that
+were moved out of private research folders on 2026-12-01: Advaita works
+(Śrīharṣa, Sureśvara, Sarvajñātman, Ānandabodha, Prakāśānanda, Vidyāraṇya,
+Śaṅkara Gītābhāṣya ch. 18), grammar (Kaiyaṭa, Bhartṛhari with Helārāja),
+Mīmāṃsā, Śaiva and Śākta texts, Kundakunda, Vallabha, early translations
+(Wilkins, Schlegel, Jones, Bühler, Haldane), Hegel, Nietzsche, Humboldt,
+Trendelenburg and Anquetil-Duperron's *Oupnek'hat*. Each folder's
+`PROVENANCE.md` gives the source URL and former path. The same rule applies:
+none of these files may be cited until a reading is proofread against its scan.

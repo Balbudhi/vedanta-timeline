@@ -1,0 +1,459 @@
+{
+  "schema_version": "sanskrit-producer-review-v1",
+  "name_number": 836,
+  "source_packet_sha256": "6d237c8464d74d00c3318fd0f2216b3c190e1541d138315cb1e4139d339260ef",
+  "scope": {
+    "closed_unit_ids": [
+      "name-0836-katha-1-2-20-fragment"
+    ],
+    "producer_note": "This is a producer review only; independent linguistic review remains required."
+  },
+  "units": [
+    {
+      "id": "name-0836-katha-1-2-20-fragment",
+      "source_text": "अणोरणीयान् महतो महीयान् आत्मास्य जन्तोर्निहितं गुहायाम् ।",
+      "commentator_source_text": "अणोरणीयान् महतो महीयान् आत्मास्य जन्तोर्निहितं गुहायाम् ।",
+      "source_witnesses": [
+        {
+          "role": "printed_Chinmayananda_packet",
+          "path": "internal/sanskrit_reviews/reader-packets/name-0836.json",
+          "locus": "source_name.commentary; footnote cm-vs-fn-p217-n04, PDF p. 217 / printed p. 213",
+          "excerpt": "अणोरणीयान् महतो महीयान् आत्मास्य जन्तोर्निहितं गुहायाम् ।"
+        },
+        {
+          "role": "GRETIL_source_context",
+          "path": "data/sources/sanskrit/vedic/katha_upanisad_sankara_bhasya_gretil.txt",
+          "locus": "kau_2.20/1,2.20, line 327",
+          "excerpt": "aṇor aṇīyān mahato mahīyān ātmāsya jantor nihito guhāyām /"
+        }
+      ],
+      "textual_note": {
+        "printed_reading": "nihitaṃ",
+        "display_reading": "nihitaḥ",
+        "decision": "The author’s printed source layer is retained unchanged. The display reading follows the separately witnessed masculine nominative nihitaḥ; this is a documented textual normalization, not a claim that the print itself reads nihitaḥ.",
+        "author_evidence": {
+          "path": "/Users/eeshan/Zotero/storage/JDZIMFF2/Swami Chinmayananda - Katha Upanishad.pdf",
+          "sha256": "dce4139dac2f08fd06966c55b514f8d8abc4f957ebeb3aa44b232b22d9a3521d",
+          "loci": [
+            "PDF p. 155 / printed p. 129: verse reading nihito",
+            "PDF p. 156 / printed p. 130: निहितः — ‘is seated’"
+          ],
+          "rendered_pages": [
+            "/tmp/vsn-witness.LvqgmC/katha-p155.png",
+            "/tmp/vsn-witness.LvqgmC/katha-p156.png"
+          ]
+        }
+      },
+      "semantic_role": "partial Kaṭha Upaniṣad 1.2.20 citation in a Chinmayananda footnote.",
+      "normalization_notes": [
+        "Source text preserves the complete printed Devanāgarī substring, including nihitaṃ.",
+        "Displayed Devanāgarī follows the independently witnessed nihitaḥ; source segment 7 documents the exact printed-to-display divergence.",
+        "guhā is rendered ‘cavity’; ‘heart’ belongs to the cited author’s explanatory gloss, not to the fragment’s site-literal translation."
+      ],
+      "devanagari": "अणोरणीयान् महतो महीयान् आत्मास्य जन्तोर्निहितो गुहायाम् ।",
+      "iast": "aṇor aṇīyān mahato mahīyān ātmāsya jantor nihito guhāyām.",
+      "source_segments": [
+        {
+          "text": "अणोरणीयान् ",
+          "word_indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "महतो ",
+          "word_indices": [
+            2
+          ]
+        },
+        {
+          "text": "महीयान् ",
+          "word_indices": [
+            3
+          ]
+        },
+        {
+          "text": "आत्मास्य ",
+          "word_indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "text": "जन्तोर्निहितो ",
+          "word_indices": [
+            6,
+            7
+          ],
+          "source_text": "जन्तोर्निहितं ",
+          "textual_normalization": "nihitaṃ (printed) → nihitaḥ (display)"
+        },
+        {
+          "text": "गुहायाम् ।",
+          "word_indices": [
+            8
+          ]
+        }
+      ],
+      "english": "Smaller than the small, greater than the great, the Self of this living being is set in a cavity.",
+      "english_slots": "{1:Smaller} {0:than the small}, {3:greater} {2:than the great}, {4:the Self} {5:of this} {6:living being} {7:is set} {8:in a cavity}.",
+      "words": [
+        {
+          "i": 0,
+          "deva": "अणोः",
+          "iast": "aṇoḥ",
+          "gloss": "than the small/subtle",
+          "parts": [
+            {
+              "form": "aṇu",
+              "gloss": "small, subtle"
+            },
+            {
+              "form": "ṅasi",
+              "gloss": "ablative singular ending"
+            }
+          ],
+          "stem": "aṇu-",
+          "root": null,
+          "affix": "ṅasi (pañcamī ekavacana)",
+          "morph": "ablative singular masculine adjective; standard of comparison",
+          "evidence": {
+            "text_witness": "Kaṭha 1.2.20 display reading",
+            "grammar_witnesses": [
+              "Aṣṭādhyāyī 4.1.2 sup series"
+            ],
+            "review_method": "direct source reading and sandhi resolution"
+          },
+          "word_class": "nominal",
+          "inflection": {
+            "kind": "nominal",
+            "affix": "ṅasi (pañcamī ekavacana)",
+            "part_indices": [
+              1
+            ]
+          }
+        },
+        {
+          "i": 1,
+          "deva": "अणीयान्",
+          "iast": "aṇīyān",
+          "gloss": "smaller; subtler",
+          "parts": [
+            {
+              "form": "aṇu",
+              "gloss": "small, subtle"
+            },
+            {
+              "form": "īyasun",
+              "gloss": "comparative suffix"
+            },
+            {
+              "form": "su",
+              "gloss": "nominative singular ending"
+            }
+          ],
+          "stem": "aṇīyas-",
+          "root": null,
+          "affix": "īyasun (comparative) + su (prathamā ekavacana)",
+          "morph": "nominative singular masculine comparative adjective",
+          "evidence": {
+            "text_witness": "Kaṭha 1.2.20 display reading",
+            "grammar_witnesses": [
+              "Aṣṭādhyāyī 5.3.57 द्विवचनविभज्योपपदे तरबीयसुनौ",
+              "Aṣṭādhyāyī 4.1.2 स्वौजसमौट्छष्टाभ्याम्भिस्ङेभ्याम्भ्यस्ङसिभ्याम्भ्यस्ङसोसाङ्ङ्योस्सुप्",
+              "/Users/eeshan/Dev/prakriya/sources/raw/panini/sutrapatha/ashtadhyayi.json: 5.3.57, 4.1.2"
+            ],
+            "review_method": "direct source-text derivation"
+          },
+          "word_class": "nominal",
+          "inflection": {
+            "kind": "nominal",
+            "affix": "su (prathamā ekavacana)",
+            "part_indices": [
+              2
+            ]
+          }
+        },
+        {
+          "i": 2,
+          "deva": "महतः",
+          "iast": "mahataḥ",
+          "gloss": "than the great",
+          "parts": [
+            {
+              "form": "mahat",
+              "gloss": "great"
+            },
+            {
+              "form": "ṅasi",
+              "gloss": "ablative singular ending"
+            }
+          ],
+          "stem": "mahat-",
+          "root": null,
+          "affix": "ṅasi (pañcamī ekavacana)",
+          "morph": "ablative singular masculine adjective; standard of comparison",
+          "evidence": {
+            "text_witness": "Kaṭha 1.2.20 display reading",
+            "grammar_witnesses": [
+              "Aṣṭādhyāyī 4.1.2 sup series"
+            ],
+            "review_method": "direct source reading"
+          },
+          "word_class": "nominal",
+          "inflection": {
+            "kind": "nominal",
+            "affix": "ṅasi (pañcamī ekavacana)",
+            "part_indices": [
+              1
+            ]
+          }
+        },
+        {
+          "i": 3,
+          "deva": "महीयान्",
+          "iast": "mahīyān",
+          "gloss": "greater",
+          "parts": [
+            {
+              "form": "mahat",
+              "gloss": "great"
+            },
+            {
+              "form": "īyasun",
+              "gloss": "comparative suffix"
+            },
+            {
+              "form": "su",
+              "gloss": "nominative singular ending"
+            }
+          ],
+          "stem": "mahīyas-",
+          "root": null,
+          "affix": "īyasun (comparative) + su (prathamā ekavacana)",
+          "morph": "nominative singular masculine comparative adjective",
+          "evidence": {
+            "text_witness": "Kaṭha 1.2.20 display reading",
+            "grammar_witnesses": [
+              "Aṣṭādhyāyī 5.3.57 द्विवचनविभज्योपपदे तरबीयसुनौ",
+              "Aṣṭādhyāyī 4.1.2 स्वौजसमौट्छष्टाभ्याम्भिस्ङेभ्याम्भ्यस्ङसिभ्याम्भ्यस्ङसोसाङ्ङ्योस्सुप्",
+              "/Users/eeshan/Dev/prakriya/sources/raw/panini/sutrapatha/ashtadhyayi.json: 5.3.57, 4.1.2"
+            ],
+            "review_method": "direct source-text derivation"
+          },
+          "word_class": "nominal",
+          "inflection": {
+            "kind": "nominal",
+            "affix": "su (prathamā ekavacana)",
+            "part_indices": [
+              2
+            ]
+          }
+        },
+        {
+          "i": 4,
+          "deva": "आत्मा",
+          "iast": "ātmā",
+          "gloss": "the Self",
+          "parts": [
+            {
+              "form": "ātman",
+              "gloss": "self"
+            },
+            {
+              "form": "su",
+              "gloss": "nominative singular ending"
+            }
+          ],
+          "stem": "ātman-",
+          "root": null,
+          "affix": "su (prathamā ekavacana)",
+          "morph": "nominative singular masculine noun; subject",
+          "evidence": {
+            "text_witness": "Kaṭha 1.2.20 display reading",
+            "grammar_witnesses": [
+              "Aṣṭādhyāyī 4.1.2 sup series"
+            ],
+            "review_method": "nominal inflection; no unsupported deeper derivation asserted"
+          },
+          "word_class": "nominal",
+          "inflection": {
+            "kind": "nominal",
+            "affix": "su (prathamā ekavacana)",
+            "part_indices": [
+              1
+            ]
+          }
+        },
+        {
+          "i": 5,
+          "deva": "अस्य",
+          "iast": "asya",
+          "gloss": "of this",
+          "parts": [
+            {
+              "form": "idam",
+              "gloss": "this"
+            },
+            {
+              "form": "ṅas",
+              "gloss": "genitive singular ending"
+            }
+          ],
+          "stem": "idam- (asya form)",
+          "root": null,
+          "affix": "ṅas (ṣaṣṭhī ekavacana)",
+          "morph": "genitive singular masculine/neuter demonstrative pronoun",
+          "evidence": {
+            "text_witness": "Kaṭha 1.2.20 display reading",
+            "grammar_witnesses": [
+              "Aṣṭādhyāyī 2.3.50 षष्ठी शेषे",
+              "/Users/eeshan/Dev/prakriya/sources/raw/panini/sutrapatha/ashtadhyayi.json: 2.3.50"
+            ],
+            "review_method": "direct source reading"
+          },
+          "word_class": "nominal",
+          "inflection": {
+            "kind": "nominal",
+            "affix": "ṅas (ṣaṣṭhī ekavacana)",
+            "part_indices": [
+              1
+            ]
+          }
+        },
+        {
+          "i": 6,
+          "deva": "जन्तोः",
+          "iast": "jantoḥ",
+          "gloss": "of the living being",
+          "parts": [
+            {
+              "form": "jantu",
+              "gloss": "living being, creature"
+            },
+            {
+              "form": "ṅas",
+              "gloss": "genitive singular ending"
+            }
+          ],
+          "stem": "jantu-",
+          "root": null,
+          "affix": "ṅas (ṣaṣṭhī ekavacana)",
+          "morph": "genitive singular masculine noun",
+          "evidence": {
+            "text_witness": "Kaṭha 1.2.20 display reading",
+            "grammar_witnesses": [
+              "Aṣṭādhyāyī 2.3.50 षष्ठी शेषे",
+              "/Users/eeshan/Dev/prakriya/sources/raw/panini/sutrapatha/ashtadhyayi.json: 2.3.50"
+            ],
+            "review_method": "inflection secured; deeper lexical derivation withheld"
+          },
+          "word_class": "nominal",
+          "inflection": {
+            "kind": "nominal",
+            "affix": "ṅas (ṣaṣṭhī ekavacana)",
+            "part_indices": [
+              1
+            ]
+          }
+        },
+        {
+          "i": 7,
+          "deva": "निहितः",
+          "iast": "nihitaḥ",
+          "gloss": "set down; placed within",
+          "parts": [
+            {
+              "form": "ni-",
+              "gloss": "down, into"
+            },
+            {
+              "form": "√dhā",
+              "gloss": "place, support"
+            },
+            {
+              "form": "kta",
+              "gloss": "past passive participle"
+            },
+            {
+              "form": "su",
+              "gloss": "nominative singular masculine ending"
+            }
+          ],
+          "stem": "nihita-",
+          "root": {
+            "form": "√dhā",
+            "gana": "juhotyādi (3)",
+            "pada": "ubhayapada (U)",
+            "gloss": "place, support",
+            "dhatupatha": {
+              "locus": "03.0011",
+              "aupadeshika_devanagari": "डुधाञ्",
+              "artha_sanskrit": "धारणपोषणयोः",
+              "meaning": "holding and sustaining"
+            }
+          },
+          "affix": "ni- prefix; kta (niṣṭhā); su (prathamā ekavacana)",
+          "morph": "past passive participle, nominative singular masculine; agreeing with ātmā",
+          "evidence": {
+            "text_witness": "GRETIL Kaṭha 1.2.20 and Chinmayananda Katha Upanishad PDF pp. 155–156; printed Sahasranāma source has nihitaṃ and is preserved separately",
+            "grammar_witnesses": [
+              "/Users/eeshan/Dev/prakriya/sources/primary/panini/dhatupatha/dhatupatha_upstream.txt:3738-3740",
+              "/Users/eeshan/Dev/prakriya/sources/raw/panini/lexica/dhatupatha.json: baseindex 03.0011",
+              "Aṣṭādhyāyī 1.1.26 क्तक्तवतू निष्ठा",
+              "/Users/eeshan/Dev/prakriya/sources/raw/panini/sutrapatha/ashtadhyayi.json: 1.1.26"
+            ],
+            "review_method": "direct source-text derivation; interpreter/parser not used"
+          },
+          "word_class": "nominal",
+          "inflection": {
+            "kind": "nominal",
+            "affix": "su (prathamā ekavacana)",
+            "part_indices": [
+              3
+            ]
+          }
+        },
+        {
+          "i": 8,
+          "deva": "गुहायाम्",
+          "iast": "guhāyām",
+          "gloss": "in a cavity",
+          "parts": [
+            {
+              "form": "guhā",
+              "gloss": "cavity, hiding-place"
+            },
+            {
+              "form": "ṅi",
+              "gloss": "locative singular ending"
+            }
+          ],
+          "stem": "guhā-",
+          "root": null,
+          "affix": "ṅi (saptamī ekavacana)",
+          "morph": "locative singular feminine noun; location",
+          "evidence": {
+            "text_witness": "Kaṭha 1.2.20 display reading",
+            "grammar_witnesses": [
+              "Aṣṭādhyāyī 2.3.36 सप्तम्यधिकरणे च",
+              "/Users/eeshan/Dev/prakriya/sources/raw/panini/sutrapatha/ashtadhyayi.json: 2.3.36"
+            ],
+            "review_method": "direct source reading; no authorial ‘heart’ gloss imported"
+          },
+          "word_class": "nominal",
+          "inflection": {
+            "kind": "nominal",
+            "affix": "ṅi (saptamī ekavacana)",
+            "part_indices": [
+              1
+            ]
+          }
+        }
+      ],
+      "status": "producer-reviewed",
+      "unresolved": []
+    }
+  ],
+  "evidence_summary": "Closed population: 1/1 unit, 9/9 word records, and 9/9 English slots. Printed nihitaṃ is preserved in source_text; displayed nihitaḥ is separately evidenced by GRETIL Kaṭha 1.2.20 and the visually inspected Chinmayananda Katha Upanishad pages. Dhātupāṭha primary/raw and Aṣṭādhyāyī primary/raw witnesses were consulted; no interpreter, generated form table, or parser was used."
+}

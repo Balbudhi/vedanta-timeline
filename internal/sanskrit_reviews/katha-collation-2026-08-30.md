@@ -63,6 +63,31 @@ the book have been identified.
 
 ## Additional source-preservation failures exposed by this check
 
+### Comparison with the author's local Kaṭha commentary
+
+The matching Downloads and Zotero copies of Chinmayananda's *Kaṭhopaniṣad*
+(revised edition; publisher's note dated 1 January 2015) have SHA-256
+`dce4139dac2f08fd06966c55b514f8d8abc4f957ebeb3aa44b232b22d9a3521d`.
+The consulted file is
+`/Users/eeshan/Zotero/storage/JDZIMFF2/Swami Chinmayananda - Katha Upanishad.pdf`.
+
+- PDF page 72 / printed page 46: mantra 1.1.21 and its word gloss retain
+  `suvijñeyam`, reinforcing the decision for name 403.
+- PDF page 155 / printed page 129: mantra 1.2.20 prints `nihito` in Sanskrit
+  and Roman text. PDF page 156 / printed page 130 explicitly glosses
+  `निहितः` as **is seated**. His English makes the Self the thing seated in
+  the heart. This supports correcting name 836's normalized reading to
+  `nihito` while retaining the Sahasranāma scan's `nihitam` in the printed
+  layer. It is stronger evidence than declaring a typo from one outside
+  electronic witness alone.
+
+These pages were rendered and read directly; the PDF has no useful extractable
+text. The local book is comparison evidence. Its full text is not being
+republished, and a translation borrowed from it must not be presented as if
+printed in the Sahasranāma commentary.
+
+### Coverage requirements
+
 The saved string is not a lossless source witness merely because a builder
 copies it unchanged. Name 107 demonstrates an addition; name 555 demonstrates
 an omission. The full source pass must therefore reconcile every page's body,

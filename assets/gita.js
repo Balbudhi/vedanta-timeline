@@ -39,12 +39,6 @@ const ABBR = [
   [/\bppp\./g, "past participle"], [/\bopt\./g, "optative"],
 ];
 function plainMorph(m) { let s = " " + m + " "; for (const [re, full] of ABBR) s = s.replace(re, full); return s.trim(); }
-const CASE_SENSE = {
-  genitive: "of", instrumental: "by / with", locative: "in / on",
-  dative: "to / for", ablative: "from", accusative: "the object",
-  nominative: "the subject", vocative: "one addressed",
-};
-function caseSense(plain) { return CASE_SENSE[plain.split(/[ ,]/)[0]] || null; }
 
 /* ---------- interactive word scope registry ---------- */
 // Every word-clickable block (a mūla verse OR a commentary passage) is a
@@ -64,7 +58,7 @@ function renderEnglish(english) {
   while ((m = re.exec(english)) !== null) {
     if (m.index > last) out += freeText(english.slice(last, m.index));
     const idx = m[1].split(",").map(s => s.trim()).filter(Boolean).join(" ");
-    out += `<span class="we" data-wi="${idx}">${esc(m[2])}</span>`;
+    out += `<span class="we" data-wi="${idx}" tabindex="0" role="button">${esc(m[2])}</span>`;
     last = m.index + m[0].length;
   }
   if (last < english.length) out += freeText(english.slice(last));
@@ -80,6 +74,7 @@ function renderPada(words, script) { return words.map(w => wordSpan(w, script)).
 function renderDevaSegments(segments) {
   return segments.map(segment => {
     const indices = (segment.word_indices || []).join(" ");
+    if (!indices) return esc(segment.text || "");
     const gloss = segment.group_gloss ? ` data-group-gloss="${esc(segment.group_gloss)}"` : "";
     return `<span class="wsg w-deva" data-wi="${esc(indices)}"${gloss} tabindex="0" role="button" lang="sa-Deva">${esc(segment.text || "")}</span>`;
   }).join("");
@@ -124,6 +119,7 @@ function interactiveInline(words, text, sourceSegments, language) {
   const lang = language === "sa-Deva" ? "sa-Deva" : "sa-Latn";
   const body = sourceSegments && sourceSegments.length
     ? sourceSegments.map(segment => {
+      if (!(segment.word_indices || []).length) return esc(segment.text || "");
       const gloss = segment.group_gloss ? ` data-group-gloss="${esc(segment.group_gloss)}"` : "";
       return `<span class="wsg" data-wi="${esc((segment.word_indices || []).join(" "))}"${gloss} tabindex="0" role="button" lang="${lang}">${esc(segment.text || "")}</span>`;
     }).join("")
@@ -587,19 +583,29 @@ function wireWords() {
     clearSticky();
     hideGrammarCard();
   });
-  document.addEventListener("keydown", e => {
-    if (e.key !== "Escape") return;
-    if (glossEl) { closeGlossary(); return; }
-    clearSticky();
-    hideGrammarCard();
-  });
+  // Consume Escape before the host's document-level reader/panel shortcuts.
+  // Only the top reader overlay closes; a later Escape may leave the reader.
+  document.addEventListener("keydown", dismissReaderOverlay, true);
   window.addEventListener("scroll", dismissCardsOnScroll, { passive: true, capture: true });
 }
 
 let cardEl = null;
 function dismissCardsOnScroll(e) {
-  // A long word card scrolls independently. Moving the page still dismisses it.
-  if ((cardEl && cardEl.contains(e.target)) || (grammarCardEl && grammarCardEl.contains(e.target))) return;
+  // A long word card scrolls independently. Moving the page dismisses it and
+  // resets its selection, so tapping the same word opens it on the first tap.
+  if (cardEl && !cardEl.hidden && (cardEl.contains(e.target) || cardEl.matches(":hover"))) return;
+  if (grammarCardEl && !grammarCardEl.hidden && (grammarCardEl.contains(e.target) || grammarCardEl.matches(":hover"))) return;
+  clearSticky();
+  hideCard();
+  hideGrammarCard();
+}
+function dismissReaderOverlay(e) {
+  if (e.key !== "Escape") return;
+  const open = glossEl || (cardEl && !cardEl.hidden) || (grammarCardEl && !grammarCardEl.hidden);
+  if (!open) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  if (glossEl) { closeGlossary(); return; }
   clearSticky();
   hideCard();
   hideGrammarCard();
@@ -626,6 +632,22 @@ function analysisModeLabel(mode) {
     title_or_work_reference: "Title or work reference",
     root_not_asserted: "No verbal root is asserted",
   }[mode] || "";
+}
+
+function sameCardForm(left, right) {
+  const key = value => String(value || "").normalize("NFC").trim().toLowerCase().replace(/[-–—]+$/, "");
+  return key(left) === key(right);
+}
+function cardParts(w) {
+  const parts = w.parts?.length ? w.parts
+    : (w.compound?.members || []).map(form => ({ form, gloss: "" }));
+  return parts.length === 1 && sameCardForm(parts[0].form, w.iast) ? [] : parts;
+}
+function rootAlreadyExplained(root, parts) {
+  return parts.some(part => String(part.form || "").split(/\s*\/\s*/).some(form => sameCardForm(form, root)));
+}
+function informativeAffix(w) {
+  return w.affix && !(/^none\s*(?:\(avyaya\))?$/i.test(w.affix) && /indeclinable|avyaya/i.test(w.morph || ""));
 }
 
 /* ---------- meaning layer and other readings (docs/GITA_CARD_MEANING_SCHEMA.md) ----------
@@ -748,58 +770,36 @@ function bindMeaningButtons(card, span, words) {
 }
 
 function showGroupCard(span, words) {
-  const card = ensureCard();
   const rows = [
     `<div class="wc-top"><span class="wc-word" lang="sa-Deva">${esc(span.textContent.trim())}</span></div>`,
     `<div class="wc-mean">${esc(span.dataset.groupGloss || `Printed sandhi surface: ${words.length} grammatical words`)}</div>`,
   ];
-  for (const w of words) {
-    const details = [];
-    if (w.morph) details.push(plainMorph(w.morph));
-    if (w.stem) details.push(`stem: ${w.stem}`);
-    if (w.affix) details.push(`formation: ${w.affix}`);
-    if (w.root && w.rootGloss) details.push(`${w.root}: ${w.rootGloss}`);
-    if (w.sandhi) details.push(`sandhi: ${w.sandhi}`);
-    const parts = w.parts && w.parts.length
-      ? `<div class="wc-parts">${w.parts.map(p => `<span class="wc-part"><span class="wc-pf" lang="sa-Latn">${esc(p.form)}</span>${p.gloss ? `<span class="wc-pg">${esc(p.gloss)}</span>` : ""}</span>`).join("")}</div>`
-      : "";
-    const mode = analysisModeLabel(w.analysis_mode);
-    rows.push(`<div class="wc-group-entry">
-      <div class="wc-top"><span class="wc-word" lang="sa-Latn">${esc(w.iast)}</span></div>
-      <div class="wc-mean">${esc(w.gloss)}</div>${termHtml(w)}
-      ${mode ? `<div class="wc-analysis">${esc(mode)}</div>` : ""}
-      ${parts}
-      ${details.length ? `<div class="wc-gram">${details.map(esc).join("<br>")}</div>` : ""}${wordMeaningHtml(w)}${wordReadingsHtml(w)}
-    </div>`);
-  }
-  card.innerHTML = rows.join("");
-  card.style.visibility = "hidden"; card.hidden = false; place(card, span); card.style.visibility = "visible";
-  bindMeaningButtons(card, span, words);
+  for (const w of words) rows.push(`<div class="wc-group-entry">${wordCardHtml(w)}</div>`);
+  presentWordCard(span, rows.join(""), words);
 }
-function showCard(span, w) {
-  const card = ensureCard();
+function wordCardHtml(w) {
   const rows = [];
   rows.push(`<div class="wc-top"><span class="wc-word" lang="sa-Latn">${esc(w.iast)}</span></div>`);
   rows.push(`<div class="wc-mean">${esc(w.gloss)}</div>`);
   rows.push(termHtml(w));
   const mode = analysisModeLabel(w.analysis_mode);
   if (mode) rows.push(`<div class="wc-analysis">${esc(mode)}</div>`);
-  const parts = w.parts && w.parts.length ? w.parts
-    : (w.compound && w.compound.members ? w.compound.members.map(f => ({ form: f, gloss: "" })) : null);
+  const parts = cardParts(w);
   if (parts && (parts.length > 1 || (parts[0] && parts[0].gloss))) {
     rows.push(`<div class="wc-parts">${parts.map(p =>
       `<span class="wc-part"><span class="wc-pf" lang="sa-Latn">${esc(p.form)}</span>${p.gloss ? `<span class="wc-pg">${esc(p.gloss)}</span>` : ""}</span>`).join("")}</div>`);
   }
   // Sanskrit verbal root, shown only when illuminating (friend-style: "√kṛ: to do,
   // make…"). Plain gloss-list only — cognates and etymology stay behind "Explain".
-  if (w.root && w.rootGloss) {
+  if (w.root && w.rootGloss && !rootAlreadyExplained(w.root, parts)) {
     rows.push(`<div class="wc-root"><span class="wc-pf" lang="sa-Latn">${esc(w.root)}</span><span class="wc-pg">${esc(w.rootGloss)}</span></div>`);
   }
   const gram = [];
-  if (w.morph) { const plain = plainMorph(w.morph); const cs = caseSense(plain);
-    gram.push(`<span class="wc-gram-main">${esc(plain)}</span>${cs ? ` <span class="wc-gram-sense">→ “${esc(cs)}”</span>` : ""}`); }
-  if (w.stem) gram.push(`<span class="wc-gram-stem">stem: <span lang="sa-Latn">${esc(w.stem)}</span></span>`);
-  if (w.affix) gram.push(`<span class="wc-gram-affix">formation: ${esc(w.affix)}</span>`);
+  // Case alone does not determine its contextual meaning or syntactic role.
+  // Display only the reviewed morphology and the explicit syntax below.
+  if (w.morph) gram.push(`<span class="wc-gram-main">${esc(plainMorph(w.morph))}</span>`);
+  if (w.stem && !sameCardForm(w.stem, w.iast)) gram.push(`<span class="wc-gram-stem">stem: <span lang="sa-Latn">${esc(w.stem)}</span></span>`);
+  if (informativeAffix(w)) gram.push(`<span class="wc-gram-affix">formation: ${esc(w.affix)}</span>`);
   if (w.karaka) gram.push(`<span class="wc-gram-karaka">syntax: ${esc(w.karaka)}</span>`);
   if (w.compound) gram.push(`<span class="wc-gram-cmp">${esc(w.compound.type)}: <span lang="sa-Latn">${esc(w.compound.vigraha)}</span></span>`);
   if (w.sandhi) gram.push(sandhiHtml(w));
@@ -821,7 +821,14 @@ function showCard(span, w) {
   } else if (w.glossaryKey) {
     rows.push(`<button class="wc-gl" data-term="${esc(w.glossaryKey)}" type="button">Explain ‘<span lang="sa-Latn">${esc(w.iast)}</span>’ →</button>`);
   }
-  card.innerHTML = rows.join("");
+  return rows.join("");
+}
+function showCard(span, w) {
+  presentWordCard(span, wordCardHtml(w), [w]);
+}
+function presentWordCard(span, html, words) {
+  const card = ensureCard();
+  card.innerHTML = html;
   card.style.visibility = "hidden"; card.hidden = false; place(card, span); card.style.visibility = "visible";
   card.querySelectorAll(".wc-gl").forEach(gl => gl.addEventListener("click", ev => {
     ev.stopPropagation();
@@ -829,7 +836,7 @@ function showCard(span, w) {
     // card never sits on top of / blocks the popover (worst on mobile).
     openTermGlossary(gl.dataset.term, span);
   }));
-  bindMeaningButtons(card, span, [w]);
+  bindMeaningButtons(card, span, words);
 }
 function hideCard() { if (cardEl) cardEl.hidden = true; }
 

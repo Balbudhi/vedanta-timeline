@@ -1,0 +1,233 @@
+{
+  "schema_version": "independent-sanskrit-review-v1",
+  "reviewer_role": "independent linguistic reviewer",
+  "review_method": "Source-first review: the producer conclusion was compared only after independently replaying each witness, form, root claim, sandhi boundary, and English slot. The supplied print scans and the official Sringeri text were inspected directly for the two Kaṭha collation decisions; the Prakriya interpreter, generated tables, parsers, and dictionaries were not used.",
+  "closed_population": {
+    "expected_unit_ids": [
+      "cm-vs-fn-p023-n01",
+      "cm-vs-fn-p023-n02",
+      "name-0403-dharayati-iti-dharmah",
+      "name-0403-katha-1-1-21-fragment"
+    ],
+    "observed_unit_ids": [
+      "cm-vs-fn-p023-n01",
+      "cm-vs-fn-p023-n02",
+      "name-0403-dharayati-iti-dharmah",
+      "name-0403-katha-1-1-21-fragment"
+    ],
+    "complete": true
+  },
+  "input_hashes": {
+    "reader_packet_name_0011": "224898139cd7ee11ba5cfa3e96ab23e461bceb1916840934d81385132033c49d",
+    "reader_packet_name_0403": "4c4afb5192877d68779e919e80f220cb091a09a2ce3e241046bcfd07d9115c1c",
+    "producer_name_0011": "43521e481b5d73d1c152c793f31814a7a675c7f22e59b6d412b13a9159d89b4d",
+    "producer_name_0403": "59a02582a08b302fc4bc79a9a81af238ffffb2b4cdd3903147b9a168cb37ff1a",
+    "atmabodha_18_local_excerpt": "3897b0af2da1f37bd5931739a0d211081ff53b71758a0c9a988014c4305621ea",
+    "katha_upanisad_sankara_bhasya_gretil": "3054f718c80eca0f3a1df050e0564e42ef6c04af0b5f891c82b51639721cadcc",
+    "katha_1_1_21_collation": "e911c1a7b1e373c04dd3d511d037fbbdd7fb99edc52ab1a45120e087edc4359b",
+    "chinmayananda_print_pdf": "99084a346d68e5673309e4aca81b9787fe618d8414191f8ec697df4bf2534219",
+    "rendered_chinmayananda_page_122": "777484f0cc27b1d33951beac3212d057cb0b144480bd5bcb073bf4b44742e49b",
+    "prakriya_dhatupatha_primary": "9a18f2b18be5a17d58f1d747551b3d3cdf708b138d219d9f67fbd57bae46a897",
+    "prakriya_dhatupatha_raw": "e8c0e929294c4ab68455b461ee81234e7a0febac1b72e6873ea832354a28b641",
+    "prakriya_ashtadhyayi_primary": "fec4a385b81ebcca47a830cd057fae890386f9ad3ddbd6cb507a6a5c91e5379f",
+    "prakriya_ashtadhyayi_raw": "6a22591f418cd924ba4bd621944de2359cc06721b5ada79ef08d70f17a07bcc6"
+  },
+  "unit_reports": [
+    {
+      "id": "cm-vs-fn-p023-n01",
+      "words_reviewed": {
+        "expected_indices": [0, 1],
+        "reviewed_indices": [0, 1],
+        "count": 2,
+        "complete": true
+      },
+      "status": "rejected",
+      "independent_replay": {
+        "printed_roman": "Dehendriya-mano-buddhi-prakṛtibhyo vilakṣaṇam.",
+        "canonical_devanagari": "देहेन्द्रियमनोबुद्धिप्रकृतिभ्यो विलक्षणम्",
+        "canonical_iast": "dehendriyamanobuddhiprakṛtibhyo vilakṣaṇam",
+        "word_and_sandhi_check": "The producer's citation forms dehendriyamanobuddhiprakṛtibhyaḥ + vilakṣaṇam correctly replay the canonical saṃhitā: final -aḥ becomes -o before v-. vilakṣaṇam is masculine accusative singular agreeing across the pāda boundary with ātmānam in the next hemistich.",
+        "english_alignment_check": "The ablative force ('from') and vilakṣaṇam are retained, but the English flattens three terms which §8 requires to remain IAST."
+      },
+      "findings": [
+        {
+          "severity": "error",
+          "word_indices": [0],
+          "finding": "The corrected source citation is sound, but the visible English and whole-word gloss render the preserved terms indriya, manas, and buddhi as 'senses, mind, intellect.' This violates Sanskrit Translation Standard §8, which requires these terms to remain IAST and glossary-linked; it also collapses their distinct technical force inside the coordinate compound.",
+          "required_correction": "For word 0, revise the visible English and english_slots to 'distinct from body, indriya, manas, buddhi, and prakṛti'; revise the whole-word gloss in the same way. Keep the ablative 'from'. In the part-card layer, retain each IAST term (with a short explanatory phrase only if needed) and link indriya, manas, buddhi, and prakṛti to their existing glossary entries."
+        },
+        {
+          "severity": "error",
+          "word_indices": [0],
+          "finding": "compound.type='multi-member compound with final prakṛti' is a generic description, not a reviewed compound classification. The producer's own vigraha shows the coordinated sequence deha-indriya-manas-buddhi-prakṛtayaḥ followed by tebhyaḥ: this needs an explicit itaretara-dvandva analysis with final-member ablative plural. Further, its derived verbal members are collapsed into one root-null record, without member-level root evidence or an explicit, sourced withholding state.",
+          "required_correction": "For word 0, identify the compound as an itaretara-dvandva (or give a source-grounded alternative analysis) and state its plural ablative case force. Split or otherwise expose the relevant derived members for review; provide the exact Dhātupāṭha roots/loci where derivation is asserted, and explicitly withhold any member whose derivation cannot be evidenced. Do not use the generic compound label as a substitute for this analysis."
+        }
+      ],
+      "source_paths_loci_actually_consulted": [
+        "internal/sanskrit_reviews/reader-packets/name-0011.json — cm-vs-fn-p023-n01, PDF p. 23 / printed p. 19",
+        "internal/sanskrit_reviews/verified-pilot/witnesses/atmabodha-18.txt — Ātmabodha 18, first pāda",
+        "internal/sanskrit_reviews/verified-pilot/witnesses/atmabodha-18.provenance.json — local excerpt provenance and edition statement",
+        "/Users/eeshan/Dev/prakriya/sources/README.md and manifest/clean_witnesses.json — source-library authority and primary/raw pairing policy"
+      ]
+    },
+    {
+      "id": "cm-vs-fn-p023-n02",
+      "words_reviewed": {
+        "expected_indices": [0, 1, 2, 3, 4],
+        "reviewed_indices": [0, 1, 2, 3, 4],
+        "count": 5,
+        "complete": true
+      },
+      "status": "accepted",
+      "independent_replay": {
+        "printed_roman": "Tat-vṛtti-sākṣiṇam vidyād ātmānaṃ rājavat sadā.",
+        "canonical_devanagari": "तद्वृत्तिसाक्षिणं विद्यादात्मानं राजवत्सदा",
+        "canonical_iast": "tadvṛttisākṣiṇaṃ vidyādātmānaṃ rājavatsadā",
+        "word_and_root_check": "tad-vṛtti-sākṣiṇam is masculine accusative singular and agrees with ātmānam. vṛtti is supported by वृतुँ वर्तने (Dhātupāṭha 01.0862; raw baseindex 01.0862), and vidyāt by विदँ ज्ञाने (02.0059; raw baseindex 02.0059). vidyāt + ātmānam and rājavat + sadā are correctly mapped to the continuous witness spellings vidyādātmānaṃ and rājavatsadā. rājavat is the action-simile taddhita described by Aṣṭādhyāyī 5.1.115.",
+        "english_alignment_check": "All five English slots are present. 'the witness of their activities' is a defensible contextual rendering of tad-vṛtti-sākṣiṇam; it does not require a separate claim about the commentator."
+      },
+      "findings": [
+        {
+          "severity": "note",
+          "word_indices": [0, 1, 2, 3, 4],
+          "finding": "The corrected local witness citations now name the supplied Ātmabodha excerpt and provenance. The optative, accusative case force, sandhi maps, roots, English slots, and the standard English rendering 'the Self' for ātmānam are accepted.",
+          "required_correction": null
+        }
+      ],
+      "source_paths_loci_actually_consulted": [
+        "internal/sanskrit_reviews/reader-packets/name-0011.json — cm-vs-fn-p023-n02, PDF p. 23 / printed p. 19",
+        "internal/sanskrit_reviews/verified-pilot/witnesses/atmabodha-18.txt — Ātmabodha 18, second pāda",
+        "internal/sanskrit_reviews/verified-pilot/witnesses/atmabodha-18.provenance.json — local excerpt provenance and edition statement",
+        "/Users/eeshan/Dev/prakriya/sources/primary/panini/dhatupatha/dhatupatha_upstream.txt — lines 2584–2586 (वृतुँ वर्तने) and 3653–3655 (विदँ ज्ञाने)",
+        "/Users/eeshan/Dev/prakriya/sources/raw/panini/lexica/dhatupatha.json — baseindex 01.0862 and 02.0059",
+        "/Users/eeshan/Dev/prakriya/sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt — 2.3.2 कर्मणि द्वितीया, 3.3.94 स्त्रियां क्तिन्, 3.3.161 विधिनिमन्त्रणामन्त्रणाधीष्टसंप्रश्नप्रार्थनेषु लिङ्, 5.1.115 तेन तुल्यं क्रिया चेद्वतिः",
+        "/Users/eeshan/Dev/prakriya/sources/raw/panini/sutrapatha/ashtadhyayi.json — paired raw witness"
+      ]
+    },
+    {
+      "id": "name-0403-dharayati-iti-dharmah",
+      "words_reviewed": {
+        "expected_indices": [0, 1, 2],
+        "reviewed_indices": [0, 1, 2],
+        "count": 3,
+        "complete": true
+      },
+      "status": "accepted",
+      "independent_replay": {
+        "printed_devanagari_and_iast": "धारयति इति धर्मः। / dhārayati iti dharmaḥ.",
+        "word_and_root_check": "dhārayati is correctly analyzed as third-person singular parasmaipada laṭ of the ṇic formation from धृञ् धारणे (Dhātupāṭha 01.1047; raw baseindex 01.1047). iti is an indeclinable; dharmaḥ is a masculine nominative singular. The record properly withholds a claim that dharma is a regular grammatical derivative of √dhṛ.",
+        "english_alignment_check": "'It supports; thus, dharma' slots all three items and remains a literal rendering of this printed nirvacana. It does not certify the formula as an independently sourced traditional derivation."
+      },
+      "findings": [
+        {
+          "severity": "note",
+          "word_indices": [0, 1, 2],
+          "finding": "Rechecked against producer SHA 2c40f63267cc9fcabbbdeae3ae92a3119f66b331dcc13d4f20bb4863ead36886. The printed formula remains explicitly a Chinmayananda nirvacana; the record correctly declines to promote it to an independently secured regular derivation of dharma.",
+          "required_correction": null
+        },
+        {
+          "severity": "error",
+          "word_indices": [0],
+          "finding": "The renewed card correctly adds śap as the thematic present marker after the causative ṇic formation, but its evidence still lists only 3.1.26, 3.2.123, and 3.4.78. None of those is the stated basis for śap. The primary source directly gives कर्तरि शप् at 3.1.68, and the raw paired witness must be cited when this formation is published as reviewed.",
+          "required_correction": "For word 0, add Aṣṭādhyāyī 3.1.68 कर्तरि शप् and its paired raw witness to grammar_witnesses, alongside the existing ṇic, laṭ, and tip evidence. Keep śap in parts[] and do not recast it as part of ṇic."
+        },
+        {
+          "severity": "note",
+          "word_indices": [0],
+          "finding": "Rechecked against producer SHA 59a02582a08b302fc4bc79a9a81af238ffffb2b4cdd3903147b9a168cb37ff1a. The historical śap-evidence finding is resolved: word 0 now cites 3.1.68 कर्तरि शप् in both the Prakriya primary witness and paired raw witness. The causal sequence √dhṛ + ṇic + śap + laṭ + tip, and its third-singular parasmaipada inflection declaration, are supported.",
+          "required_correction": null
+        }
+      ],
+      "source_paths_loci_actually_consulted": [
+        "internal/sanskrit_reviews/reader-packets/name-0403.json — cm-vs-fn-p122-n01, PDF p. 122 / printed p. 118",
+        "/Users/eeshan/Dev/prakriya/sources/primary/panini/dhatupatha/dhatupatha_upstream.txt — lines 3119–3121 (धृ / धृञ् / धारणे)",
+        "/Users/eeshan/Dev/prakriya/sources/raw/panini/lexica/dhatupatha.json — baseindex 01.1047",
+        "/Users/eeshan/Dev/prakriya/sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt — 1.1.37 स्वरादिनिपातमव्ययम्, 3.1.26 हेतुमति च, 3.1.68 कर्तरि शप्, 3.2.123 वर्तमाने लट्, 3.4.78 तिप्तस्झिसिप्थस्थमिब्वस्मस्…, 4.1.2 स्वौजसमौट्छष्टाभ्याम्भिस्…",
+        "/Users/eeshan/Dev/prakriya/sources/raw/panini/sutrapatha/ashtadhyayi.json — paired raw witness"
+      ]
+    },
+    {
+      "id": "name-0403-katha-1-1-21-fragment",
+      "words_reviewed": {
+        "expected_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+        "reviewed_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+        "count": 11,
+        "complete": true
+      },
+      "status": "accepted",
+      "independent_replay": {
+        "printed_devanagari": "देवैरत्रापि विचिकित्सितं पुरा नहि सुविज्ञेयमणुरेष धर्मः।",
+        "printed_iast": "devair atrāpi vicikitsitaṃ purā nahi suvijñeyam aṇur eṣa dharmaḥ.",
+        "reviewed_display_devanagari": "देवैरत्रापि विचिकित्सितं पुरा न हि सुविज्ञेयम् अणुरेष धर्मः।",
+        "reviewed_display_iast": "devair atrāpi vicikitsitaṃ purā na hi suvijñeyam aṇur eṣa dharmaḥ.",
+        "alternative_witness": "GRETIL kau_1.21/1,1.21 reads na hi sujñeyam; it is retained only as an alternative reading. The scan and Sringeri mantra 21 attest the printed su-vi-jñeyam reading.",
+        "word_and_sandhi_check": "The producer correctly preserves the printed string, changes only nahi to the documented segmentation na hi, and correctly analyzes su-vi-jñeyam, devaiḥ + atra + api, and aṇuḥ + eṣaḥ. The immediate Sringeri bhāṣya explicitly gives suvijñeyam suṣṭhu vijñeyam; GRETIL's immediate bhāṣya gives suvijñeyaṃ suṣṭhu jñeyam. √kit is grounded in कितँ … संशये च (01.1148), and √jñā in ज्ञा अवबोधने (09.0043).",
+        "english_alignment_check": "All 11 English slots preserve instrumental, locative, api, passive/impersonal predication, temporal adverb, negation, hi, gerundive, adjective, demonstrative, and dharma. 'not readily discernible' is a defensible contextual English rendering of na hi suvijñeyam, though 'not readily knowable' is the closer literal alternative."
+      },
+      "findings": [
+        {
+          "severity": "note",
+          "word_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+          "finding": "Rechecked against producer SHA f13111cfb29f0ec3656012fb2a48f84cad459702f4194d8acd1057ef949bb20a. source_witnesses[0] now correctly calls the JSON a structured transcription with scan collation, while the local collation retains the actual visual-PDF provenance. The source-role correction is sufficient; the attested सुविज्ञेयम् display must remain unchanged.",
+          "required_correction": null
+        },
+        {
+          "severity": "error",
+          "word_indices": [7],
+          "finding": "The renewed card now exposes -am in parts[] and correctly calls suvijñeyam a neuter singular gerundive, but its inflection declaration gives only 'am (neuter singular gerundive).' The visible -am form is nominative/accusative singular neuter and the sentence has impersonal/predicative syntax; the source does not license silently resolving the form to a single case. vicikitsitam correctly records this syncretism, so the two neuter participial/gerundival cards are now inconsistent.",
+          "required_correction": "For word 7, change the inflection affix and the am part gloss to state 'neuter singular nominative/accusative form syncretic' (with gerundive formation retained). Keep the existing morph statement that it is used impersonally/predicatively; do not assert a resolved case without a supplied controller."
+        },
+        {
+          "severity": "note",
+          "word_indices": [7],
+          "finding": "Rechecked against producer SHA 59a02582a08b302fc4bc79a9a81af238ffffb2b4cdd3903147b9a168cb37ff1a. The historical neuter-syncretism finding is resolved: suvijñeyam now records -am in parts, affix, morph, and inflection as the neuter singular nominative/accusative same form, with 7.1.24 अतोऽम् in both primary and paired raw evidence. The impersonal/predicative syntax remains correctly noncommittal about a resolved case.",
+          "required_correction": null
+        }
+      ],
+      "source_paths_loci_actually_consulted": [
+        "internal/sanskrit_reviews/reader-packets/name-0403.json — cm-vs-fn-p122-n01, PDF p. 122 / printed p. 118",
+        "/Users/eeshan/Downloads/Vishnu Sahasranama.pdf — PDF p. 122 / printed p. 118, visually inspected through /tmp/vsn-witness.LvqgmC/chinmaya-p122.png",
+        "internal/sanskrit_reviews/verified-pilot/witnesses/katha-1-1-21-collation.md — Decision; witnesses 1–3; Sringeri mantra 21, not mantra 22",
+        "data/sources/sanskrit/vedic/katha_upanisad_sankara_bhasya_gretil.txt — kau_1.21/1,1.21, lines 178–181, including the immediate bhāṣya",
+        "https://advaitasharada.sringeri.net/read/kathaka-bhashya/1/ — first vallī, mantra 21 and its immediate bhāṣya (rechecked directly)",
+        "/Users/eeshan/Dev/prakriya/sources/primary/panini/dhatupatha/dhatupatha_upstream.txt — lines 3422–3424 (कितँ … संशये च) and 5138–5140 (ज्ञा अवबोधने)",
+        "/Users/eeshan/Dev/prakriya/sources/raw/panini/lexica/dhatupatha.json — baseindex 01.1148 and 09.0043",
+        "/Users/eeshan/Dev/prakriya/sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt — 1.1.26 क्तक्तवतू निष्ठा, 1.1.37 स्वरादिनिपातमव्ययम्, 3.1.5 गुप्तिज्किद्भ्यः सन्, 3.1.97 अचो यत्, 4.1.2 स्वौजसमौट्छष्टाभ्याम्भिस्…, 7.1.24 अतोऽम्",
+        "/Users/eeshan/Dev/prakriya/sources/raw/panini/sutrapatha/ashtadhyayi.json — paired raw witness"
+      ]
+    }
+  ],
+  "supplemental_collation_checks": [
+    {
+      "id": "name-0403-katha-1-1-21-collation-decision",
+      "status": "accepted",
+      "finding": "The 403 decision is supported: the visually inspected Chinmayananda print has सुविज्ञेयम् / suvijñeyam; Sringeri first chapter, first vallī, mantra 21 directly reads सुविज्ञेयमणुरेष; local GRETIL kau_1.21/1,1.21 has the separate सुज्ञेयम् / sujñeyam reading. The evidence supports an attested reading difference, not an OCR/print-typo claim or silent substitution.",
+      "source_recheck_note": "The appended witness 5 was independently checked: Chinmayananda's Kaṭhopaniṣad PDF p. 72 / printed p. 46 prints सुविज्ञेयम् in both Devanāgarī and Roman and glosses it 'easy to understand.' It corroborates his own use and interpretation of the same reading, without changing the existing source decision or supplying an English replacement for this site's literal line.",
+      "sources_actually_consulted": [
+        "/tmp/vsn-witness.LvqgmC/chinmaya-p122.png — rendered PDF p. 122 / printed p. 118, visually inspected",
+        "https://advaitasharada.sringeri.net/read/kathaka-bhashya/1/ — mantra 21 at lines 146–150, directly checked",
+        "data/sources/sanskrit/vedic/katha_upanisad_sankara_bhasya_gretil.txt — kau_1.21/1,1.21, lines 178–181",
+        "internal/sanskrit_reviews/verified-pilot/witnesses/katha-1-1-21-collation.md — recorded decision, limits, and appended witness 5",
+        "/Users/eeshan/Zotero/storage/JDZIMFF2/Swami Chinmayananda - Katha Upanishad.pdf — PDF p. 72 / printed p. 46, visually inspected through /tmp/vsn-witness.LvqgmC/katha-p72.png"
+      ]
+    },
+    {
+      "id": "name-0836-katha-1-2-20-nihitam",
+      "status": "probable_print_error",
+      "finding": "The print and its Roman line both read nihitaṃ/nihitam, but this is grammatically discordant with masculine nominative ātmā. Local GRETIL and Sringeri first chapter, second vallī, mantra 20 read nihito; Sringeri's immediate bhāṣya explicitly explains masculine nominative nihitaḥ of ātmā. This makes the printed form a probable print error, not an established alternate reading on present evidence.",
+      "required_treatment": "Preserve nihitaṃ/nihitam as Chinmayananda's printed wording. If a normalized primary display is added, use nihito only in a separately labeled textual note with the named witnesses; do not silently rewrite the author layer or call the correction a critically proven original reading.",
+      "sources_actually_consulted": [
+        "/tmp/vsn-witness.LvqgmC/chinmaya-p217.png — rendered PDF p. 217 / printed p. 213, visually inspected",
+        "data/sources/sanskrit/vedic/katha_upanisad_sankara_bhasya_gretil.txt — kau_2.20/1,2.20, lines 327–330",
+        "https://advaitasharada.sringeri.net/read/kathaka-bhashya/1/ — second vallī, mantra 20 and immediate bhāṣya at lines 296–300"
+      ]
+    }
+  ],
+  "result": {
+    "accepted_units": 3,
+    "rejected_units": 1,
+    "unresolved_units": 0,
+    "total_words_reviewed": 21,
+    "completion_gate": "not met: name 11 requires both a term-policy correction and a concrete dvandva/member-derivation review. Name 403's full fourteen-word recheck is accepted. The collation treats the printed Kaṭha सुविज्ञेयम् and GRETIL सुज्ञेयम् as attested differing readings, not as material for silent replacement."
+  }
+}

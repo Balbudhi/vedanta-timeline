@@ -1,0 +1,666 @@
+{
+  "schema_version": "sanskrit-producer-review-v1",
+  "name_number": 403,
+  "source_packet_sha256": "4c4afb5192877d68779e919e80f220cb091a09a2ce3e241046bcfd07d9115c1c",
+  "scope": {
+    "footnote_id": "cm-vs-fn-p122-n01",
+    "closed_unit_ids": [
+      "name-0403-dharayati-iti-dharmah",
+      "name-0403-katha-1-1-21-fragment"
+    ],
+    "producer_note": "This is a producer review only; it has not received independent-reviewer approval."
+  },
+  "units": [
+    {
+      "id": "name-0403-dharayati-iti-dharmah",
+      "source_text": "धारयति इति धर्मः।",
+      "commentator_source_text": "धारयति इति धर्मः।",
+      "source_witnesses": [
+        {
+          "role": "printed_Chinmayananda_note",
+          "path": "gita/vishnu-sahasranama/chinmayananda.json",
+          "locus": "name 403, commentary; printed footnote packet cm-vs-fn-p122-n01 (PDF p. 122; printed p. 118)",
+          "excerpt": "“धारयति इति धर्मः।”"
+        }
+      ],
+      "semantic_role": "nirvacana quoted in the printed commentator note; it supplies a semantic explanation, not a demonstrated regular derivation of the noun dharma.",
+      "normalization_notes": [
+        "The Devanagari string is preserved exactly as printed in the source packet.",
+        "No external textual witness for this exact nirvacana is asserted here; the formula is attributed only to the printed commentator note.",
+        "The verbal form dhārayati is independently analyzable from √dhṛ, but that does not establish dharma as a regular grammatical derivative of √dhṛ in this record."
+      ],
+      "devanagari": "धारयति इति धर्मः।",
+      "iast": "dhārayati iti dharmaḥ.",
+      "source_segments": [
+        {
+          "text": "धारयति ",
+          "word_indices": [
+            0
+          ]
+        },
+        {
+          "text": "इति ",
+          "word_indices": [
+            1
+          ]
+        },
+        {
+          "text": "धर्मः।",
+          "word_indices": [
+            2
+          ]
+        }
+      ],
+      "english": "It supports; thus, dharma.",
+      "english_slots": "{0:It supports}; {1:thus}, {2:dharma}.",
+      "words": [
+        {
+          "i": 0,
+          "deva": "धारयति",
+          "iast": "dhārayati",
+          "gloss": "he/she/it causes [something] to be held; supports",
+          "parts": [
+            {
+              "form": "√धृ / √dhṛ",
+              "gloss": "hold, support"
+            },
+            {
+              "form": "णिच् / ṇic",
+              "gloss": "causative"
+            },
+            {
+              "form": "śap",
+              "gloss": "thematic present marker"
+            },
+            {
+              "form": "लट् + तिप् / laṭ + tip",
+              "gloss": "present + third-person singular active ending"
+            }
+          ],
+          "stem": "dhāraya-",
+          "root": {
+            "form": "√dhṛ",
+            "gana": "bhvādi (1)",
+            "pada": "ubhayapada (U)",
+            "gloss": "hold, support",
+            "dhatupatha": {
+              "locus": "01.1047",
+              "aupadeshika_devanagari": "धृञ्",
+              "gana": "bhvādi (1)",
+              "pada": "ubhayapada (U)",
+              "artha_sanskrit": "धारणे",
+              "meaning": "holding, supporting"
+            }
+          },
+          "affix": "ṇic (causative) + śap (thematic present marker) + laṭ + tip",
+          "morph": "present indicative, third person singular, parasmaipada; causative",
+          "evidence": {
+            "text_witness": "gita/vishnu-sahasranama/chinmayananda.json, name 403 footnote",
+            "grammar_witnesses": [
+              "/Users/eeshan/Dev/prakriya/sources/primary/panini/dhatupatha/dhatupatha_upstream.txt:3119-3121 (धृ / धृञ् / धारणे)",
+              "/Users/eeshan/Dev/prakriya/sources/raw/panini/lexica/dhatupatha.json: baseindex 01.1047",
+            "/Users/eeshan/Dev/prakriya/sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt (3.1.26 हेतुमति च; 3.1.68 कर्तरि शप्; 3.2.123 वर्तमाने लट्; 3.4.78 तिप्तस्झि)",
+            "/Users/eeshan/Dev/prakriya/sources/raw/panini/sutrapatha/ashtadhyayi.json (3.1.26, 3.1.68, 3.2.123, 3.4.78)"
+            ],
+            "review_method": "direct source-text derivation; interpreter/parser not used"
+          },
+          "word_class": "finite_verb",
+          "inflection": {
+            "kind": "verbal",
+            "affix": "laṭ + tip (prathama-puruṣa ekavacana parasmaipada)",
+            "part_indices": [
+              3
+            ]
+          }
+        },
+        {
+          "i": 1,
+          "deva": "इति",
+          "iast": "iti",
+          "gloss": "thus; with these words",
+          "parts": [
+            {
+              "form": "iti",
+              "gloss": "quotation/explicative indeclinable"
+            }
+          ],
+          "stem": "iti",
+          "root": null,
+          "affix": "none (avyaya)",
+          "morph": "indeclinable particle introducing the traditional naming/explanation",
+          "evidence": {
+            "text_witness": "gita/vishnu-sahasranama/chinmayananda.json, name 403 footnote",
+            "grammar_witnesses": [
+              "/Users/eeshan/Dev/prakriya/sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt (1.1.37 स्वरादिनिपातमव्ययम्)"
+            ],
+            "review_method": "direct source-text reading"
+          },
+          "word_class": "indeclinable",
+          "inflection": null
+        },
+        {
+          "i": 2,
+          "deva": "धर्मः",
+          "iast": "dharmaḥ",
+          "gloss": "dharma; the sustaining norm/nature",
+          "parts": [
+            {
+              "form": "dharma",
+              "gloss": "dharma"
+            },
+            {
+              "form": "su",
+              "gloss": "nominative singular ending (realized as -ḥ)"
+            }
+          ],
+          "stem": "dharma-",
+          "root": null,
+          "affix": "su (prathamā ekavacana)",
+          "morph": "nominative singular masculine noun",
+          "evidence": {
+            "text_witness": "gita/vishnu-sahasranama/chinmayananda.json, name 403 footnote",
+            "grammar_witnesses": [
+              "/Users/eeshan/Dev/prakriya/sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt (4.1.2 स्वौजसमौट्छष्टाभ्याम्भिस्ङेभ्याम्भ्यस्ङसिभ्याम्भ्यस्ङसोसाङ्ङ्योस्सुप्)"
+            ],
+            "review_method": "nominal inflection distinguished from the printed nirvacana; no unsupported root derivation asserted"
+          },
+          "word_class": "nominal",
+          "inflection": {
+            "kind": "nominal",
+            "affix": "su (prathamā ekavacana)",
+            "part_indices": [
+              1
+            ]
+          }
+        }
+      ],
+      "status": "producer-reviewed",
+      "unresolved": []
+    },
+    {
+      "id": "name-0403-katha-1-1-21-fragment",
+      "source_text": "देवैरत्रापि विचिकित्सितं पुरा नहि सुविज्ञेयमणुरेष धर्मः।",
+      "commentator_source_text": "देवैरत्रापि विचिकित्सितं पुरा नहि सुविज्ञेयमणुरेष धर्मः।",
+      "alternative_witness_text": "devair atrāpi vicikitsitaṃ purā na hi sujñeyam aṇur eṣa dharmaḥ /",
+      "source_witnesses": [
+        {
+          "role": "Chinmayananda_structured_transcription_scan_collated",
+          "path": "gita/vishnu-sahasranama/chinmayananda.json",
+          "locus": "name 403, commentary; footnote cm-vs-fn-p122-n01",
+          "excerpt": "“देवैरत्रापि विचिकित्सितं पुरा नहि सुविज्ञेयमणुरेष धर्मः।” — Kaṭhopaniṣad."
+        },
+        {
+          "role": "GRETIL_alternative_reading",
+          "path": "data/sources/sanskrit/vedic/katha_upanisad_sankara_bhasya_gretil.txt",
+          "locus": "kau_1.21/1,1.21, lines 178-181",
+          "excerpt": "devair atrāpi vicikitsitaṃ purā na hi sujñeyam aṇur eṣa dharmaḥ /"
+        },
+        {
+          "role": "local_collation_witness",
+          "path": "internal/sanskrit_reviews/verified-pilot/witnesses/katha-1-1-21-collation.md",
+          "locus": "Decision; witness 1, retained transcription (line 29); witness 2, mantra 21 (line 36); witness 3, GRETIL alternative (line 49)",
+          "excerpt": "देवैरत्रापि विचिकित्सितं पुरा नहि सुविज्ञेयमणुरेष धर्मः।"
+        }
+      ],
+      "semantic_role": "a partial Katha Upaniṣad 1.1.21 citation used as evidence for the subtle difficulty of knowing dharma/ātman.",
+      "normalization_notes": [
+        "The printed string is preserved exactly and is supported by the visually inspected scan documented in the local collation witness.",
+        "The printed/Sringeri reading is na hi suvijñeyam aṇur eṣa dharmaḥ; GRETIL attests the alternative na hi sujñeyam aṇur eṣa dharmaḥ. Neither witness is silently substituted for the other, and the collation does not establish manuscript ancestry or priority.",
+        "Reviewed display segmentation follows the printed and Sringeri-attested reading: devaiḥ atra api | vicikitsitam | purā | na hi | su-vi-jñeyam | aṇuḥ eṣaḥ dharmaḥ."
+      ],
+      "devanagari": "देवैरत्रापि विचिकित्सितं पुरा न हि सुविज्ञेयम् अणुरेष धर्मः।",
+      "iast": "devair atrāpi vicikitsitaṃ purā na hi suvijñeyam aṇur eṣa dharmaḥ.",
+      "source_segments": [
+        {
+          "text": "देवैरत्रापि ",
+          "word_indices": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "text": "विचिकित्सितं ",
+          "word_indices": [
+            3
+          ]
+        },
+        {
+          "text": "पुरा ",
+          "word_indices": [
+            4
+          ]
+        },
+        {
+          "text": "न ",
+          "word_indices": [
+            5
+          ]
+        },
+        {
+          "text": "हि ",
+          "word_indices": [
+            6
+          ]
+        },
+        {
+          "text": "सुविज्ञेयम् ",
+          "word_indices": [
+            7
+          ]
+        },
+        {
+          "text": "अणुरेष ",
+          "word_indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "text": "धर्मः।",
+          "word_indices": [
+            10
+          ]
+        }
+      ],
+      "english": "Even by the gods, in this matter, it was doubted formerly; for this subtle dharma is not readily discernible.",
+      "english_slots": "{2:Even} {0:by the gods}, {1:in this matter}, {3:it was doubted} {4:formerly}; {6:for} {9:this} {8:subtle} {10:dharma} {5:is not} {7:readily discernible}.",
+      "words": [
+        {
+          "i": 0,
+          "deva": "देवैः",
+          "iast": "devaiḥ",
+          "gloss": "by the gods",
+          "parts": [
+            {
+              "form": "deva",
+              "gloss": "god"
+            },
+            {
+              "form": "bhis",
+              "gloss": "instrumental plural ending"
+            }
+          ],
+          "stem": "deva-",
+          "root": null,
+          "affix": "bhis (tṛtīyā bahuvacana)",
+          "morph": "instrumental plural masculine",
+          "evidence": {
+            "text_witness": "Katha 1.1.21",
+            "grammar_witnesses": [
+              "Aṣṭādhyāyī 4.1.2 sup series"
+            ],
+            "review_method": "direct witness segmentation; a + atra sandhi"
+          },
+          "word_class": "nominal",
+          "inflection": {
+            "kind": "nominal",
+            "affix": "bhis (tṛtīyā bahuvacana)",
+            "part_indices": [
+              1
+            ]
+          }
+        },
+        {
+          "i": 1,
+          "deva": "अत्र",
+          "iast": "atra",
+          "gloss": "here; in this matter",
+          "parts": [
+            {
+              "form": "atra",
+              "gloss": "here"
+            }
+          ],
+          "stem": "atra",
+          "root": null,
+          "affix": "none (avyaya)",
+          "morph": "indeclinable locative adverb",
+          "evidence": {
+            "text_witness": "Katha 1.1.21",
+            "grammar_witnesses": [
+              "Aṣṭādhyāyī 1.1.37"
+            ],
+            "review_method": "direct witness reading"
+          },
+          "word_class": "indeclinable",
+          "inflection": null
+        },
+        {
+          "i": 2,
+          "deva": "अपि",
+          "iast": "api",
+          "gloss": "also; even",
+          "parts": [
+            {
+              "form": "api",
+              "gloss": "also/even"
+            }
+          ],
+          "stem": "api",
+          "root": null,
+          "affix": "none (avyaya)",
+          "morph": "indeclinable particle",
+          "evidence": {
+            "text_witness": "Katha 1.1.21",
+            "grammar_witnesses": [
+              "Aṣṭādhyāyī 1.1.37"
+            ],
+            "review_method": "direct witness reading"
+          },
+          "word_class": "indeclinable",
+          "inflection": null
+        },
+        {
+          "i": 3,
+          "deva": "विचिकित्सितम्",
+          "iast": "vicikitsitam",
+          "gloss": "doubted; made an object of doubt",
+          "parts": [
+            {
+              "form": "vi-",
+              "gloss": "apart; discriminatingly"
+            },
+            {
+              "form": "√kit",
+              "gloss": "doubt (in the cited sense)"
+            },
+            {
+              "form": "san",
+              "gloss": "desiderative formation intrinsic to this listed root"
+            },
+            {
+              "form": "kta",
+              "gloss": "past passive participle"
+            },
+            {
+              "form": "am",
+              "gloss": "neuter singular nominative/accusative ending"
+            }
+          ],
+          "stem": "vicikitsita-",
+          "root": {
+            "form": "√kit",
+            "gana": "bhvādi (1)",
+            "pada": "parasmaipada (P)",
+            "gloss": "doubt",
+            "dhatupatha": {
+              "locus": "01.1148",
+              "aupadeshika_devanagari": "कितँ",
+              "gana": "bhvādi (1)",
+              "pada": "parasmaipada (P)",
+              "artha_sanskrit": "निवासे रोगापनयने व्याधिप्रतीकारे निग्रहे अपनयने नाशने संशये च",
+              "meaning": "including doubting"
+            }
+          },
+          "affix": "kta (niṣṭhā); vi- prefix; listed as san-root",
+          "morph": "past passive participle, neuter singular (nominative/accusative form syncretic); passive or impersonal predication, ‘it was doubted’.",
+          "evidence": {
+            "text_witness": "Katha 1.1.21 and its bhāṣya gloss saṃśayitam",
+            "grammar_witnesses": [
+              "/Users/eeshan/Dev/prakriya/sources/primary/panini/dhatupatha/dhatupatha_upstream.txt:3422-3424",
+              "/Users/eeshan/Dev/prakriya/sources/raw/panini/lexica/dhatupatha.json: baseindex 01.1148",
+              "Aṣṭādhyāyī 3.1.5 गुप्तिज्किद्भ्यः सन्; 1.1.26 क्तक्तवतू निष्ठा",
+              "/Users/eeshan/Dev/prakriya/sources/primary/lexica/amarakosha/amarakosha_upstream.txt:166"
+            ],
+            "review_method": "direct source-text derivation; the source’s √kit, not an inferred √cit, is used"
+          },
+          "word_class": "nominal",
+          "inflection": {
+            "kind": "nominal",
+            "affix": "am (neuter singular; nominative/accusative form syncretic)",
+            "part_indices": [
+              4
+            ]
+          }
+        },
+        {
+          "i": 4,
+          "deva": "पुरा",
+          "iast": "purā",
+          "gloss": "formerly",
+          "parts": [
+            {
+              "form": "purā",
+              "gloss": "formerly"
+            }
+          ],
+          "stem": "purā",
+          "root": null,
+          "affix": "none (avyaya)",
+          "morph": "indeclinable temporal adverb",
+          "evidence": {
+            "text_witness": "Katha 1.1.21",
+            "grammar_witnesses": [
+              "Aṣṭādhyāyī 1.1.37"
+            ],
+            "review_method": "direct witness reading"
+          },
+          "word_class": "indeclinable",
+          "inflection": null
+        },
+        {
+          "i": 5,
+          "deva": "न",
+          "iast": "na",
+          "gloss": "not",
+          "parts": [
+            {
+              "form": "na",
+              "gloss": "negation"
+            }
+          ],
+          "stem": "na",
+          "root": null,
+          "affix": "none (avyaya)",
+          "morph": "indeclinable negator",
+          "evidence": {
+            "text_witness": "Katha 1.1.21",
+            "grammar_witnesses": [
+              "Aṣṭādhyāyī 1.1.37"
+            ],
+            "review_method": "direct witness reading"
+          },
+          "word_class": "indeclinable",
+          "inflection": null
+        },
+        {
+          "i": 6,
+          "deva": "हि",
+          "iast": "hi",
+          "gloss": "for; indeed",
+          "parts": [
+            {
+              "form": "hi",
+              "gloss": "for/indeed"
+            }
+          ],
+          "stem": "hi",
+          "root": null,
+          "affix": "none (avyaya)",
+          "morph": "indeclinable particle",
+          "evidence": {
+            "text_witness": "Katha 1.1.21",
+            "grammar_witnesses": [
+              "Aṣṭādhyāyī 1.1.37"
+            ],
+            "review_method": "direct witness reading"
+          },
+          "word_class": "indeclinable",
+          "inflection": null
+        },
+        {
+          "i": 7,
+          "deva": "सुविज्ञेयम्",
+          "iast": "suvijñeyam",
+          "gloss": "readily discernible; well knowable",
+          "parts": [
+            {
+              "form": "su-",
+              "gloss": "well, readily"
+            },
+            {
+              "form": "vi-",
+              "gloss": "distinctly, apart"
+            },
+            {
+              "form": "√jñā",
+              "gloss": "know, discern"
+            },
+          {
+            "form": "yat",
+            "gloss": "that which is to be; gerundive"
+          },
+          {
+            "form": "am",
+            "gloss": "neuter singular nominative/accusative ending (same form)"
+            }
+          ],
+          "stem": "su-vi-jñeya-",
+          "root": {
+            "form": "√jñā",
+            "gana": "krayādi (9)",
+            "pada": "parasmaipada (P; Ā endings also under 1.3.76 when without a prefix)",
+            "gloss": "know, understand",
+            "dhatupatha": {
+              "locus": "09.0043",
+              "aupadeshika_devanagari": "ज्ञा",
+              "gana": "krayādi (9)",
+              "pada": "parasmaipada (P; Ā endings also under 1.3.76 when without a prefix)",
+              "artha_sanskrit": "अवबोधने",
+              "meaning": "knowing, understanding"
+            }
+          },
+        "affix": "su- and vi- prefixes; yat (kṛtya gerundive); am (neuter singular nominative/accusative ending, same form)",
+        "morph": "gerundive adjective, neuter singular nominative/accusative form syncretic; used impersonally/predicatively in the attested reading",
+          "evidence": {
+            "text_witness": "Chinmayananda printed note and the Sringeri mantra 21 reading, documented in internal/sanskrit_reviews/verified-pilot/witnesses/katha-1-1-21-collation.md; GRETIL line 178 has the alternative sujñeyam",
+            "grammar_witnesses": [
+              "/Users/eeshan/Dev/prakriya/sources/primary/panini/dhatupatha/dhatupatha_upstream.txt:5138-5140",
+              "/Users/eeshan/Dev/prakriya/sources/raw/panini/lexica/dhatupatha.json: baseindex 09.0043",
+            "/Users/eeshan/Dev/prakriya/sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt (1.4.58 प्रादयः; 1.4.59 उपसर्गाः क्रियायोगे; 3.1.97 अचो यत्; 7.1.24 अतोऽम्)",
+            "/Users/eeshan/Dev/prakriya/sources/raw/panini/sutrapatha/ashtadhyayi.json (1.4.58, 1.4.59, 3.1.97, 7.1.24)"
+            ],
+            "review_method": "direct source-text derivation from the attested printed/Sringeri reading; interpreter/parser not used"
+          },
+          "word_class": "nominal",
+          "inflection": {
+            "kind": "nominal",
+          "affix": "am (neuter singular nominative/accusative form syncretic; gerundive)",
+            "part_indices": [
+              4
+            ]
+          }
+        },
+        {
+          "i": 8,
+          "deva": "अणुः",
+          "iast": "aṇuḥ",
+          "gloss": "subtle; minute",
+          "parts": [
+            {
+              "form": "aṇu",
+              "gloss": "subtle, minute"
+            },
+            {
+              "form": "su",
+              "gloss": "nominative singular ending"
+            }
+          ],
+          "stem": "aṇu-",
+          "root": null,
+          "affix": "su (prathamā ekavacana)",
+          "morph": "nominative singular masculine adjective",
+          "evidence": {
+            "text_witness": "Katha 1.1.21; bhāṣya: अणुः सूक्ष्मः",
+            "grammar_witnesses": [
+              "Aṣṭādhyāyī 4.1.2 sup series"
+            ],
+            "review_method": "direct witness and bhāṣya gloss"
+          },
+          "word_class": "nominal",
+          "inflection": {
+            "kind": "nominal",
+            "affix": "su (prathamā ekavacana)",
+            "part_indices": [
+              1
+            ]
+          }
+        },
+        {
+          "i": 9,
+          "deva": "एषः",
+          "iast": "eṣaḥ",
+          "gloss": "this",
+          "parts": [
+            {
+              "form": "eṣa",
+              "gloss": "this"
+            },
+            {
+              "form": "su",
+              "gloss": "nominative singular ending"
+            }
+          ],
+          "stem": "etad- (eṣa form)",
+          "root": null,
+          "affix": "su (prathamā ekavacana)",
+          "morph": "nominative singular masculine demonstrative pronoun",
+          "evidence": {
+            "text_witness": "Katha 1.1.21",
+            "grammar_witnesses": [
+              "Aṣṭādhyāyī 4.1.2 sup series"
+            ],
+            "review_method": "direct witness reading"
+          },
+          "word_class": "nominal",
+          "inflection": {
+            "kind": "nominal",
+            "affix": "su (prathamā ekavacana)",
+            "part_indices": [
+              1
+            ]
+          }
+        },
+        {
+          "i": 10,
+          "deva": "धर्मः",
+          "iast": "dharmaḥ",
+          "gloss": "dharma; here, the dharma called ātman in the bhāṣya",
+          "parts": [
+            {
+              "form": "dharma",
+              "gloss": "dharma"
+            },
+            {
+              "form": "su",
+              "gloss": "nominative singular ending"
+            }
+          ],
+          "stem": "dharma-",
+          "root": null,
+          "affix": "su (prathamā ekavacana)",
+          "morph": "nominative singular masculine noun",
+          "evidence": {
+            "text_witness": "Katha 1.1.21; bhāṣya: एष आत्माख्यो धर्मः",
+            "grammar_witnesses": [
+              "Aṣṭādhyāyī 4.1.2 sup series"
+            ],
+            "review_method": "source nominal analysis; no root derivation asserted"
+          },
+          "word_class": "nominal",
+          "inflection": {
+            "kind": "nominal",
+            "affix": "su (prathamā ekavacana)",
+            "part_indices": [
+              1
+            ]
+          }
+        }
+      ],
+      "status": "producer-reviewed",
+      "unresolved": []
+    }
+  ],
+  "evidence_summary": "Closed population: 2/2 units, 14/14 reviewed word records, and 14/14 English slots. The displayed Kaṭha reading suvijñeyam was reread in the local scan/Sringeri collation witness; GRETIL kau_1.21/1,1.21 supplies the separately retained alternative sujñeyam and its immediate bhāṣya gloss. Dhātupāṭha primary/raw pairs were checked for √dhṛ (01.1047), √kit (01.1148), and √jñā (09.0043); Aṣṭādhyāyī primary/raw witnesses were reread for the su-/vi- prefix classification and yat gerundive. The Prakriya interpreter, generated forms, and parsers were not used."
+}

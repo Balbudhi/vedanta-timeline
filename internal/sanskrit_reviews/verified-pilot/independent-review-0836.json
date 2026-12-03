@@ -1,0 +1,70 @@
+{
+  "schema_version": "independent-sanskrit-review-v1",
+  "reviewer_role": "independent linguistic reviewer",
+  "review_method": "Source-first audit of the closed nine-word unit. The Sahasranāma print and Chinmayananda's Kaṭha edition were visually inspected; the local GRETIL witness and direct Prakriya primary/raw grammar sources were checked. The Prakriya interpreter, generated tables, parsers, and dictionaries were not used.",
+  "closed_population": {
+    "expected_unit_ids": ["name-0836-katha-1-2-20-fragment"],
+    "observed_unit_ids": ["name-0836-katha-1-2-20-fragment"],
+    "complete": true
+  },
+  "input_hashes": {
+    "producer_name_0836": "e41380e492fd184fe58e75883d4fcf54e1892f1c5627d4f0959aa62308bda1d2",
+    "reader_packet_name_0836": "6d237c8464d74d00c3318fd0f2216b3c190e1541d138315cb1e4139d339260ef",
+    "sahasranama_pdf": "99084a346d68e5673309e4aca81b9787fe618d8414191f8ec697df4bf2534219",
+    "sahasranama_page_217_render": "92165b062f56da65321c880369960d56afca815fc2ca45a2d67059772159f055",
+    "chinmayananda_katha_pdf": "dce4139dac2f08fd06966c55b514f8d8abc4f957ebeb3aa44b232b22d9a3521d",
+    "chinmayananda_katha_page_155_render": "2b4d23ba31d96caf8753a0c77e533aa3133923feba666f7634622022a90d2acb",
+    "chinmayananda_katha_page_156_render": "e164153b29d4f54dec9fa2e7a7e8d7399bdb652dd799f58c32c5cb1a261cb64b",
+    "gretel_katha_bhasya": "3054f718c80eca0f3a1df050e0564e42ef6c04af0b5f891c82b51639721cadcc",
+    "prakriya_dhatupatha_primary": "9a18f2b18be5a17d58f1d747551b3d3cdf708b138d219d9f67fbd57bae46a897",
+    "prakriya_dhatupatha_raw": "e8c0e929294c4ab68455b461ee81234e7a0febac1b72e6873ea832354a28b641",
+    "prakriya_ashtadhyayi_primary": "fec4a385b81ebcca47a830cd057fae890386f9ad3ddbd6cb507a6a5c91e5379f",
+    "prakriya_ashtadhyayi_raw": "6a22591f418cd924ba4bd621944de2359cc06721b5ada79ef08d70f17a07bcc6"
+  },
+  "unit_reports": [
+    {
+      "id": "name-0836-katha-1-2-20-fragment",
+      "words_reviewed": {
+        "expected_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+        "reviewed_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+        "count": 9,
+        "complete": true
+      },
+      "status": "accepted",
+      "independent_replay": {
+        "printed_sahasranama_devanagari": "अणोरणीयान् महतो महीयान् आत्मास्य जन्तोर्निहितं गुहायाम् ।",
+        "printed_sahasranama_iast": "aṇor aṇīyān mahato mahīyān ātmāsya jantor nihitam guhāyām.",
+        "canonical_display_devanagari": "अणोरणीयान् महतो महीयान् आत्मास्य जन्तोर्निहितो गुहायाम् ।",
+        "canonical_display_iast": "aṇor aṇīyān mahato mahīyān ātmāsya jantor nihito guhāyām.",
+        "source_and_sandhi_check": "The producer correctly preserves the printed raw saṃhitā in source_text and source_segments. It does not silently de-sandhi: the display has aṇoḥ + aṇīyān, ātmā + asya, and jantoḥ + nihitaḥ, while source segment 7 explicitly records printed जन्तोर्निहितं → displayed जन्तोर्निहितो. The visual Sahasranāma print and its Roman line read nihitaṃ/nihitam. Chinmayananda's Kaṭha pp. 155–156 and GRETIL kau_2.20 read nihito; the former's glossary explains निहितः as 'is seated.'",
+        "morphology_and_root_check": "Words 0 and 2 are masculine singular ablatives furnishing the standards of comparison; 1 and 3 are masculine singular īyasun comparatives; 4 is the masculine nominative subject; 5 and 6 are genitive singular; 7 is the masculine nominative kta participle agreeing with ātmā; and 8 is feminine locative singular. √dhā is correctly recorded as डुधाञ् धारणपोषणयोः, Dhātupāṭha 03.0011, juhotyādi (3), ubhayapada. The other root-null lexical items make no unsupported etymological claim; jantu's deeper derivation is explicitly withheld.",
+        "english_and_term_check": "The slots cover all nine forms and preserve the two comparative ablatives, the two comparatives, genitive relationship, participial predication, and locative. 'Cavity' accurately avoids importing Chinmayananda's separate 'heart' gloss into this fragment."
+      },
+      "findings": [
+        {
+          "severity": "note",
+          "word_indices": [1, 3],
+          "finding": "Earlier acceptance remains in the history. Rechecked against producer SHA e41380e492fd184fe58e75883d4fcf54e1892f1c5627d4f0959aa62308bda1d2: all nine words now declare a compatible word_class and inflection object (or null for indeclinables), with each part_indices value pointing to the stated ending. The new contract fields correctly preserve the prior source, normalization, root, and English verdicts; the comparative su parts and 4.1.2 support remain sound.",
+          "required_correction": null
+        }
+      ],
+      "source_paths_loci_actually_consulted": [
+        "internal/sanskrit_reviews/reader-packets/name-0836.json — source comment and cm-vs-fn-p217-n04; byte-identical to the initially reviewed /tmp/vsn-witness.LvqgmC/katha-packets/name-0836.json packet",
+        "/tmp/vsn-witness.LvqgmC/chinmaya-p217.png — Sahasranāma PDF p. 217 / printed p. 213, visually inspected",
+        "/Users/eeshan/Zotero/storage/JDZIMFF2/Swami Chinmayananda - Katha Upanishad.pdf — PDF p. 155 / printed p. 129 (nihito verse) and PDF p. 156 / printed p. 130 (निहितः 'is seated'), visually inspected through katha-p155.png and katha-p156.png",
+        "data/sources/sanskrit/vedic/katha_upanisad_sankara_bhasya_gretil.txt — kau_2.20/1,2.20, lines 327–330",
+        "/Users/eeshan/Dev/prakriya/sources/primary/panini/dhatupatha/dhatupatha_upstream.txt — lines 3738–3740 (धा / डुधाञ् / धारणपोषणयोः)",
+        "/Users/eeshan/Dev/prakriya/sources/raw/panini/lexica/dhatupatha.json — baseindex 03.0011",
+        "/Users/eeshan/Dev/prakriya/sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt — 1.1.26 क्तक्तवतू निष्ठा, 2.3.36 सप्तम्यधिकरणे च, 2.3.50 षष्ठी शेषे, 4.1.2 स्वौजसमौट्छष्टाभ्याम्भिस्…, 5.3.57 द्विवचनविभज्योपपदे तरबीयसुनौ",
+        "/Users/eeshan/Dev/prakriya/sources/raw/panini/sutrapatha/ashtadhyayi.json — paired raw witness"
+      ]
+    }
+  ],
+  "result": {
+    "accepted_units": 1,
+    "rejected_units": 0,
+    "unresolved_units": 0,
+    "total_words_reviewed": 9,
+    "completion_gate": "met for this closed nine-word candidate: all source-layer, normalization, morphology, root, English-slot, no-imported-heart, and comparative sup-part checks pass."
+  }
+}

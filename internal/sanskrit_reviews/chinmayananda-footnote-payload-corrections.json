@@ -8,6 +8,7 @@
     "transcription_policy": "note_text is a lineation-collapsed transcription of the printed note, retaining the edition's Devanagari, Roman spellings, wording, and citation style. note_text_normalized retains the full payload while normalizing Sanskrit to IAST and source labels to the repository's citation style."
   },
   "expected_ids": [
+    "cm-vs-fn-p153-n01",
     "cm-vs-fn-p020-n01",
     "cm-vs-fn-p023-n02",
     "cm-vs-fn-p029-n01",
@@ -49,6 +50,35 @@
     "cm-vs-fn-p227-n01"
   ],
   "rows": {
+    "cm-vs-fn-p153-n01": {
+      "note_text": "“ऊर्ध्वमूलमधःशाखमश्वत्थं प्राहुरव्ययम् ।”\n(Oordhvamoolamadhah saakhamasvattham praahurvyayam.)\n“They (wise people) speak of the indestructible Pippal Tree (ficus Religiosa) having its root above and branches below.” ―Geeta XV-1.\n\n“ऊर्ध्वमूलोऽवाक्शाख एषोऽश्वत्थः सनातनः ।”\n(Oordhvamoolo-avaaksaakha esho-asvatthah sanaatanah.)\n“This is the ancient Asvattha Tree, whose roots are above and branches (spread) below.” ―Katha Ch. II-VI-1.",
+      "note_text_normalized": "“ऊर्ध्वमूलमधःशाखमश्वत्थं प्राहुरव्ययम् ।”\n(Oordhvamoolamadhah saakhamasvattham praahurvyayam.)\n“They (wise people) speak of the indestructible Pippal Tree (ficus Religiosa) having its root above and branches below.” ―Gītā XV-1.\n\n“ऊर्ध्वमूलोऽवाक्शाख एषोऽश्वत्थः सनातनः ।”\n(Oordhvamoolo-avaaksaakha esho-asvatthah sanātanaḥ.)\n“This is the ancient Asvattha Tree, whose roots are above and branches (spread) below.” ―Katha Ch. II-VI-1.",
+      "containment_override": {
+        "status": "present",
+        "name_number": 555,
+        "paragraph_indices": [
+          1,
+          2
+        ],
+        "block_ids": [
+          "name-555-paragraph-1",
+          "name-555-paragraph-2"
+        ],
+        "quote_ids": [
+          "name-555-paragraph-1-span-0"
+        ]
+      },
+      "evidence": {
+        "source": "2011 CCMT scan",
+        "pdf_page": 153,
+        "printed_page": 149,
+        "sha256": "99084a346d68e5673309e4aca81b9787fe618d8414191f8ec697df4bf2534219",
+        "review": "internal/sanskrit_reviews/katha-source-review.json"
+      },
+      "correction_notes": [
+        "The single printed footnote contains both Gītā and Kaṭha quotations, Roman alternatives and authored English; all belong to this call."
+      ]
+    },
     "cm-vs-fn-p020-n01": {
       "pdf_page": 20,
       "printed_page": 16,

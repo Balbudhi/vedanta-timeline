@@ -76,10 +76,10 @@ def main() -> None:
         "schema_version": 1,
         "review_status": "inventory-complete-analysis-pending",
         "counts": {
-            "inline_devanagari_occurrences": 296,
+            "inline_devanagari_occurrences": 295,
             "iast_marked_occurrences": 2457,
-            "total_occurrences": 2753,
-            "unique_units": 750,
+            "total_occurrences": 2752,
+            "unique_units": 747,
         },
         "units": {key: units[key] for key in ordered},
         "occurrences": occurrences,

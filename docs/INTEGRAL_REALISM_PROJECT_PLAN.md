@@ -2,6 +2,13 @@
 
 Created: 2026-06-18
 
+**Historical plan.** The current intellectual purpose and completion standard are
+in [PROJECT_PURPOSE.md](PROJECT_PURPOSE.md), established 28 October 2026. The thesis,
+source leads and proposed work below preserve the June investigation; environment
+and source-availability statements are dated snapshots. Use the current source
+locator and research index before acting on them. This file does not certify the
+realism thesis or prescribe the current mathematical representation.
+
 This organizes the pasted voice note into a working project for `vedanta-timeline`. It is a planning artifact, not a published thesis page. The standard for eventual site changes remains: primary-source grounded, explicit uncertainty markers, no flattening of real disagreements, and no reader-facing claims that outrun sources.
 
 Follow-up consolidation files:

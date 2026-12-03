@@ -54,98 +54,8 @@ ENGLISH_HINTS = {
     "who", "will", "with", "you", "your",
 }
 
-# Only translations stated in this Sahasranāma commentary belong here.  The
-# Gītā API's translations and the site's own literal renderings are never
-# substituted for Chinmayananda's words.  Absence means that the printed entry
-# gives no separable English translation for that quoted fragment.
-TRANSLATION_OVERRIDES = {
-    "name-129-paragraph-0-span-0": "This great Reality is Imperceptible, Unthinkable, without any modifications",
-    "name-12-paragraph-1-span-0": "There where having gone, men never return. That sacred place is My seat",
-    "name-12-paragraph-2-span-0": "O Son of Kunti, having reached Me, there shall be no more any re-birth",
-    "name-12-paragraph-2-span-1": "That having reached no return again",
-    "name-19-paragraph-1-span-0": "Those who contemplate upon Me with total dedication, their daily welfare and spiritual progress I shall bear",
-    "name-28-paragraph-1-span-0": "Eternal, All — Pervading, the Pillar, Motionless (is) this Ancient One",
-    "name-81-paragraph-0-span-0": "Rasopyasya Param Drishtvaa Nivartate",
-    "name-95-paragraph-0-span-0": "That which is born must necessarily die",
-    "name-107-paragraph-1-span-1": "I am the Seer in all the fields-of-experiences everywhere",
-    "name-114-paragraph-0-span-3": "Among the Rudras, I am Śaṅkara",
-    "name-118-paragraph-0-span-0": "Everywhere are His ears",
-    "name-124-paragraph-0-span-0": "The Light that illumines all lights",
-    "name-133-paragraph-1-span-0": "The Supreme puruṣa in this body is also called the spectator, the permitter, the supporter, the enjoyer, the great Lord, and the Supreme Self",
-    "name-147-paragraph-1-span-0": "Among the Pandavas, I am Arjuna",
-    "name-170-paragraph-2-span-0": "Very difficult indeed it is to cross over My māyā",
-    "name-189-paragraph-0-span-0": "I am the Light in all effulgents",
-    "name-193-paragraph-0-span-0": "Among the serpents I am Ananta",
-    "name-200-paragraph-1-span-0": "Among the animals, I am the King of animals, Lion",
-    "name-228-paragraph-1-span-0": "O Arjuna, the Lord dwells in the heart of all, and spins. through His māyā, all layers of personal ties as though the universe is a complicated machinery",
-    "name-232-paragraph-1-span-0": "Please understand that I am the Light of the Sun that illumines all earth; and the light and heat in the moon and fire are all mine only",
-    "name-236-paragraph-1-span-0": "With a little am I satisfied. if it is given with sincerity, and with faithful consistency",
-    "name-263-paragraph-1-span-0": "They are in me; I am not in them",
-    "name-275-paragraph-2-span-0-piece-0": "I am the Might in all strength",
-    "name-275-paragraph-2-span-0-piece-1": "I am the Brilliancy in all that is brilliant",
-    "name-279-paragraph-1-span-0": "One who chants my name Om and leaves his body at the time of death thus remembering Me, he shall go to the Supreme State",
-    "name-281-paragraph-1-span-0": "As the rays of the moon (Soma) I fill the vegetable kingdom with nutrition",
-    "name-285-paragraph-1-span-0": "that nourishes with essence all plant kingdom",
-    "name-384-paragraph-2-span-0": "The intellect of one who is practising Yoga is single-pointed without vacillation",
-    "name-384-paragraph-3-span-0": "Those who are revelling in sensuality and consequently disturbing the poise of their intellect, cannot have a steady mind and consistent pursuit of Yoga",
-    "name-391-paragraph-2-span-0": "I accept even if you offer some leaf or flower, or fruit or spoon of water, happily, if it is offered in love",
-    "name-418-paragraph-2-span-0": "I am the Time of counting",
-    "name-436-paragraph-1-span-0": "This space between earth and the heavens and all the quarters are filled by You alone",
-    "name-439-paragraph-1-span-0": "offer is Brahman, what is offered is Brahman, the fire is Brahman, the offerer is Brahman and the goal reached is also Brahman",
-    "name-441-paragraph-1-span-0": "among the stars I am the moon",
-    "name-475-paragraph-1-span-0": "In every cycle I shall manifest for re-establishing dharma",
-    "name-479-paragraph-1-span-0": "Arjuna, I am at once immortality and mortality; I am both Existence and Non-existence",
-    "name-481-paragraph-1-span-0": "all creatures together constitute the kṣara-purusha and the Changeless in all creatures is the A-kshara-purusha",
-    "name-517-paragraph-1-span-0": "Of the lakes I am the ocean",
-    "name-554-paragraph-1-span-0": "understand them all as coming out of my glory",
-    "name-576-paragraph-1-span-0": "Of Vedas I am the sāma Veda",
-    "name-585-paragraph-1-span-0": "To which having gone they return not; that is My Supreme Abode",
-    "name-599-paragraph-1-span-0": "I shall govern both your 'Yoga' and 'kṣema' when you are a true devotee",
-    "name-623-paragraph-1-span-0": "I am firm; my doubts are gone. I will do according to your word",
-    "name-632-paragraph-1-span-0": "To them I shall be, err long, a Saviour from the Ocean of Samsar",
-    "name-657-paragraph-1-span-0": "By Thee alone is filled the earth, the outer space and the inner space. It is Thee who fills all directions everywhere",
-    "name-660-paragraph-1-span-0": "I am Dhananjaya, among the sons of Pandu",
-    "name-673-paragraph-4-span-0": "The Supreme is the Light of all lights, beyond all darkness",
-    "name-673-paragraph-5-span-0": "Understand that Light in the Sun by which the whole world is illumined, and that Light in the Moon and in the fire to be My own Light",
-    "name-677-paragraph-1-span-0": "I am among the yajñas, the Japa-yajña",
-    "name-678-paragraph-1-span-0": "We offer to Brahman that which is Brahman, in the fire which is Brahman, and the act of offering is also Brahman",
-    "name-683-paragraph-1-span-0": "He is the one dear to Me",
-    "name-695-paragraph-3-span-0": "The Lord dwells in the hearts of all beings, O Arjuna, causing all beings, by His illusive power, to revolve as if mounted on a machine",
-    "name-696-paragraph-2-span-0": "I am the beginning, the middle and also the end of all beings",
-    "name-698-paragraph-1-span-0": "the oblations are nothing but Brahman",
-    "name-706-paragraph-1-span-0": "My devotee thus knowing (realising the Truth, the jneyam, seated in the heart of all) enters into My Being",
-    "name-708-paragraph-2-span-0": "I am the Source of all Creation",
-    "name-711-paragraph-1-span-0": "Of My Divine Glories there is no end",
-    "name-715-paragraph-2-span-0": "Greater is their trouble whose minds are set on the Unmanifest; for the goal, the Unmanifested, is very hard for the embodied to reach",
-    "name-719-paragraph-1-span-0": "If the splendour of a thousand Suns were to blaze out at once in the sky, that would be like the splendour of that Mighty Being",
-    "name-724-paragraph-1-span-0": "Hands and feet everywhere, with heads and mouths everywhere, His ears everywhere, stands (The Lord), enveloping all",
-    "name-731-paragraph-1-span-0": "'Om Tat Sat' this has been declared to be the triple designation of Brahman",
-    "name-732-paragraph-1-span-0": "The Unequalled State of Perfection: The Supreme State of Truth",
-    "name-742-paragraph-3-span-0": "None there exists who is equal to You; how can there be then another superior to You in the three worlds, O Being of unequalled power",
-    "name-771-paragraph-1-span-0": "I am verily that which has to be known in all the Vedas: I am indeed the author of the Vedas and the 'knower' of the Vedas am I",
-    "name-772-paragraph-1-span-0": "The whole universe is supported by one part of Myself",
-    "name-780-paragraph-2-span-0": "This Yoga of equanimity, taught by Thee, O slayer of Madhu, I see not its enduring continuity, because of the restlessness (of the mind)",
-    "name-780-paragraph-3-span-0": "As a lamp placed in a windless place does not flicker",
-    "name-789-paragraph-1-span-0": "I am the author of all the Vedas; I alone am the knower of the Veda",
-    "name-801-paragraph-1-span-0": "He attains Peace into whom all desires enter as waters enter the ocean, which filled from all sides, remains unmoved; but not the 'desirer-of-desires'",
-    "name-804-paragraph-1-span-0": "My māyā (non-apprehension and the consequent misapprehension) is very difficult to cross over",
-    "name-817-paragraph-1-span-0": "I am easily attainable by that ever-steadfast Yogi who constantly remembers Me daily, not thinking of anything else, O Partha",
-    "name-832-paragraph-1-span-0": "Nourisher of All",
-    "name-835-paragraph-1-span-0": "I am seated in the heart of all—as the core or Essence in all",
-    "name-859-paragraph-1-span-0": "Among punishers I am the Sceptre",
-    "name-877-paragraph-1-span-0": "The Light of all lights",
-    "name-892-paragraph-1-span-0": "There is neither anything that I have not gained nor anything I have yet to gain",
-    "name-898-paragraph-1-span-0": "I am Kapila among the great ones",
-    "name-915-paragraph-2-span-0": "Wherever, there is any special glory in anyone. know that to be a manifestation of a part of my Splendour",
-    "name-928-paragraph-1-span-0": "For the protection of the good, the destruction of the wicked and the establishment of righteousness, He takes different Incarnations",
-    "name-930-paragraph-1-span-0": "Permeating the earth I support all beings by (My) energy; and having become the juicy Moon I nourish all herbs",
-    "name-946-paragraph-1-span-0": "Thou art the Father of the world, movable and immovable",
-    "name-948-paragraph-1-span-0": "Oh, Glorious Sir, seeing your wonderful but awesome form, the whole world is shuddering with fear",
-    "name-948-paragraph-2-span-0": "Having seen Thy Immeasurable Form… the worlds are terrified, and so am I",
-    "name-948-paragraph-3-span-0": "On seeing Thee touching the sky… my heart is stricken with dread and I find no courage nor peace, O Viṣṇu",
-    "name-966-paragraph-1-span-0": "He is not born, nor does He ever die; after having been He again ceases not to be; unborn, eternal, changeless and ancient he is not killed when the body is killed",
-    "name-972-paragraph-1-span-0": "The 'Enjoyer' and the 'Lord' in all yajñas am I",
-}
+BINDINGS_PATH = ROOT / "gita/vishnu-sahasranama/commentary-quote-source-bindings.json"
+EXPECTED_QUOTE_COUNT = 142
 
 
 def sha256(path: Path) -> str:
@@ -169,6 +79,95 @@ def compact_key(text: str) -> str:
 def english_key(text: str) -> str:
     ascii_text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "", ascii_text)
+
+
+def binding_anchor(record: dict) -> tuple[int, str, str]:
+    anchor = record["anchor"] if "anchor" in record else record
+    return (
+        anchor["name_number"],
+        anchor["canonical_locus"],
+        anchor["canonical_iast"],
+    )
+
+
+def validate_quote_bindings(payload: dict) -> list[dict]:
+    """Validate the closed source binding contract before generation."""
+    if payload.get("schema_version") != 1 or payload.get("kind") != "chinmayananda-gita-quote-source-bindings":
+        raise ValueError("quote source bindings have an invalid schema")
+    bindings = payload.get("bindings")
+    if not isinstance(bindings, list) or len(bindings) != EXPECTED_QUOTE_COUNT:
+        raise ValueError(f"quote source bindings must contain exactly {EXPECTED_QUOTE_COUNT} rows")
+    if payload.get("baseline", {}).get("quote_count") != EXPECTED_QUOTE_COUNT:
+        raise ValueError("quote source binding baseline has an invalid quote count")
+    ids = [binding.get("id") for binding in bindings]
+    if len(ids) != len(set(ids)) or any(not isinstance(quote_id, str) or not quote_id for quote_id in ids):
+        raise ValueError("quote source binding IDs are not unique and complete")
+    grouped: dict[tuple[int, str, str], list[dict]] = {}
+    for binding in bindings:
+        anchor = binding.get("anchor")
+        if not isinstance(anchor, dict) or set(anchor) - {
+            "name_number", "canonical_locus", "canonical_iast", "occurrence_ordinal",
+        }:
+            raise ValueError(f"{binding.get('id')}: invalid stable anchor")
+        try:
+            key = binding_anchor(binding)
+        except (KeyError, TypeError) as error:
+            raise ValueError(f"{binding.get('id')}: incomplete stable anchor") from error
+        if not isinstance(key[0], int) or not all(isinstance(value, str) and value for value in key[1:]):
+            raise ValueError(f"{binding.get('id')}: invalid stable anchor values")
+        translation = binding.get("chinmayananda_translation")
+        if translation is not None and (not isinstance(translation, str) or not translation.strip()):
+            raise ValueError(f"{binding.get('id')}: translation must be a nonempty string or null")
+        grouped.setdefault(key, []).append(binding)
+    for key, group in grouped.items():
+        ordinals = [binding["anchor"].get("occurrence_ordinal") for binding in group]
+        if len(group) == 1 and ordinals[0] is not None:
+            raise ValueError(f"{group[0]['id']}: occurrence ordinal is only allowed for duplicate anchors")
+        if len(group) > 1:
+            if not all(isinstance(ordinal, int) for ordinal in ordinals) or sorted(ordinals) != list(range(len(group))):
+                raise ValueError(f"{key}: duplicate stable anchors require contiguous occurrence ordinals")
+    return bindings
+
+
+def load_quote_bindings(path: Path = BINDINGS_PATH) -> list[dict]:
+    return validate_quote_bindings(json.loads(path.read_text(encoding="utf-8")))
+
+
+def bind_quotes(quotes: list[dict], bindings: list[dict], commentary: dict) -> list[dict]:
+    """Apply frozen identities and author translations by stable quote anchor."""
+    source_by_name = {row["number"]: row["commentary"] for row in commentary["names"]}
+    candidates: dict[tuple[int, str, str], list[dict]] = {}
+    expected: dict[tuple[int, str, str], list[dict]] = {}
+    for quote in quotes:
+        candidates.setdefault(binding_anchor(quote), []).append(quote)
+    for binding in bindings:
+        expected.setdefault(binding_anchor(binding), []).append(binding)
+    if set(candidates) != set(expected):
+        missing = sorted(set(expected) - set(candidates))
+        extra = sorted(set(candidates) - set(expected))
+        raise ValueError(f"quote source binding anchors differ: missing={missing[:3]} extra={extra[:3]}")
+    bound = []
+    for anchor, candidate_group in candidates.items():
+        binding_group = expected[anchor]
+        if len(candidate_group) != len(binding_group):
+            raise ValueError(f"{anchor}: quote source binding occurrence count differs")
+        binding_group = sorted(
+            binding_group,
+            key=lambda binding: binding["anchor"].get("occurrence_ordinal", 0),
+        )
+        for quote, binding in zip(candidate_group, binding_group, strict=True):
+            translation = binding["chinmayananda_translation"]
+            source = source_by_name.get(quote["name_number"], "")
+            if translation is not None and english_key(translation) not in english_key(source):
+                raise ValueError(f"{binding['id']} translation does not replay Chinmayananda's commentary")
+            quote["id"] = binding["id"]
+            quote["chinmayananda_translation"] = translation
+            bound.append(quote)
+    ids = [quote["id"] for quote in bound]
+    expected_ids = {binding["id"] for binding in bindings}
+    if len(ids) != EXPECTED_QUOTE_COUNT or len(ids) != len(set(ids)) or set(ids) != expected_ids:
+        raise ValueError("quote source binding IDs do not close over the generated registry")
+    return bound
 
 
 def locus_text(locus: tuple[int, int]) -> str:
@@ -281,7 +280,11 @@ def chinmayananda_translation(paragraphs: list[str], paragraph_index: int, sourc
     return None
 
 
-def build_quotes(commentary: dict, gita: dict[tuple[int, int], str]) -> list[dict]:
+def build_quotes(
+    commentary: dict,
+    gita: dict[tuple[int, int], str],
+    bindings: list[dict],
+) -> list[dict]:
     quotes = []
     for row in commentary["names"]:
         paragraphs = row["commentary"].split("\n\n")
@@ -311,7 +314,7 @@ def build_quotes(commentary: dict, gita: dict[tuple[int, int], str]) -> list[dic
                             "from the printed locus and the local critical Gītā witness."
                         ],
                         "analysis_ref": "2.25", "analysis_status": "linked-reviewed-corpus",
-                        "chinmayananda_translation": TRANSLATION_OVERRIDES[quote_id],
+                        "chinmayananda_translation": None,
                     })
                     continue
                 if row["number"] == 275 and paragraph_index == 2 and span_index == 0:
@@ -321,7 +324,6 @@ def build_quotes(commentary: dict, gita: dict[tuple[int, int], str]) -> list[dic
                     )
                     for piece_index, (canonical_locus, canonical_iast, printed_piece) in enumerate(composite):
                         quote_id = f"name-275-paragraph-2-span-0-piece-{piece_index}"
-                        translation = TRANSLATION_OVERRIDES.get(quote_id)
                         quotes.append({
                             "id": quote_id,
                             "name_number": 275,
@@ -342,7 +344,7 @@ def build_quotes(commentary: dict, gita: dict[tuple[int, int], str]) -> list[dic
                             ],
                             "analysis_ref": f"{canonical_locus[0]}.{canonical_locus[1]}",
                             "analysis_status": "linked-reviewed-corpus",
-                            "chinmayananda_translation": translation,
+                            "chinmayananda_translation": None,
                         })
                     continue
                 selected = choose_match(printed_iast, printed_loci, gita)
@@ -368,9 +370,6 @@ def build_quotes(commentary: dict, gita: dict[tuple[int, int], str]) -> list[dic
                         "critical witness; the printed form remains recorded in this quote entry."
                     )
                 quote_id = f"name-{row['number']}-paragraph-{paragraph_index}-span-{span_index}"
-                translation = TRANSLATION_OVERRIDES.get(quote_id)
-                if translation and english_key(translation) not in english_key(row["commentary"]):
-                    raise ValueError(f"{quote_id} translation does not replay Chinmayananda's commentary")
                 quotes.append({
                     "id": quote_id,
                     "name_number": row["number"],
@@ -388,10 +387,10 @@ def build_quotes(commentary: dict, gita: dict[tuple[int, int], str]) -> list[dic
                     "textual_notes": notes,
                     "analysis_ref": f"{canonical_locus[0]}.{canonical_locus[1]}",
                     "analysis_status": "linked-reviewed-corpus",
-                    "chinmayananda_translation": translation,
+                    "chinmayananda_translation": None,
                 })
     quotes.sort(key=lambda quote: (quote["name_number"], quote["paragraph_index"], quote["source_start"]))
-    return quotes
+    return bind_quotes(quotes, bindings, commentary)
 
 
 def fetch_analysis(locus: tuple[int, int], expected_iast: str) -> tuple[str, dict]:
@@ -479,7 +478,7 @@ def main() -> None:
 
     commentary = json.loads(COMMENTARY_PATH.read_text(encoding="utf-8"))
     gita = load_gita()
-    quotes = build_quotes(commentary, gita)
+    quotes = build_quotes(commentary, gita, load_quote_bindings())
     loci = {tuple(map(int, quote["analysis_ref"].split("."))) for quote in quotes}
 
     if args.refresh_analysis:

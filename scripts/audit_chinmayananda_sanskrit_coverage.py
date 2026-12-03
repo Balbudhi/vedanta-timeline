@@ -28,16 +28,15 @@ NON_SANSKRIT_HYPHEN_COMPONENTS = {
 # These paragraphs begin with a short Devanāgarī label, not a freestanding
 # Sanskrit passage.  They stay in the inline population.
 INLINE_LEADING_LABELS = {
-    "name-107-paragraph-1-span-0",  # rūpam, followed by English exposition
     "name-824-paragraph-1-span-0",  # śvaḥ, the first item in an inline equation
 }
 
 EXPECTED = {
-    "deva_spans": 491,
+    "deva_spans": 490,
     "existing_gita_source_spans": 141,
     "existing_gita_blocks": 142,
     "standalone_non_gita_spans": 54,
-    "inline_non_gita_spans": 296,
+    "inline_non_gita_spans": 295,
     "iast_marked_instances": 2457,
     "iast_marked_unique_forms": 507,
 }
@@ -61,9 +60,10 @@ def clean_span(value: str) -> str:
     return " ".join(value.split()).strip(" -–—(),;:")
 
 
-def gita_source_ids(data: dict) -> set[str]:
+def gita_source_ranges(data: dict) -> set[tuple[int, int, int, int]]:
+    """Quotation IDs are stable identities, not the current span ordinal."""
     return {
-        re.sub(r"-piece-\d+$", "", row["id"])
+        (row["name_number"], row["paragraph_index"], row["source_start"], row["source_end"])
         for row in data["quotes"]
     }
 
@@ -71,7 +71,7 @@ def gita_source_ids(data: dict) -> set[str]:
 def build() -> dict:
     commentary = json.loads(COMMENTARY.read_text(encoding="utf-8"))
     gita = json.loads(GITA_QUOTES.read_text(encoding="utf-8"))
-    represented = gita_source_ids(gita)
+    represented = gita_source_ranges(gita)
     rows = []
     iast_rows = []
 
@@ -85,7 +85,7 @@ def build() -> dict:
                     f"name-{name['number']}-paragraph-{paragraph_index}"
                     f"-span-{span_index}"
                 )
-                if span_id in represented:
+                if (name["number"], paragraph_index, match.start(), match.end()) in represented:
                     status = "existing-gita-source-span"
                 elif match.start() == leading_offset and span_id not in INLINE_LEADING_LABELS:
                     status = "standalone-non-gita-candidate"

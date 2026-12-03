@@ -1,0 +1,478 @@
+{
+  "schema_version": "sanskrit-producer-review-v1",
+  "name_number": 11,
+  "source_packet_sha256": "224898139cd7ee11ba5cfa3e96ab23e461bceb1916840934d81385132033c49d",
+  "scope": {
+    "closed_unit_ids": [
+      "cm-vs-fn-p023-n01",
+      "cm-vs-fn-p023-n02"
+    ]
+  },
+  "units": [
+    {
+      "id": "cm-vs-fn-p023-n01",
+      "source_text": "Dehendriya-mano-buddhi-prakṛtibhyo vilakṣaṇam.",
+      "source_text_layers": {
+        "commentator_printed_roman": "Dehendriya-mano-buddhi-prakṛtibhyo vilakṣaṇam.",
+        "canonical_source_reading": "देहेन्द्रियमनोबुद्धिप्रकृतिभ्यो विलक्षणम्",
+        "canonical_iast_saṃhitā": "dehendriyamanobuddhiprakṛtibhyo vilakṣaṇam"
+      },
+      "source_witnesses": [
+        {
+          "path": "internal/sanskrit_reviews/reader-packets/name-0011.json",
+          "locus": "/current_reader_name/chinmayananda/blocks/1[id=cm-vs-fn-p023-n01]/blocks/0/text; scan pp. 23, printed p. 19",
+          "excerpt": "Dehendriya-mano-buddhi-prakṛtibhyo vilakṣaṇam."
+        },
+        {
+          "path": "internal/sanskrit_reviews/chinmayananda-footnote-apparatus-review.json",
+          "locus": "/entries/5 (id cm-vs-fn-p023-n01); pdf p. 23, printed p. 19",
+          "excerpt": "Dehendriya-mano-buddhi-prakṛtibhyo vilakṣaṇam."
+        },
+        {
+          "path": "internal/sanskrit_reviews/verified-pilot/witnesses/atmabodha-18.txt",
+          "locus": "Ātmabodha 18, first pāda",
+          "excerpt": "देहेन्द्रियमनोबुद्धिप्रकृतिभ्यो विलक्षणम् ।"
+        }
+      ],
+      "semantic_role": "First qualifying member of Ātmabodha 18's accusative description of ātmānam in the next printed footnote: the Self is distinct from body, indriya, manas, buddhi, and prakṛti named here.",
+      "normalization_notes": [
+        "The Chinmayananda witness is preserved above as a separate Roman printed string; its capitalization and hyphenation are not silently treated as the canonical source's word division.",
+        "The canonical source reading is secured as Ātmabodha 18. The printed footnote itself gives only this first hemistich, not a source citation.",
+        "The displayed Devanāgarī replays the independently witnessed Ātmabodha reading; it is not claimed to be a Devanāgarī facsimile of the Roman footnote.",
+        "The source saṃhitā has prakṛtibhyo before v-. The word card cites the underlying ablative plural prakṛtibhyaḥ; visarga sandhi is documented in that card."
+      ],
+      "devanagari": "देहेन्द्रियमनोबुद्धिप्रकृतिभ्यो विलक्षणम्",
+      "iast": "dehendriyamanobuddhiprakṛtibhyo vilakṣaṇam",
+      "source_segments": [
+        {
+          "text": "देहेन्द्रियमनोबुद्धिप्रकृतिभ्यो",
+          "word_indices": [
+            0
+          ]
+        },
+        {
+          "text": " ",
+          "word_indices": []
+        },
+        {
+          "text": "विलक्षणम्",
+          "word_indices": [
+            1
+          ]
+        }
+      ],
+      "english": "distinct from body, indriya, manas, buddhi, and prakṛti",
+      "english_slots": "{1:distinct} {0:from body, indriya, manas, buddhi, and prakṛti}",
+      "words": [
+        {
+          "i": 0,
+          "deva": "देहेन्द्रियमनोबुद्धिप्रकृतिभ्यः",
+          "iast": "dehendriyamanobuddhiprakṛtibhyaḥ",
+          "gloss": "from body, indriya, manas, buddhi, and prakṛti",
+          "parts": [
+            {
+              "form": "deha",
+              "gloss": "body"
+            },
+            {
+              "form": "indriya",
+              "gloss": "indriya, the sense faculty"
+            },
+            {
+              "form": "manas",
+              "gloss": "manas, the coordinating mental faculty"
+            },
+            {
+              "form": "buddhi",
+              "gloss": "buddhi, the discriminating faculty"
+            },
+            {
+              "form": "prakṛti",
+              "gloss": "prakṛti, the material-causal substrate"
+            },
+            {
+              "form": "bhyas",
+              "gloss": "ablative plural ending, ‘from’"
+            }
+          ],
+          "stem": "dehendriyamanobuddhi-prakṛti",
+          "root": null,
+          "affix": "bhyas (pañcamī bahuvacana): ablative plural sup ending on the final member",
+          "morph": "ablative plural; it supplies the complement governed by vilakṣaṇam: ‘distinct from …’",
+          "compound": {
+            "type": "withheld: no precise compound subtype asserted",
+            "vigraha": "withheld: the source string alone does not decide whether prakṛti is an additional coordinate member or specifies the preceding members",
+            "members": [
+              "deha",
+              "indriya",
+              "manas",
+              "buddhi",
+              "prakṛti"
+            ],
+            "note": "The source reading establishes the surface member sequence and final ablative plural. No primary traditional commentary establishing the internal relation was available in the on-disk source set; this record therefore withholds a strict Pāṇinian compound classification and does not infer a ‘material-complex’ reading from a modern translation."
+          },
+          "evidence": {
+            "text_witness": "internal/sanskrit_reviews/verified-pilot/witnesses/atmabodha-18.txt, Ātmabodha 18 first pāda; provenance: internal/sanskrit_reviews/verified-pilot/witnesses/atmabodha-18.provenance.json",
+            "grammar_witnesses": [
+              "sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt, Aṣṭādhyāyī 2.1.4 सह सुपा and 1.2.46 कृत्तद्धितसमासाश्च; paired raw witness sources/raw/panini/sutrapatha/ashtadhyayi.json"
+            ],
+            "glossary_links": [
+              "indriya → data/glossary/indriya.json (term_key indriya)",
+              "manas → data/glossary/manas.json (term_key manas)",
+              "buddhi → data/glossary/buddhi.json (term_key buddhi)",
+              "prakṛti → data/glossary/prakrti.json (term_key prakrti)"
+            ],
+            "member_derivation_scope": [
+              {
+                "member": "deha",
+                "root_scope": "root identity located; full root-to-surface derivation withheld",
+                "root": {
+                  "form": "√dih",
+                  "gana": "adādi (2)",
+                  "pada": "ubhayapada",
+                  "gloss": "to grow; accumulate",
+                  "dhatupatha": {
+                    "locus": "02.0005",
+                    "aupadeshika_devanagari": "दिहँ",
+                    "artha_sanskrit": "उपचये"
+                  }
+                },
+                "qualification": "The supplied grammar witnesses secure this root entry, not a complete affix and rule sequence deriving deha."
+              },
+              {
+                "member": "buddhi",
+                "root_scope": "root and feminine kti action-noun pattern supported; no full surface-rule sequence asserted",
+                "root": {
+                  "form": "√budh",
+                  "gana": "bhvādi (1)",
+                  "pada": "parasmaipada",
+                  "gloss": "to understand",
+                  "dhatupatha": {
+                    "locus": "01.0994",
+                    "aupadeshika_devanagari": "बुधँ",
+                    "artha_sanskrit": "अवगमने"
+                  }
+                },
+                "affix_scope": "kti; Aṣṭādhyāyī 3.3.94 स्त्रियां क्तिन्"
+              },
+              {
+                "member": "prakṛti",
+                "root_scope": "pra- + root and feminine kti action-noun pattern supported; no full surface-rule sequence asserted",
+                "root": {
+                  "form": "√kṛ",
+                  "gana": "tanādi (8)",
+                  "pada": "ubhayapada",
+                  "gloss": "to make; do",
+                  "dhatupatha": {
+                    "locus": "08.0010",
+                    "aupadeshika_devanagari": "डुकृञ्",
+                    "artha_sanskrit": "करणे"
+                  }
+                },
+                "affix_scope": "kti; Aṣṭādhyāyī 3.3.94 स्त्रियां क्तिन्"
+              },
+              {
+                "member": "indriya",
+                "root_scope": "lexical member only; no root derivation asserted"
+              },
+              {
+                "member": "manas",
+                "root_scope": "lexical member only; no root derivation asserted"
+              }
+            ],
+            "review_method": "direct text-witness reading and direct grammar-source consultation; no interpreter or parser used",
+            "sandhi": "Underlying prakṛtibhyaḥ is realized in the source saṃhitā as prakṛtibhyo before vilakṣaṇam."
+          }
+        },
+        {
+          "i": 1,
+          "deva": "विलक्षणम्",
+          "iast": "vilakṣaṇam",
+          "gloss": "distinct; different in character",
+          "parts": [
+            {
+              "form": "vi-",
+              "gloss": "apart; differently"
+            },
+            {
+              "form": "lakṣaṇa",
+              "gloss": "mark; characteristic"
+            },
+            {
+              "form": "am",
+              "gloss": "accusative singular masculine ending"
+            }
+          ],
+          "stem": "vilakṣaṇa",
+          "root": null,
+          "derivation_scope": {
+            "status": "withheld",
+            "reason": "The source library records √लक्षँ दर्शनाङ्कनयोः at Dhātupāṭha 10.0006, but no full traditional rule sequence from that root to the lexical adjective vi-lakṣaṇa was directly established. The root field is null because this record does not claim a complete derivation."
+          },
+          "affix": "am (dvitīyā ekavacana): accusative singular masculine sup ending",
+          "morph": "accusative singular masculine adjective, agreeing with ātmānam in the next hemistich",
+          "evidence": {
+            "text_witness": "internal/sanskrit_reviews/verified-pilot/witnesses/atmabodha-18.txt, Ātmabodha 18 first pāda; provenance: internal/sanskrit_reviews/verified-pilot/witnesses/atmabodha-18.provenance.json",
+            "grammar_witnesses": [
+              "sources/primary/panini/dhatupatha/dhatupatha_upstream.txt, √लक्षँ दर्शनाङ्कनयोः; paired raw witness sources/raw/panini/lexica/dhatupatha.json, baseindex 10.0006, gana 10, pada U",
+              "sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt, Aṣṭādhyāyī 1.2.46 कृत्तद्धितसमासाश्च; paired raw witness sources/raw/panini/sutrapatha/ashtadhyayi.json"
+            ],
+            "review_method": "direct text-witness reading and direct grammar-source consultation; no interpreter or parser used"
+          }
+        }
+      ],
+      "status": "unresolved",
+      "unresolved": [
+        "The internal compound relation and a precise supported vigraha are not established; the coordinate interpretation in the candidate English is not independently certified.",
+        "Complete member derivations and the derivation of vilakṣaṇa remain withheld. This candidate must not satisfy the requested complete linguistic-release gate."
+      ]
+    },
+    {
+      "id": "cm-vs-fn-p023-n02",
+      "source_text": "Tat-vṛtti-sākṣiṇam vidyād ātmānaṃ rājavat sadā.",
+      "source_text_layers": {
+        "commentator_printed_roman": "Tat-vṛtti-sākṣiṇam vidyād ātmānaṃ rājavat sadā.",
+        "canonical_source_reading": "तद्वृत्तिसाक्षिणं विद्यादात्मानं राजवत्सदा",
+        "canonical_iast_saṃhitā": "tadvṛttisākṣiṇaṃ vidyādātmānaṃ rājavatsadā"
+      },
+      "source_witnesses": [
+        {
+          "path": "internal/sanskrit_reviews/reader-packets/name-0011.json",
+          "locus": "/current_reader_name/chinmayananda/blocks/2[id=cm-vs-fn-p023-n02]/blocks/0/text; scan p. 23, printed p. 19",
+          "excerpt": "Tat-vṛtti-sākṣiṇam vidyād ātmānaṃ rājavat sadā."
+        },
+        {
+          "path": "internal/sanskrit_reviews/chinmayananda-footnote-apparatus-review.json",
+          "locus": "/entries/6 (id cm-vs-fn-p023-n02); pdf p. 23, printed p. 19",
+          "excerpt": "Tat-vṛtti-sākṣiṇam vidyād ātmānaṃ rājavat sadā."
+        },
+        {
+          "path": "internal/sanskrit_reviews/verified-pilot/witnesses/atmabodha-18.txt",
+          "locus": "Ātmabodha 18, second pāda",
+          "excerpt": "तद्वृत्तिसाक्षिणं विद्यादात्मानं राजवत्सदा ॥ १८ ॥"
+        }
+      ],
+      "semantic_role": "Second qualifying member and governing injunction of Ātmabodha 18: one should know the Self, distinct from the preceding terms, as their witness and always as a king.",
+      "normalization_notes": [
+        "The Chinmayananda witness is preserved above as a separate Roman printed string. Its initial Tat- is not silently substituted for the canonical source's tadvṛtti-.",
+        "The canonical source's unspaced saṃhitā विद्यादात्मानं is analyzed as citation forms vidyāt + ātmānam; the final t changes to d before initial ā in the displayed continuous text.",
+        "The canonical source's unspaced राजवत्सदा is displayed exactly; the reader tokens are rājavat + sadā.",
+        "The displayed Devanāgarī replays the independently witnessed Ātmabodha reading; it is not claimed to be a Devanāgarī facsimile of the Roman footnote."
+      ],
+      "devanagari": "तद्वृत्तिसाक्षिणं विद्यादात्मानं राजवत्सदा",
+      "iast": "tadvṛttisākṣiṇaṃ vidyādātmānaṃ rājavatsadā",
+      "source_segments": [
+        {
+          "text": "तद्वृत्तिसाक्षिणं",
+          "word_indices": [
+            0
+          ]
+        },
+        {
+          "text": " ",
+          "word_indices": []
+        },
+        {
+          "text": "विद्यादात्मानं",
+          "word_indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "text": " ",
+          "word_indices": []
+        },
+        {
+          "text": "राजवत्सदा",
+          "word_indices": [
+            3,
+            4
+          ]
+        }
+      ],
+      "english": "One should always know the Self as the witness of their activities, like a king.",
+      "english_slots": "{4:One should always} {1:know} {2:the Self} {0:as the witness of their activities}, {3:like a king}.",
+      "words": [
+        {
+          "i": 0,
+          "deva": "तद्वृत्तिसाक्षिणम्",
+          "iast": "tad-vṛtti-sākṣiṇam",
+          "gloss": "the witness of their activities",
+          "parts": [
+            {
+              "form": "tad",
+              "gloss": "of that; of those (referring to the preceding material complex)"
+            },
+            {
+              "form": "vṛtti",
+              "gloss": "operation; activity"
+            },
+            {
+              "form": "sākṣin",
+              "gloss": "witness"
+            },
+            {
+              "form": "am",
+              "gloss": "accusative singular masculine ending"
+            }
+          ],
+          "stem": "tad-vṛtti-sākṣin",
+          "root": {
+            "form": "√vṛt",
+            "gana": "bhvādi (1)",
+            "pada": "ātmanepada",
+            "gloss": "to occur; to be active",
+            "dhatupatha": {
+              "locus": "01.0862",
+              "aupadeshika_devanagari": "वृतुँ",
+              "artha_sanskrit": "वर्तने"
+            }
+          },
+          "affix": "kti (in vṛtti, feminine action-noun) + am (dvitīyā ekavacana): accusative singular masculine sup ending on sākṣin",
+          "morph": "accusative singular masculine compound, agreeing with ātmānam",
+          "compound": {
+            "type": "nested ṣaṣṭhī-tatpuruṣa",
+            "vigraha": "tasya/tāsāṃ vṛttiḥ; tāsāṃ vṛttīnām sākṣī",
+            "members": [
+              "tad",
+              "vṛtti",
+              "sākṣin"
+            ]
+          },
+          "evidence": {
+            "text_witness": "internal/sanskrit_reviews/verified-pilot/witnesses/atmabodha-18.txt, Ātmabodha 18 second pāda; provenance: internal/sanskrit_reviews/verified-pilot/witnesses/atmabodha-18.provenance.json",
+            "grammar_witnesses": [
+              "sources/primary/panini/dhatupatha/dhatupatha_upstream.txt, √वृतुँ वर्तने; paired raw witness sources/raw/panini/lexica/dhatupatha.json, baseindex 01.0862, gana 1, pada A",
+              "sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt, Aṣṭādhyāyī 3.3.94 स्त्रियां क्तिन् and 2.1.4 सह सुपा; paired raw witness sources/raw/panini/sutrapatha/ashtadhyayi.json"
+            ],
+            "review_method": "direct text-witness reading and direct grammar-source consultation; no interpreter or parser used"
+          }
+        },
+        {
+          "i": 1,
+          "deva": "विद्यात्",
+          "iast": "vidyāt",
+          "gloss": "one should know",
+          "parts": [
+            {
+              "form": "√vid",
+              "gloss": "know"
+            },
+            {
+              "form": "liṅ",
+              "gloss": "optative marker"
+            },
+            {
+              "form": "tip",
+              "gloss": "third-person singular parasmaipada ending"
+            }
+          ],
+          "stem": "vid",
+          "root": {
+            "form": "√vid",
+            "gana": "adādi (2)",
+            "pada": "parasmaipada",
+            "gloss": "to know",
+            "dhatupatha": {
+              "locus": "02.0059",
+              "aupadeshika_devanagari": "विदँ",
+              "artha_sanskrit": "ज्ञाने"
+            }
+          },
+          "affix": "liṅ + tip (prathama-puruṣa ekavacana): optative third-person singular parasmaipada ending",
+          "morph": "vidhiliṅ (optative), third person singular, parasmaipada; injunction: ‘one should know’",
+          "evidence": {
+            "text_witness": "internal/sanskrit_reviews/verified-pilot/witnesses/atmabodha-18.txt, Ātmabodha 18 second pāda; provenance: internal/sanskrit_reviews/verified-pilot/witnesses/atmabodha-18.provenance.json",
+            "grammar_witnesses": [
+              "sources/primary/panini/dhatupatha/dhatupatha_upstream.txt, √विदँ ज्ञाने; paired raw witness sources/raw/panini/lexica/dhatupatha.json, baseindex 02.0059, gana 2, pada P",
+              "sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt, Aṣṭādhyāyī 3.3.161 विधिनिमन्त्रणामन्त्रणाधीष्टसंप्रश्नप्रार्थनेषु लिङ्; paired raw witness sources/raw/panini/sutrapatha/ashtadhyayi.json"
+            ],
+            "review_method": "direct text-witness reading and direct grammar-source consultation; no interpreter or parser used",
+            "sandhi": "Citation vidyāt appears as vidyād before ātmānam in the canonical continuous reading."
+          }
+        },
+        {
+          "i": 2,
+          "deva": "आत्मानम्",
+          "iast": "ātmānam",
+          "gloss": "the Self",
+          "parts": [
+            {
+              "form": "ātman",
+              "gloss": "self"
+            },
+            {
+              "form": "am",
+              "gloss": "accusative singular masculine ending"
+            }
+          ],
+          "stem": "ātman",
+          "root": null,
+          "affix": "am (dvitīyā ekavacana): accusative singular masculine sup ending",
+          "morph": "accusative singular masculine; direct object of vidyāt",
+          "evidence": {
+            "text_witness": "internal/sanskrit_reviews/verified-pilot/witnesses/atmabodha-18.txt, Ātmabodha 18 second pāda; provenance: internal/sanskrit_reviews/verified-pilot/witnesses/atmabodha-18.provenance.json",
+            "grammar_witnesses": [
+              "sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt, Aṣṭādhyāyī 2.3.2 कर्मणि द्वितीया; paired raw witness sources/raw/panini/sutrapatha/ashtadhyayi.json"
+            ],
+            "review_method": "direct text-witness reading and direct grammar-source consultation; no interpreter or parser used",
+            "sandhi": "The citation form ātmānam follows vidyāt with the source's continuous spelling विद्यादात्मानं."
+          }
+        },
+        {
+          "i": 3,
+          "deva": "राजवत्",
+          "iast": "rājavat",
+          "gloss": "like a king",
+          "parts": [
+            {
+              "form": "rāja",
+              "gloss": "king"
+            },
+            {
+              "form": "vatup",
+              "gloss": "the comparative-similarity suffix: ‘like’"
+            }
+          ],
+          "stem": "rājavat",
+          "root": null,
+          "affix": "vatup (taddhita); adverbial action-simile use",
+          "morph": "taddhita form used adverbially with vidyāt: ‘like a king’",
+          "evidence": {
+            "text_witness": "internal/sanskrit_reviews/verified-pilot/witnesses/atmabodha-18.txt, Ātmabodha 18 second pāda; provenance: internal/sanskrit_reviews/verified-pilot/witnesses/atmabodha-18.provenance.json",
+            "grammar_witnesses": [
+              "sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt, Aṣṭādhyāyī 5.1.115 तेन तुल्यं क्रिया चेद्वतिः; paired raw witness sources/raw/panini/sutrapatha/ashtadhyayi.json"
+            ],
+            "review_method": "direct text-witness reading and direct grammar-source consultation; no interpreter or parser used"
+          }
+        },
+        {
+          "i": 4,
+          "deva": "सदा",
+          "iast": "sadā",
+          "gloss": "always",
+          "parts": [
+            {
+              "form": "sadā",
+              "gloss": "always"
+            }
+          ],
+          "stem": "sadā",
+          "root": null,
+          "affix": "avyaya (indeclinable)",
+          "morph": "indeclinable adverb, qualifying vidyāt",
+          "evidence": {
+            "text_witness": "internal/sanskrit_reviews/verified-pilot/witnesses/atmabodha-18.txt, Ātmabodha 18 second pāda; provenance: internal/sanskrit_reviews/verified-pilot/witnesses/atmabodha-18.provenance.json",
+            "grammar_witnesses": [
+              "sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt, Aṣṭādhyāyī 1.1.37 स्वरादिनिपातमव्ययम्; paired raw witness sources/raw/panini/sutrapatha/ashtadhyayi.json"
+            ],
+            "review_method": "direct text-witness reading and direct grammar-source consultation; no interpreter or parser used"
+          }
+        }
+      ],
+      "status": "producer-reviewed",
+      "unresolved": []
+    }
+  ]
+}

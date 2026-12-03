@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "witness_path": "internal/sanskrit_reviews/verified-pilot/witnesses/atmabodha-18.txt",
+  "work": "Ātmabodha",
+  "locus": "verse 18",
+  "retrieval_url": "https://ambuda.org/texts/atmabodha/",
+  "retrieved_on": "2026-08-30",
+  "electronic_text_provider": "Ambuda",
+  "electronic_text_date": "2026-03-04",
+  "source_edition": {
+    "title": "The Works of Sri Sankaracharya, Volume 15 (Miscellaneous Prakaranas, Vol. 1)",
+    "publisher": "Sri Vani Vilas Press",
+    "year": 1910
+  },
+  "rights_basis": "Ambuda states that this electronic text is distributed under the Creative Commons CC0 1.0 Universal licence (public domain). The local file retains only verse 18, the short excerpt needed to replay this closed review population.",
+  "excerpt_sha256": "3897b0af2da1f37bd5931739a0d211081ff53b71758a0c9a988014c4305621ea",
+  "normalization": "The excerpt preserves Ambuda's Devanāgarī reading and verse number; its line break is local witness formatting only."
+}

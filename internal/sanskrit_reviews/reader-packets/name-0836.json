@@ -1,0 +1,708 @@
+{
+  "schema_version": 1,
+  "status": "unreviewed-input",
+  "name_number": 836,
+  "source_snapshots": [
+    {
+      "path": "gita/vishnu-sahasranama/chinmayananda.json",
+      "sha256": "07e8f3b9c1a8aadf8f361adb8450ea6f6dfb34fcb682365e67b16300ff868a9e"
+    },
+    {
+      "path": "gita/vishnu-sahasranama/reader.json",
+      "sha256": "fa451622966d1b410893ace4e2fe7a194a4c383bea2a66851e8d72cfd3c23b78"
+    }
+  ],
+  "source_name": {
+    "number": 836,
+    "heading_devanagari": "बृहत्",
+    "short_meaning": "At the same time He is Greator than the Greatest in dimension, He being the All-pervading",
+    "short_meaning_status": "ocr-clean",
+    "commentary": "At the same time He is Greater than the Greatest in dimension, He being the All-pervading. These two may seem paradoxical but the apparent contradiction dissolves into an illumining experience for the contemplative mind. The Upaniṣad daringly combines these two terms to give the students a vague comprehension of the All-pervading Infinitude of the Self.\n\n“अणोरणीयान् महतो महीयान् आत्मास्य जन्तोर्निहितं गुहायाम् ।” (Anoraneeyaan mahato maheeyaan aatmaasya jantornihitam guhaayaam.) -Kaṭhopaniṣad I-ii-20.",
+    "scan_pages": [
+      217,
+      218
+    ],
+    "verification_status": "ocr-structured",
+    "ocr_notes": [],
+    "source_heading_roman": "Brihat",
+    "source_heading_devanagari_ocr": "बृहत्",
+    "heading_iast": "bṛhat",
+    "simple_meaning": "At the same time He is Greater than the Greatest in dimension, He being the All-pervading",
+    "simple_meaning_status": "site-generated-summary-derived-from-chinmayananda",
+    "apparatus_status": "scan-checked",
+    "simple_meaning_source": {
+      "basis": "chinmayananda-full-commentary",
+      "editorial_operation": "site-selected concise source wording",
+      "attribution": "site-generated Simplified layer; not credited as Chinmayananda's translation or quotation"
+    },
+    "simple_basis_excerpt": "At the same time He is Greater than the Greatest in dimension, He being the All-pervading",
+    "simple_basis_source": {
+      "field": "commentary",
+      "scope": "opening",
+      "normalized_character_offset": 0
+    }
+  },
+  "current_reader_name": {
+    "number": 836,
+    "citation_iast": "bṛhat",
+    "surface_iast": "bṛhat",
+    "line_index": 0,
+    "deva_surface": "बृहत्",
+    "morph": "A nominal epithet or nominal expression applied to Viṣṇu in the stanza.",
+    "analysis_status": "primary-text-reviewed",
+    "cite": "cite://chinmayananda/thousand-ways-to-the-transcendental/name/836",
+    "deva": "बृहत्",
+    "word_analysis": {
+      "number": 836,
+      "citation_iast": "bṛhat",
+      "citation_devanagari": "बृहत्",
+      "whole_gloss": "At the same time He is Greator than the Greatest in dimension, He being the All-pervading",
+      "parts": [
+        {
+          "form_iast": "bṛhat",
+          "gloss": "At the same time He is Greator than the Greatest in dimension, He being the All-pervading",
+          "kind": "stem"
+        },
+        {
+          "form_iast": "su",
+          "gloss": "marks nominative singular",
+          "kind": "ending"
+        }
+      ],
+      "stem": "bṛhat",
+      "root": null,
+      "affix": "su (prathamā ekavacana)",
+      "morph": "nominative singular masculine",
+      "compound": null,
+      "sandhi": "No surface change beyond word-boundary punctuation.",
+      "derivation": null,
+      "grammar": "The name is used as a nominative singular expression; its head is bṛhat.",
+      "source_basis": "received text + Chinmayananda + Prakriya Sanskrit source library",
+      "status": "primary-text-reviewed",
+      "uncertainty": [],
+      "evidence": {
+        "chinmayananda_scan_pages": [
+          217,
+          218
+        ],
+        "grammar_library": "/Users/eeshan/Dev/prakriya/sources",
+        "source_manifest_sha256": "eee109f142191c3d6b5bfbec49c5884efc015aec023d34c4ba18f3ffc57505fb",
+        "witnesses": [
+          "sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt",
+          "sources/primary/panini/dhatupatha/dhatupatha_upstream.txt",
+          "sources/primary/panini/ganapatha/ganapatha_upstream.txt",
+          "sources/primary/panini/kashika/kashika_upstream.txt",
+          "sources/primary/panini/mahabhashya/mahabhashya_gretil.txt"
+        ],
+        "dhatupatha": null,
+        "review_method": "direct source-text audit of the existing card; interpreter not used"
+      },
+      "parallel_derivations": []
+    },
+    "citation_iast_ocr": "Brihat",
+    "deva_ocr": "बृहत्",
+    "meaning": "At the same time He is Greater than the Greatest in dimension, He being the All-pervading",
+    "meaning_status": "site-generated-summary-derived-from-chinmayananda",
+    "meaning_source": {
+      "basis": "chinmayananda-full-commentary",
+      "editorial_operation": "site-selected concise source wording",
+      "attribution": "site-generated Simplified layer; not credited as Chinmayananda's translation or quotation"
+    },
+    "chinmayananda": {
+      "opening_excerpt": "At the same time He is Greator than the Greatest in dimension, He being the All-pervading",
+      "commentary": "At the same time He is Greater than the Greatest in dimension, He being the All-pervading. These two may seem paradoxical but the apparent contradiction dissolves into an illumining experience for the contemplative mind. The Upaniṣad daringly combines these two terms to give the students a vague comprehension of the All-pervading Infinitude of the Self.\n\n“अणोरणीयान् महतो महीयान् आत्मास्य जन्तोर्निहितं गुहायाम् ।” (Anoraneeyaan mahato maheeyaan aatmaasya jantornihitam guhaayaam.) -Kaṭhopaniṣad I-ii-20.",
+      "detail": "These two may seem paradoxical but the apparent contradiction dissolves into an illumining experience for the contemplative mind. The Upaniṣad daringly combines these two terms to give the students a vague comprehension of the All-pervading Infinitude of the Self.\n\n“अणोरणीयान् महतो महीयान् आत्मास्य जन्तोर्निहितं गुहायाम् ।” (Anoraneeyaan mahato maheeyaan aatmaasya jantornihitam guhaayaam.) -Kaṭhopaniṣad I-ii-20.",
+      "scan_pages": [
+        217,
+        218
+      ],
+      "verification_status": "ocr-structured",
+      "ocr_notes": [],
+      "blocks": [
+        {
+          "type": "prose",
+          "source_paragraph_index": 0,
+          "text": "At the same time He is Greater than the Greatest in dimension, He being the All-pervading. These two may seem paradoxical but the apparent contradiction dissolves into an illumining experience for the contemplative mind. The Upaniṣad daringly combines these two terms to give the students a vague comprehension of the All-pervading Infinitude of the Self.",
+          "inline_sanskrit": [
+            {
+              "id": "name-836-paragraph-0-iast-35",
+              "unit_key": "upaniṣad",
+              "text": "Upaniṣad",
+              "language": "sa-Latn",
+              "words": [
+                {
+                  "i": 0,
+                  "iast": "Upaniṣad",
+                  "deva": "उपनिषद्",
+                  "gloss": "Upaniṣad",
+                  "parts": [
+                    {
+                      "form": "Upaniṣad",
+                      "gloss": "Upaniṣad"
+                    }
+                  ],
+                  "stem": "Upaniṣad",
+                  "affix": "citation ending",
+                  "morph": "work/title citation form",
+                  "analysis_mode": "title_or_work_reference"
+                }
+              ],
+              "source_segments": [
+                {
+                  "text": "Upaniṣad",
+                  "word_indices": [
+                    0
+                  ]
+                }
+              ],
+              "start": 225,
+              "end": 233
+            }
+          ],
+          "footnote_calls": [
+            {
+              "id": "cm-vs-fn-p217-n04",
+              "marker": "†"
+            }
+          ],
+          "content_class": "prose_sanskrit_term",
+          "render_mode": "prose",
+          "source_authority": "chinmayananda_prose",
+          "citation_completeness": "term_only",
+          "promotion_eligible": false,
+          "literal_translation_source": "none",
+          "evidence_role": "inline_mention",
+          "evidence_shape": "none",
+          "interaction_mode": "inline_token",
+          "translation_surface": "inline_only"
+        },
+        {
+          "type": "footnote",
+          "id": "cm-vs-fn-p217-n04",
+          "marker": "†",
+          "pdf_page": 217,
+          "printed_page": 213,
+          "blocks": [
+            {
+              "type": "prose",
+              "text": "“अणोरणीयान् महतो महीयान् आत्मास्य जन्तोर्निहितं गुहायाम् ।” (Anoraneeyaan mahato maheeyaan aatmaasya jantornihitam guhaayaam.) -Kaṭhopaniṣad I-ii-20.",
+              "source_paragraph_index": 1,
+              "sanskrit_quote_iast": "Anoraneeyaan mahato maheeyaan aatmaasya jantornihitam guhaayaam.",
+              "inline_sanskrit": [
+                {
+                  "id": "name-836-paragraph-1-span-0",
+                  "unit_key": "aṇoraṇīyānmahatomahīyānātmāsyajantornihitaṃguhāyām",
+                  "text": "अणोरणीयान् महतो महीयान् आत्मास्य जन्तोर्निहितं गुहायाम् ।",
+                  "language": "sa-Deva",
+                  "words": [
+                    {
+                      "i": 0,
+                      "iast": "aṇoraṇīyān",
+                      "deva": "अणोरणीयान्",
+                      "gloss": "aṇoraṇīyān",
+                      "parts": [
+                        {
+                          "form": "aṇoraṇīyān",
+                          "gloss": "aṇoraṇīyān"
+                        }
+                      ],
+                      "stem": "aṇoraṇīyān",
+                      "affix": "surface form as cited",
+                      "morph": "quoted lexical form",
+                      "analysis_mode": "inflected_lexeme"
+                    },
+                    {
+                      "i": 1,
+                      "iast": "mahato",
+                      "deva": "महतो",
+                      "gloss": "mahato",
+                      "parts": [
+                        {
+                          "form": "mahato",
+                          "gloss": "mahato"
+                        }
+                      ],
+                      "stem": "mahato",
+                      "affix": "surface form as cited",
+                      "morph": "quoted lexical form",
+                      "analysis_mode": "inflected_lexeme"
+                    },
+                    {
+                      "i": 2,
+                      "iast": "mahīyān",
+                      "deva": "महीयान्",
+                      "gloss": "mahīyān",
+                      "parts": [
+                        {
+                          "form": "mahīyān",
+                          "gloss": "mahīyān"
+                        }
+                      ],
+                      "stem": "mahīyān",
+                      "affix": "surface form as cited",
+                      "morph": "quoted lexical form",
+                      "analysis_mode": "inflected_lexeme"
+                    },
+                    {
+                      "i": 3,
+                      "iast": "ātmāsya",
+                      "deva": "आत्मास्य",
+                      "gloss": "ātmāsya",
+                      "parts": [
+                        {
+                          "form": "ātmāsya",
+                          "gloss": "ātmāsya"
+                        }
+                      ],
+                      "stem": "ātmāsya",
+                      "affix": "surface form as cited",
+                      "morph": "quoted lexical form",
+                      "analysis_mode": "inflected_lexeme"
+                    },
+                    {
+                      "i": 4,
+                      "iast": "jantornihitaṃ",
+                      "deva": "जन्तोर्निहितं",
+                      "gloss": "jantornihitaṃ",
+                      "parts": [
+                        {
+                          "form": "jantornihitaṃ",
+                          "gloss": "jantornihitaṃ"
+                        }
+                      ],
+                      "stem": "jantornihitaṃ",
+                      "affix": "surface form as cited",
+                      "morph": "quoted lexical form",
+                      "analysis_mode": "inflected_lexeme"
+                    },
+                    {
+                      "i": 5,
+                      "iast": "guhāyām",
+                      "deva": "गुहायाम्",
+                      "gloss": "guhāyām",
+                      "parts": [
+                        {
+                          "form": "guhāyām",
+                          "gloss": "guhāyām"
+                        }
+                      ],
+                      "stem": "guhāyām",
+                      "affix": "surface form as cited",
+                      "morph": "quoted lexical form",
+                      "analysis_mode": "inflected_lexeme"
+                    }
+                  ],
+                  "source_segments": [
+                    {
+                      "text": "अणोरणीयान् ",
+                      "word_indices": [
+                        0
+                      ],
+                      "group_gloss": "aṇoraṇīyān mahato mahīyān ātmāsya jantornihitaṃ guhāyām"
+                    },
+                    {
+                      "text": "महतो ",
+                      "word_indices": [
+                        1
+                      ],
+                      "group_gloss": "aṇoraṇīyān mahato mahīyān ātmāsya jantornihitaṃ guhāyām"
+                    },
+                    {
+                      "text": "महीयान् ",
+                      "word_indices": [
+                        2
+                      ],
+                      "group_gloss": "aṇoraṇīyān mahato mahīyān ātmāsya jantornihitaṃ guhāyām"
+                    },
+                    {
+                      "text": "आत्मास्य ",
+                      "word_indices": [
+                        3
+                      ],
+                      "group_gloss": "aṇoraṇīyān mahato mahīyān ātmāsya jantornihitaṃ guhāyām"
+                    },
+                    {
+                      "text": "जन्तोर्निहितं ",
+                      "word_indices": [
+                        4
+                      ],
+                      "group_gloss": "aṇoraṇīyān mahato mahīyān ātmāsya jantornihitaṃ guhāyām"
+                    },
+                    {
+                      "text": "गुहायाम् ।",
+                      "word_indices": [
+                        5
+                      ],
+                      "group_gloss": "aṇoraṇīyān mahato mahīyān ātmāsya jantornihitaṃ guhāyām"
+                    }
+                  ],
+                  "start": 1,
+                  "end": 58
+                },
+                {
+                  "id": "name-836-paragraph-1-ascii-0",
+                  "unit_key": "ascii:name-836-paragraph-1-ascii-0",
+                  "text": "mahato",
+                  "language": "sa-Latn",
+                  "words": [
+                    {
+                      "i": 0,
+                      "iast": "mahato",
+                      "deva": "महतः",
+                      "gloss": "than or from the great",
+                      "parts": [
+                        {
+                          "form": "mahat",
+                          "gloss": "great"
+                        },
+                        {
+                          "form": "ṅasi",
+                          "gloss": "ablative singular"
+                        }
+                      ],
+                      "stem": "mahat",
+                      "affix": "ṅasi (pañcamī ekavacana)",
+                      "morph": "ablative singular adjective",
+                      "analysis_mode": "root_not_asserted"
+                    }
+                  ],
+                  "source_segments": [
+                    {
+                      "text": "mahato",
+                      "word_indices": [
+                        0
+                      ]
+                    }
+                  ],
+                  "start": 74,
+                  "end": 80
+                },
+                {
+                  "id": "name-836-paragraph-1-ascii-1",
+                  "unit_key": "ascii:name-836-paragraph-1-ascii-1",
+                  "text": "jantornihitam",
+                  "language": "sa-Latn",
+                  "words": [
+                    {
+                      "i": 0,
+                      "iast": "jantoḥ",
+                      "deva": "जन्तोः",
+                      "gloss": "of the creature",
+                      "parts": [
+                        {
+                          "form": "jantu",
+                          "gloss": "of the creature"
+                        }
+                      ],
+                      "stem": "jantu",
+                      "affix": "ṅas (ṣaṣṭhī ekavacana)",
+                      "morph": "masculine genitive singular",
+                      "analysis_mode": "root_not_asserted"
+                    },
+                    {
+                      "i": 1,
+                      "iast": "nihitam",
+                      "deva": "निहितम्",
+                      "gloss": "lodged; placed within",
+                      "parts": [
+                        {
+                          "form": "nihita",
+                          "gloss": "lodged; placed within"
+                        }
+                      ],
+                      "stem": "nihita",
+                      "affix": "kta (past passive participle) + am",
+                      "morph": "neuter nominative/accusative singular past passive participle",
+                      "root": "√dhā",
+                      "rootGloss": "to place; hold; support",
+                      "note": "juhotyādi (3); ubhayapada · Dhātupāṭha 03.0011: धारणपोषणयोः",
+                      "analysis_mode": "rooted_derivation"
+                    }
+                  ],
+                  "source_segments": [
+                    {
+                      "text": "jantornihitam",
+                      "word_indices": [
+                        0,
+                        1
+                      ],
+                      "group_gloss": "of the creature lodged; placed within"
+                    }
+                  ],
+                  "start": 101,
+                  "end": 114
+                },
+                {
+                  "id": "name-836-paragraph-1-iast-13",
+                  "unit_key": "kaṭhopaniṣad",
+                  "text": "Kaṭhopaniṣad",
+                  "language": "sa-Latn",
+                  "words": [
+                    {
+                      "i": 0,
+                      "iast": "Kaṭhopaniṣad",
+                      "deva": "Kaṭhopaniṣad",
+                      "gloss": "Kaṭha Upaniṣad",
+                      "parts": [
+                        {
+                          "form": "Kaṭha",
+                          "gloss": "Kaṭha tradition"
+                        },
+                        {
+                          "form": "upaniṣad",
+                          "gloss": "Upaniṣad"
+                        }
+                      ],
+                      "stem": "Kaṭha-upaniṣad",
+                      "affix": "title compound",
+                      "morph": "work title",
+                      "analysis_mode": "compound_analysis"
+                    }
+                  ],
+                  "source_segments": [
+                    {
+                      "text": "Kaṭhopaniṣad",
+                      "word_indices": [
+                        0
+                      ]
+                    }
+                  ],
+                  "start": 128,
+                  "end": 140
+                }
+              ],
+              "content_class": "partial_cited_fragment",
+              "render_mode": "display_fragment",
+              "source_authority": "site_normalized_fragment",
+              "citation_completeness": "fragment",
+              "promotion_eligible": false,
+              "literal_translation_source": "site_literal",
+              "display_devanagari": "अणोरणीयान् महतो महीयान् आत्मास्य जन्तोर्निहितं गुहायाम्",
+              "display_words": [
+                {
+                  "i": 0,
+                  "iast": "aṇoraṇīyān",
+                  "deva": "अणोरणीयान्",
+                  "gloss": "aṇoraṇīyān",
+                  "parts": [
+                    {
+                      "form": "aṇoraṇīyān",
+                      "gloss": "aṇoraṇīyān"
+                    }
+                  ],
+                  "stem": "aṇoraṇīyān",
+                  "affix": "surface form as cited",
+                  "morph": "quoted lexical form",
+                  "analysis_mode": "inflected_lexeme"
+                },
+                {
+                  "i": 1,
+                  "iast": "mahato",
+                  "deva": "महतो",
+                  "gloss": "mahato",
+                  "parts": [
+                    {
+                      "form": "mahato",
+                      "gloss": "mahato"
+                    }
+                  ],
+                  "stem": "mahato",
+                  "affix": "surface form as cited",
+                  "morph": "quoted lexical form",
+                  "analysis_mode": "inflected_lexeme"
+                },
+                {
+                  "i": 2,
+                  "iast": "mahīyān",
+                  "deva": "महीयान्",
+                  "gloss": "mahīyān",
+                  "parts": [
+                    {
+                      "form": "mahīyān",
+                      "gloss": "mahīyān"
+                    }
+                  ],
+                  "stem": "mahīyān",
+                  "affix": "surface form as cited",
+                  "morph": "quoted lexical form",
+                  "analysis_mode": "inflected_lexeme"
+                },
+                {
+                  "i": 3,
+                  "iast": "ātmāsya",
+                  "deva": "आत्मास्य",
+                  "gloss": "ātmāsya",
+                  "parts": [
+                    {
+                      "form": "ātmāsya",
+                      "gloss": "ātmāsya"
+                    }
+                  ],
+                  "stem": "ātmāsya",
+                  "affix": "surface form as cited",
+                  "morph": "quoted lexical form",
+                  "analysis_mode": "inflected_lexeme"
+                },
+                {
+                  "i": 4,
+                  "iast": "jantornihitaṃ",
+                  "deva": "जन्तोर्निहितं",
+                  "gloss": "jantornihitaṃ",
+                  "parts": [
+                    {
+                      "form": "jantornihitaṃ",
+                      "gloss": "jantornihitaṃ"
+                    }
+                  ],
+                  "stem": "jantornihitaṃ",
+                  "affix": "surface form as cited",
+                  "morph": "quoted lexical form",
+                  "analysis_mode": "inflected_lexeme"
+                },
+                {
+                  "i": 5,
+                  "iast": "guhāyām",
+                  "deva": "गुहायाम्",
+                  "gloss": "guhāyām",
+                  "parts": [
+                    {
+                      "form": "guhāyām",
+                      "gloss": "guhāyām"
+                    }
+                  ],
+                  "stem": "guhāyām",
+                  "affix": "surface form as cited",
+                  "morph": "quoted lexical form",
+                  "analysis_mode": "inflected_lexeme"
+                }
+              ],
+              "display_source_segments": [
+                {
+                  "text": "अणोरणीयान् महतो महीयान् आत्मास्य जन्तोर्निहितं गुहायाम्",
+                  "word_indices": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                }
+              ],
+              "display_before": "",
+              "display_after": "",
+              "display_citation": "Kaṭhopaniṣad I-ii-20",
+              "display_policy": "normalized-devanagari-from-reviewed-word-records",
+              "site_literal": {
+                "english_slots": "{0:aṇoraṇīyān} {1:mahato} {2:mahīyān} {3:ātmāsya} {4:jantornihitaṃ} {5:guhāyām}",
+                "note": "Word-for-word rendering — site",
+                "text": "aṇoraṇīyān mahato mahīyān ātmāsya jantornihitaṃ guhāyām"
+              },
+              "evidence_role": "claim_evidence",
+              "evidence_shape": "fragment_quote",
+              "interaction_mode": "evidence_block",
+              "translation_surface": "visible_literal_line"
+            }
+          ],
+          "additional_name_numbers": [],
+          "content_class": "printed_footnote_prose",
+          "render_mode": "footnote_note",
+          "source_authority": "chinmayananda_prose",
+          "citation_completeness": "derivational",
+          "promotion_eligible": false,
+          "literal_translation_source": "none",
+          "evidence_role": "note_prose",
+          "evidence_shape": "none",
+          "interaction_mode": "prose_note",
+          "translation_surface": "none"
+        }
+      ]
+    }
+  },
+  "review_units": [
+    {
+      "id": "unit-836-571e5a42627b",
+      "name_number": 836,
+      "reader_pointer": "/stanzas/89/names/1/chinmayananda/blocks/0/inline_sanskrit/0",
+      "content_sha256": "92c579975c2ab675bb2b955751fceaa0e6131725054aa9ed85d30ed9defcfbe9",
+      "word_count": 1,
+      "review_status": "pending",
+      "reviews": {
+        "source": "pending",
+        "linguistic": "pending",
+        "rendered": "pending"
+      }
+    },
+    {
+      "id": "unit-836-8bbf22548856",
+      "name_number": 836,
+      "reader_pointer": "/stanzas/89/names/1/chinmayananda/blocks/1/blocks/0/display_words",
+      "content_sha256": "e0ce4e0f1d8e16f93c8c522c6b35ee38f5dc92dc57068c8490979975bb56af64",
+      "word_count": 6,
+      "review_status": "pending",
+      "reviews": {
+        "source": "pending",
+        "linguistic": "pending",
+        "rendered": "pending"
+      }
+    }
+  ],
+  "open_issues": [
+    {
+      "id": "issue-f1172581bc77dae096a6",
+      "name_number": 836,
+      "reader_pointer": "/stanzas/89/names/1/chinmayananda/blocks/1/blocks/0",
+      "code": "GLOSS_JOIN_REQUIRES_TRANSLATION_REVIEW",
+      "detail": "Visible English was assembled from word glosses, not independently translated as a passage.",
+      "status": "open"
+    },
+    {
+      "id": "issue-003ec6ead5db0e45a8f2",
+      "name_number": 836,
+      "reader_pointer": "/stanzas/89/names/1/chinmayananda/blocks/1/blocks/0/display_words/word/0",
+      "code": "GENERIC_MORPHOLOGY",
+      "detail": "quoted lexical form",
+      "status": "open"
+    },
+    {
+      "id": "issue-957595e30b5878375603",
+      "name_number": 836,
+      "reader_pointer": "/stanzas/89/names/1/chinmayananda/blocks/1/blocks/0/display_words/word/1",
+      "code": "GENERIC_MORPHOLOGY",
+      "detail": "quoted lexical form",
+      "status": "open"
+    },
+    {
+      "id": "issue-f33d79e889d3dd64016e",
+      "name_number": 836,
+      "reader_pointer": "/stanzas/89/names/1/chinmayananda/blocks/1/blocks/0/display_words/word/2",
+      "code": "GENERIC_MORPHOLOGY",
+      "detail": "quoted lexical form",
+      "status": "open"
+    },
+    {
+      "id": "issue-9855d8ad46d2a97a5651",
+      "name_number": 836,
+      "reader_pointer": "/stanzas/89/names/1/chinmayananda/blocks/1/blocks/0/display_words/word/3",
+      "code": "GENERIC_MORPHOLOGY",
+      "detail": "quoted lexical form",
+      "status": "open"
+    },
+    {
+      "id": "issue-028bc1e12291da29973f",
+      "name_number": 836,
+      "reader_pointer": "/stanzas/89/names/1/chinmayananda/blocks/1/blocks/0/display_words/word/4",
+      "code": "GENERIC_MORPHOLOGY",
+      "detail": "quoted lexical form",
+      "status": "open"
+    },
+    {
+      "id": "issue-9f98132f309dcbbd9d82",
+      "name_number": 836,
+      "reader_pointer": "/stanzas/89/names/1/chinmayananda/blocks/1/blocks/0/display_words/word/5",
+      "code": "GENERIC_MORPHOLOGY",
+      "detail": "quoted lexical form",
+      "status": "open"
+    }
+  ]
+}

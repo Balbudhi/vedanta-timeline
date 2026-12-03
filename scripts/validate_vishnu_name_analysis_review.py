@@ -32,6 +32,19 @@ PLACEHOLDER_RE = re.compile(
     re.I,
 )
 
+# Exact source-checked non-etymological uses, not whole-name exemptions.
+# Keep any genuine root claim elsewhere in the same entry subject to the gate.
+NON_VERBAL_ROOT_PHRASES = (
+    "undecaying root of all things",
+    "root above and branches below",
+)
+
+
+def has_verbal_root_claim(text: str) -> bool:
+    for phrase in NON_VERBAL_ROOT_PHRASES:
+        text = re.sub(re.escape(phrase), "", text, flags=re.I)
+    return bool(CLAIM_RE.search(text))
+
 
 def check_analysis(number: int, row: dict, errors: list[str]) -> None:
     for field in (
@@ -115,11 +128,10 @@ def main() -> None:
             errors.append(f"name {number}: invalid review status {status!r}")
             continue
         check_analysis(number, row, errors)
-        has_root_claim = bool(CLAIM_RE.search(commentary[number].get("commentary", "")))
+        has_root_claim = has_verbal_root_claim(commentary[number].get("commentary", ""))
         # A metaphorical English use of “root” may legitimately have no Sanskrit
         # root. Every other explicit claim must result in an evidenced popup root.
-        metaphorical = number in {429}
-        if has_root_claim and not metaphorical and not row.get("root"):
+        if has_root_claim and not row.get("root"):
             errors.append(f"name {number}: commentary root claim lacks popup root")
 
     if errors:

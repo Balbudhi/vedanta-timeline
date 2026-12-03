@@ -54,6 +54,8 @@ if require_command "Node.js runtime" node; then
     run_check "Article alias validation" node scripts/test_article_alias_manifest.js
     run_check "Sanskrit reader completeness report" node scripts/report_reader_completeness.js
     run_check "Gita slot integrity" node scripts/validate_gita_slots.js
+    run_check "Gita word markup accessibility" node scripts/test_gita_word_markup.js
+    run_check "Sahasranama reading range" node scripts/test_sahasranama_reading_range.js
     run_check "Gita term consistency" node scripts/check_gita_terms.js
     run_check "Corpus coverage report" node scripts/check_coverage.js
     run_check "Source inventory integrity" node scripts/check_source_inventory.js
@@ -85,6 +87,10 @@ if require_command "Python runtime" python3; then
         run_check "Chinmayananda ASCII Sanskrit" python3 scripts/validate_chinmayananda_ascii_sanskrit.py
         run_check "Sahasranama reader builder" python3 scripts/build_vishnu_sahasranama_reader.py --check gita/vishnu-sahasranama/reader.json --require-commentary
         run_check "Sahasranama presentation" python3 scripts/validate_sahasranama_presentation.py
+        run_check "Sahasranama stable quote bindings" python3 scripts/test_chinmayananda_commentary_quote_bindings.py
+        run_check "Sahasranama source preservation regressions" python3 scripts/test_sahasranama_source_preservation.py
+        run_check "Sahasranama accepted-unit evidence replay" python3 scripts/test_sahasranama_reviewed_units.py
+        run_check "Sahasranama review-queue freshness" python3 scripts/build_sahasranama_review_queue.py --check
     else
         printf '\n== Indic transliteration dependency ==\nFAIL: Indic transliteration dependency (Python package indic_transliteration is not installed)\n' >&2
         failures=$((failures + 1))

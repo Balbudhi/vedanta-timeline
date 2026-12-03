@@ -2,6 +2,13 @@
 
 Created: 2026-06-18
 
+**Historical candidate grammar.** [PROJECT_PURPOSE.md](PROJECT_PURPOSE.md) owns the
+current programme. The axes and suggested mappings below are research hypotheses,
+not completed categorical formalizations or mandatory representations. In particular,
+assigning a mathematical role such as “modal operator” requires a source-supported
+definition and demonstrated laws. Reassess these choices against each tradition's
+connected arguments before using them.
+
 This file formalizes the project direction after the source-ledger pass. It keeps the user's central thesis intact while avoiding an Advaita-only frame.
 
 ## Core Aim

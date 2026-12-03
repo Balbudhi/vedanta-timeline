@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
+from sahasranama_reviewed_units import load_plan, validate_integrations
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,7 +40,7 @@ ANALYSIS_MODES = {"rooted_derivation", "compound_analysis", "inflected_lexeme", 
 def walk(blocks: list[dict]):
     for block in blocks:
         yield block
-        if block.get("type") == "footnote":
+        if block.get("type") in {"footnote", "reviewed-passage-group"}:
             yield from walk(block.get("blocks", []))
 
 
@@ -51,6 +52,8 @@ def validate_analysis_modes(words: list[dict], label: str, errors: list[str]) ->
 
 def main() -> None:
     reader = json.loads(READER.read_text(encoding="utf-8"))
+    validated_units = validate_integrations(
+        [name for stanza in reader["stanzas"] for name in stanza["names"]], load_plan())
     errors: list[str] = []
     renderer = RENDERER.read_text(encoding="utf-8")
     for forbidden in (
@@ -152,7 +155,15 @@ def main() -> None:
                     if content_class != "partial_cited_fragment" or render_mode != "display_fragment" or block.get("promotion_eligible") is not False:
                         errors.append(f"{label}: display fragment contract violated")
                     display_words = block.get("display_payload", {}).get("words") or block.get("display_words", [])
-                    slots = block.get("site_literal", {}).get("english_slots", "")
+                    translation = block.get("display_translation") or block.get("site_literal", {})
+                    slots = translation.get("english_slots", "")
+                    if block.get("display_translation"):
+                        if translation.get("source") != "chinmayananda" or literal != "chinmayananda":
+                            errors.append(f"{label}: authored translation provenance differs")
+                        if re.sub(r"\{[\d,\s]+:([^}]*)\}", r"\1", slots) != translation.get("text"):
+                            errors.append(f"{label}: authored translation does not replay slots")
+                        if block.get("site_literal"):
+                            errors.append(f"{label}: authored translation is duplicated as a site literal")
                     slot_indices = {
                         int(index)
                         for group in re.findall(r"\{([\d,\s]+):", slots)

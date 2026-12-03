@@ -1,0 +1,2742 @@
+{
+  "schema_version": 1,
+  "status": "unreviewed-input",
+  "name_number": 1,
+  "source_snapshots": [
+    {
+      "path": "gita/vishnu-sahasranama/chinmayananda.json",
+      "sha256": "0c6de3b816791adc47530b0f4ad36fc7567cfa9d049d7e034b88119672de61c7"
+    },
+    {
+      "path": "gita/vishnu-sahasranama/reader.json",
+      "sha256": "c9b367f7095da73b47f734336668c81273cb9fec556ed86f911fe9d30302cf10"
+    }
+  ],
+  "source_name": {
+    "number": 1,
+    "heading_devanagari": "विश्वम्",
+    "short_meaning": "He whose manifestation is the whole universe of forms: the virāṭ-puruṣa",
+    "short_meaning_status": "ocr-clean",
+    "commentary": "He whose manifestation is the whole universe of forms: the virāṭ-puruṣa. The cause is always present in the effects and as such That Form from which the whole universe has emerged out can only be its own manifestation. The whole cosmos of gross forms is His own expression, and therefore, He is called as virāṭpuruṣa. 'sa eva sarva-bhūtātmā viśvarūpo yato 'vyayaḥ'. The Sanskrit term viśvam comes from the root √viś, to enter: Thus it means He who has created and entered into the entire universe, as the All — Pervading Reality. It can also mean: That into which the entire universe has entered to remain therein established. In the Upaniṣads also we have assertions of similar ideas. It is only when intellectually, we view the Lord that we come to recognise Him as the 'cause' for the universe. When viewed through contemplation, since the effect is nothing other than the cause, there can be no world other than Him. In fact, there is nothing other than the Supreme. In the Māṇḍūkya Upaniṣad we read 'oṃkāra evedam sarvam'. In Gītā 'oṃ ity ekākṣaraṃ brahma'.\n\nsa eva sarva-bhūtātmā viśvarūpo yato 'vyayaḥ. — Viṣṇu Purāṇa 1.2.69.\n\nसर्वभूतस्थमात्मानं सर्वभूतानि चात्मनि । ईक्षते योगयुक्तात्मा सर्वत्र समदर्शनः ॥ — Gītā 6.29.\n\nbrahmaivedaṃ viśvam idaṃ variṣṭhaṃ puruṣa evedaṃ viśvam.",
+    "scan_pages": [
+      20
+    ],
+    "verification_status": "ocr-structured",
+    "ocr_notes": [],
+    "source_heading_roman": "Visvam",
+    "source_heading_devanagari_ocr": "विश्व",
+    "heading_iast": "viśvam",
+    "simple_meaning": "He whose manifestation is the whole universe of forms: the virāṭ-puruṣa",
+    "simple_meaning_status": "site-generated-summary-derived-from-chinmayananda",
+    "apparatus_status": "scan-checked",
+    "simple_meaning_source": {
+      "basis": "chinmayananda-full-commentary",
+      "editorial_operation": "site-selected concise source wording",
+      "attribution": "site-generated Simplified layer; not credited as Chinmayananda's translation or quotation"
+    },
+    "simple_basis_excerpt": "He whose manifestation is the whole universe of forms: the virāṭ-puruṣa",
+    "simple_basis_source": {
+      "field": "commentary",
+      "scope": "opening",
+      "normalized_character_offset": 0
+    }
+  },
+  "current_reader_name": {
+    "number": 1,
+    "citation_iast": "viśvam",
+    "surface_iast": "viśvaṃ",
+    "line_index": 0,
+    "deva_surface": "विश्वं",
+    "morph": "A nominal epithet or nominal expression applied to Viṣṇu in the stanza.",
+    "analysis_status": "chinmayananda-derivation-present",
+    "cite": "cite://chinmayananda/thousand-ways-to-the-transcendental/name/1",
+    "deva": "विश्वम्",
+    "word_analysis": {
+      "number": 1,
+      "citation_iast": "viśvam",
+      "citation_devanagari": "विश्वम्",
+      "whole_gloss": "He whose manifestation is the whole universe of forms: the virāṭ-puruṣa",
+      "parts": [
+        {
+          "form_iast": "viśva",
+          "gloss": "all; the universe",
+          "kind": "stem"
+        },
+        {
+          "form_iast": "su",
+          "gloss": "marks nominative singular",
+          "kind": "ending"
+        }
+      ],
+      "stem": "viśva",
+      "root": {
+        "form": "√viś",
+        "gana": "tudādi (6)",
+        "pada": "parasmaipada",
+        "gloss": "to enter; pervade",
+        "dhatupatha": {
+          "locus": "06.0160",
+          "dhatu_devanagari": "विश्",
+          "aupadeshika_devanagari": "विशँ",
+          "artha_sanskrit": "प्रवेशने"
+        }
+      },
+      "affix": "su (prathamā ekavacana)",
+      "morph": "nominative singular neuter",
+      "compound": null,
+      "sandhi": "No surface change beyond word-boundary punctuation.",
+      "derivation": "Chinmayananda explicitly derives viśvam from √viś, 'to enter, to pervade'; the Dhātupāṭha records विशँ प्रवेशने at 06.0160. The visible inflectional form remains the nominative singular neuter viśva + su, while the larger theological explanation is the commentator's traditional application of that root.",
+      "grammar": "The name is used as a nominative singular neuter expression with head viśva; the popup also records the commentator's supported traditional derivation from √viś.",
+      "source_basis": "received text + Chinmayananda + Prakriya Sanskrit source library",
+      "status": "primary-text-reviewed",
+      "uncertainty": [
+        "The dhātu connection is source-backed as a traditional nirvacana; the surface form remains the nominal viśva + su."
+      ],
+      "evidence": {
+        "chinmayananda_scan_pages": [
+          20
+        ],
+        "grammar_library": "/Users/eeshan/Dev/prakriya/sources",
+        "source_manifest_sha256": "eee109f142191c3d6b5bfbec49c5884efc015aec023d34c4ba18f3ffc57505fb",
+        "witnesses": [
+          "sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt",
+          "sources/primary/panini/dhatupatha/dhatupatha_upstream.txt",
+          "sources/primary/panini/ganapatha/ganapatha_upstream.txt",
+          "sources/primary/panini/kashika/kashika_upstream.txt",
+          "sources/primary/panini/mahabhashya/mahabhashya_gretil.txt"
+        ],
+        "dhatupatha": {
+          "locus": "06.0160",
+          "dhatu_devanagari": "विश्",
+          "aupadeshika_devanagari": "विशँ",
+          "artha_sanskrit": "प्रवेशने"
+        },
+        "review_method": "direct source-text audit of the existing card; interpreter not used"
+      },
+      "parallel_derivations": []
+    },
+    "citation_iast_ocr": "Visvam",
+    "deva_ocr": "विश्व",
+    "meaning": "He whose manifestation is the whole universe of forms: the virāṭ-puruṣa",
+    "meaning_status": "site-generated-summary-derived-from-chinmayananda",
+    "meaning_source": {
+      "basis": "chinmayananda-full-commentary",
+      "editorial_operation": "site-selected concise source wording",
+      "attribution": "site-generated Simplified layer; not credited as Chinmayananda's translation or quotation"
+    },
+    "chinmayananda": {
+      "opening_excerpt": "He whose manifestation is the whole universe of forms: the virāṭ-puruṣa",
+      "commentary": "He whose manifestation is the whole universe of forms: the virāṭ-puruṣa. The cause is always present in the effects and as such That Form from which the whole universe has emerged out can only be its own manifestation. The whole cosmos of gross forms is His own expression, and therefore, He is called as virāṭpuruṣa. 'sa eva sarva-bhūtātmā viśvarūpo yato 'vyayaḥ'. The Sanskrit term viśvam comes from the root √viś, to enter: Thus it means He who has created and entered into the entire universe, as the All — Pervading Reality. It can also mean: That into which the entire universe has entered to remain therein established. In the Upaniṣads also we have assertions of similar ideas. It is only when intellectually, we view the Lord that we come to recognise Him as the 'cause' for the universe. When viewed through contemplation, since the effect is nothing other than the cause, there can be no world other than Him. In fact, there is nothing other than the Supreme. In the Māṇḍūkya Upaniṣad we read 'oṃkāra evedam sarvam'. In Gītā 'oṃ ity ekākṣaraṃ brahma'.\n\nsa eva sarva-bhūtātmā viśvarūpo yato 'vyayaḥ. — Viṣṇu Purāṇa 1.2.69.\n\nसर्वभूतस्थमात्मानं सर्वभूतानि चात्मनि । ईक्षते योगयुक्तात्मा सर्वत्र समदर्शनः ॥ — Gītā 6.29.\n\nbrahmaivedaṃ viśvam idaṃ variṣṭhaṃ puruṣa evedaṃ viśvam.",
+      "detail": "The cause is always present in the effects and as such That Form from which the whole universe has emerged out can only be its own manifestation. The whole cosmos of gross forms is His own expression, and therefore, He is called as virāṭpuruṣa. 'sa eva sarva-bhūtātmā viśvarūpo yato 'vyayaḥ'. The Sanskrit term viśvam comes from the root √viś, to enter: Thus it means He who has created and entered into the entire universe, as the All — Pervading Reality. It can also mean: That into which the entire universe has entered to remain therein established. In the Upaniṣads also we have assertions of similar ideas. It is only when intellectually, we view the Lord that we come to recognise Him as the 'cause' for the universe. When viewed through contemplation, since the effect is nothing other than the cause, there can be no world other than Him. In fact, there is nothing other than the Supreme. In the Māṇḍūkya Upaniṣad we read 'oṃkāra evedam sarvam'. In Gītā 'oṃ ity ekākṣaraṃ brahma'.\n\nsa eva sarva-bhūtātmā viśvarūpo yato 'vyayaḥ. — Viṣṇu Purāṇa 1.2.69.\n\nसर्वभूतस्थमात्मानं सर्वभूतानि चात्मनि । ईक्षते योगयुक्तात्मा सर्वत्र समदर्शनः ॥ — Gītā 6.29.\n\nbrahmaivedaṃ viśvam idaṃ variṣṭhaṃ puruṣa evedaṃ viśvam.",
+      "scan_pages": [
+        20
+      ],
+      "verification_status": "ocr-structured",
+      "ocr_notes": [],
+      "blocks": [
+        {
+          "type": "prose",
+          "source_paragraph_index": 0,
+          "text": "He whose manifestation is the whole universe of forms: the virāṭ-puruṣa. The cause is always present in the effects and as such That Form from which the whole universe has emerged out can only be its own manifestation. The whole cosmos of gross forms is His own expression, and therefore, He is called as virāṭpuruṣa. 'sa eva sarva-bhūtātmā viśvarūpo yato 'vyayaḥ'.",
+          "inline_sanskrit": [
+            {
+              "id": "name-1-paragraph-0-iast-10",
+              "unit_key": "virāṭpuruṣa",
+              "text": "virāṭ-puruṣa",
+              "language": "sa-Latn",
+              "words": [
+                {
+                  "i": 0,
+                  "iast": "virāṭpuruṣa",
+                  "deva": "विराट्पुरुष",
+                  "gloss": "Virāṭ Puruṣa",
+                  "parts": [
+                    {
+                      "form": "virāṭ",
+                      "gloss": "cosmic; vast"
+                    },
+                    {
+                      "form": "puruṣa",
+                      "gloss": "person"
+                    }
+                  ],
+                  "stem": "virāṭpuruṣa",
+                  "affix": "compound lexical title",
+                  "morph": "compound title",
+                  "analysis_mode": "compound_analysis"
+                }
+              ],
+              "source_segments": [
+                {
+                  "text": "virāṭ-puruṣa",
+                  "word_indices": [
+                    0
+                  ]
+                }
+              ],
+              "start": 59,
+              "end": 71
+            },
+            {
+              "id": "name-1-paragraph-0-iast-54",
+              "unit_key": "virāṭpuruṣa",
+              "text": "virāṭpuruṣa",
+              "language": "sa-Latn",
+              "words": [
+                {
+                  "i": 0,
+                  "iast": "virāṭpuruṣa",
+                  "deva": "विराट्पुरुष",
+                  "gloss": "Virāṭ Puruṣa",
+                  "parts": [
+                    {
+                      "form": "virāṭ",
+                      "gloss": "cosmic; vast"
+                    },
+                    {
+                      "form": "puruṣa",
+                      "gloss": "person"
+                    }
+                  ],
+                  "stem": "virāṭpuruṣa",
+                  "affix": "compound lexical title",
+                  "morph": "compound title",
+                  "analysis_mode": "compound_analysis"
+                }
+              ],
+              "source_segments": [
+                {
+                  "text": "virāṭpuruṣa",
+                  "word_indices": [
+                    0
+                  ]
+                }
+              ],
+              "start": 305,
+              "end": 316
+            },
+            {
+              "id": "name-1-paragraph-0-ascii-0",
+              "unit_key": "ascii:name-1-paragraph-0-ascii-0",
+              "text": "sa",
+              "language": "sa-Latn",
+              "words": [
+                {
+                  "i": 0,
+                  "iast": "sa",
+                  "deva": "स",
+                  "gloss": "he, that one",
+                  "parts": [
+                    {
+                      "form": "sa",
+                      "gloss": "he, that one"
+                    }
+                  ],
+                  "stem": "tad",
+                  "affix": "nominative singular masculine saḥ with external sandhi before eva",
+                  "morph": "nominative singular masculine demonstrative pronoun in external sandhi",
+                  "analysis_mode": "root_not_asserted"
+                }
+              ],
+              "source_segments": [
+                {
+                  "text": "sa",
+                  "word_indices": [
+                    0
+                  ]
+                }
+              ],
+              "start": 319,
+              "end": 321
+            },
+            {
+              "id": "name-1-paragraph-0-ascii-1",
+              "unit_key": "ascii:name-1-paragraph-0-ascii-1",
+              "text": "eva",
+              "language": "sa-Latn",
+              "words": [
+                {
+                  "i": 0,
+                  "iast": "eva",
+                  "deva": "एव",
+                  "gloss": "indeed, only",
+                  "parts": [
+                    {
+                      "form": "eva",
+                      "gloss": "indeed, only"
+                    }
+                  ],
+                  "stem": "eva",
+                  "affix": "indeclinable; no inflection",
+                  "morph": "indeclinable emphatic/restrictive particle",
+                  "analysis_mode": "indeclinable"
+                }
+              ],
+              "source_segments": [
+                {
+                  "text": "eva",
+                  "word_indices": [
+                    0
+                  ]
+                }
+              ],
+              "start": 322,
+              "end": 325
+            },
+            {
+              "id": "name-1-paragraph-0-iast-57",
+              "unit_key": "sarvabhūtātmā",
+              "text": "sarva-bhūtātmā",
+              "language": "sa-Latn",
+              "words": [
+                {
+                  "i": 0,
+                  "iast": "sarva-bhūtātmā",
+                  "deva": "सर्व-भूतात्मा",
+                  "gloss": "self of all beings",
+                  "parts": [
+                    {
+                      "form": "sarva-bhūtātmā",
+                      "gloss": "self of all beings"
+                    }
+                  ],
+                  "stem": "sarva-bhūtātmā",
+                  "affix": "ā-stem ending",
+                  "morph": "feminine singular form",
+                  "analysis_mode": "root_not_asserted"
+                }
+              ],
+              "source_segments": [
+                {
+                  "text": "sarva-bhūtātmā",
+                  "word_indices": [
+                    0
+                  ]
+                }
+              ],
+              "start": 326,
+              "end": 340
+            },
+            {
+              "id": "name-1-paragraph-0-iast-58",
+              "unit_key": "viśvarūpo",
+              "text": "viśvarūpo",
+              "language": "sa-Latn",
+              "words": [
+                {
+                  "i": 0,
+                  "iast": "viśvarūpaḥ",
+                  "deva": "विश्वरूपः",
+                  "gloss": "of universal form",
+                  "parts": [
+                    {
+                      "form": "viśva",
+                      "gloss": "all; universe"
+                    },
+                    {
+                      "form": "rūpa",
+                      "gloss": "form"
+                    }
+                  ],
+                  "stem": "viśvarūpa",
+                  "affix": "su (prathamā ekavacana)",
+                  "morph": "nominative singular masculine noun",
+                  "analysis_mode": "root_not_asserted"
+                }
+              ],
+              "source_segments": [
+                {
+                  "text": "viśvarūpo",
+                  "word_indices": [
+                    0
+                  ]
+                }
+              ],
+              "start": 341,
+              "end": 350
+            },
+            {
+              "id": "name-1-paragraph-0-ascii-2",
+              "unit_key": "ascii:name-1-paragraph-0-ascii-2",
+              "text": "yato",
+              "language": "sa-Latn",
+              "words": [
+                {
+                  "i": 0,
+                  "iast": "yato",
+                  "deva": "यतो",
+                  "gloss": "from whom, because",
+                  "parts": [
+                    {
+                      "form": "yato",
+                      "gloss": "from whom, because"
+                    }
+                  ],
+                  "stem": "yad",
+                  "affix": "ablative/adverbial -tas, with visarga sandhi before the following vowel",
+                  "morph": "ablatival relative-pronoun/adverb form in external sandhi",
+                  "analysis_mode": "root_not_asserted"
+                }
+              ],
+              "source_segments": [
+                {
+                  "text": "yato",
+                  "word_indices": [
+                    0
+                  ]
+                }
+              ],
+              "start": 351,
+              "end": 355
+            },
+            {
+              "id": "name-1-paragraph-0-iast-60",
+              "unit_key": "vyayaḥ",
+              "text": "vyayaḥ",
+              "language": "sa-Latn",
+              "words": [
+                {
+                  "i": 0,
+                  "iast": "vyayaḥ",
+                  "deva": "व्ययः",
+                  "gloss": "loss; passing away",
+                  "parts": [
+                    {
+                      "form": "vyaya",
+                      "gloss": "loss; passing away"
+                    }
+                  ],
+                  "stem": "vyaya",
+                  "affix": "lexical stem",
+                  "morph": "masculine noun",
+                  "analysis_mode": "inflected_lexeme"
+                }
+              ],
+              "source_segments": [
+                {
+                  "text": "vyayaḥ",
+                  "word_indices": [
+                    0
+                  ]
+                }
+              ],
+              "start": 357,
+              "end": 363
+            }
+          ],
+          "footnote_calls": [
+            {
+              "id": "cm-vs-fn-p020-n01",
+              "marker": "*"
+            }
+          ],
+          "content_class": "prose_sanskrit_term",
+          "render_mode": "prose",
+          "source_authority": "chinmayananda_prose",
+          "citation_completeness": "term_only",
+          "promotion_eligible": false,
+          "literal_translation_source": "none",
+          "suppress_inline_matching_following_quote": true,
+          "evidence_role": "inline_mention",
+          "evidence_shape": "none",
+          "interaction_mode": "inline_token",
+          "translation_surface": "inline_only"
+        },
+        {
+          "type": "footnote",
+          "id": "cm-vs-fn-p020-n01",
+          "marker": "*",
+          "pdf_page": 20,
+          "printed_page": 16,
+          "blocks": [
+            {
+              "type": "sanskrit-quote",
+              "id": "cm-vs-fn-p020-n01-quote-0",
+              "devanagari": "स एव सर्वभूतात्मा विश्वरूपो यतोऽव्ययः",
+              "iast": "sa eva sarva-bhūtātmā viśvarūpo yato 'vyayaḥ",
+              "canonical_locus": "Viṣṇu Purāṇa 1.2.69",
+              "words": [
+                {
+                  "i": 0,
+                  "iast": "saḥ",
+                  "deva": "सः",
+                  "gloss": "he; that one",
+                  "parts": [
+                    {
+                      "form": "tad",
+                      "gloss": "that; he"
+                    },
+                    {
+                      "form": "su",
+                      "gloss": "nominative singular marker"
+                    }
+                  ],
+                  "stem": "tad",
+                  "affix": "su (prathamā ekavacana)",
+                  "morph": "nominative singular masculine demonstrative pronoun; visarga is lost before eva",
+                  "analysis_mode": "root_not_asserted"
+                },
+                {
+                  "i": 1,
+                  "iast": "eva",
+                  "deva": "एव",
+                  "gloss": "indeed; precisely",
+                  "parts": [
+                    {
+                      "form": "eva",
+                      "gloss": "indeed; precisely"
+                    }
+                  ],
+                  "stem": "eva",
+                  "affix": "avyaya; no inflection",
+                  "morph": "indeclinable emphatic particle",
+                  "analysis_mode": "indeclinable"
+                },
+                {
+                  "i": 2,
+                  "iast": "sarva-bhūtātmā",
+                  "deva": "सर्वभूतात्मा",
+                  "gloss": "the Self of all beings",
+                  "parts": [
+                    {
+                      "form": "sarva",
+                      "gloss": "all"
+                    },
+                    {
+                      "form": "bhūta",
+                      "gloss": "being"
+                    },
+                    {
+                      "form": "ātman",
+                      "gloss": "Self"
+                    },
+                    {
+                      "form": "su",
+                      "gloss": "nominative singular marker"
+                    }
+                  ],
+                  "stem": "sarva-bhūtātman",
+                  "affix": "su (prathamā ekavacana)",
+                  "morph": "nominative singular masculine compound noun",
+                  "analysis_mode": "compound_analysis"
+                },
+                {
+                  "i": 3,
+                  "iast": "viśvarūpaḥ",
+                  "deva": "विश्वरूपः",
+                  "gloss": "whose form is the universe; of universal form",
+                  "parts": [
+                    {
+                      "form": "viśva",
+                      "gloss": "all; universe"
+                    },
+                    {
+                      "form": "rūpa",
+                      "gloss": "form"
+                    },
+                    {
+                      "form": "su",
+                      "gloss": "nominative singular marker"
+                    }
+                  ],
+                  "stem": "viśvarūpa",
+                  "affix": "su (prathamā ekavacana)",
+                  "morph": "nominative singular masculine compound adjective; visarga becomes o before y",
+                  "analysis_mode": "compound_analysis"
+                },
+                {
+                  "i": 4,
+                  "iast": "yataḥ",
+                  "deva": "यतः",
+                  "gloss": "from whom; because",
+                  "parts": [
+                    {
+                      "form": "yad",
+                      "gloss": "who; which"
+                    },
+                    {
+                      "form": "tasil",
+                      "gloss": "from; because"
+                    }
+                  ],
+                  "stem": "yad",
+                  "affix": "tasil (ablatival adverb-forming taddhita)",
+                  "morph": "indeclinable relative ablatival adverb; final s becomes o before the following vowel",
+                  "analysis_mode": "indeclinable"
+                },
+                {
+                  "i": 5,
+                  "iast": "avyayaḥ",
+                  "deva": "अव्ययः",
+                  "gloss": "imperishable; not subject to loss",
+                  "parts": [
+                    {
+                      "form": "a-",
+                      "gloss": "not; without"
+                    },
+                    {
+                      "form": "vyaya",
+                      "gloss": "loss; passing away"
+                    },
+                    {
+                      "form": "su",
+                      "gloss": "nominative singular marker"
+                    }
+                  ],
+                  "stem": "avyaya",
+                  "affix": "su (prathamā ekavacana)",
+                  "morph": "nominative singular masculine adjective; initial a follows avagraha after yato",
+                  "analysis_mode": "root_not_asserted"
+                }
+              ],
+              "source_segments": [
+                {
+                  "text": "स",
+                  "word_indices": [
+                    0
+                  ]
+                },
+                {
+                  "text": " ",
+                  "word_indices": []
+                },
+                {
+                  "text": "एव",
+                  "word_indices": [
+                    1
+                  ]
+                },
+                {
+                  "text": " ",
+                  "word_indices": []
+                },
+                {
+                  "text": "सर्वभूतात्मा",
+                  "word_indices": [
+                    2
+                  ]
+                },
+                {
+                  "text": " ",
+                  "word_indices": []
+                },
+                {
+                  "text": "विश्वरूपो",
+                  "word_indices": [
+                    3
+                  ]
+                },
+                {
+                  "text": " ",
+                  "word_indices": []
+                },
+                {
+                  "text": "यतो",
+                  "word_indices": [
+                    4
+                  ]
+                },
+                {
+                  "text": "ऽव्ययः",
+                  "word_indices": [
+                    5
+                  ]
+                }
+              ],
+              "content_class": "complete_quote",
+              "render_mode": "footnote_quote",
+              "source_authority": "chinmayananda_printed_quote",
+              "citation_completeness": "complete",
+              "promotion_eligible": true,
+              "literal_translation_source": "site_literal",
+              "site_literal": {
+                "english_slots": "{0:He} {1:alone}, {2:the Self of all beings}, {3:of universal form}; {4:from whom}; {5:imperishable}.",
+                "note": "Literal translation — site; printed fragment",
+                "text": "He alone, the Self of all beings, of universal form; from whom; imperishable."
+              },
+              "evidence_role": "claim_evidence",
+              "evidence_shape": "complete_quote",
+              "interaction_mode": "evidence_block",
+              "translation_surface": "visible_literal_line"
+            }
+          ],
+          "additional_name_numbers": [],
+          "content_class": "printed_footnote_prose",
+          "render_mode": "footnote_note",
+          "source_authority": "chinmayananda_prose",
+          "citation_completeness": "derivational",
+          "promotion_eligible": false,
+          "literal_translation_source": "none",
+          "display_source_label": "Printed citation · Viṣṇu Purāṇa 1.2.69",
+          "evidence_role": "note_prose",
+          "evidence_shape": "none",
+          "interaction_mode": "prose_note",
+          "translation_surface": "none"
+        },
+        {
+          "type": "prose",
+          "source_paragraph_index": 0,
+          "text": "The Sanskrit term viśvam comes from the root √viś, to enter: Thus it means He who has created and entered into the entire universe, as the All — Pervading Reality. It can also mean: That into which the entire universe has entered to remain therein established.",
+          "inline_sanskrit": [
+            {
+              "id": "name-1-paragraph-0-iast-64",
+              "unit_key": "viśvam",
+              "text": "viśvam",
+              "language": "sa-Latn",
+              "words": [
+                {
+                  "i": 0,
+                  "iast": "viśvam",
+                  "deva": "विश्वम्",
+                  "gloss": "He whose manifestation is the whole universe of forms: the virāṭ-puruṣa",
+                  "parts": [
+                    {
+                      "form": "viśva",
+                      "gloss": "all; the universe"
+                    },
+                    {
+                      "form": "su",
+                      "gloss": "marks nominative singular"
+                    }
+                  ],
+                  "stem": "viśva",
+                  "affix": "su (prathamā ekavacana)",
+                  "morph": "nominative singular neuter",
+                  "root": "√viś",
+                  "rootGloss": "to enter; pervade",
+                  "note": "tudādi (6); parasmaipada · Dhātupāṭha 06.0160: प्रवेशने",
+                  "analysis_mode": "rooted_derivation"
+                }
+              ],
+              "source_segments": [
+                {
+                  "text": "viśvam",
+                  "word_indices": [
+                    0
+                  ]
+                }
+              ],
+              "start": 18,
+              "end": 24
+            },
+            {
+              "id": "name-1-paragraph-0-iast-69",
+              "unit_key": "viś",
+              "text": "√viś",
+              "language": "sa-Latn",
+              "words": [
+                {
+                  "i": 0,
+                  "iast": "√viś",
+                  "deva": "विश्",
+                  "gloss": "enter; pervade",
+                  "parts": [
+                    {
+                      "form": "√viś",
+                      "gloss": "enter; pervade"
+                    }
+                  ],
+                  "stem": "viś",
+                  "affix": "dhātu citation form",
+                  "morph": "verbal root",
+                  "root": "√viś",
+                  "rootGloss": "to enter; pervade",
+                  "note": "tudādi (6); parasmaipada · Dhātupāṭha 06.0160: प्रवेशने",
+                  "analysis_mode": "rooted_derivation"
+                }
+              ],
+              "source_segments": [
+                {
+                  "text": "√viś",
+                  "word_indices": [
+                    0
+                  ]
+                }
+              ],
+              "start": 45,
+              "end": 49
+            },
+            {
+              "id": "name-1-paragraph-0-ascii-5",
+              "unit_key": "ascii:name-1-paragraph-0-ascii-5",
+              "text": "ity",
+              "language": "sa-Latn",
+              "words": [
+                {
+                  "i": 0,
+                  "iast": "ity",
+                  "deva": "इत्य्",
+                  "gloss": "thus (before a vowel)",
+                  "parts": [
+                    {
+                      "form": "ity",
+                      "gloss": "thus (before a vowel)"
+                    }
+                  ],
+                  "stem": "ity",
+                  "affix": "iti before a following vowel, with y-sandhi",
+                  "morph": "sandhied form of the indeclinable quotative iti",
+                  "analysis_mode": "indeclinable"
+                }
+              ],
+              "source_segments": [
+                {
+                  "text": "ity",
+                  "word_indices": [
+                    0
+                  ]
+                }
+              ],
+              "start": 159,
+              "end": 162
+            }
+          ],
+          "footnote_calls": [
+            {
+              "id": "cm-vs-fn-p020-n02",
+              "marker": "**"
+            }
+          ],
+          "content_class": "prose_sanskrit_term",
+          "render_mode": "prose",
+          "source_authority": "chinmayananda_prose",
+          "citation_completeness": "term_only",
+          "promotion_eligible": false,
+          "literal_translation_source": "none",
+          "suppress_inline_matching_following_quote": true,
+          "evidence_role": "inline_mention",
+          "evidence_shape": "none",
+          "interaction_mode": "inline_token",
+          "translation_surface": "inline_only"
+        },
+        {
+          "type": "footnote",
+          "id": "cm-vs-fn-p020-n02",
+          "marker": "**",
+          "pdf_page": 20,
+          "printed_page": 16,
+          "blocks": [
+            {
+              "type": "gita-quote",
+              "id": "name-1-paragraph-2-span-0",
+              "content_class": "complete_quote",
+              "render_mode": "footnote_quote",
+              "source_authority": "independently_verified_primary",
+              "citation_completeness": "complete",
+              "promotion_eligible": true,
+              "literal_translation_source": "site_literal",
+              "source_paragraph_index": 2,
+              "placement_basis": "printed-source-position",
+              "devanagari": "सर्वभूतस्थम् आत्मानं सर्वभूतानि चात्मनि ईक्षते योगयुक्तात्मा सर्वत्र समदर्शनः",
+              "iast": "sarvabhūtastham ātmānaṃ sarvabhūtāni cātmani īkṣate yogayuktātmā sarvatra samadarśanaḥ",
+              "english": "The self whose mind is joined in yoga sees the Self abiding in all beings and all beings in the Self; everywhere, the same, one who sees.",
+              "english_slots": "{9,10,11:The self whose mind is joined in yoga} {8:sees} {3:the Self} {0,1,2:abiding in all beings} {6:and} {4,5:all beings} {7:in the Self}; {12:everywhere}, {13:the same}, {14:one who sees}.",
+              "english_source": "site-literal-translation",
+              "source_segments": [
+                {
+                  "text": "सर्वभूतस्थम् ",
+                  "word_indices": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "text": "आत्मानं ",
+                  "word_indices": [
+                    3
+                  ]
+                },
+                {
+                  "text": "सर्वभूतानि ",
+                  "word_indices": [
+                    4,
+                    5
+                  ]
+                },
+                {
+                  "text": "चात्मनि ",
+                  "word_indices": [
+                    6,
+                    7
+                  ]
+                },
+                {
+                  "text": "ईक्षते ",
+                  "word_indices": [
+                    8
+                  ]
+                },
+                {
+                  "text": "योगयुक्तात्मा ",
+                  "word_indices": [
+                    9,
+                    10,
+                    11
+                  ]
+                },
+                {
+                  "text": "सर्वत्र ",
+                  "word_indices": [
+                    12
+                  ]
+                },
+                {
+                  "text": "समदर्शनः",
+                  "word_indices": [
+                    13,
+                    14
+                  ]
+                }
+              ],
+              "words": [
+                {
+                  "i": 0,
+                  "iast": "sarva",
+                  "deva": "सर्व",
+                  "gloss": "all",
+                  "parts": [
+                    {
+                      "form": "sarva",
+                      "gloss": "all"
+                    }
+                  ],
+                  "stem": "sarva",
+                  "affix": "compound member; the final member carries the compound's inflection",
+                  "morph": "compound (compound member)",
+                  "analysis_mode": "compound_analysis"
+                },
+                {
+                  "i": 1,
+                  "iast": "bhūta",
+                  "deva": "भूत",
+                  "gloss": "being",
+                  "parts": [
+                    {
+                      "form": "bhūta",
+                      "gloss": "being"
+                    }
+                  ],
+                  "stem": "bhūta",
+                  "affix": "compound member; the final member carries the compound's inflection",
+                  "morph": "compound (compound member)",
+                  "analysis_mode": "compound_analysis"
+                },
+                {
+                  "i": 2,
+                  "iast": "stham",
+                  "deva": "स्थम्",
+                  "gloss": "stha",
+                  "parts": [
+                    {
+                      "form": "stha",
+                      "gloss": "standing, abiding"
+                    },
+                    {
+                      "form": "am",
+                      "gloss": "am (dvitīyā ekavacana)"
+                    }
+                  ],
+                  "stem": "stha",
+                  "affix": "am (dvitīyā ekavacana)",
+                  "morph": "accusative masculine singular noun",
+                  "analysis_mode": "root_not_asserted"
+                },
+                {
+                  "i": 3,
+                  "iast": "ātmānam",
+                  "deva": "आत्मानम्",
+                  "gloss": "the Self",
+                  "parts": [
+                    {
+                      "form": "ātman",
+                      "gloss": "the Self"
+                    },
+                    {
+                      "form": "am",
+                      "gloss": "am (dvitīyā ekavacana)"
+                    }
+                  ],
+                  "stem": "ātman",
+                  "affix": "am (dvitīyā ekavacana)",
+                  "morph": "accusative masculine singular noun",
+                  "analysis_mode": "root_not_asserted"
+                },
+                {
+                  "i": 4,
+                  "iast": "sarva",
+                  "deva": "सर्व",
+                  "gloss": "all",
+                  "parts": [
+                    {
+                      "form": "sarva",
+                      "gloss": "all"
+                    }
+                  ],
+                  "stem": "sarva",
+                  "affix": "compound member; the final member carries the compound's inflection",
+                  "morph": "compound (compound member)",
+                  "analysis_mode": "compound_analysis"
+                },
+                {
+                  "i": 5,
+                  "iast": "bhūtāni",
+                  "deva": "भूतानि",
+                  "gloss": "being",
+                  "parts": [
+                    {
+                      "form": "bhūta",
+                      "gloss": "being"
+                    },
+                    {
+                      "form": "śas",
+                      "gloss": "śas (dvitīyā bahuvacana)"
+                    }
+                  ],
+                  "stem": "bhūta",
+                  "affix": "śas (dvitīyā bahuvacana)",
+                  "morph": "accusative neuter plural noun",
+                  "analysis_mode": "root_not_asserted"
+                },
+                {
+                  "i": 6,
+                  "iast": "ca",
+                  "deva": "च",
+                  "gloss": "and",
+                  "parts": [
+                    {
+                      "form": "ca",
+                      "gloss": "and"
+                    }
+                  ],
+                  "stem": "ca",
+                  "affix": "avyaya (indeclinable; no sup or tiṅ ending)",
+                  "morph": "indeclinable (avyaya)",
+                  "analysis_mode": "indeclinable"
+                },
+                {
+                  "i": 7,
+                  "iast": "ātmani",
+                  "deva": "आत्मनि",
+                  "gloss": "in the Self",
+                  "parts": [
+                    {
+                      "form": "ātman",
+                      "gloss": "in the Self"
+                    },
+                    {
+                      "form": "ṅi",
+                      "gloss": "ṅi (saptamī ekavacana)"
+                    }
+                  ],
+                  "stem": "ātman",
+                  "affix": "ṅi (saptamī ekavacana)",
+                  "morph": "locative masculine singular noun",
+                  "analysis_mode": "root_not_asserted"
+                },
+                {
+                  "i": 8,
+                  "iast": "īkṣate",
+                  "deva": "ईक्षते",
+                  "gloss": "īkṣ",
+                  "parts": [
+                    {
+                      "form": "īkṣ",
+                      "gloss": "see, behold"
+                    },
+                    {
+                      "form": "laṭ",
+                      "gloss": "laṭ + ta (prathamapuruṣa ekavacana)"
+                    }
+                  ],
+                  "stem": "īkṣ",
+                  "affix": "laṭ + ta (prathamapuruṣa ekavacana)",
+                  "morph": "present indicative 3rd person singular verb",
+                  "root": "√īkṣ",
+                  "rootGloss": "to see, to perceive",
+                  "note": "gaṇa 1; ātmanepada · Dhātupāṭha 01.0694: दर्शने",
+                  "analysis_mode": "rooted_derivation"
+                },
+                {
+                  "i": 9,
+                  "iast": "yoga",
+                  "deva": "योग",
+                  "gloss": "yoga; yoking",
+                  "parts": [
+                    {
+                      "form": "yoga",
+                      "gloss": "yoga; yoking"
+                    }
+                  ],
+                  "stem": "yoga",
+                  "affix": "compound member; the final member carries the compound's inflection",
+                  "morph": "compound (compound member)",
+                  "analysis_mode": "compound_analysis"
+                },
+                {
+                  "i": 10,
+                  "iast": "yukta",
+                  "deva": "युक्त",
+                  "gloss": "yuj",
+                  "parts": [
+                    {
+                      "form": "yuj",
+                      "gloss": "join, yoke"
+                    }
+                  ],
+                  "stem": "yuj",
+                  "affix": "compound member; the final member carries the compound's inflection",
+                  "morph": "compound participle (compound member)",
+                  "root": "√yuj",
+                  "rootGloss": "to concentrate, to focus, to abstain from senses, to meditate",
+                  "note": "gaṇa 4; ātmanepada · Dhātupāṭha 04.0074: समाधौ",
+                  "analysis_mode": "rooted_derivation"
+                },
+                {
+                  "i": 11,
+                  "iast": "ātmā",
+                  "deva": "आत्मा",
+                  "gloss": "ātman",
+                  "parts": [
+                    {
+                      "form": "ātman",
+                      "gloss": "self"
+                    },
+                    {
+                      "form": "su",
+                      "gloss": "su (prathamā ekavacana)"
+                    }
+                  ],
+                  "stem": "ātman",
+                  "affix": "su (prathamā ekavacana)",
+                  "morph": "nominative masculine singular noun",
+                  "analysis_mode": "root_not_asserted"
+                },
+                {
+                  "i": 12,
+                  "iast": "sarvatra",
+                  "deva": "सर्वत्र",
+                  "gloss": "everywhere",
+                  "parts": [
+                    {
+                      "form": "sarvatra",
+                      "gloss": "everywhere"
+                    }
+                  ],
+                  "stem": "sarvatra",
+                  "affix": "avyaya (indeclinable; no sup or tiṅ ending)",
+                  "morph": "indeclinable (avyaya)",
+                  "analysis_mode": "indeclinable"
+                },
+                {
+                  "i": 13,
+                  "iast": "sama",
+                  "deva": "सम",
+                  "gloss": "equal; same",
+                  "parts": [
+                    {
+                      "form": "sama",
+                      "gloss": "equal; same"
+                    }
+                  ],
+                  "stem": "sama",
+                  "affix": "compound member; the final member carries the compound's inflection",
+                  "morph": "compound (compound member)",
+                  "analysis_mode": "compound_analysis"
+                },
+                {
+                  "i": 14,
+                  "iast": "darśanaḥ",
+                  "deva": "दर्शनः",
+                  "gloss": "seeing; vision",
+                  "parts": [
+                    {
+                      "form": "darśana",
+                      "gloss": "seeing; vision"
+                    },
+                    {
+                      "form": "su",
+                      "gloss": "su (prathamā ekavacana)"
+                    }
+                  ],
+                  "stem": "darśana",
+                  "affix": "su (prathamā ekavacana)",
+                  "morph": "nominative masculine singular noun",
+                  "analysis_mode": "root_not_asserted"
+                }
+              ],
+              "word_analysis_status": "primary-grammar-reviewed",
+              "printed_loci": [
+                "Gītā 6.29"
+              ],
+              "canonical_locus": "Gītā 6.29",
+              "textual_notes": [],
+              "evidence_role": "claim_evidence",
+              "evidence_shape": "complete_quote",
+              "interaction_mode": "evidence_block",
+              "translation_surface": "visible_literal_line"
+            }
+          ],
+          "additional_name_numbers": [],
+          "content_class": "printed_footnote_prose",
+          "render_mode": "footnote_note",
+          "source_authority": "chinmayananda_prose",
+          "citation_completeness": "derivational",
+          "promotion_eligible": false,
+          "literal_translation_source": "none",
+          "evidence_role": "note_prose",
+          "evidence_shape": "none",
+          "interaction_mode": "prose_note",
+          "translation_surface": "none"
+        },
+        {
+          "type": "prose",
+          "source_paragraph_index": 0,
+          "text": "In the Upaniṣads also we have assertions of similar ideas.",
+          "inline_sanskrit": [
+            {
+              "id": "name-1-paragraph-0-iast-108",
+              "unit_key": "upaniṣads",
+              "text": "Upaniṣads",
+              "language": "sa-Latn",
+              "words": [
+                {
+                  "i": 0,
+                  "iast": "Upaniṣads",
+                  "deva": "उपनिषद्स्",
+                  "gloss": "Upaniṣads",
+                  "parts": [
+                    {
+                      "form": "Upaniṣads",
+                      "gloss": "Upaniṣads"
+                    }
+                  ],
+                  "stem": "Upaniṣads",
+                  "affix": "citation ending",
+                  "morph": "work/title citation form",
+                  "analysis_mode": "title_or_work_reference"
+                }
+              ],
+              "source_segments": [
+                {
+                  "text": "Upaniṣads",
+                  "word_indices": [
+                    0
+                  ]
+                }
+              ],
+              "start": 7,
+              "end": 16
+            }
+          ],
+          "footnote_calls": [
+            {
+              "id": "cm-vs-fn-p020-n03",
+              "marker": "†"
+            }
+          ],
+          "content_class": "prose_sanskrit_term",
+          "render_mode": "prose",
+          "source_authority": "chinmayananda_prose",
+          "citation_completeness": "term_only",
+          "promotion_eligible": false,
+          "literal_translation_source": "none",
+          "suppress_inline_matching_following_quote": true,
+          "evidence_role": "inline_mention",
+          "evidence_shape": "none",
+          "interaction_mode": "inline_token",
+          "translation_surface": "inline_only"
+        },
+        {
+          "type": "footnote",
+          "id": "cm-vs-fn-p020-n03",
+          "marker": "†",
+          "pdf_page": 20,
+          "printed_page": 16,
+          "blocks": [
+            {
+              "type": "prose",
+              "text": "brahmaivedaṃ viśvam idaṃ variṣṭhaṃ puruṣa evedaṃ viśvam.",
+              "source_paragraph_index": 3,
+              "inline_sanskrit": [
+                {
+                  "id": "name-1-paragraph-3-iast-0",
+                  "unit_key": "brahmaivedaṃ",
+                  "text": "brahmaivedaṃ",
+                  "language": "sa-Latn",
+                  "words": [
+                    {
+                      "i": 0,
+                      "iast": "brahmaivedaṃ",
+                      "deva": "ब्रह्मैवेदं",
+                      "gloss": "brahmaivedaṃ",
+                      "parts": [
+                        {
+                          "form": "brahmaivedaṃ",
+                          "gloss": "brahmaivedaṃ"
+                        }
+                      ],
+                      "stem": "brahmaivedaṃ",
+                      "affix": "surface form as cited",
+                      "morph": "quoted lexical form",
+                      "analysis_mode": "inflected_lexeme"
+                    }
+                  ],
+                  "source_segments": [
+                    {
+                      "text": "brahmaivedaṃ",
+                      "word_indices": [
+                        0
+                      ]
+                    }
+                  ],
+                  "start": 0,
+                  "end": 12
+                },
+                {
+                  "id": "name-1-paragraph-3-iast-1",
+                  "unit_key": "viśvam",
+                  "text": "viśvam",
+                  "language": "sa-Latn",
+                  "words": [
+                    {
+                      "i": 0,
+                      "iast": "viśvam",
+                      "deva": "विश्वम्",
+                      "gloss": "He whose manifestation is the whole universe of forms: the virāṭ-puruṣa",
+                      "parts": [
+                        {
+                          "form": "viśva",
+                          "gloss": "all; the universe"
+                        },
+                        {
+                          "form": "su",
+                          "gloss": "marks nominative singular"
+                        }
+                      ],
+                      "stem": "viśva",
+                      "affix": "su (prathamā ekavacana)",
+                      "morph": "nominative singular neuter",
+                      "root": "√viś",
+                      "rootGloss": "to enter; pervade",
+                      "note": "tudādi (6); parasmaipada · Dhātupāṭha 06.0160: प्रवेशने",
+                      "analysis_mode": "rooted_derivation"
+                    }
+                  ],
+                  "source_segments": [
+                    {
+                      "text": "viśvam",
+                      "word_indices": [
+                        0
+                      ]
+                    }
+                  ],
+                  "start": 13,
+                  "end": 19
+                },
+                {
+                  "id": "name-1-paragraph-3-iast-2",
+                  "unit_key": "idaṃ",
+                  "text": "idaṃ",
+                  "language": "sa-Latn",
+                  "words": [
+                    {
+                      "i": 0,
+                      "iast": "idaṃ",
+                      "deva": "इदं",
+                      "gloss": "this",
+                      "parts": [
+                        {
+                          "form": "idam",
+                          "gloss": "this"
+                        },
+                        {
+                          "form": "am",
+                          "gloss": "accusative singular"
+                        }
+                      ],
+                      "stem": "idam",
+                      "affix": "am (dvitīyā ekavacana)",
+                      "morph": "accusative neuter singular pronoun",
+                      "analysis_mode": "root_not_asserted"
+                    }
+                  ],
+                  "source_segments": [
+                    {
+                      "text": "idaṃ",
+                      "word_indices": [
+                        0
+                      ]
+                    }
+                  ],
+                  "start": 20,
+                  "end": 24
+                },
+                {
+                  "id": "name-1-paragraph-3-iast-3",
+                  "unit_key": "variṣṭhaṃ",
+                  "text": "variṣṭhaṃ",
+                  "language": "sa-Latn",
+                  "words": [
+                    {
+                      "i": 0,
+                      "iast": "variṣṭhaṃ",
+                      "deva": "वरिष्ठं",
+                      "gloss": "most excellent",
+                      "parts": [
+                        {
+                          "form": "variṣṭha",
+                          "gloss": "most excellent"
+                        }
+                      ],
+                      "stem": "variṣṭha",
+                      "affix": "am (dvitīyā/prathamā ekavacana)",
+                      "morph": "neuter singular form",
+                      "analysis_mode": "root_not_asserted"
+                    }
+                  ],
+                  "source_segments": [
+                    {
+                      "text": "variṣṭhaṃ",
+                      "word_indices": [
+                        0
+                      ]
+                    }
+                  ],
+                  "start": 25,
+                  "end": 34
+                },
+                {
+                  "id": "name-1-paragraph-3-iast-4",
+                  "unit_key": "puruṣa",
+                  "text": "puruṣa",
+                  "language": "sa-Latn",
+                  "words": [
+                    {
+                      "i": 0,
+                      "iast": "puruṣa",
+                      "deva": "पुरुष",
+                      "gloss": "person",
+                      "parts": [
+                        {
+                          "form": "puruṣa",
+                          "gloss": "person"
+                        }
+                      ],
+                      "stem": "puruṣa",
+                      "affix": "citation ending",
+                      "morph": "duplicate transliteration citation form",
+                      "analysis_mode": "inflected_lexeme"
+                    }
+                  ],
+                  "source_segments": [
+                    {
+                      "text": "puruṣa",
+                      "word_indices": [
+                        0
+                      ]
+                    }
+                  ],
+                  "start": 35,
+                  "end": 41
+                },
+                {
+                  "id": "name-1-paragraph-3-iast-5",
+                  "unit_key": "evedaṃ",
+                  "text": "evedaṃ",
+                  "language": "sa-Latn",
+                  "words": [
+                    {
+                      "i": 0,
+                      "iast": "evedaṃ",
+                      "deva": "एवेदं",
+                      "gloss": "evedaṃ",
+                      "parts": [
+                        {
+                          "form": "evedaṃ",
+                          "gloss": "evedaṃ"
+                        }
+                      ],
+                      "stem": "evedaṃ",
+                      "affix": "surface form as cited",
+                      "morph": "quoted lexical form",
+                      "analysis_mode": "inflected_lexeme"
+                    }
+                  ],
+                  "source_segments": [
+                    {
+                      "text": "evedaṃ",
+                      "word_indices": [
+                        0
+                      ]
+                    }
+                  ],
+                  "start": 42,
+                  "end": 48
+                },
+                {
+                  "id": "name-1-paragraph-3-iast-6",
+                  "unit_key": "viśvam",
+                  "text": "viśvam",
+                  "language": "sa-Latn",
+                  "words": [
+                    {
+                      "i": 0,
+                      "iast": "viśvam",
+                      "deva": "विश्वम्",
+                      "gloss": "He whose manifestation is the whole universe of forms: the virāṭ-puruṣa",
+                      "parts": [
+                        {
+                          "form": "viśva",
+                          "gloss": "all; the universe"
+                        },
+                        {
+                          "form": "su",
+                          "gloss": "marks nominative singular"
+                        }
+                      ],
+                      "stem": "viśva",
+                      "affix": "su (prathamā ekavacana)",
+                      "morph": "nominative singular neuter",
+                      "root": "√viś",
+                      "rootGloss": "to enter; pervade",
+                      "note": "tudādi (6); parasmaipada · Dhātupāṭha 06.0160: प्रवेशने",
+                      "analysis_mode": "rooted_derivation"
+                    }
+                  ],
+                  "source_segments": [
+                    {
+                      "text": "viśvam",
+                      "word_indices": [
+                        0
+                      ]
+                    }
+                  ],
+                  "start": 49,
+                  "end": 55
+                }
+              ],
+              "content_class": "partial_cited_fragment",
+              "render_mode": "display_fragment",
+              "source_authority": "site_normalized_fragment",
+              "citation_completeness": "fragment",
+              "promotion_eligible": false,
+              "literal_translation_source": "site_literal",
+              "display_devanagari": "ब्रह्मैवेदं विश्वम् इदं वरिष्ठं पुरुष एवेदं विश्वम्",
+              "display_words": [
+                {
+                  "i": 0,
+                  "iast": "brahmaivedaṃ",
+                  "deva": "ब्रह्मैवेदं",
+                  "gloss": "brahmaivedaṃ",
+                  "parts": [
+                    {
+                      "form": "brahmaivedaṃ",
+                      "gloss": "brahmaivedaṃ"
+                    }
+                  ],
+                  "stem": "brahmaivedaṃ",
+                  "affix": "surface form as cited",
+                  "morph": "quoted lexical form",
+                  "analysis_mode": "inflected_lexeme"
+                },
+                {
+                  "i": 1,
+                  "iast": "viśvam",
+                  "deva": "विश्वम्",
+                  "gloss": "He whose manifestation is the whole universe of forms: the virāṭ-puruṣa",
+                  "parts": [
+                    {
+                      "form": "viśva",
+                      "gloss": "all; the universe"
+                    },
+                    {
+                      "form": "su",
+                      "gloss": "marks nominative singular"
+                    }
+                  ],
+                  "stem": "viśva",
+                  "affix": "su (prathamā ekavacana)",
+                  "morph": "nominative singular neuter",
+                  "root": "√viś",
+                  "rootGloss": "to enter; pervade",
+                  "note": "tudādi (6); parasmaipada · Dhātupāṭha 06.0160: प्रवेशने",
+                  "analysis_mode": "rooted_derivation"
+                },
+                {
+                  "i": 2,
+                  "iast": "idaṃ",
+                  "deva": "इदं",
+                  "gloss": "this",
+                  "parts": [
+                    {
+                      "form": "idam",
+                      "gloss": "this"
+                    },
+                    {
+                      "form": "am",
+                      "gloss": "accusative singular"
+                    }
+                  ],
+                  "stem": "idam",
+                  "affix": "am (dvitīyā ekavacana)",
+                  "morph": "accusative neuter singular pronoun",
+                  "analysis_mode": "root_not_asserted"
+                },
+                {
+                  "i": 3,
+                  "iast": "variṣṭhaṃ",
+                  "deva": "वरिष्ठं",
+                  "gloss": "most excellent",
+                  "parts": [
+                    {
+                      "form": "variṣṭha",
+                      "gloss": "most excellent"
+                    }
+                  ],
+                  "stem": "variṣṭha",
+                  "affix": "am (dvitīyā/prathamā ekavacana)",
+                  "morph": "neuter singular form",
+                  "analysis_mode": "root_not_asserted"
+                },
+                {
+                  "i": 4,
+                  "iast": "puruṣa",
+                  "deva": "पुरुष",
+                  "gloss": "person",
+                  "parts": [
+                    {
+                      "form": "puruṣa",
+                      "gloss": "person"
+                    }
+                  ],
+                  "stem": "puruṣa",
+                  "affix": "citation ending",
+                  "morph": "duplicate transliteration citation form",
+                  "analysis_mode": "inflected_lexeme"
+                },
+                {
+                  "i": 5,
+                  "iast": "evedaṃ",
+                  "deva": "एवेदं",
+                  "gloss": "evedaṃ",
+                  "parts": [
+                    {
+                      "form": "evedaṃ",
+                      "gloss": "evedaṃ"
+                    }
+                  ],
+                  "stem": "evedaṃ",
+                  "affix": "surface form as cited",
+                  "morph": "quoted lexical form",
+                  "analysis_mode": "inflected_lexeme"
+                },
+                {
+                  "i": 6,
+                  "iast": "viśvam",
+                  "deva": "विश्वम्",
+                  "gloss": "He whose manifestation is the whole universe of forms: the virāṭ-puruṣa",
+                  "parts": [
+                    {
+                      "form": "viśva",
+                      "gloss": "all; the universe"
+                    },
+                    {
+                      "form": "su",
+                      "gloss": "marks nominative singular"
+                    }
+                  ],
+                  "stem": "viśva",
+                  "affix": "su (prathamā ekavacana)",
+                  "morph": "nominative singular neuter",
+                  "root": "√viś",
+                  "rootGloss": "to enter; pervade",
+                  "note": "tudādi (6); parasmaipada · Dhātupāṭha 06.0160: प्रवेशने",
+                  "analysis_mode": "rooted_derivation"
+                }
+              ],
+              "display_source_segments": [
+                {
+                  "text": "ब्रह्मैवेदं",
+                  "word_indices": [
+                    0
+                  ]
+                },
+                {
+                  "text": " ",
+                  "word_indices": []
+                },
+                {
+                  "text": "विश्वम्",
+                  "word_indices": [
+                    1
+                  ]
+                },
+                {
+                  "text": " ",
+                  "word_indices": []
+                },
+                {
+                  "text": "इदं",
+                  "word_indices": [
+                    2
+                  ]
+                },
+                {
+                  "text": " ",
+                  "word_indices": []
+                },
+                {
+                  "text": "वरिष्ठं",
+                  "word_indices": [
+                    3
+                  ]
+                },
+                {
+                  "text": " ",
+                  "word_indices": []
+                },
+                {
+                  "text": "पुरुष",
+                  "word_indices": [
+                    4
+                  ]
+                },
+                {
+                  "text": " ",
+                  "word_indices": []
+                },
+                {
+                  "text": "एवेदं",
+                  "word_indices": [
+                    5
+                  ]
+                },
+                {
+                  "text": " ",
+                  "word_indices": []
+                },
+                {
+                  "text": "विश्वम्",
+                  "word_indices": [
+                    6
+                  ]
+                }
+              ],
+              "site_literal": {
+                "english_slots": "{0:Brahman} {1:indeed} {2:is this} {3:universe}; {4:this}, {5:the highest}; {6:the Person} {7:indeed} {8:is this} {9:universe}.",
+                "note": "Literal translation — site; printed fragment",
+                "text": "Brahman indeed is this universe; this, the highest; the Person indeed is this universe."
+              },
+              "display_before": "",
+              "display_after": "",
+              "display_citation": "",
+              "display_policy": "normalized-devanagari-from-reviewed-word-records",
+              "display_payload": {
+                "words": [
+                  {
+                    "i": 0,
+                    "iast": "brahma",
+                    "deva": "ब्रह्म",
+                    "gloss": "Brahman; the absolute",
+                    "parts": [
+                      {
+                        "form": "brahman",
+                        "gloss": "Brahman; the absolute"
+                      },
+                      {
+                        "form": "am",
+                        "gloss": "nominative/accusative singular neuter"
+                      }
+                    ],
+                    "stem": "brahman",
+                    "affix": "am (prathamā/dvitīyā ekavacana)",
+                    "morph": "nominative or accusative singular neuter noun",
+                    "analysis_mode": "root_not_asserted"
+                  },
+                  {
+                    "i": 1,
+                    "iast": "eva",
+                    "deva": "एव",
+                    "gloss": "indeed; precisely",
+                    "parts": [
+                      {
+                        "form": "eva",
+                        "gloss": "indeed; precisely"
+                      }
+                    ],
+                    "stem": "eva",
+                    "affix": "indeclinable; no inflection",
+                    "morph": "indeclinable emphatic particle",
+                    "analysis_mode": "indeclinable"
+                  },
+                  {
+                    "i": 2,
+                    "iast": "idam",
+                    "deva": "इदम्",
+                    "gloss": "this",
+                    "parts": [
+                      {
+                        "form": "idam",
+                        "gloss": "this"
+                      }
+                    ],
+                    "stem": "idam",
+                    "affix": "am (prathamā/dvitīyā ekavacana)",
+                    "morph": "nominative or accusative singular neuter demonstrative pronoun",
+                    "analysis_mode": "root_not_asserted"
+                  },
+                  {
+                    "i": 3,
+                    "iast": "viśvam",
+                    "deva": "विश्वम्",
+                    "gloss": "universe; all",
+                    "parts": [
+                      {
+                        "form": "viśva",
+                        "gloss": "all; universe"
+                      },
+                      {
+                        "form": "am",
+                        "gloss": "nominative/accusative singular neuter"
+                      }
+                    ],
+                    "stem": "viśva",
+                    "affix": "am (prathamā/dvitīyā ekavacana)",
+                    "morph": "nominative or accusative singular neuter noun",
+                    "analysis_mode": "root_not_asserted"
+                  },
+                  {
+                    "i": 4,
+                    "iast": "idam",
+                    "deva": "इदम्",
+                    "gloss": "this",
+                    "parts": [
+                      {
+                        "form": "idam",
+                        "gloss": "this"
+                      }
+                    ],
+                    "stem": "idam",
+                    "affix": "am (prathamā/dvitīyā ekavacana)",
+                    "morph": "nominative or accusative singular neuter demonstrative pronoun",
+                    "analysis_mode": "root_not_asserted"
+                  },
+                  {
+                    "i": 5,
+                    "iast": "variṣṭham",
+                    "deva": "वरिष्ठम्",
+                    "gloss": "the most excellent; highest",
+                    "parts": [
+                      {
+                        "form": "vara",
+                        "gloss": "excellent; choice"
+                      },
+                      {
+                        "form": "iṣṭha",
+                        "gloss": "superlative suffix"
+                      },
+                      {
+                        "form": "am",
+                        "gloss": "nominative/accusative singular neuter"
+                      }
+                    ],
+                    "stem": "variṣṭha",
+                    "affix": "iṣṭha (superlative) + am (prathamā/dvitīyā ekavacana)",
+                    "morph": "nominative or accusative singular neuter superlative adjective",
+                    "analysis_mode": "root_not_asserted"
+                  },
+                  {
+                    "i": 6,
+                    "iast": "puruṣaḥ",
+                    "deva": "पुरुषः",
+                    "gloss": "the Person",
+                    "parts": [
+                      {
+                        "form": "puruṣa",
+                        "gloss": "person; personhood"
+                      },
+                      {
+                        "form": "su",
+                        "gloss": "nominative singular"
+                      }
+                    ],
+                    "stem": "puruṣa",
+                    "affix": "su (prathamā ekavacana)",
+                    "morph": "nominative singular masculine noun; visarga is resolved before eva",
+                    "analysis_mode": "root_not_asserted"
+                  },
+                  {
+                    "i": 7,
+                    "iast": "eva",
+                    "deva": "एव",
+                    "gloss": "indeed; precisely",
+                    "parts": [
+                      {
+                        "form": "eva",
+                        "gloss": "indeed; precisely"
+                      }
+                    ],
+                    "stem": "eva",
+                    "affix": "indeclinable; no inflection",
+                    "morph": "indeclinable emphatic particle",
+                    "analysis_mode": "indeclinable"
+                  },
+                  {
+                    "i": 8,
+                    "iast": "idam",
+                    "deva": "इदम्",
+                    "gloss": "this",
+                    "parts": [
+                      {
+                        "form": "idam",
+                        "gloss": "this"
+                      }
+                    ],
+                    "stem": "idam",
+                    "affix": "am (prathamā/dvitīyā ekavacana)",
+                    "morph": "nominative or accusative singular neuter demonstrative pronoun",
+                    "analysis_mode": "root_not_asserted"
+                  },
+                  {
+                    "i": 9,
+                    "iast": "viśvam",
+                    "deva": "विश्वम्",
+                    "gloss": "universe; all",
+                    "parts": [
+                      {
+                        "form": "viśva",
+                        "gloss": "all; universe"
+                      },
+                      {
+                        "form": "am",
+                        "gloss": "nominative/accusative singular neuter"
+                      }
+                    ],
+                    "stem": "viśva",
+                    "affix": "am (prathamā/dvitīyā ekavacana)",
+                    "morph": "nominative or accusative singular neuter noun",
+                    "analysis_mode": "root_not_asserted"
+                  }
+                ],
+                "source_segments": [
+                  {
+                    "text": "ब्रह्मैवेदं ",
+                    "word_indices": [
+                      0,
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "text": "विश्वम् ",
+                    "word_indices": [
+                      3
+                    ]
+                  },
+                  {
+                    "text": "इदं ",
+                    "word_indices": [
+                      4
+                    ]
+                  },
+                  {
+                    "text": "वरिष्ठं ",
+                    "word_indices": [
+                      5
+                    ]
+                  },
+                  {
+                    "text": "पुरुष ",
+                    "word_indices": [
+                      6
+                    ]
+                  },
+                  {
+                    "text": "एवेदं ",
+                    "word_indices": [
+                      7,
+                      8
+                    ]
+                  },
+                  {
+                    "text": "विश्वम्",
+                    "word_indices": [
+                      9
+                    ]
+                  }
+                ]
+              },
+              "evidence_role": "claim_evidence",
+              "evidence_shape": "fragment_quote",
+              "interaction_mode": "evidence_block",
+              "translation_surface": "visible_literal_line"
+            }
+          ],
+          "additional_name_numbers": [],
+          "content_class": "printed_footnote_prose",
+          "render_mode": "footnote_note",
+          "source_authority": "chinmayananda_prose",
+          "citation_completeness": "derivational",
+          "promotion_eligible": false,
+          "literal_translation_source": "none",
+          "display_word_mode": "reviewed_override",
+          "evidence_role": "note_prose",
+          "evidence_shape": "none",
+          "interaction_mode": "prose_note",
+          "translation_surface": "none"
+        },
+        {
+          "type": "prose",
+          "source_paragraph_index": 0,
+          "text": "It is only when intellectually, we view the Lord that we come to recognise Him as the 'cause' for the universe. When viewed through contemplation, since the effect is nothing other than the cause, there can be no world other than Him. In fact, there is nothing other than the Supreme. In the Māṇḍūkya Upaniṣad we read 'oṃkāra evedam sarvam'. In Gītā 'oṃ ity ekākṣaraṃ brahma'.",
+          "inline_sanskrit": [
+            {
+              "id": "name-1-paragraph-0-iast-169",
+              "unit_key": "māṇḍūkya",
+              "text": "Māṇḍūkya",
+              "language": "sa-Latn",
+              "words": [
+                {
+                  "i": 0,
+                  "iast": "Māṇḍūkya",
+                  "deva": "Māṇḍūkya",
+                  "gloss": "Māṇḍūkya",
+                  "parts": [
+                    {
+                      "form": "Māṇḍūkya",
+                      "gloss": "Māṇḍūkya"
+                    }
+                  ],
+                  "stem": "Māṇḍūkya",
+                  "affix": "title stem",
+                  "morph": "work-title shorthand",
+                  "analysis_mode": "title_or_work_reference"
+                }
+              ],
+              "source_segments": [
+                {
+                  "text": "Māṇḍūkya",
+                  "word_indices": [
+                    0
+                  ]
+                }
+              ],
+              "start": 292,
+              "end": 300
+            },
+            {
+              "id": "name-1-paragraph-0-iast-170",
+              "unit_key": "upaniṣad",
+              "text": "Upaniṣad",
+              "language": "sa-Latn",
+              "words": [
+                {
+                  "i": 0,
+                  "iast": "Upaniṣad",
+                  "deva": "उपनिषद्",
+                  "gloss": "Upaniṣad",
+                  "parts": [
+                    {
+                      "form": "Upaniṣad",
+                      "gloss": "Upaniṣad"
+                    }
+                  ],
+                  "stem": "Upaniṣad",
+                  "affix": "citation ending",
+                  "morph": "work/title citation form",
+                  "analysis_mode": "title_or_work_reference"
+                }
+              ],
+              "source_segments": [
+                {
+                  "text": "Upaniṣad",
+                  "word_indices": [
+                    0
+                  ]
+                }
+              ],
+              "start": 301,
+              "end": 309
+            },
+            {
+              "id": "name-1-paragraph-0-iast-173",
+              "unit_key": "oṃkāra",
+              "text": "oṃkāra",
+              "language": "sa-Latn",
+              "words": [
+                {
+                  "i": 0,
+                  "iast": "oṃkāra",
+                  "deva": "ॐकार",
+                  "gloss": "the syllable Oṃ",
+                  "parts": [
+                    {
+                      "form": "oṃ",
+                      "gloss": "Oṃ"
+                    },
+                    {
+                      "form": "kāra",
+                      "gloss": "sound-form"
+                    }
+                  ],
+                  "stem": "oṃ-kāra",
+                  "affix": "compound citation form",
+                  "morph": "compound noun",
+                  "analysis_mode": "compound_analysis"
+                }
+              ],
+              "source_segments": [
+                {
+                  "text": "oṃkāra",
+                  "word_indices": [
+                    0
+                  ]
+                }
+              ],
+              "start": 319,
+              "end": 325
+            },
+            {
+              "id": "name-1-paragraph-0-ascii-3",
+              "unit_key": "ascii:name-1-paragraph-0-ascii-3",
+              "text": "evedam",
+              "language": "sa-Latn",
+              "words": [
+                {
+                  "i": 0,
+                  "iast": "eva",
+                  "deva": "एव",
+                  "gloss": "only; indeed",
+                  "parts": [
+                    {
+                      "form": "eva",
+                      "gloss": "only; indeed"
+                    }
+                  ],
+                  "stem": "eva",
+                  "affix": "indeclinable; no inflection",
+                  "morph": "indeclinable emphatic/restrictive particle",
+                  "analysis_mode": "indeclinable"
+                },
+                {
+                  "i": 1,
+                  "iast": "idam",
+                  "deva": "इदम्",
+                  "gloss": "this",
+                  "parts": [
+                    {
+                      "form": "idam",
+                      "gloss": "this"
+                    }
+                  ],
+                  "stem": "idam",
+                  "affix": "nominative/accusative singular neuter pronominal ending",
+                  "morph": "nominative or accusative singular neuter demonstrative pronoun",
+                  "analysis_mode": "inflected_lexeme"
+                }
+              ],
+              "source_segments": [
+                {
+                  "text": "evedam",
+                  "word_indices": [
+                    0,
+                    1
+                  ],
+                  "group_gloss": "only this"
+                }
+              ],
+              "start": 326,
+              "end": 332
+            },
+            {
+              "id": "name-1-paragraph-0-ascii-4",
+              "unit_key": "ascii:name-1-paragraph-0-ascii-4",
+              "text": "sarvam",
+              "language": "sa-Latn",
+              "words": [
+                {
+                  "i": 0,
+                  "iast": "sarvam",
+                  "deva": "सर्वम्",
+                  "gloss": "all, everything",
+                  "parts": [
+                    {
+                      "form": "sarvam",
+                      "gloss": "all, everything"
+                    }
+                  ],
+                  "stem": "sarva",
+                  "affix": "nominative/accusative singular neuter -am at pause",
+                  "morph": "nominative or accusative singular neuter pronoun/adjective",
+                  "analysis_mode": "root_not_asserted"
+                }
+              ],
+              "source_segments": [
+                {
+                  "text": "sarvam",
+                  "word_indices": [
+                    0
+                  ]
+                }
+              ],
+              "start": 333,
+              "end": 339
+            },
+            {
+              "id": "name-1-paragraph-0-iast-177",
+              "unit_key": "gītā",
+              "text": "Gītā",
+              "language": "sa-Latn",
+              "words": [
+                {
+                  "i": 0,
+                  "iast": "Gītā",
+                  "deva": "गीता",
+                  "gloss": "Gītā",
+                  "parts": [
+                    {
+                      "form": "Gītā",
+                      "gloss": "Gītā"
+                    }
+                  ],
+                  "stem": "Gītā",
+                  "affix": "surface form as cited",
+                  "morph": "quoted lexical form",
+                  "analysis_mode": "inflected_lexeme"
+                }
+              ],
+              "source_segments": [
+                {
+                  "text": "Gītā",
+                  "word_indices": [
+                    0
+                  ]
+                }
+              ],
+              "start": 345,
+              "end": 349
+            },
+            {
+              "id": "name-1-paragraph-0-iast-178",
+              "unit_key": "oṃ",
+              "text": "oṃ",
+              "language": "sa-Latn",
+              "words": [
+                {
+                  "i": 0,
+                  "iast": "oṃ",
+                  "deva": "oṃ",
+                  "gloss": "Oṃ",
+                  "parts": [
+                    {
+                      "form": "oṃ",
+                      "gloss": "Oṃ"
+                    }
+                  ],
+                  "stem": "oṃ",
+                  "affix": "inline token form",
+                  "morph": "inline Sanskrit token",
+                  "analysis_mode": "root_not_asserted"
+                }
+              ],
+              "source_segments": [
+                {
+                  "text": "oṃ",
+                  "word_indices": [
+                    0
+                  ]
+                }
+              ],
+              "start": 351,
+              "end": 353
+            },
+            {
+              "id": "name-1-paragraph-0-repair-ity",
+              "unit_key": "name-1-paragraph-0-repair-ity",
+              "text": "ity",
+              "language": "sa-Latn",
+              "start": 354,
+              "end": 357,
+              "words": [
+                {
+                  "i": 0,
+                  "iast": "iti",
+                  "deva": "इति",
+                  "gloss": "thus; so",
+                  "parts": [
+                    {
+                      "form": "iti",
+                      "gloss": "thus; so"
+                    }
+                  ],
+                  "stem": "iti",
+                  "affix": "indeclinable; no inflection",
+                  "morph": "indeclinable quotative particle",
+                  "analysis_mode": "indeclinable"
+                }
+              ],
+              "source_segments": [
+                {
+                  "text": "ity",
+                  "word_indices": [
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "name-1-paragraph-0-iast-180",
+              "unit_key": "ekākṣaraṃ",
+              "text": "ekākṣaraṃ",
+              "language": "sa-Latn",
+              "words": [
+                {
+                  "i": 0,
+                  "iast": "ekākṣaraṃ",
+                  "deva": "एकाक्षरं",
+                  "gloss": "ekākṣaraṃ",
+                  "parts": [
+                    {
+                      "form": "ekākṣaraṃ",
+                      "gloss": "ekākṣaraṃ"
+                    }
+                  ],
+                  "stem": "ekākṣaraṃ",
+                  "affix": "surface form as cited",
+                  "morph": "quoted lexical form",
+                  "analysis_mode": "inflected_lexeme"
+                }
+              ],
+              "source_segments": [
+                {
+                  "text": "ekākṣaraṃ",
+                  "word_indices": [
+                    0
+                  ]
+                }
+              ],
+              "start": 358,
+              "end": 367
+            },
+            {
+              "id": "name-1-paragraph-0-ascii-6",
+              "unit_key": "ascii:name-1-paragraph-0-ascii-6",
+              "text": "brahma",
+              "language": "sa-Latn",
+              "words": [
+                {
+                  "i": 0,
+                  "iast": "brahma",
+                  "deva": "ब्रह्म",
+                  "gloss": "brahman, the absolute",
+                  "parts": [
+                    {
+                      "form": "brahma",
+                      "gloss": "brahman, the absolute"
+                    }
+                  ],
+                  "stem": "brahman",
+                  "affix": "nominative/accusative singular neuter brahma",
+                  "morph": "nominative or accusative singular neuter noun",
+                  "analysis_mode": "root_not_asserted"
+                }
+              ],
+              "source_segments": [
+                {
+                  "text": "brahma",
+                  "word_indices": [
+                    0
+                  ]
+                }
+              ],
+              "start": 368,
+              "end": 374
+            }
+          ],
+          "content_class": "prose_sanskrit_term",
+          "render_mode": "prose",
+          "source_authority": "chinmayananda_prose",
+          "citation_completeness": "term_only",
+          "promotion_eligible": false,
+          "literal_translation_source": "none",
+          "suppress_inline_matching_following_quote": true,
+          "evidence_role": "inline_mention",
+          "evidence_shape": "none",
+          "interaction_mode": "inline_phrase",
+          "translation_surface": "inline_only"
+        }
+      ]
+    },
+    "traditional_derivation": "The Sanskrit term viśvam comes from the root √viś, to enter: Thus it means He who has created and entered into the entire universe, as the All — Pervading Reality. It can also mean: That into which the entire universe has entered to remain therein established."
+  },
+  "review_units": [
+    {
+      "id": "unit-1-13a31cb33f6a",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/0/inline_sanskrit/0",
+      "content_sha256": "a9fead62d29475287d80d5105a4f5dc39be499d9b473c441aca30652c30f3d2f",
+      "word_count": 1,
+      "review_status": "pending",
+      "reviews": {
+        "source": "pending",
+        "linguistic": "pending",
+        "rendered": "pending"
+      }
+    },
+    {
+      "id": "unit-1-3415fae2c87e",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/0/inline_sanskrit/1",
+      "content_sha256": "17f438e2ec5e8b7000b46e2bb2df6e7a6fce44c89ea667a16d790d435579eaac",
+      "word_count": 1,
+      "review_status": "pending",
+      "reviews": {
+        "source": "pending",
+        "linguistic": "pending",
+        "rendered": "pending"
+      }
+    },
+    {
+      "id": "unit-1-0c9343c7c144",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/0/inline_sanskrit/2",
+      "content_sha256": "93e939869d31723bc90351d0c83244da779c21e89403df51c9fe92992d10ac6e",
+      "word_count": 1,
+      "review_status": "pending",
+      "reviews": {
+        "source": "pending",
+        "linguistic": "pending",
+        "rendered": "pending"
+      }
+    },
+    {
+      "id": "unit-1-3751b90c2483",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/0/inline_sanskrit/3",
+      "content_sha256": "c9a30f7410ba0a93cf5db3b158643de8dea18a722e0c4e4d3f7017afb87a12d4",
+      "word_count": 1,
+      "review_status": "pending",
+      "reviews": {
+        "source": "pending",
+        "linguistic": "pending",
+        "rendered": "pending"
+      }
+    },
+    {
+      "id": "unit-1-9781cb33764c",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/0/inline_sanskrit/4",
+      "content_sha256": "de965555fa82569b9f57d9925173ff0483ee158c3b2cf75a948b139cae73b3ad",
+      "word_count": 1,
+      "review_status": "pending",
+      "reviews": {
+        "source": "pending",
+        "linguistic": "pending",
+        "rendered": "pending"
+      }
+    },
+    {
+      "id": "unit-1-deaa3caecddb",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/0/inline_sanskrit/5",
+      "content_sha256": "f46bf3e22a43783032ec5470c555d9a8d2d89bbf95afb8d2088d799b9e29004e",
+      "word_count": 1,
+      "review_status": "pending",
+      "reviews": {
+        "source": "pending",
+        "linguistic": "pending",
+        "rendered": "pending"
+      }
+    },
+    {
+      "id": "unit-1-242ee43a145a",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/0/inline_sanskrit/6",
+      "content_sha256": "bae79d558677fa50d3e375cc8840882bd20e445314133795c33bfbf4da6d2527",
+      "word_count": 1,
+      "review_status": "pending",
+      "reviews": {
+        "source": "pending",
+        "linguistic": "pending",
+        "rendered": "pending"
+      }
+    },
+    {
+      "id": "unit-1-5333b43202de",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/0/inline_sanskrit/7",
+      "content_sha256": "04b3fa684ac8fd95cc4b85c9a367bdbc4289250719c81d1add238769bbf15db2",
+      "word_count": 1,
+      "review_status": "pending",
+      "reviews": {
+        "source": "pending",
+        "linguistic": "pending",
+        "rendered": "pending"
+      }
+    },
+    {
+      "id": "unit-1-62d83ee501de",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/1/blocks/0",
+      "content_sha256": "72ab75abeb565965b90763dec5727b12cb0e0e976d75e7208d46a620e9d29216",
+      "word_count": 6,
+      "review_status": "pending",
+      "reviews": {
+        "source": "pending",
+        "linguistic": "pending",
+        "rendered": "pending"
+      }
+    },
+    {
+      "id": "unit-1-130add5f47c4",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/2/inline_sanskrit/0",
+      "content_sha256": "c0a381188343a42fd9613c8c34149f59747d3d9c1b0e61964b32166e931fe085",
+      "word_count": 1,
+      "review_status": "pending",
+      "reviews": {
+        "source": "pending",
+        "linguistic": "pending",
+        "rendered": "pending"
+      }
+    },
+    {
+      "id": "unit-1-0dd775381c47",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/2/inline_sanskrit/1",
+      "content_sha256": "9725b1d2384ccb99d6c4fa81aa53960b42bba848a7974821a4ab50fa55d76598",
+      "word_count": 1,
+      "review_status": "pending",
+      "reviews": {
+        "source": "pending",
+        "linguistic": "pending",
+        "rendered": "pending"
+      }
+    },
+    {
+      "id": "unit-1-85c3296a945a",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/2/inline_sanskrit/2",
+      "content_sha256": "70ca993ec33ff1fcf3f7d1e13492063daa49f67b01cae20d37cc18b986c0a028",
+      "word_count": 1,
+      "review_status": "pending",
+      "reviews": {
+        "source": "pending",
+        "linguistic": "pending",
+        "rendered": "pending"
+      }
+    },
+    {
+      "id": "unit-1-c6f1281915a5",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/3/blocks/0",
+      "content_sha256": "f2388c4025370cb4a423c68ce1e535eb976ab73eb9f22fcdcbe052d6aab354e0",
+      "word_count": 15,
+      "review_status": "pending",
+      "reviews": {
+        "source": "pending",
+        "linguistic": "pending",
+        "rendered": "pending"
+      }
+    },
+    {
+      "id": "unit-1-8de7b18791d6",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/4/inline_sanskrit/0",
+      "content_sha256": "7c8c2d8d90354ed3a3d32d96644a6164b2332583fc9572b7d3d0b677ae0c69c2",
+      "word_count": 1,
+      "review_status": "pending",
+      "reviews": {
+        "source": "pending",
+        "linguistic": "pending",
+        "rendered": "pending"
+      }
+    },
+    {
+      "id": "unit-1-4a5e599d02d0",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/5/blocks/0/display_payload",
+      "content_sha256": "556f66e2b409f503d0d6cab8cebd0229f991b4a1b2b8881bdbb887e407b2e462",
+      "word_count": 10,
+      "review_status": "pending",
+      "reviews": {
+        "source": "pending",
+        "linguistic": "pending",
+        "rendered": "pending"
+      }
+    },
+    {
+      "id": "unit-1-471de9fd5e37",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/6/inline_sanskrit/0",
+      "content_sha256": "c7eb86f812c8884cd558a27493b5b6bb50669431926e8f52e95acfc7b4b1f30b",
+      "word_count": 1,
+      "review_status": "pending",
+      "reviews": {
+        "source": "pending",
+        "linguistic": "pending",
+        "rendered": "pending"
+      }
+    },
+    {
+      "id": "unit-1-f4ccc515aa6e",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/6/inline_sanskrit/1",
+      "content_sha256": "f44e6e9f8ee6d1b91a4e7515d595e98541ceaaf5acdecfe15cfda7f554e1410a",
+      "word_count": 1,
+      "review_status": "pending",
+      "reviews": {
+        "source": "pending",
+        "linguistic": "pending",
+        "rendered": "pending"
+      }
+    },
+    {
+      "id": "unit-1-ee1da86ab8f5",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/6/inline_sanskrit/2",
+      "content_sha256": "41517f24b7071e9c00d9a352dead4353b537a900bc104616d5e63908e9c4fecb",
+      "word_count": 1,
+      "review_status": "pending",
+      "reviews": {
+        "source": "pending",
+        "linguistic": "pending",
+        "rendered": "pending"
+      }
+    },
+    {
+      "id": "unit-1-b41707bca01c",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/6/inline_sanskrit/3",
+      "content_sha256": "41ac7cd436f7d4e0662af479cf1a6c6e08e6b32187995dddd651665847a36673",
+      "word_count": 2,
+      "review_status": "pending",
+      "reviews": {
+        "source": "pending",
+        "linguistic": "pending",
+        "rendered": "pending"
+      }
+    },
+    {
+      "id": "unit-1-5eb27d66b583",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/6/inline_sanskrit/4",
+      "content_sha256": "f074fda7fa802afbdc0f0aaae2db04dbdc559ccb4984d27624b8d17eca0bd77d",
+      "word_count": 1,
+      "review_status": "pending",
+      "reviews": {
+        "source": "pending",
+        "linguistic": "pending",
+        "rendered": "pending"
+      }
+    },
+    {
+      "id": "unit-1-b8c1923a9440",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/6/inline_sanskrit/5",
+      "content_sha256": "560eaf707c23c83d9049cd64872e14348a825a9f919c4ca19e127f463de38014",
+      "word_count": 1,
+      "review_status": "pending",
+      "reviews": {
+        "source": "pending",
+        "linguistic": "pending",
+        "rendered": "pending"
+      }
+    },
+    {
+      "id": "unit-1-9843514b0351",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/6/inline_sanskrit/6",
+      "content_sha256": "27dad69a135f8ed86bb25ffc689556dcc914bb7c5cd3a41e3e261f0975df2839",
+      "word_count": 1,
+      "review_status": "pending",
+      "reviews": {
+        "source": "pending",
+        "linguistic": "pending",
+        "rendered": "pending"
+      }
+    },
+    {
+      "id": "unit-1-3ade207b4bfe",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/6/inline_sanskrit/7",
+      "content_sha256": "ea64d2ef2814692afad2bebfc1c9cbd6c26831ad5a9402005542b55f5b17a4b0",
+      "word_count": 1,
+      "review_status": "pending",
+      "reviews": {
+        "source": "pending",
+        "linguistic": "pending",
+        "rendered": "pending"
+      }
+    },
+    {
+      "id": "unit-1-1612f2f87ca1",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/6/inline_sanskrit/8",
+      "content_sha256": "bf79c3f72fa9c30b3908cceb06595910b34c1cf1b0e21f866c2c103a504e7eaa",
+      "word_count": 1,
+      "review_status": "pending",
+      "reviews": {
+        "source": "pending",
+        "linguistic": "pending",
+        "rendered": "pending"
+      }
+    },
+    {
+      "id": "unit-1-4a0c97055a10",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/6/inline_sanskrit/9",
+      "content_sha256": "0db5ec29d7c55c6abd6b0f0250258ee71d9e2c0f153a0a2ef5fed72bce7717e8",
+      "word_count": 1,
+      "review_status": "pending",
+      "reviews": {
+        "source": "pending",
+        "linguistic": "pending",
+        "rendered": "pending"
+      }
+    }
+  ],
+  "open_issues": [
+    {
+      "id": "issue-44516a1b8211ce153d63",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/6/inline_sanskrit/0/word/0",
+      "code": "LATIN_IN_DEVANAGARI_FIELD",
+      "detail": "Māṇḍūkya",
+      "status": "open"
+    },
+    {
+      "id": "issue-617a2227314a19e53170",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/6/inline_sanskrit/5/word/0",
+      "code": "GENERIC_MORPHOLOGY",
+      "detail": "quoted lexical form",
+      "status": "open"
+    },
+    {
+      "id": "issue-2784054a5fb2aaf496bb",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/6/inline_sanskrit/6/word/0",
+      "code": "GENERIC_MORPHOLOGY",
+      "detail": "inline Sanskrit token",
+      "status": "open"
+    },
+    {
+      "id": "issue-37aae33facb42af88f09",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/6/inline_sanskrit/6/word/0",
+      "code": "LATIN_IN_DEVANAGARI_FIELD",
+      "detail": "oṃ",
+      "status": "open"
+    },
+    {
+      "id": "issue-18f5e4a4b645dfc9d7d1",
+      "name_number": 1,
+      "reader_pointer": "/stanzas/0/names/0/chinmayananda/blocks/6/inline_sanskrit/8/word/0",
+      "code": "GENERIC_MORPHOLOGY",
+      "detail": "quoted lexical form",
+      "status": "open"
+    }
+  ]
+}

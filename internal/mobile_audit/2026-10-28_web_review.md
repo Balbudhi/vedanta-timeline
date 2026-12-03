@@ -116,3 +116,26 @@ leaves prose readable. At the source footer, metadata expands the existing sourc
 rows while browser anchoring retains the first visible source region; later rows
 move down as their text grows. Focused/selected footer enrichment is deferred by
 the implementation and regression-tested. Native Find remains unverified in IAB.
+
+## Local checkout coordination
+
+The canonical integrated release is branch `codex/web-reliability-20261028` at
+`/tmp/vedanta-web-release-20261028`, pushed through `34f9a92d`. This shared checkout
+was deliberately not reset, stashed or rebased across other agents' ongoing work.
+Its earlier UI drafts must not be recommitted wholesale over the integrated release.
+Bhakti release `60885bf9` is in `/tmp/bhakti-web-release-20261028`.
+Account-control browser repair is loaded locally and documented in
+`/Users/eeshan/Dev/account-control/output/browser-admission-fix-2026-10-28/report.txt`;
+its isolated delta depends on existing uncommitted process-identity work, so it was
+not committed separately or bundled with that foreign work.
+
+## Final deployed verification
+
+Pages run https://github.com/Balbudhi/vedanta-timeline/actions/runs/40749765996
+completed successfully: UI checks, repository validators, build and deployment.
+HTTP 200 responses for index.html, the versioned app.js and style.css, and sw.js
+match the release bytes at 34f9a92d exactly (with the expected build-ID stamping).
+Bhakti Pages run40746921807 also passed. Real live audio seeking passed in both
+apps; responsive and lifecycle evidence above applies to the final shipped code.
+Firefox/Zen, native Find, real-phone home-screen/lock-screen and full style migration
+remain the explicitly recorded follow-up checks/work, not claimed completions.

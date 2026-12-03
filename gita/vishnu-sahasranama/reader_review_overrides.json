@@ -195,6 +195,127 @@
     "1:0": {"suppress_inline_matching_following_quote": true}
   },
   "prose_block_overrides": {
+    "555": [
+      {
+        "text": "“ऊर्ध्वमूलोऽवाक्शाख एषोऽश्वत्थः सनातनः ।” (Oordhvamoolo-avaaksaakha esho-asvatthah sanātanaḥ.) “This is the ancient Asvattha Tree, whose roots are above and branches (spread) below.” ―Katha Ch. II-VI-1.",
+        "fields": {
+          "content_class": "partial_cited_fragment",
+          "render_mode": "display_fragment",
+          "source_authority": "site_normalized_fragment",
+          "citation_completeness": "fragment",
+          "promotion_eligible": false,
+          "display_devanagari": "ऊर्ध्वमूलोऽवाक्शाख एषोऽश्वत्थः सनातनः",
+          "display_words": [
+            {
+              "i": 0,
+              "iast": "ūrdhvamūlaḥ",
+              "deva": "ऊर्ध्वमूलः",
+              "gloss": "having the root above",
+              "parts": [
+                {
+                  "form": "ūrdhva",
+                  "gloss": "upward"
+                },
+                {
+                  "form": "mūla",
+                  "gloss": "root"
+                }
+              ],
+              "stem": "ūrdhva-mūla",
+              "affix": "compound nominative singular",
+              "morph": "compound adjective",
+              "analysis_mode": "compound_analysis"
+            },
+            {
+              "i": 1,
+              "iast": "avākśākhaḥ",
+              "deva": "अवाक्शाखः",
+              "gloss": "having branches below",
+              "parts": [
+                {
+                  "form": "avāk",
+                  "gloss": "downward"
+                },
+                {
+                  "form": "śākhā",
+                  "gloss": "branch"
+                }
+              ],
+              "stem": "avāk-śākha",
+              "affix": "compound nominative singular",
+              "morph": "compound adjective",
+              "analysis_mode": "compound_analysis"
+            },
+            {
+              "i": 2,
+              "iast": "eṣaḥ",
+              "deva": "एषः",
+              "gloss": "this",
+              "parts": [
+                {
+                  "form": "eṣaḥ",
+                  "gloss": "this"
+                }
+              ],
+              "stem": "etad",
+              "affix": "pronominal nominative singular",
+              "morph": "nominative masculine singular pronoun",
+              "analysis_mode": "inflected_lexeme"
+            },
+            {
+              "i": 3,
+              "iast": "aśvatthaḥ",
+              "deva": "अश्वत्थः",
+              "gloss": "the aśvattha tree",
+              "parts": [
+                {
+                  "form": "aśvatthaḥ",
+                  "gloss": "the aśvattha tree"
+                }
+              ],
+              "stem": "aśvattha",
+              "affix": "su (prathamā ekavacana)",
+              "morph": "nominative masculine singular noun",
+              "analysis_mode": "root_not_asserted"
+            },
+            {
+              "i": 4,
+              "iast": "sanātanaḥ",
+              "deva": "सनातनः",
+              "gloss": "eternal",
+              "parts": [
+                {
+                  "form": "sanātanaḥ",
+                  "gloss": "eternal"
+                }
+              ],
+              "stem": "sanātana",
+              "affix": "su (prathamā ekavacana)",
+              "morph": "nominative masculine singular adjective",
+              "analysis_mode": "root_not_asserted"
+            }
+          ],
+          "display_source_segments": [
+            {"text": "ऊर्ध्वमूलो", "word_indices": [0]},
+            {"text": "ऽवाक्शाख ", "word_indices": [1]},
+            {"text": "एषो", "word_indices": [2]},
+            {"text": "ऽश्वत्थः ", "word_indices": [3]},
+            {"text": "सनातनः", "word_indices": [4]}
+          ],
+          "display_before": "",
+          "display_after": "",
+          "display_citation": "Kaṭha 2.3.1",
+          "display_policy": "normalized-devanagari-from-reviewed-word-records",
+          "display_translation": {
+            "text": "This is the ancient Asvattha Tree, whose roots are above and branches (spread) below.",
+            "english_slots": "{2:This is} {4:the ancient} {3:Asvattha Tree}, {0:whose roots are above} {1:and branches (spread) below}.",
+            "source": "chinmayananda",
+            "witness": "Thousand Ways to the Transcendental, 2011 reprint, PDF p.153 / printed p.149"
+          },
+          "literal_translation_source": "chinmayananda"
+        }
+      }
+    ],
     "2": [{"text": "यस्माद्विष्टमिदं सर्वं तस्य शक्त्या महात्मनः। तस्मादेवोच्यते विष्णविशेर्धातोः प्रवेशनात ।।", "fields": {"content_class": "complete_quote", "render_mode": "prose", "source_authority": "chinmayananda_printed_quote", "citation_completeness": "complete", "promotion_eligible": true, "display_citation": "Viṣṇu Purāṇa 3.1 · printed citation"}}]
   },
   "site_literal_block_overrides": {

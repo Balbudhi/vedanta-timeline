@@ -19710,12 +19710,13 @@
           "i": 6
         }
       ],
-      "english": "They speak of the imperishable aśvattha tree with roots above and branches below",
+      "english": "They (wise people) speak of the indestructible Pippal Tree (ficus Religiosa) having its root above and branches below.",
       "alignment_score": 0.9318,
       "status": "source-joined",
       "review_status": "primary-text-reviewed",
-      "english_slots": "{5:They speak of} {4,6:the imperishable aśvattha tree} {0,1:with roots above} {2,3:and branches below}",
-      "english_source": "site-literal-translation",
+      "english_slots": "{5:They (wise people) speak of} {6:the indestructible} {4:Pippal Tree (ficus Religiosa)} {0,1:having its root above} {2,3:and branches below}.",
+      "english_source": "Swami Chinmayananda",
+      "english_witness": "Thousand Ways to the Transcendental, 2011 reprint, PDF p. 153 / printed p. 149; see internal/sanskrit_reviews/katha-source-review.json",
       "source_segments": [
         {
           "text": "ऊर्ध्वमूलम् ",

@@ -1,0 +1,126 @@
+{
+  "schema_version": "independent-sanskrit-review-v1",
+  "reviewer_role": "independent linguistic reviewer",
+  "review_method": "Closed eight-word, source-first review. Printed Roman strings, local primary witnesses, syntax-bearing commentary, and paired Prakriya grammar witnesses were read directly; no interpreter, generated table, parser, or dictionary was used.",
+  "closed_population": {
+    "expected_unit_ids": [
+      "name-0001-mandukya-1-fragment",
+      "name-0001-gita-8-13-fragment"
+    ],
+    "observed_unit_ids": [
+      "name-0001-mandukya-1-fragment",
+      "name-0001-gita-8-13-fragment"
+    ],
+    "complete": true
+  },
+  "input_hashes": {
+    "producer_name_0001": "03d3dddd14b45b64fdd18e2a8c01f5913476b9b753972e72cc0ffca86c4e700b",
+    "reader_packet_name_0001": "2429a1df63200a82a2964b5ea51def27d9d69d55fe762b2a822be17cfa075423",
+    "mandukya_gretil": "2e8ce06926ea3656e3aa8c04f855d5b22421aaabff72aed508454d28ee758f35",
+    "bhagavadgita_mula_bori": "da795ffd6b3b21eb03c6fbd36f80f5690a1bd4d1d4799816af7268a9e332de41",
+    "shankara_gita_bhasya": "fe767c12f60516ae5762f35d3763df5ee5bbaa4cc04c49af5c2a5e5754da65d7",
+    "prakriya_mahabhashya_primary": "cbfd8f95669d29128a51a8eb3645fa497099730d95e6d7680e145bffb10923b6",
+    "prakriya_mahabhashya_raw": "5fe5e81603bc74db629b8a55964e3b58df73b958fa1b5a6fb5e12d86ffc43f18",
+    "prakriya_kashika_primary": "be468625b26520f41a3b0ef39f6ece60f76c2095b57fc6ac2ea5d8f936875f2e",
+    "prakriya_kashika_raw": "ccd6d554d10acbe89fd566730a59731ace38b2aad982becbbd653b77cca93254",
+    "prakriya_dhatupatha_primary": "9a18f2b18be5a17d58f1d747551b3d3cdf708b138d219d9f67fbd57bae46a897",
+    "prakriya_dhatupatha_raw": "e8c0e929294c4ab68455b461ee81234e7a0febac1b72e6873ea832354a28b641",
+    "prakriya_ashtadhyayi_primary": "fec4a385b81ebcca47a830cd057fae890386f9ad3ddbd6cb507a6a5c91e5379f",
+    "prakriya_ashtadhyayi_raw": "6a22591f418cd924ba4bd621944de2359cc06721b5ada79ef08d70f17a07bcc6"
+  },
+  "unit_reports": [
+    {
+      "id": "name-0001-mandukya-1-fragment",
+      "words_reviewed": {
+        "expected_indices": [0, 1, 2, 3],
+        "reviewed_indices": [0, 1, 2, 3],
+        "count": 4,
+        "complete": true
+      },
+      "status": "accepted",
+      "independent_replay": {
+        "printed_roman": "oṃkāra evedam sarvam",
+        "local_bhasya_reading": "oṃkāra evedaṃ sarvam",
+        "citation_label_check": "The accurate label is ‘Māṇḍūkya 1 · Śaṅkara’s commentary’: the reviewed phrase is in the bhāṣya on Māṇḍūkya 1, while the author’s prose attribution remains separately preserved as printed.",
+        "attribution_check": "The phrase occurs in Śaṅkara's Māṇḍūkya-bhāṣya on Māṇḍūkya 1 as a cited śruti phrase; it is not the exact wording of Māṇḍūkya 1's mūla. The producer correctly records this distinction.",
+        "sandhi_check": "The citation form oṃkāraḥ is supportable as the underlying masculine nominative. In saṃhitā before eva, 8.3.17 gives y after a-final r and 8.3.19 permits y-lopa, yielding the witness's oṃkāra eva; it is not an r-sandhi surface. The source's evedaṃ is from unsandhied eva + idam, with 6.1.87 ādguṇaḥ (not 6.1.77) and later anusvāra before sarvam.",
+        "remaining_words_check": "eva is an indeclinable; idaṃ is correctly treated as a neuter singular pronominal allomorph rather than idam + am; sarvam has an explicit neuter singular am ending."
+      },
+      "findings": [
+        {
+          "severity": "error",
+          "word_indices": [0],
+          "finding": "The citation form oṃkāraḥ need not be withheld: 8.3.17 plus optional 8.3.19 supports source saṃhitā oṃkāra eva from its underlying masculine nominative. The producer's stated mechanism is nevertheless wrong: it calls the source an r realization, whereas Kāśikā explains y-substitution after a-final r and optional y-lopa. The visible English also leaves oṃkāra opaque although the card itself supplies its ordinary meaning, 'sound-name Om.'",
+          "required_correction": "For word 0, retain the citation form oṃkāraḥ and source surface oṃkāra eva, but replace the r-sandhi explanation with 8.3.17 y-substitution plus optional 8.3.19 y-lopa (with paired primary/raw evidence). Render the English slot by its meaning, e.g. 'The sound-name Om is indeed all this,' rather than leaving oṃkāra untranslated."
+        },
+        {
+          "severity": "error",
+          "word_indices": [2],
+          "finding": "The producer cites 6.1.77 इको यणचि for eva + idaṃ → evedaṃ, but that is not the applicable sandhi rule. The unsandhied word is idam, not idaṃ; a + i gives e by 6.1.87 ādguṇaḥ, and the witnessed evedaṃ arises after the following sarvam triggers final-m anusvāra. The current explanation confuses both the rule and the underlying pada.",
+          "required_correction": "For word 2, replace the 6.1.77 citation with 6.1.87 ādguṇaḥ and state the underlying division eva + idam → evedam, then source-surface evedaṃ before sarvam. Keep idaṃ as the displayed word form and do not add a separable am ending."
+        },
+        {
+          "severity": "note",
+          "word_indices": [0, 2],
+          "finding": "Rechecked against producer SHA 03d3dddd14b45b64fdd18e2a8c01f5913476b9b753972e72cc0ffca86c4e700b. The historical oṃkāra and idam findings are resolved: word 0 now distinguishes its underlying nominative from witnessed oṃkāra eva by 8.3.17 y-substitution and optional 8.3.19 y-lopa, with Kāśikā support, and its English reads ‘The sound Om.’ Word 2 now exposes unsandhied idam, 6.1.87 ādguṇaḥ, and 8.3.23 m-to-anusvāra. No source-script, IAST, ending, or English-slot regression remains."
+          ,"required_correction": null
+        }
+      ],
+      "source_paths_loci_actually_consulted": [
+        "internal/sanskrit_reviews/reader-packets/name-0001.json — name 1 commentary, scan p. 20",
+        "data/sources/sanskrit/vedic/mandukya_upanisad_gretil.txt — mandup_1 lines 118–122 and mandupc_1 line 122",
+        "/Users/eeshan/Dev/prakriya/sources/primary/panini/mahabhashya/mahabhashya_gretil.txt — lines 26043–26045 (वर्णात् कारः)",
+        "/Users/eeshan/Dev/prakriya/sources/raw/panini/commentary/mahabhasya/mahabhashya_gretil_iast.txt — p_3,3.108 {9-11/30}",
+        "/Users/eeshan/Dev/prakriya/sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt — 6.1.87 ādguṇaḥ, 7.1.24 अतोऽम्, 7.2.108 इदमो मः, 8.3.17 भोभगोअघोअपूर्वस्य योऽशि, 8.3.19 लोपः शाकल्यस्य",
+        "/Users/eeshan/Dev/prakriya/sources/raw/panini/sutrapatha/ashtadhyayi.json — paired raw witness",
+        "/Users/eeshan/Dev/prakriya/sources/primary/panini/kashika/kashika_upstream.txt — commentary on 8.3.17/8.3.19, including a-final examples and y-lopa",
+        "/Users/eeshan/Dev/prakriya/sources/raw/panini/commentary/kashika/kashika.json — paired raw witness"
+      ]
+    },
+    {
+      "id": "name-0001-gita-8-13-fragment",
+      "words_reviewed": {
+        "expected_indices": [0, 1, 2, 3],
+        "reviewed_indices": [0, 1, 2, 3],
+        "count": 4,
+        "complete": true
+      },
+      "status": "accepted",
+      "independent_replay": {
+        "printed_roman": "oṃ ity ekākṣaraṃ brahma",
+        "mula_reading": "om ity ekākṣaraṃ brahma vyāharan mām anusmaran",
+        "citation_label_check": "The accurate label is ‘Gītā 8.13’; it does not alter the separately preserved Chinmayananda prose attribution.",
+        "sandhi_and_syntax_check": "Printed ity is correctly resolved to iti before ekākṣaram. The full pāda and Śaṅkara's bhāṣya make ekākṣaram brahma the accusative singular neuter object/apposition governed by vyāharan. brahma is correctly treated as brahman with neuter singular LUK, not with an invented overt am ending.",
+        "compound_and_english_check": "ekākṣaram is correctly analyzed as a karmadhāraya (ekam ca tad akṣaram ca), not as a bahuvrīhi. The English slots cover oṃ, iti, the compound, and brahma; 'thus named' is supported by the bhāṣya's brahmaṇo 'bhidhāna-bhūtam oṃkāram, not presented as mūla wording."
+      },
+      "findings": [
+        {
+          "severity": "error",
+          "word_indices": [0, 1, 2, 3],
+          "finding": "The word forms, LUK analysis, full-pāda governance, compound type, and printed Māṇḍūkya attribution boundary are accepted. The source segmentation is not: इत्येकाक्षरं is split into इत्ये and काक्षरं, leaving ekākṣaram artificially divided across two source segments. This is not a source-faithful whole joined unit and cannot support stable token interaction.",
+          "required_correction": "Replace the two fragments इत्ये / काक्षरं with one contiguous source segment इत्येकाक्षरं mapped to word indices [1,2], while retaining citation forms iti + ekākṣaram in the word cards."
+        },
+        {
+          "severity": "note",
+          "word_indices": [1, 2, 3],
+          "finding": "Rechecked against producer SHA 03d3dddd14b45b64fdd18e2a8c01f5913476b9b753972e72cc0ffca86c4e700b. The source now keeps इत्येकाक्षरं as one contiguous saṃhitā segment mapped to iti + ekākṣaram. The LUK account for brahma additionally and correctly records final-n loss under 8.2.7. The full-pāda vyāharan governance, karmadhāraya analysis, source replay, and English slots remain accepted."
+          ,"required_correction": null
+        }
+      ],
+      "source_paths_loci_actually_consulted": [
+        "internal/sanskrit_reviews/reader-packets/name-0001.json — name 1 commentary, scan p. 20",
+        "data/sources/sanskrit/vedanta/bhagavadgita_mula_bori.txt — Bhagavadgītā 8.13a, line 1796",
+        "data/sources/sanskrit/vedanta/shankara_gita_bhasya.txt — Bhagavadgītā-Śaṅkara-bhāṣya 8.13, lines 5673–5679",
+        "/Users/eeshan/Dev/prakriya/sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt — 2.1.57 विशेषणं विशेष्येण बहुलम्, 4.1.2 sup series, 6.1.77 इको यणचि, 7.1.23, 7.1.24 अतोऽम्",
+        "/Users/eeshan/Dev/prakriya/sources/raw/panini/sutrapatha/ashtadhyayi.json — paired raw witness"
+      ]
+    }
+  ],
+  "result": {
+    "accepted_units": 2,
+    "rejected_units": 0,
+    "unresolved_units": 0,
+    "total_words_reviewed": 8,
+    "completion_gate": "met for this closed eight-word candidate: both units now have source-faithful surfaces, documented sandhi, complete ending treatment, exact citation-label mappings, and English-slot coverage without altering Chinmayananda’s printed prose attribution."
+  }
+}

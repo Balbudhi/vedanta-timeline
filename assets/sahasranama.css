@@ -125,6 +125,7 @@
   background: transparent;
 }
 .vsn-commentary-quote .ix { margin: 0; }
+.vsn-reader .vsn-commentary-quote { font-style: normal; }
 .vsn-commentary-quote .ix-deva {
   margin-bottom: 0;
   color: var(--ink);
@@ -213,6 +214,43 @@
 .vsn-sanskrit-fragment .ix-pada,
 .vsn-sanskrit-fragment .ix-en { font-size: inherit; line-height: 1.65; }
 .vsn-sanskrit-fragment .ix-deva { color: var(--ink); }
+.vsn-sanskrit-unit {
+  margin: 5px 0 0;
+  padding: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+}
+.vsn-sanskrit-unit .ix { margin: 0; }
+.vsn-sanskrit-unit .ix-deva,
+.vsn-sanskrit-unit .ix-pada,
+.vsn-sanskrit-unit .ix-en { font-size: 14.5px; line-height: 1.65; }
+.vsn-sanskrit-unit .ix-deva { color: var(--ink); }
+.vsn-sanskrit-unit--formula {
+  padding-left: 12px;
+  border-left: 2px solid color-mix(in srgb, var(--accent, var(--ink)) 42%, var(--rule));
+}
+.vsn-reviewed-passage-group > .vsn-sanskrit-unit--quotation {
+  margin: 8px 0 16px;
+  padding-left: 12px;
+  border-left: 2px solid var(--rule);
+}
+.vsn-textual-note {
+  margin-top: 5px;
+  color: var(--muted);
+  font: 11px/1.45 var(--sans);
+}
+.vsn-textual-note summary { cursor: pointer; color: var(--muted-soft); }
+.vsn-textual-note > div { margin-top: 3px; }
+.vsn-sanskrit-unit--invalid {
+  display: grid;
+  gap: 2px;
+  padding: 7px 9px;
+  border-left: 2px solid #a44;
+  color: var(--ink-soft);
+  background: color-mix(in srgb, #a44 7%, transparent);
+  font: 12px/1.45 var(--sans);
+}
+.vsn-sanskrit-unit--invalid strong { color: #8d3535; font-size: 11px; }
 .vsn-evidence-kind {
   margin: 0 0 5px;
   color: var(--muted-soft);
@@ -292,8 +330,8 @@
     contain-intrinsic-block-size: 760px;
   }
   .vsn-verse .verse-deva { font-size: 19px; }
-  .vsn-verse .ix-pada { font-size: 17px; line-height: 2.05; }
-  .vsn-verse .ix-en { font-size: 16px; line-height: 1.68; }
+  .vsn-verse > .ix > .ix-pada { font-size: 17px; line-height: 2.05; }
+  .vsn-verse > .ix > .ix-en { font-size: 16px; line-height: 1.68; }
   .vsn-meaning-item {
     grid-template-columns: minmax(0, .82fr) minmax(0, .95fr) minmax(0, 1.45fr);
   }

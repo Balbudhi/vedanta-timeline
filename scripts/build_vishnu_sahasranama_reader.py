@@ -28,11 +28,12 @@ from indic_transliteration.sanscript import transliterate
 
 from chinmayananda_sanskrit_blocks import promote_non_gita_blocks
 from chinmayananda_inline_sanskrit import (
-    ASCII_ACCEPTED_IDS, ASCII_STRUCTURED_IDS, phrase_gloss_for_unit,
+    ASCII_ACCEPTED_IDS, ASCII_STRUCTURED_IDS, ASCII_OCCURRENCES, phrase_gloss_for_unit,
     promote_inline_blocks, slot_plain_text, word_for_word_slots,
 )
 from validate_chinmayananda_derivation_reviews import alternatives_by_name
 from validate_chinmayananda_footnote_apparatus import merged_footnotes
+from sahasranama_reviewed_units import load_plan as load_unit_plan, integrate as integrate_units, validate_integrations
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1008,6 +1009,44 @@ def clean_rendered_commentary_prose(value: str, has_structured_quote: bool = Fal
     return value
 
 
+def translation_replay_key(value: str) -> tuple[str, list[int]]:
+    """Normalize typography without erasing an author's omission markers."""
+    ellipses = [len(english_source_key(value[:m.start()]))
+                for m in re.finditer(r"…|\.{3,}", value)]
+    return english_source_key(value), ellipses
+
+
+def translated_ascii_occurrences(number: int, paragraph_index: int, source: str,
+                                 english: str, slots: str) -> list[dict]:
+    """Keep occurrence identity when authored English moves into a source block."""
+    source_range = lexical_phrase_range(source, english)
+    if source_range is None:
+        raise ValueError("standalone author translation no longer replays its source")
+    slot_ranges = []
+    position = previous_end = 0
+    for match in re.finditer(r"\{([\d,\s]+):([^}]*)\}", slots):
+        position += match.start() - previous_end
+        slot_ranges.append((position, position + len(match[2]),
+                            [int(i) for i in match[1].split(",")]))
+        position += len(match[2])
+        previous_end = match.end()
+    result = []
+    for occurrence in ASCII_OCCURRENCES:
+        if (occurrence["name_number"] != number or occurrence["paragraph_index"] != paragraph_index
+                or not (source_range[0] <= occurrence["source_start"] < occurrence["source_end"] <= source_range[1])):
+            continue
+        ranges = lexical_phrase_ranges(english, occurrence["text"])
+        if len(ranges) != 1:
+            raise ValueError(f"authored translation occurrence is ambiguous: {occurrence['id']}")
+        start, end = ranges[0]
+        indices = sorted({i for a, b, ids in slot_ranges if a < end and b > start for i in ids})
+        if not indices:
+            raise ValueError(f"authored translation occurrence is not interactive: {occurrence['id']}")
+        result.append({"id": occurrence["id"], "text": occurrence["text"],
+                       "english_start": start, "english_end": end, "word_indices": indices})
+    return result
+
+
 def build_commentary_blocks(commentary: str, quotes: list[dict], reviewed_quotes: dict[str, dict]) -> list[dict]:
     paragraphs = commentary.split("\n\n")
     operations: dict[int, list[tuple[int, int, str]]] = {}
@@ -1124,6 +1163,18 @@ def build_commentary_blocks(commentary: str, quotes: list[dict], reviewed_quotes
             prose = prose[:-1].rstrip()
             if not re.search(r'[.!?][\"”]$', prose):
                 prose += "."
+        # A paragraph consisting entirely of an author's translation belongs
+        # inside its source block. Expository prose containing a translation
+        # stays in place. Exact normalized equality prevents cutting a claim.
+        standalone_translation_id = None
+        if len(paragraph_placements) == 1:
+            candidate = paragraph_placements[0][2]
+            reviewed = reviewed_quotes.get(candidate["id"], {})
+            translation = reviewed.get("english", "")
+            if (reviewed.get("english_source") == "Swami Chinmayananda"
+                    and translation and translation_replay_key(prose) == translation_replay_key(translation)):
+                standalone_translation_id = candidate["id"]
+                prose = ""
         if prose and re.search(r"[A-Za-z\u0900-\u097f]", prose):
             block = {"type": "prose", "text": prose, "source_paragraph_index": paragraph_index}
             if block_is_sanskrit_quote(prose):
@@ -1132,7 +1183,14 @@ def build_commentary_blocks(commentary: str, quotes: list[dict], reviewed_quotes
                     block["sanskrit_quote_iast"] = quote_iast
             blocks.append(block)
         for position, basis, quote in sorted(paragraph_placements, key=lambda row: (row[0], row[2]["id"])):
-            blocks.append(quote_block(quote, paragraph_index, basis))
+            block = quote_block(quote, paragraph_index, basis)
+            if quote["id"] == standalone_translation_id:
+                block["display_english"] = True
+                block["english_placement"] = "standalone-author-translation"
+                block["translation_occurrences"] = translated_ascii_occurrences(
+                    quote["name_number"], paragraph_index, commentary.split("\n\n")[paragraph_index],
+                    block["english"], block["english_slots"])
+            blocks.append(block)
     return blocks
 
 
@@ -1235,6 +1293,8 @@ def infer_analysis_mode(word: dict) -> str:
 def enrich_commentary_presentation(blocks: list[dict]) -> None:
     """Attach the reviewed literal layer required by every interactive Sanskrit surface."""
     for block in blocks:
+        if block.get("type") == "sanskrit-unit":
+            continue
         if block.get("type") == "footnote":
             for word in block.get("formula_payload", {}).get("words", []):
                 word.setdefault("analysis_mode", infer_analysis_mode(word))
@@ -1269,6 +1329,15 @@ def enrich_commentary_presentation(blocks: list[dict]) -> None:
             words = block.get("display_payload", {}).get("words") or block.get("display_words", [])
             if not words:
                 raise ValueError(f"display fragment lacks reviewed words: {block.get('id', block.get('source_paragraph_index'))}")
+            translation = block.get("display_translation")
+            if translation:
+                if translation.get("source") != "chinmayananda":
+                    raise ValueError("authored display translation lacks Chinmayananda provenance")
+                if slot_plain_text(translation.get("english_slots", "")) != translation.get("text"):
+                    raise ValueError("authored display translation does not replay its English slots")
+                block.pop("site_literal", None)
+                block["literal_translation_source"] = "chinmayananda"
+                continue
             literal = block.setdefault("site_literal", {})
             literal.setdefault("english_slots", word_for_word_slots(words))
             literal.setdefault("text", slot_plain_text(literal["english_slots"]))
@@ -1282,6 +1351,8 @@ def assign_presentation_contract(blocks: list[dict], overrides: dict, parent_foo
     mixed_roles = overrides.get("mixed_bundle_child_role_overrides", {})
     boundary_repairs = overrides.get("inline_boundary_repairs", {})
     for block in blocks:
+        if block.get("type") == "sanskrit-unit":
+            continue
         if block.get("type") == "footnote":
             block["evidence_role"] = "derivation_formula" if block.get("formula_payload") else "note_prose"
             block["evidence_shape"] = "formula" if block.get("formula_payload") else "none"
@@ -1488,6 +1559,7 @@ def build(received: str, word_split: str, commentary_path: Path | None, analysis
     boundaries, all_names = parse_word_split(word_split)
     commentary = load_commentary(commentary_path)
     presentation_overrides = json.loads(PRESENTATION_OVERRIDES_PATH.read_text(encoding="utf-8"))
+    unit_plan = load_unit_plan()
     if presentation_overrides.get("schema_version") != 1:
         raise ValueError("reader presentation overrides have an unsupported schema")
     analyses = load_analysis(analysis_path)
@@ -1564,6 +1636,9 @@ def build(received: str, word_split: str, commentary_path: Path | None, analysis
         apply_presentation_overrides(item["number"], item.get("chinmayananda", {}).get("blocks", []), presentation_overrides)
         enrich_commentary_presentation(item.get("chinmayananda", {}).get("blocks", []))
         assign_presentation_contract(item.get("chinmayananda", {}).get("blocks", []), presentation_overrides)
+        if item.get("chinmayananda"):
+            integrate_units(item["number"], item["chinmayananda"]["commentary"],
+                            item["chinmayananda"]["blocks"], unit_plan)
 
     for index, stanza in enumerate(stanzas):
         stanza["critical_edition"] = bori[index]
@@ -1673,7 +1748,7 @@ def walk_commentary_blocks(blocks: list[dict]):
     """Yield top-level commentary blocks and the contents of attached notes."""
     for block in blocks:
         yield block
-        if block.get("type") == "footnote":
+        if block.get("type") in {"footnote", "reviewed-passage-group"}:
             yield from walk_commentary_blocks(block.get("blocks", []))
 
 
@@ -1727,6 +1802,8 @@ def validate(data: dict, require_commentary: bool, require_reviewed_analysis: bo
             errors.append(f"invalid or overlapping audio timing for {unit.get('id')}")
         previous_end = end
     names = [name for stanza in stanzas for name in stanza.get("names", [])]
+    reviewed_units = (validate_integrations(names, load_unit_plan()) if require_commentary
+                      else {"unit_count": 0, "replacement_count": 0, "display_replacement_count": 0, "word_count": 0, "source_occurrence_ids": []})
     quote_blocks = []
     non_gita_quote_blocks = []
     normalized_display_quotes = []
@@ -1826,6 +1903,8 @@ def validate(data: dict, require_commentary: bool, require_reviewed_analysis: bo
                     if not block.get("id") or not block.get("marker") or not block.get("blocks"):
                         errors.append(f"name {number} has an incomplete footnote block")
                     continue
+                if block.get("type") == "sanskrit-unit":
+                    continue  # Exact accepted-record and source-partition replay checked above.
                 if block.get("type") == "prose":
                     annotations = block.get("inline_sanskrit", [])
                     inline_sanskrit_occurrences += len(annotations)
@@ -1974,9 +2053,10 @@ def validate(data: dict, require_commentary: bool, require_reviewed_analysis: bo
         raise ValueError(f"structured non-Gītā quotation population is not exactly 59 unique blocks: {len(non_gita_ids)}")
     # Eight reviewed former display fragments are deliberately demoted to
     # inline lists or translation shadows by the presentation contract.
-    if require_commentary and len(normalized_display_quotes) != 91:
+    expected_legacy_displays = 91 - reviewed_units["display_replacement_count"]
+    if require_commentary and len(normalized_display_quotes) != expected_legacy_displays:
         raise ValueError(
-            "normalized standalone Sanskrit evidence population is not exactly 91: "
+            f"legacy standalone Sanskrit evidence population is not exactly {expected_legacy_displays}: "
             f"{len(normalized_display_quotes)}"
         )
     if require_commentary and (
@@ -2000,8 +2080,27 @@ def validate(data: dict, require_commentary: bool, require_reviewed_analysis: bo
             f"notes={len(footnote_ids)} unique={len(set(footnote_ids))} "
             f"calls={len(footnote_call_ids)} unique_calls={len(set(footnote_call_ids))}"
         )
+    translated_ascii_ids = []
+    quote_number_by_id = {
+        q["id"]: q["name_number"]
+        for q in json.loads(COMMENTARY_QUOTES_PATH.read_text(encoding="utf-8"))["quotes"]
+    }
+    for block in quote_blocks:
+        if block.get("english_placement") != "standalone-author-translation":
+            continue
+        number = quote_number_by_id[block["id"]]
+        paragraph_index = block["source_paragraph_index"]
+        expected = translated_ascii_occurrences(number, paragraph_index,
+            commentary_source[number]["commentary"].split("\n\n")[paragraph_index],
+            block["english"], block["english_slots"])
+        if expected != block.get("translation_occurrences") or not block.get("display_english"):
+            raise ValueError(f"authored translation occurrence replay differs: {block['id']}")
+        translated_ascii_ids.extend(row["id"] for row in expected)
+    if len(translated_ascii_ids) != len(set(translated_ascii_ids)) or set(translated_ascii_ids) & set(ascii_inline_ids):
+        raise ValueError("ASCII occurrence duplicated between prose and authored translation")
     expected_ascii_inline = (
-        ASCII_ACCEPTED_IDS - ASCII_STRUCTURED_IDS - FOOTNOTE_OVERRIDE_REPLACED_ASCII_IDS
+        ASCII_ACCEPTED_IDS - ASCII_STRUCTURED_IDS - FOOTNOTE_OVERRIDE_REPLACED_ASCII_IDS - set(translated_ascii_ids)
+        - set(reviewed_units["source_occurrence_ids"])
     )
     if require_commentary:
         if len(ascii_inline_ids) != len(set(ascii_inline_ids)):
@@ -2025,6 +2124,8 @@ def validate(data: dict, require_commentary: bool, require_reviewed_analysis: bo
         "structured_gita_quotes": len(quote_blocks),
         "structured_non_gita_quotes": len(non_gita_quote_blocks),
         "normalized_standalone_sanskrit_quotes": len(normalized_display_quotes),
+        "independently_reviewed_sanskrit_units": reviewed_units["unit_count"],
+        "independently_reviewed_unit_words": reviewed_units["word_count"],
         "public_parallel_derivations": len(parallel_derivation_ids),
         "names_with_parallel_derivations": len(names_with_parallel_derivations),
         "printed_footnotes": len(footnote_ids),
@@ -2033,6 +2134,7 @@ def validate(data: dict, require_commentary: bool, require_reviewed_analysis: bo
         "reviewed_ascii_sanskrit_occurrences": len(ASCII_ACCEPTED_IDS),
         "interactive_ascii_sanskrit_in_prose": len(ascii_inline_ids),
         "ascii_sanskrit_represented_by_structured_blocks": len(ASCII_STRUCTURED_IDS),
+        "ascii_sanskrit_represented_by_authored_translations": len(translated_ascii_ids),
         "interactive_gita_translations": sum(bool(block.get("english_slots")) for block in quote_blocks),
         "chinmayananda_gita_translations": sum(block.get("english_source") == "Swami Chinmayananda" for block in quote_blocks),
         "site_literal_gita_translations": sum(block.get("english_source") == "site-literal-translation" for block in quote_blocks),

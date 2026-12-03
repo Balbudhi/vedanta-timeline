@@ -156,7 +156,7 @@ function renderSanskritParagraph(block, context = {}) {
       ${evidenceKind ? `<div class="vsn-evidence-kind">${esc(evidenceKind)}</div>` : ""}
       <div class="vsn-source-passage-text">${sanskrit}</div>
       ${!hasSlotEnglish && literal?.text ? `<div class="vsn-source-translation">${esc(literal.text)}</div>` : ""}
-      ${literal ? `<div class="vsn-site-translation-note">${esc(literal.note)}</div>` : ""}
+      ${literal?.note ? `<div class="vsn-site-translation-note">${esc(literal.note)}</div>` : ""}
       ${displaySource ? `<footer class="vsn-commentary-quote-source">${esc(displaySource)}</footer>` : ""}
     </${wrapperTag}>${after}`;
   }
@@ -235,22 +235,30 @@ function compactReplayKey(value) {
 }
 
 function quoteSourceLabel(block) {
+  if (block?.type === "sanskrit-unit") return sanskritUnitCitationLabel(block);
   if (block?.display_source_label) return block.display_source_label;
   if (block?.formula_payload) return "Printed derivation";
-  const quote = (block.blocks || []).find(child => child.type === "gita-quote" || child.type === "sanskrit-quote");
+  const quote = (block.blocks || []).find(isSourceQuotation);
   if (!quote) return "Printed note";
+  if (quote.type === "sanskrit-unit") return sanskritUnitCitationLabel(quote);
   return /printed by chinmayananda|not independently verified/i.test(String(quote.canonical_locus || ""))
     ? "Printed explanatory citation"
     : conciseQuoteSource(quote);
 }
 
 function citationKind(block) {
+  if (block?.type === "sanskrit-unit") return block.citation?.printed_label ? "printed" : "quote";
   return /printed by chinmayananda|not independently verified/i.test(String(block?.canonical_locus || ""))
     ? "printed" : "verified";
 }
 
+function isSourceQuotation(block) {
+  return block?.type === "gita-quote" || block?.type === "sanskrit-quote" ||
+    (block?.type === "sanskrit-unit" && block.kind === "quotation");
+}
+
 function siteLiteral(block, context = {}) {
-  return block?.site_literal || "";
+  return block?.display_translation || block?.site_literal || "";
 }
 
 function siteLiteralSlots(literal) {
@@ -282,6 +290,59 @@ function presentationWords(block) {
   return block?.words || [];
 }
 
+function sanskritUnitCitationLabel(unit) {
+  return String(unit?.citation?.label || unit?.display_citation || "").trim() ||
+    (unit?.kind === "formula" ? "Naming explanation" : "Quoted Sanskrit fragment");
+}
+
+function invalidSanskritUnit(unit, missing) {
+  const id = String(unit?.id || "unidentified unit");
+  return `<aside class="vsn-sanskrit-unit vsn-sanskrit-unit--invalid" role="alert" data-unit-id="${esc(id)}">
+    <strong>Sanskrit unit unavailable</strong><span>${esc(`${id}: missing ${missing.join(", ")}`)}</span>
+  </aside>`;
+}
+
+function renderSanskritUnit(unit) {
+  const required = [];
+  if (!unit?.id) required.push("id");
+  if (unit?.type !== "sanskrit-unit") required.push("type");
+  if (unit?.kind !== "formula" && unit?.kind !== "quotation") required.push("kind");
+  if (!String(unit?.devanagari || "").trim()) required.push("Devanāgarī");
+  if (!String(unit?.iast || "").trim()) required.push("IAST");
+  if (!Array.isArray(unit?.words) || !unit.words.length) required.push("word analysis");
+  if (!Array.isArray(unit?.source_segments) || !unit.source_segments.length) required.push("source segments");
+  if (!String(unit?.english || "").trim()) required.push("English");
+  if (!String(unit?.english_slots || "").trim()) required.push("English slots");
+  if (!["site-literal-translation", "Swami Chinmayananda"].includes(unit?.english_source)) required.push("English source");
+  if (unit?.kind === "formula" && unit?.evidence_role !== "derivation_formula") required.push("formula evidence role");
+  if (unit?.kind === "quotation" && unit?.evidence_role !== "claim_evidence") required.push("quotation evidence role");
+  if (unit?.citation != null && (typeof unit.citation !== "object" || !String(unit.citation.label || "").trim())) required.push("citation label");
+  if (required.length) return invalidSanskritUnit(unit, required);
+
+  const interactive = window.GitaReader?.interactiveBlock
+    ? window.GitaReader.interactiveBlock(
+        unit.words,
+        unit.english_slots,
+        null,
+        unit.devanagari,
+        "vsn-commentary-quote-deva",
+        unit.source_segments,
+      )
+    : `<div class="ix"><div class="ix-deva vsn-commentary-quote-deva" lang="sa-Deva">${esc(unit.devanagari)}</div><div class="ix-pada" lang="sa-Latn">${esc(unit.iast)}</div><div class="ix-en">${esc(unit.english)}</div></div>`;
+  const label = sanskritUnitCitationLabel(unit);
+  const footer = unit.english_source === "site-literal-translation"
+    ? `${label} · Literal translation — site`
+    : label;
+  const note = unit.editorial_note
+    ? `<details class="vsn-textual-note"><summary>Textual note</summary><div>${esc(unit.editorial_note)}</div></details>`
+    : "";
+  return `<section class="vsn-sanskrit-unit vsn-sanskrit-unit--${esc(unit.kind)}" data-unit-id="${esc(unit.id)}">
+    ${interactive}
+    ${note}
+    <footer class="vsn-commentary-quote-source">${esc(footer)}</footer>
+  </section>`;
+}
+
 function renderFormulaPayload(block) {
   const row = block.formula_payload;
   if (!row) return "";
@@ -294,7 +355,7 @@ function renderFormulaPayload(block) {
 function quotedWordForms(block) {
   const forms = new Set();
   for (const child of block?.blocks || []) {
-    if (child.type !== "gita-quote" && child.type !== "sanskrit-quote") continue;
+    if (!isSourceQuotation(child)) continue;
     for (const word of child.words || []) forms.add(String(word.iast || "").replace(/[’']/g, "").toLowerCase().replace(/ḥ$/u, ""));
   }
   return forms;
@@ -305,6 +366,9 @@ function renderFootnoteCall(call, labels) {
 }
 
 function renderCommentaryBlock(block, context = {}) {
+  if (block.type === "reviewed-passage-group") {
+    return `<div class="vsn-reviewed-passage-group" data-source-group="${esc(block.id)}">${block.blocks.map(child => renderCommentaryBlock(child, context)).join("")}</div>`;
+  }
   if (block.type === "prose") {
     const inlineSanskrit = presentationInlineSanskrit(block, context);
     const presentedBlock = { ...block, inline_sanskrit: inlineSanskrit };
@@ -327,11 +391,13 @@ function renderCommentaryBlock(block, context = {}) {
       </aside>`;
     }
     const children = Array.isArray(block.blocks) ? block.blocks : [];
+    const sourceCount = children.filter(child => child.evidence_role === "claim_evidence").length;
+    const selfLabelledUnits = children.some(child => child.type === "sanskrit-unit");
     const proseKey = compactReplayKey(children.filter(child => child.type === "prose").map(child => child.text).join(" "));
     const body = children.map(child => {
       const englishKey = compactReplayKey(child.english);
       return renderCommentaryBlock(child, {
-        inFootnote: true,
+        inFootnote: sourceCount <= 1 && !selfLabelledUnits,
         showEnglish: Boolean(englishKey && !proseKey.includes(englishKey)),
         footnoteId: block.id,
         nameNumber: context.nameNumber,
@@ -340,11 +406,17 @@ function renderCommentaryBlock(block, context = {}) {
     const applies = Array.isArray(block.additional_name_numbers) && block.additional_name_numbers.length
       ? ` · also names ${block.additional_name_numbers.join(", ")}`
       : "";
-    const quote = children.find(child => child.type === "gita-quote" || child.type === "sanskrit-quote");
+    const quote = children.find(isSourceQuotation);
     const kind = citationKind(quote);
     const sourceLabel = quote ? quoteSourceLabel(block) : "";
-    const header = quote ? `<header class="vsn-evidence-head"><span>${esc(sourceLabel)}</span></header>` : "";
-    return `<aside class="vsn-footnote vsn-evidence-thread vsn-evidence-thread--${quote ? kind : "note"}" id="${esc(block.id)}" role="note" data-print-marker="${esc(block.marker)}" aria-label="${esc(`${sourceLabel || "Printed note"}; printed note ${block.marker}`)}">
+    const sourceLabels = children.filter(child => child.evidence_role === "claim_evidence" || child.type === "sanskrit-unit").map(child =>
+      child.type === "sanskrit-unit" ? sanskritUnitCitationLabel(child) : isSourceQuotation(child)
+        ? quoteSourceLabel({ blocks: [child] })
+        : child.display_citation || "Quoted Sanskrit fragment"
+    );
+    const accessibleSources = sourceLabels.length ? sourceLabels.join("; ") : sourceLabel || "Printed note";
+    const header = quote && sourceCount === 1 && !selfLabelledUnits ? `<header class="vsn-evidence-head"><span>${esc(sourceLabel)}</span></header>` : "";
+    return `<aside class="vsn-footnote vsn-evidence-thread vsn-evidence-thread--${quote ? kind : "note"}" id="${esc(block.id)}" role="note" data-print-marker="${esc(block.marker)}" aria-label="${esc(`${accessibleSources}; printed note ${block.marker}`)}">
       ${header}
       <div class="vsn-footnote-body">${body}</div>
     </aside>`;
@@ -352,6 +424,7 @@ function renderCommentaryBlock(block, context = {}) {
   if (block.type === "source-note") {
     return `<p class="vsn-footnote-citation">${esc(block.text)}</p>`;
   }
+  if (block.type === "sanskrit-unit") return renderSanskritUnit(block);
   if (block.type !== "gita-quote" && block.type !== "sanskrit-quote") return "";
   const hasReviewedWords = Array.isArray(block.words) && block.words.length > 0;
   const displayEnglish = block.display_english === true || context.showEnglish;
@@ -602,7 +675,7 @@ function timingPlayButton(id, label) {
 
 function renderStanza(stanza) {
   const timingId = `stanza-${stanza.number}`;
-  return `<article class="verse vsn-verse" id="vsn-stanza-${stanza.number}" data-timing-id="${timingId}">
+  return `<article class="verse vsn-verse" id="vsn-stanza-${stanza.number}" data-stanza-number="${stanza.number}" data-timing-id="${timingId}">
     <header class="verse-head"><span class="verse-locus">${stanza.number}</span><span class="verse-speaker">Names ${range(stanza)}</span>${timingPlayButton(timingId, `stanza ${stanza.number}`)}</header>
     <div class="verse-deva vsn-deva" lang="sa-Deva">${renderDevanagari(stanza)}</div>
     <div class="ix" data-stanza="${stanza.number}">
@@ -971,36 +1044,54 @@ function readDeepLinkName() {
   }
 }
 
+function readingVerse(verses, focusY) {
+  // Rectangles share viewport coordinates with the sticky heading. offsetTop
+  // may instead be relative to a nested offset parent and is not comparable
+  // with the scrolling pane's scrollTop.
+  let low = 0, high = verses.length - 1, current = null;
+  while (low <= high) {
+    const middle = (low + high) >> 1;
+    if (verses[middle].getBoundingClientRect().top <= focusY) {
+      current = verses[middle]; low = middle + 1;
+    } else high = middle - 1;
+  }
+  return current;
+}
+
+let RANGE_CLEANUP = null;
 function wireNameRange() {
+  RANGE_CLEANUP?.();
   const current = isCurrent;
   RANGE_OBSERVER?.disconnect();
   const scrollRoot = ROOT?.closest(".dp-pane-body") || null;
+  const scrollTarget = scrollRoot || window;
+  const verses = [...ROOT.querySelectorAll(".vsn-verse")];
   let frame = 0;
   const syncFromScroll = () => {
     frame = 0;
-    if (!current() || !scrollRoot) return;
-    const focusY = scrollRoot.scrollTop + 78;
-    let verse = null;
-    for (const candidate of ROOT.querySelectorAll(".vsn-verse")) {
-      if (candidate.offsetTop > focusY) break;
-      verse = candidate;
-    }
+    if (!current()) return;
+    const top = scrollRoot ? scrollRoot.getBoundingClientRect().top : 0;
+    const heading = ROOT.querySelector(".vsn-names-head")?.getBoundingClientRect();
+    const focusY = Math.max(top, heading && heading.top <= top + 1 ? heading.bottom : top) + 8;
+    const verse = readingVerse(verses, focusY);
     if (verse) updateNameRange(DATA.stanzas[Number(verse.dataset.stanzaNumber) - 1]);
   };
-  if (scrollRoot) {
-    if (scrollRoot._vsnRangeScrollHandler) scrollRoot.removeEventListener("scroll", scrollRoot._vsnRangeScrollHandler);
-    scrollRoot._vsnRangeScrollHandler = () => { if (!frame) frame = requestAnimationFrame(syncFromScroll); };
-    scrollRoot.addEventListener("scroll", scrollRoot._vsnRangeScrollHandler, { passive: true });
+  const scheduleSync = () => { if (!frame) frame = requestAnimationFrame(syncFromScroll); };
+  scrollTarget.addEventListener("scroll", scheduleSync, { passive: true });
+  window.addEventListener("resize", scheduleSync, { passive: true });
+  const resizeObserver = "ResizeObserver" in window ? new ResizeObserver(scheduleSync) : null;
+  resizeObserver?.observe(ROOT);
+  RANGE_CLEANUP = () => {
+    if (frame) cancelAnimationFrame(frame);
+    scrollTarget.removeEventListener("scroll", scheduleSync);
+    window.removeEventListener("resize", scheduleSync);
+    resizeObserver?.disconnect();
+  };
+  if ("IntersectionObserver" in window) {
+    RANGE_OBSERVER = new IntersectionObserver(scheduleSync,
+      { root: scrollRoot, rootMargin: "-12% 0px -78% 0px", threshold: 0 });
+    verses.forEach(verse => RANGE_OBSERVER.observe(verse));
   }
-  if (!("IntersectionObserver" in window)) return;
-  RANGE_OBSERVER = new IntersectionObserver(entries => {
-    if (!current()) return;
-    const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-    if (!visible) return;
-    const stanza = DATA.stanzas[Number(visible.target.dataset.stanzaNumber) - 1];
-    updateNameRange(stanza);
-  }, { root: scrollRoot, rootMargin: "-12% 0px -78% 0px", threshold: 0 });
-  ROOT.querySelectorAll(".vsn-verse").forEach(verse => RANGE_OBSERVER.observe(verse));
   syncFromScroll();
 }
 

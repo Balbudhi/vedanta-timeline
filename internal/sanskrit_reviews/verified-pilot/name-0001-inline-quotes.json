@@ -1,0 +1,425 @@
+{
+  "schema_version": "sanskrit-producer-review-v1",
+  "name_number": 1,
+  "source_packet_sha256": "2429a1df63200a82a2964b5ea51def27d9d69d55fe762b2a822be17cfa075423",
+  "scope": {
+    "closed_unit_ids": [
+      "name-0001-mandukya-1-fragment",
+      "name-0001-gita-8-13-fragment"
+    ],
+    "producer_note": "Producer review only; independent linguistic review required."
+  },
+  "units": [
+    {
+      "id": "name-0001-mandukya-1-fragment",
+      "source_text": "oṃkāra evedam sarvam",
+      "commentator_source_text": "In the Māṇḍūkya Upaniṣad we read 'oṃkāra evedam sarvam'.",
+      "source_groups": {
+        "printed_commentary": "Chinmayananda Roman fragment",
+        "exact_primary_locus": "Śaṅkara's Māṇḍūkya-bhāṣya on Māṇḍūkya 1, not the exact wording of the mūla verse",
+        "related_mula_context": "Māṇḍūkya 1: oṃ ity etad akṣaram idaṃ sarvam ... sarvam oṃkāra eva"
+      },
+      "source_witnesses": [
+        {
+          "path": "internal/sanskrit_reviews/reader-packets/name-0001.json",
+          "locus": "/source_name/commentary; name 1, scan p. 20",
+          "excerpt": "oṃkāra evedam sarvam"
+        },
+        {
+          "path": "data/sources/sanskrit/vedic/mandukya_upanisad_gretil.txt",
+          "locus": "mandupc_1, line 122 (Śaṅkara's bhāṣya on Māṇḍūkya 1)",
+          "excerpt": "oṃkāra evedaṃ sarvam"
+        },
+        {
+          "path": "data/sources/sanskrit/vedic/mandukya_upanisad_gretil.txt",
+          "locus": "mandup_1, line 118 (related mūla context)",
+          "excerpt": "oṃ ity etad akṣaram idaṃ sarvam"
+        }
+      ],
+      "semantic_role": "Chinmayananda's abbreviated Roman quotation of Śaṅkara's Māṇḍūkya-bhāṣya conclusion on Māṇḍūkya 1.",
+      "normalization_notes": [
+        "Printed evedam is preserved in the source record; displayed evedaṃ resolves to eva + idam.",
+        "The displayed source is the bhāṣya phrase; Māṇḍūkya 1 itself begins oṃ ity etad akṣaram idaṃ sarvam and later has sarvam oṃkāra eva.",
+        "The underlying pada oṃkāraḥ is nominative singular masculine. Before eva, the ru/y sequence and y-lopa (Aṣṭādhyāyī 8.3.17, 8.3.19) yield the witnessed oṃkāra eva; no r is pronounced in this saṃhitā surface."
+      ],
+      "devanagari": "ॐकार एवेदं सर्वम्",
+      "iast": "oṃkāra evedaṃ sarvam",
+      "source_segments": [
+        {
+          "text": "ॐकार",
+          "word_indices": [
+            0
+          ]
+        },
+        {
+          "text": " ",
+          "word_indices": []
+        },
+        {
+          "text": "एवेदं",
+          "word_indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "text": " ",
+          "word_indices": []
+        },
+        {
+          "text": "सर्वम्",
+          "word_indices": [
+            3
+          ]
+        }
+      ],
+      "english": "The sound Om is indeed all this.",
+      "english_slots": "{0:The sound Om is} {1:indeed} {3:all} {2:this}.",
+      "words": [
+        {
+          "i": 0,
+          "deva": "ॐकारः",
+          "iast": "oṃkāraḥ",
+          "gloss": "the sound Om",
+          "parts": [
+            {
+              "form": "oṃ",
+              "gloss": "Om"
+            },
+            {
+              "form": "kāra",
+              "gloss": "sound-name suffix"
+            },
+            {
+              "form": "su → ḥ",
+              "gloss": "nominative singular ending; not pronounced before eva here"
+            }
+          ],
+          "stem": "oṃkāra",
+          "root": null,
+          "affix": "kāra sound-name suffix; su (prathamā ekavacana puṃliṅga)",
+          "morph": "nominative singular masculine nominal; subject of the bhāṣya's equative conclusion",
+          "word_class": "nominal",
+          "inflection": {
+            "kind": "nominal",
+            "affix": "su (prathamā ekavacana puṃliṅga)",
+            "part_indices": [
+              2
+            ]
+          },
+          "evidence": {
+            "text_witness": "data/sources/sanskrit/vedic/mandukya_upanisad_gretil.txt, mandupc_1 line 122",
+            "grammar_witnesses": [
+              "/Users/eeshan/Dev/prakriya/sources/primary/panini/mahabhashya/mahabhashya_gretil.txt, lines 26043-26045: वर्णात् कारः / वर्णात् कारप्रत्ययः वक्तव्यः / अकारः इकारः",
+              "/Users/eeshan/Dev/prakriya/sources/raw/panini/commentary/mahabhasya/mahabhashya_gretil_iast.txt, p_3,3.108 {9-11/30}: varṇāt kāraḥ / varṇāt kārapratyayaḥ vaktavyaḥ / akāraḥ ikāraḥ",
+              "/Users/eeshan/Dev/prakriya/sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt, 4.1.2, 8.3.17 भोभगोअघोअपूर्वस्य योऽशि, 8.3.19 लोपः शाकल्यस्य; paired raw sources/raw/panini/sutrapatha/ashtadhyayi.json",
+              "/Users/eeshan/Dev/prakriya/sources/primary/panini/kashika/kashika_upstream.txt, lines 4527–4529, on 8.3.17–19: y-substitution and optional y-lopa after a before an aś sound"
+            ],
+            "review_method": "direct primary-text and grammar-source reading; no interpreter or parser",
+            "derivation_scope": "kāra is supported as a sound-name suffix by the Mahābhāṣya; no √kṛ etymology is asserted."
+          }
+        },
+        {
+          "i": 1,
+          "deva": "एव",
+          "iast": "eva",
+          "gloss": "indeed; just",
+          "parts": [
+            {
+              "form": "eva",
+              "gloss": "indeed"
+            }
+          ],
+          "stem": "eva",
+          "root": null,
+          "affix": "avyaya (indeclinable)",
+          "morph": "indeclinable emphatic particle",
+          "word_class": "indeclinable",
+          "inflection": null,
+          "evidence": {
+            "text_witness": "data/sources/sanskrit/vedic/mandukya_upanisad_gretil.txt, mandupc_1 line 122",
+            "grammar_witnesses": [
+              "/Users/eeshan/Dev/prakriya/sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt, Aṣṭādhyāyī 1.1.37 स्वरादिनिपातमव्ययम्; paired raw sources/raw/panini/sutrapatha/ashtadhyayi.json"
+            ],
+            "review_method": "direct source-text derivation; no interpreter"
+          }
+        },
+        {
+          "i": 2,
+          "deva": "इदम्",
+          "iast": "idam",
+          "gloss": "this",
+          "parts": [
+            {
+              "form": "idam",
+              "gloss": "neuter singular demonstrative allomorph"
+            }
+          ],
+          "stem": "idam",
+          "root": null,
+          "affix": "nominative singular pronominal allomorph idam; not idam plus an added am",
+          "morph": "nominative singular neuter demonstrative in the equative predicate sarvam idaṃ",
+          "word_class": "nominal",
+          "inflection": {
+            "kind": "nominal",
+            "affix": "nominative singular pronominal allomorph idam",
+            "part_indices": [
+              0
+            ]
+          },
+          "evidence": {
+            "text_witness": "data/sources/sanskrit/vedic/mandukya_upanisad_gretil.txt, mandupc_1 line 122: evedaṃ",
+            "grammar_witnesses": [
+              "/Users/eeshan/Dev/prakriya/sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt, Aṣṭādhyāyī 7.2.102 and 7.2.108 इदमो मः; paired raw sources/raw/panini/sutrapatha/ashtadhyayi.json",
+              "/Users/eeshan/Dev/prakriya/sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt, 6.1.87 आद्गुणः (eva + idam → evedam), 8.3.23 मोऽनुस्वारः (idam before sarvam → idaṃ); paired raw sources/raw/panini/sutrapatha/ashtadhyayi.json"
+            ],
+            "review_method": "direct source-text derivation; no interpreter"
+          }
+        },
+        {
+          "i": 3,
+          "deva": "सर्वम्",
+          "iast": "sarvam",
+          "gloss": "all",
+          "parts": [
+            {
+              "form": "sarva",
+              "gloss": "all"
+            },
+            {
+              "form": "am",
+              "gloss": "nominative singular neuter ending"
+            }
+          ],
+          "stem": "sarva",
+          "root": null,
+          "affix": "am (prathamā ekavacana napuṃsaka), Aṣṭādhyāyī 7.1.24",
+          "morph": "nominative singular neuter universal adjective/pronoun, predicating the whole of idaṃ",
+          "word_class": "nominal",
+          "inflection": {
+            "kind": "nominal",
+            "affix": "am (prathamā ekavacana napuṃsaka)",
+            "part_indices": [
+              1
+            ]
+          },
+          "evidence": {
+            "text_witness": "data/sources/sanskrit/vedic/mandukya_upanisad_gretil.txt, mandupc_1 line 122",
+            "grammar_witnesses": [
+              "/Users/eeshan/Dev/prakriya/sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt, Aṣṭādhyāyī 7.1.24; paired raw sources/raw/panini/sutrapatha/ashtadhyayi.json"
+            ],
+            "review_method": "direct source-text derivation; no interpreter"
+          }
+        }
+      ],
+      "status": "producer-reviewed",
+      "unresolved": []
+    },
+    {
+      "id": "name-0001-gita-8-13-fragment",
+      "source_text": "oṃ ity ekākṣaraṃ brahma",
+      "commentator_source_text": "In Gītā 'oṃ ity ekākṣaraṃ brahma'.",
+      "source_groups": {
+        "printed_commentary": "Chinmayananda Roman fragment",
+        "mūla": "Bhagavadgītā 8.13a",
+        "bhāṣya_syntax": "Śaṅkara's bhāṣya supplies vyāharan and identifies oṃ as brahmaṇo 'bhidhāna-bhūtam oṃkāram"
+      },
+      "source_witnesses": [
+        {
+          "path": "internal/sanskrit_reviews/reader-packets/name-0001.json",
+          "locus": "/source_name/commentary; name 1, scan p. 20",
+          "excerpt": "oṃ ity ekākṣaraṃ brahma"
+        },
+        {
+          "path": "data/sources/sanskrit/vedanta/bhagavadgita_mula_bori.txt",
+          "locus": "Bhagavadgītā 8.13a, lines 1796-1798",
+          "excerpt": "om ity ekākṣaraṃ brahma vyāharan mām anusmaran"
+        },
+        {
+          "path": "data/sources/sanskrit/vedanta/shankara_gita_bhasya.txt",
+          "locus": "Bhagavadgītā-Śaṅkara-bhāṣya 8.13, lines 5673-5679",
+          "excerpt": "om iti ekākṣaraṃ brahma brahmaṇo 'bhidhāna-bhūtam oṃkāraṃ vyāharan"
+        }
+      ],
+      "semantic_role": "Chinmayananda's Roman fragment of Bhagavadgītā 8.13a; the full pāda makes ekākṣaraṃ brahma the accusative object in the vyāharan construction.",
+      "normalization_notes": [
+        "Printed ity is iti before e in ekākṣaram; reader citation form is iti.",
+        "The source is the first pāda fragment, not the entire 8.13 verse.",
+        "The full vyāharan context resolves the syncretic neuter forms ekākṣaram and brahma as accusative singular; brahma is not brahman plus overt am."
+      ],
+      "devanagari": "ॐ इत्येकाक्षरं ब्रह्म",
+      "iast": "oṃ ity ekākṣaraṃ brahma",
+      "source_segments": [
+        {
+          "text": "ॐ",
+          "word_indices": [
+            0
+          ]
+        },
+        {
+          "text": " ",
+          "word_indices": []
+        },
+        {
+          "text": "इत्येकाक्षरं",
+          "word_indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "text": " ",
+          "word_indices": []
+        },
+        {
+          "text": "ब्रह्म",
+          "word_indices": [
+            3
+          ]
+        }
+      ],
+      "english": "“Om,” thus named, the one-syllable brahman.",
+      "english_slots": "{0:“Om,”} {1:thus named}, {2:the one-syllable} {3:brahman}.",
+      "words": [
+        {
+          "i": 0,
+          "deva": "ॐ",
+          "iast": "oṃ",
+          "gloss": "Om",
+          "parts": [
+            {
+              "form": "oṃ",
+              "gloss": "Om"
+            }
+          ],
+          "stem": "oṃ",
+          "root": null,
+          "affix": "avyaya (indeclinable sound-form)",
+          "morph": "indeclinable sacred syllable, named by iti",
+          "word_class": "indeclinable",
+          "inflection": null,
+          "evidence": {
+            "text_witness": "data/sources/sanskrit/vedanta/bhagavadgita_mula_bori.txt, BhG 8.13a line 1796",
+            "grammar_witnesses": [
+              "/Users/eeshan/Dev/prakriya/sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt, Aṣṭādhyāyī 1.1.37 स्वरादिनिपातमव्ययम्; paired raw sources/raw/panini/sutrapatha/ashtadhyayi.json"
+            ],
+            "review_method": "direct source-text derivation; no interpreter"
+          }
+        },
+        {
+          "i": 1,
+          "deva": "इति",
+          "iast": "iti",
+          "gloss": "thus; so named",
+          "parts": [
+            {
+              "form": "iti",
+              "gloss": "thus; quotation marker"
+            }
+          ],
+          "stem": "iti",
+          "root": null,
+          "affix": "avyaya (indeclinable)",
+          "morph": "indeclinable quotation particle",
+          "word_class": "indeclinable",
+          "inflection": null,
+          "evidence": {
+            "text_witness": "data/sources/sanskrit/vedanta/bhagavadgita_mula_bori.txt, BhG 8.13a line 1796: ity ekākṣaraṃ",
+            "grammar_witnesses": [
+              "/Users/eeshan/Dev/prakriya/sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt, Aṣṭādhyāyī 1.1.37 स्वरादिनिपातमव्ययम् and 6.1.77 इको यणचि; paired raw sources/raw/panini/sutrapatha/ashtadhyayi.json"
+            ],
+            "review_method": "citation iti is supported by Śaṅkara's bhāṣya line 5679; mūla ity is its sandhi form before e"
+          }
+        },
+        {
+          "i": 2,
+          "deva": "एकाक्षरम्",
+          "iast": "ekākṣaram",
+          "gloss": "the one-syllable",
+          "parts": [
+            {
+              "form": "eka",
+              "gloss": "one"
+            },
+            {
+              "form": "akṣara",
+              "gloss": "syllable"
+            },
+            {
+              "form": "am",
+              "gloss": "accusative singular neuter ending"
+            }
+          ],
+          "stem": "eka-akṣara",
+          "root": null,
+          "affix": "am (dvitīyā ekavacana napuṃsaka)",
+          "morph": "accusative singular neuter karmadhāraya, in apposition to brahma and governed by vyāharan in the full pāda",
+          "compound": {
+            "type": "karmadhāraya",
+            "vigraha": "ekam ca tad akṣaram ca",
+            "members": [
+              "eka",
+              "akṣara"
+            ]
+          },
+          "word_class": "nominal",
+          "inflection": {
+            "kind": "nominal",
+            "affix": "am (dvitīyā ekavacana napuṃsaka)",
+            "part_indices": [
+              2
+            ]
+          },
+          "evidence": {
+            "text_witness": "data/sources/sanskrit/vedanta/bhagavadgita_mula_bori.txt, BhG 8.13a line 1796; syntactic context in shankara_gita_bhasya.txt line 5679",
+            "grammar_witnesses": [
+              "/Users/eeshan/Dev/prakriya/sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt, Aṣṭādhyāyī 2.1.57 विशेषणं विशेष्येण बहुलम् and 4.1.2 sup series; paired raw sources/raw/panini/sutrapatha/ashtadhyayi.json"
+            ],
+            "review_method": "direct full-pāda and bhāṣya-context reading; no parser"
+          }
+        },
+        {
+          "i": 3,
+          "deva": "ब्रह्म",
+          "iast": "brahma",
+          "gloss": "brahman",
+          "parts": [
+            {
+              "form": "brahman",
+              "gloss": "brahman"
+            },
+            {
+              "form": "LUK",
+              "gloss": "neuter singular ending elided; no overt am"
+            }
+          ],
+          "stem": "brahman",
+          "root": null,
+          "affix": "neuter singular sup with LUK under Aṣṭādhyāyī 7.1.23; no overt am suffix",
+          "morph": "accusative singular neuter noun, appositional to ekākṣaram and governed by vyāharan in the full pāda",
+          "word_class": "nominal",
+          "inflection": {
+            "kind": "nominal",
+            "affix": "neuter singular sup with LUK (no overt am)",
+            "part_indices": [
+              1
+            ]
+          },
+          "evidence": {
+            "text_witness": "data/sources/sanskrit/vedanta/bhagavadgita_mula_bori.txt, BhG 8.13a line 1796; syntactic context in shankara_gita_bhasya.txt lines 5673-5679",
+            "grammar_witnesses": [
+              "/Users/eeshan/Dev/prakriya/sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt, Aṣṭādhyāyī 7.1.23 and 4.1.2 sup series; paired raw sources/raw/panini/sutrapatha/ashtadhyayi.json",
+              "/Users/eeshan/Dev/prakriya/sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt, 8.2.7 नलोपः प्रातिपदिकान्तस्य; paired raw sources/raw/panini/sutrapatha/ashtadhyayi.json"
+            ],
+            "review_method": "direct full-pāda and bhāṣya-context reading; no parser",
+            "derivation_scope": "The lexical formation of brahman is not asserted."
+          },
+          "note": "The case ending is elided; the stem-final n is also lost in brahma (Aṣṭādhyāyī 8.2.7)."
+        }
+      ],
+      "status": "producer-reviewed",
+      "unresolved": []
+    }
+  ],
+  "evidence_summary": "Closed population 2/2; all eight reader words have exact local primary source groups, explicit word class and inflection, and English-slot coverage. The former rejected producer file was not treated as authority. Independent linguistic review remains required."
+}

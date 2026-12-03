@@ -1,0 +1,7300 @@
+{
+ "source": "internal/audio/pri/ch12_pri_source.mp3",
+ "wav16k": "internal/audio/pri/ch12_pri_source_16k.wav",
+ "duration_s": 293.04,
+ "packet": "internal/sanskrit_reviews/gita/ch12/packet.json",
+ "args": {
+  "packet": "internal/sanskrit_reviews/gita/ch12/packet.json",
+  "audio": "internal/audio/pri/ch12_pri_source.mp3",
+  "workdir": "internal/audio/pri",
+  "out_raw": "internal/audio/pri/ch12-timings-raw.json",
+  "out_manifest": "gita/ch12/audio.js",
+  "encoded": "gita/ch12/recitation.mp3",
+  "src_name": "recitation.mp3",
+  "reciter": "P R Iyer",
+  "attribution": "Bhagavad Gītā — All 18 chapters, audio by P R Iyer, https://archive.org/details/bhagavad-gita_pri , CC BY-NC-ND 4.0; re-encoded to 64 kbps mono (format shift only).",
+  "licence": "CC BY-NC-ND 4.0",
+  "source_url": "https://archive.org/details/bhagavad-gita_pri",
+  "ffmpeg": "/opt/homebrew/bin/ffmpeg",
+  "device": "cpu",
+  "chunk_s": 30.0,
+  "snap_s": 0.6,
+  "snap_end_s": 1.0,
+  "agree_s": 0.25,
+  "vad_min_silence_ms": 300,
+  "vad_pad_ms": 100,
+  "min_coverage": 0.4,
+  "min_decoded_chars": 5,
+  "long_token_s": 2.0,
+  "skip_second": false
+ },
+ "units": [
+  {
+   "uid": "12.1:speaker",
+   "kind": "speaker",
+   "optional": true,
+   "tokens_iast": [
+    "arjuna",
+    "uvāca"
+   ],
+   "tokens_deva": [
+    "अर्जुन",
+    "उवाच"
+   ],
+   "line_starts": [
+    0
+   ]
+  },
+  {
+   "uid": "12.1",
+   "kind": "verse",
+   "optional": false,
+   "tokens_iast": [
+    "evaṃ",
+    "satatayuktā",
+    "ye",
+    "bhaktās",
+    "tvāṃ",
+    "paryupāsate",
+    "ye",
+    "cāpy",
+    "akṣaram",
+    "avyaktaṃ",
+    "teṣāṃ",
+    "ke",
+    "yogavittamāḥ"
+   ],
+   "tokens_deva": [
+    "एवं",
+    "सततयुक्ता",
+    "ये",
+    "भक्तास्",
+    "त्वां",
+    "पर्युपासते",
+    "ये",
+    "चाप्य्",
+    "अक्षरम्",
+    "अव्यक्तं",
+    "तेषां",
+    "के",
+    "योगवित्तमाः"
+   ],
+   "line_starts": [
+    0,
+    6
+   ]
+  },
+  {
+   "uid": "12.2:speaker",
+   "kind": "speaker",
+   "optional": true,
+   "tokens_iast": [
+    "śrībhagavān",
+    "uvāca"
+   ],
+   "tokens_deva": [
+    "श्रीभगवान्",
+    "उवाच"
+   ],
+   "line_starts": [
+    0
+   ]
+  },
+  {
+   "uid": "12.2",
+   "kind": "verse",
+   "optional": false,
+   "tokens_iast": [
+    "mayy",
+    "āveśya",
+    "mano",
+    "ye",
+    "māṃ",
+    "nityayuktā",
+    "upāsate",
+    "śraddhayā",
+    "parayopetās",
+    "te",
+    "me",
+    "yuktatamā",
+    "matāḥ"
+   ],
+   "tokens_deva": [
+    "मय्य्",
+    "आवेश्य",
+    "मनो",
+    "ये",
+    "मां",
+    "नित्ययुक्ता",
+    "उपासते",
+    "श्रद्धया",
+    "परयोपेतास्",
+    "ते",
+    "मे",
+    "युक्ततमा",
+    "मताः"
+   ],
+   "line_starts": [
+    0,
+    7
+   ]
+  },
+  {
+   "uid": "12.3",
+   "kind": "verse",
+   "optional": false,
+   "tokens_iast": [
+    "ye",
+    "tv",
+    "akṣaram",
+    "anirdeśyam",
+    "avyaktaṃ",
+    "paryupāsate",
+    "sarvatragam",
+    "acintyaṃ",
+    "ca",
+    "kūṭastham",
+    "acalaṃ",
+    "dhruvam"
+   ],
+   "tokens_deva": [
+    "ये",
+    "त्व्",
+    "अक्षरम्",
+    "अनिर्देश्यम्",
+    "अव्यक्तं",
+    "पर्युपासते",
+    "सर्वत्रगम्",
+    "अचिन्त्यं",
+    "च",
+    "कूटस्थम्",
+    "अचलं",
+    "ध्रुवम्"
+   ],
+   "line_starts": [
+    0,
+    6
+   ]
+  },
+  {
+   "uid": "12.4",
+   "kind": "verse",
+   "optional": false,
+   "tokens_iast": [
+    "saṃniyamyendriyagrāmaṃ",
+    "sarvatra",
+    "samabuddhayaḥ",
+    "te",
+    "prāpnuvanti",
+    "mām",
+    "eva",
+    "sarvabhūtahite",
+    "ratāḥ"
+   ],
+   "tokens_deva": [
+    "संनियम्येन्द्रियग्रामं",
+    "सर्वत्र",
+    "समबुद्धयः",
+    "ते",
+    "प्राप्नुवन्ति",
+    "माम्",
+    "एव",
+    "सर्वभूतहिते",
+    "रताः"
+   ],
+   "line_starts": [
+    0,
+    3
+   ]
+  },
+  {
+   "uid": "12.5",
+   "kind": "verse",
+   "optional": false,
+   "tokens_iast": [
+    "kleśo",
+    "'dhikataras",
+    "teṣām",
+    "avyaktāsaktacetasām",
+    "avyaktā",
+    "hi",
+    "gatir",
+    "duḥkhaṃ",
+    "dehavadbhir",
+    "avāpyate"
+   ],
+   "tokens_deva": [
+    "क्लेशो",
+    "ऽधिकतरस्",
+    "तेषाम्",
+    "अव्यक्तासक्तचेतसाम्",
+    "अव्यक्ता",
+    "हि",
+    "गतिर्",
+    "दुःखं",
+    "देहवद्भिर्",
+    "अवाप्यते"
+   ],
+   "line_starts": [
+    0,
+    4
+   ]
+  },
+  {
+   "uid": "12.6",
+   "kind": "verse",
+   "optional": false,
+   "tokens_iast": [
+    "ye",
+    "tu",
+    "sarvāṇi",
+    "karmāṇi",
+    "mayi",
+    "saṃnyasya",
+    "matparāḥ",
+    "ananyenaiva",
+    "yogena",
+    "māṃ",
+    "dhyāyanta",
+    "upāsate"
+   ],
+   "tokens_deva": [
+    "ये",
+    "तु",
+    "सर्वाणि",
+    "कर्माणि",
+    "मयि",
+    "संन्यस्य",
+    "मत्पराः",
+    "अनन्येनैव",
+    "योगेन",
+    "मां",
+    "ध्यायन्त",
+    "उपासते"
+   ],
+   "line_starts": [
+    0,
+    7
+   ]
+  },
+  {
+   "uid": "12.7",
+   "kind": "verse",
+   "optional": false,
+   "tokens_iast": [
+    "teṣām",
+    "ahaṃ",
+    "samuddhartā",
+    "mṛtyusaṃsārasāgarāt",
+    "bhavāmi",
+    "nacirāt",
+    "pārtha",
+    "mayy",
+    "āveśitacetasām"
+   ],
+   "tokens_deva": [
+    "तेषाम्",
+    "अहं",
+    "समुद्धर्ता",
+    "मृत्युसंसारसागरात्",
+    "भवामि",
+    "नचिरात्",
+    "पार्थ",
+    "मय्य्",
+    "आवेशितचेतसाम्"
+   ],
+   "line_starts": [
+    0,
+    4
+   ]
+  },
+  {
+   "uid": "12.8",
+   "kind": "verse",
+   "optional": false,
+   "tokens_iast": [
+    "mayy",
+    "eva",
+    "mana",
+    "ādhatsva",
+    "mayi",
+    "buddhiṃ",
+    "niveśaya",
+    "nivasiṣyasi",
+    "mayy",
+    "eva",
+    "ata",
+    "ūrdhvaṃ",
+    "na",
+    "saṃśayaḥ"
+   ],
+   "tokens_deva": [
+    "मय्य्",
+    "एव",
+    "मन",
+    "आधत्स्व",
+    "मयि",
+    "बुद्धिं",
+    "निवेशय",
+    "निवसिष्यसि",
+    "मय्य्",
+    "एव",
+    "अत",
+    "ऊर्ध्वं",
+    "न",
+    "संशयः"
+   ],
+   "line_starts": [
+    0,
+    7
+   ]
+  },
+  {
+   "uid": "12.9",
+   "kind": "verse",
+   "optional": false,
+   "tokens_iast": [
+    "atha",
+    "cittaṃ",
+    "samādhātuṃ",
+    "na",
+    "śaknoṣi",
+    "mayi",
+    "sthiram",
+    "abhyāsayogena",
+    "tato",
+    "mām",
+    "icchāptuṃ",
+    "dhanaṃjaya"
+   ],
+   "tokens_deva": [
+    "अथ",
+    "चित्तं",
+    "समाधातुं",
+    "न",
+    "शक्नोषि",
+    "मयि",
+    "स्थिरम्",
+    "अभ्यासयोगेन",
+    "ततो",
+    "माम्",
+    "इच्छाप्तुं",
+    "धनंजय"
+   ],
+   "line_starts": [
+    0,
+    7
+   ]
+  },
+  {
+   "uid": "12.10",
+   "kind": "verse",
+   "optional": false,
+   "tokens_iast": [
+    "abhyāse",
+    "'py",
+    "asamartho",
+    "'si",
+    "matkarmaparamo",
+    "bhava",
+    "madartham",
+    "api",
+    "karmāṇi",
+    "kurvan",
+    "siddhim",
+    "avāpsyasi"
+   ],
+   "tokens_deva": [
+    "अभ्यासे",
+    "ऽप्य्",
+    "असमर्थो",
+    "ऽसि",
+    "मत्कर्मपरमो",
+    "भव",
+    "मदर्थम्",
+    "अपि",
+    "कर्माणि",
+    "कुर्वन्",
+    "सिद्धिम्",
+    "अवाप्स्यसि"
+   ],
+   "line_starts": [
+    0,
+    6
+   ]
+  },
+  {
+   "uid": "12.11",
+   "kind": "verse",
+   "optional": false,
+   "tokens_iast": [
+    "athaitad",
+    "apy",
+    "aśakto",
+    "'si",
+    "kartuṃ",
+    "madyogam",
+    "āśritaḥ",
+    "sarvakarmaphalatyāgaṃ",
+    "tataḥ",
+    "kuru",
+    "yatātmavān"
+   ],
+   "tokens_deva": [
+    "अथैतद्",
+    "अप्य्",
+    "अशक्तो",
+    "ऽसि",
+    "कर्तुं",
+    "मद्योगम्",
+    "आश्रितः",
+    "सर्वकर्मफलत्यागं",
+    "ततः",
+    "कुरु",
+    "यतात्मवान्"
+   ],
+   "line_starts": [
+    0,
+    7
+   ]
+  },
+  {
+   "uid": "12.12",
+   "kind": "verse",
+   "optional": false,
+   "tokens_iast": [
+    "śreyo",
+    "hi",
+    "jñānam",
+    "abhyāsāj",
+    "jñānād",
+    "dhyānaṃ",
+    "viśiṣyate",
+    "dhyānāt",
+    "karmaphalatyāgas",
+    "tyāgāc",
+    "chāntir",
+    "anantaram"
+   ],
+   "tokens_deva": [
+    "श्रेयो",
+    "हि",
+    "ज्ञानम्",
+    "अभ्यासाज्",
+    "ज्ञानाद्",
+    "ध्यानं",
+    "विशिष्यते",
+    "ध्यानात्",
+    "कर्मफलत्यागस्",
+    "त्यागाच्",
+    "छान्तिर्",
+    "अनन्तरम्"
+   ],
+   "line_starts": [
+    0,
+    7
+   ]
+  },
+  {
+   "uid": "12.13",
+   "kind": "verse",
+   "optional": false,
+   "tokens_iast": [
+    "adveṣṭā",
+    "sarvabhūtānāṃ",
+    "maitraḥ",
+    "karuṇa",
+    "eva",
+    "ca",
+    "nirmamo",
+    "nirahaṃkāraḥ",
+    "samaduḥkhasukhaḥ",
+    "kṣamī"
+   ],
+   "tokens_deva": [
+    "अद्वेष्टा",
+    "सर्वभूतानां",
+    "मैत्रः",
+    "करुण",
+    "एव",
+    "च",
+    "निर्ममो",
+    "निरहंकारः",
+    "समदुःखसुखः",
+    "क्षमी"
+   ],
+   "line_starts": [
+    0,
+    6
+   ]
+  },
+  {
+   "uid": "12.14",
+   "kind": "verse",
+   "optional": false,
+   "tokens_iast": [
+    "saṃtuṣṭaḥ",
+    "satataṃ",
+    "yogī",
+    "yatātmā",
+    "dṛḍhaniścayaḥ",
+    "mayy",
+    "arpitamanobuddhir",
+    "yo",
+    "madbhaktaḥ",
+    "sa",
+    "me",
+    "priyaḥ"
+   ],
+   "tokens_deva": [
+    "संतुष्टः",
+    "सततं",
+    "योगी",
+    "यतात्मा",
+    "दृढनिश्चयः",
+    "मय्य्",
+    "अर्पितमनोबुद्धिर्",
+    "यो",
+    "मद्भक्तः",
+    "स",
+    "मे",
+    "प्रियः"
+   ],
+   "line_starts": [
+    0,
+    5
+   ]
+  },
+  {
+   "uid": "12.15",
+   "kind": "verse",
+   "optional": false,
+   "tokens_iast": [
+    "yasmān",
+    "nodvijate",
+    "loko",
+    "lokān",
+    "nodvijate",
+    "ca",
+    "yaḥ",
+    "harṣāmarṣabhayodvegair",
+    "mukto",
+    "yaḥ",
+    "sa",
+    "ca",
+    "me",
+    "priyaḥ"
+   ],
+   "tokens_deva": [
+    "यस्मान्",
+    "नोद्विजते",
+    "लोको",
+    "लोकान्",
+    "नोद्विजते",
+    "च",
+    "यः",
+    "हर्षामर्षभयोद्वेगैर्",
+    "मुक्तो",
+    "यः",
+    "स",
+    "च",
+    "मे",
+    "प्रियः"
+   ],
+   "line_starts": [
+    0,
+    7
+   ]
+  },
+  {
+   "uid": "12.16",
+   "kind": "verse",
+   "optional": false,
+   "tokens_iast": [
+    "anapekṣaḥ",
+    "śucir",
+    "dakṣa",
+    "udāsīno",
+    "gatavyathaḥ",
+    "sarvārambhaparityāgī",
+    "yo",
+    "madbhaktaḥ",
+    "sa",
+    "me",
+    "priyaḥ"
+   ],
+   "tokens_deva": [
+    "अनपेक्षः",
+    "शुचिर्",
+    "दक्ष",
+    "उदासीनो",
+    "गतव्यथः",
+    "सर्वारम्भपरित्यागी",
+    "यो",
+    "मद्भक्तः",
+    "स",
+    "मे",
+    "प्रियः"
+   ],
+   "line_starts": [
+    0,
+    5
+   ]
+  },
+  {
+   "uid": "12.17",
+   "kind": "verse",
+   "optional": false,
+   "tokens_iast": [
+    "yo",
+    "na",
+    "hṛṣyati",
+    "na",
+    "dveṣṭi",
+    "na",
+    "śocati",
+    "na",
+    "kāṅkṣati",
+    "śubhāśubhaparityāgī",
+    "bhaktimān",
+    "yaḥ",
+    "sa",
+    "me",
+    "priyaḥ"
+   ],
+   "tokens_deva": [
+    "यो",
+    "न",
+    "हृष्यति",
+    "न",
+    "द्वेष्टि",
+    "न",
+    "शोचति",
+    "न",
+    "काङ्क्षति",
+    "शुभाशुभपरित्यागी",
+    "भक्तिमान्",
+    "यः",
+    "स",
+    "मे",
+    "प्रियः"
+   ],
+   "line_starts": [
+    0,
+    9
+   ]
+  },
+  {
+   "uid": "12.18",
+   "kind": "verse",
+   "optional": false,
+   "tokens_iast": [
+    "samaḥ",
+    "śatrau",
+    "ca",
+    "mitre",
+    "ca",
+    "tathā",
+    "mānāvamānayoḥ",
+    "śītoṣṇasukhaduḥkheṣu",
+    "samaḥ",
+    "saṅgavivarjitaḥ"
+   ],
+   "tokens_deva": [
+    "समः",
+    "शत्रौ",
+    "च",
+    "मित्रे",
+    "च",
+    "तथा",
+    "मानावमानयोः",
+    "शीतोष्णसुखदुःखेषु",
+    "समः",
+    "सङ्गविवर्जितः"
+   ],
+   "line_starts": [
+    0,
+    7
+   ]
+  },
+  {
+   "uid": "12.19",
+   "kind": "verse",
+   "optional": false,
+   "tokens_iast": [
+    "tulyanindāstutir",
+    "maunī",
+    "saṃtuṣṭo",
+    "yena",
+    "kena",
+    "cit",
+    "aniketaḥ",
+    "sthiramatir",
+    "bhaktimān",
+    "me",
+    "priyo",
+    "naraḥ"
+   ],
+   "tokens_deva": [
+    "तुल्यनिन्दास्तुतिर्",
+    "मौनी",
+    "संतुष्टो",
+    "येन",
+    "केन",
+    "चित्",
+    "अनिकेतः",
+    "स्थिरमतिर्",
+    "भक्तिमान्",
+    "मे",
+    "प्रियो",
+    "नरः"
+   ],
+   "line_starts": [
+    0,
+    6
+   ]
+  },
+  {
+   "uid": "12.20",
+   "kind": "verse",
+   "optional": false,
+   "tokens_iast": [
+    "ye",
+    "tu",
+    "dharmyāmṛtam",
+    "idaṃ",
+    "yathoktaṃ",
+    "paryupāsate",
+    "śraddadhānā",
+    "matparamā",
+    "bhaktās",
+    "te",
+    "'tīva",
+    "me",
+    "priyāḥ"
+   ],
+   "tokens_deva": [
+    "ये",
+    "तु",
+    "धर्म्यामृतम्",
+    "इदं",
+    "यथोक्तं",
+    "पर्युपासते",
+    "श्रद्दधाना",
+    "मत्परमा",
+    "भक्तास्",
+    "ते",
+    "ऽतीव",
+    "मे",
+    "प्रियाः"
+   ],
+   "line_starts": [
+    0,
+    6
+   ]
+  }
+ ],
+ "vad_regions": [
+  {
+   "start": 1.0,
+   "end": 4.8
+  },
+  {
+   "start": 5.4,
+   "end": 8.3
+  },
+  {
+   "start": 8.5,
+   "end": 10.7
+  },
+  {
+   "start": 11.1,
+   "end": 17.0
+  },
+  {
+   "start": 17.2,
+   "end": 23.8
+  },
+  {
+   "start": 24.2,
+   "end": 26.7
+  },
+  {
+   "start": 27.1,
+   "end": 33.0
+  },
+  {
+   "start": 33.2,
+   "end": 39.5
+  },
+  {
+   "start": 40.0,
+   "end": 46.0
+  },
+  {
+   "start": 46.2,
+   "end": 51.4
+  },
+  {
+   "start": 52.0,
+   "end": 57.7
+  },
+  {
+   "start": 58.0,
+   "end": 63.6
+  },
+  {
+   "start": 64.1,
+   "end": 69.8
+  },
+  {
+   "start": 70.1,
+   "end": 75.8
+  },
+  {
+   "start": 76.2,
+   "end": 82.0
+  },
+  {
+   "start": 82.3,
+   "end": 88.3
+  },
+  {
+   "start": 88.9,
+   "end": 95.0
+  },
+  {
+   "start": 95.6,
+   "end": 101.5
+  },
+  {
+   "start": 102.1,
+   "end": 108.4
+  },
+  {
+   "start": 108.7,
+   "end": 114.9
+  },
+  {
+   "start": 115.7,
+   "end": 121.0
+  },
+  {
+   "start": 121.2,
+   "end": 127.1
+  },
+  {
+   "start": 127.5,
+   "end": 133.0
+  },
+  {
+   "start": 133.4,
+   "end": 139.2
+  },
+  {
+   "start": 140.6,
+   "end": 144.5
+  },
+  {
+   "start": 145.9,
+   "end": 151.8
+  },
+  {
+   "start": 152.3,
+   "end": 158.0
+  },
+  {
+   "start": 158.6,
+   "end": 165.1
+  },
+  {
+   "start": 165.4,
+   "end": 171.5
+  },
+  {
+   "start": 172.5,
+   "end": 178.2
+  },
+  {
+   "start": 178.6,
+   "end": 184.5
+  },
+  {
+   "start": 185.0,
+   "end": 190.9
+  },
+  {
+   "start": 191.2,
+   "end": 197.8
+  },
+  {
+   "start": 199.0,
+   "end": 205.3
+  },
+  {
+   "start": 205.7,
+   "end": 212.5
+  },
+  {
+   "start": 213.1,
+   "end": 219.1
+  },
+  {
+   "start": 219.5,
+   "end": 226.4
+  },
+  {
+   "start": 227.3,
+   "end": 232.9
+  },
+  {
+   "start": 233.3,
+   "end": 239.6
+  },
+  {
+   "start": 240.4,
+   "end": 246.5
+  },
+  {
+   "start": 246.9,
+   "end": 253.0
+  },
+  {
+   "start": 253.9,
+   "end": 260.5
+  },
+  {
+   "start": 260.9,
+   "end": 266.9
+  },
+  {
+   "start": 267.5,
+   "end": 273.5
+  },
+  {
+   "start": 273.9,
+   "end": 281.3
+  },
+  {
+   "start": 282.0,
+   "end": 283.8
+  },
+  {
+   "start": 284.0,
+   "end": 287.6
+  },
+  {
+   "start": 287.9,
+   "end": 291.0
+  }
+ ],
+ "chunks": [
+  [
+   0.0,
+   26.9
+  ],
+  [
+   26.9,
+   51.7
+  ],
+  [
+   51.7,
+   76.0
+  ],
+  [
+   76.0,
+   101.8
+  ],
+  [
+   101.8,
+   127.3
+  ],
+  [
+   127.3,
+   152.05
+  ],
+  [
+   152.05,
+   178.39999999999998
+  ],
+  [
+   178.39999999999998,
+   205.5
+  ],
+  [
+   205.5,
+   233.10000000000002
+  ],
+  [
+   233.10000000000002,
+   260.7
+  ],
+  [
+   260.7,
+   287.75
+  ],
+  [
+   287.75,
+   293.04
+  ]
+ ],
+ "contents": {
+  "speaker_lines": {
+   "mms_fa": {
+    "12.1:speaker": {
+     "score_with": -1543.87,
+     "score_without": -1567.51,
+     "log_likelihood_ratio": 23.64,
+     "chanted": true
+    },
+    "12.2:speaker": {
+     "score_with": -1543.87,
+     "score_without": -1609.41,
+     "log_likelihood_ratio": 65.54,
+     "chanted": true
+    }
+   },
+   "vakyansh_sanskrit": {
+    "12.1:speaker": {
+     "score_with": -2512.71,
+     "score_without": -2560.85,
+     "log_likelihood_ratio": 48.13,
+     "chanted": true
+    },
+    "12.2:speaker": {
+     "score_with": -2512.71,
+     "score_without": -2594.59,
+     "log_likelihood_ratio": 81.88,
+     "chanted": true
+    }
+   }
+  },
+  "untranscribed_speech": [
+   {
+    "region": 0,
+    "start": 1.0,
+    "end": 4.8,
+    "flagged_by": [
+     "mms_fa",
+     "vakyansh_sanskrit"
+    ],
+    "greedy_decode": {
+     "mms_fa": "bagodjidacaaktrtvalbarsasvamtuttan",
+     "vakyansh_sanskrit": "भगवद्गीतचाक्ररत्वल्वर्तस्वन्टुटन्"
+    },
+    "coverage": {
+     "mms_fa": 0.0,
+     "vakyansh_sanskrit": 0.0
+    }
+   },
+   {
+    "region": 1,
+    "start": 5.4,
+    "end": 8.3,
+    "flagged_by": [
+     "mms_fa",
+     "vakyansh_sanskrit"
+    ],
+    "greedy_decode": {
+     "mms_fa": "adatdvaadashotjaayah",
+     "vakyansh_sanskrit": "अदद्वादचोद्यायः"
+    },
+    "coverage": {
+     "mms_fa": 0.0,
+     "vakyansh_sanskrit": 0.0
+    }
+   },
+   {
+    "region": 24,
+    "start": 140.6,
+    "end": 144.5,
+    "flagged_by": [
+     "mms_fa",
+     "vakyansh_sanskrit"
+    ],
+    "greedy_decode": {
+     "mms_fa": "tagavadiitaacaapavos",
+     "vakyansh_sanskrit": "भगवदिरच्ट्वल्वर्सलवन्ट्ट्वञ्टि"
+    },
+    "coverage": {
+     "mms_fa": 0.1,
+     "vakyansh_sanskrit": 0.1
+    }
+   },
+   {
+    "region": 45,
+    "start": 282.0,
+    "end": 283.8,
+    "flagged_by": [
+     "mms_fa",
+     "vakyansh_sanskrit"
+    ],
+    "greedy_decode": {
+     "mms_fa": "omtatsat",
+     "vakyansh_sanskrit": "ओन्तच्च"
+    },
+    "coverage": {
+     "mms_fa": 0.0,
+     "vakyansh_sanskrit": 0.0
+    }
+   },
+   {
+    "region": 46,
+    "start": 284.0,
+    "end": 287.6,
+    "flagged_by": [
+     "mms_fa",
+     "vakyansh_sanskrit"
+    ],
+    "greedy_decode": {
+     "mms_fa": "idishriimatbhagavadgiidaasu",
+     "vakyansh_sanskrit": "इदिश्रीमत्भगवद्गीदात्ु"
+    },
+    "coverage": {
+     "mms_fa": 0.074,
+     "vakyansh_sanskrit": 0.045
+    }
+   },
+   {
+    "region": 47,
+    "start": 287.9,
+    "end": 291.0,
+    "flagged_by": [
+     "mms_fa",
+     "vakyansh_sanskrit"
+    ],
+    "greedy_decode": {
+     "mms_fa": "toaadasotdiaiapa",
+     "vakyansh_sanskrit": "द्वादचोध्याय्यपा"
+    },
+    "coverage": {
+     "mms_fa": 0.0,
+     "vakyansh_sanskrit": 0.125
+    }
+   }
+  ]
+ },
+ "aligners": [
+  {
+   "aligner": "mms_fa",
+   "frames": 14642,
+   "runtime_s": {
+    "emissions": 19.9,
+    "total": 20.5
+   },
+   "region_coverage": [
+    {
+     "region": 0,
+     "start": 1.0,
+     "end": 4.8,
+     "decoded": "bagodjidacaaktrtvalbarsasvamtuttan",
+     "decoded_len": 34,
+     "matched": 0,
+     "coverage": 0.0
+    },
+    {
+     "region": 1,
+     "start": 5.4,
+     "end": 8.3,
+     "decoded": "adatdvaadashotjaayah",
+     "decoded_len": 20,
+     "matched": 0,
+     "coverage": 0.0
+    },
+    {
+     "region": 2,
+     "start": 8.5,
+     "end": 10.7,
+     "decoded": "arjunauvaaja",
+     "decoded_len": 12,
+     "matched": 10,
+     "coverage": 0.833
+    },
+    {
+     "region": 3,
+     "start": 11.1,
+     "end": 17.0,
+     "decoded": "vamsadadayuktaayebhaktaasvaambalyuvaasade",
+     "decoded_len": 41,
+     "matched": 31,
+     "coverage": 0.756
+    },
+    {
+     "region": 4,
+     "start": 17.2,
+     "end": 23.8,
+     "decoded": "yecaapyakssaramavyaktamthesaamkeyogavittamah",
+     "decoded_len": 44,
+     "matched": 40,
+     "coverage": 0.909
+    },
+    {
+     "region": 5,
+     "start": 24.2,
+     "end": 26.7,
+     "decoded": "shriibhagavaanuvaaja",
+     "decoded_len": 20,
+     "matched": 15,
+     "coverage": 0.75
+    },
+    {
+     "region": 6,
+     "start": 27.1,
+     "end": 33.0,
+     "decoded": "maiyaavessyamanoyemaamnityayugdaavubaassade",
+     "decoded_len": 43,
+     "matched": 31,
+     "coverage": 0.721
+    },
+    {
+     "region": 7,
+     "start": 33.2,
+     "end": 39.5,
+     "decoded": "sraddhayaaparayobedaatemeyogdataamaamadaaga",
+     "decoded_len": 43,
+     "matched": 30,
+     "coverage": 0.698
+    },
+    {
+     "region": 8,
+     "start": 40.0,
+     "end": 46.0,
+     "decoded": "yetvaakssaramaanerdesyamaavyakrambalyubaassade",
+     "decoded_len": 46,
+     "matched": 34,
+     "coverage": 0.739
+    },
+    {
+     "region": 9,
+     "start": 46.2,
+     "end": 51.4,
+     "decoded": "sarvasradamaacimdyamjakuddastamaajaalamdhruvam",
+     "decoded_len": 46,
+     "matched": 35,
+     "coverage": 0.761
+    },
+    {
+     "region": 10,
+     "start": 52.0,
+     "end": 57.7,
+     "decoded": "sanyammemdriyagraamamsarvatrasamabuddhayakha",
+     "decoded_len": 44,
+     "matched": 39,
+     "coverage": 0.886
+    },
+    {
+     "region": 11,
+     "start": 58.0,
+     "end": 63.6,
+     "decoded": "tepraatnovamdimaamevasarvabhoudaaciderataakha",
+     "decoded_len": 45,
+     "matched": 31,
+     "coverage": 0.689
+    },
+    {
+     "region": 12,
+     "start": 64.1,
+     "end": 69.8,
+     "decoded": "kleshodhikatarastesamavyaktaashaksacetrasam",
+     "decoded_len": 43,
+     "matched": 38,
+     "coverage": 0.884
+    },
+    {
+     "region": 13,
+     "start": 70.1,
+     "end": 75.8,
+     "decoded": "avyaktaasirgadirdukamdekhavasbhiravaabyade",
+     "decoded_len": 42,
+     "matched": 33,
+     "coverage": 0.786
+    },
+    {
+     "region": 14,
+     "start": 76.2,
+     "end": 82.0,
+     "decoded": "edusarvaannikarmaannimayisamyasyamatparaaha",
+     "decoded_len": 43,
+     "matched": 36,
+     "coverage": 0.837
+    },
+    {
+     "region": 15,
+     "start": 82.3,
+     "end": 88.3,
+     "decoded": "ananyenaivayogenamaamdhyaayamdavubaasade",
+     "decoded_len": 40,
+     "matched": 32,
+     "coverage": 0.8
+    },
+    {
+     "region": 16,
+     "start": 88.9,
+     "end": 95.0,
+     "decoded": "tesamahamsamuddartamrtyusamsaarasaagara",
+     "decoded_len": 39,
+     "matched": 37,
+     "coverage": 0.949
+    },
+    {
+     "region": 17,
+     "start": 95.6,
+     "end": 101.5,
+     "decoded": "dhavaaminaciraatpaarthamaiyaaveesidacedasam",
+     "decoded_len": 43,
+     "matched": 34,
+     "coverage": 0.791
+    },
+    {
+     "region": 18,
+     "start": 102.1,
+     "end": 108.4,
+     "decoded": "maievamanaaaghatsvamayibuddhimnivesaya",
+     "decoded_len": 38,
+     "matched": 35,
+     "coverage": 0.921
+    },
+    {
+     "region": 19,
+     "start": 108.7,
+     "end": 114.9,
+     "decoded": "nivashisyacimaevaadaurdvamnasamsayakaha",
+     "decoded_len": 39,
+     "matched": 34,
+     "coverage": 0.872
+    },
+    {
+     "region": 20,
+     "start": 115.7,
+     "end": 121.0,
+     "decoded": "adacitsamsamaadhaadumnashaknosimayisthiram",
+     "decoded_len": 42,
+     "matched": 35,
+     "coverage": 0.833
+    },
+    {
+     "region": 21,
+     "start": 121.2,
+     "end": 127.1,
+     "decoded": "abhyaasayogenatadomaamiccaaptumdhanamjaya",
+     "decoded_len": 41,
+     "matched": 37,
+     "coverage": 0.902
+    },
+    {
+     "region": 22,
+     "start": 127.5,
+     "end": 133.0,
+     "decoded": "abhyaasepyasamaarthoosimatkaarmaabaaramobhraba",
+     "decoded_len": 46,
+     "matched": 37,
+     "coverage": 0.804
+    },
+    {
+     "region": 23,
+     "start": 133.4,
+     "end": 139.2,
+     "decoded": "maadarsamaabhigaarmaaanegorvanshiddhimavabsasii",
+     "decoded_len": 47,
+     "matched": 32,
+     "coverage": 0.681
+    },
+    {
+     "region": 24,
+     "start": 140.6,
+     "end": 144.5,
+     "decoded": "tagavadiitaacaapavos",
+     "decoded_len": 20,
+     "matched": 2,
+     "coverage": 0.1
+    },
+    {
+     "region": 25,
+     "start": 145.9,
+     "end": 151.8,
+     "decoded": "aadaitaadaapyasattoosikaartummagyogamaasriitaakhaa",
+     "decoded_len": 50,
+     "matched": 35,
+     "coverage": 0.7
+    },
+    {
+     "region": 26,
+     "start": 152.3,
+     "end": 158.0,
+     "decoded": "sarvakarmabhalatyaagamtadakuruyadaatmavaan",
+     "decoded_len": 42,
+     "matched": 36,
+     "coverage": 0.857
+    },
+    {
+     "region": 27,
+     "start": 158.6,
+     "end": 165.1,
+     "decoded": "shreyogijnyaanamabhyaasjnyaanadyaanamvishissyade",
+     "decoded_len": 48,
+     "matched": 37,
+     "coverage": 0.771
+    },
+    {
+     "region": 28,
+     "start": 165.4,
+     "end": 171.5,
+     "decoded": "dyaanasarmabhalatyaagayaagacaamdiranamdaram",
+     "decoded_len": 43,
+     "matched": 33,
+     "coverage": 0.767
+    },
+    {
+     "region": 29,
+     "start": 172.5,
+     "end": 178.2,
+     "decoded": "adveestasarvabuudaanamaitrakarunakevaca",
+     "decoded_len": 39,
+     "matched": 34,
+     "coverage": 0.872
+    },
+    {
+     "region": 30,
+     "start": 178.6,
+     "end": 184.5,
+     "decoded": "nirmamonirakangarasamadukasukakssami",
+     "decoded_len": 36,
+     "matched": 32,
+     "coverage": 0.889
+    },
+    {
+     "region": 31,
+     "start": 185.0,
+     "end": 190.9,
+     "decoded": "samtusstasatatamyogiyataatmadrttanishcayaka",
+     "decoded_len": 43,
+     "matched": 36,
+     "coverage": 0.837
+    },
+    {
+     "region": 32,
+     "start": 191.2,
+     "end": 197.8,
+     "decoded": "maiarpidamanoboddilyomabhaktasamepriyaka",
+     "decoded_len": 40,
+     "matched": 34,
+     "coverage": 0.85
+    },
+    {
+     "region": 33,
+     "start": 199.0,
+     "end": 205.3,
+     "decoded": "yasmaannovijadelogooanovijadecayaka",
+     "decoded_len": 35,
+     "matched": 29,
+     "coverage": 0.829
+    },
+    {
+     "region": 34,
+     "start": 205.7,
+     "end": 212.5,
+     "decoded": "harsamarsabhayotvegairmuktoyasacamepriyaha",
+     "decoded_len": 42,
+     "matched": 40,
+     "coverage": 0.952
+    },
+    {
+     "region": 35,
+     "start": 213.1,
+     "end": 219.1,
+     "decoded": "anapekssasujirdakssaudaasinogadauyathakha",
+     "decoded_len": 41,
+     "matched": 33,
+     "coverage": 0.805
+    },
+    {
+     "region": 36,
+     "start": 219.5,
+     "end": 226.4,
+     "decoded": "saaruaaarambaparityaagiyomabhaktasamepriyaha",
+     "decoded_len": 44,
+     "matched": 38,
+     "coverage": 0.864
+    },
+    {
+     "region": 37,
+     "start": 227.3,
+     "end": 232.9,
+     "decoded": "yonakhriisstcadinavessttinashocadinakaannsadii",
+     "decoded_len": 46,
+     "matched": 31,
+     "coverage": 0.674
+    },
+    {
+     "region": 38,
+     "start": 233.3,
+     "end": 239.6,
+     "decoded": "subasubhaparityaagibhagrimaanyasameepriyaha",
+     "decoded_len": 43,
+     "matched": 37,
+     "coverage": 0.86
+    },
+    {
+     "region": 39,
+     "start": 240.4,
+     "end": 246.5,
+     "decoded": "samasyatraujamitrejatathaamaanaabamaanayoho",
+     "decoded_len": 43,
+     "matched": 34,
+     "coverage": 0.791
+    },
+    {
+     "region": 40,
+     "start": 246.9,
+     "end": 253.0,
+     "decoded": "siidosnasukadukhesusamasamgavivarjitaha",
+     "decoded_len": 39,
+     "matched": 35,
+     "coverage": 0.897
+    },
+    {
+     "region": 41,
+     "start": 253.9,
+     "end": 260.5,
+     "decoded": "tulyanimdasudirmaunisamdusstoyenagenacit",
+     "decoded_len": 40,
+     "matched": 35,
+     "coverage": 0.875
+    },
+    {
+     "region": 42,
+     "start": 260.9,
+     "end": 266.9,
+     "decoded": "anikedasthiramaadirbhaagsriimaanmepriyonaraha",
+     "decoded_len": 45,
+     "matched": 35,
+     "coverage": 0.778
+    },
+    {
+     "region": 43,
+     "start": 267.5,
+     "end": 273.5,
+     "decoded": "edudharmyaamrdamidamyadopsampariyubaassade",
+     "decoded_len": 42,
+     "matched": 31,
+     "coverage": 0.738
+    },
+    {
+     "region": 44,
+     "start": 273.9,
+     "end": 281.3,
+     "decoded": "shraddadaanaamatparamabhaagsaasedivamepriyaaga",
+     "decoded_len": 46,
+     "matched": 34,
+     "coverage": 0.739
+    },
+    {
+     "region": 45,
+     "start": 282.0,
+     "end": 283.8,
+     "decoded": "omtatsat",
+     "decoded_len": 8,
+     "matched": 0,
+     "coverage": 0.0
+    },
+    {
+     "region": 46,
+     "start": 284.0,
+     "end": 287.6,
+     "decoded": "idishriimatbhagavadgiidaasu",
+     "decoded_len": 27,
+     "matched": 2,
+     "coverage": 0.074
+    },
+    {
+     "region": 47,
+     "start": 287.9,
+     "end": 291.0,
+     "decoded": "toaadasotdiaiapa",
+     "decoded_len": 16,
+     "matched": 0,
+     "coverage": 0.0
+    }
+   ],
+   "untranscribed_region_indices": [
+    0,
+    1,
+    24,
+    45,
+    46,
+    47
+   ],
+   "optional_units": {
+    "12.1:speaker": {
+     "score_with": -1543.87,
+     "score_without": -1567.51,
+     "log_likelihood_ratio": 23.64,
+     "chanted": true
+    },
+    "12.2:speaker": {
+     "score_with": -1543.87,
+     "score_without": -1609.41,
+     "log_likelihood_ratio": 65.54,
+     "chanted": true
+    }
+   },
+   "units_aligned": [
+    "12.1:speaker",
+    "12.1",
+    "12.2:speaker",
+    "12.2",
+    "12.3",
+    "12.4",
+    "12.5",
+    "12.6",
+    "12.7",
+    "12.8",
+    "12.9",
+    "12.10",
+    "12.11",
+    "12.12",
+    "12.13",
+    "12.14",
+    "12.15",
+    "12.16",
+    "12.17",
+    "12.18",
+    "12.19",
+    "12.20"
+   ],
+   "path_score": -1543.87,
+   "tokens": [
+    {
+     "unit": "12.1:speaker",
+     "idx": 0,
+     "text": "arjuna",
+     "start": 8.64,
+     "end": 9.24,
+     "score": -0.10973643871149756
+    },
+    {
+     "unit": "12.1:speaker",
+     "idx": 1,
+     "text": "uvāca",
+     "start": 9.44,
+     "end": 10.06,
+     "score": -1.0098995114226312
+    },
+    {
+     "unit": "12.1",
+     "idx": 0,
+     "text": "evaṃ",
+     "start": 11.36,
+     "end": 11.84,
+     "score": -0.5548082559267812
+    },
+    {
+     "unit": "12.1",
+     "idx": 1,
+     "text": "satatayuktā",
+     "start": 12.040000000000001,
+     "end": 13.16,
+     "score": -0.4782759128154989
+    },
+    {
+     "unit": "12.1",
+     "idx": 2,
+     "text": "ye",
+     "start": 13.48,
+     "end": 13.6,
+     "score": -0.08252714648657289
+    },
+    {
+     "unit": "12.1",
+     "idx": 3,
+     "text": "bhaktās",
+     "start": 13.96,
+     "end": 14.68,
+     "score": -0.7574109019875885
+    },
+    {
+     "unit": "12.1",
+     "idx": 4,
+     "text": "tvāṃ",
+     "start": 14.76,
+     "end": 15.14,
+     "score": -0.36588007019171176
+    },
+    {
+     "unit": "12.1",
+     "idx": 5,
+     "text": "paryupāsate",
+     "start": 15.200000000000001,
+     "end": 16.44,
+     "score": -1.4458955630924941
+    },
+    {
+     "unit": "12.1",
+     "idx": 6,
+     "text": "ye",
+     "start": 17.34,
+     "end": 17.44,
+     "score": -0.11039719772939074
+    },
+    {
+     "unit": "12.1",
+     "idx": 7,
+     "text": "cāpy",
+     "start": 17.740000000000002,
+     "end": 18.3,
+     "score": -0.0639121553061476
+    },
+    {
+     "unit": "12.1",
+     "idx": 8,
+     "text": "akṣaram",
+     "start": 18.36,
+     "end": 19.08,
+     "score": -0.0319027235421088
+    },
+    {
+     "unit": "12.1",
+     "idx": 9,
+     "text": "avyaktaṃ",
+     "start": 19.12,
+     "end": 20.16,
+     "score": -0.08365704047779542
+    },
+    {
+     "unit": "12.1",
+     "idx": 10,
+     "text": "teṣāṃ",
+     "start": 20.34,
+     "end": 21.12,
+     "score": -0.15215365438070458
+    },
+    {
+     "unit": "12.1",
+     "idx": 11,
+     "text": "ke",
+     "start": 21.22,
+     "end": 21.34,
+     "score": -0.06747189911077735
+    },
+    {
+     "unit": "12.1",
+     "idx": 12,
+     "text": "yogavittamāḥ",
+     "start": 21.62,
+     "end": 23.2,
+     "score": -0.09894597388754489
+    },
+    {
+     "unit": "12.2:speaker",
+     "idx": 0,
+     "text": "śrībhagavān",
+     "start": 24.26,
+     "end": 25.48,
+     "score": -0.022816740236992702
+    },
+    {
+     "unit": "12.2:speaker",
+     "idx": 1,
+     "text": "uvāca",
+     "start": 25.54,
+     "end": 26.14,
+     "score": -0.9808789808134106
+    },
+    {
+     "unit": "12.2",
+     "idx": 0,
+     "text": "mayy",
+     "start": 27.24,
+     "end": 27.639999999999997,
+     "score": -0.5611752830137403
+    },
+    {
+     "unit": "12.2",
+     "idx": 1,
+     "text": "āveśya",
+     "start": 27.7,
+     "end": 28.619999999999997,
+     "score": -0.11133158994405008
+    },
+    {
+     "unit": "12.2",
+     "idx": 2,
+     "text": "mano",
+     "start": 28.7,
+     "end": 29.02,
+     "score": -0.0855570464761077
+    },
+    {
+     "unit": "12.2",
+     "idx": 3,
+     "text": "ye",
+     "start": 29.34,
+     "end": 29.439999999999998,
+     "score": -0.059053810009376546
+    },
+    {
+     "unit": "12.2",
+     "idx": 4,
+     "text": "māṃ",
+     "start": 29.72,
+     "end": 30.06,
+     "score": -0.04351288831283478
+    },
+    {
+     "unit": "12.2",
+     "idx": 5,
+     "text": "nityayuktā",
+     "start": 30.14,
+     "end": 31.179999999999996,
+     "score": -0.5221593511732947
+    },
+    {
+     "unit": "12.2",
+     "idx": 6,
+     "text": "upāsate",
+     "start": 31.599999999999998,
+     "end": 32.440000000000005,
+     "score": -1.0148564492076353
+    },
+    {
+     "unit": "12.2",
+     "idx": 7,
+     "text": "śraddhayā",
+     "start": 33.26,
+     "end": 33.9,
+     "score": -0.13091096354593829
+    },
+    {
+     "unit": "12.2",
+     "idx": 8,
+     "text": "parayopetās",
+     "start": 34.239999999999995,
+     "end": 35.86,
+     "score": -0.9909339506646121
+    },
+    {
+     "unit": "12.2",
+     "idx": 9,
+     "text": "te",
+     "start": 35.94,
+     "end": 36.04,
+     "score": -0.2178432539643611
+    },
+    {
+     "unit": "12.2",
+     "idx": 10,
+     "text": "me",
+     "start": 36.339999999999996,
+     "end": 36.440000000000005,
+     "score": -0.10793061321947958
+    },
+    {
+     "unit": "12.2",
+     "idx": 11,
+     "text": "yuktatamā",
+     "start": 36.82,
+     "end": 37.940000000000005,
+     "score": -0.6469217164869379
+    },
+    {
+     "unit": "12.2",
+     "idx": 12,
+     "text": "matāḥ",
+     "start": 38.12,
+     "end": 38.800000000000004,
+     "score": -1.056835417928969
+    },
+    {
+     "unit": "12.3",
+     "idx": 0,
+     "text": "ye",
+     "start": 40.1,
+     "end": 40.220000000000006,
+     "score": -0.08654316704439953
+    },
+    {
+     "unit": "12.3",
+     "idx": 1,
+     "text": "tv",
+     "start": 40.76,
+     "end": 40.86,
+     "score": -0.18948128202918887
+    },
+    {
+     "unit": "12.3",
+     "idx": 2,
+     "text": "akṣaram",
+     "start": 40.9,
+     "end": 41.7,
+     "score": -0.15577683780488544
+    },
+    {
+     "unit": "12.3",
+     "idx": 3,
+     "text": "anirdeśyam",
+     "start": 41.739999999999995,
+     "end": 42.96,
+     "score": -0.20354946551281614
+    },
+    {
+     "unit": "12.3",
+     "idx": 4,
+     "text": "avyaktaṃ",
+     "start": 42.980000000000004,
+     "end": 44.02,
+     "score": -0.8337927905099933
+    },
+    {
+     "unit": "12.3",
+     "idx": 5,
+     "text": "paryupāsate",
+     "start": 44.16,
+     "end": 45.46,
+     "score": -1.248073449135103
+    },
+    {
+     "unit": "12.3",
+     "idx": 6,
+     "text": "sarvatragam",
+     "start": 46.3,
+     "end": 47.46,
+     "score": -0.2651114321558718
+    },
+    {
+     "unit": "12.3",
+     "idx": 7,
+     "text": "acintyaṃ",
+     "start": 47.5,
+     "end": 48.34,
+     "score": -0.4166435710964223
+    },
+    {
+     "unit": "12.3",
+     "idx": 8,
+     "text": "ca",
+     "start": 48.5,
+     "end": 48.62,
+     "score": -2.146450588846797
+    },
+    {
+     "unit": "12.3",
+     "idx": 9,
+     "text": "kūṭastham",
+     "start": 48.739999999999995,
+     "end": 49.74,
+     "score": -0.6868821058920473
+    },
+    {
+     "unit": "12.3",
+     "idx": 10,
+     "text": "acalaṃ",
+     "start": 49.8,
+     "end": 50.38,
+     "score": -0.5310207245132842
+    },
+    {
+     "unit": "12.3",
+     "idx": 11,
+     "text": "dhruvam",
+     "start": 50.54,
+     "end": 50.980000000000004,
+     "score": -0.21175146475272028
+    },
+    {
+     "unit": "12.4",
+     "idx": 0,
+     "text": "saṃniyamyendriyagrāmaṃ",
+     "start": 52.02,
+     "end": 54.760000000000005,
+     "score": -0.6171308838292392
+    },
+    {
+     "unit": "12.4",
+     "idx": 1,
+     "text": "sarvatra",
+     "start": 54.940000000000005,
+     "end": 55.800000000000004,
+     "score": -0.011097255301433125
+    },
+    {
+     "unit": "12.4",
+     "idx": 2,
+     "text": "samabuddhayaḥ",
+     "start": 55.92,
+     "end": 57.160000000000004,
+     "score": -0.12871674657835505
+    },
+    {
+     "unit": "12.4",
+     "idx": 3,
+     "text": "te",
+     "start": 58.14,
+     "end": 58.220000000000006,
+     "score": -0.08445614154510833
+    },
+    {
+     "unit": "12.4",
+     "idx": 4,
+     "text": "prāpnuvanti",
+     "start": 58.5,
+     "end": 59.580000000000005,
+     "score": -1.1268524730102902
+    },
+    {
+     "unit": "12.4",
+     "idx": 5,
+     "text": "mām",
+     "start": 59.660000000000004,
+     "end": 60.10000000000001,
+     "score": -0.01863886480459073
+    },
+    {
+     "unit": "12.4",
+     "idx": 6,
+     "text": "eva",
+     "start": 60.18000000000001,
+     "end": 60.580000000000005,
+     "score": -0.11663267240490754
+    },
+    {
+     "unit": "12.4",
+     "idx": 7,
+     "text": "sarvabhūtahite",
+     "start": 60.72,
+     "end": 62.18000000000001,
+     "score": -0.7272457644154954
+    },
+    {
+     "unit": "12.4",
+     "idx": 8,
+     "text": "ratāḥ",
+     "start": 62.440000000000005,
+     "end": 63.040000000000006,
+     "score": -0.27568723191251476
+    },
+    {
+     "unit": "12.5",
+     "idx": 0,
+     "text": "kleśo",
+     "start": 64.14,
+     "end": 64.67999999999999,
+     "score": -0.0687900575158875
+    },
+    {
+     "unit": "12.5",
+     "idx": 1,
+     "text": "'dhikataras",
+     "start": 64.96000000000001,
+     "end": 65.82,
+     "score": -0.057516394414836206
+    },
+    {
+     "unit": "12.5",
+     "idx": 2,
+     "text": "teṣām",
+     "start": 65.96000000000001,
+     "end": 66.74,
+     "score": -0.05063683060520456
+    },
+    {
+     "unit": "12.5",
+     "idx": 3,
+     "text": "avyaktāsaktacetasām",
+     "start": 66.84,
+     "end": 69.58,
+     "score": -0.16987695763321273
+    },
+    {
+     "unit": "12.5",
+     "idx": 4,
+     "text": "avyaktā",
+     "start": 70.24000000000001,
+     "end": 71.06,
+     "score": -0.04114042801576214
+    },
+    {
+     "unit": "12.5",
+     "idx": 5,
+     "text": "hi",
+     "start": 71.32000000000001,
+     "end": 71.44,
+     "score": -0.8751873043022806
+    },
+    {
+     "unit": "12.5",
+     "idx": 6,
+     "text": "gatir",
+     "start": 71.58,
+     "end": 72.04,
+     "score": -0.7642740077725939
+    },
+    {
+     "unit": "12.5",
+     "idx": 7,
+     "text": "duḥkhaṃ",
+     "start": 72.18,
+     "end": 72.78,
+     "score": -0.3809138676992069
+    },
+    {
+     "unit": "12.5",
+     "idx": 8,
+     "text": "dehavadbhir",
+     "start": 73.02000000000001,
+     "end": 74.26,
+     "score": -0.46354906397334067
+    },
+    {
+     "unit": "12.5",
+     "idx": 9,
+     "text": "avāpyate",
+     "start": 74.34,
+     "end": 75.26,
+     "score": -0.8219418133867851
+    },
+    {
+     "unit": "12.6",
+     "idx": 0,
+     "text": "ye",
+     "start": 76.26,
+     "end": 76.36,
+     "score": -0.5446964233449434
+    },
+    {
+     "unit": "12.6",
+     "idx": 1,
+     "text": "tu",
+     "start": 76.6,
+     "end": 76.67999999999999,
+     "score": -1.8956105519950914
+    },
+    {
+     "unit": "12.6",
+     "idx": 2,
+     "text": "sarvāṇi",
+     "start": 76.82,
+     "end": 77.78,
+     "score": -0.13189674540201207
+    },
+    {
+     "unit": "12.6",
+     "idx": 3,
+     "text": "karmāṇi",
+     "start": 77.9,
+     "end": 78.78,
+     "score": -0.1029031977939582
+    },
+    {
+     "unit": "12.6",
+     "idx": 4,
+     "text": "mayi",
+     "start": 78.92,
+     "end": 79.24,
+     "score": -0.04810836498289063
+    },
+    {
+     "unit": "12.6",
+     "idx": 5,
+     "text": "saṃnyasya",
+     "start": 79.38,
+     "end": 80.32,
+     "score": -0.23295858593641805
+    },
+    {
+     "unit": "12.6",
+     "idx": 6,
+     "text": "matparāḥ",
+     "start": 80.42,
+     "end": 81.42,
+     "score": -0.058675036245297706
+    },
+    {
+     "unit": "12.6",
+     "idx": 7,
+     "text": "ananyenaiva",
+     "start": 82.44,
+     "end": 83.92,
+     "score": -0.15525437354705532
+    },
+    {
+     "unit": "12.6",
+     "idx": 8,
+     "text": "yogena",
+     "start": 84.04,
+     "end": 85.06,
+     "score": -0.13245761152924754
+    },
+    {
+     "unit": "12.6",
+     "idx": 9,
+     "text": "māṃ",
+     "start": 85.16,
+     "end": 85.56,
+     "score": -0.1054999430638786
+    },
+    {
+     "unit": "12.6",
+     "idx": 10,
+     "text": "dhyāyanta",
+     "start": 85.68,
+     "end": 86.74,
+     "score": -0.4903860820630512
+    },
+    {
+     "unit": "12.6",
+     "idx": 11,
+     "text": "upāsate",
+     "start": 86.9,
+     "end": 87.78,
+     "score": -1.1437076347800599
+    },
+    {
+     "unit": "12.7",
+     "idx": 0,
+     "text": "teṣām",
+     "start": 89.0,
+     "end": 89.89999999999999,
+     "score": -0.17537073212219484
+    },
+    {
+     "unit": "12.7",
+     "idx": 1,
+     "text": "ahaṃ",
+     "start": 89.94,
+     "end": 90.3,
+     "score": -0.0766787792606431
+    },
+    {
+     "unit": "12.7",
+     "idx": 2,
+     "text": "samuddhartā",
+     "start": 90.6,
+     "end": 91.72,
+     "score": -0.27547043390730197
+    },
+    {
+     "unit": "12.7",
+     "idx": 3,
+     "text": "mṛtyusaṃsārasāgarāt",
+     "start": 92.06,
+     "end": 94.8,
+     "score": -0.09360960450656389
+    },
+    {
+     "unit": "12.7",
+     "idx": 4,
+     "text": "bhavāmi",
+     "start": 95.72,
+     "end": 96.7,
+     "score": -0.44886705175618186
+    },
+    {
+     "unit": "12.7",
+     "idx": 5,
+     "text": "nacirāt",
+     "start": 96.86,
+     "end": 97.67999999999999,
+     "score": -0.10261193353743543
+    },
+    {
+     "unit": "12.7",
+     "idx": 6,
+     "text": "pārtha",
+     "start": 97.78,
+     "end": 98.33999999999999,
+     "score": -0.11600347013908203
+    },
+    {
+     "unit": "12.7",
+     "idx": 7,
+     "text": "mayy",
+     "start": 98.44,
+     "end": 98.88,
+     "score": -0.8984305353364592
+    },
+    {
+     "unit": "12.7",
+     "idx": 8,
+     "text": "āveśitacetasām",
+     "start": 98.96000000000001,
+     "end": 101.26,
+     "score": -0.48676129755613295
+    },
+    {
+     "unit": "12.8",
+     "idx": 0,
+     "text": "mayy",
+     "start": 102.28,
+     "end": 102.72,
+     "score": -0.956301104731454
+    },
+    {
+     "unit": "12.8",
+     "idx": 1,
+     "text": "eva",
+     "start": 102.82,
+     "end": 103.33999999999999,
+     "score": -0.0851571909972496
+    },
+    {
+     "unit": "12.8",
+     "idx": 2,
+     "text": "mana",
+     "start": 103.44,
+     "end": 103.74,
+     "score": -0.08650161212350846
+    },
+    {
+     "unit": "12.8",
+     "idx": 3,
+     "text": "ādhatsva",
+     "start": 104.14,
+     "end": 105.19999999999999,
+     "score": -0.37286922636380826
+    },
+    {
+     "unit": "12.8",
+     "idx": 4,
+     "text": "mayi",
+     "start": 105.6,
+     "end": 105.94,
+     "score": -0.20471377253757136
+    },
+    {
+     "unit": "12.8",
+     "idx": 5,
+     "text": "buddhiṃ",
+     "start": 106.08,
+     "end": 106.67999999999999,
+     "score": -0.10519787928437307
+    },
+    {
+     "unit": "12.8",
+     "idx": 6,
+     "text": "niveśaya",
+     "start": 106.86,
+     "end": 107.88,
+     "score": -0.07005392855635921
+    },
+    {
+     "unit": "12.8",
+     "idx": 7,
+     "text": "nivasiṣyasi",
+     "start": 108.82,
+     "end": 110.3,
+     "score": -0.17778749311165495
+    },
+    {
+     "unit": "12.8",
+     "idx": 8,
+     "text": "mayy",
+     "start": 110.72,
+     "end": 111.17999999999999,
+     "score": -0.7738574738006488
+    },
+    {
+     "unit": "12.8",
+     "idx": 9,
+     "text": "eva",
+     "start": 111.24,
+     "end": 111.69999999999999,
+     "score": -0.16579952396490633
+    },
+    {
+     "unit": "12.8",
+     "idx": 10,
+     "text": "ata",
+     "start": 111.96,
+     "end": 112.19999999999999,
+     "score": -1.030487738049987
+    },
+    {
+     "unit": "12.8",
+     "idx": 11,
+     "text": "ūrdhvaṃ",
+     "start": 112.39999999999999,
+     "end": 112.99999999999999,
+     "score": -0.22067430740117827
+    },
+    {
+     "unit": "12.8",
+     "idx": 12,
+     "text": "na",
+     "start": 113.14,
+     "end": 113.24,
+     "score": -0.03780546948832838
+    },
+    {
+     "unit": "12.8",
+     "idx": 13,
+     "text": "saṃśayaḥ",
+     "start": 113.34,
+     "end": 114.52,
+     "score": -0.13550541627929363
+    },
+    {
+     "unit": "12.9",
+     "idx": 0,
+     "text": "atha",
+     "start": 115.82,
+     "end": 116.03999999999999,
+     "score": -1.155737640353083
+    },
+    {
+     "unit": "12.9",
+     "idx": 1,
+     "text": "cittaṃ",
+     "start": 116.14,
+     "end": 116.72,
+     "score": -0.31096488631540625
+    },
+    {
+     "unit": "12.9",
+     "idx": 2,
+     "text": "samādhātuṃ",
+     "start": 116.92,
+     "end": 118.11999999999999,
+     "score": -0.2820935587504716
+    },
+    {
+     "unit": "12.9",
+     "idx": 3,
+     "text": "na",
+     "start": 118.34,
+     "end": 118.42,
+     "score": -0.021208474200499355
+    },
+    {
+     "unit": "12.9",
+     "idx": 4,
+     "text": "śaknoṣi",
+     "start": 118.52,
+     "end": 119.52,
+     "score": -0.03212844343893403
+    },
+    {
+     "unit": "12.9",
+     "idx": 5,
+     "text": "mayi",
+     "start": 119.64,
+     "end": 119.96,
+     "score": -0.2144106187665478
+    },
+    {
+     "unit": "12.9",
+     "idx": 6,
+     "text": "sthiram",
+     "start": 120.08,
+     "end": 120.61999999999999,
+     "score": -0.05319706487166468
+    },
+    {
+     "unit": "12.9",
+     "idx": 7,
+     "text": "abhyāsayogena",
+     "start": 121.34,
+     "end": 123.1,
+     "score": -0.051667416220538484
+    },
+    {
+     "unit": "12.9",
+     "idx": 8,
+     "text": "tato",
+     "start": 123.2,
+     "end": 123.49999999999999,
+     "score": -0.861334195411565
+    },
+    {
+     "unit": "12.9",
+     "idx": 9,
+     "text": "mām",
+     "start": 123.82,
+     "end": 124.3,
+     "score": -0.02342910061534743
+    },
+    {
+     "unit": "12.9",
+     "idx": 10,
+     "text": "icchāptuṃ",
+     "start": 124.36,
+     "end": 125.32,
+     "score": -0.573967816895268
+    },
+    {
+     "unit": "12.9",
+     "idx": 11,
+     "text": "dhanaṃjaya",
+     "start": 125.56,
+     "end": 126.58,
+     "score": -0.14618336429369677
+    },
+    {
+     "unit": "12.10",
+     "idx": 0,
+     "text": "abhyāse",
+     "start": 127.67999999999999,
+     "end": 128.58,
+     "score": -0.1515079139761705
+    },
+    {
+     "unit": "12.10",
+     "idx": 1,
+     "text": "'py",
+     "start": 128.85999999999999,
+     "end": 128.96,
+     "score": -0.3543366074218956
+    },
+    {
+     "unit": "12.10",
+     "idx": 2,
+     "text": "asamartho",
+     "start": 129.0,
+     "end": 129.88,
+     "score": -0.17782518591988847
+    },
+    {
+     "unit": "12.10",
+     "idx": 3,
+     "text": "'si",
+     "start": 130.2,
+     "end": 130.3,
+     "score": -0.10196244564483983
+    },
+    {
+     "unit": "12.10",
+     "idx": 4,
+     "text": "matkarmaparamo",
+     "start": 130.44,
+     "end": 131.82000000000002,
+     "score": -0.19614455273363016
+    },
+    {
+     "unit": "12.10",
+     "idx": 5,
+     "text": "bhava",
+     "start": 132.2,
+     "end": 132.52,
+     "score": -0.28789295359212913
+    },
+    {
+     "unit": "12.10",
+     "idx": 6,
+     "text": "madartham",
+     "start": 133.52,
+     "end": 134.38,
+     "score": -0.31421128345495236
+    },
+    {
+     "unit": "12.10",
+     "idx": 7,
+     "text": "api",
+     "start": 134.44,
+     "end": 134.66,
+     "score": -1.6264129697416854
+    },
+    {
+     "unit": "12.10",
+     "idx": 8,
+     "text": "karmāṇi",
+     "start": 134.76,
+     "end": 135.64000000000001,
+     "score": -0.37505676091440626
+    },
+    {
+     "unit": "12.10",
+     "idx": 9,
+     "text": "kurvan",
+     "start": 135.74,
+     "end": 136.32000000000002,
+     "score": -1.1790965075941446
+    },
+    {
+     "unit": "12.10",
+     "idx": 10,
+     "text": "siddhim",
+     "start": 136.57999999999998,
+     "end": 137.18,
+     "score": -0.12536279938472242
+    },
+    {
+     "unit": "12.10",
+     "idx": 11,
+     "text": "avāpsyasi",
+     "start": 137.24,
+     "end": 138.46,
+     "score": -0.4604215268170198
+    },
+    {
+     "unit": "12.11",
+     "idx": 0,
+     "text": "athaitad",
+     "start": 145.96,
+     "end": 146.78,
+     "score": -0.5761063717872529
+    },
+    {
+     "unit": "12.11",
+     "idx": 1,
+     "text": "apy",
+     "start": 146.84,
+     "end": 147.20000000000002,
+     "score": -0.4837220107666453
+    },
+    {
+     "unit": "12.11",
+     "idx": 2,
+     "text": "aśakto",
+     "start": 147.22,
+     "end": 147.9,
+     "score": -0.3933239861518934
+    },
+    {
+     "unit": "12.11",
+     "idx": 3,
+     "text": "'si",
+     "start": 148.22,
+     "end": 148.34,
+     "score": -0.11228725943422478
+    },
+    {
+     "unit": "12.11",
+     "idx": 4,
+     "text": "kartuṃ",
+     "start": 148.48,
+     "end": 149.1,
+     "score": -0.15636148079292045
+    },
+    {
+     "unit": "12.11",
+     "idx": 5,
+     "text": "madyogam",
+     "start": 149.22,
+     "end": 150.3,
+     "score": -0.28326042328782675
+    },
+    {
+     "unit": "12.11",
+     "idx": 6,
+     "text": "āśritaḥ",
+     "start": 150.35999999999999,
+     "end": 151.24,
+     "score": -0.1607115783875727
+    },
+    {
+     "unit": "12.11",
+     "idx": 7,
+     "text": "sarvakarmaphalatyāgaṃ",
+     "start": 152.35000000000002,
+     "end": 154.79000000000002,
+     "score": -0.5182506314462719
+    },
+    {
+     "unit": "12.11",
+     "idx": 8,
+     "text": "tataḥ",
+     "start": 155.03,
+     "end": 155.51000000000002,
+     "score": -2.298628503538824
+    },
+    {
+     "unit": "12.11",
+     "idx": 9,
+     "text": "kuru",
+     "start": 155.65,
+     "end": 155.97000000000003,
+     "score": -0.21147932402591973
+    },
+    {
+     "unit": "12.11",
+     "idx": 10,
+     "text": "yatātmavān",
+     "start": 156.09,
+     "end": 157.71,
+     "score": -0.36522331344247483
+    },
+    {
+     "unit": "12.12",
+     "idx": 0,
+     "text": "śreyo",
+     "start": 158.65,
+     "end": 159.29000000000002,
+     "score": -0.04238128521801484
+    },
+    {
+     "unit": "12.12",
+     "idx": 1,
+     "text": "hi",
+     "start": 159.61,
+     "end": 159.73000000000002,
+     "score": -0.7802645982619302
+    },
+    {
+     "unit": "12.12",
+     "idx": 2,
+     "text": "jñānam",
+     "start": 159.87,
+     "end": 160.63000000000002,
+     "score": -0.2517284256749797
+    },
+    {
+     "unit": "12.12",
+     "idx": 3,
+     "text": "abhyāsāj",
+     "start": 160.73000000000002,
+     "end": 161.85000000000002,
+     "score": -0.3066691537391558
+    },
+    {
+     "unit": "12.12",
+     "idx": 4,
+     "text": "jñānād",
+     "start": 161.93,
+     "end": 162.71,
+     "score": -2.194946983574837
+    },
+    {
+     "unit": "12.12",
+     "idx": 5,
+     "text": "dhyānaṃ",
+     "start": 162.81,
+     "end": 163.43000000000004,
+     "score": -0.6716909941708344
+    },
+    {
+     "unit": "12.12",
+     "idx": 6,
+     "text": "viśiṣyate",
+     "start": 163.59,
+     "end": 164.59000000000003,
+     "score": -0.5004443895221056
+    },
+    {
+     "unit": "12.12",
+     "idx": 7,
+     "text": "dhyānāt",
+     "start": 165.51000000000002,
+     "end": 166.35000000000002,
+     "score": -1.213181728169302
+    },
+    {
+     "unit": "12.12",
+     "idx": 8,
+     "text": "karmaphalatyāgas",
+     "start": 166.47,
+     "end": 168.35000000000002,
+     "score": -1.0734442519723693
+    },
+    {
+     "unit": "12.12",
+     "idx": 9,
+     "text": "tyāgāc",
+     "start": 168.47000000000003,
+     "end": 169.35000000000002,
+     "score": -1.4419133865002254
+    },
+    {
+     "unit": "12.12",
+     "idx": 10,
+     "text": "chāntir",
+     "start": 169.43,
+     "end": 170.15000000000003,
+     "score": -1.5359147081867903
+    },
+    {
+     "unit": "12.12",
+     "idx": 11,
+     "text": "anantaram",
+     "start": 170.21,
+     "end": 171.17000000000002,
+     "score": -0.6161514591689642
+    },
+    {
+     "unit": "12.13",
+     "idx": 0,
+     "text": "adveṣṭā",
+     "start": 172.67000000000002,
+     "end": 173.55,
+     "score": -0.17728214154133615
+    },
+    {
+     "unit": "12.13",
+     "idx": 1,
+     "text": "sarvabhūtānāṃ",
+     "start": 173.81,
+     "end": 175.39000000000001,
+     "score": -0.5507021197681449
+    },
+    {
+     "unit": "12.13",
+     "idx": 2,
+     "text": "maitraḥ",
+     "start": 175.47000000000003,
+     "end": 176.27,
+     "score": -0.7994136201924135
+    },
+    {
+     "unit": "12.13",
+     "idx": 3,
+     "text": "karuṇa",
+     "start": 176.39000000000001,
+     "end": 176.85000000000002,
+     "score": -0.01725693078159565
+    },
+    {
+     "unit": "12.13",
+     "idx": 4,
+     "text": "eva",
+     "start": 177.07000000000002,
+     "end": 177.43000000000004,
+     "score": -0.045376041155098835
+    },
+    {
+     "unit": "12.13",
+     "idx": 5,
+     "text": "ca",
+     "start": 177.53,
+     "end": 177.67000000000002,
+     "score": -0.24887594131195767
+    },
+    {
+     "unit": "12.13",
+     "idx": 6,
+     "text": "nirmamo",
+     "start": 178.66,
+     "end": 179.36,
+     "score": -0.1016807937353434
+    },
+    {
+     "unit": "12.13",
+     "idx": 7,
+     "text": "nirahaṃkāraḥ",
+     "start": 179.82,
+     "end": 181.36,
+     "score": -1.2903053911183522
+    },
+    {
+     "unit": "12.13",
+     "idx": 8,
+     "text": "samaduḥkhasukhaḥ",
+     "start": 181.52,
+     "end": 183.16000000000003,
+     "score": -1.2214373119302686
+    },
+    {
+     "unit": "12.13",
+     "idx": 9,
+     "text": "kṣamī",
+     "start": 183.26000000000002,
+     "end": 183.78000000000003,
+     "score": -0.10465369655455208
+    },
+    {
+     "unit": "12.14",
+     "idx": 0,
+     "text": "saṃtuṣṭaḥ",
+     "start": 185.08,
+     "end": 186.12,
+     "score": -0.820532197232584
+    },
+    {
+     "unit": "12.14",
+     "idx": 1,
+     "text": "satataṃ",
+     "start": 186.18,
+     "end": 186.8,
+     "score": -0.1774421378845544
+    },
+    {
+     "unit": "12.14",
+     "idx": 2,
+     "text": "yogī",
+     "start": 186.98000000000002,
+     "end": 187.50000000000003,
+     "score": -0.13689024212204937
+    },
+    {
+     "unit": "12.14",
+     "idx": 3,
+     "text": "yatātmā",
+     "start": 187.86,
+     "end": 188.68,
+     "score": -0.2779597760493026
+    },
+    {
+     "unit": "12.14",
+     "idx": 4,
+     "text": "dṛḍhaniścayaḥ",
+     "start": 189.02,
+     "end": 190.28,
+     "score": -0.7547851403396522
+    },
+    {
+     "unit": "12.14",
+     "idx": 5,
+     "text": "mayy",
+     "start": 191.34,
+     "end": 191.70000000000002,
+     "score": -0.8856432744522399
+    },
+    {
+     "unit": "12.14",
+     "idx": 6,
+     "text": "arpitamanobuddhir",
+     "start": 191.8,
+     "end": 193.86,
+     "score": -0.6990432141927462
+    },
+    {
+     "unit": "12.14",
+     "idx": 7,
+     "text": "yo",
+     "start": 194.0,
+     "end": 194.12,
+     "score": -0.1724589647750816
+    },
+    {
+     "unit": "12.14",
+     "idx": 8,
+     "text": "madbhaktaḥ",
+     "start": 194.5,
+     "end": 195.66000000000003,
+     "score": -0.9831981502347776
+    },
+    {
+     "unit": "12.14",
+     "idx": 9,
+     "text": "sa",
+     "start": 195.78,
+     "end": 195.92000000000002,
+     "score": -0.10122975429474429
+    },
+    {
+     "unit": "12.14",
+     "idx": 10,
+     "text": "me",
+     "start": 196.02,
+     "end": 196.14000000000001,
+     "score": -0.18894814184578088
+    },
+    {
+     "unit": "12.14",
+     "idx": 11,
+     "text": "priyaḥ",
+     "start": 196.46,
+     "end": 197.04000000000002,
+     "score": -0.5407365345764041
+    },
+    {
+     "unit": "12.15",
+     "idx": 0,
+     "text": "yasmān",
+     "start": 199.12,
+     "end": 199.9,
+     "score": -0.37565264954265104
+    },
+    {
+     "unit": "12.15",
+     "idx": 1,
+     "text": "nodvijate",
+     "start": 199.98000000000002,
+     "end": 200.86,
+     "score": -0.41616052593963776
+    },
+    {
+     "unit": "12.15",
+     "idx": 2,
+     "text": "loko",
+     "start": 201.16,
+     "end": 201.70000000000002,
+     "score": -0.4833973145755257
+    },
+    {
+     "unit": "12.15",
+     "idx": 3,
+     "text": "lokān",
+     "start": 202.1,
+     "end": 202.9,
+     "score": -0.9215636433263648
+    },
+    {
+     "unit": "12.15",
+     "idx": 4,
+     "text": "nodvijate",
+     "start": 202.98000000000002,
+     "end": 203.98000000000002,
+     "score": -0.6809752511045777
+    },
+    {
+     "unit": "12.15",
+     "idx": 5,
+     "text": "ca",
+     "start": 204.28,
+     "end": 204.38000000000002,
+     "score": -0.30507104636681726
+    },
+    {
+     "unit": "12.15",
+     "idx": 6,
+     "text": "yaḥ",
+     "start": 204.5,
+     "end": 204.72000000000003,
+     "score": -1.1577361891995117
+    },
+    {
+     "unit": "12.15",
+     "idx": 7,
+     "text": "harṣāmarṣabhayodvegair",
+     "start": 205.78,
+     "end": 208.84,
+     "score": -0.16894417097791203
+    },
+    {
+     "unit": "12.15",
+     "idx": 8,
+     "text": "mukto",
+     "start": 208.94,
+     "end": 209.62,
+     "score": -0.18031869103341983
+    },
+    {
+     "unit": "12.15",
+     "idx": 9,
+     "text": "yaḥ",
+     "start": 209.96,
+     "end": 210.26000000000002,
+     "score": -2.1755050623379764
+    },
+    {
+     "unit": "12.15",
+     "idx": 10,
+     "text": "sa",
+     "start": 210.38,
+     "end": 210.5,
+     "score": -0.063713732091677
+    },
+    {
+     "unit": "12.15",
+     "idx": 11,
+     "text": "ca",
+     "start": 210.62,
+     "end": 210.72,
+     "score": -0.2555955612396494
+    },
+    {
+     "unit": "12.15",
+     "idx": 12,
+     "text": "me",
+     "start": 210.82,
+     "end": 210.92000000000002,
+     "score": -0.07249589861190636
+    },
+    {
+     "unit": "12.15",
+     "idx": 13,
+     "text": "priyaḥ",
+     "start": 211.3,
+     "end": 211.84,
+     "score": -0.08087704171824073
+    },
+    {
+     "unit": "12.16",
+     "idx": 0,
+     "text": "anapekṣaḥ",
+     "start": 213.2,
+     "end": 214.3,
+     "score": -0.6546272540149158
+    },
+    {
+     "unit": "12.16",
+     "idx": 1,
+     "text": "śucir",
+     "start": 214.4,
+     "end": 214.98000000000002,
+     "score": -0.663705502678604
+    },
+    {
+     "unit": "12.16",
+     "idx": 2,
+     "text": "dakṣa",
+     "start": 215.16,
+     "end": 215.72,
+     "score": -0.06597227818448347
+    },
+    {
+     "unit": "12.16",
+     "idx": 3,
+     "text": "udāsīno",
+     "start": 215.94,
+     "end": 217.04000000000002,
+     "score": -0.0512750277246295
+    },
+    {
+     "unit": "12.16",
+     "idx": 4,
+     "text": "gatavyathaḥ",
+     "start": 217.36,
+     "end": 218.54000000000002,
+     "score": -0.4985543981427023
+    },
+    {
+     "unit": "12.16",
+     "idx": 5,
+     "text": "sarvārambhaparityāgī",
+     "start": 219.56,
+     "end": 222.36,
+     "score": -0.34224161819532534
+    },
+    {
+     "unit": "12.16",
+     "idx": 6,
+     "text": "yo",
+     "start": 222.84,
+     "end": 222.96,
+     "score": -0.061879356718849976
+    },
+    {
+     "unit": "12.16",
+     "idx": 7,
+     "text": "madbhaktaḥ",
+     "start": 223.44,
+     "end": 224.54000000000002,
+     "score": -0.8122207010120451
+    },
+    {
+     "unit": "12.16",
+     "idx": 8,
+     "text": "sa",
+     "start": 224.66,
+     "end": 224.78,
+     "score": -0.07522264832426495
+    },
+    {
+     "unit": "12.16",
+     "idx": 9,
+     "text": "me",
+     "start": 224.88,
+     "end": 225.0,
+     "score": -0.10046452822346062
+    },
+    {
+     "unit": "12.16",
+     "idx": 10,
+     "text": "priyaḥ",
+     "start": 225.34,
+     "end": 225.86,
+     "score": -0.059873476596919495
+    },
+    {
+     "unit": "12.17",
+     "idx": 0,
+     "text": "yo",
+     "start": 227.42000000000002,
+     "end": 227.54000000000002,
+     "score": -0.03962609647959253
+    },
+    {
+     "unit": "12.17",
+     "idx": 1,
+     "text": "na",
+     "start": 227.82,
+     "end": 227.94000000000003,
+     "score": -0.04026388896963404
+    },
+    {
+     "unit": "12.17",
+     "idx": 2,
+     "text": "hṛṣyati",
+     "start": 228.1,
+     "end": 228.82000000000002,
+     "score": -0.7631269032827653
+    },
+    {
+     "unit": "12.17",
+     "idx": 3,
+     "text": "na",
+     "start": 228.98,
+     "end": 229.08,
+     "score": -0.03989173121491155
+    },
+    {
+     "unit": "12.17",
+     "idx": 4,
+     "text": "dveṣṭi",
+     "start": 229.24,
+     "end": 230.04000000000002,
+     "score": -0.2682328544932901
+    },
+    {
+     "unit": "12.17",
+     "idx": 5,
+     "text": "na",
+     "start": 230.3,
+     "end": 230.4,
+     "score": -0.02726666743962644
+    },
+    {
+     "unit": "12.17",
+     "idx": 6,
+     "text": "śocati",
+     "start": 230.58,
+     "end": 231.34,
+     "score": -0.6249539073626459
+    },
+    {
+     "unit": "12.17",
+     "idx": 7,
+     "text": "na",
+     "start": 231.46,
+     "end": 231.56,
+     "score": -0.05703195188180002
+    },
+    {
+     "unit": "12.17",
+     "idx": 8,
+     "text": "kāṅkṣati",
+     "start": 231.7,
+     "end": 232.48000000000002,
+     "score": -0.47034216783384813
+    },
+    {
+     "unit": "12.17",
+     "idx": 9,
+     "text": "śubhāśubhaparityāgī",
+     "start": 233.32,
+     "end": 235.74,
+     "score": -0.1565207195137327
+    },
+    {
+     "unit": "12.17",
+     "idx": 10,
+     "text": "bhaktimān",
+     "start": 236.18,
+     "end": 237.24,
+     "score": -1.0774134190338738
+    },
+    {
+     "unit": "12.17",
+     "idx": 11,
+     "text": "yaḥ",
+     "start": 237.35999999999999,
+     "end": 237.62,
+     "score": -2.007179492895074
+    },
+    {
+     "unit": "12.17",
+     "idx": 12,
+     "text": "sa",
+     "start": 237.7,
+     "end": 237.82,
+     "score": -0.012935724110308654
+    },
+    {
+     "unit": "12.17",
+     "idx": 13,
+     "text": "me",
+     "start": 237.94,
+     "end": 238.06,
+     "score": -0.41422789035504753
+    },
+    {
+     "unit": "12.17",
+     "idx": 14,
+     "text": "priyaḥ",
+     "start": 238.51999999999998,
+     "end": 239.06,
+     "score": -0.07875435789289217
+    },
+    {
+     "unit": "12.18",
+     "idx": 0,
+     "text": "samaḥ",
+     "start": 240.5,
+     "end": 241.0,
+     "score": -1.1560080749624053
+    },
+    {
+     "unit": "12.18",
+     "idx": 1,
+     "text": "śatrau",
+     "start": 241.1,
+     "end": 241.82,
+     "score": -0.09817704865207834
+    },
+    {
+     "unit": "12.18",
+     "idx": 2,
+     "text": "ca",
+     "start": 241.94,
+     "end": 242.04,
+     "score": -2.2180049600698575
+    },
+    {
+     "unit": "12.18",
+     "idx": 3,
+     "text": "mitre",
+     "start": 242.12,
+     "end": 242.70000000000002,
+     "score": -0.06617162458177824
+    },
+    {
+     "unit": "12.18",
+     "idx": 4,
+     "text": "ca",
+     "start": 242.94,
+     "end": 243.06,
+     "score": -1.8745195367632526
+    },
+    {
+     "unit": "12.18",
+     "idx": 5,
+     "text": "tathā",
+     "start": 243.24,
+     "end": 243.6,
+     "score": -0.17882408903190145
+    },
+    {
+     "unit": "12.18",
+     "idx": 6,
+     "text": "mānāvamānayoḥ",
+     "start": 243.9,
+     "end": 245.9,
+     "score": -0.10892107741656518
+    },
+    {
+     "unit": "12.18",
+     "idx": 7,
+     "text": "śītoṣṇasukhaduḥkheṣu",
+     "start": 246.94,
+     "end": 249.54,
+     "score": -0.36082161903372456
+    },
+    {
+     "unit": "12.18",
+     "idx": 8,
+     "text": "samaḥ",
+     "start": 249.72,
+     "end": 250.3,
+     "score": -1.0702942739654304
+    },
+    {
+     "unit": "12.18",
+     "idx": 9,
+     "text": "saṅgavivarjitaḥ",
+     "start": 250.4,
+     "end": 252.34,
+     "score": -0.38804325516702337
+    },
+    {
+     "unit": "12.19",
+     "idx": 0,
+     "text": "tulyanindāstutir",
+     "start": 254.0,
+     "end": 256.44,
+     "score": -0.799689270583333
+    },
+    {
+     "unit": "12.19",
+     "idx": 1,
+     "text": "maunī",
+     "start": 256.58,
+     "end": 257.12,
+     "score": -0.048821792404260766
+    },
+    {
+     "unit": "12.19",
+     "idx": 2,
+     "text": "saṃtuṣṭo",
+     "start": 257.46,
+     "end": 258.41999999999996,
+     "score": -0.21049609210385517
+    },
+    {
+     "unit": "12.19",
+     "idx": 3,
+     "text": "yena",
+     "start": 258.7,
+     "end": 259.21999999999997,
+     "score": -0.26264517371058393
+    },
+    {
+     "unit": "12.19",
+     "idx": 4,
+     "text": "kena",
+     "start": 259.34,
+     "end": 259.82,
+     "score": -0.4771055477479468
+    },
+    {
+     "unit": "12.19",
+     "idx": 5,
+     "text": "cit",
+     "start": 259.96,
+     "end": 260.32,
+     "score": -0.36612019975473425
+    },
+    {
+     "unit": "12.19",
+     "idx": 6,
+     "text": "aniketaḥ",
+     "start": 260.96,
+     "end": 262.03999999999996,
+     "score": -1.2281987068756517
+    },
+    {
+     "unit": "12.19",
+     "idx": 7,
+     "text": "sthiramatir",
+     "start": 262.09999999999997,
+     "end": 263.17999999999995,
+     "score": -0.32908223004324194
+    },
+    {
+     "unit": "12.19",
+     "idx": 8,
+     "text": "bhaktimān",
+     "start": 263.36,
+     "end": 264.44,
+     "score": -0.8955611750112283
+    },
+    {
+     "unit": "12.19",
+     "idx": 9,
+     "text": "me",
+     "start": 264.53999999999996,
+     "end": 264.64,
+     "score": -0.08966282984044269
+    },
+    {
+     "unit": "12.19",
+     "idx": 10,
+     "text": "priyo",
+     "start": 265.03999999999996,
+     "end": 265.41999999999996,
+     "score": -0.0743034731905176
+    },
+    {
+     "unit": "12.19",
+     "idx": 11,
+     "text": "naraḥ",
+     "start": 265.82,
+     "end": 266.29999999999995,
+     "score": -0.14703670297774876
+    },
+    {
+     "unit": "12.20",
+     "idx": 0,
+     "text": "ye",
+     "start": 267.59999999999997,
+     "end": 267.73999999999995,
+     "score": -1.394159723423709
+    },
+    {
+     "unit": "12.20",
+     "idx": 1,
+     "text": "tu",
+     "start": 268.03999999999996,
+     "end": 268.14,
+     "score": -1.6871908096400878
+    },
+    {
+     "unit": "12.20",
+     "idx": 2,
+     "text": "dharmyāmṛtam",
+     "start": 268.32,
+     "end": 269.82,
+     "score": -0.14818764619225314
+    },
+    {
+     "unit": "12.20",
+     "idx": 3,
+     "text": "idaṃ",
+     "start": 269.9,
+     "end": 270.28,
+     "score": -0.0826931872923882
+    },
+    {
+     "unit": "12.20",
+     "idx": 4,
+     "text": "yathoktaṃ",
+     "start": 270.52,
+     "end": 271.44,
+     "score": -1.1584907168535468
+    },
+    {
+     "unit": "12.20",
+     "idx": 5,
+     "text": "paryupāsate",
+     "start": 271.64,
+     "end": 272.97999999999996,
+     "score": -0.8745549942577054
+    },
+    {
+     "unit": "12.20",
+     "idx": 6,
+     "text": "śraddadhānā",
+     "start": 273.96,
+     "end": 275.2,
+     "score": -0.4536405938919097
+    },
+    {
+     "unit": "12.20",
+     "idx": 7,
+     "text": "matparamā",
+     "start": 275.59999999999997,
+     "end": 276.67999999999995,
+     "score": -0.04119165180199272
+    },
+    {
+     "unit": "12.20",
+     "idx": 8,
+     "text": "bhaktās",
+     "start": 277.14,
+     "end": 278.03999999999996,
+     "score": -0.8029974358553578
+    },
+    {
+     "unit": "12.20",
+     "idx": 9,
+     "text": "te",
+     "start": 278.09999999999997,
+     "end": 278.23999999999995,
+     "score": -0.6568572278205818
+    },
+    {
+     "unit": "12.20",
+     "idx": 10,
+     "text": "'tīva",
+     "start": 278.59999999999997,
+     "end": 279.29999999999995,
+     "score": -1.1961096496025876
+    },
+    {
+     "unit": "12.20",
+     "idx": 11,
+     "text": "me",
+     "start": 279.38,
+     "end": 279.47999999999996,
+     "score": -0.11208136768765309
+    },
+    {
+     "unit": "12.20",
+     "idx": 12,
+     "text": "priyāḥ",
+     "start": 279.9,
+     "end": 280.64,
+     "score": -0.44397780721753394
+    }
+   ],
+   "long_tokens": [
+    {
+     "unit": "12.4",
+     "idx": 0,
+     "text": "saṃniyamyendriyagrāmaṃ",
+     "start": 52.02,
+     "end": 54.760000000000005,
+     "score": -0.6171308838292392
+    },
+    {
+     "unit": "12.5",
+     "idx": 3,
+     "text": "avyaktāsaktacetasām",
+     "start": 66.84,
+     "end": 69.58,
+     "score": -0.16987695763321273
+    },
+    {
+     "unit": "12.7",
+     "idx": 3,
+     "text": "mṛtyusaṃsārasāgarāt",
+     "start": 92.06,
+     "end": 94.8,
+     "score": -0.09360960450656389
+    },
+    {
+     "unit": "12.7",
+     "idx": 8,
+     "text": "āveśitacetasām",
+     "start": 98.96000000000001,
+     "end": 101.26,
+     "score": -0.48676129755613295
+    },
+    {
+     "unit": "12.11",
+     "idx": 7,
+     "text": "sarvakarmaphalatyāgaṃ",
+     "start": 152.35000000000002,
+     "end": 154.79000000000002,
+     "score": -0.5182506314462719
+    },
+    {
+     "unit": "12.14",
+     "idx": 6,
+     "text": "arpitamanobuddhir",
+     "start": 191.8,
+     "end": 193.86,
+     "score": -0.6990432141927462
+    },
+    {
+     "unit": "12.15",
+     "idx": 7,
+     "text": "harṣāmarṣabhayodvegair",
+     "start": 205.78,
+     "end": 208.84,
+     "score": -0.16894417097791203
+    },
+    {
+     "unit": "12.16",
+     "idx": 5,
+     "text": "sarvārambhaparityāgī",
+     "start": 219.56,
+     "end": 222.36,
+     "score": -0.34224161819532534
+    },
+    {
+     "unit": "12.17",
+     "idx": 9,
+     "text": "śubhāśubhaparityāgī",
+     "start": 233.32,
+     "end": 235.74,
+     "score": -0.1565207195137327
+    },
+    {
+     "unit": "12.18",
+     "idx": 7,
+     "text": "śītoṣṇasukhaduḥkheṣu",
+     "start": 246.94,
+     "end": 249.54,
+     "score": -0.36082161903372456
+    },
+    {
+     "unit": "12.19",
+     "idx": 0,
+     "text": "tulyanindāstutir",
+     "start": 254.0,
+     "end": 256.44,
+     "score": -0.799689270583333
+    }
+   ]
+  },
+  {
+   "aligner": "vakyansh_sanskrit",
+   "frames": 14642,
+   "runtime_s": {
+    "emissions": 8.0,
+    "total": 8.4
+   },
+   "region_coverage": [
+    {
+     "region": 0,
+     "start": 1.0,
+     "end": 4.8,
+     "decoded": "भगवद्गीतचाक्ररत्वल्वर्तस्वन्टुटन्",
+     "decoded_len": 33,
+     "matched": 0,
+     "coverage": 0.0
+    },
+    {
+     "region": 1,
+     "start": 5.4,
+     "end": 8.3,
+     "decoded": "अदद्वादचोद्यायः",
+     "decoded_len": 15,
+     "matched": 0,
+     "coverage": 0.0
+    },
+    {
+     "region": 2,
+     "start": 8.5,
+     "end": 10.7,
+     "decoded": "अर्जुनउवाज",
+     "decoded_len": 10,
+     "matched": 9,
+     "coverage": 0.9
+    },
+    {
+     "region": 3,
+     "start": 11.1,
+     "end": 17.0,
+     "decoded": "येवंसददयुक्रायेभक्तात्वाम्पयुवाष्टदे",
+     "decoded_len": 36,
+     "matched": 24,
+     "coverage": 0.667
+    },
+    {
+     "region": 4,
+     "start": 17.2,
+     "end": 23.8,
+     "decoded": "येचाप्यक्षरमव्यक्रम्तेशाङ्केयोगवित्तमाः",
+     "decoded_len": 39,
+     "matched": 33,
+     "coverage": 0.846
+    },
+    {
+     "region": 5,
+     "start": 24.2,
+     "end": 26.7,
+     "decoded": "श्रीभगवान्वाच",
+     "decoded_len": 13,
+     "matched": 13,
+     "coverage": 1.0
+    },
+    {
+     "region": 6,
+     "start": 27.1,
+     "end": 33.0,
+     "decoded": "मय्यावेह्यमयोयेमामित्ययुक्रावुपार्तदे",
+     "decoded_len": 37,
+     "matched": 27,
+     "coverage": 0.73
+    },
+    {
+     "region": 7,
+     "start": 33.2,
+     "end": 39.5,
+     "decoded": "रजयापरयोपेदात्ेमेयोग्रतमामदाक",
+     "decoded_len": 29,
+     "matched": 21,
+     "coverage": 0.724
+    },
+    {
+     "region": 8,
+     "start": 40.0,
+     "end": 46.0,
+     "decoded": "येत्वक्षरमनिर्द्यह्यमव्यक्रम्वल्युपार्तदे",
+     "decoded_len": 41,
+     "matched": 30,
+     "coverage": 0.732
+    },
+    {
+     "region": 9,
+     "start": 46.2,
+     "end": 51.4,
+     "decoded": "सर्वप्रदमचिन्त्यम्जकूडक्रमजलम्द्रुवम्",
+     "decoded_len": 37,
+     "matched": 25,
+     "coverage": 0.676
+    },
+    {
+     "region": 10,
+     "start": 52.0,
+     "end": 57.7,
+     "decoded": "सन्यम्मेन्द्रियग्रामम्सर्वत्रतमबोद्दयत",
+     "decoded_len": 38,
+     "matched": 30,
+     "coverage": 0.789
+    },
+    {
+     "region": 11,
+     "start": 58.0,
+     "end": 63.6,
+     "decoded": "तेप्राप्यवण्दिमामेवतर्वबोदजिदेरतात",
+     "decoded_len": 34,
+     "matched": 23,
+     "coverage": 0.676
+    },
+    {
+     "region": 12,
+     "start": 64.1,
+     "end": 69.8,
+     "decoded": "क्लेशोधिकतरर्तेषामव्यक्तासक्तचेदत",
+     "decoded_len": 33,
+     "matched": 31,
+     "coverage": 0.939
+    },
+    {
+     "region": 13,
+     "start": 70.1,
+     "end": 75.8,
+     "decoded": "अव्यक्ताहिगदिर्दो्कम्देकवद्भिरवाव्यदे",
+     "decoded_len": 37,
+     "matched": 28,
+     "coverage": 0.757
+    },
+    {
+     "region": 14,
+     "start": 76.2,
+     "end": 82.0,
+     "decoded": "येदुटर्वाणिकर्माणिमयिसन्यत्यमत्पराह",
+     "decoded_len": 35,
+     "matched": 31,
+     "coverage": 0.886
+    },
+    {
+     "region": 15,
+     "start": 82.3,
+     "end": 88.3,
+     "decoded": "अनन्येनैवयोगेनमाम्ध्यायन्दमुपातदे",
+     "decoded_len": 33,
+     "matched": 27,
+     "coverage": 0.818
+    },
+    {
+     "region": 16,
+     "start": 88.9,
+     "end": 95.0,
+     "decoded": "ेषामहम्समुद्दार्तामृत्युतं्सारसागरा",
+     "decoded_len": 35,
+     "matched": 29,
+     "coverage": 0.829
+    },
+    {
+     "region": 17,
+     "start": 95.6,
+     "end": 101.5,
+     "decoded": "भवामिनचिरार्पार्थमय्यावेचितचेदसा",
+     "decoded_len": 32,
+     "matched": 28,
+     "coverage": 0.875
+    },
+    {
+     "region": 18,
+     "start": 102.1,
+     "end": 108.4,
+     "decoded": "मय्येवमनआधत्््त्वमयिबुद्यम्निवेशय",
+     "decoded_len": 33,
+     "matched": 26,
+     "coverage": 0.788
+    },
+    {
+     "region": 19,
+     "start": 108.7,
+     "end": 114.9,
+     "decoded": "निवरयिष्यतिमय्येवअदगूर्वम्नतञ्चयत",
+     "decoded_len": 33,
+     "matched": 19,
+     "coverage": 0.576
+    },
+    {
+     "region": 20,
+     "start": 115.7,
+     "end": 121.0,
+     "decoded": "अदचिष्टम्समाधादुम्नशक्नोशिमयिष्तिरम्",
+     "decoded_len": 36,
+     "matched": 25,
+     "coverage": 0.694
+    },
+    {
+     "region": 21,
+     "start": 121.2,
+     "end": 127.1,
+     "decoded": "अभ्यासयोगेनतदोमामिचातुम्गनञ्जय",
+     "decoded_len": 30,
+     "matched": 23,
+     "coverage": 0.767
+    },
+    {
+     "region": 22,
+     "start": 127.5,
+     "end": 133.0,
+     "decoded": "अभ्यातेप्यतमार्तोऽतिमत्कर्मपरमोभव",
+     "decoded_len": 33,
+     "matched": 28,
+     "coverage": 0.848
+    },
+    {
+     "region": 23,
+     "start": 133.4,
+     "end": 139.2,
+     "decoded": "मदर्थमभिकार्माणिगोर्वञ्शिद्रिमवाप्स्यसि",
+     "decoded_len": 39,
+     "matched": 32,
+     "coverage": 0.821
+    },
+    {
+     "region": 24,
+     "start": 140.6,
+     "end": 144.5,
+     "decoded": "भगवदिरच्ट्वल्वर्सलवन्ट्ट्वञ्टि",
+     "decoded_len": 30,
+     "matched": 3,
+     "coverage": 0.1
+    },
+    {
+     "region": 25,
+     "start": 145.9,
+     "end": 151.8,
+     "decoded": "अदयितदत्यचर्तोऽतिकर्तुमद्योगमाश्रितः",
+     "decoded_len": 36,
+     "matched": 25,
+     "coverage": 0.694
+    },
+    {
+     "region": 26,
+     "start": 152.3,
+     "end": 158.0,
+     "decoded": "पार्वकर्मलत्यागम्तदकुरुयदत्मवान्",
+     "decoded_len": 32,
+     "matched": 26,
+     "coverage": 0.812
+    },
+    {
+     "region": 27,
+     "start": 158.6,
+     "end": 165.1,
+     "decoded": "श्रेयोहिज्ानमद्याताज्ञानाद्यानम्विचिष्यदे",
+     "decoded_len": 41,
+     "matched": 35,
+     "coverage": 0.854
+    },
+    {
+     "region": 28,
+     "start": 165.4,
+     "end": 171.5,
+     "decoded": "ज्यानात्कर्मभलत्याग्यागाचान्दिरनन्दरम्",
+     "decoded_len": 38,
+     "matched": 34,
+     "coverage": 0.895
+    },
+    {
+     "region": 29,
+     "start": 172.5,
+     "end": 178.2,
+     "decoded": "अद्वेष्टातर्वभूतानाम्मैत्रकरुणएवच",
+     "decoded_len": 33,
+     "matched": 30,
+     "coverage": 0.909
+    },
+    {
+     "region": 30,
+     "start": 178.6,
+     "end": 184.5,
+     "decoded": "निर्ममोनिजकङ्गारसमदुकतुकक्षमी",
+     "decoded_len": 29,
+     "matched": 22,
+     "coverage": 0.759
+    },
+    {
+     "region": 31,
+     "start": 185.0,
+     "end": 190.9,
+     "decoded": "सन्दुष्टटततव्योगीयदात्मादृजनिश्चयः",
+     "decoded_len": 34,
+     "matched": 26,
+     "coverage": 0.765
+    },
+    {
+     "region": 32,
+     "start": 191.2,
+     "end": 197.8,
+     "decoded": "मय्यर्पिदमनोबोद्येल्योमधर्टतमेप्रियत",
+     "decoded_len": 36,
+     "matched": 27,
+     "coverage": 0.75
+    },
+    {
+     "region": 33,
+     "start": 199.0,
+     "end": 205.3,
+     "decoded": "यत्मान्नोद्यजदेलोगोयोान्योद्यिजदेचयः",
+     "decoded_len": 36,
+     "matched": 28,
+     "coverage": 0.778
+    },
+    {
+     "region": 34,
+     "start": 205.7,
+     "end": 212.5,
+     "decoded": "अर्शामर्शभयोद्वेगैर्मोक्तोयसजमेप्रियत",
+     "decoded_len": 37,
+     "matched": 31,
+     "coverage": 0.838
+    },
+    {
+     "region": 35,
+     "start": 213.1,
+     "end": 219.1,
+     "decoded": "अनपेक्षसयुजीर्दक्षउदासीनोददयतः",
+     "decoded_len": 30,
+     "matched": 23,
+     "coverage": 0.767
+    },
+    {
+     "region": 36,
+     "start": 219.5,
+     "end": 226.4,
+     "decoded": "सार्वाजम्बपजित्यागीयोमद्भक्तत्तमेप्रियथ",
+     "decoded_len": 39,
+     "matched": 31,
+     "coverage": 0.795
+    },
+    {
+     "region": 37,
+     "start": 227.3,
+     "end": 232.9,
+     "decoded": "योनकृश्यदिनद्वेष्टिनशोचदिनकाङ्क्षदी",
+     "decoded_len": 35,
+     "matched": 29,
+     "coverage": 0.829
+    },
+    {
+     "region": 38,
+     "start": 233.3,
+     "end": 239.6,
+     "decoded": "शुपाशुबभहित्यागीबक्रिमाण्यचमेप्रियः",
+     "decoded_len": 35,
+     "matched": 28,
+     "coverage": 0.8
+    },
+    {
+     "region": 39,
+     "start": 240.4,
+     "end": 246.5,
+     "decoded": "समशत्रौजमित्रेजतदामानावमानयोः",
+     "decoded_len": 29,
+     "matched": 26,
+     "coverage": 0.897
+    },
+    {
+     "region": 40,
+     "start": 246.9,
+     "end": 253.0,
+     "decoded": "शीतोस्नसुकदुःकेशुसमसङ्गविवर्जितव",
+     "decoded_len": 32,
+     "matched": 26,
+     "coverage": 0.812
+    },
+    {
+     "region": 41,
+     "start": 253.9,
+     "end": 260.5,
+     "decoded": "पुल्यनिन्गातुनिर्मौनीसङ्दुष्टोयेनगेनचेत्",
+     "decoded_len": 40,
+     "matched": 32,
+     "coverage": 0.8
+    },
+    {
+     "region": 42,
+     "start": 260.9,
+     "end": 266.9,
+     "decoded": "अनिकेजतिरमदिर्भाक्रिमान्मेप्रियोनरग",
+     "decoded_len": 35,
+     "matched": 30,
+     "coverage": 0.857
+    },
+    {
+     "region": 43,
+     "start": 267.5,
+     "end": 273.5,
+     "decoded": "येदुधर्म्यामृदमिद्यदोक्तम्पर्योपातदे",
+     "decoded_len": 36,
+     "matched": 27,
+     "coverage": 0.75
+    },
+    {
+     "region": 44,
+     "start": 273.9,
+     "end": 281.3,
+     "decoded": "श्रदददानाम्मत्परमाभक्तातेदीवमेप्रियाव",
+     "decoded_len": 37,
+     "matched": 29,
+     "coverage": 0.784
+    },
+    {
+     "region": 45,
+     "start": 282.0,
+     "end": 283.8,
+     "decoded": "ओन्तच्च",
+     "decoded_len": 7,
+     "matched": 0,
+     "coverage": 0.0
+    },
+    {
+     "region": 46,
+     "start": 284.0,
+     "end": 287.6,
+     "decoded": "इदिश्रीमत्भगवद्गीदात्ु",
+     "decoded_len": 22,
+     "matched": 1,
+     "coverage": 0.045
+    },
+    {
+     "region": 47,
+     "start": 287.9,
+     "end": 291.0,
+     "decoded": "द्वादचोध्याय्यपा",
+     "decoded_len": 16,
+     "matched": 2,
+     "coverage": 0.125
+    }
+   ],
+   "untranscribed_region_indices": [
+    0,
+    1,
+    24,
+    45,
+    46,
+    47
+   ],
+   "optional_units": {
+    "12.1:speaker": {
+     "score_with": -2512.71,
+     "score_without": -2560.85,
+     "log_likelihood_ratio": 48.13,
+     "chanted": true
+    },
+    "12.2:speaker": {
+     "score_with": -2512.71,
+     "score_without": -2594.59,
+     "log_likelihood_ratio": 81.88,
+     "chanted": true
+    }
+   },
+   "units_aligned": [
+    "12.1:speaker",
+    "12.1",
+    "12.2:speaker",
+    "12.2",
+    "12.3",
+    "12.4",
+    "12.5",
+    "12.6",
+    "12.7",
+    "12.8",
+    "12.9",
+    "12.10",
+    "12.11",
+    "12.12",
+    "12.13",
+    "12.14",
+    "12.15",
+    "12.16",
+    "12.17",
+    "12.18",
+    "12.19",
+    "12.20"
+   ],
+   "path_score": -2512.71,
+   "tokens": [
+    {
+     "unit": "12.1:speaker",
+     "idx": 0,
+     "text": "अर्जुन",
+     "start": 8.620000000000001,
+     "end": 9.16,
+     "score": -0.09718408554044271
+    },
+    {
+     "unit": "12.1:speaker",
+     "idx": 1,
+     "text": "उवाच",
+     "start": 9.42,
+     "end": 9.959999999999999,
+     "score": -0.3570417820078199
+    },
+    {
+     "unit": "12.1",
+     "idx": 0,
+     "text": "एवं",
+     "start": 11.34,
+     "end": 11.879999999999999,
+     "score": -1.2826638604271057
+    },
+    {
+     "unit": "12.1",
+     "idx": 1,
+     "text": "सततयुक्ता",
+     "start": 12.040000000000001,
+     "end": 13.18,
+     "score": -0.6686354186699165
+    },
+    {
+     "unit": "12.1",
+     "idx": 2,
+     "text": "ये",
+     "start": 13.48,
+     "end": 13.58,
+     "score": -0.10074280263216566
+    },
+    {
+     "unit": "12.1",
+     "idx": 3,
+     "text": "भक्तास्",
+     "start": 13.98,
+     "end": 14.8,
+     "score": -1.0061742774131515
+    },
+    {
+     "unit": "12.1",
+     "idx": 4,
+     "text": "त्वां",
+     "start": 14.8,
+     "end": 15.14,
+     "score": -1.44908463160031
+    },
+    {
+     "unit": "12.1",
+     "idx": 5,
+     "text": "पर्युपासते",
+     "start": 15.22,
+     "end": 16.419999999999998,
+     "score": -1.7200189446314145
+    },
+    {
+     "unit": "12.1",
+     "idx": 6,
+     "text": "ये",
+     "start": 17.36,
+     "end": 17.44,
+     "score": -0.019254163050005976
+    },
+    {
+     "unit": "12.1",
+     "idx": 7,
+     "text": "चाप्य्",
+     "start": 17.76,
+     "end": 18.5,
+     "score": -1.3060595044265113
+    },
+    {
+     "unit": "12.1",
+     "idx": 8,
+     "text": "अक्षरम्",
+     "start": 18.5,
+     "end": 19.1,
+     "score": -2.3440765695646313
+    },
+    {
+     "unit": "12.1",
+     "idx": 9,
+     "text": "अव्यक्तं",
+     "start": 19.14,
+     "end": 20.18,
+     "score": -1.8137265128602436
+    },
+    {
+     "unit": "12.1",
+     "idx": 10,
+     "text": "तेषां",
+     "start": 20.34,
+     "end": 21.12,
+     "score": -1.767121016638295
+    },
+    {
+     "unit": "12.1",
+     "idx": 11,
+     "text": "के",
+     "start": 21.22,
+     "end": 21.34,
+     "score": -0.2334132525860833
+    },
+    {
+     "unit": "12.1",
+     "idx": 12,
+     "text": "योगवित्तमाः",
+     "start": 21.62,
+     "end": 23.18,
+     "score": -0.16896787825047088
+    },
+    {
+     "unit": "12.2:speaker",
+     "idx": 0,
+     "text": "श्रीभगवान्",
+     "start": 24.26,
+     "end": 25.52,
+     "score": -0.12886980562406322
+    },
+    {
+     "unit": "12.2:speaker",
+     "idx": 1,
+     "text": "उवाच",
+     "start": 25.54,
+     "end": 26.06,
+     "score": -1.3492191206539192
+    },
+    {
+     "unit": "12.2",
+     "idx": 0,
+     "text": "मय्य्",
+     "start": 27.259999999999998,
+     "end": 27.659999999999997,
+     "score": -2.396652711475716
+    },
+    {
+     "unit": "12.2",
+     "idx": 1,
+     "text": "आवेश्य",
+     "start": 27.72,
+     "end": 28.56,
+     "score": -2.497248972806764
+    },
+    {
+     "unit": "12.2",
+     "idx": 2,
+     "text": "मनो",
+     "start": 28.7,
+     "end": 28.999999999999996,
+     "score": -0.3440893037301263
+    },
+    {
+     "unit": "12.2",
+     "idx": 3,
+     "text": "ये",
+     "start": 29.34,
+     "end": 29.439999999999998,
+     "score": -0.03720743984489414
+    },
+    {
+     "unit": "12.2",
+     "idx": 4,
+     "text": "मां",
+     "start": 29.74,
+     "end": 30.08,
+     "score": -1.7851156592011403
+    },
+    {
+     "unit": "12.2",
+     "idx": 5,
+     "text": "नित्ययुक्ता",
+     "start": 30.14,
+     "end": 31.2,
+     "score": -0.39082483241652316
+    },
+    {
+     "unit": "12.2",
+     "idx": 6,
+     "text": "उपासते",
+     "start": 31.56,
+     "end": 32.42,
+     "score": -0.9298674608787997
+    },
+    {
+     "unit": "12.2",
+     "idx": 7,
+     "text": "श्रद्धया",
+     "start": 33.28,
+     "end": 33.92,
+     "score": -3.068013217529942
+    },
+    {
+     "unit": "12.2",
+     "idx": 8,
+     "text": "परयोपेतास्",
+     "start": 34.239999999999995,
+     "end": 35.96,
+     "score": -1.1740997732212577
+    },
+    {
+     "unit": "12.2",
+     "idx": 9,
+     "text": "ते",
+     "start": 35.96,
+     "end": 36.06,
+     "score": -0.6846694949997014
+    },
+    {
+     "unit": "12.2",
+     "idx": 10,
+     "text": "मे",
+     "start": 36.36,
+     "end": 36.46,
+     "score": -0.02168279348734882
+    },
+    {
+     "unit": "12.2",
+     "idx": 11,
+     "text": "युक्ततमा",
+     "start": 36.839999999999996,
+     "end": 37.82,
+     "score": -1.2355269651939014
+    },
+    {
+     "unit": "12.2",
+     "idx": 12,
+     "text": "मताः",
+     "start": 38.14,
+     "end": 38.800000000000004,
+     "score": -1.842538753464447
+    },
+    {
+     "unit": "12.3",
+     "idx": 0,
+     "text": "ये",
+     "start": 40.12,
+     "end": 40.220000000000006,
+     "score": -0.04469826728920669
+    },
+    {
+     "unit": "12.3",
+     "idx": 1,
+     "text": "त्व्",
+     "start": 40.76,
+     "end": 40.84,
+     "score": -2.0815042097189993
+    },
+    {
+     "unit": "12.3",
+     "idx": 2,
+     "text": "अक्षरम्",
+     "start": 40.86,
+     "end": 41.86,
+     "score": -2.413170147753049
+    },
+    {
+     "unit": "12.3",
+     "idx": 3,
+     "text": "अनिर्देश्यम्",
+     "start": 41.86,
+     "end": 43.18,
+     "score": -1.94018466583087
+    },
+    {
+     "unit": "12.3",
+     "idx": 4,
+     "text": "अव्यक्तं",
+     "start": 43.18,
+     "end": 44.06,
+     "score": -2.549050722877069
+    },
+    {
+     "unit": "12.3",
+     "idx": 5,
+     "text": "पर्युपासते",
+     "start": 44.18,
+     "end": 45.440000000000005,
+     "score": -0.9680330435079172
+    },
+    {
+     "unit": "12.3",
+     "idx": 6,
+     "text": "सर्वत्रगम्",
+     "start": 46.32,
+     "end": 47.6,
+     "score": -1.2005821555713976
+    },
+    {
+     "unit": "12.3",
+     "idx": 7,
+     "text": "अचिन्त्यं",
+     "start": 47.599999999999994,
+     "end": 48.38,
+     "score": -1.4327090199247108
+    },
+    {
+     "unit": "12.3",
+     "idx": 8,
+     "text": "च",
+     "start": 48.519999999999996,
+     "end": 48.54,
+     "score": -4.888936048801136
+    },
+    {
+     "unit": "12.3",
+     "idx": 9,
+     "text": "कूटस्थम्",
+     "start": 48.76,
+     "end": 49.78,
+     "score": -3.072478162828266
+    },
+    {
+     "unit": "12.3",
+     "idx": 10,
+     "text": "अचलं",
+     "start": 49.879999999999995,
+     "end": 50.42,
+     "score": -4.77028554985322
+    },
+    {
+     "unit": "12.3",
+     "idx": 11,
+     "text": "ध्रुवम्",
+     "start": 50.56,
+     "end": 51.04,
+     "score": -0.2955638276224089
+    },
+    {
+     "unit": "12.4",
+     "idx": 0,
+     "text": "संनियम्येन्द्रियग्रामं",
+     "start": 52.02,
+     "end": 54.78000000000001,
+     "score": -1.0276162192649956
+    },
+    {
+     "unit": "12.4",
+     "idx": 1,
+     "text": "सर्वत्र",
+     "start": 54.940000000000005,
+     "end": 55.760000000000005,
+     "score": -0.06850526879720814
+    },
+    {
+     "unit": "12.4",
+     "idx": 2,
+     "text": "समबुद्धयः",
+     "start": 55.940000000000005,
+     "end": 57.14000000000001,
+     "score": -1.240132095423252
+    },
+    {
+     "unit": "12.4",
+     "idx": 3,
+     "text": "ते",
+     "start": 58.14,
+     "end": 58.24000000000001,
+     "score": -0.08304673438354872
+    },
+    {
+     "unit": "12.4",
+     "idx": 4,
+     "text": "प्राप्नुवन्ति",
+     "start": 58.5,
+     "end": 59.56000000000001,
+     "score": -1.0383488723607246
+    },
+    {
+     "unit": "12.4",
+     "idx": 5,
+     "text": "माम्",
+     "start": 59.68000000000001,
+     "end": 60.14000000000001,
+     "score": -1.369937804628314
+    },
+    {
+     "unit": "12.4",
+     "idx": 6,
+     "text": "एव",
+     "start": 60.160000000000004,
+     "end": 60.52,
+     "score": -3.0180663618622043
+    },
+    {
+     "unit": "12.4",
+     "idx": 7,
+     "text": "सर्वभूतहिते",
+     "start": 60.74,
+     "end": 62.160000000000004,
+     "score": -1.3747474159617605
+    },
+    {
+     "unit": "12.4",
+     "idx": 8,
+     "text": "रताः",
+     "start": 62.440000000000005,
+     "end": 63.040000000000006,
+     "score": -1.0020170932635293
+    },
+    {
+     "unit": "12.5",
+     "idx": 0,
+     "text": "क्लेशो",
+     "start": 64.16,
+     "end": 64.67999999999999,
+     "score": -0.0669516431341823
+    },
+    {
+     "unit": "12.5",
+     "idx": 1,
+     "text": "ऽधिकतरस्",
+     "start": 64.7,
+     "end": 65.92,
+     "score": -1.2930044218311396
+    },
+    {
+     "unit": "12.5",
+     "idx": 2,
+     "text": "तेषाम्",
+     "start": 65.98,
+     "end": 66.8,
+     "score": -1.0888020304022457
+    },
+    {
+     "unit": "12.5",
+     "idx": 3,
+     "text": "अव्यक्तासक्तचेतसाम्",
+     "start": 66.88,
+     "end": 69.54,
+     "score": -1.5031347339573586
+    },
+    {
+     "unit": "12.5",
+     "idx": 4,
+     "text": "अव्यक्ता",
+     "start": 70.22,
+     "end": 71.08,
+     "score": -0.04250859757795386
+    },
+    {
+     "unit": "12.5",
+     "idx": 5,
+     "text": "हि",
+     "start": 71.36,
+     "end": 71.42,
+     "score": -0.1540323387182006
+    },
+    {
+     "unit": "12.5",
+     "idx": 6,
+     "text": "गतिर्",
+     "start": 71.60000000000001,
+     "end": 72.14,
+     "score": -0.8889922156779783
+    },
+    {
+     "unit": "12.5",
+     "idx": 7,
+     "text": "दुःखं",
+     "start": 72.2,
+     "end": 72.82000000000001,
+     "score": -2.731734905923884
+    },
+    {
+     "unit": "12.5",
+     "idx": 8,
+     "text": "देहवद्भिर्",
+     "start": 73.02000000000001,
+     "end": 74.44,
+     "score": -0.9131373423948503
+    },
+    {
+     "unit": "12.5",
+     "idx": 9,
+     "text": "अवाप्यते",
+     "start": 74.44,
+     "end": 75.24,
+     "score": -1.8519293609719247
+    },
+    {
+     "unit": "12.6",
+     "idx": 0,
+     "text": "ये",
+     "start": 76.28,
+     "end": 76.36,
+     "score": -0.18879890168529687
+    },
+    {
+     "unit": "12.6",
+     "idx": 1,
+     "text": "तु",
+     "start": 76.62,
+     "end": 76.67999999999999,
+     "score": -2.358528476827027
+    },
+    {
+     "unit": "12.6",
+     "idx": 2,
+     "text": "सर्वाणि",
+     "start": 76.84,
+     "end": 77.75999999999999,
+     "score": -1.3725373868772661
+    },
+    {
+     "unit": "12.6",
+     "idx": 3,
+     "text": "कर्माणि",
+     "start": 77.9,
+     "end": 78.75999999999999,
+     "score": -0.1515963434485384
+    },
+    {
+     "unit": "12.6",
+     "idx": 4,
+     "text": "मयि",
+     "start": 78.92,
+     "end": 79.22,
+     "score": -0.025237545068540406
+    },
+    {
+     "unit": "12.6",
+     "idx": 5,
+     "text": "संन्यस्य",
+     "start": 79.4,
+     "end": 80.24,
+     "score": -1.5565179285732587
+    },
+    {
+     "unit": "12.6",
+     "idx": 6,
+     "text": "मत्पराः",
+     "start": 80.42,
+     "end": 81.39999999999999,
+     "score": -0.22823889710715137
+    },
+    {
+     "unit": "12.6",
+     "idx": 7,
+     "text": "अनन्येनैव",
+     "start": 82.4,
+     "end": 83.83999999999999,
+     "score": -0.08452750806818482
+    },
+    {
+     "unit": "12.6",
+     "idx": 8,
+     "text": "योगेन",
+     "start": 84.06,
+     "end": 84.96,
+     "score": -0.019995186202323458
+    },
+    {
+     "unit": "12.6",
+     "idx": 9,
+     "text": "मां",
+     "start": 85.18,
+     "end": 85.56,
+     "score": -0.6856377977624056
+    },
+    {
+     "unit": "12.6",
+     "idx": 10,
+     "text": "ध्यायन्त",
+     "start": 85.7,
+     "end": 86.66,
+     "score": -0.5277188741222638
+    },
+    {
+     "unit": "12.6",
+     "idx": 11,
+     "text": "उपासते",
+     "start": 86.84,
+     "end": 87.74,
+     "score": -1.8056255595407185
+    },
+    {
+     "unit": "12.7",
+     "idx": 0,
+     "text": "तेषाम्",
+     "start": 89.02,
+     "end": 90.06,
+     "score": -2.4590013208254615
+    },
+    {
+     "unit": "12.7",
+     "idx": 1,
+     "text": "अहं",
+     "start": 90.06,
+     "end": 90.33999999999999,
+     "score": -3.740989905038182
+    },
+    {
+     "unit": "12.7",
+     "idx": 2,
+     "text": "समुद्धर्ता",
+     "start": 90.6,
+     "end": 91.74,
+     "score": -0.2649954577414247
+    },
+    {
+     "unit": "12.7",
+     "idx": 3,
+     "text": "मृत्युसंसारसागरात्",
+     "start": 92.08,
+     "end": 94.76,
+     "score": -0.919645404556878
+    },
+    {
+     "unit": "12.7",
+     "idx": 4,
+     "text": "भवामि",
+     "start": 95.72,
+     "end": 96.67999999999999,
+     "score": -0.08185745680106209
+    },
+    {
+     "unit": "12.7",
+     "idx": 5,
+     "text": "नचिरात्",
+     "start": 96.86,
+     "end": 97.7,
+     "score": -0.9328133813376888
+    },
+    {
+     "unit": "12.7",
+     "idx": 6,
+     "text": "पार्थ",
+     "start": 97.78,
+     "end": 98.28,
+     "score": -0.10403691424632533
+    },
+    {
+     "unit": "12.7",
+     "idx": 7,
+     "text": "मय्य्",
+     "start": 98.46000000000001,
+     "end": 98.76,
+     "score": -1.2548975865722003
+    },
+    {
+     "unit": "12.7",
+     "idx": 8,
+     "text": "आवेशितचेतसाम्",
+     "start": 98.98,
+     "end": 101.24,
+     "score": -1.9399345007286128
+    },
+    {
+     "unit": "12.8",
+     "idx": 0,
+     "text": "मय्य्",
+     "start": 102.28,
+     "end": 102.83999999999999,
+     "score": -2.374376950795477
+    },
+    {
+     "unit": "12.8",
+     "idx": 1,
+     "text": "एव",
+     "start": 102.84,
+     "end": 103.25999999999999,
+     "score": -2.412287074576348
+    },
+    {
+     "unit": "12.8",
+     "idx": 2,
+     "text": "मन",
+     "start": 103.44,
+     "end": 103.66,
+     "score": -0.004758195955459634
+    },
+    {
+     "unit": "12.8",
+     "idx": 3,
+     "text": "आधत्स्व",
+     "start": 104.08,
+     "end": 105.14,
+     "score": -1.1842826474817734
+    },
+    {
+     "unit": "12.8",
+     "idx": 4,
+     "text": "मयि",
+     "start": 105.6,
+     "end": 105.89999999999999,
+     "score": -0.11770866717499141
+    },
+    {
+     "unit": "12.8",
+     "idx": 5,
+     "text": "बुद्धिं",
+     "start": 106.08,
+     "end": 106.69999999999999,
+     "score": -2.7752167780611723
+    },
+    {
+     "unit": "12.8",
+     "idx": 6,
+     "text": "निवेशय",
+     "start": 106.86,
+     "end": 107.77999999999999,
+     "score": -0.04843135769861248
+    },
+    {
+     "unit": "12.8",
+     "idx": 7,
+     "text": "निवसिष्यसि",
+     "start": 108.84,
+     "end": 110.25999999999999,
+     "score": -1.6768289899525572
+    },
+    {
+     "unit": "12.8",
+     "idx": 8,
+     "text": "मय्य्",
+     "start": 110.72,
+     "end": 111.27999999999999,
+     "score": -2.1759253862820436
+    },
+    {
+     "unit": "12.8",
+     "idx": 9,
+     "text": "एव",
+     "start": 111.28,
+     "end": 111.64,
+     "score": -0.8526570818789704
+    },
+    {
+     "unit": "12.8",
+     "idx": 10,
+     "text": "अत",
+     "start": 111.92,
+     "end": 112.11999999999999,
+     "score": -3.2543689367879614
+    },
+    {
+     "unit": "12.8",
+     "idx": 11,
+     "text": "ऊर्ध्वं",
+     "start": 112.38,
+     "end": 113.02,
+     "score": -2.0288333774801934
+    },
+    {
+     "unit": "12.8",
+     "idx": 12,
+     "text": "न",
+     "start": 113.14,
+     "end": 113.16,
+     "score": -0.025757120396938782
+    },
+    {
+     "unit": "12.8",
+     "idx": 13,
+     "text": "संशयः",
+     "start": 113.34,
+     "end": 114.22,
+     "score": -1.352252784539751
+    },
+    {
+     "unit": "12.9",
+     "idx": 0,
+     "text": "अथ",
+     "start": 115.8,
+     "end": 115.97999999999999,
+     "score": -1.3843126509168533
+    },
+    {
+     "unit": "12.9",
+     "idx": 1,
+     "text": "चित्तं",
+     "start": 116.16,
+     "end": 116.74,
+     "score": -1.6666514798277239
+    },
+    {
+     "unit": "12.9",
+     "idx": 2,
+     "text": "समाधातुं",
+     "start": 116.92,
+     "end": 118.14,
+     "score": -1.623797606982483
+    },
+    {
+     "unit": "12.9",
+     "idx": 3,
+     "text": "न",
+     "start": 118.34,
+     "end": 118.36,
+     "score": -0.0071772989981519686
+    },
+    {
+     "unit": "12.9",
+     "idx": 4,
+     "text": "शक्नोषि",
+     "start": 118.53999999999999,
+     "end": 119.49999999999999,
+     "score": -0.2134120641722878
+    },
+    {
+     "unit": "12.9",
+     "idx": 5,
+     "text": "मयि",
+     "start": 119.66,
+     "end": 119.92,
+     "score": -0.10085262489819584
+    },
+    {
+     "unit": "12.9",
+     "idx": 6,
+     "text": "स्थिरम्",
+     "start": 120.1,
+     "end": 120.67999999999999,
+     "score": -1.0832552720145388
+    },
+    {
+     "unit": "12.9",
+     "idx": 7,
+     "text": "अभ्यासयोगेन",
+     "start": 121.3,
+     "end": 123.02,
+     "score": -0.018415066593566058
+    },
+    {
+     "unit": "12.9",
+     "idx": 8,
+     "text": "ततो",
+     "start": 123.2,
+     "end": 123.52,
+     "score": -1.792129541675685
+    },
+    {
+     "unit": "12.9",
+     "idx": 9,
+     "text": "माम्",
+     "start": 123.82,
+     "end": 124.36,
+     "score": -1.3959712871734218
+    },
+    {
+     "unit": "12.9",
+     "idx": 10,
+     "text": "इच्छाप्तुं",
+     "start": 124.58,
+     "end": 125.33999999999999,
+     "score": -2.7194776061577124
+    },
+    {
+     "unit": "12.9",
+     "idx": 11,
+     "text": "धनंजय",
+     "start": 125.6,
+     "end": 126.47999999999999,
+     "score": -1.8333260920942496
+    },
+    {
+     "unit": "12.10",
+     "idx": 0,
+     "text": "अभ्यासे",
+     "start": 127.64,
+     "end": 128.6,
+     "score": -0.39384590358798227
+    },
+    {
+     "unit": "12.10",
+     "idx": 1,
+     "text": "ऽप्य्",
+     "start": 128.62,
+     "end": 129.08,
+     "score": -1.8541791378465535
+    },
+    {
+     "unit": "12.10",
+     "idx": 2,
+     "text": "असमर्थो",
+     "start": 129.07999999999998,
+     "end": 129.9,
+     "score": -2.8808891258855316
+    },
+    {
+     "unit": "12.10",
+     "idx": 3,
+     "text": "ऽसि",
+     "start": 129.9,
+     "end": 130.3,
+     "score": -0.7538471232505719
+    },
+    {
+     "unit": "12.10",
+     "idx": 4,
+     "text": "मत्कर्मपरमो",
+     "start": 130.44,
+     "end": 131.84,
+     "score": -0.12694971229714566
+    },
+    {
+     "unit": "12.10",
+     "idx": 5,
+     "text": "भव",
+     "start": 132.24,
+     "end": 132.44,
+     "score": -0.03755196723710081
+    },
+    {
+     "unit": "12.10",
+     "idx": 6,
+     "text": "मदर्थम्",
+     "start": 133.56,
+     "end": 134.42000000000002,
+     "score": -0.8462980772375106
+    },
+    {
+     "unit": "12.10",
+     "idx": 7,
+     "text": "अपि",
+     "start": 134.44,
+     "end": 134.64000000000001,
+     "score": -3.4294122150390307
+    },
+    {
+     "unit": "12.10",
+     "idx": 8,
+     "text": "कर्माणि",
+     "start": 134.76,
+     "end": 135.6,
+     "score": -0.18892704280209968
+    },
+    {
+     "unit": "12.10",
+     "idx": 9,
+     "text": "कुर्वन्",
+     "start": 135.74,
+     "end": 136.4,
+     "score": -1.8900714822043994
+    },
+    {
+     "unit": "12.10",
+     "idx": 10,
+     "text": "सिद्धिम्",
+     "start": 136.6,
+     "end": 137.34,
+     "score": -1.6397411557886272
+    },
+    {
+     "unit": "12.10",
+     "idx": 11,
+     "text": "अवाप्स्यसि",
+     "start": 137.34,
+     "end": 138.44,
+     "score": -1.0154216149998199
+    },
+    {
+     "unit": "12.11",
+     "idx": 0,
+     "text": "अथैतद्",
+     "start": 145.94,
+     "end": 147.04,
+     "score": -1.5911812190514905
+    },
+    {
+     "unit": "12.11",
+     "idx": 1,
+     "text": "अप्य्",
+     "start": 147.07999999999998,
+     "end": 147.3,
+     "score": -3.426073407599907
+    },
+    {
+     "unit": "12.11",
+     "idx": 2,
+     "text": "अशक्तो",
+     "start": 147.3,
+     "end": 147.94,
+     "score": -2.082518771139012
+    },
+    {
+     "unit": "12.11",
+     "idx": 3,
+     "text": "ऽसि",
+     "start": 147.94,
+     "end": 148.32000000000002,
+     "score": -0.5387772397407267
+    },
+    {
+     "unit": "12.11",
+     "idx": 4,
+     "text": "कर्तुं",
+     "start": 148.5,
+     "end": 149.24,
+     "score": -1.4259755044748594
+    },
+    {
+     "unit": "12.11",
+     "idx": 5,
+     "text": "मद्योगम्",
+     "start": 149.24,
+     "end": 150.34,
+     "score": -1.1714673111689162
+    },
+    {
+     "unit": "12.11",
+     "idx": 6,
+     "text": "आश्रितः",
+     "start": 150.38,
+     "end": 151.20000000000002,
+     "score": -1.2463733845507874
+    },
+    {
+     "unit": "12.11",
+     "idx": 7,
+     "text": "सर्वकर्मफलत्यागं",
+     "start": 152.39000000000001,
+     "end": 154.79000000000002,
+     "score": -1.3685975818717908
+    },
+    {
+     "unit": "12.11",
+     "idx": 8,
+     "text": "ततः",
+     "start": 155.05,
+     "end": 155.49,
+     "score": -2.919384398012611
+    },
+    {
+     "unit": "12.11",
+     "idx": 9,
+     "text": "कुरु",
+     "start": 155.67000000000002,
+     "end": 155.93000000000004,
+     "score": -0.25557445689664443
+    },
+    {
+     "unit": "12.11",
+     "idx": 10,
+     "text": "यतात्मवान्",
+     "start": 156.11,
+     "end": 157.73000000000002,
+     "score": -0.6816838152510392
+    },
+    {
+     "unit": "12.12",
+     "idx": 0,
+     "text": "श्रेयो",
+     "start": 158.65,
+     "end": 159.31000000000003,
+     "score": -0.10170430049293767
+    },
+    {
+     "unit": "12.12",
+     "idx": 1,
+     "text": "हि",
+     "start": 159.63000000000002,
+     "end": 159.71,
+     "score": -0.584143860502887
+    },
+    {
+     "unit": "12.12",
+     "idx": 2,
+     "text": "ज्ञानम्",
+     "start": 159.99,
+     "end": 160.83,
+     "score": -1.8587883422849398
+    },
+    {
+     "unit": "12.12",
+     "idx": 3,
+     "text": "अभ्यासाज्",
+     "start": 160.83,
+     "end": 161.95000000000002,
+     "score": -2.3024081129918037
+    },
+    {
+     "unit": "12.12",
+     "idx": 4,
+     "text": "ज्ञानाद्",
+     "start": 161.95000000000002,
+     "end": 162.69000000000003,
+     "score": -2.3969469838313704
+    },
+    {
+     "unit": "12.12",
+     "idx": 5,
+     "text": "ध्यानं",
+     "start": 162.81,
+     "end": 163.47000000000003,
+     "score": -1.7126831078421716
+    },
+    {
+     "unit": "12.12",
+     "idx": 6,
+     "text": "विशिष्यते",
+     "start": 163.61,
+     "end": 164.57000000000002,
+     "score": -1.2227892727019187
+    },
+    {
+     "unit": "12.12",
+     "idx": 7,
+     "text": "ध्यानात्",
+     "start": 165.53,
+     "end": 166.43000000000004,
+     "score": -0.7574719298004466
+    },
+    {
+     "unit": "12.12",
+     "idx": 8,
+     "text": "कर्मफलत्यागस्",
+     "start": 166.49,
+     "end": 168.51000000000002,
+     "score": -1.473764679468669
+    },
+    {
+     "unit": "12.12",
+     "idx": 9,
+     "text": "त्यागाच्",
+     "start": 168.51000000000002,
+     "end": 169.47000000000003,
+     "score": -1.7949385080165552
+    },
+    {
+     "unit": "12.12",
+     "idx": 10,
+     "text": "छान्तिर्",
+     "start": 169.47000000000003,
+     "end": 170.17000000000002,
+     "score": -2.3000579779311368
+    },
+    {
+     "unit": "12.12",
+     "idx": 11,
+     "text": "अनन्तरम्",
+     "start": 170.29000000000002,
+     "end": 171.23000000000002,
+     "score": -1.7263428034685269
+    },
+    {
+     "unit": "12.13",
+     "idx": 0,
+     "text": "अद्वेष्टा",
+     "start": 172.65,
+     "end": 173.57000000000002,
+     "score": -0.07843675756024973
+    },
+    {
+     "unit": "12.13",
+     "idx": 1,
+     "text": "सर्वभूतानां",
+     "start": 173.83,
+     "end": 175.39000000000001,
+     "score": -1.1941834531730209
+    },
+    {
+     "unit": "12.13",
+     "idx": 2,
+     "text": "मैत्रः",
+     "start": 175.49,
+     "end": 176.19000000000003,
+     "score": -1.4314733904673356
+    },
+    {
+     "unit": "12.13",
+     "idx": 3,
+     "text": "करुण",
+     "start": 176.41000000000003,
+     "end": 176.79000000000002,
+     "score": -0.15031528854901946
+    },
+    {
+     "unit": "12.13",
+     "idx": 4,
+     "text": "एव",
+     "start": 177.03,
+     "end": 177.37000000000003,
+     "score": -0.04701155409379425
+    },
+    {
+     "unit": "12.13",
+     "idx": 5,
+     "text": "च",
+     "start": 177.55,
+     "end": 177.57000000000002,
+     "score": -0.04070455294778354
+    },
+    {
+     "unit": "12.13",
+     "idx": 6,
+     "text": "निर्ममो",
+     "start": 178.68,
+     "end": 179.36,
+     "score": -0.03883129994651988
+    },
+    {
+     "unit": "12.13",
+     "idx": 7,
+     "text": "निरहंकारः",
+     "start": 179.86,
+     "end": 181.4,
+     "score": -1.9231379079534738
+    },
+    {
+     "unit": "12.13",
+     "idx": 8,
+     "text": "समदुःखसुखः",
+     "start": 181.56,
+     "end": 183.24,
+     "score": -2.924359762432464
+    },
+    {
+     "unit": "12.13",
+     "idx": 9,
+     "text": "क्षमी",
+     "start": 183.4,
+     "end": 183.76000000000002,
+     "score": -0.1260156200950272
+    },
+    {
+     "unit": "12.14",
+     "idx": 0,
+     "text": "संतुष्टः",
+     "start": 185.1,
+     "end": 186.12,
+     "score": -2.0369479491662528
+    },
+    {
+     "unit": "12.14",
+     "idx": 1,
+     "text": "सततं",
+     "start": 186.22,
+     "end": 186.88000000000002,
+     "score": -2.1633732620488955
+    },
+    {
+     "unit": "12.14",
+     "idx": 2,
+     "text": "योगी",
+     "start": 186.98000000000002,
+     "end": 187.46,
+     "score": -0.07195733564249115
+    },
+    {
+     "unit": "12.14",
+     "idx": 3,
+     "text": "यतात्मा",
+     "start": 187.92000000000002,
+     "end": 188.70000000000002,
+     "score": -0.7148747066738805
+    },
+    {
+     "unit": "12.14",
+     "idx": 4,
+     "text": "दृढनिश्चयः",
+     "start": 189.04000000000002,
+     "end": 190.28,
+     "score": -0.6884872078611817
+    },
+    {
+     "unit": "12.14",
+     "idx": 5,
+     "text": "मय्य्",
+     "start": 191.36,
+     "end": 191.92000000000002,
+     "score": -1.675615072801858
+    },
+    {
+     "unit": "12.14",
+     "idx": 6,
+     "text": "अर्पितमनोबुद्धिर्",
+     "start": 191.92000000000002,
+     "end": 193.96,
+     "score": -2.261909094152576
+    },
+    {
+     "unit": "12.14",
+     "idx": 7,
+     "text": "यो",
+     "start": 194.02,
+     "end": 194.12,
+     "score": -0.00968079191465102
+    },
+    {
+     "unit": "12.14",
+     "idx": 8,
+     "text": "मद्भक्तः",
+     "start": 194.52,
+     "end": 195.58,
+     "score": -2.070653827657839
+    },
+    {
+     "unit": "12.14",
+     "idx": 9,
+     "text": "स",
+     "start": 195.84,
+     "end": 195.86,
+     "score": -4.778032276898598
+    },
+    {
+     "unit": "12.14",
+     "idx": 10,
+     "text": "मे",
+     "start": 196.04000000000002,
+     "end": 196.12,
+     "score": -0.009514129606945962
+    },
+    {
+     "unit": "12.14",
+     "idx": 11,
+     "text": "प्रियः",
+     "start": 196.5,
+     "end": 197.04000000000002,
+     "score": -1.0833405381928773
+    },
+    {
+     "unit": "12.15",
+     "idx": 0,
+     "text": "यस्मान्",
+     "start": 199.14000000000001,
+     "end": 199.96,
+     "score": -0.42985991741527546
+    },
+    {
+     "unit": "12.15",
+     "idx": 1,
+     "text": "नोद्विजते",
+     "start": 200.0,
+     "end": 200.86,
+     "score": -1.1551383987735486
+    },
+    {
+     "unit": "12.15",
+     "idx": 2,
+     "text": "लोको",
+     "start": 201.18,
+     "end": 201.70000000000002,
+     "score": -1.3530729403024429
+    },
+    {
+     "unit": "12.15",
+     "idx": 3,
+     "text": "लोकान्",
+     "start": 202.12,
+     "end": 202.96,
+     "score": -0.8435769360921781
+    },
+    {
+     "unit": "12.15",
+     "idx": 4,
+     "text": "नोद्विजते",
+     "start": 203.0,
+     "end": 203.98000000000002,
+     "score": -1.3250533725592828
+    },
+    {
+     "unit": "12.15",
+     "idx": 5,
+     "text": "च",
+     "start": 204.3,
+     "end": 204.32000000000002,
+     "score": -0.36810088992689194
+    },
+    {
+     "unit": "12.15",
+     "idx": 6,
+     "text": "यः",
+     "start": 204.5,
+     "end": 204.72000000000003,
+     "score": -0.10848081484218916
+    },
+    {
+     "unit": "12.15",
+     "idx": 7,
+     "text": "हर्षामर्षभयोद्वेगैर्",
+     "start": 205.84,
+     "end": 208.86,
+     "score": -0.5030954803453069
+    },
+    {
+     "unit": "12.15",
+     "idx": 8,
+     "text": "मुक्तो",
+     "start": 208.94,
+     "end": 209.62,
+     "score": -0.3852095716667279
+    },
+    {
+     "unit": "12.15",
+     "idx": 9,
+     "text": "यः",
+     "start": 209.98,
+     "end": 210.18,
+     "score": -2.0885334113279983
+    },
+    {
+     "unit": "12.15",
+     "idx": 10,
+     "text": "स",
+     "start": 210.38,
+     "end": 210.4,
+     "score": -0.09773828328697842
+    },
+    {
+     "unit": "12.15",
+     "idx": 11,
+     "text": "च",
+     "start": 210.64,
+     "end": 210.66,
+     "score": -5.342398621464905
+    },
+    {
+     "unit": "12.15",
+     "idx": 12,
+     "text": "मे",
+     "start": 210.84,
+     "end": 210.94,
+     "score": -0.0272121951172771
+    },
+    {
+     "unit": "12.15",
+     "idx": 13,
+     "text": "प्रियः",
+     "start": 211.32,
+     "end": 211.82000000000002,
+     "score": -0.3748405763435049
+    },
+    {
+     "unit": "12.16",
+     "idx": 0,
+     "text": "अनपेक्षः",
+     "start": 213.16,
+     "end": 214.22,
+     "score": -0.7577702167406704
+    },
+    {
+     "unit": "12.16",
+     "idx": 1,
+     "text": "शुचिर्",
+     "start": 214.38,
+     "end": 215.10000000000002,
+     "score": -1.214559352271489
+    },
+    {
+     "unit": "12.16",
+     "idx": 2,
+     "text": "दक्ष",
+     "start": 215.18,
+     "end": 215.60000000000002,
+     "score": -0.05268297885204212
+    },
+    {
+     "unit": "12.16",
+     "idx": 3,
+     "text": "उदासीनो",
+     "start": 215.86,
+     "end": 217.04000000000002,
+     "score": -0.12154275358873426
+    },
+    {
+     "unit": "12.16",
+     "idx": 4,
+     "text": "गतव्यथः",
+     "start": 217.38,
+     "end": 218.52,
+     "score": -1.3988030052059435
+    },
+    {
+     "unit": "12.16",
+     "idx": 5,
+     "text": "सर्वारम्भपरित्यागी",
+     "start": 219.58,
+     "end": 222.32000000000002,
+     "score": -0.48375827540998917
+    },
+    {
+     "unit": "12.16",
+     "idx": 6,
+     "text": "यो",
+     "start": 222.86,
+     "end": 222.96,
+     "score": -0.08824573392815627
+    },
+    {
+     "unit": "12.16",
+     "idx": 7,
+     "text": "मद्भक्तः",
+     "start": 223.46,
+     "end": 224.56,
+     "score": -0.593209280269174
+    },
+    {
+     "unit": "12.16",
+     "idx": 8,
+     "text": "स",
+     "start": 224.68,
+     "end": 224.70000000000002,
+     "score": -1.2900095028060838
+    },
+    {
+     "unit": "12.16",
+     "idx": 9,
+     "text": "मे",
+     "start": 224.9,
+     "end": 225.0,
+     "score": -0.004764211213086431
+    },
+    {
+     "unit": "12.16",
+     "idx": 10,
+     "text": "प्रियः",
+     "start": 225.36,
+     "end": 225.84,
+     "score": -0.3475695751114469
+    },
+    {
+     "unit": "12.17",
+     "idx": 0,
+     "text": "यो",
+     "start": 227.44,
+     "end": 227.52,
+     "score": -0.005266833028108036
+    },
+    {
+     "unit": "12.17",
+     "idx": 1,
+     "text": "न",
+     "start": 227.84,
+     "end": 227.86,
+     "score": -0.016484379932863072
+    },
+    {
+     "unit": "12.17",
+     "idx": 2,
+     "text": "हृष्यति",
+     "start": 228.1,
+     "end": 228.8,
+     "score": -1.3377554996274021
+    },
+    {
+     "unit": "12.17",
+     "idx": 3,
+     "text": "न",
+     "start": 229.0,
+     "end": 229.02,
+     "score": -0.022312178702961715
+    },
+    {
+     "unit": "12.17",
+     "idx": 4,
+     "text": "द्वेष्टि",
+     "start": 229.38,
+     "end": 230.02,
+     "score": -0.03448135951144278
+    },
+    {
+     "unit": "12.17",
+     "idx": 5,
+     "text": "न",
+     "start": 230.32,
+     "end": 230.34,
+     "score": -0.034851163220101206
+    },
+    {
+     "unit": "12.17",
+     "idx": 6,
+     "text": "शोचति",
+     "start": 230.58,
+     "end": 231.32000000000002,
+     "score": -1.2022346212392783
+    },
+    {
+     "unit": "12.17",
+     "idx": 7,
+     "text": "न",
+     "start": 231.46,
+     "end": 231.48000000000002,
+     "score": -0.06364736001036575
+    },
+    {
+     "unit": "12.17",
+     "idx": 8,
+     "text": "काङ्क्षति",
+     "start": 231.72,
+     "end": 232.44000000000003,
+     "score": -0.5952450185586328
+    },
+    {
+     "unit": "12.17",
+     "idx": 9,
+     "text": "शुभाशुभपरित्यागी",
+     "start": 233.32,
+     "end": 235.72,
+     "score": -0.5664676838448159
+    },
+    {
+     "unit": "12.17",
+     "idx": 10,
+     "text": "भक्तिमान्",
+     "start": 236.18,
+     "end": 237.32,
+     "score": -1.7608239970063382
+    },
+    {
+     "unit": "12.17",
+     "idx": 11,
+     "text": "यः",
+     "start": 237.35999999999999,
+     "end": 237.54,
+     "score": -4.379797919706013
+    },
+    {
+     "unit": "12.17",
+     "idx": 12,
+     "text": "स",
+     "start": 237.72,
+     "end": 237.74,
+     "score": -5.400032035778643
+    },
+    {
+     "unit": "12.17",
+     "idx": 13,
+     "text": "मे",
+     "start": 237.98,
+     "end": 238.1,
+     "score": -0.037687478870783886
+    },
+    {
+     "unit": "12.17",
+     "idx": 14,
+     "text": "प्रियः",
+     "start": 238.54,
+     "end": 239.06,
+     "score": -0.1442570149864155
+    },
+    {
+     "unit": "12.18",
+     "idx": 0,
+     "text": "समः",
+     "start": 240.51999999999998,
+     "end": 241.04,
+     "score": -1.4822118513277516
+    },
+    {
+     "unit": "12.18",
+     "idx": 1,
+     "text": "शत्रौ",
+     "start": 241.12,
+     "end": 241.74,
+     "score": -0.24874183793442683
+    },
+    {
+     "unit": "12.18",
+     "idx": 2,
+     "text": "च",
+     "start": 241.94,
+     "end": 241.96,
+     "score": -4.711565979789644
+    },
+    {
+     "unit": "12.18",
+     "idx": 3,
+     "text": "मित्रे",
+     "start": 242.14,
+     "end": 242.70000000000002,
+     "score": -0.03852352604671869
+    },
+    {
+     "unit": "12.18",
+     "idx": 4,
+     "text": "च",
+     "start": 242.95999999999998,
+     "end": 242.98,
+     "score": -4.500036737650628
+    },
+    {
+     "unit": "12.18",
+     "idx": 5,
+     "text": "तथा",
+     "start": 243.26,
+     "end": 243.6,
+     "score": -1.0228819406337488
+    },
+    {
+     "unit": "12.18",
+     "idx": 6,
+     "text": "मानावमानयोः",
+     "start": 243.92,
+     "end": 245.9,
+     "score": -0.08429769414324505
+    },
+    {
+     "unit": "12.18",
+     "idx": 7,
+     "text": "शीतोष्णसुखदुःखेषु",
+     "start": 246.94,
+     "end": 249.54,
+     "score": -0.7286663232479462
+    },
+    {
+     "unit": "12.18",
+     "idx": 8,
+     "text": "समः",
+     "start": 249.72,
+     "end": 250.28,
+     "score": -1.634952245931566
+    },
+    {
+     "unit": "12.18",
+     "idx": 9,
+     "text": "सङ्गविवर्जितः",
+     "start": 250.44,
+     "end": 252.34,
+     "score": -0.27719257682828674
+    },
+    {
+     "unit": "12.19",
+     "idx": 0,
+     "text": "तुल्यनिन्दास्तुतिर्",
+     "start": 254.04,
+     "end": 256.5,
+     "score": -0.6921686061256438
+    },
+    {
+     "unit": "12.19",
+     "idx": 1,
+     "text": "मौनी",
+     "start": 256.6,
+     "end": 257.08,
+     "score": -0.11104780793891009
+    },
+    {
+     "unit": "12.19",
+     "idx": 2,
+     "text": "संतुष्टो",
+     "start": 257.46,
+     "end": 258.41999999999996,
+     "score": -1.5202072638466333
+    },
+    {
+     "unit": "12.19",
+     "idx": 3,
+     "text": "येन",
+     "start": 258.71999999999997,
+     "end": 259.14,
+     "score": -0.11109169362082351
+    },
+    {
+     "unit": "12.19",
+     "idx": 4,
+     "text": "केन",
+     "start": 259.34,
+     "end": 259.76,
+     "score": -0.7125539625615925
+    },
+    {
+     "unit": "12.19",
+     "idx": 5,
+     "text": "चित्",
+     "start": 259.96,
+     "end": 260.38,
+     "score": -1.3220554230440669
+    },
+    {
+     "unit": "12.19",
+     "idx": 6,
+     "text": "अनिकेतः",
+     "start": 260.94,
+     "end": 262.03999999999996,
+     "score": -1.6904990141136813
+    },
+    {
+     "unit": "12.19",
+     "idx": 7,
+     "text": "स्थिरमतिर्",
+     "start": 262.12,
+     "end": 263.23999999999995,
+     "score": -2.213538273315443
+    },
+    {
+     "unit": "12.19",
+     "idx": 8,
+     "text": "भक्तिमान्",
+     "start": 263.38,
+     "end": 264.47999999999996,
+     "score": -1.1692254546173375
+    },
+    {
+     "unit": "12.19",
+     "idx": 9,
+     "text": "मे",
+     "start": 264.53999999999996,
+     "end": 264.64,
+     "score": -0.2587560403974024
+    },
+    {
+     "unit": "12.19",
+     "idx": 10,
+     "text": "प्रियो",
+     "start": 265.06,
+     "end": 265.44,
+     "score": -0.0823611117389058
+    },
+    {
+     "unit": "12.19",
+     "idx": 11,
+     "text": "नरः",
+     "start": 265.82,
+     "end": 266.29999999999995,
+     "score": -1.7774282316288836
+    },
+    {
+     "unit": "12.20",
+     "idx": 0,
+     "text": "ये",
+     "start": 267.64,
+     "end": 267.73999999999995,
+     "score": -0.17275774774819375
+    },
+    {
+     "unit": "12.20",
+     "idx": 1,
+     "text": "तु",
+     "start": 268.06,
+     "end": 268.14,
+     "score": -0.4361813298297585
+    },
+    {
+     "unit": "12.20",
+     "idx": 2,
+     "text": "धर्म्यामृतम्",
+     "start": 268.34,
+     "end": 269.85999999999996,
+     "score": -0.8769888221623123
+    },
+    {
+     "unit": "12.20",
+     "idx": 3,
+     "text": "इदं",
+     "start": 269.88,
+     "end": 270.35999999999996,
+     "score": -6.292379017546106
+    },
+    {
+     "unit": "12.20",
+     "idx": 4,
+     "text": "यथोक्तं",
+     "start": 270.56,
+     "end": 271.47999999999996,
+     "score": -1.1208379562414785
+    },
+    {
+     "unit": "12.20",
+     "idx": 5,
+     "text": "पर्युपासते",
+     "start": 271.65999999999997,
+     "end": 272.96,
+     "score": -1.5504300405065823
+    },
+    {
+     "unit": "12.20",
+     "idx": 6,
+     "text": "श्रद्दधाना",
+     "start": 273.98,
+     "end": 275.2,
+     "score": -0.8011614416802126
+    },
+    {
+     "unit": "12.20",
+     "idx": 7,
+     "text": "मत्परमा",
+     "start": 275.59999999999997,
+     "end": 276.71999999999997,
+     "score": -0.05714658461855427
+    },
+    {
+     "unit": "12.20",
+     "idx": 8,
+     "text": "भक्तास्",
+     "start": 277.15999999999997,
+     "end": 278.02,
+     "score": -2.15424233633357
+    },
+    {
+     "unit": "12.20",
+     "idx": 9,
+     "text": "ते",
+     "start": 278.14,
+     "end": 278.23999999999995,
+     "score": -0.028735614566960676
+    },
+    {
+     "unit": "12.20",
+     "idx": 10,
+     "text": "ऽतीव",
+     "start": 278.26,
+     "end": 279.21999999999997,
+     "score": -2.3092446669084525
+    },
+    {
+     "unit": "12.20",
+     "idx": 11,
+     "text": "मे",
+     "start": 279.38,
+     "end": 279.5,
+     "score": -0.003813052581906104
+    },
+    {
+     "unit": "12.20",
+     "idx": 12,
+     "text": "प्रियाः",
+     "start": 279.91999999999996,
+     "end": 280.64,
+     "score": -1.0395318254259738
+    }
+   ],
+   "long_tokens": [
+    {
+     "unit": "12.4",
+     "idx": 0,
+     "text": "संनियम्येन्द्रियग्रामं",
+     "start": 52.02,
+     "end": 54.78000000000001,
+     "score": -1.0276162192649956
+    },
+    {
+     "unit": "12.5",
+     "idx": 3,
+     "text": "अव्यक्तासक्तचेतसाम्",
+     "start": 66.88,
+     "end": 69.54,
+     "score": -1.5031347339573586
+    },
+    {
+     "unit": "12.7",
+     "idx": 3,
+     "text": "मृत्युसंसारसागरात्",
+     "start": 92.08,
+     "end": 94.76,
+     "score": -0.919645404556878
+    },
+    {
+     "unit": "12.7",
+     "idx": 8,
+     "text": "आवेशितचेतसाम्",
+     "start": 98.98,
+     "end": 101.24,
+     "score": -1.9399345007286128
+    },
+    {
+     "unit": "12.11",
+     "idx": 7,
+     "text": "सर्वकर्मफलत्यागं",
+     "start": 152.39000000000001,
+     "end": 154.79000000000002,
+     "score": -1.3685975818717908
+    },
+    {
+     "unit": "12.12",
+     "idx": 8,
+     "text": "कर्मफलत्यागस्",
+     "start": 166.49,
+     "end": 168.51000000000002,
+     "score": -1.473764679468669
+    },
+    {
+     "unit": "12.14",
+     "idx": 6,
+     "text": "अर्पितमनोबुद्धिर्",
+     "start": 191.92000000000002,
+     "end": 193.96,
+     "score": -2.261909094152576
+    },
+    {
+     "unit": "12.15",
+     "idx": 7,
+     "text": "हर्षामर्षभयोद्वेगैर्",
+     "start": 205.84,
+     "end": 208.86,
+     "score": -0.5030954803453069
+    },
+    {
+     "unit": "12.16",
+     "idx": 5,
+     "text": "सर्वारम्भपरित्यागी",
+     "start": 219.58,
+     "end": 222.32000000000002,
+     "score": -0.48375827540998917
+    },
+    {
+     "unit": "12.17",
+     "idx": 9,
+     "text": "शुभाशुभपरित्यागी",
+     "start": 233.32,
+     "end": 235.72,
+     "score": -0.5664676838448159
+    },
+    {
+     "unit": "12.18",
+     "idx": 7,
+     "text": "शीतोष्णसुखदुःखेषु",
+     "start": 246.94,
+     "end": 249.54,
+     "score": -0.7286663232479462
+    },
+    {
+     "unit": "12.19",
+     "idx": 0,
+     "text": "तुल्यनिन्दास्तुतिर्",
+     "start": 254.04,
+     "end": 256.5,
+     "score": -0.6921686061256438
+    }
+   ]
+  }
+ ],
+ "per_verse": [
+  {
+   "locus": "12.1",
+   "aligners": {
+    "mms_fa": {
+     "start": {
+      "raw": 11.36,
+      "snapped": 11.1,
+      "shift": -0.26,
+      "gap": 2,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 23.2,
+      "snapped": 23.8,
+      "shift": 0.6,
+      "gap": 4,
+      "snapped_ok": true,
+      "last_token_onset": 21.62
+     },
+     "tokens": 13,
+     "mean_token_score": -0.33
+    },
+    "vakyansh_sanskrit": {
+     "start": {
+      "raw": 11.34,
+      "snapped": 11.1,
+      "shift": -0.24,
+      "gap": 2,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 23.18,
+      "snapped": 23.8,
+      "shift": 0.62,
+      "gap": 4,
+      "snapped_ok": true,
+      "last_token_onset": 21.62
+     },
+     "tokens": 13,
+     "mean_token_score": -1.068
+    }
+   },
+   "start_corroborated": true,
+   "end_corroborated": true,
+   "delta_raw": {
+    "start": 0.02,
+    "end": 0.02
+   },
+   "corroborated": true
+  },
+  {
+   "locus": "12.2",
+   "aligners": {
+    "mms_fa": {
+     "start": {
+      "raw": 27.24,
+      "snapped": 27.1,
+      "shift": -0.14,
+      "gap": 5,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 38.8,
+      "snapped": 39.5,
+      "shift": 0.7,
+      "gap": 7,
+      "snapped_ok": true,
+      "last_token_onset": 38.12
+     },
+     "tokens": 13,
+     "mean_token_score": -0.427
+    },
+    "vakyansh_sanskrit": {
+     "start": {
+      "raw": 27.26,
+      "snapped": 27.1,
+      "shift": -0.16,
+      "gap": 5,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 38.8,
+      "snapped": 39.5,
+      "shift": 0.7,
+      "gap": 7,
+      "snapped_ok": true,
+      "last_token_onset": 38.14
+     },
+     "tokens": 13,
+     "mean_token_score": -1.262
+    }
+   },
+   "start_corroborated": true,
+   "end_corroborated": true,
+   "delta_raw": {
+    "start": -0.02,
+    "end": 0.0
+   },
+   "corroborated": true
+  },
+  {
+   "locus": "12.3",
+   "aligners": {
+    "mms_fa": {
+     "start": {
+      "raw": 40.1,
+      "snapped": 40.0,
+      "shift": -0.1,
+      "gap": 7,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 50.98,
+      "snapped": 51.4,
+      "shift": 0.42,
+      "gap": 9,
+      "snapped_ok": true,
+      "last_token_onset": 50.54
+     },
+     "tokens": 12,
+     "mean_token_score": -0.581
+    },
+    "vakyansh_sanskrit": {
+     "start": {
+      "raw": 40.12,
+      "snapped": 40.0,
+      "shift": -0.12,
+      "gap": 7,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 51.04,
+      "snapped": 51.4,
+      "shift": 0.36,
+      "gap": 9,
+      "snapped_ok": true,
+      "last_token_onset": 50.56
+     },
+     "tokens": 12,
+     "mean_token_score": -2.138
+    }
+   },
+   "start_corroborated": true,
+   "end_corroborated": true,
+   "delta_raw": {
+    "start": -0.02,
+    "end": -0.06
+   },
+   "corroborated": true
+  },
+  {
+   "locus": "12.4",
+   "aligners": {
+    "mms_fa": {
+     "start": {
+      "raw": 52.02,
+      "snapped": 52.0,
+      "shift": -0.02,
+      "gap": 9,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 63.04,
+      "snapped": 63.6,
+      "shift": 0.56,
+      "gap": 11,
+      "snapped_ok": true,
+      "last_token_onset": 62.44
+     },
+     "tokens": 9,
+     "mean_token_score": -0.345
+    },
+    "vakyansh_sanskrit": {
+     "start": {
+      "raw": 52.02,
+      "snapped": 52.0,
+      "shift": -0.02,
+      "gap": 9,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 63.04,
+      "snapped": 63.6,
+      "shift": 0.56,
+      "gap": 11,
+      "snapped_ok": true,
+      "last_token_onset": 62.44
+     },
+     "tokens": 9,
+     "mean_token_score": -1.136
+    }
+   },
+   "start_corroborated": true,
+   "end_corroborated": true,
+   "delta_raw": {
+    "start": 0.0,
+    "end": 0.0
+   },
+   "corroborated": true
+  },
+  {
+   "locus": "12.5",
+   "aligners": {
+    "mms_fa": {
+     "start": {
+      "raw": 64.14,
+      "snapped": 64.1,
+      "shift": -0.04,
+      "gap": 11,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 75.26,
+      "snapped": 75.8,
+      "shift": 0.54,
+      "gap": 13,
+      "snapped_ok": true,
+      "last_token_onset": 74.34
+     },
+     "tokens": 10,
+     "mean_token_score": -0.369
+    },
+    "vakyansh_sanskrit": {
+     "start": {
+      "raw": 64.16,
+      "snapped": 64.1,
+      "shift": -0.06,
+      "gap": 11,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 75.24,
+      "snapped": 75.8,
+      "shift": 0.56,
+      "gap": 13,
+      "snapped_ok": true,
+      "last_token_onset": 74.44
+     },
+     "tokens": 10,
+     "mean_token_score": -1.053
+    }
+   },
+   "start_corroborated": true,
+   "end_corroborated": true,
+   "delta_raw": {
+    "start": -0.02,
+    "end": 0.02
+   },
+   "corroborated": true
+  },
+  {
+   "locus": "12.6",
+   "aligners": {
+    "mms_fa": {
+     "start": {
+      "raw": 76.26,
+      "snapped": 76.2,
+      "shift": -0.06,
+      "gap": 13,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 87.78,
+      "snapped": 88.3,
+      "shift": 0.52,
+      "gap": 15,
+      "snapped_ok": true,
+      "last_token_onset": 86.9
+     },
+     "tokens": 12,
+     "mean_token_score": -0.42
+    },
+    "vakyansh_sanskrit": {
+     "start": {
+      "raw": 76.28,
+      "snapped": 76.2,
+      "shift": -0.08,
+      "gap": 13,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 87.74,
+      "snapped": 88.3,
+      "shift": 0.56,
+      "gap": 15,
+      "snapped_ok": true,
+      "last_token_onset": 86.84
+     },
+     "tokens": 12,
+     "mean_token_score": -0.75
+    }
+   },
+   "start_corroborated": true,
+   "end_corroborated": true,
+   "delta_raw": {
+    "start": -0.02,
+    "end": 0.04
+   },
+   "corroborated": true
+  },
+  {
+   "locus": "12.7",
+   "aligners": {
+    "mms_fa": {
+     "start": {
+      "raw": 89.0,
+      "snapped": 88.9,
+      "shift": -0.1,
+      "gap": 15,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 101.26,
+      "snapped": 101.5,
+      "shift": 0.24,
+      "gap": 17,
+      "snapped_ok": true,
+      "last_token_onset": 98.96
+     },
+     "tokens": 9,
+     "mean_token_score": -0.297
+    },
+    "vakyansh_sanskrit": {
+     "start": {
+      "raw": 89.02,
+      "snapped": 88.9,
+      "shift": -0.12,
+      "gap": 15,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 101.24,
+      "snapped": 101.5,
+      "shift": 0.26,
+      "gap": 17,
+      "snapped_ok": true,
+      "last_token_onset": 98.98
+     },
+     "tokens": 9,
+     "mean_token_score": -1.3
+    }
+   },
+   "start_corroborated": true,
+   "end_corroborated": true,
+   "delta_raw": {
+    "start": -0.02,
+    "end": 0.02
+   },
+   "corroborated": true
+  },
+  {
+   "locus": "12.8",
+   "aligners": {
+    "mms_fa": {
+     "start": {
+      "raw": 102.28,
+      "snapped": 102.1,
+      "shift": -0.18,
+      "gap": 17,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 114.52,
+      "snapped": 114.9,
+      "shift": 0.38,
+      "gap": 19,
+      "snapped_ok": true,
+      "last_token_onset": 113.34
+     },
+     "tokens": 14,
+     "mean_token_score": -0.316
+    },
+    "vakyansh_sanskrit": {
+     "start": {
+      "raw": 102.28,
+      "snapped": 102.1,
+      "shift": -0.18,
+      "gap": 17,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 114.22,
+      "snapped": 114.9,
+      "shift": 0.68,
+      "gap": 19,
+      "snapped_ok": true,
+      "last_token_onset": 113.34
+     },
+     "tokens": 14,
+     "mean_token_score": -1.449
+    }
+   },
+   "start_corroborated": true,
+   "end_corroborated": true,
+   "delta_raw": {
+    "start": 0.0,
+    "end": 0.3
+   },
+   "corroborated": true
+  },
+  {
+   "locus": "12.9",
+   "aligners": {
+    "mms_fa": {
+     "start": {
+      "raw": 115.82,
+      "snapped": 115.7,
+      "shift": -0.12,
+      "gap": 19,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 126.58,
+      "snapped": 127.1,
+      "shift": 0.52,
+      "gap": 21,
+      "snapped_ok": true,
+      "last_token_onset": 125.56
+     },
+     "tokens": 12,
+     "mean_token_score": -0.311
+    },
+    "vakyansh_sanskrit": {
+     "start": {
+      "raw": 115.8,
+      "snapped": 115.7,
+      "shift": -0.1,
+      "gap": 19,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 126.48,
+      "snapped": 127.1,
+      "shift": 0.62,
+      "gap": 21,
+      "snapped_ok": true,
+      "last_token_onset": 125.6
+     },
+     "tokens": 12,
+     "mean_token_score": -1.153
+    }
+   },
+   "start_corroborated": true,
+   "end_corroborated": true,
+   "delta_raw": {
+    "start": 0.02,
+    "end": 0.1
+   },
+   "corroborated": true
+  },
+  {
+   "locus": "12.10",
+   "aligners": {
+    "mms_fa": {
+     "start": {
+      "raw": 127.68,
+      "snapped": 127.5,
+      "shift": -0.18,
+      "gap": 21,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 138.46,
+      "snapped": 139.2,
+      "shift": 0.74,
+      "gap": 23,
+      "snapped_ok": true,
+      "last_token_onset": 137.24
+     },
+     "tokens": 12,
+     "mean_token_score": -0.446
+    },
+    "vakyansh_sanskrit": {
+     "start": {
+      "raw": 127.64,
+      "snapped": 127.5,
+      "shift": -0.14,
+      "gap": 21,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 138.44,
+      "snapped": 139.2,
+      "shift": 0.76,
+      "gap": 23,
+      "snapped_ok": true,
+      "last_token_onset": 137.34
+     },
+     "tokens": 12,
+     "mean_token_score": -1.255
+    }
+   },
+   "start_corroborated": true,
+   "end_corroborated": true,
+   "delta_raw": {
+    "start": 0.04,
+    "end": 0.02
+   },
+   "corroborated": true
+  },
+  {
+   "locus": "12.11",
+   "aligners": {
+    "mms_fa": {
+     "start": {
+      "raw": 145.96,
+      "snapped": 145.9,
+      "shift": -0.06,
+      "gap": 24,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 157.71,
+      "snapped": 158.0,
+      "shift": 0.29,
+      "gap": 26,
+      "snapped_ok": true,
+      "last_token_onset": 156.09
+     },
+     "tokens": 11,
+     "mean_token_score": -0.505
+    },
+    "vakyansh_sanskrit": {
+     "start": {
+      "raw": 145.94,
+      "snapped": 145.9,
+      "shift": -0.04,
+      "gap": 24,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 157.73,
+      "snapped": 158.0,
+      "shift": 0.27,
+      "gap": 26,
+      "snapped_ok": true,
+      "last_token_onset": 156.11
+     },
+     "tokens": 11,
+     "mean_token_score": -1.519
+    }
+   },
+   "start_corroborated": true,
+   "end_corroborated": true,
+   "delta_raw": {
+    "start": 0.02,
+    "end": -0.02
+   },
+   "corroborated": true
+  },
+  {
+   "locus": "12.12",
+   "aligners": {
+    "mms_fa": {
+     "start": {
+      "raw": 158.65,
+      "snapped": 158.6,
+      "shift": -0.05,
+      "gap": 26,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 171.17,
+      "snapped": 171.5,
+      "shift": 0.33,
+      "gap": 28,
+      "snapped_ok": true,
+      "last_token_onset": 170.21
+     },
+     "tokens": 12,
+     "mean_token_score": -0.886
+    },
+    "vakyansh_sanskrit": {
+     "start": {
+      "raw": 158.65,
+      "snapped": 158.6,
+      "shift": -0.05,
+      "gap": 26,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 171.23,
+      "snapped": 171.5,
+      "shift": 0.27,
+      "gap": 28,
+      "snapped_ok": true,
+      "last_token_onset": 170.29
+     },
+     "tokens": 12,
+     "mean_token_score": -1.519
+    }
+   },
+   "start_corroborated": true,
+   "end_corroborated": true,
+   "delta_raw": {
+    "start": 0.0,
+    "end": -0.06
+   },
+   "corroborated": true
+  },
+  {
+   "locus": "12.13",
+   "aligners": {
+    "mms_fa": {
+     "start": {
+      "raw": 172.67,
+      "snapped": 172.5,
+      "shift": -0.17,
+      "gap": 28,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 183.78,
+      "snapped": 184.5,
+      "shift": 0.72,
+      "gap": 30,
+      "snapped_ok": true,
+      "last_token_onset": 183.26
+     },
+     "tokens": 10,
+     "mean_token_score": -0.456
+    },
+    "vakyansh_sanskrit": {
+     "start": {
+      "raw": 172.65,
+      "snapped": 172.5,
+      "shift": -0.15,
+      "gap": 28,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 183.76,
+      "snapped": 184.5,
+      "shift": 0.74,
+      "gap": 30,
+      "snapped_ok": true,
+      "last_token_onset": 183.4
+     },
+     "tokens": 10,
+     "mean_token_score": -0.795
+    }
+   },
+   "start_corroborated": true,
+   "end_corroborated": true,
+   "delta_raw": {
+    "start": 0.02,
+    "end": 0.02
+   },
+   "corroborated": true
+  },
+  {
+   "locus": "12.14",
+   "aligners": {
+    "mms_fa": {
+     "start": {
+      "raw": 185.08,
+      "snapped": 185.0,
+      "shift": -0.08,
+      "gap": 30,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 197.04,
+      "snapped": 197.8,
+      "shift": 0.76,
+      "gap": 32,
+      "snapped_ok": true,
+      "last_token_onset": 196.46
+     },
+     "tokens": 12,
+     "mean_token_score": -0.478
+    },
+    "vakyansh_sanskrit": {
+     "start": {
+      "raw": 185.1,
+      "snapped": 185.0,
+      "shift": -0.1,
+      "gap": 30,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 197.04,
+      "snapped": 197.8,
+      "shift": 0.76,
+      "gap": 32,
+      "snapped_ok": true,
+      "last_token_onset": 196.5
+     },
+     "tokens": 12,
+     "mean_token_score": -1.464
+    }
+   },
+   "start_corroborated": true,
+   "end_corroborated": true,
+   "delta_raw": {
+    "start": -0.02,
+    "end": 0.0
+   },
+   "corroborated": true
+  },
+  {
+   "locus": "12.15",
+   "aligners": {
+    "mms_fa": {
+     "start": {
+      "raw": 199.12,
+      "snapped": 199.0,
+      "shift": -0.12,
+      "gap": 32,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 211.84,
+      "snapped": 212.5,
+      "shift": 0.66,
+      "gap": 34,
+      "snapped_ok": true,
+      "last_token_onset": 211.3
+     },
+     "tokens": 14,
+     "mean_token_score": -0.524
+    },
+    "vakyansh_sanskrit": {
+     "start": {
+      "raw": 199.14,
+      "snapped": 199.0,
+      "shift": -0.14,
+      "gap": 32,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 211.82,
+      "snapped": 212.5,
+      "shift": 0.68,
+      "gap": 34,
+      "snapped_ok": true,
+      "last_token_onset": 211.32
+     },
+     "tokens": 14,
+     "mean_token_score": -1.029
+    }
+   },
+   "start_corroborated": true,
+   "end_corroborated": true,
+   "delta_raw": {
+    "start": -0.02,
+    "end": 0.02
+   },
+   "corroborated": true
+  },
+  {
+   "locus": "12.16",
+   "aligners": {
+    "mms_fa": {
+     "start": {
+      "raw": 213.2,
+      "snapped": 213.1,
+      "shift": -0.1,
+      "gap": 34,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 225.86,
+      "snapped": 226.4,
+      "shift": 0.54,
+      "gap": 36,
+      "snapped_ok": true,
+      "last_token_onset": 225.34
+     },
+     "tokens": 11,
+     "mean_token_score": -0.308
+    },
+    "vakyansh_sanskrit": {
+     "start": {
+      "raw": 213.16,
+      "snapped": 213.1,
+      "shift": -0.06,
+      "gap": 34,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 225.84,
+      "snapped": 226.4,
+      "shift": 0.56,
+      "gap": 36,
+      "snapped_ok": true,
+      "last_token_onset": 225.36
+     },
+     "tokens": 11,
+     "mean_token_score": -0.578
+    }
+   },
+   "start_corroborated": true,
+   "end_corroborated": true,
+   "delta_raw": {
+    "start": 0.04,
+    "end": 0.02
+   },
+   "corroborated": true
+  },
+  {
+   "locus": "12.17",
+   "aligners": {
+    "mms_fa": {
+     "start": {
+      "raw": 227.42,
+      "snapped": 227.3,
+      "shift": -0.12,
+      "gap": 36,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 239.06,
+      "snapped": 239.6,
+      "shift": 0.54,
+      "gap": 38,
+      "snapped_ok": true,
+      "last_token_onset": 238.52
+     },
+     "tokens": 15,
+     "mean_token_score": -0.405
+    },
+    "vakyansh_sanskrit": {
+     "start": {
+      "raw": 227.44,
+      "snapped": 227.3,
+      "shift": -0.14,
+      "gap": 36,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 239.06,
+      "snapped": 239.6,
+      "shift": 0.54,
+      "gap": 38,
+      "snapped_ok": true,
+      "last_token_onset": 238.54
+     },
+     "tokens": 15,
+     "mean_token_score": -1.04
+    }
+   },
+   "start_corroborated": true,
+   "end_corroborated": true,
+   "delta_raw": {
+    "start": -0.02,
+    "end": 0.0
+   },
+   "corroborated": true
+  },
+  {
+   "locus": "12.18",
+   "aligners": {
+    "mms_fa": {
+     "start": {
+      "raw": 240.5,
+      "snapped": 240.4,
+      "shift": -0.1,
+      "gap": 38,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 252.34,
+      "snapped": 253.0,
+      "shift": 0.66,
+      "gap": 40,
+      "snapped_ok": true,
+      "last_token_onset": 250.4
+     },
+     "tokens": 10,
+     "mean_token_score": -0.752
+    },
+    "vakyansh_sanskrit": {
+     "start": {
+      "raw": 240.52,
+      "snapped": 240.4,
+      "shift": -0.12,
+      "gap": 38,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 252.34,
+      "snapped": 253.0,
+      "shift": 0.66,
+      "gap": 40,
+      "snapped_ok": true,
+      "last_token_onset": 250.44
+     },
+     "tokens": 10,
+     "mean_token_score": -1.473
+    }
+   },
+   "start_corroborated": true,
+   "end_corroborated": true,
+   "delta_raw": {
+    "start": -0.02,
+    "end": 0.0
+   },
+   "corroborated": true
+  },
+  {
+   "locus": "12.19",
+   "aligners": {
+    "mms_fa": {
+     "start": {
+      "raw": 254.0,
+      "snapped": 253.9,
+      "shift": -0.1,
+      "gap": 40,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 266.3,
+      "snapped": 266.9,
+      "shift": 0.6,
+      "gap": 42,
+      "snapped_ok": true,
+      "last_token_onset": 265.82
+     },
+     "tokens": 12,
+     "mean_token_score": -0.411
+    },
+    "vakyansh_sanskrit": {
+     "start": {
+      "raw": 254.04,
+      "snapped": 253.9,
+      "shift": -0.14,
+      "gap": 40,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 266.3,
+      "snapped": 266.9,
+      "shift": 0.6,
+      "gap": 42,
+      "snapped_ok": true,
+      "last_token_onset": 265.82
+     },
+     "tokens": 12,
+     "mean_token_score": -0.972
+    }
+   },
+   "start_corroborated": true,
+   "end_corroborated": true,
+   "delta_raw": {
+    "start": -0.04,
+    "end": 0.0
+   },
+   "corroborated": true
+  },
+  {
+   "locus": "12.20",
+   "aligners": {
+    "mms_fa": {
+     "start": {
+      "raw": 267.6,
+      "snapped": 267.5,
+      "shift": -0.1,
+      "gap": 42,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 280.64,
+      "snapped": 281.3,
+      "shift": 0.66,
+      "gap": 44,
+      "snapped_ok": true,
+      "last_token_onset": 279.9
+     },
+     "tokens": 13,
+     "mean_token_score": -0.696
+    },
+    "vakyansh_sanskrit": {
+     "start": {
+      "raw": 267.64,
+      "snapped": 267.5,
+      "shift": -0.14,
+      "gap": 42,
+      "snapped_ok": true
+     },
+     "end": {
+      "raw": 280.64,
+      "snapped": 281.3,
+      "shift": 0.66,
+      "gap": 44,
+      "snapped_ok": true,
+      "last_token_onset": 279.92
+     },
+     "tokens": 13,
+     "mean_token_score": -1.296
+    }
+   },
+   "start_corroborated": true,
+   "end_corroborated": true,
+   "delta_raw": {
+    "start": -0.04,
+    "end": 0.0
+   },
+   "corroborated": true
+  }
+ ],
+ "overlap_fixes": [],
+ "duration_check": {
+  "source_s": 293.04,
+  "encoded_s": 293.04,
+  "delta_ms": 0.0,
+  "ok": true
+ },
+ "manifest_segments": [
+  {
+   "locus": "12.1",
+   "start": 11.1,
+   "end": 23.8
+  },
+  {
+   "locus": "12.2",
+   "start": 27.1,
+   "end": 39.5
+  },
+  {
+   "locus": "12.3",
+   "start": 40.0,
+   "end": 51.4
+  },
+  {
+   "locus": "12.4",
+   "start": 52.0,
+   "end": 63.6
+  },
+  {
+   "locus": "12.5",
+   "start": 64.1,
+   "end": 75.8
+  },
+  {
+   "locus": "12.6",
+   "start": 76.2,
+   "end": 88.3
+  },
+  {
+   "locus": "12.7",
+   "start": 88.9,
+   "end": 101.5
+  },
+  {
+   "locus": "12.8",
+   "start": 102.1,
+   "end": 114.9
+  },
+  {
+   "locus": "12.9",
+   "start": 115.7,
+   "end": 127.1
+  },
+  {
+   "locus": "12.10",
+   "start": 127.5,
+   "end": 139.2
+  },
+  {
+   "locus": "12.11",
+   "start": 145.9,
+   "end": 158.0
+  },
+  {
+   "locus": "12.12",
+   "start": 158.6,
+   "end": 171.5
+  },
+  {
+   "locus": "12.13",
+   "start": 172.5,
+   "end": 184.5
+  },
+  {
+   "locus": "12.14",
+   "start": 185.0,
+   "end": 197.8
+  },
+  {
+   "locus": "12.15",
+   "start": 199.0,
+   "end": 212.5
+  },
+  {
+   "locus": "12.16",
+   "start": 213.1,
+   "end": 226.4
+  },
+  {
+   "locus": "12.17",
+   "start": 227.3,
+   "end": 239.6
+  },
+  {
+   "locus": "12.18",
+   "start": 240.4,
+   "end": 253.0
+  },
+  {
+   "locus": "12.19",
+   "start": 253.9,
+   "end": 266.9
+  },
+  {
+   "locus": "12.20",
+   "start": 267.5,
+   "end": 281.3
+  }
+ ]
+}

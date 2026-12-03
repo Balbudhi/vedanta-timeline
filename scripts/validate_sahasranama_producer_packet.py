@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SLOT = re.compile(r"\{([\d,\s]+):([^{}]*)\}")
 GENERIC = {"quoted lexical form", "lexical citation form", "inline Sanskrit token",
            "nominal citation/inflected form", "citation form"}
+WORD_CLASSES = {"nominal", "finite_verb", "indeclinable", "root_citation", "uninflected_lexeme"}
 
 
 def validate(path: Path, packet_path: Path) -> list[str]:
@@ -71,6 +72,24 @@ def validate(path: Path, packet_path: Path) -> list[str]:
             for part in word.get("parts", []):
                 if not part.get("form") or not part.get("gloss"):
                     errors.append(f"{word_label}: every morpheme needs form and gloss")
+            word_class = word.get("word_class")
+            if word_class not in WORD_CLASSES:
+                errors.append(f"{word_label}: missing/invalid explicit word_class")
+            if "inflection" not in word:
+                errors.append(f"{word_label}: inflection must be explicit, null only for uninflected classes")
+            elif word_class in {"nominal", "finite_verb"}:
+                inflection = word["inflection"]
+                kind = "nominal" if word_class == "nominal" else "verbal"
+                if not isinstance(inflection, dict) or inflection.get("kind") != kind or not inflection.get("affix"):
+                    errors.append(f"{word_label}: inflected word lacks declared ending")
+                else:
+                    parts = inflection.get("part_indices")
+                    if (not isinstance(parts, list) or not parts
+                            or any(not isinstance(i, int) or not 0 <= i < len(word.get("parts", [])) for i in parts)
+                            or len(parts) != len(set(parts))):
+                        errors.append(f"{word_label}: ending must map to explicit, unique morpheme parts")
+            elif word["inflection"] is not None:
+                errors.append(f"{word_label}: uninflected class declares an inflection")
             if "root" not in word:
                 errors.append(f"{word_label}: root must be present (null is permitted)")
             elif word["root"] is not None:

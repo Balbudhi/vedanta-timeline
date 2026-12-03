@@ -4,7 +4,7 @@
   "source_commentary": {
     "path": "gita/vishnu-sahasranama/chinmayananda.json",
     "scope": "numbered Full commentary fields only",
-    "sha256": "2a76c108efce9d961282264c41b54677ee69744ac95941b94574e39294c9be22"
+    "sha256": "64046623baf581347faa599f823b0cc978658f7b2eaeb7e4e45c4c0137921782"
   },
   "critical_gita": {
     "path": "data/sources/sanskrit/vedanta/bhagavadgita_mula_bori.txt",
@@ -319,8 +319,8 @@
       "id": "name-107-paragraph-1-span-1",
       "name_number": 107,
       "paragraph_index": 1,
-      "source_start": 312,
-      "source_end": 359,
+      "source_start": 307,
+      "source_end": 354,
       "printed_devanagari": "क्षेत्रज्ञं चापि मां विद्धि सर्वक्षेत्रेषु भारत",
       "printed_iast": "kṣetrajñaṃ cāpi māṃ viddhi sarvakṣetreṣu bhārata",
       "printed_loci": [
@@ -1534,9 +1534,9 @@
       "name_number": 555,
       "paragraph_index": 1,
       "source_start": 1,
-      "source_end": 39,
-      "printed_devanagari": "ऊर्ध्वमूलमधःशाखमश्वत्थं प्राहुरव्ययम्।",
-      "printed_iast": "ūrdhvamūlamadhaḥśākhamaśvatthaṃ prāhuravyayam|",
+      "source_end": 40,
+      "printed_devanagari": "ऊर्ध्वमूलमधःशाखमश्वत्थं प्राहुरव्ययम् ।",
+      "printed_iast": "ūrdhvamūlamadhaḥśākhamaśvatthaṃ prāhuravyayam |",
       "printed_loci": [
         "Gītā 15.1"
       ],
@@ -1548,7 +1548,7 @@
       "textual_notes": [],
       "analysis_ref": "15.1",
       "analysis_status": "linked-reviewed-corpus",
-      "chinmayananda_translation": null
+      "chinmayananda_translation": "They (wise people) speak of the indestructible Pippal Tree (ficus Religiosa) having its root above and branches below."
     },
     {
       "id": "name-576-paragraph-1-span-0",

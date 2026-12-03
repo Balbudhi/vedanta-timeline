@@ -331,6 +331,7 @@ html[data-theme="dark"] .seg-reply          { background: #1e2c1d; }
 .w:focus, .w.hi, .wsg:focus, .wsg.hi, .we.hi { background: #e7d68f; outline: none; }
 .w-name { text-decoration-style: dotted; }
 .we { border-radius: 3px; padding: 0 1px; cursor: pointer; transition: background .12s; }
+.we:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
 .ix-inline { display: inline; }
 .ix-inline .wsg { display: inline; text-decoration-style: dotted; }
 html[data-theme="dark"] .w:hover, html[data-theme="dark"] .w.hl,
