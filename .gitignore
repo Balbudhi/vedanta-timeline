@@ -53,3 +53,14 @@ internal/gita_pipeline/
 # Owner chat quotations and the design critique trail: private working files.
 docs/gita_briefs/REQUIREMENTS_REGISTER.md
 docs/gita_briefs/gan_review/
+
+# Traditional texts filed by tradition under the owner rule of 2026-12-01, whose
+# digitization terms forbid republication. Local only; see each PROVENANCE.md.
+data/sources/sanskrit/vedic/grhyasutra/paraskaragrhyasutra_titus_pargs.txt
+data/sources/sanskrit/vedic/grhyasutra/paraskaragrhyasutra_titus_pargs_html.tar.gz
+data/sources/_unverified_ocr/sanskrit/itihasa/ramayana/dharmakuta_tryambaka/dharmakuta_v3_aranya_tsms70_1955_repr2016_*
+# Vijñānāmṛtabhāṣya transcribed from the BHU 1979 edition (ed. Kedarnath Tripathi), likely
+# still in copyright: local only. The Time Crystals library holds an owner-only copy.
+data/sources/sanskrit/vijnanabhiksu/vijnanamrtabhasya/bhu-1979/
+data/sources/sanskrit/vijnanabhiksu/vijnanamrtabhasya/vijnanamrtabhasya_bhu1979.txt
+data/sources/_unverified_ocr/sanskrit/vijnanabhiksu/vijnanamrtabhasya-1979-llm/

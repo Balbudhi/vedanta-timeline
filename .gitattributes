@@ -3,3 +3,5 @@ data/sources/sanskrit/mathematics/*.pdf filter=lfs diff=lfs merge=lfs -text
 data/sources/_intake/** whitespace=-trailing-space,-space-before-tab
 data/sources/_scan_intake/** -text whitespace=-trailing-space,-space-before-tab
 data/sources/_scan_intake/**/*.pdf filter=lfs diff=lfs merge=lfs -text
+data/sources/_unverified_ocr/sanskrit/itihasa/ramayana/**/*.pdf filter=lfs diff=lfs merge=lfs -text
+data/sources/sanskrit/vijnanabhiksu/vijnanamrtabhasya/chowkhamba-1900/*.pdf filter=lfs diff=lfs merge=lfs -text
