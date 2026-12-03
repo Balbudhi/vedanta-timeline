@@ -1,0 +1,13 @@
+# Provenance: vedanta-timeline/data/sources/greek/plutarch
+
+## Moved 2026-12-01 from parishishta/materials/research/hegel-nietzsche-indic-2026-11-17
+
+Public-domain or openly licensed primary texts. OCR files (`*_djvu.txt`, `*ocr*`) are uncorrected and must be checked against the scan before quotation; they are not admitted witnesses.
+
+| File | Former path | SHA-256 | Source note (from the acquiring dossier) |
+|---|---|---|---|
+| `plutarch_camillus_perrin_grc.txt` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/greek/plutarch_camillus_perrin_grc.txt` | `70a55ffbb47a4ee1` | - `plutarch_camillus_perrin_grc.txt` (Perrin, Loeb), `plutarch_de_defectu_oraculorum_bernardakis_grc.txt`, `plutarch_de_e_delphico_bernardakis_grc.txt`, `plutarch_platonicae_quaestiones_bernardakis_grc.txt` (Bernardakis, Teubner) — chapter + Stephanus page. |
+| `plutarch_de_defectu_oraculorum_bernardakis_grc.txt` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/greek/plutarch_de_defectu_oraculorum_bernardakis_grc.txt` | `f7d239c2dd3bdfac` | - `plutarch_camillus_perrin_grc.txt` (Perrin, Loeb), `plutarch_de_defectu_oraculorum_bernardakis_grc.txt`, `plutarch_de_e_delphico_bernardakis_grc.txt`, `plutarch_platonicae_quaestiones_bernardakis_grc.txt` (Bernardakis, Teubner) — chapter + Stephanus page. |
+| `plutarch_de_e_delphico_bernardakis_grc.txt` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/greek/plutarch_de_e_delphico_bernardakis_grc.txt` | `1b2447e645b85434` | - `plutarch_camillus_perrin_grc.txt` (Perrin, Loeb), `plutarch_de_defectu_oraculorum_bernardakis_grc.txt`, `plutarch_de_e_delphico_bernardakis_grc.txt`, `plutarch_platonicae_quaestiones_bernardakis_grc.txt` (Bernardakis, Teubner) — chapter + Stephanus page. |
+| `plutarch_platonicae_quaestiones_bernardakis_grc.txt` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/greek/plutarch_platonicae_quaestiones_bernardakis_grc.txt` | `2877bd4f2245882e` | - `plutarch_camillus_perrin_grc.txt` (Perrin, Loeb), `plutarch_de_defectu_oraculorum_bernardakis_grc.txt`, `plutarch_de_e_delphico_bernardakis_grc.txt`, `plutarch_platonicae_quaestiones_bernardakis_grc.txt` (Bernardakis, Teubner) — chapter + Stephanus page. |
+| `ps-plutarch_placita_bernardakis_grc.txt` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/greek/ps-plutarch_placita_bernardakis_grc.txt` | `a13ddd3287b49eda` | - `ps-plutarch_placita_bernardakis_grc.txt` — the Plutarchan epitome of Aetius, Bernardakis vol. 5 (Perseus); book.chapter + Stephanus page. Not the Stobaean witness; Aetius 2.4.3 (Stobaeus only) is not here. |

@@ -1,0 +1,132 @@
+# Mitākṣarā of Vijñāneśvara on Yājñavalkyasmṛti 1.1–1.10 (ācārādhyāya opening). Source: GRETIL plaintext sa_vijJAnezvara-mitAkSarA.txt (input Davis, Olivelle, Hyne-Sutherland, Rajić; version 2020-05-29; from Acharya ed. Bombay 1949, Pandeya ed. Varanasi 1967, Setlur ed. Madras 1912). Licence CC BY-SA 4.0. Typed input, not OCR. Lines 1–36 = file header as given; lines 37–130 of the source = text through the end of the commentary on 1.10. Extracted verbatim (sed line range), no other changes.
+
+Vijñāneśvara: Mitākṣarā, a commentary on the Yājñavalkya-dharmaśāstra
+
+
+# Header
+
+  This file is a plain text transformation of http://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_vijJAnezvara-mitAkSarA.xml
+  with a rudimentary header. For a more extensive header please refer to the source file.
+
+## Data entry: Donald R. Davis, Jr.Amy Hyne-SutherlandNikola Rajić
+## Contribution: Donald R. Davis, Jr. and Patrick Olivelle
+## Date of this version: 2020-05-29
+
+## Sources: 
+   - Narayan Ram Acharya (ed.): Yājñavalkyasmṛti of Yogīśvara Yājñavalkya with the commentary Mitākṣarā of Vijñāneśvara, notes, varient readings, etc. Bombay 1949.
+   - Umesh Chandra Pandeya (ed.): Yājñavalkyasmr̦tiḥ. Śrīmadyogīśvaramaharṣiyājñavalkyapraṇītā. Vijñāneśvarapraṇīta ʼMitākṣarāʼ vyākhyayā. ʼPrakāśāʼ Hindīvyākhyayā ca vibhūṣitā. Vārāṇasī 1967 (Kāśī Saṃskṛta granthamālā 178).
+   - S. S. Setlur (ed.): The Mitakshara. Madras 1912.
+
+## Publisher: 
+
+## Licence:
+   Copyright Notice
+   Copyright 2020 Patrick Olivelle, Donald R. Davis, Amy Hyne-Sutherland, Nikola Rajić, GRETIL, and SARIT
+   Distributed by GRETIL and SARIT under a Creative Commons Attribution-ShareAlike 4.0 International License.
+   Under this licence, you are free to Share — to copy, distribute and transmit the work to Remix — to adapt the work
+   Under the following conditions:
+   Attribution — You must attribute the work in the manner specified by the author or licensor (but not in any way that suggests that they endorse you or your use of the work). Share Alike — If you alter, transform, or build upon this work, you may distribute the resulting work only under the same or similar license to this one.
+   More information and fuller details of this license are given on the Creative Commons website.
+   GRETIL and SARIT assume no responsibility for unauthorised use that infringes the rights of any copyright owners, known or unknown.
+
+## Structure of references:
+   A reference is assembled consisting of
+   - a pragmatic abbreviation of the work commented upon: Yājñavalkya-dharmaśāstra = YDh,
+   - the number of the adhyāya in arabic numerals,
+   - the number of the verse in arabic numerals.
+
+
+# Text
+
+śrīgaṇeśāya namaḥ
+
+dharmādharmau tadvipākas trayo 'pi kleśāḥ pañca prāṇinām āyatante |
+yasminn etair no parāmṛṣta īśo yas taṃ vande viṣṇum oṃkāravācyam ||
+
+yājñavalkyamunibhāṣitaṃ muhur viśvarūpavikaṭoktivistṛtam |
+dharmaśāstram ṛjubhir mitākṣarair bālabodhavidhaye vivicyate ||
+
+yājñavalkyaśiṣyaḥ kaś cit praśnottararūpaṃ yājñavalkyamunipraṇītaṃ dharmaśāstraṃ saṃkṣipya kathayām āsa yathā manupraṇītaṃ bhṛguḥ | tasya cāyam ādyaḥ ślokaḥ |
+
+yogīśvaraṃ yājñavalkyaṃ saṃpūjya munayo 'bruvan |
+varṇāśrametarāṇāṃ no brūhi dharmān aśeṣataḥ || YDh_1.1
+
+yogināṃ sanakādinām īśvaraḥ śreṣṭhas taṃ yājñavalkyaṃ saṃpūjya manovākkāyakarmabhiḥ pūjayitvā munayaḥ sāmaśravaḥprabhṛtayaḥ śravaṇadhāraṇayogyā abruvan uktavantaḥ dharmān no 'smabhyaṃ brūhīti | katham | aśeṣataḥ kārtsnyena | keṣām | varṇāśrametarāṇām | varṇā brāhmaṇādayaḥ, āśramā brahmacāriprabhṛtayaḥ, itare 'nulomapratilomajātā mūrdhāvasiktādayaḥ | itaraśabdasya dvandve ca iti  sarvanāmasaṃjñāpratiṣedhaḥ | atra ca dharmaśabdaḥ ṣaḍvidhasmārtadharmaviṣayaḥ | tad yathā varṇadharma āśramadharmo varṇāśramadharmo guṇadharmo nimittadharmaḥ sādhāraṇadharmaś ceti | tatra varṇadharmo brāhmaṇo nityaṃ madyaṃ varjayed ityādiḥ | āśramadharmo 'gnīndhanabhaikṣacaryādiḥ | varṇāśramadharmaḥ pālāśo daṇḍo brāhmaṇasya ity evamādiḥ | guṇadharmaḥ śāstrīyābhiṣekādiguṇayuktasya rājñaḥ prajāparipālanādiḥ | nimittadharmo vihitākaraṇapratiṣiddhasevananimittaṃ prāyaścittam | sādhāraṇadharmo 'hiṃsādiḥ | na hiṃsyāt sarvā bhūtāni ity ācaṇḍālaṃ sādhāraṇo dharmaḥ | śaucācārāṃś ca śikṣayet ity ācāryakaraṇavidhiprayuktatvād dharmaśāstrādhyayanasya prayojanādikathanaṃ nātīvopayujyate | tatra cāyaṃ kramaḥ | prāg upanayanāt kāmacārakāmavādakāmabhakṣāḥ | ūrdhvam upanayanāt prāg vedādhyayanopakramād dharmaśāstrādhyayanaṃ, tato dharmaśāstravihitayamaniyamopetasya vedādhyayanaṃ, tatas tadarthajijñāsā, tatas tadarthānuṣṭhānam iti | tatra yady api dharmārthakāmamokṣāḥ śāstreṇānena pratipādyante tathāpi dharmasya prādhānyād dharmagrahaṇam | prādhānyaṃ ca dharmamūlatvād itareṣām | na ca vaktavyaṃ dharmamūlo 'rtho 'rthamūlo dharma ity aviśeṣa iti | yato 'rtham antareṇāpi japatapastīrthayātrādinā dharmaniṣpattir arthaleśo 'pi na dharmam antareṇeti | evaṃ kāmamokṣāv āpīti || 1.1 ||
+
+evaṃ pṛṣṭaḥ kim uvācety āha |
+
+mithilāsthaḥ sa yogīndraḥ kṣaṇaṃ dhyātvābravīn munīn |
+yasmin deśe mṛgaḥ kṛṣṇas tasmin dharmān nibodhata || YDh_1.2
+
+mithilānāma nagarī tatrāvasthitaḥ sa yājñavalkyo yogīśvaraḥ kṣaṇaṃ dhyātvā kiṃcit kālaṃ manaḥ samādhāya ete śravaṇādhikāriṇo vinayena pṛcchantīti yuktam etebhyo vaktum ity uktavān munīn | kim | yasmin deśe mṛgaḥ kṛṣṇas tasmin dharmān nibodhata iti | kṛṣṇasāro mṛgo yasmin deśe svacchandaṃ viharati tasmin deśe vakṣyamāṇalakṣaṇā dharmā anuṣṭheyā nānyatrety abhiprāyaḥ || 1.2 ||
+
+śaucācārāṃś ca śikṣayet ity ācāryasya dharmaśāstrādhyāpanavidhiḥ | śiṣyeṇa tadadhyayanaṃ kartavyam iti kuto 'vagamyata ity ata āha |
+
+purāṇanyāyamīmāṃsādharmaśāstrāṅgamiśritāḥ |
+vedāḥ sthānāni vidyānāṃ dharmasya ca caturdaśa || YDh_1.3
+
+purāṇaṃ brāhmādi | nyāyas tarkavidyā | mīmāṃsā vedavākyavicāraḥ | dharmaśāstraṃ mānavādi | aṅgāni vyākaraṇādīni ṣaṭ | etair upetāś catvāro vedāḥ | vidyāḥ puruṣārthasādhanāni | tāsāṃ sthānāni ca caturdaśa | dharmasya ca caturdaśa sthānāni hetavaḥ | etāni ca traivarṇikair adhyetavyāni, tadantarbhūtatvād dharmaśāstram apy adhyetavyam | tatraitāni brāhmaṇena vidyāprāptaye dharmānuṣṭhānāya cādhigantavyāni | kṣatriyavaiśyābhyāṃ dharmānuṣṭhānāya | tathā ca śaṅkhena vidyāsthānāny upakramyoktam: etāni brāhmaṇo 'dhikurute sa ca vṛttiṃ darśayatītareṣām iti | manur api dvijātīnāṃ dharmaśāstrādhyāyane 'dhikāraḥ brāhmaṇasya pravacane nānyasyeti darśayati |
+
+
+niṣekādiśmaśānānto mantrair yasyodito vidhiḥ |
+tasya śāstre 'dhikāro 'smin jñeyo nānyasya karhi cit ||
+ 
+viduṣā brāhmaṇenedam adhyetavyaṃ prayatnataḥ |
+śiṣyebhyaś ca pravaktavyaṃ samyaṅ nānyena kena cit ||
+ iti |  ||1.3 ||
+
+astu dharmaśāśtram adhyetavyaṃ, yājñavalkyapraṇītasyāsya śāstrasya kim āyātam ity ata āha |
+
+manvatriviṣṇuhārītayājñavalkyośano 'ṅgirāḥ |
+yamāpastambasaṃvartāḥ kātyāyanabṛhaspatī || YDh_1.4
+
+parāśaravyāsaśaṅkhalikhitā dakṣagautamau |
+śātātapo vasiṣṭhaś ca dharmaśāstraprayojakāḥ || YDh_1.5
+
+uśanaḥśabdaparyanto dvandvaikavadbhāvaḥ | yājñavalkyapraṇītam idaṃ dharmaśāstram adhyetavyam ity abhiprāyaḥ | neyaṃ parisaṃkhyā kiṃ tu pradarśanārtham etat | ato baudhāyanāder api dharmaśāstratvam aviruddham | eteṣāṃ pratyekaṃ prāmāṇye 'pi sākāṅkṣāṇām ākāṅkṣāparipūraṇam anyataḥ kriyate | virodhe vikalpaḥ || 1.4-1.5 ||
+
+idānīṃ dharmasya kārakahetūn āha |
+
+deśe kāla upāyena dravyaṃ śraddhāsamanvitam |
+pātre pradīyate yat tat sakalaṃ dharmalakṣaṇam || YDh_1.6
+
+deśo yasmin deśe mṛgaḥ kṛṣṇaḥ ity uktalakṣaṇaḥ | kālaḥ saṃkrāntyādiḥ | upāyaḥ śāstroktetikartavyatākalāpaḥ | dravyaṃ pratigrahādilabdhaṃ gavādi | śraddhā āstikyabuddhis tadanvitaṃ yathā bhavati tathā | pātraṃ na vidyayā kevalayā ity evamādivakṣyamaṇalakṣaṇam | pradīyate yathā na pratyāvartate tathā parasvatvāpattyavasānaṃ tyajyate | etad dharmasyotpādakam | kim etāvad eva nety āha | sakalam iti | anyad api śāstroktaṃ jātiguṇahomayāgādi tat sakalaṃ dharmasya kārakaṃ, jātiguṇadravyakriyābhāvārthātmakaṃ caturvidhaṃ dharmasya kārakam ity uktaṃ bhavati | tac ca samastaṃ vyastaṃ vā yathāśāstraṃ draṣṭavyam | śraddhā sarvatrānuvartata eva || 1.6 ||
+
+idānīṃ dharmasya jñāpakahetūn āha |
+
+śrutiḥ smṛtiḥ sadācāraḥ svasya ca priyam ātmanaḥ |
+samyaksaṃkalpajaḥ kāmo dharmamūlam idaṃ smṛtam || YDh_1.7
+
+śrutir vedaḥ | smṛtir dharmaśāstram | tathā ca manuḥ |
+
+śrutis tu vedo vijñeyo dharmaśāstraṃ tu vai smṛtiḥ | iti | 
+
+sadācāraḥ satāṃ śiṣṭānām ācāro 'nuṣṭhānam | svasya cātmanaḥ priyaṃ, vaikalpike viṣaye yathā garbhāṣṭame 'ṣṭame vābde ityādav ātmecchaiva niyāmikā | samyaksaṃkalpāj jātaḥ kāmaḥ śāstrāviruddhaḥ yathā mayā bhojanavyatirekeṇodakaṃ na pātavyam iti | ete dharmasya mūlaṃ pramāṇam | eteṣāṃ virodhe pūrvapūrvasya balīyastvam || 1.7 ||
+
+deśādikārakahetūnām apavādam āha |
+
+ijyācāradamāhiṃsādānasvādhyāyakarmaṇām |
+ayaṃ tu paramo dharmo yad yogenātmadarśanam || YDh_1.8
+
+ijyādināṃ karmaṇām ayam eva paramo dharmaḥ yad yogena bāhyacittavṛttinirodhenātmano darśanaṃ yāthātathyajñānam | yogenātmajñāne deśādiniyamo nāstīty arthaḥ | tad uktaṃ yatraikāgratā tatrāviśeṣāt iti pātañjale || 1.8 ||
+
+kārakahetuṣu jñāpakahetuṣu vā saṃdehe tu nirṇayahetum āha |
+
+catvāro vedadharmajñāḥ parṣat traividyam eva vā |
+sā brute yaṃ sa dharmaḥ syād eko vādhyātmavittamaḥ || YDh_1.9
+
+catvāro brāhmaṇāḥ vedadharmaśāstrajñāḥ parṣat | tisro vidyā adhīyanta iti traividyāḥ | teṣāṃ samūhas traividyam | dharmaśāstrajñatvam atrāpy anuvartate | tad vā parṣat | sā pūrvoktā parṣat yaṃ brute sa dharmaḥ | adhyātmajñāneṣu nipuṇatamo dharmaśāstrajñaś ca eko 'pi vā yaṃ brute so 'pi dharmaḥ || 1.9 ||
+
+ity upodghātaprakaraṇam |
+
+
+atha brahmacāriprakaraṇam
+
+etair navabhiḥ ślokaiḥ sakalaśāstropodghātam uktvā, idānīṃ varṇādīnāṃ dharmān vaktuṃ prathamaṃ tāvad varṇān āha |
+
+brahmakṣatriyaviṭśūdrā varṇās tv ādyās trayo dvijāḥ |
+niṣekādyāḥ śmaśānāntās teṣāṃ vai mantrataḥ kriyāḥ || YDh_1.10
+
+brāhmaṇakṣatriyavaiśyaśūdrāś catvāro varṇā vakṣyamāṇalakṣaṇās, teṣām ādyās trayo brāhmaṇakṣatriyavaiśyā dvijāḥ | dvir jāyanta iti dvijāḥ | teṣāṃ dvijānāṃ vai eva na śūdrasya | etena śūdrasyāmantrakāḥ kriyā ity uktaṃ bhavati |
+śūdro 'py evaṃvidhaḥ kāryo vinā mantreṇa saṃskṛtaḥ |
+iti yamokteḥ | niṣekādyāḥ niṣeko garbhādhānam ādyo yāsāṃ tās tathoktāḥ | śmaśānaṃ pitṛvanaṃ tatsaṃbandhi karma  yāsāṃ tāḥ kriyā mantrair bhavati || 1.10 ||

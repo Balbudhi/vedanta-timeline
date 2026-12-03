@@ -1,0 +1,442 @@
+Provenance: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/plaintext/sa_vaikhAnasadharmasUtra.txt, fetched 2026-11-21, ed. W. Caland, Vaikhanasasmartasutram (Calcutta 1927), Smartasutra 8-10; one GRETIL reference per line (line breaks inserted before each 'vaikh' reference, no other change), GRETIL CC BY-NC-SA 4.0 (per file header)
+Vaikhānasadharmasūtra
+
+
+# Header
+
+  This file is a plain text transformation of http://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_vaikhAnasadharmasUtra.xml
+  with a rudimentary header. For a more extensive header please refer to the source file.
+
+## Data entry: Hiromichi Hikita, Yuuko Matsuda, and Yasuke Ikari
+## Contribution: Hiromichi Hikita, Yuuko Matsuda, and Yasuke Ikari
+## Date of this version: 2020-07-31
+
+## Source: 
+   - W. Caland, Vaikhanasasmartasutram, the domestic rules of the Vaikhanasa school belonging to the Black Yajurveda, Calcutta 1927.
+
+## Publisher: Göttingen Register of Electronic Texts in Indian Languages (GRETIL), SUB Göttingen
+
+## Licence:
+   This e-text was provided to GRETIL in good faith that no copyright rights have been infringed. If anyone wishes to assert copyright over this file, please contact the GRETIL management at gretil(at)sub(dot)uni-goettingen(dot)de. The file will be immediately removed pending resolution of the claim.
+   Distributed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License.
+
+## Structure of references:
+   A reference is assembled consisting of
+   - a pragmatic abbreviation of the title: Vaikhānasadharmasūtra = ,
+   - the number of the  in arabic numerals,
+   - the number of the verse in arabic numerals.
+
+## Notes:
+   This file has been created by mass conversion of GRETIL's Sanskrit corpus from vaikhd_u.htm. Due to the heterogeneity of the sources the header markup might be suboptimal. For the sake of transparency the header of the legacy file is documented in the note element below:
+
+   
+	 Vaikhaanasa Dharmasuutra \VKHDHS)1-3 = Vaikhanasa Smartasutra 8-10
+Text: edited by W.Caland, Vaikhanasasmartasutram, the domestic rules of
+the Vaikhanasa school
+belonging to the Black Yajurveda, Calcutta 1927
+Computerized by Hiromichi Hikita, and collated by Yuuko Matsuda and Yasuke
+Ikari, March 1992,
+May 1996.
+INPUT FORMAT
+(1) Members of a compound are separated by periods.
+(2) External sandhi is decomposed with `-' \hyphen).
+(3) Verbs are marked by `\'.
+	
+
+
+## Revisions:
+   - 2020-07-31: TEI encoding by mass conversion of GRETIL's Sanskrit corpus
+
+
+# Text
+
+vaikh 01.01.(112.1)/ atha varṇa.āśrama.dharmaṃ
+vaikh 01.01.(112.1-2)/ brāhmaṇa.kṣatriya.vaiśya.śūdrāmukha.bāhu.ūru.pādeṣu jātāś catvāro varṇā.
+vaikh 01.01.(112.2-3)/ yasmād brāhmaṇo asya mukham \āsīd iti śrutiḥ.
+vaikh 01.01.(112.3-4)/ pūrveṣāṃ trayāṇāṃ niṣeka.ādyāḥ saṃskārā\vidhīyante.
+vaikh 01.01.(112.4)/ teṣāṃ dvijanmanāṃ veda.adhikāras.
+vaikh 01.01.(112.4-5)/ tasmād brāhmaṇasya-adhyayana.adhyāpana.yajana.yājana.dāna.pratigrahāṇi ṣaṭ karmāṇi \bhavanti.
+vaikh 01.01.(112.6)/ kṣattriya.vaiśyayor yajana.adhyayana.dānāni.
+vaikh 01.01.(112.6-7)/ kṣatriyasya prajā.pālaya.duṣṭa.nigraha.yuddhāḥ.
+vaikh 01.01.(112.7)/ vaiśyasya pāśupālya.kusīda.vāṇijyāni.
+vaikh 01.01.(112.8)/ śūdrasya dvijamanāṃ śuśrūṣā kṛṣiś ca-eva.
+vaikh 01.01.(112.8-9)/ brāhmaṇasya-āśramāś catvāraḥ kṣatriyasya-ādyās trayo vaiśyasya dvāv eva.
+vaikh 01.01.(112.9-10)/ tad.āśramiṇaś catvāro brahmacārī gṛhasthovānaprastho bhikṣur iti.
+vaikh 01.02.(112.11-13)/ upanīto brahmacārīmekhalā.upavīta.ajina.daṇḍa.dhārī snātvā tarpaṇaṃ brahmayajñaṃ sāyaṃ.prātaḥ sandhyā.upāsana.samidd.homau cakurvan guroḥ pādāv upasaṃgṛhya nitya.abhivandī vratena-adhyayanaṃ \karoti.
+vaikh 01.02.(112.13-15) sthite gurau stheyād utthite pūrvam utthāyavrajantam \anugacched. āsīne śayāne ca niyukto nīcair anvāsana.śayane \kuryād.
+vaikh 01.02.(112.15-16)anukto yat kiñcit karma na-\ācarati.
+vaikh 01.02.(112.16)/ anukto-api svādhyāya.nityakarmāṇy \ācared.
+vaikh 01.02.(112.16-113.3) uṣṇāmbusnāna.dantadhāvana.añjana.anulepana.gandha.puṣpa.upānaṭ.chatra.divāsvāpa.retaḥskanda.strīdarśana.sparśana.maithunānikāma.krodha.lobha.moha.mada.mātsarya.hiṃsādīni varjayitvā sadāśuśrūṣur guroḥ priya.hita.karmāṇi \kurvīta.
+vaikh 01.02.(113.3)/ adveṣī vāk.citta.anukūlaḥ priyaṃ satyaṃ \vadaty.
+vaikh 01.02.(113.3-4)/ ārto-apy asatya.apriyaṃ nindaṃ na-\ācakṣīta.
+vaikh 01.02.(113.4-5) madhu.māṃsa.matsya.rasa.śuktādy.abhojyabhojana.varjī bhaikṣa.ācaraṇaṃ \kṛtvā guruṇā-anujñāto bhaikṣa.annam \aśnīyād.
+vaikh 01.02.(113.5-6)/ guru.vṛddha.dīkṣitānām ākhyāṃ na \brūyād.
+vaikh 01.02.(113.6-7) guru.abhāve tat.putre ca guruvat karma-\ācarati.
+vaikh 01.03.(113.8-9) brahmacāriṇaś caturvidhā gāyatro brāhmaḥprājāpatyo naiṣṭhika-iti.
+vaikh 01.03.(113.9-10)/ gāyatra.upanayanād ūrdhvaṃ tri.rātramakṣāra.lavaṇa.aśī gāyatrīm \adhītya-ā sāvitra.vrata.samāpter atra vratacārī.
+vaikh 01.03.(113.10-14) brāhmaḥ sāvitra.vratād ūrdhvamanabhiśasta.apatitānāṃ gṛhasthānāṃ gṛheṣu bhaikṣa.ācaraṇaṃ veda.vratacaraṇaṃ ca \kṛtvādvādaśa samā viṃśati samā vā guru.kule \sthitvā vedān vedau vedaṃ vā sūtra.sahitamadhyayanaṃ \kṛtvā gārhasthya.anusaraṇaṃ \kuryāt.
+vaikh 01.03.(113.14-15)/ prājāpatyaḥ \snātvā nityakarma.brahmacarya.śīlo nārāyaṇa.parāyaṇo veda.vedāṅga.arthān \vicārya dāra.saṃgrahaṇaṃ \karoti.
+vaikh 01.03.(113.15-16)/ prājāpatye trisaṃvatsarād ūrdhvaṃ na \tiṣṭhedity ṛṣayo \vadanti.
+vaikh 01.03.(113.16-114.3)/ naiṣṭhikaḥ kāṣāyaṃ dhātu.vastram ajinaṃvalkalaṃ vā paridhāya jaṭī śikhī vā mekhalī daṇḍī sūtra.ajina.dhārībrahmacārī śucir a.kṣāra.lavaṇa.āśī yāvad ātmano viprayogas tāvad guru.kule \sthitvānivedita.bhaikṣa.bhojī \bhavati.
+vaikh 01.04.(114.4-7)/ dārān saṃgṛhya gṛhastho-apisnānādi.niyama.ācāro nityam aupāsanaṃ \kṛtvā pākayajña.yājī vaiśvadeva.homānte gṛha.āgataṃ guruṃsnātakaṃ ca \pratyutthāya-\abhivandya-āsana.pādya.ācamanāni pradāyaghṛta.dadhi.kṣīra.miśraṃ madhuparkaṃ ca dattvā-annādyair yathāśakti \bhojayati.
+vaikh 01.04.(114.7-10)/ bhikṣūn brahmacāriṇo-atithīn vedavidaḥ śrotriyān pitṛvya.ācārya.ṛtvij.mātula.śvaśura.ādīn abhyāgatān bāla.vṛddhān anātha.ārta.adhvaśrāntāṃś ca yathārthaṃ \pūjayaty.
+vaikh 01.04.(114.10)/ aśakto-apy-agraṃ bhikṣāṃ vā sa.udakaṃ dattvāśeṣaṃ \bhuñjīta).
+vaikh 01.04.(114.11-13) dayā.satya.śauca.ācāra.yutaḥsvādhyāya.tarpaṇābhyām ṛṣīn yajñna.bali.homa.jala.puṣpa.ādyair devān śrāddhaiḥ putraiś ca pitṛṛnbalinā bhūtān annādyair manuṣyāṃś ca nityam \arcayed.
+vaikh 01.04.(114.13)/ ṛṇa.trayeṇa mukto-anṛṇo \bhavati).vkḥṅṣ.08.05.(114.14)/ gṛhasthāś caturvidhā vārtā.vṛttiḥ śālīna.vṛttiryāyāvaro ghora.ācārikaś ca-iti.vkḥṅṣ.08.05.(114.14)/ vārtā.vṛttiḥ kṛṣi.gorakṣya.vāṇijya.upajīvī.vkḥṅṣ.08.05.(114.14-15) śālīna.vṛttir niyamair yutaḥ pākayajñair\ṣṭvā-agnīn \adhāya pakṣe pakṣe darśapūrṇamāsa.yājī caturṣu caturṣu māseṣu cāturmāsya.yājīṣaṭsu ṣaṭsu māseṣu paśubandha.yājī prati.saṃvatsaraṃ soma.yājī ca.vkḥḍṣ.01.05.(115.1-3)/ yāyāvaro haviryajñaiḥ somayajñaiś ca \yajate\yājayaty adhīte-\adhyāpayati dadāti \pratigṛhṇāti ṣaṭ.karma.nirato nityamagni.paricaraṇam atithibhyo-abhyāgatebhyo-annādyaṃ ca \kurute).vkḥḍṣ.01.05.(115.3-7)/ ghora.ācāriko niyamair yukto \yajate) na\yājayaty) adhīte na-\adhyāpayati dadāti) na \pratigṛhṇāty) uñccha.vṛttim \upajīvati)nārāyaṇa.parāyaṇaḥ sāyaṃ.prātar agnihotraṃ \hutvā mārgaśīrṣa.jyeṣṭha.māsayor asidhārā.vrataṃvana.oṣadhibhir agni.paricaraṇaṃ \karoti).
+vaikh 01.06.(115.8-11)/ gṛhasthaḥ sa.patnīkaḥ pañcāgnibhis tretāgnibhirvā gṛhād vana.āśramaṃ \yāsyann āhita.agnir anāhita.agniś ca-aupāsanam araṇyām\āropya gṛhe \mathitvā śrāmaṇakīya.vidhānena-\ādhāya-āghāraṃ \hutvāśrāmaṇaka.agnim \ādāya tṛtīyam āśramaṃ \gacchet).
+vaikh 01.06.(115.11-12)/ pūrvavad agni.ālaya.prokṣaṇa.ullekhana.ādikarma \kuryāt).
+vaikh 01.06.(115.12-14) tṛtīyām api vediṃ \parimṛjya ṣaḍ.aṅgula.agnerdarbhair grathite-adhas tridhā.kṛtaṃ rajjuvat- mūle baddhaṃ ṣaṭtriṃśad aṅgula.pramāṇaṃparistaraṇa.kūrcaṃ kṛtvā madhyavedyāṃ \paristṛṇāti) śrāmaṇakaṃ.
+vaikh 01.06.(115.15-17)/ śrāmaṇaka.yajñaṃ yajñadaivaviśvān devānity-antam \āvāhya-ājyaṃ nirūpya śrāmanakāya svāhā śrāmaṇaka.yajñāya svāhāyajñadaivataviśvebhyo devebhyaḥ svāhā-ity antaṃ \hutvā caruṃ \juhuyād) ity ādhāra.viśeṣaḥ.
+vaikh 01.06.(115.18-116.1) śrāmaṇaka.agneś ca-ūrdhva.vedirdvātriṃśad.aṅguli.āyatā catur.aṅguli.vistāra-unnatā.
+vaikh 01.06.(116.1-2)/ madhyamā tat.parigatā pañca.aṅguli.vistārācatur.aṅgula.utsedhā.
+vaikh 01.06.(116.2)/ adhastād ūrdhva.vedi.vistāra.unnatā tṛtīyā vedir.
+vaikh 01.06.(116.2-5)/ dvādaśa.aṅgulaṃ madhye nimnaṃ tri.vedi.sahitaṃkuṇḍaṃ kṛtvā-\ādhāya vanastho nityam aupāsanavat sāyaṃ.prātar.āhutīr \hutvā mahāvyāhṛtibhiḥ śrāmaṇaka.agniṃ \juhuyād).
+vaikh 01.06.(116.5)/ patnīko dārair agnibhir vinā vanaṃ \gacchet).
+vaikh 01.07.(116.6)/ vānaprasthāḥ sa.patnīkā-a.patnīkāś ca-iti.
+vaikh 01.07.(116.6-7)/ sa.patnīkāś caturvidhā.
+vaikh 01.07.(116.7)/ audumbaro vairiñco vālakhilyaḥ phenapaś ca-iti.
+vaikh 01.07.(116.7-11) audumbaro-akṛṣṭa.phala.avāpya.oṣadhi.bhojī mūla.phala.āśī vāaṇa.hiṅgu.laśuna.madhu.matsya.māṃsa.pūtyanna.dhānya.amla.parasparśana.parapāka.varjī deva.ṛṣi.pitṛ.manuṣya.pūjī vana.caro grāma.bahiṣkṛtaḥsāyaṃ.prātar.agnihotraṃ \hutvā śrāmaṇaka.agni.homaṃ vaiśvadeva.homaṃ \kurvaṃs tapaḥ \samācarati).
+vaikh 01.07.(116.12)/ śrāmaṇaka.agnim ekam eva-ādhāya \juhoti)-ity eke.
+vaikh 01.07.(116.12-15)/ vairiñcaḥ prātryāṃ diśaṃ \prekṣate tāṃ diśaṃ\gatvā tatra priyaṅgu.yava.śyāmāka.nīvāra.ādibhir labdhaiḥ svakīyān atithīṃś capoṣayitvā-agnihotra.śrāmaṇaka.vaiśvadeva.homī nārāyaṇa.parāyaṇas tapaḥ.śīlo\bhavati).
+vaikh 01.07.(116.15-17) vālakhilyo jaṭā.dharaścīra.valkala.vasano-arka.agniḥ kārttikyāṃ paurṇamāsyāṃ puṣkalaṃ bhuktam \utsṛjya-anyathā śeṣān māsān upajīvyatapaḥ \kuryāt).
+vaikh 01.07.(116.18)/ asya sūrya-eva-agnir \bhavati)-ity \āmananti).
+vaikh 01.07.(116.18-117.2)/ phenapa ud.daṇḍaka unmattako nirodhakaḥ śīrṇa.patita.pattra.āhārī cāndrāyaṇa.vrataṃ caran pṛthivī.śāyīnārāyaṇaṃ \dhyāyan mokṣam eva \prārthayate).
+vaikh 01.08.(117.3)/ a.patnīkā bahuvidhāḥ.
+vaikh 01.08.(117.3-11)) kāla.aśikā uddaṇḍa.saṃvṛttā aśma.kuṭṭā udagra.phalino danta.ulūkhalikā uñcha.vṛttikāḥ saṃdarśana.vṛttikāḥ kapota.vṛttikāmṛga.cārikā hasta.ādāyinaḥ śaila.phalaka.ādino-arka.dagdha.aśino bailva.aśinaḥkusuma.aśinaḥ pāṇḍu.pattra.aśinaḥ kāla.antara.bhojina eka.kālikāś catuṣ.kālikāḥkaṇṭaka.śāyino vīrāsana.śāyinaḥ pañcāgni.madhya.śāyino dhūma.aśinaḥpāṣāṇa.śāyino-abhyavagāhina udakumbha.vāsino mauninaś ca-avāk.śirasaḥ sūrya.pratimukhā ūrdhva.bāhukā eka.pāda.sthitāś ca-iti vividha.ācārā \bhavanti)-iti \vijñāyate).
+vaikh 01.09.(117.12-13)/ atha bhikṣukā mokṣa.arthinaḥ kuṭīcakābahu.udakā haṃsāḥ paramahaṃsāś ca-iti caturvidhā \bhavanti).
+vaikh 01.09.(117.13-15)tatra kuṭīcakā gautama.bhāradvāja.yājñavalkya.hārīta.prabhṛtīnām āśrameṣv aṣṭau grāsāṃṣ caranto yogamārga.tattvajñā mokṣam eva\prārthayante).
+vaikh 01.09.(117.15-118.1) bahu.udakās tridaṇḍa.kamaṇḍalu.kāṣāya.dhātu.vastra.grahaṇa.veṣa.dhāriṇo brahmarṣi.gṛheṣu ca-anyeṣu sādhu.vṛtteṣu māṃsa.lavaṇa.paryuṣita.annaṃ varjayantaḥ sapta.agāreṣubhaikṣaṃ \kṛtvā mokṣam eva \prārthayante).
+vaikh 01.09.(118.1-4)/ haṃsā nāma grāme ca-ekarātraṃ nagarepañcarātraṃ vasantas tad.upari na vasanto gomūtra.gomaya.āhāriṇo vā māsa.upvāsino vānitya.cāndrāyaṇa.vratino nityam utthānam eva \prārthayante).
+vaikh 01.09.(118.4-5) paramahaṃsā nāma vṛkṣa.ekamūle śūnya.agāreśmaśāne ā vāsinaḥ sa.ambarā dig.ambarā vā.
+vaikh 01.09.(118.5-6)/ na teṣāṃ dharma.adharmau satya.anṛteśuddhi.aśuddhi.ādi dvaitaṃ.
+vaikh 01.09.(118.6-7)/ sarva.samāḥ sarva.ātmanaḥ sama.loṣṭa.kāñcanāḥsarva.varṇeṣu bhaikṣa.ācaraṇaṃ \kurvanti).
+vaikh 01.09.(118.7-8)/ brāhmaṇānāṃ cāturāśramyaṃ kṣatriyāṇāṃtraya.āśramyaṃ vaiśyānāṃ dvi.āśramyaṃ vihitaṃ.
+vaikh 01.09.(118.8-9)/ tat.phalaṃ hi sa.kāmaṃ niṣ.kāmaṃ ca-iti dvividhaṃ\bhavati).
+vaikh 01.09.(118.9-11) sa.kāmaṃ nāma-iha saṃsāre-abhivṛddhiṃ \jñātvā putra.lābha.ādi.abhikāṅkṣaṇam anyat svarga.ādi.phala.kāṅkṣaṇaṃ vā.
+vaikh 01.09.(118.11-12)/ niṣ.kāmaṃ nāma kiñcid \an.abhikāṅkṣya yathāvihita.anuṣṭhānam iti.
+vaikh 01.09.(118.12-13)/ tatra niṣ.kāmam dvividhaṃ bhavati pravṛttirnivṛttiś ca-iti.
+vaikh 01.09.(118.13-15)/ pravṛttir nāma saṃsāram \an.ādṛtyasaṅkhya.jñānaṃ \samāśritya prāṇāyāma.āsana.pratyāhāra.dhāraṇā.yukto vāyu.jayaṃ \kṛtvā-aṇima.ādy.aiśvarya.prāpaṇaṃ.
+vaikh 01.09.(118.15-119.1) tat punar api tapaḥ.kṣayāj janma.prāpakatvādvyādhi.bāhulyāc ca na-\ādriyante) paramarṣayo.
+vaikh 01.09.(119.1-6)/ nivṛttir nāma lokānām anityatvaṃ \jñātvā paramātmano-anyan na kiñcid asti-iti saṃsāram \anādṛtya \cchitvā bhāryā.mayaṃ pāśaṃjita.indriyo \bhūtvā śarīraṃ \vihāya kṣetrajña.paramātmanor yogaṃ \kṛtvā-atīndriyaṃsarvajagad.bījam aśeṣa.viśeṣaṃ nitya.ānandam amṛta.rasa.pānavat sarvadā tṛpt.karaṃ paraṃ jyotiḥpraveśakam iti \vijñāyate).
+vaikh 01.10.(119.7-8) nivṛtti.ācāra.bhedādd-hi yoginas trividhā\bhavanti) sāraṅgā eka.arthyā visaragāś ca-iti.
+vaikh 01.10.(119.8-9)/ a.nirodhakā nirodhakā mārga.gā vimārga.gāśca-iti caturvidhā sāraṅgā.
+vaikh 01.10.(119.9-10)/ dūra.gā adūra.gā bhrūmadhya.gā a.saṃbhaktāḥsaṃbhaktāś ca-ity eka.arthyāḥ pañcadhā \bhavanti).
+vaikh 01.10.(119.10-11)/ na saṅkhyāvanto visaragās.
+vaikh 01.10.(119.11-13)/ tatra sāraṅgāḥ sāraṃ kṣetrajñas taṃ\gacchanti)-iti sāraṅgās teṣv a.nirodhakā ahaṃ viṣṇur iti \dhyātvā ye \caranti) teṣāṃprāṇāyāma.ādayo na \santi).
+vaikh 01.10.(119.13-14)/ ye tu nirodhakās teṣāṃ prāṇāyāma.pratyāhāra.dhāraṇā.ādayaḥ ṣoḍaśa kalāḥ \santi).
+vaikh 01.10.(119.14-15)/ ye mārga.gās teṣāṃ ṣaḍ eva prāṇāyāma.ādayo.
+vaikh 01.10.(119.15-17) ye vimārgās teṣāṃ yama.niyama.āsana.prāṇāyāma.pratyāhāra.dhāraṇā.dhyāna.samādhayaśca-ity aṣṭa.aṅgān \kalpayanto dhyeyam apy anyathā \kurvanti).
+vaikh 01.11.(120.1)/ atha-ekārṣyā.
+vaikh 01.11.(120.1)/ eka eva-ṛṣir yeṣāṃ te ekārṣyās.
+vaikh 01.11.(120.1-2)/ teṣu ye dūra.gās teṣām ayaṃ mārgaḥ.
+vaikh 01.11.(120.2-5)/ piṅgalayā nāḍikayā-āditya.maṇḍalam \anupraviśyatatra.sthena puruṣeṇa \saṃyujya tataś candra.maṇḍalaṃ tatra.sthena puruṣeṇa tatovidyutaṃ tatra.sthena puruṣeṇa punaḥ krameṇa vaikuṇṭha.sāyujyaṃ \yanti).
+vaikh 01.11.(120.5)/ ye-adūra.gās teṣām ayaṃ dharmaḥ.
+vaikh 01.11.(120.5-7) kṣetrajña.paramātmanor yogaṃ kṣetrajña.dvāreṇa\kārayitvā tatra-eva samasta.vināśaṃ dhyātvā-ākāśavat sattā.mātro-aham iti \dhyāyanti).
+vaikh 01.11.(120.7-10)/ bhrūmadhya.gāḥ kṣetrajña.paramātmanor yoge sattva.rūpa.agni.dvāreṇa bhrūmadhyaṃ nītvā pañcabhyo-aṅgṣṭa.ādibhyaḥsthānebhya-ākarṣaṇaṃ punaḥ piṅgalā.dvāreṇa niṣkramaṇaṃ pralaya.antaṃkṣetrajña.yogāntaṃ vā \kurvanti).
+vaikh 01.11.(120.10-11)/ a.saṃbhaktā nāma manasā dhyānaṃ \kurvanti).
+vaikh 01.11.(120.11)/ tat.pratipādana.āgamaṃ śrotreṇa \śṛṇvanti).
+vaikh 01.11.(120.11-12)/ cakṣuṣā devatā.akāraṃ \paśyanti).
+vaikh 01.11.(120.12)/ ghrāṇena gandham \anubhavanti).
+vaikh 01.11.(120.12-13)/ pāṇinā devatāṃ \namaskurvanti).
+vaikh 01.11.(120.13-14)/ saṃbhaktā nāma brāhmaṇaḥ sarva.vyāpakatvādyuktam ayuktaṃ yo-asau paramātmā tat sa vyāpya-ākāśavat \tiṣṭhati).
+vaikh 01.11.(120.15) tasmād brahmaṇo-anyan na kutracid ātmānaṃ\pratipadyate)-asau.
+vaikh 01.11.(120.16)/ bhrūmadhya.gatasya-api saṃśayān niṣpramāṇameva-ity uktaṃ.
+vaikh 01.11.(120.16-121.1)/ tasmād brahma.vyatiriktam anyan na-\upapadyate).
+vaikh 01.11.(121.1-2)/ vividha.saraṇād vividha.darśanātkupatha.gāmitvād visara.gāḥ.
+vaikh 01.11.(121.2-3)/ purā prajāpatir upadeśa.gūhana.arthaṃvisaraga.pakṣaṃ dṛṣṭavān.
+vaikh 01.11.(121.3)/ taṃ dṛṣṭvā munayo-api mohaṃ \jagmuḥ) kiṃ punar manuṣyāḥ.
+vaikh 01.11.(121.4) visaraga.paśūnām ahaṃkāra.yuktānāṃ janma.antareṣumuktir na-asmiñ janmani.
+vaikh 01.11.(121.5)/ tasmād visaraga.pakṣo na-anuṣṭheyo.
+vaikh 01.11.(121.5-8)/ kecid visargāḥ kāya.kleśāt kecin mantra.japātkecid yena kenacid dhyānena kecid yena kenacid akṣareṇa kecid vāyu.jayād anye paramātmanākṣetrajaṃ saṃyojya \dhyāyanty) ete paramātma.saṃyogam eva na-\icchanti).
+vaikh 01.11.(121.8-9)/ hṛdi.stha-eva puruṣa-iti \vadanti).
+vaikh 01.11.(121.9-10)/ kecin na kiñcid dhyānam itiyathā.ukta.anuṣṭhānaṃ yogam iti jñātvā muktim \icchanti).
+vaikh 01.11.(121.10-11)/ teṣāṃ visaraga.paśūnāṃantareṣu muktir na-asmiñ janmani.
+vaikh 01.11.(121.11-12)/ tasminn eva janmani mokṣa.kāṅkṣiṇāvisaraga.pakṣo na-anuṣṭheyaḥ.
+vaikh 01.11.(121.12-15)/ sa.guṇe brahmaṇi buddhiṃ niveśyapaścāt-nir.guṇaṃ brahma-āśritya yatnaṃ kuryād iti \vijñāyate).
+
+vaikh 02.01.(122.1)/ atha vanasthasya śrāmaṇaka.vidhānaṃ.
+vaikh 02.01.(122.1-3)/ gṛhasthaḥ somayājī putraṃ pautraṃ ca dṛṣṭvātat.putra.ādīn gṛhe saṃsthāpya mauṇḍyaṃ kṛtvā prājāpatyaṃ kṛcchraṃ \caret).
+vaikh 02.01.(122.3-4) vasante śukla.pakṣe puṇya.kṣetre patnyā sārdhaṃvana.āśramaṃ \yāti).
+vaikh 02.01.(122.4-5)/ pūrvasmin divase kṛta.snānaḥ saṃkalpyakuśa.udakaṃ pītvā-upavāsaṃ \kuryād).
+vaikh 02.01.(122.5-6) aupāsana.homaṃ hutvā-agni.mayaṃ te yonir ityaraṇyām \āropayed).
+vaikh 02.01.(122.6-8)/ darśapūrṇamāsa.vidhānena darbha.ādīn saṃgṛhyapūrvavat paristaraṇa.kūrcān paridhīn samidhoveṇu.daṇḍa.upavīta.kamaṇḍalu.valkala.ādīn \saṃbharati).
+vaikh 02.01.(122.8)/ pūrva.ukta.vidhinā-agni.kuṇḍaṃ \kuryād).
+vaikh 02.01.(122.8-10) aparasmin divase vaiśvānara.sūktena-agniṃmathitvā prajvālya-agna-\āyāhy)/ upāvaroha-ity agniṃ nidhāya pūrvavat- śrāmaṇaka.agni.āghāraṃ \juhoti).
+vaikh 02.01.(122.10-13)/ praṇamya-agniṃ pariṣicya-agne prāyaścitte tvam iti pañca.prāyaścittaṃ hutvā-apo.hiraṇya.avamānair ātmānaṃ prokṣyabrahma.daivatyaṃ vaiṣṇavaṃ pañca.vāruṇaṃ ca pradhānān vyāhṛti.antaṃ \yajet). vaikh 02.02(122.14-17)/ agneḥ pratīcyāṃ dvau kuśau pūrva.agraunyasya-ūrdhve-aśmānaṃ nidhāya tat savitur vareṇyam iti dakṣiṇapāda.aṅguṣṭhāgreṇa-aśmānam\adhitiṣṭhet) tejo.vatsava iti\on the reading of the mantra, cf. cal p.122n.4) valkalam ajinaṃ cīraṃvā paridhāya pūrvavan mekhalā.ādīṃs trīṇy upavītāny uttarīyaṃ kṛṣṇājinaṃ ca-\ādadāty). vaikh 02.02(122.17-123.1) ācamya svasti deva-iti- agniṃ pradakṣiṇaṃpraṇāmaṃ ca kṛtvā-\āsīta). vaikh 02.02(123.1-3)/ śaṃ no vedīr iti sva.mūrdhni prokṣya jayānabhyātānān rāṣṭrabhṛto vyāhṛtīś ca hutvā-ājya.śeṣaṃ prāṇāyāmena \prāśnīyād) . vaikh 02.02(123.3-5)/ yoge yoga iti dvir ācamya śatam in nu śarada-itipraṇāmam āgantrā samagan mahi-iti pradakṣiṇaṃ ca-ādityasya \kurvīta). vaikh 02.02(123.5-6)/ rāṣṭrabhṛd-asi-iti- ūrdhva-agraṃ kūrcaṃ \gṛhṇīyāt). vaikh 02.02(123.6-10)/ oṃ bhūs tat savitur oṃ bhuvo bhargo devasyoṃsuvardhiyo yo na iti paccho vyastām oṃ bhūr bhuvas tat savitur oṃ suvardhiyo yo na ity ardharcām oṃ bhūr bhuvaḥ suvas tat savitur iti samastāṃ casāvitrīṃ japtvā vanāśramaṃ praviśya brahmacarya.vrataṃ \saṃkalpayet). vaikh 02.03(123-11)/ tat.patnī ca tathā brahmacāriṇī \syāt). vaikh 02.03(123.11-14) svayam eva-agniṃ pradakṣiṇīkṛtya-ājyena prājāpatyaṃ dhātā.ādīn minda.āhutī vicchinnam aindraṃ vaiśvadevaṃ vaiśṇavaṃ bāhyaṃ viṣṇornuka.ādīn prājāpatya.sūktaṃ tad.vrata.bandhaṃ ca punaḥ pradhānān hutvāprājāpatya.vrataṃ \badhnāti). vaikh 02.03(123.14-16)/ sthitvā devasya tvā yo me daṇḍa iti dvābhyāṃ pañca.sapta.nava.anyatamaiḥ parvabhir yuktaṃ keśānta.āyataṃvā-apy-avakraṃ vaiṣṇavaṃ dvi.daṇḍam \ādadāti). vaikh 02.03(123.16-17)/ yena devā iti kamaṇḍalu.mṛd.grahiṇyau pūrvavadupānaṭ.chatre ca \gṛhṇāty). vaikh 02.03(123.17-20)/ agnīn gārhapatya.ādīn-ca-ujjvālya-agnihotraṃhutvā-āhavanīye prājāpatyaṃ viṣṇu.sūktaṃ ca sarvatra-agnaye svāhā somāya viṣṇavesvāhā-iti hutvā-agnīn araṇyām \āropayati). vaikh 02.03(123.20-124.1) vane-adrau vivikte nadī.tīre vanāśramaṃpraklpya yathā.uktam agnikuṇḍāni \kuryāt). vaikh 02.03(124.1-2)/ patnyā saha-agnīn ādāyapātrādi.saṃbhāra.yukto vanāśramaṃ \samāśrayati).avkḥḍḥṣ 02.04(124.3-4)/ agnyāyatane prokṣya khanitvā lekhāḥ ṣaḍ ullikhyasuvarṇa.śakalaṃ vrīhīṃś ca nidhāya śrāmaṇaka.agniṃ \nidadhyāt). vaikh 02.04(124.4-7) vanyān eva pārthivān vānaspatyānkulīra.udghāta.añchaṇān purāṇān kuśa.darbhān ūrṇā.stukāṃ plakṣa.agraṃ sugandhi.tejanaṃ gugguluṃ hiraṇya.śakalān sūrya.kāntaṃ ca \saṃbharati). vaikh 02.04(124.7-9)/ vānaprasthān ṛtvijo vṛtvā-agniṃ mathitvāgārhapatya.ādīṃs tretā.agnīn pañca.agnīn vā-agnyādheya.krameṇa-ādhāya-āhutī dve dvehutvā nityaṃ dvi.kālaṃ vanyair eva \juhoti). vaikh 02.04(124.9-12)/ vanāśramī muniḥ snāna.śauca.svādhyāya.tapo.dāna.ijyā.upavāsa.upasthanigraha.vrata.maunāni-iti niyamān daśa-etānsatya.ānṛśaṃsya.ārjava.kṣamā.dama.prīti.prasāda.mārdava.ahiṃsā.mādhuryāṇi-iti yama.andaśāmūṃś ca \samācarati). vaikh 02.04(124.12-15)/ bhaktyā viṣṇuṃdhyāyann-agnihotra.śrāmaṇaka.agnihomau dvi.kālaṃ na-utsṛjan grāmya.aśanaṃ tyaktvā vanya.oṣadhīḥ phalaṃ mūlaṃśākaṃ vā nitya.aśanaṃ saṃkalpya tirodhā bhūr ity-āhṛtya- aparāhṇe svayaṃ patnīvā haviṣyam āsrāvitaṃ \pacati). vaikh 02.04(124.16)/ vaiśvadeva.ante-athitīn abhyāgatān prāśayitvāmitaṃ \prāśnāti).
+vaikh 02.05.(125.1)/ rātrau na-\aśnīyād).
+vaikh 02.05.(125.1-2)/ adhastād darbhāṃs tṛṇāni parṇāni vā-āstīryasu.vrataḥ su.vratāṃ patnīṃ vinā-ekaḥ \śayīta).
+vaikh 02.05.(125.2-3)/ sā-asya śuśrūṣāṃ \karoty). enāṃ na-\upagacchet).
+vaikh 02.05.(125.3)/ mātṛvan niṣ.kāmaḥ prekṣeta-ūrdhva.retā jita.indriyo.
+vaikh 02.05.(125.4-5)/ darśapūrṇamāsau cāturmāsyaṃ nakṣatra.iṣṭimāgrayaṇa.iṣṭiṃ ca vanya.oṣadhībhiḥ pūrvavad \yajed) anukramān.
+vaikh 02.05.(125.5-7)/ mūlaiḥ phalaiḥ pattraiḥ puṣpair vātat.tat.kālena pakvaiḥ svayam eva saṃśīrṇaiḥ prāṇaṃ pravartayann uttara.uttare-apy adhikaṃ tapaḥ.saṃyogaṃphalādi.viśiṣtam \ācared).
+vaikh 02.05.(125.7-10)/ atha vā-āhitāgniḥ sarvān agnīn araṇyāmāropya sarvaiḥ saṃvāpa.mantraiḥ pārthivān vānaspatyāṃś ca sarvān samūhyanirmanthya-etena vidhinā-agnim agnyādheya.vidhānena ca mantraiḥ sarvaiḥ sabhyāgny.āyataneśrāmaṇaka.agnim ādhāya-\āharet).
+vaikh 02.05.(125.10)/ sabhyasya bhedaḥ śrāmaṇaka.agnir ity \āhuḥ).
+vaikh 02.05.(125.10-13)/ a.patnīkaś ca bhikṣuvad agnau homaṃhutvā-araṇyādi.pātrāṇi ca prakṣipya putre bhāryāṃ nidhāya tathā-agnīn ātmany āropyavalkala.upavīta.ādīn bhikṣā.pātraṃ ca saṃgṛhya- an.agnir a.dāro gatvā vane \nivaset).
+vaikh 02.05.(125.13-15)/ tapasāṃ śramaṇam etan mūlaṃ tasmād etadvidhānam enam agniṃ ca śrāmaṇakam ity \āha) vikhanāḥ.
+vaikh 02.06.(125.16-17)/ saṃnyāsa.kramaṃ. saptaty.ūrdhvaṃvṛddho-an.apatyo vidhuro vā janma.mṛtyu.jarā.ādīn vicintya yoga.arthī yadā \syāt) tad.
+vaikh 02.06.(125.17-18)/ atha vā putre bhāryāṃ nikṣipya paramātmanibuddhiṃ niveśya vanāt saṃnyāsaṃ \kuryāt).
+vaikh 02.06.(125.19-126.4)/ muṇḍito vidhinā snātvā grāmād bāhyeprājāpatyaṃ caritvā pūrvāhṇe tri.daṇḍaṃ śikyaṃ kāṣāyaṃ kamaṇḍalum ap.pavitraṃ mṛd.grahaṇīṃ bhikṣā.pātraṃ ca saṃbhṛtya trivṛtaṃ prāśya- upavāsaṃkṛtvā dine-apare prātaḥ snātvā-agnihotraṃ vaiśvadevaṃ ca hutvā vaiśvānaraṃ dvādaśa.kapālaṃ \nirvapet).
+vaikh 02.06.(126.4-6)/ gārhapatya.agnāv ājyaṃ saṃskṛtya-āhavanīyepūrṇa.āhutī puruṣasūktaṃ ca hutvā-agnaye somāya dhruvāya dhruva.karaṇāya paramātmane nārāyaṇāya svāhā-iti \juhoti).
+vaikh 02.07.(126.7-8)/ sruci sruveṇa catur gṛhītaṃ gṛhītvā sarva.agniṣvoṃ svāhā-iti \juhuyād).
+vaikh 02.07.(126.8-9)/ agnihotrahavaṇīm āhavanīye mṛt.śilāmayebhyo-anyāni pātrāṇi gārhapatye \prakṣipati).
+vaikh 02.07.(126.9-10)/ gṛhastho-anāhitāgnir aupāsane vanasthaś caśrāmaṇaka.agnau homaṃ hutvā pātrāṇi \prakṣipet).
+vaikh 02.07.(126.10-12)/ paccho-ardharcaśo vyastāṃ samastāṃ casāvitrīṃ japtvā bhikṣāśramaṃ praviśāmi-iti taṃ \praviśati).
+vaikh 02.07.(126.12-14) antar vedyāṃ sthitvā gārhapatya.ādīn yā teagne yajñiya-iti pratyekaṃ trir āghrāya bhavataṃ naḥ sa.manasāv ity ātmany \āropayet).
+vaikh 02.07.(126.14-16)/ bhūr bhuvaḥ suvaḥ saṃnyastaṃ mayā-iti trirupāṃśu-uccaiś ca praiṣam uktvā dakṣiṇa.hastena sakṛt-jalaṃ pītvā-ācamya tathā-eva-uktvā trir jala.añjaliṃ \visṛjen).
+vaikh 02.07.(16-17)/ mekhalāṃ catvāry upavītāny ekaṃ vā-upavītaṃkṛṣṇājinam uttarīyaṃ ca pūrvavad \dadāti).
+vaikh 02.08.(126.18-20)/ devasya tvā yo me daṇḍaḥ sakhā me gopāya-ititribhis tri.daṇḍaṃ yad asya pāre rajasa iti śikyaṃ yena devāḥ pavitreṇa- ity appavitraṃ yenadevā jyotiṣa-iti kamaṇḍalu.mṛd.grahaṇyāv \ādadīta).
+vaikh 02.08.(127.1)/ snātvā-aghamarṣaṇa.sūktena-aghamarṣaṇaṃ kuryāt
+vaikh 02.08.(127.1-3)/ ācamya ṣoḍaca prāṇāyāmān kṛtvā sahasraṃ śataṃ vā sāvitrīṃ japtvā tathā bhikṣā.pātram alābu dāravaṃ mṛn.mayaṃ vā\gṛhṇāti).
+vaikh 02.08.(127.3-5) praṇava.ādy.ādibhiḥ\cf.cal p.127n.2) pṛthak pṛthak sapta.vyāhṛtibhis tarpayāmi- iti devebhyo jale-adbhis tarpayitvā-ādyābhiś catasṛbhiḥsvadhā-iti pitṛbhyas tarpayet
+vaikh 02.08.(127.5-6)/ ud vayaṃ tamasa ity ādityam \upatiṣṭheta).
+vaikh 02.08.(127.6-7)/ jala.añjaliṃ visṛjya-abhayaṃ sarvabhūtebhyo \dadyād).
+vaikh 02.08.(127.7-8)/ adhyātma.rato yatir bhikṣā.aśī niyama.yamāṃś casamācaran saṃyata.indriyo dhyāna.yogena paramātmānam \īkṣate).
+vaikh 02.09.(127.9)/ dharmyaṃ sad.ācāraṃ.
+vaikh 02.09.(127.9-11) nivītī dakṣiṇe karṇe yajña.upavītaṃkṛtvā-utkaṭikam āsīno- ahany udaṅ.mukho rātrau dakṣiṇā.mukhas tṛṇair antarite mūtra.purīṣe \visṛjen)-.
+vaikh 02.09.(127.11-12)/ nadyāṃ goṣṭhe pathi chāyāyāṃ bhasmany apsukuśe darbhe vā na- \ācaret).
+vaikh 02.09.(127.12-13) go.vipra.udaka.agni.vāyu.arka.tārā.indūn napaśyan \kuryāt).
+vaikh 02.09.(127.13-16) vāma.hastena liṅgaṃ saṃgṛhya-utthāya-udakasyapārśve tathā- āsīno brahmacārī gṛhastho-api śiśne dvir hastayoś ca dvir.dvir gudeṣaṭkṛtvas- mṛdaṃ dattvā-uddhṛtair eva jalaiḥ śaucaṃ \kuryāt).
+vaikh 02.09.(127.16-17)/ karaṃ vāmaṃ daśa kṛtvaḥ karāv ubhau ca tathāmṛdā-adbhiḥ \prakṣālayet).
+vaikh 02.09.(127.17)/ vanasthasya bhikṣoś ca-etad dvi.guṇaṃ \bhavati).
+vaikh 02.09.(127.17-18)/ rātrau yathā.ukta.ardhaṃ vā.
+vaikh 02.09.(127.18-128.1)/ reto.visarge mūtravat-śaucaṃ kartavyaṃ.retasas trir ity eke.
+vaikh 02.09.(128.1-3)/ sa.upavītī prāṅ.mukha udaṅ.mukhovā-anyatra-āsitvā mṛdā-ambunā pūrvavat pādau pāṇī ca prakṣālya-ācamya mantreṇa- \ācamati).
+vaikh 02.10.(128.4-5) brāhmaṇo hṛdgābhiḥ kṣatriyaḥ kaṇṭhagābhir vaiśyastālugābhir adbhir ācāmeta.
+vaikh 02.10.(128.5-6)/ ātmānaṃ prokṣya praty.arkam apo visṛjya-arkaṃ paryety.
+vaikh 02.10.(128.6-8)/ udakasya-agner vāma.pārśvaṃ prāṇān āyamyapratyekam oṃ.kārādi.sapta.vyāhṛti.pūrvāṃ gāyatrīm ante sa.śiraskāṃ trir\japet). sa prāṇāyāmas. trīn ekaṃ vā prāṇāyāmaṃ kṛtvā pūtaḥ.
+vaikh 02.10.(128.8-10) śataṃ daśa aṣṭau vā sāvitrīṃa sāyaṃ.prātaḥ sandhyām upāsya naiśikam āhnikaṃ ca-eno-\apamṛjyate).
+vaikh 02.10.(128.10)/ dvijātiḥ sandhyā.upāsana.hīnaḥ śūdra.samo \bhavati).
+vaikh 02.10.(128.11)/ brahmacārī sva.nāma saṃkīrtya-abhivādayed ahaṃbho iti.
+vaikh 02.10.(128.11-13)/ śrotre ca saṃspṛśya guroḥ pādaṃ dakṣiṇaṃdakṣiṇena pāṇinā vāmaṃ vāmena vyatyasyar āpādamgṛhṇann ānata.śīrṣo-\abhivādayaty).
+vaikh 02.10.(128.14)/ āyuṣmān bhava saumya-ity enaṃ \śaṃsed).
+vaikh 02.10.(128.14)/ an.āśīr vādī na-abhivandyo.
+vaikh 02.10.(128.14-15)/ mātā pitā gurur vidvāṃsaś ca pratyahamabhivādanīyāḥ.
+vaikh 02.11.(128.16)/ anye bāndhavā viproṣya pratyāgatya-abhivandyāḥ
+vaikh 02.11.(128.16-18)/ jyeṣṭho bhrātā pitṛvyo mātulaḥ śvaśuraś ca pitṛvat pitṛ.ṣvasā mātṛ.ṣvasā jyeṣṭha.bhharyā bhaginī jyeṣṭhā ca mātṛvatpūjitavyāḥ.
+vaikh 02.11.(128.18-19)/ sarveṣāṃ mātā śreyasī guruś ca śreyān.
+vaikh 02.11.(128.19-129.1)/ paras triyaṃ yuvatim aspṛśan bhūmāv\abhivādayed).
+vaikh 02.11.(129.1)/ vandyānāṃ vandanādāyur.jñāna.bala.ārogya.śubhāni \bhavanti).
+vaikh 02.11.(129.2)/ yajña.upavīta.mekhalā.ajina.daṇḍān pareṇa dhṛtānna \dhārayet).
+vaikh 02.11.(129.2-4)upākṛtya-an.ālasyaḥ śuciḥ praṇava.ādyaṃ vedamadhīyāno-amāvāsyāyāṃ paurṇamāsyāṃ caturdaśyoḥ pratipador aṣṭamyoś ca na-adhīyīta.
+vaikh 02.11.(129.4-5)/ nitya.jape home ca-an.adhyāyo na-asti.
+vaikh 02.11.(129.5-8)/mārjāra.nakula.maṇḍūka.śva.sarpa.gardabha.varāha.paśu.ādiṣv antarāgateṣv ahorātraṃ sūtaka.pretakayor āśauce tāvat kālaṃ tisro-aṣṭakāsu gurau prete ca trirātram an.adhyāyaḥ \syāt).
+vaikh 02.12.(129.9-10)/ tad.bhāryā.putrayoḥ sva.śiṣyasya ca-uparamemanuṣya.yajñe śrāddha.bhojane ca-ekāham an.adhyāyaḥ syāt āpad.ārtyor aprāyatye.
+vaikh 02.12.(129.10-14)/ vṛkṣa.nau.yāna.śayaneṣv ārūḍhaḥ prasārita.pādo mūtra.purīṣa.reto.visarge grāme-antaḥśave satya.bhakṣyānna.bhojane chardane śmaṣāna.deśe sandhyā.stanite bhū.kampe dig.dāhe-aśani.ulkā.nipāte rudhira.upala.pāṃsu.varṣe sūrya.indu.rāhu.grahaṇe ca tat tat kāle na-\adhīyīta).
+vaikh 02.12.(129.14-15)/ paratra-iha śreyas.karo vedas. tad adhyetavyo.
+vaikh 02.12.(129.15)/ ante visṛjya praṇavaṃ \bravīti).
+vaikh 02.12.(129.15-16) laukika.agnau samidhau hutvā bhikṣā.annaṃmedhā.pradaṃ śuddhaṃ maunī \bhuñjīta).
+vaikh 02.12.(129.16-130.3)/ pauṣe māghe vā msāse grāmād bahirjala.ante pūrvavad vratavisarga.homaṃ hutvā svādhyāyam utsṛjya pakṣe śukle vedaṃ kṛṣṇeveda.aṅgaṃ ca yāvad antaṃ samadhītya guror dakṣiṇāṃ dattvā samāvartī\syāt).
+vaikh 02.13.(130.4-5)/ madhyāhne śuddhe jale mṛd.adbhiḥ pādau hastau cadhāvayitvā-ācamya-aṅgāni saṃśodhya-apaḥ \punantv) iti jale \nimajjed).
+vaikh 02.13.(130.5-7)/ ācānto vaiṣṇavair mantrair viṣṇuṃ hiraṇya.śṛṅgamiti varuṇaṃ ca praṇamya-agha.maṛṣaṇa.sūktena-agha.maṛṣaṇaṃ kṛtvā-idam āpaḥ śivāiti\snāyād). vkḥḍḥṣ 02.13.(130.7-9) āśramiṇaś catvāraḥ snānaṃ nityam evaṃpūrva.uktena vidhinā kāmyaṃ naimittikaṃ ca \kurvanti).
+vaikh 02.13.(130.9-10)/ dhauta.vastreṇa-āchādya pūrvavad ācamyaprokṣya-āsīnas tiṣṭhan vā kṛta.prāṇāyāmaḥ sāvitrīṃ japtvā-ādityam \upatiṣṭheta).
+vaikh 02.13.(130.10-14)/ dakṣiṇa.pāṇinā tīrthena brāhmeṇabhūpati.ādīn daivena nārāyaṇa.adīn kūpya.adīṃś ca-ārṣeṇa viśvāmitra.ādīn paitṛkeṇapitṛ.ādīn adbhis tarpayitvā brahmayajñaṃ kariṣyann ity amiṣe tvā-ūrje tvā-iti yathā.kāmaṃyajuḥ.saṃhitām ādyāṃ strīn anuvākān svādhyāyaṃ \kurvīta).
+vaikh 02.13.(130.14-15)/ naimittikam ṛtaṃ ca satyaṃ ca-ity ādi.sūktānicatur vedādi.mantrān vā-apy \adhīyīta).
+vaikh 02.13.(130.15-16)/ sarvayajñānām ādir brahmayajñaḥ.
+vaikh 02.13.(130.16)/ tasmād upanayana.prabhṛty-eva dvijaiḥ kartavyo.
+vaikh 02.13.(130.17-18)/ nadyāṃ tīrthe deva.khāte sarasi taṭāke vāsāmānye snānaṃ \kuryāt).
+vaikh 02.14.(131.1)/ parasya-udake mṛt.piṇḍān pañca-uddhṛtya \snāyāt).
+vaikh 02.14.(131.1-2)/ kūpe tat.tīre triḥ kumbhena-\abhiṣiñced).
+vaikh 02.14.(131.2)/ ucchiṣṭo nagno vā na \snāyāt). tathā na \śayīta).
+vaikh 02.14.(131.3)/ āturo-apsu na-\avagāheta).
+vaikh 02.14.(131.3-5)/ āturasya snāne naimittike daśa kṛtvo dvādaśakṛtvo vā tam an.āturo jale -avagāhya-ācamya \spṛśet). tataḥ sa pūto \bhavati).
+vaikh 02.14.(131.5-7)/ dvi.kālaṃ homa.ante pādauprakṣālya-ācamya-āsane prāṅ.mukhaḥ pratyaṅ.mukhaḥ vā sthitvā caturaśra.upalipte maṇḍale śuddhaṃ pātraṃ \nyaset).
+vaikh 02.14.(131.7)/ tatra-annaṃ prakṣipya tat \pūjayati).
+vaikh 02.14.(131.7-9)/ dvau pādāv ekaṃ vā bhūmau nidhāya prasannaṛtaṃ tvā satyena \pariṣiñcāmi)-iti sāyaṃ \pariṣiñcati). satyaṃ tv artena\pariṣiñcāmi)-iti prātar.
+vaikh 02.14.(131.9-11)/ amṛta.upastaraṇam asi-ity ādhāvaṃ pītvāvidhinā prāṇa.āhutīr hutvā-annam anindann \aśnāti).
+vaikh 02.14.(131.11) bhuktvā-amṛta.apidhānam asi-ity apaḥpītvā-ācamya-\ācāmed).
+vaikh 02.14.(131.11-12)/ eka.vāsāḥ śayānas tiṣṭhann a.snāna.japa.homīśuṣka.pāda udaṅ.mukho vā na-\aśnāti). vaikh 02.14..(131.13)/ bhinna.pātre-annaṃ paryuṣitaṃśayana.āsana.utsaṅga.sthaṃ vā na \bhuñjīta).
+vaikh 02.14.(131.13-14)/ añjalinā-apo na \pibed).
+vaikh 02.14.(131.14-15)/ ucchiṣṭa.aśucy.āśauci.patitataiḥ spṛṣṭhaṃsūtaka.pretake ca-annaṃ na-\aśnīyāt).
+vaikh 02.15.(132.1)/ tila.saktu.dadhi.lājaṃ ca rātrāv abhakṣyam.
+vaikh 02.15.(131.1-2)/ annaṃ paryuṣitam ājyena dadhnā vā yuktaṃ bhojyaṃ.
+vaikh 02.15.(131.2-3)/ krimi.keśa.kīṭa.yutaṃ gavā.ghrātaṃ pakṣi.jagdhaṃ ca bhasma.adbhiḥ prokṣitaṃ śuddhaṃ.
+vaikh 02.15.(131.3-5) śva.kākādy.upahate bahvanne tasmin puruṣa.āśamana.mātraṃ tatra-eva-uddhṛtya vyapohya pavamānaḥ suvarjana iti bhasma.jalaiḥ prokṣya darbha.ulkayā sparśayitvā \gṛhṇīyāt).
+vaikh 02.15.(132.6-7)/ prasūte-antar.daśāhe go.kṣīraṃsadā-ekaśapha.uṣṭra.strīṇāṃ payaś ca pala.aṇḍuka.vakala.śuna.gṛñcana.viḍjam anuktaṃ\reading uncertain cal p.132n.1)/ matsya.māṃsaṃ ca varjanīyaṃ.
+vaikh 02.15.(132.8)/ yajña.śiṣṭaṃ māṃsaṃ bhakṣaṇīyam.
+vaikh 02.15.(132.8-9)/ udakyā.spṛṣṭaṃ śūdra.anulomaiḥ spṛṣṭaṃ teṣāmannaṃ ca \varjayet).
+vaikh 02.15.(132.9-10)/ svadharma.anuvartināṃ śūdra.anulomānām āmaṃkṣudhitasya saṃgrāhyaṃ.
+vaikh 02.15.(132.10-11)/ sarveṣāṃ pratiloma.antarāla.vrātyānām āmaṃpakvaṃ ca kṣudhito-api yatnān na \gṛhṇīyāt).
+vaikh 02.15.(132.11-12)/ taiḥ spṛṣṭi.saṃmiśraṃ para.pakvaṃ ca \saṃtyajati).
+vaikh 02.15.(132.12-13) nityaṃ śruti.smṛti.uditaṃ karma kurvanmano.vāk.kāya.karmabhiḥ śanair dharmaṃ \samācarati).
+vaikh 03.01.(133.1-2)/ gṛhastha.āśramī dve yajña.upavīte vaiṇavaṃdaṇḍaṃ kamaṇḍaluṃ ca \dhārayet).
+vaikh 03.01.(132.2-3)/ snātvā sa.bhāryo gṛhya.agnau gārhyāṇi karmāṇiśrauta.agniṣu śrautāni \kuryāt).
+vaikh 03.01.(133.3-4)/ sāyaṃ ca homa.ante-atithīn abhyāgatānprāśayitvā mitaṃ prāśya patnyā \śayīta).
+vaikh 03.01.(133.4-5)/ ārdra.pādaḥ pratyaguttara.śirāś na \svapity)-.
+vaikh 03.01.(133.5)/ ṛtu.rātriṣu svabhāryām \upagacched).
+vaikh 03.01.(133.5-6) ādau tri.rātramṛtumatī.gamana.sahāsana.śayanāni \varjayet).
+vaikh 03.01.(133.6-7)/ paradārān na \saṃgacchet).
+vaikh 03.01.(133.7)/ paradāra.gamanād āyuḥ śrīr brahma.varcasaṃ\vinaśyati).
+vaikh 03.01.(133.7-8)/ bhāryayā saha na-\aśnāty).
+vaikh 03.01.(133.8)/ aśnantīṃ tāṃ jṛmbhamāṇāṃ nagnāṃ ca na-\avalokayet).
+vaikh 03.01.(133.9)/ asatyavādaṃ \varjayaty).
+vaikh 03.01.(133.9)/ asatyāt paraṃ pāpaṃ satyāt paro dharmaś ca na-\asti).
+vaikh 03.01.(133.10-11) sarvaprāṇi.hito-adroheṇa-eva\jīvec)-śuddha.arthavān kusūla.dhānyaḥ kumbhī.dhānyo-a.śvastaniko vā \syāt).
+vaikh 03.01.(133.11-12)/ dvijātiḥ patita.antyajātān na \spṛśed).
+vaikh 03.01.(133.12)/ udaye-astamaye ca sūryaṃ na-\īkṣeta).
+vaikh 03.01.(133.12-13 deva.guru.vipra.ghṛta.kṣīra.dadhi.mṛt.toya.samid.darbha.agni.vanaspatīnpradakṣiṇaṃ \gacchet).
+vaikh 03.02.(133.14)/snātaka.rāja.guru.śreṣṭha.rogi.bhārabhṛd.antarvatnīnāṃ deyo.\cal reads jyeṣṭha inst. of śreṣṭha, ṭr.p.214n.1)
+vaikh 03.02.(133.15)/ vāta.arka.raśmibhiḥ panthānaḥ \śudhyanti).
+vaikh 03.02.(133.15-16)/ parasya-āsana.śayanāny adattāni na-\upayuñjīta).
+vaikh 03.02.(133.16)/ adatteṣu-upayukteṣu svapuṇya.caturthāṃśo \jahāti).
+vaikh 03.02.(133.17)anya.upayuktāni vastra.mālya.upānaṭ.chattrāṇina-eva \dhārayed).
+vaikh 03.02.(133.17-19)/ agnau pādaṃ na \tāpayen)/ na-enaṃ mukhena\dhamen) napādena \spṛśed)/ adhaḥ pādato na \kuryād).
+vaikh 03.02.(133.19-134.1)/ agnāv agniṃ vā deva.ālaye-agnau jale ca mūtra.purīṣa.pūya.śoṇita.retaḥ.śleṣma.ucchiṣṭa.aṅganiṣpeṣān na \prakṣipet).
+vaikh 03.02.(134.1-2)/ nagnāṃ paras triyaṃ viṇ.mūtre ca na \paśyed).
+vaikh 03.02.(134.2-3)/ ucchiṣṭo deva.arka.candra.graha.ṛkṣa.tārā na\-īkṣeta).
+vaikh 03.02.(134.3-4)/ deva.guru.snātaka.dīkṣita.rāja.go.śreṣṭhānāṃchāyāṃ na- \ākramati).
+vaikh 03.02.(134.4)/ indradhanuḥ parasmai na \darśayen) na \vadet).
+vaikh 03.02.(134.4-5)/ svapantaṃ na-\avabodhayed).
+vaikh 03.02.(134.5)/ eko-adhvānaṃ na \gacchet).
+vaikh 03.02.(134.5-6)/ parakṣetre carantīṃ gāṃ dhayantaṃ vatsaṃ ca na\vārayen)/ na- eva-\ācakṣīta).
+vaikh 03.02.(134.6)/ jīrṇa.mala.vāsā na \syāt).
+vaikh 03.03.(134.7)/ akṣaiḥ krīḍāṃ preta.dhūmaṃ bāla.ātāpaṃ ca\varjayet).
+vaikh 03.03.(134.7-9)/ keśa.roma.tuṣa.aṅgāra.kapāla.asthi.viṇ.mūtra.pūya.śoṇita.retaḥ.śleṣma.ucchiṣṭān na-\adhitiṣṭhet).
+vaikh 03.03.(134.9-10) amedhya.lipte-aṅge yāvattat.lepa.gandha.manaḥśaṅkā na \syāt)/ tāvan mṛt.toyaiḥ \śodhayet).
+vaikh 03.03.(134.10-11) patita.antyaja.mūrkhā.dhārmika.vairibhiḥsārdhaṃ na \vased).
+vaikh 03.03.(134.11)/ ucchiṣṭo-aśucir vā deva.go.vipra.agnīn na \spṛśet).
+vaikh 03.03.(134.11-12)/ devān vedān rāja.guru.mātā.pitṛṛnvidvad.brāhmaṇān na- \avamanyeta)/ na \ninded).
+vaikh 03.03.(134.12-13)/ avamantā nindakaś ca \vinaśyati).
+vaikh 03.03.(134.13-14)/ sarvabhūta.kutsāṃ tāḍanaṃ ca na \kurvīta).
+vaikh 03.03.(134.14-15) guruṇā mātā.pitṛbhyāṃ tat.pitṛ.ādyair bhrātṛ.pitṛ.bhrātṛ.mātula.ācārya.ṛtvij.ādyair vivādaṃ na-\ācaret).
+vaikh 03.03.(134.15-16)/ sarva.śuddhiṣu puruṣasya-artha.śuddhiḥstrī.śuddhir anna.śuddhiś ca śreṣṭhatamā \syāt).
+vaikh 03.03.(134.16-135.1) dravyeṣu ratna.sauvarṇa.rajata.mayāny adbhiḥ\śodhayaty)/ agnau vā \sparśayati).
+vaikh 03.03.(135.1-3)/ tāmra.trapu.sīsa.āyasa.ādyāny amla.vāribhirdāru.danta.jātāni takṣaṇād dhāvanād vā yajña.pātrāṇi dakṣiṇa.pāṇinā mārjanātkṣālanād vā saṃśodhyāni.
+vaikh 03.04.(135.4-5) carmamaya.saṃhatāni vastrāṇi śāka.mūla.phalānica \prokṣayed)/ alpāni \kṣālayet).
+vaikh 03.04.(135.5-6)/ ghṛta.ādīni dravyāṇy utpūya-ulkayā \darśayet).
+vaikh 03.04.(135.6-9)/ kauśeya.āvikāny ūṣair aṃśutaṭṭāni\cal readsaṃśupaṭṭa- in his tr. p.216)/ śrīphalaiḥ śaṅkha.śukti.gośṛṅgāṇi sarṣapaiḥ sa.vāribhirmṛtmayāni punar dāhena gṛhaṃ mārjana.upalepana.apsekair bhūmiṃ khananādanyamṛt.pūraṇa.govāsaka.ādyair mārjana.ādyaiś ca \śodhayed).
+vaikh 03.04.(135.9)/ gotṛpti.karaṃ bhū.gataṃ toyaṃ doṣa.vihīnaṃ su.pūtaṃ.
+vaikh 03.04.(135.9-10)/ vāk.śastaṃ vāri.nirṇiktam adṛṣṭaṃ.
+vaikh 03.04.(135.10-11) yoṣid.āsyaṃ kāru.hastaḥ prasārita.paṇyaṃ casarvadā śuddhaṃ.
+vaikh 03.04.(135.11)/ śakuni.ucchiṣṭaṃ phalam anindyaṃ.
+vaikh 03.04.(135.11-12)/ maśaka.makṣikā.nilīnaṃ tad.vipruṣaś ca na dūṣyāṇi.
+vaikh 03.04.(135.12-13)/ vāyu.agni.sūryaraśmibhiḥ spṛṣṭaṃ ca medhyam.
+vaikh 03.04.(135.13-14)/ āture bāle pacana.ālaye ca śaucaṃ navicāraṇīyaṃ yathā.śakti \syād).
+vaikh 03.04.(135.14)/ viṇ.mūtrābhyāṃ bahu.āpo na dūṣyāḥ.
+vaikh 03.04.(135.14-15) parasya-ācāmatas toya.bindubhir bhūmaunipatya-udgataiḥ pāda.spṛṣtair ācāmayan na-aśuciḥ syāt.
+vaikh 03.05.(136.1-2)/ vānaprastho nitya.svādhyāyī kuśa.idhma.ādīnagni.arthaṃ śāka.mūla.phalāny aśana.arthaṃ ca śucau jātāny \āhared).
+vaikh 03.05.(136.2-3)/ anya.adhīnam anya.utsṛṣṭam aśucau jātaṃ gorasaṃca \varjayet).
+vaikh 03.05.(136.3)/ dhānya.dhana.saṃcayaṃ na \kurvīta).
+vaikh 03.05.(136.4)/ vastraṃ na-\āchādayet).
+vaikh 03.05.(136.4)/ madhu.ukte toyaṃ māṃsa.ukte paiṣṭikaṃ \gṛhṇāti).
+vaikh 03.05.(136.5-9)/ sarvabhūteṣu dayāluḥ samaḥ kṣāntaḥ śucirnir.asūyakaḥ sukhe niḥ.spṛho maṅgalya.vāṇi.īrṣyā.kārpaṇya.varjī matsya.ādīn daṃśakānsīra.kṛṣṭa.jātāni kanda.mūla.phala.śāka.ādīni ca tyajan-jaṭā.śmaśru.roma.nakhāni dhārayaṃs trikāla.snāyī dharā. āśayo vanyair eva caru.puroḍaśān \nirvapet).
+vaikh 03.05.(136.9-11)/ palāṇḍu.ādīn niryāsaṃ śvetavṛntākaṃ suniṣaṇṇakaṃ śleṣmātakaṃ vrajakaliṃ citrakaṃ śigruṃ bhūs tṛṇaṃ kovidāraṃ mūlakaṃ ca\varjayati).
+vaikh 03.05.(136.11-12)/ muneḥ sarvaṃ māṃsaṃ gomāṃsa.tulyaṃ dhānya.āmlaṃ surā.samaṃ \bhavati).
+vaikh 03.05.(136.12)/ pūrvasaṃcita.āśanaṃ pūrvāṇi vasanāny āśvayujemāsi \tyajati).
+vaikh 03.05.(136.13)/ veda.vedāntena dhyāna.yogī tapaḥ \samācarati).
+vaikh 03.05.(136.13-137.2)/ a.patnīko-an.agnir a.dāro-a.niketanovṛkṣamūle vasan vanastha.āśrameṣu gṛhasthānāṃ gṛheṣu vā bhikṣāṃbhikṣitvā-ambu.pārśve śuddhe parṇe prāṇayātrā.mātram annaṃ bhikṣuvad \aśnāti).
+vaikh 03.05.(137.2)/ śarīraṃ śoṣayann uttaram uttaraṃ tīvraṃ tapaḥ \kuryāt).
+vaikh 03.06.(137.4)/ bhikṣuḥ snātvā nityaṃ praṇavena-ātmānaṃ \tarpayet).
+vaikh 03.06.(137.4-5)/ tena-eva \namaskuryāt).
+vaikh 03.06.(137.5-6)/ ṣaḍ avarān prāṇāyāmān kṛtvā śata.avarāṃsāvitrīṃ japtvā sandhyām \upāsīta).
+vaikh 03.06.(137.6)/ ap.pavitreṇa-utpūtābhir adbhir \ācāmet).
+vaikh 03.06.(137.6-7)/ kāṣāya.dhāraṇaṃ sarva.tyāgaṃ maithuna.varjanamastainya.ādīn apy-\ācaret).
+vaikh 03.06.(137.7-10)/ a.sahāyo-an.agnir a.niketano niḥ.saṃśayīsaṃmāna.avamāna.samo vivāda.krodha.lobha.moha.anṛta.varjī grāmād bahir vivikte maṭhedeva.ālaye vṛkṣamūle vā \nivaset).
+vaikh 03.06.(137.10)/ cāturmāsād anyatra-ekāhād ūrdhvam ekasmin deśe na \vased).
+vaikh 03.06.(137.10-11)/ varṣāḥ śarac cāturmāsyam ekatra-eva \vaset).
+vaikh 03.06.(137.11-13)/ tridaṇḍe kāṣāya.ap.pavitra.ādīn yojayitvā kaṇṭhe vāma.hastena dhārayan dakṣiṇena bhikṣā.pātraṃ gṛhītvā-ekakāle viprāṇāṃśuddhānāṃ gṛheṣu vaiśvadeva.ante bhikṣāṃ \caret).
+vaikh 03.06.(137.14)/ bhūmau vīkṣya jantūn pariharan pādaṃ \nyased).
+vaikh 03.06.(137.14-15)/ adho.mukhas tiṣṭhan bhikṣām \ālipsate).
+vaikh 03.07.(137.16)/ godohana.kāla.mātraṃ tad.ardhaṃ vā sthitvā \vrajed).
+vaikh 03.07.(137.16-17)/ alābhe-apy-avamāne-apy-aviṣādī labdhesaṃmāne-apy a.saṃtoṣī \syāt).
+vaikh 03.07.(137.17-18)/ drutaṃ vilambitaṃ vā na \gacchet).
+vaikh 03.07.(137.18)/ bhikṣā.kālād anyatra para.veśma na gantavyaṃ.
+vaikh 03.07.(137.19)/ bhikṣituṃ krośād ūrdhvaṃ na \gacchet).
+vaikh 03.07.(137.19-138.3))/ bhikṣāṃ caritvā toya.pārśveprakṣālita.pāṇi.pāda- ācamya-ud u tyam ity-ādityāya-ato devā iti viṣṇave brahma jajñām iti brahmaṇe ca bhikṣā.agraṃ dattvā sarvabhūtebhya-iti baliṃ \prakṣipet).
+vaikh 03.07.(138.3-4)/ pāṇinā-agnihotra.vidhānena-ātmayajñaṃ saṃkalpya prāṇayātrā.mātram aṣṭau grāsān vā-\aśnīyāt). kāmaṃ na-\aśnāti).
+vaikh 03.07.(138.5)/ vastra.pūtaṃ jalaṃ pītvā-ācamya-\ācāmati).
+vaikh 03.07.(138.5)/ nindā.krośau na \kurvīta).
+vaikh 03.07.(138.6)/ bandhūñ jñātīṃs \tyajed).
+vaikh 03.07.(138.6)/ vaṃśa.cāritraṃ tapaḥ śrutaṃ na \vadet).
+vaikh 03.07.(138.6-8) saṅgaṃ tyaktvā niyama.yamī priyaṃ satyaṃ vadansarvabhūtasya-avirodhī samaḥ sadā-adhyātma.rato dhyāna.yogī nārāyaṇaṃ paraṃ brahmapaśyan dhāraṇāṃ \dhārayed).
+vaikh 03.07.(138.8-9)/ akṣaraṃ brahma-\āpnoti).
+vaikh 03.07.(138.9)/ nārāyaṇaḥ paraṃ brahma-iti śrutiḥ.
+vaikh 03.08.(138.10-13)/ saṃnyāsino-an.āhitāgner dehaṃ mṛtaṃ putro-anyovā tṛṇair antarīkṛtya śuddhair brāhmaṇair yantreṇa vā saṃnidhāya samudra.gāmyāṃnadyāṃ tīre vā saikate deśe sṛgāla.ādibhir aspṛśyaṃ yathā tathā-avaṭaṃ \khanati).
+vaikh 03.08.(138.13-139.1)/ gāyatryā snāpayitvā tathātatra-āsayitvā śāyayitvā vā dakṣiṇe haste vaiṣṇavair mantrais tri.daṇḍaṃ saṃnyasya savye yad asya pārerajasa iti śikyam ap.pavitram udare sāvitryā bhikṣā.pātraṃ guhyapradeśe bhūmir bhūmimiti kāṣāyaṃ mṛd.grahaṇīṃ kamaṇḍaluṃ ca saṃnyasya \pidadhyāt.
+vaikh 03.08.(139.1-2) tasmin sṛgāla.ādibhiḥ spṛṣṭe tat.kartā pāpīyān\bhavati).
+vaikh 03.08.(139.2-6)/ āhitāgner agnīn ātmany āropya saṃnyasino mṛtaṃdehaṃ gāyatryā snāpayitvā pūrvavad vāhayitvā śuddhe deśe nidhāya laukika.agnau tadagnim \upāvaroha)-ity avaropya pavitraṃ ta-iti ghṛta.kṣīram āsye prakṣipya pūrvavattri.daṇḍa.ādīn vinyasya brahmamedhena pitṛmedhena vā-āhitāgni.mantrais tad.agnibhir dahanam\ācarati).
+vaikh 03.08.(139.7) tayor āśauca.udaka.bali.piṇḍa.dāna.ekoddiṣṭa.ādīnna-eva \kuryāt).
+vaikh 03.08.(139.8)/ nārāyaṇa.baliṃ \karoti).
+vaikh 03.08.(139.8-9)/ tad.vahanaṃ khanitvā pidhānaṃ dahanaṃnārāyaṇa.baliṃ vā yaḥ \kuryāt)/ so-aśvamedha.phalaṃ \samāpnuyāt).
+vaikh 03.09.(139.10-14) nārāyaṇa.baliṃ nārāyaṇād evasarvārtha.siddhir iti brahmaṇa.ādyair narair hatasya-ātma.ghātinorajju.śastra.udaka.aśani.daṃṣṭri.paśu.sarpa.ādibhiḥ sarvapāpa.mṛtasya-adāhyānām anyeṣāṃ bhikṣoś ca-ekādaśa.dinād ūrdhvaṃ mahāpātakināṃ pañcānāṃ dvādaśa.saṃvatsarād ūrdhvaṃsapiṇḍīkaraṇa.sthāne mṛtaka.artham aparapakṣe dvādaśyāṃ śravaṇe vā \karoti).
+vaikh 03.09.(139.14-15)/ pūrve-ahani dvādaśa brāhmaṇān \nimantrayed).
+vaikh 03.09.(139.15-16)/ apare-ahani viṣṇor ālaya.pārśve nadī.tīregṛhe vā-agni.āyatanaṃ kṛtvā-āghāraṃ \juhuyād).
+vaikh 03.09.(139.16-150.2)/ agniṃ paristīrya-agner vāyavyāṃ viṣṭaredarbheṣu tad.rūpaṃ suvarṇaṃ vā saṃsthāpya puruṣaṃ dhyāyann oṃ bhūḥ puruṣam ity -ādyaiḥprāṅ.mukhaṃ devaṃ nārāyaṇam āvāhya-āsana.pādya.ācamanāni \dadyāt).
+vaikh 03.09.(140.2-4)/ puruṣasūktena \snāpayitvā) nārāyaṇāya\vidmaha)-ity aṣṭākṣara.mantreṇa vā vastra.uttarīya.ābharaṇa.pādya.ācamana.puṣpa.gandha.dhūpa.dīpa.akṣata.ācamanair \arcayati).
+vaikh 03.10.(140.5)/ keśava.ādyair dvādaśa.nāmabhir adbhis \tarpayet).
+vaikh 03.10.(140.5-6)/ pariṣicya sahasraśīrṣa.ādyair viṣṇor nuka.ādyairdvādaśa.nāmabhiś ca-ājyaṃ caruṃ \juhuyāt).
+vaikh 03.10.(140.7-8)/ guḍa.ājya.phala.yuktaṃ pāyasaṃ havirviṣṇu.gāyatryā deva.īśāya nivedya pādya.ācamana.mukha.vāsaṃ \dadyāt).
+vaikh 03.10.(140.8-13) agner dakṣiṇe darbheṣu-ūtara.agreṣu dakṣiṇādy\arcayitvā)/ nārāyaṇāya sahasraśīrṣāya sahasrākṣāya sahasrapādāyaparamapuruṣāya paramātmane paraṃjyotiṣe parabrahmaṇe- avyaktāya sarvakāraṇāya yajña.īśvarāyayajñātmane viśvebhyo devebhyaḥ sarvābhyo devatābhyaḥ sādhyebhya-ity antaiḥ pāyasaṃ baliṃ\dattvā)- ājyam ebhir\juhoti).
+vaikh 03.10.(140.13-16) brāhmaṇān pādau prakṣālya navānivastra.uttarīya.ābharaṇāni dattvā puṣpa.ādyaiḥ pūjayitvā dvādaśa.mūrtiṃ dhyāyann upadaṃśa.ghṛta.guḍa.dadhi.phala.yuktaṃ śvetam annaṃ bhojayitvāyathā.śakti suvarṇaṃ dakṣiṇāṃ \dadāti).
+vaikh 03.10.(140.16-141.1)/ sahasraśīrṣa.ādyaiḥ stutvādvādaśa.nāmabhiḥ \praṇamed). anta.homaṃ \juhoty).
+vaikh 03.10.(141.1-2)/ abhīṣṭāṃ parāṃ gatiṃ sa gatvā viṣṇor loke\mahīyate).
+vaikh 03.11.(141.3-4)/ cāturvarṇya.saṃkareṇa-utpannānām anuloma.pratiloma.antarāla.vrātyānām utpattiṃ nāma vṛttiṃ ca.-
+vaikh 03.11.(141.4-5)/ ūrdhvajātād adhojātāyāṃ jāto-anulomo.-
+vaikh 03.11.(141.5)/ adhara.utpannād ūrdhvajātāyāṃ jātaḥ pratilomas.
+vaikh 03.11.(141.5-6)/ tato-anulomād anulomyāṃ jāto-antarālaḥ.
+vaikh 03.11.(141.6-7)/ pratilomāt pratilomyāṃ jāto vrātyo \bhavati).
+vaikh 03.11.(141.7-8)/ brahmaṇo mukhād udbhūtā brāhmaṇā brāhmaṇyaś ca brahma.ṛṣayaḥ patnyo \babhūvus).
+vaikh 03.11.(141.8-9)/ teṣāṃ gātra.utpannād brāhmaṇyāṃ a.sagotrāyāṃvidhinā sa.mantrakaṃ gṛhītāyāṃ jāto brāhmaṇaḥ śuddho \bhavet).
+vaikh 03.11.(141.10-11) vidhi.hīnam anya.pūrvāyāṃ golakohartṛkāyāṃ kuṇḍaś ca viprau dvau ninditau \syātāṃ ).
+vaikh 03.11.(141.11-12)/ tasmād adho bāhubhyāmāt kṣatriyāt kṣatriyāyāṃ vidhivat-jātaḥ kṣatriyaḥ śuddhas.
+vaikh 03.11.(141.12-14)/ tayor a.vidhikaṃ gūḍha.utpanno-aśuddhobhoja.ākhyo na-eva-\abhiṣecyaḥ). paṭṭa.bandho rājñaḥ saināpatyaṃ \karoti).
+vaikh 03.11.(141.14-15)/ śuddha.abhāve-a.paṭṭa.bandho nṛṛn \pāyāt.
+vaikh 03.11.(141.15)/ tad.vṛttaṃ rājavat \syāt).
+vaikh 03.11.(141.15-142.1)/ adhastād ūrubhyāmād vaiśyād vaiśyāyāṃ tathā vaiśyaḥ śuddho.
+vaikh 03.11.(142.1-2)/ vidhi.varjaṃ maṇikāro-aśuddho maṇi.muktādi.vedhaḥ śaṅkha.valaya.kārī \syāt).
+vaikh 03.12.(142.3)/ atha padbhyām utpannāt-śūdrāt-śudrāyāṃ nyāyenaśūdraḥ śuddhaḥ.
+vaikh 03.12.(142.4-5)/ jārān mālavako ninditaḥśūdro-aśvapālo-aśva.tṛṇa.hārī ca.-
+vaikh 03.12.(142.5)/ ity ete cāturvarṇikās.
+vaikh 03.12.(142.5-6)/ teṣām eva saṃskareṇa-utpannāḥ sarve-anuloma.ādyāḥ.
+vaikh 03.12.(142.6-7)/ brāhmaṇāt kṣatriya.kanyāyāṃ jātaḥ savarṇo-anulomeṣu mukhyo.
+vaikh 03.12.(142.7-8) asya vṛttir ātharvaṇaṃkarma.aśva.hasti.ratha.saṃvāhanam ārohaṇaṃ rajñaḥ saināpatyaṃ ca-āyurveda.kṛtyaṃ.
+vaikh 03.12.(142.8)/ gūḍha.utpanno-abhiniṣakta.ākhyo-.
+vaikh 03.12.(142.9)/ abhiṣiktaś cet-nṛpo bhūyād aṣṭāṅgam āyurvedaṃbhūta.tantraṃ vā \saṃpaṭet).
+vaikh 03.12.(142.9-11) tad.ukta.ācāro dayā.yuktaḥ satya.vādītad.vidhānena sarvaprāṇi.hitaṃ \kuryāt).
+vaikh 03.12.(142.11)/ jyotir gaṇana.ādika.adhika.vṛttir vā.
+vaikh 03.12.(142.11-12)/ viprād vaiśyāyām ambaṣṭhaḥkakṣyājīvya.āgneyanartako dhvajaviśrāvī śalya.cikitsī.
+vaikh 03.12.(142.13)/ jarāt kumbhakāraḥ kulāla.vṛttir na-āpito nābherūrdhva.vaptā ca.
+vaikh 03.12.(142.14-15)/ kṣatriyād vaiśyāyāṃ madguḥ śreṣṭhitvaṃ prāpto mahānarma.ākhyaś ca vaiśya.vṛttiḥ kṣātram karma na-\ācarati).
+vaikh 03.12.(142.15)/ gūḍhād āśviko-aśva.kraya.vikrayī \syāt).
+vaikh 03.13.(143.1-2)/ viprāt-śūdrāyāṃ pāraśavo bhadrakālī.pūjana.citrakarma.aṅgavidyā.tūryaghoṣaṇa.mardana.vṛttir.
+vaikh 03.13.(143.2-3)/ jāra.utpanno niṣādo vyāḍādi.mṛgahiṃsā.kārī.
+vaikh 03.13.(143.3)/ rājanyataḥ śūdrāyām ugraḥ sudaṇḍya.daṇḍana.kṛtyo.
+vaikh 03.13.(143.3-4)/ jārāt-śūlikaḥ śūlārohaṇādi.yātanā.kṛtyo.
+vaikh 03.13.(143.4-5)/ vaiśyataḥ śūdrāyāṃ cūcukaḥ kramukata.ambūla.śarkarādi.kraya.vikrayī.
+vaikh 03.13.(143.5-6)/ gūḍhāt kaṭakāraḥ kaṭakārī ca-iti.
+vaikh 03.13.(143.6-7)/ tato-anulomād anulomāyāṃ jātaś ca-anulomaḥpitur mātur vā jātaṃ vṛttiṃ \bhajeta).
+vaikh 03.13.(143.7-9)/ kṣatriyād viprakanyāyāṃ mantravat- jātaḥ sūtaḥpratilomeṣu mukhyo-ayaṃ mantrahīna.upanīto dvijadharma.hīno.
+vaikh 03.13.(143.9)/ asya vṛttir dharma.anubodhanaṃ rājño-anna.saṃskāraś ca.
+vaikh 03.13.(143.10-11)/ jāreṇa mantrahīna.jo rathakārodvijatva.vihīnaḥ śūdra.kṛtyo- aśvānāṃ poṣaṇa.damanādi.paricaryā.jīvī.
+vaikh 03.13.(143.11-13)/ vaiśyād brāhmaṇyāṃ māgadhaḥ. śūdrair apyabhojyān no- aspṛśyaḥ sarvavandī praśaṃsā.kīrtana.gāna.preṣaṇa.vṛttir.
+vaikh 03.13.(143.13)/ gūḍhāc cakrī lavaṇa.taila.vikretā \syāt).
+vaikh 03.14.(143.14-15)/ vaiśyān nṛpāyām āyogavas tantu.vāyaḥ paṭa.kartā vastra.kāṃsya.uapjīvī.
+vaikh 03.14.(143.15)/ gūḍha.ācārāt pulindo-araṇya.vṛttirduṣṭamṛga.sattva.ghātī.
+vaikh 03.14.(143.16-17)/ śūdrāt kṣatriyāyāṃ pulkasaḥ kṛtakāṃ vāārkṣāṃ vā surāṃ \hutvā) pācako \vikrīnīta).
+vaikh 03.14.(143.17)/ cora.vṛttād velavo janbhana.nartana.gāna.kṛtyaḥ.
+vaikh 03.14.(144.1-2)/ śūdrād vaiśyāyāṃ vaidehakaḥ śūdra.aspṛśyastair apy abhojya.anno vanya.vṛttir aja.mahiṣa.gopālas tad.rasān vikrayī.
+vaikh 03.14.(144.2-3)/ cauryāc cakriko lavaṇa.taila.piṇyāka.jīvī.
+vaikh 03.14.(144.3-6)/ śūdrād brāhmaṇyāṃ caṇḍālaḥsīsaka.ālāyasa.ābharaṇo vardhrā.bandha.kaṇṭhaḥ kakṣerī.yukto yatas tataś caran sarvakarma.bahiṣkṛtaḥ pūrvāhṇe grāma.ādau vīthyām anyatra-api malāny apakṛṣya bahir \apohayati).
+
+vaikh 03.14.(144.6)/ grāmād bahir dūre svajātīyair \nivaset).
+vaikh 03.14.(144.6-7)/ madhyāhnāt paraṃ grāme na \viśaty)/ ayaṃ.
+vaikh 03.14.(144.7)/ \viśec) ced rājñā vadhyo.
+vaikh 03.14.(144.7-8)/ anyathā bhrūṇahatyām \avāpnoty).
+vaikh 03.14.(144.8)/ antarāl.vratyāś ca.
+vaikh 03.14.(144.8-10)/ cūcukād viprāyāṃ takṣako-aspṛśyojhallarī.hasto dārukāraḥ suvarṇakāro-ayaskāraḥ kāṃsyakāro vā.
+vaikh 03.14.(144.10)/ kṣatriyāyāṃ matsya.bandhur matsyabandhī.
+vaikh 03.14.(144.10-11)vaiśyāyāṃ sāmudraḥ samudrapaṇya.jīvīmatsya.ghātī ca \syāt).
+vaikh 03.15.(144.12-13)/ ambaṣṭhād viprāyāṃ nāvikaḥsamudrapaṇya.matsya.jīvī samudra.laṅghanāṃ nāvaṃ \plāvayati).
+vaikh 03.15.(144.13-14)/ kṣatriyāyām adhonāpito nābher adho roma.vaptā.
+vaikh 03.15.(144.14)/ madgor viprāyāṃ veṇuko veṇu.vīṇā.vādī.
+vaikh 03.15.(144.14-15)/ kṣatriyāyāṃ karmakaraḥ karmakārī.
+vaikh 03.15.(144.15)/ vaidehakād viprāyāṃ carmakāraś carma.jīvī.
+vaikh 03.15.(144.16)/ nṛpāyāṃ sūcikaḥ sūcī.vedhana.kṛtyavān.
+vaikh 03.15.(144.16-17)/ āyogavād viprāyāṃ tāmras tāmra.jīvī.
+vaikh 03.15.(144.17)/ nṛpāyāṃ khanakaḥ khanana.jīvī.
+vaikh 03.15.(144.17-18) khananān nṛpāyām udbandhakaḥ śūdra.aspṛśyo vastra.nirṇejakaḥ.
+vaikh 03.15.(144.18-19)/ pulkasād viprāyāṃ rajako vastrāṇāṃrajo.nirṇejakaś .
+vaikh 03.15.(144.19-145.2)/ caṇḍālād viprāyāṃ śvapacaḥ caṇḍālavaccihna.yukto nitya.nindyaḥ sarvakarma.bahiṣkāryo nagaryādau mala.apohakaḥ śmaśāne \vasan) heyapātra.grāhī pretam abandhukaṃ \visṛjeta).
+vaikh 03.15.(145.3-4)/ vadhyān hatvā tad.vastrādi.grāhīparādhīna.āhāro bhinnapātra.bhojī śvamāṃsa.bhakṣī carma.vāra.vāṇa.vāṇijya.kārī \syāt).
+vaikh 03.15.(145.4-5)/ tasmān nikṛṣṭe sute samutpanne patito naṣṭoghorān narakān \vrajati).
+vaikh 03.15.(145.5-6)/ sat.putro narakebhyas trāyakaḥ pitṛṛn\pāvayitvā)/ śubhāṃl lokān \nayati).
+vaikh 03.15.(145.6-8)/ tasmād brāhmaṇādyāḥ savarṇāyāṃ vidhivat putram \utpādayeyur)-iti vikhanāḥ. end of the text.

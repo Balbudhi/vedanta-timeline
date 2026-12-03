@@ -1,0 +1,215 @@
+{
+  "title": "Bandyopadhyay metaphysics: original-language control corpus",
+  "status": "active research subset; not a translation corpus or a substitute for the global primary-text manifest",
+  "created": "2026-08-10",
+  "purpose": "A compact, auditable reference set for questions actually raised by the Bandyopadhyay corpus: logic and relation, Puruṣa/Prakṛti and guṇas, Bindu/Brahman/breath/cosmology, Kashmir Śaiva manifestation, and time. Each entry is a local original-language witness. A source is a control only; it does not establish an identity with an authorial technical term.",
+  "evidence_rule": "Read the indicated source in context before use. Record textual support, structural analogue, authorial extension, contradiction, or unresolved relation. Do not use a translation as the constructive evidence layer where this witness is usable.",
+  "entries": [
+    {
+      "id": "nyaya-root",
+      "path": "comparator/aksapada_nyaya_sutra.txt",
+      "tradition": "Nyāya",
+      "title": "Nyāyasūtra",
+      "role": "doubt, tarka, determination, pramāṇa, self, mind, cognition",
+      "verification_status": "complete local working witness; named-edition validation remains required for textual-critical claims",
+      "sha256": "e9ea8a14fe3af2b160346b5e2e27ff2eea9bfa315d1c6914d5d8fa2b49437bcb"
+    },
+    {
+      "id": "nyaya-bhasya",
+      "path": "comparator/vatsyayana_nyaya_bhasya.txt",
+      "tradition": "Nyāya",
+      "title": "Nyāyabhāṣya",
+      "role": "root-sūtra context for doubt, inquiry, and determination",
+      "verification_status": "complete local Sanskrit working witness; provenance/edition audit remains pending"
+    },
+    {
+      "id": "vaisesika-root",
+      "path": "comparator/kanada_vaisesika_sutra.txt",
+      "tradition": "Vaiśeṣika",
+      "title": "Vaiśeṣikasūtra",
+      "role": "categories, causality, conjunction/separation, time, direction, self, mind, cognition",
+      "verification_status": "complete local working witness; named-edition validation remains required for textual-critical claims",
+      "sha256": "4f4f940dd1a848057fe7ee5582205627276305479451b2ac55d8670f20119ca3"
+    },
+    {
+      "id": "prasastapada",
+      "path": "vaisesika/prasastapada/prasastapada_padartha_dharma_sangraha.txt",
+      "tradition": "Vaiśeṣika",
+      "title": "Praśastapāda, Padārthadharmasaṅgraha",
+      "role": "relation types, time, self/mind, prāṇa, cosmology",
+      "verification_status": "complete GRETIL working witness with named Dvivedin/Benares-1895 source in retained header",
+      "sha256": "4596f287c1f72f5a27f8e5f04c71a14debf0e329ba6549339fea969f2896f111"
+    },
+    {
+      "id": "samkhya-root",
+      "path": "comparator/isvarakrsna_samkhya_karika.txt",
+      "tradition": "Sāṃkhya",
+      "title": "Īśvarakṛṣṇa, Sāṃkhyakārikā",
+      "role": "Puruṣa/Prakṛti, guṇas, cognition, finite experience",
+      "verification_status": "complete local working witness; GRETIL correspondence checked at opening passages; not treated as a critical edition",
+      "sha256": "d387979d5bf31575f4d3d04866153f96ee5c856eb198a715a7cb0e783f25bcc3"
+    },
+    {
+      "id": "yoga-root-bhasya",
+      "path": "comparator/patanjali_yoga_sutra.txt",
+      "tradition": "Yoga",
+      "title": "Pātañjalayogaśāstra root",
+      "role": "guṇas, citta, seeing/knowing, transformation",
+      "verification_status": "complete local working witness",
+      "sha256": "e5abe78e4d636413f6d46577db04b3d47e7ae4713e126d6c29339ea3fce18641"
+    },
+    {
+      "id": "vyasa-yoga-bhasya",
+      "path": "comparator/vyasa_yoga_bhasya.txt",
+      "tradition": "Yoga",
+      "title": "Vyāsa, Yogabhāṣya",
+      "role": "commentarial context for guṇa transformation and citta",
+      "verification_status": "complete local working witness",
+      "sha256": "a59bba3bc44792e35ff0bf6d9468ce3d521fc5a73b375f550039271f7bb50a66"
+    },
+    {
+      "id": "vijnanabhiksu-samkhya-scan",
+      "path": "sanskrit/vijnanabhiksu/vijnanabhiksu_samkhya_pravacana_bhasya_kashi_scan_compressed.pdf",
+      "tradition": "Later Sāṃkhya/Yoga–Vedānta",
+      "title": "Vijñānabhikṣu, Sāṃkhyapravacanabhāṣya",
+      "role": "authorial source lead for the speaker's S/R/T presentation in the 2023 Kālacakra lecture; later commentary control, not a substitute for the classical root texts",
+      "verification_status": "complete Sanskrit page-image scan on disk, Kashi Sanskrit Series / Internet Archive provenance retained in the global manifest; no clean OCR or passage-level reading yet. The lecture's automatic transcript renders a name consistent with Vijñānabhikṣu at 00:11:45–00:11:55, but the audio wording still requires verification before it is treated as an exact citation.",
+      "sha256": "7497239db2a6eb3df4ad0ab82739277cc5772bd18e751046369c3b76a569cbf2"
+    },
+    {
+      "id": "vijnanabhiksu-yoga-scan",
+      "path": "sanskrit/vijnanabhiksu/vijnanabhiksu_yoga_varttika_1884_scan.pdf",
+      "tradition": "Later Sāṃkhya/Yoga–Vedānta",
+      "title": "Vijñānabhikṣu, Yogavārttika",
+      "role": "companion later Yoga commentary for testing the speaker's claimed Sāṃkhya reading of guṇas, mind, and transformation",
+      "verification_status": "complete Sanskrit page-image scan on disk with retained Internet Archive / DLI 1884 provenance in the global manifest; no clean OCR or passage-level reading yet. It is indexed because the 2023 lecture appears to point toward Vijñānabhikṣu, not because this commentary has already been shown to state feedback-from-infinity.",
+      "sha256": "b04053ab1b0773d0a482586e728b8432a2aed483a8d82585b3878a387592adcb"
+    },
+    {
+      "id": "vijnanabhiksu-samkhyasara-gretil",
+      "path": "sanskrit/vijnanabhiksu/vijnanabhiksu_samkhyasara_gretil.html",
+      "tradition": "Later Sāṃkhya/Yoga–Vedānta",
+      "title": "Vijñānabhikṣu, Sāṃkhyasāra",
+      "role": "first clean, searchable original-language witness acquired in response to the 2023 lecture's probable Vijñānabhikṣu lead; a concise later synthesis for testing how the speaker's guṇa/Puruṣa/Prakṛti vocabulary relates to an actual Sanskrit author",
+      "verification_status": "complete 869-line UTF-8 Sanskrit GRETIL HTML e-text, downloaded 2026-08-10 from the retained direct URL. Its header credits input to Dhaval Patel but says source/edition unknown; use as a working witness, not a critical edition. The complete witness had a first contextual reading on 2026-08-10 for Puruṣa/Prakṛti, guṇas, buddhi/citi, reflection, finite persons, and pulse/stillness; it supplies a later synthetic control, not a source for S/R/T as a physical infinity-return operator or for Kālacakra.",
+      "sha256": "03e3be83bd314420e507eaa0726ba0e1f76ffcb1a7b921d12b50c59c50acf778"
+    },
+    {
+      "id": "kena",
+      "path": "vedic/kenopanisad_vedic_heritage_2026-08-10.txt",
+      "tradition": "Vedic/Upaniṣadic",
+      "title": "Kenopaniṣad",
+      "role": "Brahman in relation to mind, speech, senses, and prāṇa",
+      "verification_status": "complete clean Devanāgarī root-text working witness from retained official capture; not a critical edition",
+      "sha256": "6af254a6ae00ce6cf2f69099ae3eee2d3cd376e309c6d0c5e7b1c7160366a2fd"
+    },
+    {
+      "id": "prasna",
+      "path": "vedic/prasna_upanisad_sankara_bhasya_gretil.txt",
+      "tradition": "Vedic/Upaniṣadic",
+      "title": "Praśnopaniṣad with Śaṅkara bhāṣya",
+      "role": "Prajāpati, rayi/prāṇa, Hiraṇyagarbha vocabulary, cosmic/body scale",
+      "verification_status": "complete local GRETIL working witness; root and commentary are interleaved",
+      "sha256": "4c4fcdb40f32d636c523a7a7e827dbd020e3bd2b16a3e232196a54287d058e9c"
+    },
+    {
+      "id": "vedic-cosmology",
+      "path": "vedic/rigveda_aufrecht_gretil.txt",
+      "tradition": "Vedic",
+      "title": "Ṛgveda",
+      "role": "Puruṣa, Hiraṇyagarbha, cosmological inquiry",
+      "verification_status": "complete local working witness; contextual passage review is not a full Vedic commentary study",
+      "sha256": "0f04e4f03fc2219f1edc4827dd2953f75d95e9a50287e76414ba94e83178adb3"
+    },
+    {
+      "id": "svetasvatara",
+      "path": "vedic/svetasvatara_upanisad_gretil.txt",
+      "tradition": "Vedic/Upaniṣadic",
+      "title": "Śvetāśvataropaniṣad",
+      "role": "cosmological inquiry and triadic imagery",
+      "verification_status": "complete local working witness",
+      "sha256": "e1faed0b34b75a24931d6ef9192c5bfba7f078bae5a4ad647617c6da28c323b3"
+    },
+    {
+      "id": "spanda",
+      "path": "kashmir_shaiva/spanda_karika.txt",
+      "tradition": "Kashmir Śaiva",
+      "title": "Spandakārikā",
+      "role": "spanda, conscious manifestation, contraction/expansion controls",
+      "verification_status": "complete GRETIL 2020 working witness; local Sanskrit commentary scans require distinct reading",
+      "sha256": "2619668d2dd3e7aa2916182d0de7f775b7a235c1e6e1a424f7690aa318627ba3"
+    },
+    {
+      "id": "vijnana-bhairava",
+      "path": "kashmir_shaiva/vijnana_bhairava_tantra.txt",
+      "tradition": "Kashmir Śaiva",
+      "title": "Vijñānabhairavatantra",
+      "role": "author-cited breath/pulse/bindu vocabulary and practice claims",
+      "verification_status": "complete GRETIL 2020 working witness; recension and verse-count claims remain separate audit questions",
+      "sha256": "5d229d9f72684eb0306ecae64607eefedec242bc8c9a7c04208d67e38c80df31"
+    },
+    {
+      "id": "tantrasara",
+      "path": "kashmir_shaiva/abhinavagupta_tantrasara.txt",
+      "tradition": "Kashmir Śaiva",
+      "title": "Abhinavagupta, Tantrasāra",
+      "role": "author-quoted text and vikalpa/manifestation context",
+      "verification_status": "complete local Sanskrit working witness",
+      "sha256": "d64d5c950d2c423e3c3472bd483ecbebe6f8ec7b93d653f45ee4225ef6b61473"
+    },
+    {
+      "id": "pratyabhijna-hrdayam",
+      "path": "kashmir_shaiva/ksemaraja_pratyabhijna_hrdayam.txt",
+      "tradition": "Kashmir Śaiva",
+      "title": "Kṣemarāja, Pratyabhijñāhṛdayam",
+      "role": "citi, manifestation, contraction, bindu/nāda controls",
+      "verification_status": "complete local Sanskrit working witness",
+      "sha256": "564dbc62d072f78081727384a1f74b1f8afa11efe753ba47d0f7b0266f2cf437"
+    },
+    {
+      "id": "tantraloka-time",
+      "path": "kala_cakra/abhinavagupta_tantraloka_chapter06_kalopaya_kalacakra.txt",
+      "tradition": "Kashmir Śaiva",
+      "title": "Abhinavagupta, Tantrāloka chapter 6",
+      "role": "time, prāṇa, duration, cosmic/body scaling",
+      "verification_status": "complete local chapter witness; it is not a Buddhist Kālacakratantra witness",
+      "sha256": "7df7a1fb2ced46af79e36de890682305b89b6ea1e157bb489b9e9d4182debfb7"
+    },
+    {
+      "id": "buddhist-kalacakra-sekoddesa",
+      "path": "kala_cakra/buddhist/naropa_sekoddesa_gretil.html",
+      "tradition": "Buddhist Kālacakra",
+      "title": "Nāropa, Sekoddeśa",
+      "role": "bounded original-language comparator for Kālacakra's prāṇa/nāḍī, bindu, creation–dissolution, central-channel, and temporal-count architecture",
+      "verification_status": "complete 174-verse Sanskrit GRETIL working witness, downloaded 2026-08-10. Its retained header identifies Raniero Gnoli's Sanskrit appendix in Orofino 1994 and the Sanskrit Buddhist Input Project / Digital Sanskrit Buddhist Canon provenance. The whole witness was read in this comparative pass. It is a Buddhist Kālacakra source, not evidence for the author's Hindu textual lineage or a source of PPM/prime mechanics.",
+      "sha256": "acad95d0c7dab18646322c9ef7d5e6ee2073b28476232e6c960c5c109c9bd4c1"
+    },
+    {
+      "id": "buddhist-kalacakra-vimalaprabha-vol1",
+      "path": "kala_cakra/buddhist/pundarika_vimalaprabha_vol1_1986.pdf",
+      "tradition": "Buddhist Kālacakra",
+      "title": "Puṇḍarīka, Vimalaprabhā, volume 1",
+      "role": "primary Sanskrit/Tibetan commentary witness for subsequent chapter-one passage-level comparison of outer, bodily, and transformative time architecture",
+      "verification_status": "159-page original-language page-image scan, downloaded 2026-08-10 from the retained public copy of the 1986 Sarnath edition. Front matter and opening Sanskrit text were visually verified; it contains Sanskrit text with Tibetan and critical apparatus, not an English translation. Full passage-level reading is deliberately pending; do not cite its popular structural summaries as if they had been established from this scan.",
+      "sha256": "d5d09d2f796c915211fa76fa293ae47135cfb2a8200f25b2edfe2e66dcc62950"
+    }
+  ],
+  "acquisition_gaps": [
+    {
+      "target": "Source-specific Hindu Kālacakra/cosmic-time witness actually cited or demonstrably used by the author, with edition/provenance",
+      "reason": "The author’s Kālacakra usage is being reconstructed in its Hindu/Śaiva cosmological horizon. The local Tantrāloka chapter is a strong Śaiva time control, but it is not a substitute for a named Hindu source if one is located. A Buddhist Kālacakra control set is now held and may be used only as a separately labeled structural comparator—not as proof of the author's Hindu textual lineage or of any technical identity."
+    },
+    {
+      "target": "Vaiśeṣika commentary such as Upaskāra, clean original-language transcription or reliable scan",
+      "reason": "Needed only for a broader historical or contested interpretation beyond the already-read root and Praśastapāda controls."
+    },
+    {
+      "target": "Spandanirṇaya clean Sanskrit witness",
+      "reason": "Needed to verify the precise benediction and gloss cited in Nanobrain."
+    },
+    {
+      "target": "Yuktidīpikā and Sāṃkhyatattvakaumudī clean Sanskrit witnesses",
+      "reason": "Needed for later Sāṃkhya-commentarial comparison; not a license to postpone author-first corpus reading."
+    }
+  ]
+}

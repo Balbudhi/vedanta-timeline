@@ -1,0 +1,10 @@
+# Provenance: vedanta-timeline/data/sources/sanskrit/itihasa/mahabharata/bhagavadgita/translations
+
+## Moved 2026-12-01 from parishishta/materials/research/hegel-nietzsche-indic-2026-11-17
+
+Public-domain or openly licensed primary texts. OCR files (`*_djvu.txt`, `*ocr*`) are uncorrected and must be checked against the scan before quotation; they are not admitted witnesses.
+
+| File | Former path | SHA-256 | Source note (from the acquiring dossier) |
+|---|---|---|---|
+| `schlegel_1823_bhagavad_gita_latin_djvu.txt` (raw OCR, quarantined at `_unverified_ocr/sanskrit/itihasa/mahabharata/bhagavadgita/translations/schlegel_1823_bhagavad_gita_latin_djvu.txt`) | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/translations/schlegel_1823_bhagavad_gita_latin_djvu.txt` | `47b93bc0972efe4c` | \| `schlegel_1823_bhagavad_gita_latin_djvu.txt` \| A. W. von Schlegel, *Bhagavad-Gita, id est θεσπέσιον μέλος* (Bonn 1823): Sanskrit text with Latin translation \| https://archive.org/download/bhagavadgitaide00schlgoog/bhagavadgitaide00schlgoog_djvu.txt \| Google scan. Heavy OCR noise in the Latin ("c" for "e", "T" for "v"); quotations in the dossier give the file line and a normalized reading. The Devanāgarī is not recoverable from this OCR. \| |
+| `wilkins_1785_bhagvat_geeta_djvu.txt` (raw OCR, quarantined at `_unverified_ocr/sanskrit/itihasa/mahabharata/bhagavadgita/translations/wilkins_1785_bhagvat_geeta_djvu.txt`) | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/translations/wilkins_1785_bhagvat_geeta_djvu.txt` | `0fdc58a77eae101b` | \| `wilkins_1785_bhagvat_geeta_djvu.txt` \| Charles Wilkins, *The Bhăgvăt-Gēētā, or Dialogues of Krěěshnă and Ărjŏŏn* (London 1785) \| https://archive.org/download/in.ernet.dli.2015.195577/2015.195577.Bhagvat--Geeta_djvu.txt \| Digital Library of India scan. Long s is read as "f" (e.g. "foul" = "soul", "fin" = "sin"). The first copy tried (`bhagvatgeeta17850000unse`) returned HTTP 401 and was deleted. \| |

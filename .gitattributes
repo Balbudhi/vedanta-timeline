@@ -5,3 +5,5 @@ data/sources/_scan_intake/** -text whitespace=-trailing-space,-space-before-tab
 data/sources/_scan_intake/**/*.pdf filter=lfs diff=lfs merge=lfs -text
 data/sources/_unverified_ocr/sanskrit/itihasa/ramayana/**/*.pdf filter=lfs diff=lfs merge=lfs -text
 data/sources/sanskrit/vijnanabhiksu/vijnanamrtabhasya/chowkhamba-1900/*.pdf filter=lfs diff=lfs merge=lfs -text
+data/sources/sanskrit/jaina/kundakunda/*.pdf filter=lfs diff=lfs merge=lfs -text
+data/sources/sanskrit/nyaya/uddyotakara/bibl-indica-1907/*.pdf filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,15 @@
+# Provenance: vedanta-timeline/data/sources/sanskrit/vedanta/shankara
+
+## Moved 2026-12-01 from parishishta/materials/research/hegel-nietzsche-indic-2026-11-17
+
+Public-domain or openly licensed primary texts. OCR files (`*_djvu.txt`, `*ocr*`) are uncorrected and must be checked against the scan before quotation; they are not admitted witnesses.
+
+| File | Former path | SHA-256 | Source note (from the acquiring dossier) |
+|---|---|---|---|
+| `sa_bRhadAraNyakopaniSadkANva-recension-comm.txt` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/advaita/sa_bRhadAraNyakopaniSadkANva-recension-comm.txt` | `12f861f809f3eb3f` | - sa_bRhadAraNyakopaniSadkANva-recension-comm.txt — https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/plaintext/sa_bRhadAraNyakopaniSadkANva-recension-comm.txt (BU with Śaṅkara-ascribed bhāṣya, Sansknet input, not proofread) |
+| `sa_chAndogyopaniSad-comm.txt` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/advaita/sa_chAndogyopaniSad-comm.txt` | `0744530905c96cfc` | - sa_chAndogyopaniSad-comm.txt — same base URL |
+| `sa_mANDUkyopaniSad-comm.txt` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/advaita/sa_mANDUkyopaniSad-comm.txt` | `2e8ce06926ea3656` | - sa_mANDUkyopaniSad-comm.txt — same base URL (Māṇḍūkya + Kārikā + Āgamaśāstrabhāṣya) |
+| `sa_taittirIyopaniSad-zaMkarabhASya.txt` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/advaita/sa_taittirIyopaniSad-zaMkarabhASya.txt` | `d0fc64355a971d31` | - sa_taittirIyopaniSad-zaMkarabhASya.txt — same base URL (Ivan Andrijanić, from Motilal 1964 Ten Principal Upaniṣads) |
+| `sa_zaMkara-kaThopaniSadbhASya.txt` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/advaita/sa_zaMkara-kaThopaniSadbhASya.txt` | `00a9ab69c5d029c4` | - sa_zaMkara-kaThopaniSadbhASya.txt — same base URL (Ivan Andrijanić) |
+| `sa_zaMkara-upadezasAhasrI.txt` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/varna/sa_zaMkara-upadezasAhasrI.txt` | `74e3c01091e4ff5b` | - sa_zaMkara-upadezasAhasrI.txt — Upadeśasāhasrī (Andrijanić, from Mayeda's critical edition). GRETIL numbers the metrical part "i" and the prose part "ii". |
+| `shankara_gita_bhashya_ch18_mysore1895_djvu.txt` (raw OCR, quarantined at `_unverified_ocr/sanskrit/vedanta/shankara/shankara_gita_bhashya_ch18_mysore1895_djvu.txt`) | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/advaita/gita-shankara/shankara_gita_bhashya_ch18_mysore1895_djvu.txt` | `285e5d22b6b4a09f` | shankara_gita_bhashya_ch18_mysore1895_djvu.txt — Bhagavad Gita with Shankara's commentary, chapter 18 onward, from archive.org item fdob_the-bhagavad-gita-with-sri-shankara-bhashya-mysore-1895-the-government-of-his-hi (Mysore, Government of the Maharaja, 1895; public domain by date), djvu OCR, uncorrected; fetched 2026-11-20. Chapters 1–17 are in vedanta-timeline/data/sources/sanskrit/vedanta/shankara_gita_bhasya.txt; this file supplies chapter 18 (incl. 18.41–48 on svabhāva and the strands). |

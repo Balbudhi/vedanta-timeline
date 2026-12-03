@@ -1,0 +1,44 @@
+# Provenance: vedanta-timeline/data/sources/pali/tipitaka
+
+## Moved 2026-12-01 from parishishta/materials/research/hegel-nietzsche-indic-2026-11-17
+
+Public-domain or openly licensed primary texts. OCR files (`*_djvu.txt`, `*ocr*`) are uncorrected and must be checked against the scan before quotation; they are not admitted witnesses.
+
+| File | Former path | SHA-256 | Source note (from the acquiring dossier) |
+|---|---|---|---|
+| `an1.41-50_root-pli-ms.json` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/an1.41-50_root-pli-ms.json` | `ae8442b06e8f0148` | (no per-file note; see former folder's PROVENANCE.md) |
+| `an1.51-60_root-pli-ms.json` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/an1.51-60_root-pli-ms.json` | `8d8ae110fa5582c6` | (no per-file note; see former folder's PROVENANCE.md) |
+| `bv2_root-pli-ms.json` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/bv2_root-pli-ms.json` | `d3ad4ff8b24409bd` | (no per-file note; see former folder's PROVENANCE.md) |
+| `dn11_root-pli-ms.json` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/dn11_root-pli-ms.json` | `6d24010a64ae2323` | (no per-file note; see former folder's PROVENANCE.md) |
+| `dn13_root-pli-ms.json` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/dn13_root-pli-ms.json` | `596dde405ee94d1d` | (no per-file note; see former folder's PROVENANCE.md) |
+| `dn27_root-pli-ms.json` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/dn27_root-pli-ms.json` | `112b5fa89a829e0f` | (no per-file note; see former folder's PROVENANCE.md) |
+| `mn101_root-pli-ms.json` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/mn101_root-pli-ms.json` | `cbf9a9c0e37fd8ae` | (no per-file note; see former folder's PROVENANCE.md) |
+| `mn121_root-pli-ms.json` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/mn121_root-pli-ms.json` | `d53677b1e9a2156f` | (no per-file note; see former folder's PROVENANCE.md) |
+| `mn22_root-pli-ms.json` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/mn22_root-pli-ms.json` | `d8b06b3d82b0d49e` | (no per-file note; see former folder's PROVENANCE.md) |
+| `mn26_root-pli-ms.json` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/mn26_root-pli-ms.json` | `818a96901d70d322` | (no per-file note; see former folder's PROVENANCE.md) |
+| `mn38_root-pli-ms.json` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/mn38_root-pli-ms.json` | `7cd8a193af127156` | (no per-file note; see former folder's PROVENANCE.md) |
+| `mn49_root-pli-ms.json` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/mn49_root-pli-ms.json` | `76369d1ead340562` | (no per-file note; see former folder's PROVENANCE.md) |
+| `mn72_root-pli-ms.json` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/mn72_root-pli-ms.json` | `ebb16c7425d65149` | (no per-file note; see former folder's PROVENANCE.md) |
+| `mn93_root-pli-ms.json` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/mn93_root-pli-ms.json` | `f771cf2f86288f17` | (no per-file note; see former folder's PROVENANCE.md) |
+| `mn98_root-pli-ms.json` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/mn98_root-pli-ms.json` | `e943e456a3322cfd` | (no per-file note; see former folder's PROVENANCE.md) |
+| `pa_angutt1u.txt` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/scratch-round5/nietzsche-buddhist/txt/pa_angutt1u.txt` | `47cc1d87165966bf` | (no per-file note; see former folder's PROVENANCE.md) |
+| `pa_angutt4u.txt` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/scratch-round5/nietzsche-buddhist/txt/pa_angutt4u.txt` | `6548b60d3ff612b0` | (no per-file note; see former folder's PROVENANCE.md) |
+| `pa_dhampdou.txt` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/pa_dhampdou.txt` | `1944096f57d9acd5` | - pa_dhampdou.txt  1_tipit/2_sut/5_khudd/dhampdou.htm (Dhammapada, other format) |
+| `pa_dhampdpu.txt` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/pa_dhampdpu.txt` | `2468284532acb1ba` | - pa_dhampdpu.txt  1_tipit/2_sut/5_khudd/dhampdpu.htm (Dhammapada, plain) |
+| `pa_dighan1u.txt` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/scratch-round5/nietzsche-buddhist/txt/pa_dighan1u.txt` | `9f86820cf2fd422f` | (no per-file note; see former folder's PROVENANCE.md) |
+| `pa_itivuttaka_gretil.txt` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/pa_itivuttaka_gretil.txt` | `caace619a98bdb4b` | - `pa_itivuttaka_gretil.txt`: Itivuttaka (Pāli), Sri Lanka Tripitaka Project input via GRETIL, https://gretil.sub.uni-goettingen.de/gretil/2_pali/1_tipit/2_sut/5_khudd/itivuttu.htm, retrieved 2026-11-17. GRETIL: "for reference purposes only; copyright and terms of usage as for source file". HTML converted to .txt with a python -I script outside this folder; HTML deleted. Used for It 44 (two nibbāna-elements). |
+| `pa_kathav1u.txt` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/pa_kathav1u.txt` | `896bb8929dce16ce` | - pa_kathav1u.txt  1_tipit/3_abh/kathav1u.htm (Kathāvatthu I) |
+| `pa_majjhi1u.txt` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/pa_majjhi1u.txt` | `57eff690f1d51368` | - pa_majjhi1u.txt  1_tipit/2_sut/2_majjh/majjhi1u.htm (MN I) - Round 28 ledger (Buddhist–Jaina), 2026-11-21. SuttaCentral bilara-data root/pli/ms (published branch, raw.githubusercontent.com/suttacentral/bilara-data/published/root/pli/ms/sutta/…), JSON unchanged: mn121 (Cūḷasuññata), mn22 (Alagaddūpama, segment-numbered copy beside pa_majjhi1u.txt), mn101 (Devadaha), dn13 (Tevijja), dn27 (Aggañña). |
+| `pa_majjhi2u.txt` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/scratch-round5/nietzsche-buddhist/txt/pa_majjhi2u.txt` | `8678164bdd057984` | (no per-file note; see former folder's PROVENANCE.md) |
+| `pa_samyut1u.txt` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/scratch-round5/nietzsche-buddhist/txt/pa_samyut1u.txt` | `969ca52c6d9ce6bd` | (no per-file note; see former folder's PROVENANCE.md) |
+| `pa_samyut2u.txt` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/pa_samyut2u.txt` | `905ce6fbf9b7afda` | - pa_samyut2u.txt  1_tipit/2_sut/3_samyu/samyut2u.htm (SN II, Nidānavagga) |
+| `pa_samyut3u.txt` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/pa_samyut3u.txt` | `4faaedf6d83a2725` | - pa_samyut3u.txt  1_tipit/2_sut/3_samyu/samyut3u.htm (SN III, Khandhavagga) |
+| `pa_samyut4u.txt` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/pa_samyut4u.txt` | `d2a79ca45b6c4d76` | - pa_samyut4u.txt  1_tipit/2_sut/3_samyu/samyut4u.htm (SN IV) |
+| `pa_samyut5u.txt` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/pa_samyut5u.txt` | `4d869bea49b7cc98` | - pa_samyut5u.txt  1_tipit/2_sut/3_samyu/samyut5u.htm (SN V) |
+| `pa_suttaniu.txt` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/scratch-round5/nietzsche-buddhist/txt/pa_suttaniu.txt` | `fc18819173bd1f92` | (no per-file note; see former folder's PROVENANCE.md) |
+| `pa_udana_u.txt` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/pa_udana_u.txt` | `3c11942482512227` | - pa_udana_u.txt   1_tipit/2_sut/5_khudd/udana_u.htm (Udāna) |
+| `pli-tv-kd1_root-pli-ms.json` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/pli-tv-kd1_root-pli-ms.json` | `4b1976079b1579ff` | (no per-file note; see former folder's PROVENANCE.md) |
+| `pli-tv-kd20_root-pli-ms.json` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/pli-tv-kd20_root-pli-ms.json` | `8167cfc6bac5321c` | (no per-file note; see former folder's PROVENANCE.md) |
+| `sn6.1_root-pli-ms.json` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/sn6.1_root-pli-ms.json` | `5a57f8cb52858850` | (no per-file note; see former folder's PROVENANCE.md) |
+| `snp3.9_root-pli-ms.json` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/snp3.9_root-pli-ms.json` | `da692ed4c4008337` | (no per-file note; see former folder's PROVENANCE.md) |
+| `ud8.3_root-pli-ms.json` | `parishishta/materials/research/hegel-nietzsche-indic-2026-11-17/acquired/buddhist/ud8.3_root-pli-ms.json` | `45d3d3ce3bf120ea` | (no per-file note; see former folder's PROVENANCE.md) |

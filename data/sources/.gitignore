@@ -1,0 +1,444 @@
+# Generated 2026-12-02 from a per-file rights review of the 2026-12-01 filing.
+# These files stay on disk but out of the public repository: LOCAL = the provider's terms
+# forbid republication or the rights are not established; SCRATCH = raw intermediates
+# (TEI duplicates of a filed .txt, per-page model OCR responses). Paths are relative to data/sources/.
+
+# LOCAL (archive.org): Saraswat Math edition; date and editorial annotations' rights not established
+/_unverified_ocr/bengali/gaudiya/vrndavanadasa/vrndavanadasa_caitanya_bhagavata_saraswatmath_archive_ocr.txt
+
+# LOCAL (archive.org): edition unnamed; includes later commentary; rights not established
+/_unverified_ocr/braj/bhakti/nabhadas/bhaktamal_nabhadas_archive_djvu.txt
+
+# LOCAL (jainqq.org): jainqq.org scans are marked for private and personal use only
+/_unverified_ocr/prakrit/jaina/vimalasuri/vimalasuri_paumacariya_part1_source-verses_ocr.txt
+/_unverified_ocr/prakrit/jaina/vimalasuri/vimalasuri_paumacariya_part2_source-verses_ocr.txt
+
+# LOCAL (archive.org): modern edition, editor and date not established
+/_unverified_ocr/sanskrit/buddhist/asvaghosa/vajrasuci_ashvaghosha_prose_archive_ocr.txt
+
+# LOCAL (archive.org): edition unknown; uploader's CC BY-NC-SA tag does not establish the edition's rights
+/_unverified_ocr/sanskrit/grammar/kaiyata/mahabhashya_pradipa_ch4-5_unknown_djvu.txt
+
+# LOCAL (jainqq.org): jainqq.org scans are marked for private and personal use only
+/_unverified_ocr/sanskrit/jaina/gunabhadra/gunabhadra_uttarapurana_source-verses_ocr.txt
+
+# LOCAL (jainqq.org): jainqq.org scans are marked for private and personal use only
+/_unverified_ocr/sanskrit/jaina/ravisena/ravisena_padmacarita-padmapurana_part1_source-verses_ocr.txt
+/_unverified_ocr/sanskrit/jaina/ravisena/ravisena_padmacarita-padmapurana_part2_source-verses_ocr.txt
+/_unverified_ocr/sanskrit/jaina/ravisena/ravisena_padmacarita-padmapurana_part3_source-verses_ocr.txt
+
+# LOCAL (archive.org): Madras University 1962 edition (modern)
+/_unverified_ocr/sanskrit/mimamsa/prabhakara/sa_prabhAkara-bRhatI-RjuvimalA-2-1-madras1962-ocr.txt
+
+# LOCAL (archive.org): Anandashrama 1932 edition; editor's death year not established
+/_unverified_ocr/sanskrit/mimamsa/sabara/mimamsa_6-1_shabara_tuptika_anandashrama1932_ocr.txt
+
+# SCRATCH (own model OCR run): API call ledger (log)
+/_unverified_ocr/sanskrit/nyaya/uddyotakara/nyayavarttika-bibl-indica-1907-llm/ledger.jsonl
+
+# SCRATCH (own model OCR run): raw per-page model response; merged text nv_tail_raw.txt exists
+/_unverified_ocr/sanskrit/nyaya/uddyotakara/nyayavarttika-bibl-indica-1907-llm/responses/google_gemini-4-argon/
+
+# LOCAL (archive.org): OCR of the 1982 edition (modern, in copyright)
+/_unverified_ocr/sanskrit/pancaratra/padma_samhita_part2_caryapada_1982_archive_ocr.txt
+
+# LOCAL (archive.org): OCR of a 1983 edition (modern, in copyright)
+/_unverified_ocr/sanskrit/purana/mahabhagavata/mahabhagavata_ch10-11_ocr.txt
+
+# LOCAL (archive.org): NSP 1935 edition (Pansikar); editor's death date not established
+# LOCAL (archive.org): Adyar 1934 edition with 'All rights reserved' in front matter; S. Subrahmanya Sastri's death year not established
+/_unverified_ocr/sanskrit/sakta/bhaskararaya/bhaskararaya_saubhagyabhaskara_1935_nsp_djvu.txt
+/_unverified_ocr/sanskrit/sakta/bhaskararaya/varivasyarahasya_1934_adyar_djvu.txt
+
+# LOCAL (archive.org): Oriental Research Institute Mysore edition, copyright claimed by ORI Mysore
+/_unverified_ocr/sanskrit/sakta/laksmidhara/lakshmidhara_saundaryalahari_1961_mysore_djvu.txt
+
+# LOCAL (archive.org): TTD edition c. 2000 (modern, in copyright)
+/_unverified_ocr/sanskrit/vaikhanasa/atri/atri_samurtarcanadhikarana_ttd_archive_pdftext.txt
+
+# LOCAL (archive.org (DLI)): 1931 edition; editor and death date not established
+/_unverified_ocr/sanskrit/vedanta/citsukha/citsukhi_1931_dli311390_djvu.txt
+
+# LOCAL (archive.org): scan is a 1977 reprint marked 'Private research copy'; base edition not established
+# LOCAL (archive.org): scan is a 1989 reprint marked 'Private research copy'; base edition not established
+/_unverified_ocr/sanskrit/vedic/sayana/sayana_aitareyabrahmana_7-17-18_shunahshepa_ocr_excerpt.txt
+/_unverified_ocr/sanskrit/vedic/sayana/sayana_pancavimsha_14-6-6_vatsa_ocr_excerpt.txt
+
+# LOCAL (vedabase.io (BBT)): vedabase.io content is (c) Bhaktivedanta Book Trust
+/bengali/gaudiya/krsnadasa/krsnadasa_caitanya_caritamrta_adi_1.txt
+/bengali/gaudiya/krsnadasa/krsnadasa_caitanya_caritamrta_adi_4.txt
+/bengali/gaudiya/krsnadasa/krsnadasa_caitanya_caritamrta_antya_14.txt
+/bengali/gaudiya/krsnadasa/krsnadasa_caitanya_caritamrta_antya_15.txt
+/bengali/gaudiya/krsnadasa/krsnadasa_caitanya_caritamrta_antya_16.txt
+/bengali/gaudiya/krsnadasa/krsnadasa_caitanya_caritamrta_antya_17.txt
+/bengali/gaudiya/krsnadasa/krsnadasa_caitanya_caritamrta_antya_18.txt
+/bengali/gaudiya/krsnadasa/krsnadasa_caitanya_caritamrta_antya_19.txt
+/bengali/gaudiya/krsnadasa/krsnadasa_caitanya_caritamrta_antya_20.txt
+/bengali/gaudiya/krsnadasa/krsnadasa_caitanya_caritamrta_madhya_2.txt
+/bengali/gaudiya/krsnadasa/krsnadasa_caitanya_caritamrta_madhya_8.txt
+/bengali/gaudiya/krsnadasa/krsnadasa_cc_antya_03_vedabase.txt
+/bengali/gaudiya/krsnadasa/krsnadasa_cc_antya_04_vedabase.txt
+/bengali/gaudiya/krsnadasa/krsnadasa_cc_antya_11_vedabase.txt
+/bengali/gaudiya/krsnadasa/krsnadasa_cc_madhya_11_vedabase.txt
+
+# LOCAL (SKS (Søren Kierkegaards Skrifter)): SKS critical edition 1997-2012 may carry editorial rights
+/danish/kierkegaard/begrebet-angest-1844-indledning-SKS4.txt
+/danish/kierkegaard/efterskrift-1846-logisk-system-og-existents-SKS7.txt
+/danish/kierkegaard/philosophiske-smuler-1844-mellemspil-SKS4.txt
+
+# LOCAL (MIT Internet Classics Archive): Jowett translation is PD, but the site claims copyright over its compilation
+/greek/plato/translations/plato_republic_jowett_mit_classics.txt
+
+# LOCAL (VipassanaTech/tipitaka-xml (CST)): repository has no licence; VRI CST terms not established
+/pali/buddhaghosa/s0101a_att_sumangalavilasini_silakkhandha.txt
+/pali/buddhaghosa/s0201a_att_papancasudani_mulapannasa1.txt
+/pali/buddhaghosa/s0401a_att_manorathapurani_ekaka.txt
+
+# LOCAL (nikkyjain GitHub): repository has no licence; rights not established
+/prakrit/jaina/kundakunda/prakrit_kundakunda_niyamasara_gathas_nikkyjain.txt
+
+# LOCAL (nikkyjain GitHub): repository has no licence; rights not established
+/prakrit/jaina/siddhasena/prakrit_siddhasena_sanmatitarka_gathas_nikkyjain.txt
+
+# LOCAL (BaniDB): BaniDB JSON includes copyrighted modern English translations
+# LOCAL (BaniDB): derived from BaniDB JSON; rights of the included translations not established
+/punjabi/sikh/guru_granth_sahib/ang_1106.json
+/punjabi/sikh/guru_granth_sahib/ang_1159.json
+/punjabi/sikh/guru_granth_sahib/ang_1293.json
+/punjabi/sikh/guru_granth_sahib/ang_324.json
+/punjabi/sikh/guru_granth_sahib/ang_345.json
+/punjabi/sikh/guru_granth_sahib/ang_486.json
+/punjabi/sikh/guru_granth_sahib/ggs_selected_angs.txt
+
+# LOCAL (tylergneill/pramana-nlp): GitHub repository has no licence; rights not established
+/sanskrit/buddhist/dharmakirti/pramana-nlp_dharmakirti_sambandhapariksa.txt
+
+# LOCAL (vishvAsa GitHub): vishvAsa repositories have no licence; rights not established (some files also contain modern editors' material)
+/sanskrit/dharmasastra/commentary_excerpts/kalivarjya_dharmasindhu_vishvasa.txt
+/sanskrit/dharmasastra/commentary_excerpts/kamandaki_nitisara_2-3_dandamahatmya_vishvasa.md
+/sanskrit/dharmasastra/commentary_excerpts/manu02_medhatithi_vishvasa.md
+/sanskrit/dharmasastra/commentary_excerpts/manu07_medhatithi_bharuci_vishvasa.md
+/sanskrit/dharmasastra/commentary_excerpts/manu10_medhatithi_bharuci_vishvasa.md
+/sanskrit/dharmasastra/commentary_excerpts/manu12_medhatithi_vishvasa.md
+
+# LOCAL (Wikisource): rendered page includes P. Nagaraja Rao's 1943 English translation; translator's death year not established
+/sanskrit/dvaita/jayatirtha/jayatirtha_vadavali_wikisource_rendered.txt
+
+# SCRATCH (GRETIL): GRETIL TEI XML; the plain-text transformation (.txt) of the same file sits beside it
+/sanskrit/dvaita/vyasatirtha/sa_vyAsatIrtha-tarkatANDava-comm.xml
+
+# LOCAL (Jiva Gaudiya Grantha Mandira): GGM gives only '(c) Jiva Gaudiya Grantha Mandira', no licence; includes a 2006 tika
+/sanskrit/gaudiya/baladeva/baladeva_prameyaratnavali_ggm564.txt
+
+# LOCAL (sanskritdocuments.org via stotrasamhita GitHub): sanskritdocuments.org: for personal study and research, not to be copied or reposted; GitHu...
+/sanskrit/itihasa/ramayana/adhyatma/adhyatma-ramayana_full_deva.txt
+/sanskrit/itihasa/ramayana/adhyatma/adhyatma-ramayana_full_iast.txt
+
+# SCRATCH (GRETIL): GRETIL TEI XML; the plain-text transformation (.txt) of the same file sits beside it
+/sanskrit/jaina/siddhasena/sa_siddhasenamahAmati-nyAyAvatAra-comm.xml
+
+# LOCAL (tylergneill/pramana-nlp): GitHub repository has no licence; rights not established
+/sanskrit/mimamsa/jaimini/pramana-nlp_jaimini_mimamsasutra.txt
+
+# LOCAL (tylergneill/pramana-nlp): GitHub repository has no licence; rights not established
+/sanskrit/mimamsa/kumarila/pramana-nlp_kumarila_slokavartika.txt
+
+# LOCAL (tylergneill/pramana-nlp): GitHub repository has no licence; rights not established
+/sanskrit/mimamsa/mandana/pramana-nlp_mandana_bhavanaviveka.txt
+/sanskrit/mimamsa/mandana/pramana-nlp_mandana_vibhramaviveka.txt
+/sanskrit/mimamsa/mandana/pramana-nlp_mandana_vidhiviveka.txt
+
+# LOCAL (tylergneill/pramana-nlp): GitHub repository has no licence; rights not established
+/sanskrit/mimamsa/sabara/pramana-nlp_sabara_mimamsabhasya.txt
+
+# LOCAL (tylergneill/pramana-nlp): GitHub repository has no licence; rights not established
+/sanskrit/mimamsa/sucaritamisra/pramana-nlp_sucaritamisra_slokavartikakasika.txt
+
+# SCRATCH (GRETIL): GRETIL TEI XML; the plain-text transformation (.txt) of the same file sits beside it
+/sanskrit/nyaya/annambhatta/sa_annaMbhaTTa-tarkasaMgraha-comm.xml
+/sanskrit/nyaya/annambhatta/sa_annaMbhatta-tarkasaMgraha.xml
+
+# LOCAL (tylergneill/pramana-nlp): GitHub repository has no licence; rights not established
+# SCRATCH (GRETIL): GRETIL TEI XML; the plain-text transformation (.txt) of the same file sits beside it
+/sanskrit/nyaya/gangesa/pramana-nlp_gangesa_tattvacintamani.txt
+/sanskrit/nyaya/gangesa/sa_gAGgeza-tattvacintAmaNizabdakhANDa.xml
+
+# SCRATCH (GRETIL): GRETIL TEI XML; the plain-text transformation (.txt) of the same file sits beside it
+/sanskrit/nyaya/gautama/sa_gautama-nyAyasUtra-comm-alt.xml
+/sanskrit/nyaya/gautama/sa_gautama-nyAyasUtra-comm.xml
+/sanskrit/nyaya/gautama/sa_gautama-nyAyasUtra-comm2.xml
+/sanskrit/nyaya/gautama/sa_gautama-nyAyasUtra.xml
+
+# LOCAL (tylergneill/pramana-nlp): GitHub repository has no licence; rights not established
+/sanskrit/nyaya/jayanta/pramana-nlp_jayantabhatta_nyayamanjari.txt
+
+# SCRATCH (GRETIL): GRETIL TEI XML; the plain-text transformation (.txt) of the same file sits beside it
+/sanskrit/nyaya/udayana/sa_udayana-nyAyakusumAJjali.xml
+/sanskrit/nyaya/udayana/sa_udayana-nyAyavArttikatAtparyaparizuddhi-1.xml
+
+# LOCAL (vishvAsa GitHub): vishvAsa repositories have no licence; rights not established (some files also contain modern editors' material)
+/sanskrit/purana/bhagavata/vishvasa_gaudiya/18_bali-vAmana-saMvAdaH.md
+/sanskrit/purana/bhagavata/vishvasa_gaudiya/19_vAmana-charite.md
+/sanskrit/purana/bhagavata/vishvasa_gaudiya/20_vishva-rUpa-darshanam.md
+/sanskrit/purana/bhagavata/vishvasa_gaudiya/21_bali-nigrahaH.md
+/sanskrit/purana/bhagavata/vishvasa_gaudiya/22_bali-moxaNaM_nAma.md
+/sanskrit/purana/bhagavata/vishvasa_gaudiya/23_vali-vAmana-charitaM.md
+/sanskrit/purana/bhagavata/vishvasa_gaudiya/bhp10_07_gaudiya_commentaries.txt
+/sanskrit/purana/bhagavata/vishvasa_gaudiya/bhp10_08_gaudiya_commentaries.txt
+/sanskrit/purana/bhagavata/vishvasa_gaudiya/bhp10_09_gaudiya_commentaries.txt
+/sanskrit/purana/bhagavata/vishvasa_gaudiya/bhp10_14_13-19_gaudiya_commentaries.txt
+/sanskrit/purana/bhagavata/vishvasa_gaudiya/bhp7_11.md
+
+# LOCAL (vishvAsa/rAmAnujIyam GitHub): repository has no licence; contains the editor's glosses; rights not established
+/sanskrit/ramanuja/pillai-lokacarya/pillai_lokacarya_srivacanabhusana_3_mula.txt
+
+# LOCAL (vishvAsa/rAmAnujIyam GitHub): repository has no licence; contains the editor's glosses; rights not established
+# SCRATCH (GRETIL): GRETIL TEI XML; the plain-text transformation (.txt) of the same file sits beside it
+/sanskrit/ramanuja/vedanta_desika/adhikaranasaravali_1.3_apasudra.txt
+/sanskrit/ramanuja/vedanta_desika/rts_10_prapattiyogyadhikara_mula.txt
+/sanskrit/ramanuja/vedanta_desika/rts_18_08_bhagavatapacara_mula.txt
+/sanskrit/ramanuja/vedanta_desika/sa_veGkaTanAtha-nyAyaparizuddhibhUmikA-13-5.xml
+
+# LOCAL (vishvAsa/rAmAnujIyam GitHub): repository has no licence; contains the editor's glosses; rights not established
+/sanskrit/ramanuja/vedanta_desika/nsa/1_jaDa-dravyam__00_upodghAtaH.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/1_jaDa-dravyam__01_prameyam.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/1_jaDa-dravyam__02_dravyAdravyavibhAgaH.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/1_jaDa-dravyam__03_dravyasthiratvanirUpaNam.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/2_jIvaH__31_jIvasya_dhIvyatirekanirUpaNam.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/2_jIvaH__32_jIvasya_jnAtRtvAhaMpratyayaviShayatvakartRtvanityatvAni.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/2_jIvaH__34_jIvAnAm_IshvarAt_parasparancha_bhinnatvanirUpaNam.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/2_jIvaH__36_moxahetunirUpaNam.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/2_jIvaH__37_bhaktinirUpaNam.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/2_jIvaH__38_nyAsavidyAnirUpaNam.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/3_IshvaraH__46_bhagavataH_sarvatra_pUrNatvanirUpaNam.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/3_IshvaraH__47_nirguNavAdanirAsaH.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/3_IshvaraH__48_brahmaNi_prapanchAdhyAsanirAsaH.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/3_IshvaraH__49_shankarAdipaxatraye-pi_brahmaNa_upAdAnatvAnupapattinirUpaNam.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/3_IshvaraH__50_shankarAdipaxatraye-pi_jagadbrahmaNoH_sAmAnAdhikaraNyAnupapattinirUpaNam.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/3_IshvaraH__51_jagadbrahmaNoH_bhinnAbhinnatvanirAkaraNam.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/3_IshvaraH__52_saptabhangInirAsaH.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/3_IshvaraH__53_brahmaNaH_trividhaparichChedarAhityanirUpaNam.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/3_IshvaraH__57_Ishvarasya_abhinnanimittopAdAnatvasAmanjasyanirUpaNam.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/3_IshvaraH__59_divyadampatI_prati_jagataH_sheShataikarasatvopapAdanam.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/4_nitya-vibhUtiH__60_nityavibhUtilaxaNanirUpaNam.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/5_buddhiH__62_buddhiH.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/5_buddhiH__63_buddheH_prAkaTyAnumeyatvavAdanirAsaH_svatassiddhatvanirUpaNancha.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/5_buddhiH__64_bhaTTaparAsharapAdaiH_buddheH_svataHsiddhatvaprapanchanakramanirUpaNaN.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/5_buddhiH__66_baddhajIvabuddheH_karmAnuguNyena_sankochavikAsanirUpaNam.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/5_buddhiH__69_buddheH_pratyaxAdivibhAgasya_upAdhimUlatvanirUpaNam.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/5_buddhiH__70_jijnAsuprashnottararUpeNa_buddhiviShaye_dvAdasha_chodyAH_tatparihArAshcha.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/6_adravyam__75_dashAnAmeva_sphuTaparigaNanIyAnAm_adravyANAM_nirUpaNam.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/6_adravyam__76_sattvarajastamasAm_adravyatvanirUpaNam.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/6_adravyam__86_saMyoganirUpaNam.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/6_adravyam__87_shaktinirUpaNam.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/6_adravyam__94_pRthaktvasya_bhedamAtratvanirUpaNam.txt
+/sanskrit/ramanuja/vedanta_desika/nsa/6_adravyam__98_sAmAnyasya_atiriktatvavichAraH.txt
+
+# LOCAL (vishvAsa/rAmAnujIyam GitHub): repository has no licence; contains the editor's glosses; rights not established
+/sanskrit/ramanuja/vedanta_desika/satadusani/10_nirvisheShasvaprakAshabhangavAdaH.txt
+/sanskrit/ramanuja/vedanta_desika/satadusani/11_nirvisheShaviShayakanirvikalpakabhangavAdaH.txt
+/sanskrit/ramanuja/vedanta_desika/satadusani/12_sanmAtragrAhipratyaxabhangavAdaH.txt
+/sanskrit/ramanuja/vedanta_desika/satadusani/13_bhedadUShaNanistAravAdaH.txt
+/sanskrit/ramanuja/vedanta_desika/satadusani/15_dRshyatvAnumAnanirAsavAdaH.txt
+/sanskrit/ramanuja/vedanta_desika/satadusani/16_vyAvartamAnatvAnumAnabhangavAdaH.txt
+/sanskrit/ramanuja/vedanta_desika/satadusani/24_nirvisheShatvAnumAnabhangavAdaH.txt
+/sanskrit/ramanuja/vedanta_desika/satadusani/26_ahamarthAtmatvasamarthanavAdaH.txt
+/sanskrit/ramanuja/vedanta_desika/satadusani/41_avidyAsvarUpAnupapattivAdaH.txt
+/sanskrit/ramanuja/vedanta_desika/satadusani/44_nivRttyanupapattivAdaH.txt
+/sanskrit/ramanuja/vedanta_desika/satadusani/50_paramate_shAstrAdhikAribhangavAdaH.txt
+/sanskrit/ramanuja/vedanta_desika/satadusani/51_muktasaMvinnirviShayatvabhangavAdaH.txt
+/sanskrit/ramanuja/vedanta_desika/satadusani/52_saguNanirguNashrutivyavasthAvAdaH.txt
+/sanskrit/ramanuja/vedanta_desika/satadusani/57_nirvisheShabrahmaNaH_AnandatvabhangavAdaH.txt
+/sanskrit/ramanuja/vedanta_desika/satadusani/60_sattvAsattvavivekavAdaH.txt
+/sanskrit/ramanuja/vedanta_desika/satadusani/62_paramate_apashUdrAdhikaraNavirodhavAdaH.txt
+/sanskrit/ramanuja/vedanta_desika/satadusani/63_adhikArivivekavAdaH.txt
+
+# LOCAL (vishvAsa/rAmAnujIyam GitHub): repository has no licence; contains the editor's glosses; rights not established
+/sanskrit/ramanuja/vedanta_desika/tmk/1_jaDa-dravya-saraH.txt
+/sanskrit/ramanuja/vedanta_desika/tmk/2_jIva-saraH.txt
+/sanskrit/ramanuja/vedanta_desika/tmk/3_nAyaka-saraH.txt
+/sanskrit/ramanuja/vedanta_desika/tmk/4_buddhi-saraH.txt
+/sanskrit/ramanuja/vedanta_desika/tmk/5_adravya-saraH.txt
+
+# LOCAL (vishvAsa/rAmAnujIyam GitHub): repository has no licence; contains the editor's glosses; rights not established
+/sanskrit/ramanuja/yamuna/yamuna_agamapramanya_pp05.txt
+/sanskrit/ramanuja/yamuna/yamuna_agamapramanya_pp07.txt
+/sanskrit/ramanuja/yamuna/yamuna_agamapramanya_up16.txt
+/sanskrit/ramanuja/yamuna/yamuna_agamapramanya_up17.txt
+
+# SCRATCH (GRETIL): GRETIL TEI XML; the plain-text transformation (.txt) of the same file sits beside it
+/sanskrit/samkhya/bhavaganesa/sa_bhAvAgaNeza-tattvayAthArthyadIpana.xml
+
+# SCRATCH (GRETIL): GRETIL TEI XML; the plain-text transformation (.txt) of the same file sits beside it
+/sanskrit/samkhya/isvarakrsna/sa_IzvarakRSNa-sAMkhyakArikA-alt.xml
+/sanskrit/samkhya/isvarakrsna/sa_IzvarakRSNa-sAMkhyakArikA-comm.xml
+/sanskrit/samkhya/isvarakrsna/sa_IzvarakRSNa-sAMkhyakArikA-comm2.xml
+/sanskrit/samkhya/isvarakrsna/sa_IzvarakRSNa-sAMkhyakArikA-comm3.xml
+/sanskrit/samkhya/isvarakrsna/sa_IzvarakRSNa-sAMkhyakArikA.xml
+/sanskrit/samkhya/isvarakrsna/sa_yuktidIpikA.xml
+
+# SCRATCH (GRETIL): GRETIL TEI XML; the plain-text transformation (.txt) of the same file sits beside it
+/sanskrit/samkhya/kapila/sa_kapila-sAMkhyasUtra.xml
+/sanskrit/samkhya/kapila/sa_sAMkhyasUtravivaraNa.xml
+
+# LOCAL (E-Bharatisampat): eBharati capture or derivative; decided LOCAL by owner
+/sanskrit/samkhya/kapila/ebharati/PROVENANCE.md
+/sanskrit/samkhya/kapila/ebharati/sankhyadarshanam-20-NDI0NjA1.html
+/sanskrit/samkhya/kapila/ebharati/sankhyadarshanam-20-NDI0NjA1.txt
+
+# SCRATCH (GRETIL): GRETIL TEI XML; the plain-text transformation (.txt) of the same file sits beside it
+/sanskrit/samkhya/kavirajayati/sa_kavirAjayati-sAMkhyatattvapradIpa.xml
+
+# SCRATCH (GRETIL): GRETIL TEI XML; the plain-text transformation (.txt) of the same file sits beside it
+/sanskrit/samkhya/kesava/sa_kezava-sAMkhyatattvapradIpikA.xml
+
+# SCRATCH (GRETIL): GRETIL TEI XML; the plain-text transformation (.txt) of the same file sits beside it
+/sanskrit/samkhya/minor_works/sa_sAMkhyaparibhASA.xml
+/sanskrit/samkhya/minor_works/sa_tattvamImAMsA.xml
+
+# SCRATCH (GRETIL): GRETIL TEI XML; the plain-text transformation (.txt) of the same file sits beside it
+/sanskrit/samkhya/simananda/sa_SimAnanda-sAMkhyatattvavivecana.xml
+
+# SCRATCH (GRETIL): GRETIL TEI XML; the plain-text transformation (.txt) of the same file sits beside it
+/sanskrit/samkhya/tattvasamasa/sa_sarvopakAriNI.xml
+/sanskrit/samkhya/tattvasamasa/sa_tattvasamAsa-4versions.xml
+/sanskrit/samkhya/tattvasamasa/sa_tattvasamAsasUtravRtti.xml
+
+# LOCAL (E-Bharatisampat): eBharati capture or derivative; decided LOCAL by owner
+/sanskrit/samkhya/tattvasamasa/ebharati/PROVENANCE.md
+/sanskrit/samkhya/tattvasamasa/ebharati/sankhyatattvasamasasutram-20-ODczMzAy.html
+/sanskrit/samkhya/tattvasamasa/ebharati/sankhyatattvasamasasutram-20-ODczMzAy.txt
+
+# LOCAL (tylergneill/pramana-nlp): GitHub repository has no licence; rights not established
+/sanskrit/vaisesika/candrananda/pramana-nlp_candrananda_vaisesikasutratika.txt
+
+# SCRATCH (GRETIL): GRETIL TEI XML; the plain-text transformation (.txt) of the same file sits beside it
+/sanskrit/vaisesika/kanada/sa_kaNAda-vaizeSikasUtra-alt.xml
+/sanskrit/vaisesika/kanada/sa_kaNAda-vaizeSikasUtra.xml
+
+# SCRATCH (GRETIL): GRETIL TEI XML; the plain-text transformation (.txt) of the same file sits beside it
+/sanskrit/vaisesika/prasastapada/sa_prazastapAda-pAdArthadharmasaMgraha.xml
+
+# LOCAL (tylergneill/pramana-nlp): GitHub repository has no licence; rights not established
+/sanskrit/vaisesika/sridhara/pramana-nlp_sridhara_nyayakandali.txt
+
+# SCRATCH (GRETIL): GRETIL TEI XML; the plain-text transformation (.txt) of the same file sits beside it
+/sanskrit/vaisesika/vadivagisvara/sa_vAdivAgIzvara-mAnamanohara.xml
+
+# LOCAL (tylergneill/pramana-nlp): GitHub repository has no licence; rights not established
+/sanskrit/vaisesika/vyomasiva/pramana-nlp_vyomasiva_vyomavati.txt
+
+# LOCAL (advaitasharada.sringeri.net): site footer: '(c) Dakshinamnaya Sri Sharada Peetham, Sringeri. All rights reserved.'
+/sanskrit/vedanta/advaitasharada_sringeri/advaitasharada_sankara_gitabhashya_04.txt
+/sanskrit/vedanta/advaitasharada_sringeri/advaitasharada_sankara_gitabhashya_18.txt
+
+# LOCAL (advaitasharada.sringeri.net): site footer: '(c) Dakshinamnaya Sri Sharada Peetham, Sringeri. All rights reserved.'
+/sanskrit/vedanta/advaitasharada_sringeri/txt/advaitasiddhi__1.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/advaitasiddhi__2.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/advaitasiddhi__3.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/advaitasiddhi__4.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/bhagavadgita-bhashya__18.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/bhamati__1-1.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/bhamati__2-1.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/bhamati__2-2.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/bhamati__3-2.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brahmasutra-bhashya__1.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brahmasutra-bhashya__2.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brahmasutra-bhashya__3.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brahmasutra-bhashya__4.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyaka-bhashya__1.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyaka-bhashya__2.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyaka-bhashya__3.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyaka-bhashya__4.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyaka-bhashya__5.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyaka-bhashya__6.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyakabhashya-vartika__1-0-1.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyakabhashya-vartika__1-0-2.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyakabhashya-vartika__1-0-3.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyakabhashya-vartika__1-4-1.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyakabhashya-vartika__1-4-2.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyakabhashya-vartika__1-4-3.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyakabhashya-vartika__1-4-4.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyakabhashya-vartika__1-4-5.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyakabhashya-vartika__2-3.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyakabhashya-vartika__2-4-1.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyakabhashya-vartika__2-4-2.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyakabhashya-vartika__3-4.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyakabhashya-vartika__3-5.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyakabhashya-vartika__3-7.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyakabhashya-vartika__3-8.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyakabhashya-vartika__4-3-1.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyakabhashya-vartika__4-3-2.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyakabhashya-vartika__4-3-3.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyakabhashya-vartika__4-3-4.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyakabhashya-vartika__4-3-5.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyakabhashya-vartika__4-4-1.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyakabhashya-vartika__4-4-2.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/brihadaranyakabhashya-vartika__4-4-3.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/kena-pada-bhashya__1.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/kena-pada-bhashya__2.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/kena-pada-bhashya__3.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/kena-pada-bhashya__4.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/kena-vakya-bhashya__1.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/kena-vakya-bhashya__2.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/kena-vakya-bhashya__3.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/kena-vakya-bhashya__4.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/mandukya-karika-bhashya__1.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/mandukya-karika-bhashya__2.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/mandukya-karika-bhashya__3.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/mandukya-karika-bhashya__4.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/panchapadika__1.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/panchapadika__2.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/panchapadika__3.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/panchapadika__4.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/panchapadika__5.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/panchapadika__6.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/panchapadika__7.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/panchapadika__8.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/panchapadika__9.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/shastra-siddanthalesha-sangraha__1.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/shastra-siddanthalesha-sangraha__2.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/shastra-siddanthalesha-sangraha__3.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/shastra-siddanthalesha-sangraha__4.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/taittiriya-vartika__1.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/taittiriya-vartika__2.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/taittiriya-vartika__3.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/vedantaparibhasha__1.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/vedantaparibhasha__2.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/vedantaparibhasha__3.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/vedantaparibhasha__4.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/vedantaparibhasha__5.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/vedantaparibhasha__6.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/vedantaparibhasha__7.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/vedantaparibhasha__8.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/vivaranaprameyasangraha__1.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/vivaranaprameyasangraha__2.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/vivaranaprameyasangraha__3.txt
+/sanskrit/vedanta/advaitasharada_sringeri/txt/vivaranaprameyasangraha__4.txt
+
+# LOCAL (Jiva Gaudiya Grantha Mandira): GGM gives only '(c) Jiva Gaudiya Grantha Mandira', no licence; rights not established
+/sanskrit/vedanta/nimbarka/dasasloki_-_nimbarka.txt
+/sanskrit/vedanta/nimbarka/nimbarka_srinivasa_saurabha_kaustubha_ggm837.txt
+
+# LOCAL (Jiva Gaudiya Grantha Mandira): GGM gives only '(c) Jiva Gaudiya Grantha Mandira', no licence; rights not established
+# LOCAL (archive.org born-digital PDF): base edition not stated; modern typesetting; rights not established
+/sanskrit/vedanta/vallabha/sodasa-grantha_-_vallabha_bhatta.txt
+/sanskrit/vedanta/vallabha/vallabha_anubhasya_typed_adh1-3.txt
+
+# LOCAL (TITUS): TITUS header: no parts may be republished without permission
+/sanskrit/vedic/brahmana/aitareya_titus/ab020.txt
+/sanskrit/vedic/brahmana/aitareya_titus/ab030.txt
+/sanskrit/vedic/brahmana/aitareya_titus/ab103.txt
+/sanskrit/vedic/brahmana/aitareya_titus/ab109.txt
+/sanskrit/vedic/brahmana/aitareya_titus/ab117.txt
+/sanskrit/vedic/brahmana/aitareya_titus/ab121.txt
+
+# LOCAL (TITUS input via GRETIL): TITUS notice: free for scholarly use only; TITUS is a LOCAL provider
+/sanskrit/vedic/samhita/maitrayani/maitrs.txt
+/sanskrit/vedic/samhita/maitrayani/sa_maitrAyaNIsaMhitA_gretil.txt
+
+# SCRATCH (GRETIL): GRETIL TEI XML; the plain-text transformation (.txt) of the same file sits beside it
+/sanskrit/vijnanabhiksu/sa_vijJAnabhikSu-sAMkhyasAra.xml
+
+# LOCAL (E-Bharatisampat): eBharati capture or derivative; decided LOCAL by owner
+/sanskrit/vijnanabhiksu/ebharati/
