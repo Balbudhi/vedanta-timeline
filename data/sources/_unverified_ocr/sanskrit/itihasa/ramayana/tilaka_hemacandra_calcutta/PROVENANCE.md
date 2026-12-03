@@ -20,6 +20,9 @@
   Do not count these volumes as Rāmānujīya holdings.
 - **Kāṇḍas.** All seven: OCR text plus scan for Bāla–Sundara, scan only for Yuddha and Uttara
   (the e-Bharati PDFs have no text layer).
+- The two e-Bharati scans (k6 Yuddha, k7 Uttara) are kept local only: E-Bharatisampat's public
+  policy forbids redistributing its files without written permission, so they are gitignored and
+  are not in this public repository from 2026-12-02 on (an earlier commit is not rewritten).
 - Retrieved 2026-12-02. archive.org sha1 verified on download. e-Bharati files were fetched
   from the public `ebharatisampat.in/pdfs/…` endpoint linked from each record's "Read E-Book"
   page. Out of copyright.

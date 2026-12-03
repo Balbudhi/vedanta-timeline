@@ -65,3 +65,12 @@ data/sources/_unverified_ocr/sanskrit/itihasa/ramayana/dharmakuta_tryambaka/dhar
 data/sources/sanskrit/vijnanabhiksu/vijnanamrtabhasya/bhu-1979/
 data/sources/sanskrit/vijnanabhiksu/vijnanamrtabhasya/vijnanamrtabhasya_bhu1979.txt
 data/sources/_unverified_ocr/sanskrit/vijnanabhiksu/vijnanamrtabhasya-1979-llm/
+# E-Bharatisampat (ebharatisampat.in): its public policy (read 2026-12-02) forbids reproducing
+# complete texts on another website, server or digital library and redistributing its files
+# without written permission. Its transcriptions, page captures and PDFs stay local only.
+# Earlier commits are not rewritten.
+data/sources/**/ebharati_*/
+data/sources/**/ebharati/
+data/sources/_intake/ebharati_unicode/
+data/sources/_scan_intake/ebharatisampat/
+data/sources/**/*_ebharati[0-9]*_scan.pdf

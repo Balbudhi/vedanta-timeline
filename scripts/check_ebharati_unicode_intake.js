@@ -6,6 +6,12 @@ const fs = require("fs");
 const path = require("path");
 const ROOT = path.resolve(__dirname, "..");
 const DIR = path.join(ROOT, "data/sources/_intake/ebharati_unicode");
+// The captures are local only (the provider forbids redistribution; see .gitignore), so a
+// clone without them has nothing to check.
+if (!fs.existsSync(path.join(DIR, "PROVENANCE.json"))) {
+  console.log("E-Bharatisampat Unicode intake: local-only captures not present in this checkout; skipped.");
+  process.exit(0);
+}
 const provenance = JSON.parse(fs.readFileSync(path.join(DIR, "PROVENANCE.json"), "utf8"));
 let errors = 0;
 for (const witness of provenance.witnesses || []) {
