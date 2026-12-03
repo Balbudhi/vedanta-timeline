@@ -17,7 +17,7 @@ drives the pipeline the same way:
 A job is a JSON file in internal/gita_pipeline/queue/<state>/<id>.json:
 
     {"id": "lexicon-0007", "type": "lexicon", "stage": "B",
-     "brief": "docs/gita_briefs/LEXICON_BRIEF.md",
+     "brief": "docs/history/gita/LEXICON_BRIEF.md",
      "inputs": ["internal/gita_pipeline/lexicon/jobs/lexicon-0007.input.json"],
      "output": "internal/gita_pipeline/lexicon/out/lexicon-0007.json",
      "validate": "python3 scripts/gita/validate_job.py lexicon internal/gita_pipeline/lexicon/out/lexicon-0007.json",

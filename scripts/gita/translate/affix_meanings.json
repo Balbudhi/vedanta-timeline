@@ -1,5 +1,5 @@
 {
- "about": "The meaning of each affix, lakāra, sanādi suffix and case ending, as the Aṣṭādhyāyī assigns it (M2 of docs/GITA_FULL_TRANSLATION_PLAN.md §3.1). Each row cites the sūtras that state the meaning; `artha` is the meaning in the grammar's own words; `check` is a token that must occur in the clean sūtra text (tests/test_affix_meanings.py verifies every citation against prakriya sources/primary/panini/ashtadhyayi). Code attaches the row to a word from its analysis; the model reads the sūtra text, never an English gloss.",
+ "about": "The meaning of each affix, lakāra, sanādi suffix and case ending, as the Aṣṭādhyāyī assigns it (M2 of docs/GITA_FULL_TRANSLATION_PLAN.md §3.1). Each row cites the sūtras that state the meaning; `artha` is the meaning in the grammar's own words; `check` is a token that must occur in the clean sūtra text (tests/test_affix_meanings.py verifies every citation against prakriya sources/primary/panini/ashtadhyayi). Code attaches the row to a word from its analysis; the model reads the sūtra text, never an English gloss. `case_uses` lists the special uses of a case (2.3.42 comparison, 2.3.65 genitive with a kṛt noun …); `when` names the condition sanskrit_card.case_uses detects in the verse (the head word's stem or affix, a word like saha or vinā), and the row is shown only then, as a use the case may have.",
  "krt": {
   "kta":    [{"sutra": "3.2.102", "artha": "bhūte", "check": "निष्ठा"}, {"sutra": "3.4.70", "artha": "bhāve karmaṇi ca (sakarmaka)", "check": "तयोरेव"}, {"sutra": "3.4.72", "artha": "kartari (gatyartha, akarmaka …)", "check": "गत्यर्थ"}],
   "ktavatu": [{"sutra": "3.2.102", "artha": "bhūte", "check": "निष्ठा"}, {"sutra": "3.4.67", "artha": "kartari", "check": "कर्तरि"}],
@@ -34,7 +34,13 @@
   "u":      [{"sutra": "3.2.168", "artha": "sanāśaṃsabhikṣa uḥ (tācchīlye)", "check": "सनाशंस"}],
   "iṣṇuc":  [{"sutra": "3.2.136", "artha": "tācchīlye", "check": "इष्णुच्"}],
   "vun":    [{"sutra": "3.1.149", "artha": "sādhukāriṇi (pruṣṛlvaḥ)", "check": "वुन्"}],
-  "ki":     [{"sutra": "3.3.92", "artha": "upasarge ghoḥ (bhāve)", "check": "किः"}]
+  "ki":     [{"sutra": "3.3.92", "artha": "upasarge ghoḥ (bhāve)", "check": "किः"}],
+  "gha":    [{"sutra": "3.3.118", "artha": "puṃsi saṃjñāyām (karaṇe adhikaraṇe ca)", "check": "घः"}, {"sutra": "3.3.117", "artha": "karaṇādhikaraṇayoḥ", "check": "करणाधिकरणयो"}],
+  "varac":  [{"sutra": "3.2.175", "artha": "tacchīlādiṣu kartṛṣu (sthā, īś, bhās, pis, kas)", "check": "वरच्"}, {"sutra": "3.2.134", "artha": "tacchīla-taddharma-tatsādhukāriṣu", "check": "तच्छील"}],
+  "manin":  [{"sutra": "3.2.74", "artha": "āto (supi, chandasi) kartari", "check": "मनिन्"}, {"sutra": "3.2.75", "artha": "anyebhyo 'pi dṛśyante", "check": "दृश्यन्ते"}, {"sutra": "3.4.67", "artha": "kartari kṛt", "check": "कर्तरि"}],
+  "ghinuṇ": [{"sutra": "3.2.141", "artha": "tacchīlādiṣu kartṛṣu (śamādi)", "check": "घिनुण्"}, {"sutra": "3.2.134", "artha": "tacchīla-taddharma-tatsādhukāriṣu", "check": "तच्छील"}],
+  "asun":   [{"sutra": "3.3.1", "artha": "uṇādayo bahulam (an Uṇādi affix)", "check": "उणादयो"}, {"sutra": "3.4.75", "artha": "apādāna-sampradānābhyām anyatra kārake", "check": "ताभ्यामन्यत्रोणादयः"}],
+  "uṇ":     [{"sutra": "3.3.1", "artha": "uṇādayo bahulam (an Uṇādi affix)", "check": "उणादयो"}, {"sutra": "3.4.75", "artha": "apādāna-sampradānābhyām anyatra kārake", "check": "ताभ्यामन्यत्रोणादयः"}]
  },
  "taddhita": {
   "tva":    [{"sutra": "5.1.119", "artha": "tasya bhāvaḥ", "check": "भावस्त्वतलौ"}],
@@ -51,10 +57,12 @@
   "thāl":   [{"sutra": "5.3.23", "artha": "prakāravacane", "check": "प्रकारवचने"}],
   "mayaṭ":  [{"sutra": "5.4.21", "artha": "tatprakṛtavacane", "check": "मयट्"}, {"sutra": "4.3.143", "artha": "vikārāvayavayoḥ", "check": "मयड्"}],
   "vati":   [{"sutra": "5.1.115", "artha": "tena tulyaṃ kriyā cet", "check": "वतिः"}],
-  "aṇ":     [{"sutra": "4.1.92", "artha": "tasyāpatyam (and the prāgdīvyatīya senses, 4.1.83)", "check": "तस्यापत्यम्"}],
+  "aṇ":     [{"sutra": "4.1.92", "artha": "tasyāpatyam (and the prāgdīvyatīya senses, 4.1.83)", "check": "तस्यापत्यम्"}, {"sutra": "4.3.120", "artha": "tasyedam", "check": "तस्येदम्"}],
   "cvi":    [{"sutra": "5.4.50", "artha": "abhūtatadbhāve (kṛbhvastiyoge)", "check": "अभूततद्भावे"}],
   "kan":    [{"sutra": "5.3.75", "artha": "saṃjñāyām", "check": "संज्ञायां"}],
-  "yat":    [{"sutra": "4.4.98", "artha": "tatra sādhuḥ", "check": "साधुः"}]
+  "yat":    [{"sutra": "4.4.98", "artha": "tatra sādhuḥ", "check": "साधुः"}, {"sutra": "4.3.53", "artha": "tatra bhavaḥ", "check": "तत्र भवः"}, {"sutra": "4.3.54", "artha": "digādibhyaḥ (tatra bhavaḥ)", "check": "दिगादिभ्यो"}],
+  "ac":     [{"sutra": "5.2.127", "artha": "matvarthe (arśaādibhyaḥ)", "check": "अर्शआदिभ्यो"}],
+  "ha":     [{"sutra": "5.3.11", "artha": "idamaḥ saptamyarthe", "check": "इदमो"}, {"sutra": "5.3.10", "artha": "saptamyāḥ", "check": "सप्तम्यास्त्रल्"}]
  },
  "lakara": {
   "laṭ":      [{"sutra": "3.2.123", "artha": "vartamāne", "check": "वर्तमाने"}],
@@ -87,5 +95,19 @@
   "ṣaṣṭhī":    [{"sutra": "2.3.50", "artha": "śeṣe (relation)", "check": "शेषे"}],
   "saptamī":   [{"sutra": "2.3.36", "artha": "adhikaraṇe", "check": "धिकरणे"}, {"sutra": "1.4.45", "artha": "ādhāro 'dhikaraṇam", "check": "आधारो"}],
   "sambodhana": [{"sutra": "2.3.47", "artha": "sambodhane ca", "check": "सम्बोधने"}]
+ },
+ "case_uses": {
+  "pañcamī":  [{"sutra": "2.3.42", "artha": "vibhakte (the standard a comparative or superlative is measured from)", "check": "विभक्ते", "when": "comparative"},
+               {"sutra": "2.3.29", "artha": "anya-ārāt-itara-ṛte-dikśabda-yoge", "check": "अन्यारादितरर्ते", "when": "other"},
+               {"sutra": "2.3.32", "artha": "pṛthag-vinā-nānā-yoge (tṛtīyā or pañcamī)", "check": "पृथग्विनानाना", "when": "without"},
+               {"sutra": "1.4.25", "artha": "bhītrārthānāṃ bhayahetuḥ (apādāna)", "check": "भीत्रार्थानां", "when": "fear"}],
+  "tṛtīyā":   [{"sutra": "2.3.19", "artha": "sahayukte 'pradhāne", "check": "सहयुक्ते", "when": "with"},
+               {"sutra": "2.3.32", "artha": "pṛthag-vinā-nānā-yoge (tṛtīyā or pañcamī)", "check": "पृथग्विनानाना", "when": "without"}],
+  "caturthī": [{"sutra": "2.3.16", "artha": "namaḥ-svasti-svāhā-svadhā-alaṃ-vaṣaḍ-yoge", "check": "नमःस्वस्ति", "when": "namas"}],
+  "ṣaṣṭhī":   [{"sutra": "2.3.65", "artha": "kartṛ-karmaṇoḥ kṛti (agent or object of a kṛt noun)", "check": "कर्तृकर्मणोः", "when": "krt_head"},
+               {"sutra": "2.3.67", "artha": "ktasya ca vartamāne (with a present-sense kta, 3.2.188)", "check": "क्तस्य", "when": "kta_present"},
+               {"sutra": "2.3.41", "artha": "yataś ca nirdhāraṇam (the group one is singled out from)", "check": "निर्धारणम्", "when": "nirdharana"}],
+  "saptamī":  [{"sutra": "2.3.41", "artha": "yataś ca nirdhāraṇam (the group one is singled out from)", "check": "निर्धारणम्", "when": "nirdharana"},
+               {"sutra": "2.3.37", "artha": "yasya ca bhāvena bhāvalakṣaṇam (locative absolute)", "check": "भावलक्षणम्", "when": "participle"}]
  }
 }

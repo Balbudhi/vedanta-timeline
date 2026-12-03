@@ -1,13 +1,17 @@
 # English craft: exact and beautiful English for the word-by-word Gītā
 
-Status (amended 2026-11-09): the current English procedure of the Gītā translation. It
-is governed by [`../SANSKRIT_TRANSLATION_STANDARD.md`](../SANSKRIT_TRANSLATION_STANDARD.md);
-where the two differ, the standard governs. The translation pipeline
-(`scripts/gita/translate/pipeline.py`) sends the five principles of §5 and §2 steps 3–6
-with the line pass to the model verbatim. Step 1 is a separate model call on Sanskrit
-evidence that code assembles in the owner's order (decode, morpheme meanings, lexical texts,
-usage, commentaries last); code performs step 2 (the dictionary search, words found by meaning
-ranked first). §3
+*Note (2026-11-10): for the Gītā, the operative rules are [the rulebook](../GITA_RULEBOOK.md), distilled from this procedure, the standard and the owner's requirements; this document keeps Sri Aurobindo's criteria with their sources and the calibration. Where they differ, the rulebook governs.*
+
+
+Status (amended 2026-11-09, 2026-11-10, 2026-11-11): the current English procedure of the Gītā translation. It
+is governed by the rulebook first and then by [`../SANSKRIT_TRANSLATION_STANDARD.md`](../SANSKRIT_TRANSLATION_STANDARD.md).
+In the pipeline ([`../GITA_PIPELINE_SPEC.md`](../GITA_PIPELINE_SPEC.md), design v2), step 1 is the
+understanding call on Sanskrit evidence that code assembles in the owner's order (decode, morpheme
+meanings, lexical texts, usage); the commentaries are read only after the line exists. In the writer
+thread the writer states what it is looking for in each word, code answers step 2 by looking up, by
+key, the words, formations and phrases the writer named, and the writer then does steps 3–6 and the
+line pass, citing the dictionary senses it relies on; words already in the library arrive as their
+rows. §3
 calibrates the procedure on ten chapter-12 lines. §4 records the amendments this
 procedure proposed to the earlier briefs and the standard, and their status: some are
 applied provisionally by the lead, pending the owner's confirmation; the rest are open.
@@ -260,10 +264,10 @@ by sense and sound:
 
 ## 2. The procedure: one ordered decision per word, then one pass per line
 
-The six steps are the owner's. The criteria at each step are from §1. Run the steps in
-order. A step that fails sends you back to the step named; it never sends you forward
-by default. (In the pipeline, code assembles the evidence for step 1 and runs step 2;
-the commands named there are for work by hand. `KIT` is
+The six steps follow the owner's procedure. The criteria at each step are from §1. Run the
+steps in order. A step that fails sends you back to the step named; it never sends you forward
+by default. (In the pipeline, code assembles the evidence for step 1 and answers step 2's
+lookups by key; the commands named there are for work by hand. `KIT` is
 `python3 /Users/eeshan/Dev/prakriya/scripts/gita_kit/gita_kit.py`; `LOOK` is
 `python3 /Users/eeshan/Dev/prakriya/scripts/lookup/lookup.py`.)
 
@@ -274,13 +278,14 @@ the commands named there are for work by hand. `KIT` is
   morphology, derivation with its sūtras); the meaning of each morpheme (the
   Dhātupāṭha and Dhātuvṛttis for the root, the grammar for upasargas and affixes, the
   case's kāraka); the lexical texts (kośas, Nirukta and Nighaṇṭu, Śabdakalpadruma,
-  Vācaspatya); the Gītā's own usage; and last the commentators' glosses and anvaya at
-  *this* occurrence (`KIT meaning page`, the commentary packet).
-- Monier-Williams and Apte may locate a sense. They do not decide it: the owner's
-  procedure rejects translating through a Sanskrit–English dictionary.
+  Vācaspatya); and the Gītā's own usage. The commentators' glosses and anvaya are read
+  after the line exists, as witnesses (rulebook U8, W1). No Sanskrit–English dictionary is
+  used for meaning.
 - Write a **sense description** in plain English. It names the operative meaning, the
   root's bodily image if the occurrence activates it, the grammatical form (case, voice,
-  agent suffix, negation scope) and the relation inside a compound.
+  agent suffix, negation scope) and the relation inside a compound. With it, state what you
+  are looking for in English (rulebook R12): the English form the Sanskrit requires, the
+  register, and the words, formations and phrases you already have in mind.
 - If the tradition gives more than one admissible meaning, write one description per
   reading and open a fork; the owner's procedure asks for a translation per reading
   (standard §6.5 says when that is a second full line).
@@ -291,21 +296,28 @@ the commands named there are for work by hand. `KIT` is
 The root image is evidence about the Sanskrit, not a licence to add images (standard
 §7.17: "summit-standing" is rejected).
 
-### Step 2. Find English words by that meaning, then judge them in English dictionaries
+### Step 2. Know the English words you have in mind through the dictionary
+
+The translator already knows the sense, the grammatical form, the image and the register a
+word needs. The dictionary is used to know English words, not to find them from a description.
 
 **Do:**
-- Search with the sense description, not with a word you remember. Run
-  `LOOK english "<sense description>" --rich --limit 25`, once with the plain sense and
-  once with the root image (the owner's procedure: the word is found by its meaning,
-  not recalled).
-- **Tool limitation:** the index matches definitions. Agent nouns, whose definitions
-  read "One who …", and many idioms are found poorly. "One who knows" returned only
-  interjections. Search the verb's sense, then `define` its agent form (-er) and any
-  phrase you need.
-- A word you remember may enter the list. Record it as *remembered*, not *retrieved*,
-  and judge it by the same `define` test.
-- Run `LOOK define` on every candidate. Read the headword's own entries in all seven
-  sources, including the modern ones (OEWN, Wiktionary).
+- Look up, by key, every word, formation and phrase you named, in the form the line needs
+  (the agent noun, the participle, the passive). In the pipeline code does this
+  (`dictionary_record`, `formation_record`, `phrase_record`; spec §5); by hand, run
+  `LOOK define` on each. Read the headword's own senses in every source, with their order,
+  register, etymology and PIE root, the attested inflection and the stress.
+- Look at the English family of the Sanskrit root. English and Sanskrit are both
+  Indo-European, and an English word of the same root (a cognate: *yoke* beside √yuj, *wit*
+  and *wise* beside √vid) is a fact you may use. In the pipeline code gives the family from
+  a verified bridge table (`root_family`). The cognate's current sense decides whether it
+  carries the image (§1.1); its descent alone never does.
+- Never search by a description of the sense, and take no list of neighbouring words
+  (thesaurus neighbours, definitions that happen to contain the sense's words). An empty
+  result means "not found", not "no such word".
+- Choose, and cite the dictionary sense you rely on (`source:entry#sense`). Before a
+  formation (step 3d) or a kept word (step 3e), list the English candidates you checked,
+  each looked up, with the sense each lacks or the wrong sense it brings.
 
 **Aurobindo's criterion:** the big dictionary decides whether a word exists. It does not
 decide whether the word belongs in the line (§1.5).
@@ -332,43 +344,55 @@ It is affectation if any of these hold:
 - the line needs the card to parse;
 - a common word is equally exact and sounds as well (LPA 23454).
 
-**c. Two real words, a short phrase, or a hyphenated pair.** This is Aurobindo's "two
-words instead of one or a phrase" (HMF 795) and the owner's procedure of joining two
-real words, with or without a hyphen. English has constructions that hold Sanskrit compounds
-without new words, and these come before any formation:
+**c. A short, exact phrase: two or three real words, or a hyphenated pair.** This is
+Aurobindo's "two words instead of one or a phrase" (HMF 795) and the owner's procedure of
+joining two real words, with or without a hyphen. A phrase comes before a formation only when
+it is short and very good: exact, natural on first hearing, and no longer than the words it
+renders need (owner, 2026-11-10). A clause ("those from whom pride and delusion have
+departed") is a gloss, not a rendering: it does not qualify here, and the formation (d) or a
+rare word (b) is sought instead. English constructions that hold Sanskrit compounds without
+new words:
 - adjective + "of" + noun for a bahuvrīhi: "steady of thought", "pure of heart";
 - the absolute construction: "his trembling gone";
 - the Saxon genitive: "action's fruit";
 - *-less* or *un-* on an attested base: "houseless".
 
-**d. A formation (the "Joycean" compound).** Use one only when no word or short phrase
-holds the two or three concepts at once. It must pass all of the following:
-1. **Not already attested.** Search the stack, including Wiktionary, for the compound
-   and for the agent noun of the verb. "Upbearer" is attested (KAIKKI:756277#s0), as
+**d. A formation (the "Joycean" compound), compared with the phrase.** When no exact word
+exists and no short, very good phrase holds the two or three concepts at once, build the best
+formation and set it beside the best phrase. The owner's procedure decides between them:
+"neither familiarity nor brevity decides"; sound, intelligibility and accuracy in the actual
+sentence do; unfamiliarity or absence as a dictionary headword is not itself a defect. The
+formation must pass all of the following (Sri Aurobindo's tests of a coinage):
+1. **Not already attested.** Look the compound and the verb's agent noun up in the stack,
+   including Wiktionary. "Upbearer" is attested (KAIKKI:756277#s0), as
    standard §7.17 now records; an earlier version of the standard called it a formation.
 2. **Properly formed** (LPA 23944). It follows a productive English pattern, and two
    attested models of the pattern are named. Examples: X-going like "seagoing";
-   agent -er on an attested verb; noun–noun with the head last; *-less* or *un-*. It is
-   built of **whole real English words**: no blends of word-fragments, no Sanskrit–English
-   hybrids (standard §7.16).
+   agent -er on an attested verb; noun–noun with the head last; *-less* or *un-*; the
+   possessive "-ed" of a bahuvrīhi ("steady-minded"). It is built of **real English words
+   and affixes**; a blend (the owner's procedure allows one) only when each part stays
+   recognisable on first hearing; no Sanskrit–English hybrids (standard §7.16).
 3. **Not ugly** (LPA 10640, "eternitudes" → sneeze). Say it aloud. It must not collide
    with an existing sense: "mineless" already means "Without mines", KAIKKI:698283#s0.
 4. **Intelligible on first hearing**, without the card (LPA 23944; the owner's
    procedure tests intelligibility in the actual sentence).
 5. **One thing, not two.** It fuses what the Sanskrit compound fuses ("halo-moon", LPA
-   8588). If a phrase says the same, use the phrase.
+   8588). If a short phrase says the same as well, use the phrase.
 6. **Adds nothing.** No image, agency or relation the Sanskrit lacks. Attested parts do
    not make the whole attested (bhakti RULES).
 7. **Compared in a record.** Record it next to its ordinary English paraphrase and its
    rejected near-alternatives, each with the distortion it causes. This follows the
    record format of the bhakti project's formation walkthroughs (fields `candidate`, `ordinary_paraphrase`, `source_role`, `witnesses`,
    `negative_comparisons`, `limits`).
-8. **Budget.** At most one formation per verse line. Condensation made constant becomes
-   mannerism (LPA 5827).
+
+There is no limit on the number of formations in a line: the owner's procedure forms a word
+when one can or needs to be formed (owner decision, 2026-11-08), and the earlier
+one-per-line budget is removed (2026-11-11). Each formation must still pass tests 1–7 in its
+line, and condensation made constant is still a fault of sound and register (LPA 5827).
 
 **e. Keep the Sanskrit.** Only when no word, phrase or formation carries the sense
 without adding, dropping or shading anything (standard §8.1). Give the stated reason,
-the best English candidate that was beaten, and what it loses. Keeping a term is never
+every English candidate checked (each looked up, step 2) and the sense each lacks. Keeping a term is never
 cover for an unresolved meaning (step 1).
 
 ### Step 4. Check meaning and connotation separately
@@ -455,6 +479,9 @@ the reviewer's form check (standard §5.1, checks 2 and 4) apply unchanged.
 ---
 
 ## 3. Calibration: ten chapter-12 lines
+
+*The procedure checks below record the 2026-11-09 procedure, whose step 2 was a search by
+the sense description; that search is removed (step 2 above).*
 
 "Current" is the published line in `gita/ch12/verses.js`. Its own word count, computed
 exactly from the stripped line, is given.
@@ -752,7 +779,7 @@ owner has not yet confirmed it, and the plan lists it among the open decisions.
 | F. Register variants in a row's forms | Applied provisionally: standard §8.3 (each row still has to list its variants) |
 | G. The line pass after parsing | Applied provisionally: standard §7.16 |
 | H. Review severities | Applied provisionally: standard §5.1; the pipeline's review prompt uses them |
-| I. `found_by` on every candidate | Applied provisionally: the pipeline records it; noted in standard §7.17 |
+| I. `found_by` on every candidate | Superseded 2026-11-11: the writer names its candidates and code looks them up by key (step 2); there is no search to record |
 | J. The gloss gives the meaning | Applied provisionally: standard §3.1 |
 | K. Re-test kept terms (*dveṣa* against "mislike") | Open, owner decision |
 | L. The procedure reaches the translator | Applied provisionally: the pipeline sends §2 steps 3–6 and §5 verbatim |
@@ -788,9 +815,9 @@ Amendments:
   (12.7), Wiktionary 'One who upbears or upholds', on the verb 'upbear' (Webster: 'To bear
   up; to raise aloft'). It keeps *ud* 'up, out' and *√hṛ* 'carry'."
 - Add after **Formations**: "A formation is built only from whole real English words, by
-  a productive English pattern named with two attested models. It passes the eight
+  a productive English pattern named with two attested models. It passes the
   tests of ENGLISH_CRAFT §2 step 3d. It is not a blend of word-fragments, and not a
-  Sanskrit–English hybrid. At most one per line."
+  Sanskrit–English hybrid." (The proposed "At most one per line" is withdrawn, 2026-11-11.)
 - Keep the schema value `"joycean"` (SCHEMAS.md lines 87 and 110). Code reads it.
 
 **C. The rule against bad devices has no list of good English resources.** §7.16 lists
@@ -853,7 +880,8 @@ Amend REVIEW_BRIEF Severity:
 
 Make the same S1/S2 change in LEXICON_BRIEF Part B.
 
-**I. The search can be skipped.** Nothing in the briefs requires that an English
+**I. The search can be skipped.** *(Superseded 2026-11-11: there is no search by sense; see
+step 2.)* Nothing in the briefs requires that an English
 candidate came from the sense search rather than from memory. Add to LEXICON_BRIEF
 step 5 and VERSE_BRIEF step 5a:
 
@@ -887,8 +915,9 @@ English-craft procedure, governed by the standard.
 
 **The five principles that matter most:**
 
-1. **Meaning first, then a found word.** Establish the Sanskrit sense from Sanskrit
-   sources. Search English by that sense. Admit the word the big dictionary has, archaic
+1. **Meaning first, then the known word.** Establish the Sanskrit sense from Sanskrit
+   sources. Know what you are looking for in English, and know the words you have in mind
+   through the dictionary. Admit the word the big dictionary has, archaic
    or not (LPA 23593–23595). The dictionary proves the word exists; whether it belongs
    in the line is decided by the line (LPA 23454).
 2. **The word that makes the reader see, not the plainest and not the rarest.**
@@ -899,8 +928,9 @@ English-craft procedure, governed by the standard.
    prose is the right medium for exact translation (FP 5824–5826). End-weight, dispersed
    sounds, and the original's figures kept.
 4. **Compounds of real words, yes; Joyce's invented language, no.** A formation must be
-   properly formed, not ugly, intelligible, and must say one thing a phrase cannot (LPA
-   23944, 8588). Prose is held stricter than verse (LPA 23634). Real words joined
+   properly formed, not ugly, intelligible, and say one thing; a phrase is preferred only
+   when it is short and exact, and a clause never beats a good formation (LPA 23944, 8588;
+   owner, 2026-11-10). Prose is held stricter than verse (LPA 23634). Real words joined
    transparently satisfy both the owner's procedure and Aurobindo.
 5. **A bare exact rendering first, beauty inside it.** Begin from the exact rendering
    (HMF 762). Keep the original's figures and double senses (LPA 23743; HMF 806–808).

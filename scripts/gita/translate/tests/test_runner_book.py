@@ -68,21 +68,85 @@ import mbh_usage as U  # noqa: E402
 
 
 class MbhUsage(unittest.TestCase):
-    def test_norm_removes_final_sandhi_and_restores_avagraha(self):
-        M = U._kit()
-        self.assertEqual(U.norm("bhaktāś"), M.fold("BaktAH"))
+    def test_norm_undoes_final_sandhi_and_restores_avagraha(self):
+        self.assertEqual(U.norm("bhaktāś"), "BaktAH")                  # -āś before c is -āḥ
         self.assertEqual(U.norm("bhaktāḥ"), U.norm("bhaktāś"))
+        self.assertEqual(U.norm("bhakto"), "BaktaH")                   # -o before a voiced sound is -aḥ
+        self.assertEqual(U.norm("agnir"), "agniH")                     # -ir is -iḥ
+        self.assertEqual(U.norm("bhaktaṃ"), U.norm("bhaktam"))
+        self.assertEqual(U.norm("tad"), U.norm("tat"))
         self.assertEqual(U.norm("'bhavat"), U.norm("abhavat"))
+        self.assertEqual(U.norm("saṃmūḍhaḥ"), U.skey("sammUQaH"))     # either nasal spelling
+
+    def test_endings_stay_apart(self):
+        """kṛtoḥ (kṛt) is not kṛtaḥ or kṛtam (kṛta): the old fold merged all three into one key."""
+        self.assertEqual(len({U.skey("kftoH"), U.skey("kftaH"), U.skey("kftam")}), 3)
+        self.assertIn(U.skey("kfta"), U.keys("kftaH"))                 # kṛta āsīt: visarga dropped before a vowel
+        self.assertNotIn(U.skey("kfta"), U.keys("kftam"))
+
+    def test_same_stem(self):
+        self.assertTrue(U.same_stem("aSvatTa", "aSvatTA"))             # a gender of the stem
+        self.assertTrue(U.same_stem("ozaDi", "ozaDI"))
+        self.assertTrue(U.same_stem("saMmUQa", "sammUQa"))
+        self.assertTrue(U.same_stem("hfd", "hfdaya"))                  # 6.1.63
+        self.assertFalse(U.same_stem("kft", "kfta"))
+        self.assertFalse(U.same_stem("mati", "mata"))
+
+    def _usage(self, rec, idx, lines, context=None):
+        U.forms.cache_clear(); U.tokens.cache_clear(); U.lines.cache_clear()
+        with mock.patch.object(U, "forms", lambda: {"x": rec}), mock.patch.object(U, "tokens", lambda: idx), \
+                mock.patch.object(U, "lines", lambda: lines):
+            return U.usage("x", context)
 
     def test_usage_counts_whole_words_outside_the_gita(self):
         idx = {U.norm("bhaktāḥ"): ["3.1.1a", "6.30.14c"], U.norm("bhaktam"): ["12.2.3c", "3.1.1a"]}
-        U.forms.cache_clear(); U.tokens.cache_clear(); U.lines.cache_clear()
-        with mock.patch.object(U, "forms", lambda: {"bhakta": {"forms": ["BaktAH", "Baktam"], "ambiguous": []}}), \
-                mock.patch.object(U, "tokens", lambda: idx), \
-                mock.patch.object(U, "lines", lambda: {"3.1.1a": "x", "12.2.3c": "y"}):
-            u = U.usage("bhakta")
-        self.assertEqual(u["lines"], 2)
+        u = self._usage({"forms": ["BaktAH", "Baktam"], "ambiguous": []}, idx, {"3.1.1a": "x", "12.2.3c": "y"})
+        self.assertEqual((u["lines"], u["certain_lines"], u["shared_lines"]), (2, 2, 0))
         self.assertEqual(u["gita_lines"], 1)
         self.assertEqual(u["by_parvan"], {"3": 1, "12": 1})
+        U.forms.cache_clear()
         with mock.patch.object(U, "forms", lambda: {}), mock.patch.object(U, "tokens", lambda: idx):
             self.assertIsNone(U.usage("bhakta"))
+
+    def test_shared_counted_apart_and_excluded_named(self):
+        idx = {"kftI": ["1.1.1a"], "kftaH": ["2.1.1a", "3.1.1a"], "kftam": ["4.1.1a"]}
+        rec = {"v": 2, "forms": ["kftI"], "shared": {"kftaH": ["kfta"]}, "excluded": {"kftam": ["kfta"]},
+               "competitors": {"kfta": 91}}
+        u = self._usage(rec, idx, {l: "w" for l in ("1.1.1a", "2.1.1a", "3.1.1a", "4.1.1a")})
+        self.assertEqual((u["lines"], u["certain_lines"], u["shared_lines"]), (3, 1, 2))   # 4.1.1a excluded
+        self.assertIn("kṛta, 91 lines", u["shared_with"])
+        self.assertIn("kṛtam", u["excluded"])
+
+    def test_decide(self):
+        """A key shared with a common competitor: shared while the lemma's own certain use is at least
+        1/PLAUSIBLE of the competitor's, excluded below it; a rare competitor is ignored."""
+        idx = {"aaaa": [f"1.{i}.1a" for i in range(30)], "bbbb": [f"2.{i}.1a" for i in range(5)],
+               "cccc": [f"3.{i}.1a" for i in range(100)], "dddd": [f"4.{i}.1a" for i in range(5)]}
+        comp = {"rare": {"bbbb", "dddd"}, "big": {"bbbb", "cccc"}}
+        d = U.decide({"aaaa", "bbbb"}, comp, comp, idx)
+        self.assertEqual(d["forms"], ["aaaa"])                      # certain: no common competitor shares it
+        self.assertEqual(d["shared"], {"bbbb": ["big"]})            # own 30 × 10 ≥ big's 100 unshared lines
+        self.assertEqual(d["competitors"], {"big": 100})            # rare: 5 lines < COMMON
+        d = U.decide({"bbbb"}, comp, comp, idx)
+        self.assertEqual(d["excluded"], {"bbbb": ["big"]})          # no certain use at all
+
+    def test_examples_by_the_verse_words_and_parvan_spread(self):
+        lines = {"1.1.1a": "aśvattham ūrdhvamūlam", "1.2.1a": "aśvattham x", "5.1.1a": "aśvattham y",
+                 "9.1.1a": "aśvattham avyayam ūrdhvamūlam"}
+        ctx = {U.norm("ūrdhvamūlam"), U.norm("avyayam")}
+        with mock.patch.object(U, "lines", lambda: lines):
+            self.assertEqual(U.examples(set(lines), set(), ctx, n=2), ["1.1.1a", "9.1.1a"])
+            self.assertEqual(len({l.split(".")[0] for l in U.examples(set(lines), set(), None, n=3)}), 3)
+
+    @unittest.skipUnless(U.FORMS.exists() and U.MBH.exists(), "paradigms or the Mahābhārata not present")
+    def test_audit_lemmas_counted(self):
+        """The 2026-11-09 audit: hṛdi occurs 111 times; apāna, manas, tejas, āviś had zero or few lines."""
+        U.forms.cache_clear(); U.tokens.cache_clear(); U.lines.cache_clear()
+        got = {k: U.usage(k) for k in ("hṛd", "apāna", "manas", "tejas", "āviś")}
+        if any(v is None for v in got.values()):
+            self.skipTest("these lemmas' paradigms are not generated")
+        self.assertGreaterEqual(got["hṛd"]["lines"], 100)
+        self.assertGreaterEqual(got["apāna"]["lines"], 15)
+        self.assertGreaterEqual(got["manas"]["lines"], 500)
+        self.assertGreaterEqual(got["tejas"]["lines"], 300)
+        self.assertGreater(got["āviś"]["lines"], 0)

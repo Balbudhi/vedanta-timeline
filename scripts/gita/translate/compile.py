@@ -41,13 +41,24 @@ FURTHER_CAP = 40
 FINITE_LIKE = ("śatṛ", "śānac", "kta", "ktavatu", "ktvā", "lyap", "tumun", "kvasu", "cānaś")
 
 
-def _further(fa: dict, shown: set, pada: str | None) -> list[dict]:
+def _gram(a: dict) -> str:
+    """An analysis's grammar in the verse packet's order (gitapipe.store.summary)."""
+    return " ".join(str(x) for x in (a.get("lakara"), a.get("purusha"), a.get("vibhakti"), a.get("vacana"), a.get("linga"),
+                                     a.get("pada") if a.get("kind") == "tinanta" else None,
+                                     a.get("prayoga") if a.get("prayoga") not in (None, "kartari") else None) if x)
+
+
+def _further(fa: dict, shown: set, pada: str | None, seen: set | None = None) -> list[dict]:
     """Analyses past the packet's top 8 (`all_ids`), compact and without derivation: one per distinct
-    (kind, stem, root, grammar, affix), finite verbs first, then participles, absolutives and infinitives,
-    indeclinables, plain nominals, then the rest; at most FURTHER_CAP. The top-8 cut had hidden the right
-    analysis of 21 of 41 hand-analysed words in chapter 15 (finite veda, utkrāmantam …)."""
+    (kind, stem, root, grammar, affix), indeclinables and finite verbs first, then participles,
+    absolutives and infinitives, plain nominals, then the rest; at most FURTHER_CAP. The top-8 cut had
+    hidden the right analysis of 21 of 41 hand-analysed words in chapter 15 (finite veda, utkrāmantam …);
+    an indeclinable is one or two analyses of a form, so it never waits behind a form's hundreds of
+    nominals (vā has 327). `seen` (the distinct keys already offered for the token) is shared across
+    the token's forms."""
     import sanskrit_card as S
-    seen, out = set(), []
+    seen = set() if seen is None else seen
+    out = []
     for aid in fa.get("all_ids") or []:
         if aid in shown:
             continue
@@ -55,15 +66,15 @@ def _further(fa: dict, shown: set, pada: str | None) -> list[dict]:
         if not a:
             continue
         krt = (a.get("krt") or {}).get("name")
-        gram = " ".join(x for x in (a.get("lakara"), a.get("prayoga"), a.get("pada"), a.get("purusha"), a.get("vibhakti"),
-                                    a.get("vacana"), a.get("linga")) if x)
+        gram = _gram(a)
         root = (a.get("dhatu") or {}).get("root")
         key = (a.get("kind"), a.get("stem"), root, gram, krt, (a.get("taddhita") or {}).get("name"))
         if key in seen:
             continue
         seen.add(key)
-        rank = 0 if a.get("kind") == "tinanta" else 1 if krt in FINITE_LIKE else 2 if a.get("avyaya") or a.get("kind") == "avyaya" \
-            else 3 if a.get("kind") == "subanta" else 4
+        shown.add(aid)
+        rank = 0 if a.get("avyaya") or a.get("kind") == "avyaya" else 1 if a.get("kind") == "tinanta" \
+            else 2 if krt in FINITE_LIKE else 3 if a.get("kind") == "subanta" else 4
         x = {"id": aid, "kind": a.get("kind"), "stem": a.get("stem"), "root": root, "gram": gram, "krt": krt,
              "taddhita": (a.get("taddhita") or {}).get("name"), "further": True}
         if pada:
@@ -73,36 +84,70 @@ def _further(fa: dict, shown: set, pada: str | None) -> list[dict]:
     return [x for _, x in out[:FURTHER_CAP]]
 
 
+def _pausal(form: str) -> str:
+    import sanskrit_card as S
+    return S._pausal(form.strip("'’"))
+
+
+def token_forms(p: dict, i: int, token: str) -> tuple[list[str], list[list[str]]]:
+    """(the forms whose analyses token i is offered, the other splits). Forms: the packet's primary split
+    padas (occurrences by bori_token), then the token itself and its pausal form, then every pada any
+    other candidate split gives the token (split_candidates mapped by bori_token_of_pada); each once and
+    only when the packet analysed it. The primary split alone was wrong for 16 of chapter 15's words
+    (gatvā read as gatvāḥ, sarvabhāvena as saru + abhāvena, cāpy as one word, ca and api never offered).
+    Other splits: each distinct pada list of another candidate split that differs from the primary."""
+    forms = p["forms"]
+    has = lambda f: f in forms or f.replace("-", "") in forms  # noqa: E731
+    primary = [o["form"] for o in p["occurrences"] if o["bori_token"] == i] or [token]
+    splits = []
+    for sc in p.get("split_candidates") or []:
+        segs = [sc["tokens"][j] for j, b in enumerate(sc.get("bori_token_of_pada") or []) if b == i and j < len(sc["tokens"])]
+        if segs and segs != primary and segs not in splits:
+            splits.append(segs)
+    out = list(primary)
+    for f in [token.rstrip(";").strip("'’"), _pausal(token)] + [f for segs in splits for f in segs]:
+        if f not in out and has(f):
+            out.append(f)
+    return out, [segs for segs in splits if all(has(f) for f in segs)]
+
+
 def construe_input(locus: str) -> dict:
     """The parse card, grammar first (plan §3.1 M1): every token with the grammar engine's candidate
-    analyses of each of its padas (a sandhi-joined token has several) and each candidate's derivation
-    (prakṛti + pratyaya with sūtras); the neighbouring verses; and LAST the commentaries, as witnesses.
-    Token -> pada forms through the packet's occurrences (bori_token), never by the sandhi surface."""
+    analyses of each of its forms (token_forms: its primary split's padas, the token itself and its
+    pausal form, the padas of every other candidate split), deduplicated by analysis; each form's top 8
+    with their derivation (prakṛti + pratyaya with sūtras) first, primary forms first, then the further
+    analyses of every form (_further); the neighbouring verses; and LAST the commentaries, as witnesses.
+    A candidate names its `pada` when the token is offered more than one form; `padas` is the primary
+    split when it has several, `other_splits` the other candidate splits."""
     p, c = verse_packet(locus), commentary(locus)
-    padas: dict[int, list[str]] = {}
-    for o in p["occurrences"]:
-        padas.setdefault(o["bori_token"], []).append(o["form"])
     words = []
     for t in p["tokens"]:
-        fs = padas.get(t["i"]) or [t["token"]]
-        cands = []
+        primary_n = len([o for o in p["occurrences"] if o["bori_token"] == t["i"]])
+        fs, splits = token_forms(p, t["i"], t["token"])
+        label = len(fs) > 1
+        cands, shown = [], set()
         for f in fs:
             fa = p["forms"].get(f) or p["forms"].get(f.replace("-", "")) or {}
             for a in fa.get("analyses", []):
+                if a["id"] in shown:
+                    continue
+                shown.add(a["id"])
                 x = {k: a.get(k) for k in ANALYSIS_KEYS if a.get(k) not in (None, [], "")}
-                if len(fs) > 1:
+                if label:
                     x["pada"] = f
                 dv = _derivation(a["id"])
                 if dv:
                     x["derivation"] = dv
                 cands.append(x)
-        further = []
+        further, seen = [], set()
         for f in fs:
             fa = p["forms"].get(f) or p["forms"].get(f.replace("-", "")) or {}
-            further += _further(fa, {c["id"] for c in cands}, f if len(fs) > 1 else None)
+            further += _further(fa, shown, f if label else None, seen)
         w = {"i": t["i"], "form": t["token"], "candidates": cands + further}
-        if len(fs) > 1:
-            w["padas"] = fs
+        if primary_n > 1:
+            w["padas"] = [o["form"] for o in p["occurrences"] if o["bori_token"] == t["i"]]
+        if splits:
+            w["other_splits"] = splits
         words.append(w)
     return {"locus": locus, "speaker": p.get("speaker"), "iast": p["iast"],
             "split_tokens": [t["token"] for t in p["tokens"]], "words": words,

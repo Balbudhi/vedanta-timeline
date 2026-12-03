@@ -1,28 +1,51 @@
 # scripts/gita/translate — the Gītā translation code
 
-This folder holds the code that translates the Bhagavad-Gītā word by word: a parse stage, a
-translate stage, a consistency stage (a chapter or the whole book), the owner's decision sheet and
-the bridge to the site builder. Code gathers the evidence and enforces every
-rule that can be checked mechanically; a model makes the judgements, one bounded card per call.
+Here is where things stand in the code.
+- **Goals:** in the plan, [docs/GITA_FULL_TRANSLATION_PLAN.md](../../../docs/GITA_FULL_TRANSLATION_PLAN.md).
+  §8.5 is the current milestone and its checks.
+- **Rules:** in [docs/GITA_RULEBOOK.md](../../../docs/GITA_RULEBOOK.md).
+- **Engineering:** in [docs/GITA_PIPELINE_SPEC.md](../../../docs/GITA_PIPELINE_SPEC.md).
 
-The goal, the translation method and the project status are in
-[docs/GITA_FULL_TRANSLATION_PLAN.md](../../../docs/GITA_FULL_TRANSLATION_PLAN.md). The rules are in
-[docs/SANSKRIT_TRANSLATION_STANDARD.md](../../../docs/SANSKRIT_TRANSLATION_STANDARD.md) and
-[docs/gita_briefs/ENGLISH_CRAFT.md](../../../docs/gita_briefs/ENGLISH_CRAFT.md). This file
-describes the code as it is (read from the source, 2026-11-10).
+## The current pipeline (2026-11-10)
+
+| File | Role |
+|---|---|
+| `../sources/grammar.py`, `grammar_sutras.py` | Per verse: one checked analysis per word, or a fork when the readings differ in meaning. The decode comes with its sūtras, Kāśikā, SK and LSK |
+| `../sources/lexical.py` | Root records (Dhātupāṭha, Dhātuvṛttis, homonyms) and lexical records (derivations, kośa and SKD/VCP senses, naming passages) |
+| `../sources/usage.py` | The Mahābhārata index and usage sheets; the Gītā's parallels |
+| `../sources/commentary.py` | 15 Gītā commentaries, one IAST copy each, aligned to verses; word glosses |
+| `../sources/english.py` | English options per sense: the matching definition, the modern first sense, formations, root-echo pairs |
+| `session.py` | The staged session (rulebook W1–W5). Six stages per passage, each a fresh call. Code checks, a fresh review, one revision, the library |
+| `study.py` | A word's study: an assembled, sourced record plus a model-written description that code checks |
+| `glossary_entry.py` | A study as a glossary draft under editorial contract v2 |
+
+The defects the 2026-11-10 audits found are being fixed. The milestone in plan §8.5 says when this
+pipeline counts as working.
+
+## The older pipeline (kept until the milestone passes)
+
+The third design is `drive.py` (the parse), `pipeline.py` (translate, consistency, sheet), `book.py`, the
+`prompts/` and `prompts3/` prompts, `publish.py` and `blindcheck.py`. The owner rejected it on 2026-11-10.
+`publish.py` and `blindcheck.py` still read only its `translate/` records, so they need an adapter for the
+session's records. The table below describes those modules as they are.
 
 ## Modules
 
 | File | Status | Role |
 |---|---|---|
-| `drive.py` | `construe`: current; `lexicon`, `verse`: retired | Parse runner: author → code check → independent review → revise, up to `GITA_MAX_ROUNDS` (3) rounds; the parse is tool-free and read-only |
-| `pipeline.py` | current | `translate`, `consistency` (one run or several: the book) and `sheet` stages; the code checks; `preflight` of the English tools |
+| `drive.py` | older pipeline | Parse runner: author → code check → independent review → revise, up to `GITA_MAX_ROUNDS` (3) rounds; the parse is tool-free and read-only |
+| `pipeline.py` | older pipeline | `translate`, `consistency` (one run or several: the book) and `sheet` stages; the code checks; `preflight` of the English tools |
 | `sanskrit_card.py` | current | The M1–M5 Sanskrit card for one word at one place, in the owner's order, with every source's status and an independent coverage `audit` |
 | `affix_meanings.json` | current | The meaning sūtras of each kṛt and taddhita affix, lakāra, prayoga, sanādi suffix and case (every citation tested against the clean Aṣṭādhyāyī) |
+| `english_select.py` | current | English candidates (step 2): per-sense search by part of speech, thesaurus, archaic/literary and root-echo channels; every candidate scored on its matching definition and kept only above a calibrated threshold (ch15 sample: junk 7.1%, recall 97.0%) |
+| `formations.py` | current | Step 3b–3d by code: the best existing word, short phrase and formation for a compound or negated word, from the members' English by productive English patterns, with attestation, two models, collision and sound tests |
+| `line_score.py` | current | The line pass measured: length against the Sanskrit, clause-end weight, rhythm, "of"-chains, relatives and passives, sibilants, register, dashes, kept root echoes; ranks a line's versions |
+| `scorecard.py` | current | Every stage of a run measured (plan §7.1); `--publish N` adds the builder's error count |
+| `eval_candidates.py` | current (evaluation only) | Junk rate and recall of the English candidates on a private labelled sample |
 | `mbh_usage.py` | current | Mahābhārata usage of a word: the grammar engine's paradigm matched against the BORI critical text |
 | `runner.py` | current | One model call through Codex or Claude (`GITA_RUNNER`), tool-free |
-| `book.py` | current | The whole book: parse, translate and sheet per chapter, then one consistency pass over all chapters |
-| `publish.py` | current | Run records → the chapter builder's input (fail-closed; see Publication bridge) |
+| `book.py` | older pipeline | The whole book: parse, translate and sheet per chapter, then one consistency pass over all chapters |
+| `publish.py` | older pipeline | Run records → the chapter builder's input (fail-closed; see Publication bridge) |
 | `compile.py` | `verse_packet`, `commentary`, `construe_input`, `units`: current; `families`, `family_input`, `unit_input`: retired | Builds the parse card (grammar first, commentaries last) and the sentence units |
 | `check.py` | `construe`, `verse`, `forbidden_reads` and word lists: current; `lexicon`: retired | Exact checks on job outputs |
 | `evidence.py` | current (as a library) | Lemmas from the parse, and the section builders `sanskrit_card.py` uses (Dhātupāṭha and Dhātuvṛtti windows, kośa hits, SKD/VCP entries, occurrences, Gītā usage) |
@@ -30,11 +53,11 @@ describes the code as it is (read from the source, 2026-11-10).
 | `english_roots.py` | current | English words sharing a Sanskrit root through Proto-Indo-European, or carrying its image (`by_sanskrit`) |
 | `english_bench.py` | current | English workbench: semantic search, word profiles, phrase frequency, line metrics, `index_state` |
 | `compare.py` | current (evaluation only) | Content-word overlap of each line with a local reference translation |
+| `blindcheck.py` | older pipeline (`pipeline.py blind`); reads the private store, now with 7 translations including Armstrong | The blind check of standard §9: after the line exists, one tool-free call per unit (`prompts3/blindcheck.md`) compares it privately with up to six published translations; findings (mistranslation, missed construal with its fork kind, better word, defended) each cite the card's Sanskrit basis; code classifies each better word as a pipeline gap (judgement or retrieval), a standing decision, or not attested; `revisions(run)` gives the review loop S1 parse / S2 choice findings without secondary text; outputs only under the git-ignored `run/RUN/blindcheck/` |
 | `tool.py` | retired with the agentic stages | The agents' command surface; the parse no longer uses it |
 | `seed_terms.json` | current | The plan's seed term decisions (54 rows: 27 preserve, 27 translate); binding unless a translation records a challenge |
-| `prompts3/` | current | `meaning`, `translate`, `review`, `consistency` prompts for `pipeline.py` |
-| `prompts/` | `construe.md`, `review_construe.md`, `revise.md`: current; `criteria.md` (appended to the retired stages' prompts), `lexicon.md`, `review_lexicon.md`, `verse.md`, `review.md`: retired | Prompts for `drive.py` |
-| `run.py`, `prompts2/` | retired | The lexicon-first design (see Design history) |
+| `prompts3/` | older pipeline | `meaning`, `translate`, `review`, `consistency` prompts for `pipeline.py` |
+| `prompts/` | older pipeline | `construe.md`, `review_construe.md`, `revise.md`: the prompts for `drive.py` |
 | `tests/` | current | `test_check`, `test_english_roots`, `test_english`, `test_evidence`, `test_pipeline`, `test_sanskrit_card`, `test_runner_book`, `test_publish` (230 passing, 3 expected failures, 2026-11-10) |
 
 ## Dependencies outside this repository
@@ -112,9 +135,11 @@ JAVA_HOME=/opt/homebrew/opt/openjdk@21 $PY -m pytest scripts/gita/translate/test
 
 1. **Parse** (`drive.py construe`), tool-free and read-only. The card (`compile.construe_input`)
    gives, in this order: the BORI verse; for each token the grammar engine's candidate analyses of
-   each of its padas (tokens are mapped to padas through the packet's `bori_token`, so a
-   sandhi-joined token has several), the top 8 with their derivation (prakṛti + pratyaya with
-   sūtras) and up to 40 further analyses without; the neighbouring verses; and last every
+   each of its forms (`token_forms`: the primary split's padas, mapped through the packet's
+   `bori_token`, so a sandhi-joined token has several; then the token itself and its pausal form;
+   then the padas of every other candidate split, listed as `other_splits`), deduplicated, each
+   form's top 8 with their derivation (prakṛti + pratyaya with sūtras) and up to 40 further analyses
+   without, indeclinables first; the neighbouring verses; and last every
    commentary passage (14–16, from 13 commentators). Output per word: analysis id (or a manual
    analysis with the reason every candidate fails), stem, root, upasargas, class, compound,
    relation; referents, supplied words, forks, `continues_into_next`. Reviewed for grammar. Only
@@ -126,8 +151,13 @@ JAVA_HOME=/opt/homebrew/opt/openjdk@21 $PY -m pytest scripts/gita/translate/test
       sūtras of every affix and case), M3 lexical texts (Amarakośa, Amaraviveka, Halāyudha,
       Vaijayantī, Yādavakośa, Ākhyātacandrikā, Nirukta, Nighaṇṭu, Śabdakalpadruma, Vācaspatya),
       M4 usage (Gītā places and lines; Mahābhārata count, by parvan, examples), M5 the commentators'
-      clauses at this verse, and every source's status. Compound members carry M2 and M3.
-      `audit` checks that every kośa or Nirukta work with an entry is shown.
+      clauses at this verse, and every source's status. Compound members carry M2 and M3. The
+      grammar is the chosen analysis's, read from the analysis store by `analysis_id`
+      (`sanskrit_card.resolve`), with its kṛt or taddhita as `affix`. Closed-class words that carry
+      content (`evidence.CONTENT_CLOSED`: adhas, tatas, bhūyas, evam, sarva, anya, māmaka …) are
+      treated as content words. A sandhi-joined token lists its `padas`, each a word of its own:
+      lemma (with its upasargas), grammar, relation, and for a content pada its own M1–M5 card and its
+      members' cards. `audit` checks that every kośa or Nirukta work with an entry is shown.
    2. Model call `meaning` on the Sanskrit-only view (no English term rows, no English case hints):
       per word the literal meaning with its grounds, what commentators say it refers to here, the
       root image, readings, a search phrase and remembered English words. Code checks that each
@@ -136,6 +166,10 @@ JAVA_HOME=/opt/homebrew/opt/openjdk@21 $PY -m pytest scripts/gita/translate/test
    3. Code finds up to 12 English candidates per word: semantic search, image search and the reverse
       dictionary first, then remembered words (≤4), then root words (≤2); each with its matching and
       modern senses, dictionary loci, frequency, stress, origin and, for phrases, book frequency.
+      A sandhi-joined token's candidates are found per content pada, from the meaning step's member
+      for that pada (`pipeline.pada_senses`), each marked with its `pada`. Candidates and
+      constructions are withheld only where an owner row names the word itself; a member's row fixes
+      that member's English in the constructions.
    4. Model call `translate`: the prompt carries ENGLISH_CRAFT's five principles and steps 3–6, the
       standard's §7.1–§7.17, §8.1 and §8.5, verbatim from the files at run time. Returns the line,
       the slotted line (each word's English at its place), per word the English, kind (a–e),
@@ -154,7 +188,8 @@ Parse (`check.construe`, `check.forbidden_reads`):
 - Every word has a construal.
 - `analysis_id` is one of the word's candidates, or a manual analysis is given.
 - The word class is valid; a stem is present; a root is a bare `√X`.
-- A sandhi-joined token without one analysis gives one entry per pada.
+- A sandhi-joined token without one analysis gives one entry per pada (of the primary split, or of
+  one of its `other_splits`).
 - Each fork kind is valid; `continues_into_next` is a boolean.
 - The agent touched no forbidden path and ran no command outside its folder or the tool.
 
@@ -190,18 +225,18 @@ Translate (`pipeline.check_unit`, `pipeline.line_errors`, `pipeline.slot_errors`
 
 ## Known defects
 
-- The Gītā-usage lines (`evidence.elsewhere_section`) can include a different word that the grammar
-  engine also analyses with this stem (aśvatthāmā under aśvattha).
-- `mbh_usage` counts whole words only: compound members and words fused by vowel sandhi (caiva) are
-  not counted; homographs the grammar's lexicon knows are excluded and counted, others are not.
-  Four lemmas of chapters 12 and 15 get no paradigm (āviś, ādhā, samādhā, saṃmūḍha).
-- Manually analysed words (40 of 261 in the chapter 15 parse of 2026-11-09) have no derivation.
-- The consistency decisions are not written to `data/glossary/term_policy.json`; that table is the
-  owner's, and only owner-approved rows go into it.
+Measured on chapter 15 (2026-11-10, after the audit fixes T10–T13 of the plan):
+- Mahābhārata usage: whole words only (compound members and vowel-fused words are not counted); a form
+  shared with another common word is counted and marked "shared" (kṛt: 25 certain + 1,066 shared); āśaya's
+  lines are mostly āśayā; no counts by sense.
+- Kośa lookup leaves out forms that are themselves other headwords (jagatī, rasanā, muktā …): 5 lemma–work
+  pairs in ch15, 10 in ch12.
+- Case uses (2.3.42, 2.3.65 …) are detected by code from the relation's head and worded as possibilities;
+  2.3.65 on an ownership genitive is a known false positive.
+- 13 ch15 cards (all compounds) carry no lexical entry of their own; their members carry the evidence.
+- Two content padas (yataḥ, mattaḥ) and a few closed-class words get no English candidates.
+- The blind check varies run to run (17–23 missed construals on the same chapter): one run is a sample.
 - `GITA_JOB_LOG`, `tool.py` and `check.lexicon` serve only the retired agentic stages.
-- Publication: see the bridge section below for what the builder still requires.
-
-The plan's [§5](../../../docs/GITA_FULL_TRANSLATION_PLAN.md#5-gaps) lists the gaps and their state.
 
 ## Outputs
 
@@ -225,7 +260,10 @@ decided each word per lemma, out of context, by a code score over model marks: i
 words, translationese lines and run-to-run variance, at about 650 calls per chapter, and its
 English was worse than one in-context call per verse. The third, current design decides words and line together in one tool-free call per sentence
 unit, with code checks and a consistency pass; since 2026-11-10 the parse too is tool-free, from a
-grammar-first card, and the meaning call receives the Sanskrit evidence in the owner's order. The retired specifications and their audits are in
+grammar-first card, and the meaning call receives the Sanskrit evidence in the owner's order. Why the
+third design failed, and what the next one keeps from all three, is in the plan's §7. `run.py`,
+`prompts2/` and the retired `drive.py` stages were deleted on 2026-11-10 (git history keeps them). The
+retired specifications and their audits are in
 [docs/history/gita/](../../../docs/history/gita/).
 
 ## Publication bridge (`publish.py`)
@@ -258,12 +296,11 @@ under `unfinished` on the shard and each verse, and sets `schema_version` to
 checks on DIR without writing anything. It never writes beside producer shards, reviews or a packet
 it did not write, so it cannot mix with chapter 12's hand-made files.
 
-Measured 2026-11-09 (`--allow-unfinished --check` into a scratch directory; both runs predate the
-`slotted` lines and candidate loci): neither run can be published. `ch15-heldout`: 737 reasons
-before the builder; 2,707 builder errors (B4 2,106 candidates without loci; CARD 450; B17 72; VERSE
-60; B11 6; B9 6; B5 2; REVIEW 2; POLICY 1; B1, B12 one each). Of 279 cards, the 141 with an engine
-analysis carry verified grammar and evidence; the 138 with a manual analysis have no `affix`, no
-morpheme `parts`, and their roots no gaṇa or pada. `ch12-qual`: 586 reasons; 1,178 builder errors
-(151 of 236 cards analysed). Not fillable from any run: the verse `sense` and `grammar`, five
-consulted secondaries (the §9 blind check, an owner decision), the review's `complete`, the
-term-policy hash, and grammar for manually analysed words.
+Measured 2026-11-09 (`--allow-unfinished --check` into a scratch directory). `ch15-v5` (a run with
+`slotted` lines, candidate loci, `analysis_id`, the meaning card and verse summaries): 116 builder
+errors — VERSE 20 (five consulted secondaries: the §9 blind check, an owner decision), CARD 87
+(82 wording candidates absent, 4 roots whose Dhātupāṭha entry cannot be chosen, 1 pronoun without
+pieces), B17 4 (the same roots), REVIEW 2 (`complete` has no source; open S1 findings), B1, B12 and
+POLICY one each. The older runs `ch15-heldout` (2,402) and `ch12-qual` (949) lack slots, loci and
+verse summaries. Not fillable from any run: five consulted secondaries, the review's `complete`, the
+term-policy hash, and a root whose Dhātupāṭha entry neither the parse nor the meaning step names.

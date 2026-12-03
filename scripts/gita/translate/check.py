@@ -34,6 +34,7 @@ def construe(out: dict, inp: dict) -> list[str]:
     errs = []
     cand = {w["i"]: {c["id"] for c in w["candidates"]} for w in inp["words"]}
     padas = {w["i"]: w.get("padas") or [] for w in inp["words"]}
+    splits = {w["i"]: w.get("other_splits") or [] for w in inp["words"]}
     got = {w["i"]: w for w in out.get("words", [])}
     for i in cand:
         w = got.get(i)
@@ -45,8 +46,10 @@ def construe(out: dict, inp: dict) -> list[str]:
         if not w.get("analysis_id") and not w.get("manual"):
             errs.append(f"word {i}: neither analysis_id nor manual")
         given = (w.get("manual") or {}).get("padas") or []
-        if len(padas[i]) > 1 and not w.get("analysis_id") and len(given) != len(padas[i]):
-            errs.append(f"word {i}: a token of {len(padas[i])} padas {padas[i]} needs manual.padas with one entry each")
+        if len(padas[i]) > 1 and not w.get("analysis_id") and len(given) != len(padas[i]) \
+                and not any(len(given) == len(s) for s in splits[i]):
+            errs.append(f"word {i}: a token of {len(padas[i])} padas {padas[i]} needs manual.padas with one entry each"
+                        + (f" (or one per pada of another split: {splits[i]})" if splits[i] else ""))
         for pd in given:
             if isinstance(pd, dict) and pd.get("analysis_id") and pd["analysis_id"] not in cand[i]:
                 errs.append(f"word {i}: pada analysis_id {pd['analysis_id']} is not a candidate")

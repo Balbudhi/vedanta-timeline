@@ -1,0 +1,676 @@
+{
+ "_about": "Hand-check gold for the commentary word glosses (B2). Units and the count of works glossing each come from study/commentaries/handcheck.tsv (2026-11-10); the per-work excerpts were written by reading the cleaned passages of every work on the verse (15 works: the 13 of gita/gita, one copy each, plus Viśvanātha and Baladeva). An excerpt is text of the work's passage on that verse that explains the unit; every occurrence of it counts. A gloss record on the unit's tokens is on target when its span overlaps an excerpt of the same work.",
+ "units": [
+  {
+   "unit": "madāśraya",
+   "verse": "7.1",
+   "tokens": [
+    5
+   ],
+   "works": {
+    "sankara.gbh": [
+     "madāśrayo 'ham eva parameśvaraḥ āśrayo yasya saḥ madāśrayaḥ",
+     "yo hi kaścit puruṣārthena kenacit arthī bhavati sa tatsādhanaṃ karmāgnihotrādi tapo dānaṃ vā kiṃcid āśrayaṃ pratipadyate, ayaṃ tu yogī mām evāśrayaṃ pratipadyate, hitvānyat sādhanāntaraṃ"
+    ],
+    "anandagiri.tika": [
+     "tathāpi svāśraye puruṣo manaḥ sthāpayati nānyatretyāśaṅkyāha madāśraya iti",
+     "yogino yadīśvarāśrayatvena tasminnevāsaktamanastvamupanyastaṃ tadupapādayati yo hīti| īśvarākhyāśrayasya pratipattimeva prakaṭayati hitveti"
+    ],
+    "dhanapati.bhd": [
+     "madāśrayaḥ ahameva parameśvara āśrayo yasya tu natu kasmaicitpuruṣārthāyehāmutrabhyāya rājyādiryajñadānādirvā āśrayo yasya saḥ"
+    ],
+    "madhusudana.gud": [
+     "ataeva madāśrayo madekaśaraṇaḥ | rājāśrayo bhāryādyāsaktamanāś ca rājabhṛtyaḥ prasiddho mumukṣus tu madāśrayo madāsaktamanāś ca"
+    ],
+    "nilakantha": [
+     "kaścidrājāśrayo dhanamānāsaktamanā bhavati| ayaṃ tu madāśrayeṇa māmeva paramapuruṣārthabhūtaṃ prāptumicchannityarthaḥ"
+    ],
+    "sridhara.sub": [
+     "madāśrayo 'ham evāśrayo yasya | ananyaśaraṇaḥ san"
+    ],
+    "ramanuja.gbh": [
+     "tathā madaśrayaḥ svayaṃ ca mayā vinā viśīryamāṇatayā madāśrayaḥ madekādhāraḥ"
+    ],
+    "desika.tc": [
+     "madāśrayaḥ ityatraabbhakṣaḥ ityādāvivāvadhāraṇaṃ vivakṣitamiti darśayatimadekādhāra iti madanubhavaikadhāraka ityarthaḥ"
+    ],
+    "madhva.gbh": [
+     "madāśrayaḥ| bhagavāneva mayā sarvaṃ kārayati; sa eva ca me śaraṇam; tasminneva cāhaṃ sthita iti sthitaḥ"
+    ],
+    "jayatirtha.prd": [
+     "bhagavadāśrayatvaṃ sarvasādhāraṇaṃ kathaṃ yogino viśeṣaṇam| ityata āha madāśraya iti| śaraṇaṃ rakṣakaḥ| iti sthita iti jānanniti yāvat"
+    ],
+    "purusottama": [
+     "madāśrayaḥ madarthamevā'nanyaśaraṇaḥ san matkrīḍārthaṃ saṃyogārthamāśrayaṃ kṛtvā"
+    ],
+    "vallabha": [
+     "madāśrayo matprapannaḥ san"
+    ],
+    "visvanatha.ssv": [
+     "madāśrayaḥ | mām eva, na tu jñānakarmādikam āśrayamāṇo 'nanyabhakta ity arthaḥ"
+    ],
+    "baladeva.gbh": [
+     "madāśrayo maddāsyasakhyādyekatamena bhāvena māṃ śaraṇaṃ gato"
+    ]
+   }
+  },
+  {
+   "unit": "asaṃśaya",
+   "verse": "7.1",
+   "tokens": [
+    6
+   ],
+   "works": {
+    "sankara.gbh": [
+     "asaṃśayaṃ samagraṃ samastaṃ",
+     "saṃśayam antareṇaivam eva bhagavān iti"
+    ],
+    "anandagiri.tika": [
+     "sannasaṃśayamavidyamānaḥ saṃśayo yatra jñāne tadyathā syāttathā",
+     "asaṃśayamitipadasya kriyāviśeṣaṇatvaṃ viśadayan kriyāpadena saṃbandhaṃ kathayati saṃśayamiti| vinā saṃśayaṃ bhagavattattvaparijñānameva sphorayati"
+    ],
+    "dhanapati.bhd": [
+     "san asaṃśayaṃ yathā syāttathā",
+     "māmasaṃśayaṃ yathā jñāsyasi"
+    ],
+    "madhusudana.gud": [
+     "asaṃśayaṃ yathā bhavaty evaṃ"
+    ],
+    "nilakantha": [
+     "seśvarānīśvarayormatabhedātsaṃśayaḥ kāraṇājñānāccāsamagraṃ tatsārvajñyamiti matvā āha asaṃśayaṃ samagramiti"
+    ],
+    "sridhara.sub": [
+     "asaṃśayaṃ yathā bhavaty evam"
+    ],
+    "ramanuja.gbh": [
+     "asaṃśayaṃ nissaṃśayam"
+    ],
+    "desika.tc": [
+     "asaṃśayaṃ samagram ityubhayaṃ kriyāviśeṣaṇam",
+     "samagraśabdo nissaṃśayatvāya sarvaprakāraviśiṣṭatvapara iti darśayituṃsakalapadam viśeṣadarśanena hi saṃśayanivṛttiḥ"
+    ],
+    "madhva.gbh": [
+     "asaṃśayaṃ samagramiti kriyāviśeṣaṇam"
+    ],
+    "jayatirtha.prd": [
+     "asaṃśayaṃ samagraṃ ityubhayaṃ bhagavadviśeṣaṇatvena bhāskaro vyākhyātavān saṃśayarahitaṃ samagraṃ kṛtsnaṃ māṃ iti",
+     "saṃśayamantareṇa iti tannirāsārthamāha asaṃśayamiti tacca samagraṃ yathā bhavati tathetyarthaḥ| na hi bhagavataḥ saṃśayarāhityamidānīṃ vaktavyam"
+    ],
+    "purusottama": [
+     "asaṃśayaṃ saṃśayarahitaṃ yathā syāttathā"
+    ],
+    "vallabha": [
+     "nissaṃśayaṃ samagraṃ"
+    ],
+    "visvanatha.ssv": [
+     "atrāsaṃśayaṃ samagram iti padābhyāṃ madīyanirviśeṣabrahmasvarūpajñānaṃ",
+     "ity agrimokteḥ sasaṃśayam eva"
+    ],
+    "baladeva.gbh": [
+     "asaṃśayaṃ yathā syāt tathā | kṛṣṇa eva paraṃ tattvam ato 'nyad veti sandehaśūnyo matpāramyaniścayavān ity arthaḥ"
+    ]
+   }
+  },
+  {
+   "unit": "savijñāna",
+   "verse": "7.2",
+   "tokens": [
+    3
+   ],
+   "works": {
+    "sankara.gbh": [
+     "savijñānaṃ vijñānasahitaṃ svānubhavayuktam"
+    ],
+    "anandagiri.tika": [
+     "tadeva savijñānamiti viśeṣaṇena sphuṭayati"
+    ],
+    "dhanapati.bhd": [
+     "savijñānaṃ vijñānasahitaṃ svānubhavena saṃyuktam",
+     "tadeva savijñānamiti viśeṣaṇena sphuṭayata",
+     "savijñānamanubhavasahitaṃ",
+     "jñānaṃ śāstrajanyaṃ vijñānamanubhava iti vyākhyeyam",
+     "yattvidaṃ madviṣayaṃ vijñānena sahitamaparokṣameva jñānaṃ",
+     "savijñānamiti mūlānmūlānuguṇo'pi na bhavati"
+    ],
+    "madhusudana.gud": [
+     "vicāraparipākaniṣpannatvāc ca tad eva vijñānaṃ, tena vijñānena sahitam"
+    ],
+    "nilakantha": [
+     "savijñānamanubhavasahitam"
+    ],
+    "sridhara.sub": [
+     "vijñānam anubhavaḥ | tatsahitam"
+    ],
+    "ramanuja.gbh": [
+     "jñānaṃ vijñānena sahāśeṣato",
+     "vijñānan viviktākāraviṣayaṃ jñānam"
+    ],
+    "desika.tc": [
+     "jñānavijñānaśabdayoḥ paunaruktyavyudāsāya upasargasiddhaṃ viśeṣaṃ darśayati vijñānaṃ viviktākāraviṣayaṃ jñānamiti",
+     "etena vijñānaśabdasyātra nididhyāsanaviṣayatvaṃ paroktaṃ pratyuktam",
+     "jñānavijñānaśabdayorapunaruktiḥ",
+     "vijñānaśabdenaitadeva vivakṣitam",
+     "atra jñānavijñānaśabdābhyāṃ tajjanakavākyalakṣaṇā"
+    ],
+    "madhva.gbh": [
+     "vijñānaṃ – viśeṣajñānam"
+    ],
+    "jayatirtha.prd": [
+     "savijñānaṃ svānubhavasaṃyuktaṃ (śāṃ.bhā.) ityetadapākartuṃ vijñānapadārthamāha vijñānamiti| asyaiva vakṣyamāṇatvādaparasya tadabhāvāditi bhāvaḥ"
+    ],
+    "abhinava.gas": [
+     "jñānavijñāne jñānakriye eva"
+    ],
+    "purusottama": [
+     "savijñānaṃ svarūpānubhavasahitam"
+    ],
+    "vallabha": [
+     "vijñānaṃ vividhatayā cidacidrūpatayā ca tattadvibhūtidharmarūpatayā'vāntaraviśeṣaiśca yathārthajñānaṃ tena sahitaṃ"
+    ],
+    "visvanatha.ssv": [
+     "taduttaraṃ vijñānaṃ mādhuryānubhavamayaṃ bhavet"
+    ],
+    "baladeva.gbh": [
+     "tac ca savijñānam vakṣyāmi | tacchaktidvayaviviktasvarūpaviṣayakaṃ jñānaṃ vijñānaṃ tena sahitaṃ"
+    ]
+   }
+  },
+  {
+   "unit": "kaścit",
+   "verse": "7.3",
+   "tokens": [
+    2,
+    9
+   ],
+   "works": {
+    "sankara.gbh": [
+     "teṣāṃ kaścid eva hi māṃ vetti"
+    ],
+    "dhanapati.bhd": [
+     "kaścidanekajanmārjitapuṇyapuñjavaśāllabdhavivekādisādhano yatate",
+     "kaścideva prakṛṣṭapuṇyavaśādātmānaṃ vetti",
+     "kaścidatyasya vettītyasya cāvṛtteradhyāhārasya vā kleśo'tiricyate",
+     "teṣāṃ madhye kaściteva māṃ parameśvaraṃ",
+     "kaścideva māṃ paramātmānaṃ matprasādena"
+    ],
+    "madhusudana.gud": [
+     "kaścid eko 'nekajanmakṛtasukṛtasamāsāditanityānityavastuvivekaḥ san",
+     "kaścid ekaḥ śravaṇamanananididhyāsanaparipākānte"
+    ],
+    "sridhara.sub": [
+     "kaścid eva"
+    ],
+    "ramanuja.gbh": [
+     "kaścid eva",
+     "na kaścid ityabhiprāyaḥ"
+    ],
+    "desika.tc": [
+     "kaścinmāṃ vetti ityatra kaścideva vetti na dvāviti vivakṣā vyāsabhīṣmādyanekadarśanādayuktā",
+     "kaścidvettyeveti vivakṣā cātra nirarthakā daurlabhyavacanaviruddhā ca",
+     "darśayati na kaściditi",
+     "siddhaye ityasyakaścit ityuktaviśeṣānvayāya",
+     "kaścinmāṃ tattvato vetti iti vākyadvayaṃ vivakṣitamityabhiprāyeṇa"
+    ],
+    "purusottama": [
+     "kaścit durlabho madanugrahaikarūpaḥ",
+     "kaścit svaramaṇecchādibhāvarahitas"
+    ],
+    "vallabha": [
+     "kaścideva vyāsavāmadevaśukādirvetti na sarvaḥ"
+    ],
+    "visvanatha.ssv": [
+     "kaścid eva"
+    ],
+    "baladeva.gbh": [
+     "kaścid eva"
+    ]
+   }
+  },
+  {
+   "unit": "jīvabhūta",
+   "verse": "7.5",
+   "tokens": [
+    8
+   ],
+   "works": {
+    "sankara.gbh": [
+     "jīvabhūtāṃ kṣetrajñalakṣaṇāṃ prāṇadhāraṇanimittabhūtāṃ"
+    ],
+    "anandagiri.tika": [
+     "prakṛṣṭatvameva bhoktṛtvena spaṣṭayati jīvabhūtāmiti"
+    ],
+    "dhanapati.bhd": [
+     "jīvabhūtāṃ kṣetralakṣaṇāṃ prāṇadhāraṇanimittabhūtāṃ"
+    ],
+    "madhusudana.gud": [
+     "jīvabhūtāṃ cetanātmikāṃ kṣetrajñalakṣaṇāṃ",
+     "yayā kṣetrajñalakṣaṇayā jīvabhūtayāntaranupraviṣṭayā"
+    ],
+    "nilakantha": [
+     "jīvabhūtāṃ prāṇadhāraṇanimittabhūtāṃ kṣetrajñākhyāṃ"
+    ],
+    "sridhara.sub": [
+     "jīvabhūtāṃ jīvasvarūpāṃ"
+    ],
+    "ramanuja.gbh": [
+     "jīvabhūtāṃ parāṃ tasyāḥ bhoktṛtvena pradhānabhūtāṃ cetanarūpāṃ"
+    ],
+    "madhva.gbh": [
+     "jīvabhūtā – śrīḥ| jīvānāṃ prāṇadhāriṇī cidrūpabhūtā sarvadā satī| ‘etanmahadbhūtam’ iti śruteḥ"
+    ],
+    "jayatirtha.prd": [
+     "jīvalakṣaṇāṃ jīvatvaṃ prāptamiti vyākhyānanirāsārthamāha jīvabhūteti",
+     "kathaṃ sā jīvabhūtā ityata āha jīvānāmiti",
+     "prāṇadhāriṇītyevokte svaprāṇadhāriṇītipratītiḥ syāt tannirāsārthamuktaṃ jīvānāmiti| sarvajīvadeheṣu sthitvā tadīyānprāṇāṃstatra dhārayatītyarthaḥ",
+     "jīva prāṇadhāraṇe ityato jīvaśabdasya yaugikārtham",
+     "bhūtaśabdasya sarvadāsattvavācitve prayogaṃ darśayati"
+    ],
+    "abhinava.gas": [
+     "saiva jīvatvaṃ puruṣatvaṃ prāptā parā"
+    ],
+    "purusottama": [
+     "jīvabhūtāṃ meṃ prakṛtiṃ",
+     "jīvabhūtā dāsyarūpā sā macchakti"
+    ],
+    "vallabha": [
+     "jīvabhūtāṃ me prakṛtiṃ cidaṃśabhūtāṃ",
+     "atra jīvaḥ pūrvamavidyayā kriyata ityayuktam| tathā sati jīvībhūtāmiti syātputrībhūtaitivat",
+     "jīva prāṇadhāraṇe iti dhātoḥ karttari anpratyayaḥ",
+     "jīvatīti jīvaḥ kevalaprāṇadhāraṇaprayatnavān",
+     "jīvabhūto bhagavadaṃśaḥ",
+     "jīvatvaṃ ca nāvidyākṛtaṃ kintu bhagavatā sahajecchayā kṛtaṃ"
+    ],
+    "visvanatha.ssv": [
+     "taṭasthāṃ śaktiṃ jīvabhūtāṃ"
+    ],
+    "baladeva.gbh": [
+     "cetanatvād bhoktṛtvāc cotkṛṣṭāṃ jīvabhūtāṃ"
+    ]
+   }
+  },
+  {
+   "unit": "puṇya",
+   "verse": "7.9",
+   "tokens": [
+    0
+   ],
+   "works": {
+    "sankara.gbh": [
+     "puṇyaḥ surabhir gandhaḥ",
+     "puṇyatvaṃ gandhasya svabhāvata eva pṛthivyāṃ darśitam abādiṣu rasādeḥ puṇyatvopalakṣaṇārtham | apuṇyatvaṃ tu gandhādīnām avidyādharmādyapekṣaṃ saṃsāriṇāṃ bhūtaviśeṣasaṃsarganimittaṃ bhavati"
+    ],
+    "anandagiri.tika": [
+     "pṛthivyāṃ puṇyaśabdito yaḥ surabhigandhaḥ",
+     "kathaṃ pṛthivyāṃ gandhasya puṇyatvaṃ tatrāha puṇyatvamiti| yattu pṛthivyāṃ gandhasya svābhāvikaṃ puṇyatvaṃ darśitaṃ tadabādiṣu rasāderapi svābhāvikapuṇyatvasyopalakṣaṇārthamityāha",
+     "prathamotpannāḥ pañcāpi guṇāḥ puṇyā eva siddhādibhireva bhogyatvāditi",
+     "kathaṃ tarhi gandhādīnāmapuṇyatvapratibhānaṃ tatrāha apuṇyatvaṃ tviti",
+     "prāṇināṃ pāpādivaśādapuṇyāḥ saṃpadyanta"
+    ],
+    "dhanapati.bhd": [
+     "rasādeḥ puṇyatvaṃ svabhāvādevāpuṇyatvaṃ tvavidyādharmādyapekṣaṃ saṃsāriṇāṃ bhūtaviśeṣanimittajaṃ bhavati"
+    ],
+    "madhusudana.gud": [
+     "puṇyaḥ surabhir avikṛto gandhaḥ",
+     "cakāro rasādīnām api puṇyatvasamuccayārthaḥ | śabdasparśarūparasagandhānāṃ hi svabhāvata eva puṇyatvam avikṛtatvaṃ prāṇinām adharmaviśeṣāt tu teṣām apuṇyatvaṃ na tu svabhāvata iti draṣṭavyam",
+     "sitabhāsvaraṃ rūpaṃ puṇyaṃ tad aham asmi",
+     "cakārādyo vāyau puṇya uṣṇasparśāturāṇām āpyāyakaḥ śītasparśaḥ"
+    ],
+    "nilakantha": [
+     "puṇya iti| rasādiṣvapi draṣṭavyam| apuṇyasya sarvasyāvidyāmātravilasitatvāt"
+    ],
+    "sridhara.sub": [
+     "puṇyo 'vikṛto gandho gandhatanmātram",
+     "surabhigandhasyaivotkṛṣṭatayā vibhūtitvāt puṇyo gandha ity uktam"
+    ],
+    "desika.tc": [
+     "puṇyo gandhaḥ tulasyādigandhaḥ surabhigandhamātraṃ vā tadyogena hi pṛthivī sattvonmeṣasya sukhasya vā heturbhavati"
+    ],
+    "madhva.gbh": [
+     "‘ puṇyo gandhaḥ ’ iti bhogāpekṣayā ca| tathā ca śrutiḥ – ‘puṇyamevāmuṃ gacchati na ha vai devān pāpaṃ gacchati’ ‘ṛtaṃ pibantau sukṛtasya loke’ ityādikā| ṛtaṃ ca puṇyaṃ"
+    ],
+    "jayatirtha.prd": [
+     "ādipadenapuṇyo gandhaḥ ityasya grahaṇam",
+     "gandhasya viśeṣaṇopādāne prayojanāntaramāha puṇya iti| puṇyagandhasyaiva bhagavato bhogo na durgandhasyeti jñāpayitumatra viśeṣaṇopādānamityarthaḥ",
+     "puṇyabhoganiyame",
+     "śrutāvṛtaśabdaḥ puṇyaphalasyopalakṣaka"
+    ],
+    "abhinava.gas": [
+     "yo dharāyāṃ kevaladharmatayā gandhaguṇaḥ sa svabhāvapuṇyaḥ| pūtyutkaṭādīni tu bhūtāntarasaṃbandhāt"
+    ],
+    "purusottama": [
+     "pṛthivyāṃ puṇyo gandho'smi yena gandhena pulindyādiṣu bhagavadrasotpattiḥ syāt sa puṇyarūpo gandha"
+    ],
+    "vallabha": [
+     "puṇya iti| surabhirgandhaḥ"
+    ],
+    "visvanatha.ssv": [
+     "puṇyo 'vikṛto gandhaḥ puṇyas tu cārv api ity amaraḥ | cakāro rasādīnām api puṇyatvasamuccayārthaḥ"
+    ],
+    "baladeva.gbh": [
+     "puṇyo 'vikṛto gandhas tanmātralakṣaṇaḥ | cakāro rasādīnām aham api puṇyatvasamuccāyakaḥ",
+     "vāyau yaḥ puṇyaḥ sparśa"
+    ]
+   }
+  },
+  {
+   "unit": "vibhāvasu",
+   "verse": "7.9",
+   "tokens": [
+    6
+   ],
+   "works": {
+    "sankara.gbh": [
+     "vibhāvasau agnau"
+    ],
+    "dhanapati.bhd": [
+     "vibhāvasuragniḥ protaḥ"
+    ],
+    "madhusudana.gud": [
+     "vibhāvasāv agnau"
+    ],
+    "nilakantha": [
+     "vibhāvasau vahnau"
+    ],
+    "sridhara.sub": [
+     "vibhāvasāgnau"
+    ],
+    "desika.tc": [
+     "vibhāvasuratrāgniḥ"
+    ],
+    "purusottama": [
+     "vibhāvasau agnau"
+    ],
+    "baladeva.gbh": [
+     "vibhāvasau vahnau"
+    ]
+   }
+  },
+  {
+   "unit": "kāmarāgavivarjita",
+   "verse": "7.11",
+   "tokens": [
+    3
+   ],
+   "works": {
+    "sankara.gbh": [
+     "tac ca balaṃ kāmarāgavivarjitam | kāmaś ca rāgaś ca kāmarāgau | kāmas tṛṣṇāsaṃnikṛṣṭeṣu viṣayeṣu, rāgo rañjanā prāpteṣu viṣayeṣu – tābhyāṃ kāmarāgābhyāṃ vivarjitaṃ dehādidhāraṇamātrārthaṃ balaṃ sattvam aham asmi | na tu yat saṃsāriṇāṃ tṛṣṇārāgakāraṇam"
+    ],
+    "anandagiri.tika": [
+     "balasyānumatiṃ vārayati tacceti",
+     "kāmarāgayorekārthatvamāśaṅkyārthabhedamāvedayati kāmastṛṣṇetyādinā| viśeṣaṇasāmarthyasiddhaṃ vyāvartya darśayati natviti"
+    ],
+    "dhanapati.bhd": [
+     "kāmarāgavivarjite kāmo'prāpteṣu viṣayeṣu prāptyabhilāṣaḥ rāgaḥ prāpteṣu teṣu rajjanātmakaḥ premṇo'tiśayaḥ| krodhārtho vā rāgaśabdo vyākhyeyaḥ| asminpakṣe lakṣaṇādoṣa iti bodhyam| tadrahite",
+     "kāmarāgavivarjitaṃ kṣatradharmeṇa yuddhena dehadhāraṇamātraprayojanakaṃ"
+    ],
+    "madhusudana.gud": [
+     "aprāpto viṣayaḥ prāptikāraṇābhāve 'pi prāpyatām ity ākāraś cittavṛttiviśeṣaḥ kāmaḥ | prāpto viṣayaḥ kṣayakāraṇe saty api na kṣīyatām ity evamākāraś cittavṛttiviśeṣo rañjanātmā rāgas tābhyāṃ viśeṣeṇa varjitaṃ sarvathā tadakāraṇaṃ rajastamovirahitaṃ",
+     "kāmarāgavivarjitam eva balaṃ madrūpatvena dhyeyaṃ na tu saṃsāriṇāṃ kāmarāgakāraṇaṃ balam ity arthaḥ | krodhārtho vā rāgaśabdo vyākhyeyaḥ"
+    ],
+    "nilakantha": [
+     "kāmarāgavivarjitaṃ kāmastṛṣṇā rāgo rañjanā| tau hi āvidyakau| ato niravadyasya balaṃ tadvarjitam"
+    ],
+    "sridhara.sub": [
+     "kāmo 'prāpte vastuny abhilāṣo rājasaḥ | rāgaḥ punar abhilaṣite 'rthe prāpte 'pi punar adhike 'rthe cittarañjanātmakas tṛṣṇāparaparyāyas tāmasaḥ | tābhyāṃ vivarjitaṃ"
+    ],
+    "desika.tc": [
+     "kāmarāgavaśāt svakārye pravṛttasya balasya parapīḍādihetutvāddharmopayuktaśarīrādidhāraṇamātrādiviṣayatvāyakāmarāgavivarjitam ityuktam| kāma icchāyāḥkāṣṭhā prāptadaśā| rāga icchā| yadvā kāmaśabdaḥ kāmyaparaḥ tadviṣayo rāgaḥ kāmarāgaḥ"
+    ],
+    "madhva.gbh": [
+     "‘ kāmarāgavivarjitam ’ ityādupāsanārtham",
+     "vihīne kāmarāgāderbale ca balamicchatā"
+    ],
+    "jayatirtha.prd": [
+     "kāmarāgādeḥ kāmarāgādinā"
+    ],
+    "purusottama": [
+     "kīdṛśaṃ balaṃ kāmarāgavivarjitaṃ vaśīkṛte mayi svābhilāṣatvaṃ svarañjanādivarjanam kintu madabhilāṣādibhāvaḥ"
+    ],
+    "vallabha": [
+     "tadapi na pravṛttyātmakamityāha kāmarāgāvivarjitamiti"
+    ],
+    "visvanatha.ssv": [
+     "kāmaḥ svajīvikādyabhilāṣaḥ | rāgaḥ krodhas tadvivarjitam | na taddvayotthitam ity arthaḥ"
+    ],
+    "baladeva.gbh": [
+     "kāmaḥ svajīvikādyabhilāṣaḥ | rāgas tu prāpte 'py abhilaṣite 'rthe punas tato 'py adhike 'rthe cittarañjanātmako 'titṛṣṇāparanāmā, tābhyāṃ vivarjitaṃ balaṃ svadharmānuṣṭhānasāmarthyam ity arthaḥ"
+    ]
+   }
+  },
+  {
+   "unit": "dharmāviruddha",
+   "verse": "7.11",
+   "tokens": [
+    4
+   ],
+   "works": {
+    "sankara.gbh": [
+     "dharmāviruddhaḥ | dharmeṇa śāstrārthenāviruddho yaḥ prāṇiṣu bhūteṣu kāmaḥ, yathā dehadhāraṇamātrādyartho 'śanapānādiviṣayaḥ"
+    ],
+    "anandagiri.tika": [
+     "śāstrārthāviruddhakāmabhūte mayi",
+     "dharmāviruddhaṃ kāmamudāharati yatheti"
+    ],
+    "dhanapati.bhd": [
+     "dharmeṇa śāstravihitenāviruddhe dehadhāraṇārthe'śanapānādiviṣaye kāme",
+     "dharmāviruddhaṃ annapānādiviṣayaṃ kāmaṃ"
+    ],
+    "madhusudana.gud": [
+     "dharmo dharmaśāstraṃ tenāviruddho 'pratiṣiddho dharmānukūlo vā yo bhūteṣu prāṇiṣu kāmaḥ śāstrānumatajāyāputravittādiviṣayo 'bhilāṣaḥ",
+     "śāstrāviruddhakāmabhūte mayi"
+    ],
+    "nilakantha": [
+     "dharmāviruddhakāmarūpe mayi"
+    ],
+    "sridhara.sub": [
+     "dharmeṇāviruddhaḥ svadāreṣu putrotpādanamātropayogī kāmo"
+    ],
+    "desika.tc": [
+     "dharmāviruddhaḥ kāmaḥ svadāraprītyādiḥ"
+    ],
+    "madhva.gbh": [
+     "‘ dharmāviruddhaḥ ’ ‘ kāmarāgavivarjitam ’ ityādupāsanārtham",
+     "dharmāviruddhakāme'sāvupāsyaḥ kāmamicchatā"
+    ],
+    "jayatirtha.prd": [
+     "dharmāṇāṃ viśeṣaṇopādānaṃ tu kimarthamityata āha dharmeti",
+     "kāmādiṣu viśiṣṭaṃṣveva bhagavānupāsyaḥ na dharmaviruddheṣvaśuciṣviti jñāpanāya kāmādīnāṃ dharmāṇāṃ dharmāviruddhatvādiviśeṣaṇopādānamityarthaḥ"
+    ],
+    "abhinava.gas": [
+     "kāmaḥ icchā saṃvinmātrarūpā yasyā ghaṭapaṭādibhirdharmarūpairnāsti virodhaḥ| icchā hi sarvajña bhagavacchaktitayā anuyāyinī na kvacidvirudhyate dharmaistu āgantukairghaṭapaṭādibhirbhidyate",
+     "evaṃ vyākhyānaṃ tyaktvā ye parasparānupaghātakaṃ trivargaṃ seveta ityāśayena vyācakṣate te saṃpradāyakramamajānānāḥ"
+    ],
+    "purusottama": [
+     "dharmāviruddhaḥ dharmeṇa aviruddho bhūteṣu kāmo'smi| atrāyaṃ bhāvaḥ laukikakāmastu dharmaviruddho'sti yato'yaṃ rasaḥ svā'vivāhitāyāmeva bhavati prakaṭaḥ sarvadharmaviruddha eva| alaukikastu rasātmako dharmarūpa iti bhāvaḥ"
+    ],
+    "vallabha": [
+     "sa ca loke dharmavirodhīti tadvyāvṛttyarthamāha dharmāviruddha iti"
+    ],
+    "visvanatha.ssv": [
+     "dharmāviruddhaḥ svabhāryāyāṃ putrotpattimātropayogī"
+    ],
+    "baladeva.gbh": [
+     "dharmāviruddhaḥ svapatnyāṃ putrotpattimātrahetuḥ"
+    ]
+   }
+  },
+  {
+   "unit": "bhāvāḥ",
+   "verse": "7.12",
+   "tokens": [
+    3
+   ],
+   "works": {
+    "sankara.gbh": [
+     "sāttvikāḥ sattvanirvṛttā bhāvāḥ padārthāḥ",
+     "ye kecit prāṇināṃ svakarmavaśāt jāyante bhāvāḥ"
+    ],
+    "dhanapati.bhd": [
+     "sāttvikāḥ sattvodbhūtāḥ bhāvāḥ padārthāḥ"
+    ],
+    "madhusudana.gud": [
+     "bhāvāś cittapariṇāmāḥ sāttvikāḥ śamadamādayaḥ",
+     "athavā sāttvikā rājasās tāmasāś ca bhāvāḥ sarve 'pi jaḍavargā vyākhyeyā viśeṣahetvabhāvāt"
+    ],
+    "nilakantha": [
+     "sātvikāḥ dharmajñānavairāgyaiśvaryādayaḥ rājasāḥ lobhapravṛttyādayaḥ tāmasāḥ nidrālasyādayaḥ"
+    ],
+    "sridhara.sub": [
+     "sāttvikabhāvāḥ śamadamādayaḥ"
+    ],
+    "ramanuja.gbh": [
+     "jagati dehatvenendriyatvena bhogyatvena tattaddhtetutvena cāvasthitā ye bhavāḥ"
+    ],
+    "desika.tc": [
+     "ityādayaḥ sāttvikā bhāvāḥ",
+     "ityādayo rājasāḥ",
+     "ityādayastāmasāḥ"
+    ],
+    "abhinava.gas": [
+     "sattvādīni manmayāni"
+    ],
+    "purusottama": [
+     "sāttvikā eva bhāvā matsambandhidarśanena romāñcādayaḥ"
+    ],
+    "vallabha": [
+     "prākṛtā apyete matta eva matsatprakṛtiguṇakāryatvāt"
+    ],
+    "visvanatha.ssv": [
+     "sāttvabhāvāḥ śamadamādayo devādyāś ca"
+    ],
+    "baladeva.gbh": [
+     "sāttvikādayo bhāvāḥ prāṇināṃ śarīrendriyaviṣayātmanā takāraṇatvena cāvasthitās"
+    ]
+   }
+  },
+  {
+   "unit": "na tv ahaṃ teṣu",
+   "verse": "7.12",
+   "tokens": [
+    12,
+    13,
+    14,
+    15
+   ],
+   "works": {
+    "sankara.gbh": [
+     "na tv ahaṃ teṣu tadadhīnas tadvaśaḥ, yathā saṃsāriṇaḥ"
+    ],
+    "anandagiri.tika": [
+     "mama paramārthatvātteṣāṃ kalpitatvānna tadguṇadoṣau mayi syātāmityarthaḥ"
+    ],
+    "dhanapati.bhd": [
+     "natvahaṃ teṣu| yadyapi mattaste jāyante tathāpyahaṃ saṃsāriṇa iva tadadhīno na bhavāmi"
+    ],
+    "madhusudana.gud": [
+     "evam api na tv ahaṃ teṣu, matto jātatve 'pi tadvaśas tadvikārarūṣito"
+    ],
+    "nilakantha": [
+     "natvahaṃ teṣu te mayīti| yeṣvabādayaḥ protāsteṣu sūtrāvayavabhūteṣu rasādiṣvanṛtajaḍarūpeṣvabādhitātmacinmātrarūpo ghaṭaśarāvodañcanādāviva mṛt nāsmi",
+     "natvahaṃ teṣvityaṃśe virodhaparihāro yujyate"
+    ],
+    "sridhara.sub": [
+     "evam api teṣv ahaṃ na varte | jīvavat tadadhīno 'haṃ na bhavāmīty arthaḥ"
+    ],
+    "ramanuja.gbh": [
+     "na tv ahaṃ teṣu – nāhaṃ kadācid api tadāyattasthitiḥ"
+    ],
+    "desika.tc": [
+     "natvahaṃ teṣu ityatra vyāptipratikṣepabhramanirāsāyāhanāhamiti",
+     "tuśabdo'tra śaṅkānivṛttyarthaḥ"
+    ],
+    "madhva.gbh": [
+     "natvahaṃ teṣviti tadanādhāratvamucyate"
+    ],
+    "jayatirtha.prd": [
+     "iti kathamucyate ityata āha na tvahamiti|tadanādhāratvaṃ tadupajīvanena sthityabhāvaḥ"
+    ],
+    "abhinava.gas": [
+     "na tvahaṃ tanmayaḥ"
+    ],
+    "purusottama": [
+     "teṣu tatsāmarthyena ahaṃ tatprakāreṇa na prakaṭo bhavāmi",
+     "natvahaṃ jīvavatteṣūtpanneṣu rasayukto bhavāmīti"
+    ],
+    "vallabha": [
+     "evamapi teṣvahaṃ na varte jīvavattadāyatto na bhavāmītyarthaḥ",
+     "naśabdo'trāpi sambadhyate| te'pi mayi na"
+    ],
+    "visvanatha.ssv": [
+     "teṣv ahaṃ na varte"
+    ],
+    "baladeva.gbh": [
+     "na tv ahaṃ teṣu varte"
+    ]
+   }
+  }
+ ],
+ "disputes": [
+  {
+   "verse": "7.2",
+   "token": 3,
+   "work": "jayatirtha.prd",
+   "against": "sankara.gbh",
+   "excerpt": "ityetadapākartuṃ vijñānapadārthamāha",
+   "note": "Jayatīrtha against Śaṅkara on vijñāna (report §3)"
+  },
+  {
+   "verse": "7.5",
+   "token": 8,
+   "work": "vallabha",
+   "excerpt": "jīvībhūtāmiti syātputrībhūtaitivat",
+   "note": "Vallabha on jīvībhūta (report §3)"
+  },
+  {
+   "verse": "7.5",
+   "token": 8,
+   "work": "jayatirtha.prd",
+   "excerpt": "jīvatvaṃ prāptamiti vyākhyānanirāsārtham",
+   "note": "Jayatīrtha rejects 'jīvatvaṃ prāptam' (report §3)"
+  },
+  {
+   "verse": "7.11",
+   "token": 4,
+   "work": "abhinava.gas",
+   "excerpt": "saṃpradāyakramamajānānāḥ",
+   "note": "Abhinavagupta on dharma at 7.11 (report §3)"
+  },
+  {
+   "verse": "7.1",
+   "token": 6,
+   "work": "jayatirtha.prd",
+   "against": "bhaskara (not in the library)",
+   "excerpt": "bhāskaro vyākhyātavān",
+   "note": "Jayatīrtha's three-way construal of asaṃśayaṃ samagram (report §3)"
+  },
+  {
+   "verse": "7.3",
+   "token": 9,
+   "work": "desika.tc",
+   "excerpt": "vyāsabhīṣmādyanekadarśanādayuktā",
+   "note": "Deśika rejects 'one, not two' for kaścit (report §3)"
+  }
+ ],
+ "abhinava_1_1": [
+  {
+   "token": 0,
+   "pada": "dharmakṣetre",
+   "excerpt": "tadadhikāriśarīram"
+  },
+  {
+   "token": 1,
+   "pada": "kurukṣetre",
+   "excerpt": "kurūṇāṃ karaṇānāṃ"
+  },
+  {
+   "token": 4,
+   "pada": "māmakāḥ",
+   "excerpt": "avidyāpuruṣ"
+  },
+  {
+   "token": 5,
+   "pada": "pāṇḍavāś",
+   "excerpt": "śuddha"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "_about": "Hand verification of lexical.name_passages on the Gītā's 20 main names (2026-11-10, workstream E). Each verse name_passages marks as a hit is labelled by reading the BORI text: D = the epic says why the name is given (a derivation or the name taken at its meaning); N = the epic names the person so, without a reason; X = not a naming of this name (another person, another name, a birth notice). 'reference' lists the epic derivations of these names known to the labeller: the audit's starting points (MBh 4.39, 1.100.15-18, 5.68, 12.328) plus 12.330, 6.63.13, 12.200.16, 1.69.49 and 5.132.7, found by grep for naming words; it is not exhaustive. Names with no derivation in the epic (pārtha, kaunteya, guḍākeśa: patronymics and an epithet the epic does not explain) have none.",
+ "names": ["arjuna", "dhanaṃjaya", "pārtha", "kaunteya", "guḍākeśa", "savyasācin", "kirīṭin", "bhārata", "kṛṣṇa", "vāsudeva", "keśava", "mādhava", "madhusūdana", "janārdana", "hṛṣīkeśa", "govinda", "acyuta", "pāṇḍu", "dhṛtarāṣṭra", "saṃjaya"],
+ "labels": {
+  "arjuna": {"MBh 4.39.18": "D", "MBh 1.115.20": "N"},
+  "dhanaṃjaya": {"MBh 4.39.11": "D", "MBh 1.57.97": "X"},
+  "savyasācin": {"MBh 4.39.17": "D", "MBh 5.186.20": "N"},
+  "kirīṭin": {"MBh 4.39.15": "D"},
+  "bhārata": {"MBh 1.69.49": "D"},
+  "kṛṣṇa": {"MBh 4.39.20": "D", "MBh 3.250.5": "X", "MBh 5.68.5": "D"},
+  "vāsudeva": {"MBh 5.68.3": "D", "MBh 6.62.8": "N"},
+  "keśava": {"MBh 12.328.43": "D", "MBh 12.328.50": "N", "MBh 12.328.51": "N", "MBh 5.68.2": "X"},
+  "mādhava": {"MBh 5.68.4": "D"},
+  "madhusūdana": {"MBh 6.63.13": "D", "MBh 12.200.16": "D", "MBh 5.68.4": "D"},
+  "janārdana": {"MBh 6.63.13": "N", "MBh 5.68.6": "D"},
+  "hṛṣīkeśa": {"MBh 6.62.19": "X", "MBh 5.68.9": "D"},
+  "govinda": {"MBh 5.68.12": "X", "MBh 5.68.13": "D"},
+  "acyuta": {"MBh 12.330.16": "D"},
+  "pāṇḍu": {"MBh 1.100.17": "D"},
+  "dhṛtarāṣṭra": {"MBh 1.61.78": "N", "MBh 1.57.95": "X", "MBh 15.39.8": "N"},
+  "saṃjaya": {"MBh 5.132.7": "D"},
+  "pārtha": {}, "kaunteya": {}, "guḍākeśa": {}
+ },
+ "reference": {
+  "arjuna": ["MBh 4.39.18"], "dhanaṃjaya": ["MBh 4.39.11"], "savyasācin": ["MBh 4.39.17"], "kirīṭin": ["MBh 4.39.15"],
+  "bhārata": ["MBh 1.69.49"], "kṛṣṇa": ["MBh 4.39.20", "MBh 5.68.5"], "vāsudeva": ["MBh 5.68.3", "MBh 12.328.36"],
+  "keśava": ["MBh 12.328.43"], "mādhava": ["MBh 5.68.4"], "madhusūdana": ["MBh 5.68.4", "MBh 6.63.13", "MBh 12.200.16"],
+  "janārdana": ["MBh 5.68.6"], "hṛṣīkeśa": ["MBh 5.68.9", "MBh 12.330.2"], "govinda": ["MBh 5.68.13", "MBh 12.330.5"],
+  "acyuta": ["MBh 12.330.16"], "pāṇḍu": ["MBh 1.100.17"], "saṃjaya": ["MBh 5.132.7"]
+ },
+ "measured": {"hits": 33, "D": 19, "N": 8, "X": 6, "precision_D": 0.576, "precision_D_or_N": 0.818, "reference_found": "19 of 22", "missed": ["MBh 12.328.36 (vāsudeva)", "MBh 12.330.2 (hṛṣīkeśa)", "MBh 12.330.5 (govinda)"]}
+}

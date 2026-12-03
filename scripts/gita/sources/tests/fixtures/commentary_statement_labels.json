@@ -1,0 +1,1628 @@
+{
+ "_about": "Hand labels (one reader, Claude, 2026-11-11, not blind) of the statement items (construal, derivation, dispute sentences) that witnesses_for_word selects. OK = a statement about this word: its construal, its derivation or sense as a word, or a dispute naming another reading of it; W = about another word or the whole clause, or not a statement; U = uncertain (counted as not usable). tuning_7_1_3: every statement item for 7.1-7.3 as the final code selects them. sample_1 (seed 20261111) and sample_2 (seed 20261112): 40 random items each from the 173 other verses of the 200-label fixture, drawn from earlier versions of the code and then used to correct it (tuning data). sample_3 (seed 20261113): 40 random items drawn from the final code and labelled once, after the last change (held out).",
+ "tuning_7_1_3": [
+  {
+   "verse": "7.1",
+   "i": 1,
+   "pada": "āsaktamanāḥ",
+   "category": "construal",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "atīva ityāṅo'rthaḥ sambandhamātrasya yogānaṅgatvāditi bhāvaḥ",
+   "label": "OK"
+  },
+  {
+   "verse": "7.1",
+   "i": 4,
+   "pada": "yuñjan",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "yogopakārakaṃ bhajanīyaviṣayatattvajñānamihocyate na tu yogasya sākṣādanuṣṭhānamityabhiprāyeṇayuñjan iti śatrabhipretamāhayoktuṃ pravṛtta iti",
+   "label": "OK"
+  },
+  {
+   "verse": "7.1",
+   "i": 5,
+   "pada": "madāśrayaḥ",
+   "category": "construal",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "bhagavadāśrayatvaṃ sarvasādhāraṇaṃ kathaṃ yogino viśeṣaṇam",
+   "label": "U"
+  },
+  {
+   "verse": "7.1",
+   "i": 6,
+   "pada": "asaṃśayam",
+   "category": "construal",
+   "works": [
+    "Ānandagiri"
+   ],
+   "text": "asaṃśayamitipadasya kriyāviśeṣaṇatvaṃ viśadayan kriyāpadena saṃbandhaṃ kathayati saṃśayamiti",
+   "label": "OK"
+  },
+  {
+   "verse": "7.1",
+   "i": 6,
+   "pada": "asaṃśayam",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "asaṃśayaṃ samagram ityubhayaṃ kriyāviśeṣaṇam",
+   "label": "OK"
+  },
+  {
+   "verse": "7.1",
+   "i": 6,
+   "pada": "asaṃśayam",
+   "category": "construal",
+   "works": [
+    "Madhva"
+   ],
+   "text": "asaṃśayaṃ samagramiti kriyāviśeṣaṇam",
+   "label": "OK"
+  },
+  {
+   "verse": "7.1",
+   "i": 6,
+   "pada": "asaṃśayam",
+   "category": "disputes",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "asaṃśayaṃ samagraṃ ityubhayaṃ bhagavadviśeṣaṇatvena bhāskaro vyākhyātavān saṃśayarahitaṃ samagraṃ kṛtsnaṃ māṃ iti",
+   "label": "OK"
+  },
+  {
+   "verse": "7.1",
+   "i": 6,
+   "pada": "asaṃśayam",
+   "category": "disputes",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "saṃśayamantareṇa iti tannirāsārthamāha asaṃśayamiti tacca samagraṃ yathā bhavati tathetyarthaḥ",
+   "label": "OK"
+  },
+  {
+   "verse": "7.1",
+   "i": 7,
+   "pada": "samagram",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "asaṃśayaṃ samagram ityubhayaṃ kriyāviśeṣaṇam",
+   "label": "OK"
+  },
+  {
+   "verse": "7.1",
+   "i": 7,
+   "pada": "samagram",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "samagraśabdo nissaṃśayatvāya sarvaprakāraviśiṣṭatvapara iti darśayituṃsakalapadam viśeṣadarśanena hi saṃśayanivṛttiḥ",
+   "label": "OK"
+  },
+  {
+   "verse": "7.1",
+   "i": 7,
+   "pada": "samagram",
+   "category": "construal",
+   "works": [
+    "Madhva"
+   ],
+   "text": "asaṃśayaṃ samagramiti kriyāviśeṣaṇam",
+   "label": "OK"
+  },
+  {
+   "verse": "7.1",
+   "i": 7,
+   "pada": "samagram",
+   "category": "disputes",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "asaṃśayaṃ samagraṃ ityubhayaṃ bhagavadviśeṣaṇatvena bhāskaro vyākhyātavān saṃśayarahitaṃ samagraṃ kṛtsnaṃ māṃ iti",
+   "label": "OK"
+  },
+  {
+   "verse": "7.1",
+   "i": 7,
+   "pada": "samagram",
+   "category": "disputes",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "saṃśayamantareṇa iti tannirāsārthamāha asaṃśayamiti tacca samagraṃ yathā bhavati tathetyarthaḥ",
+   "label": "OK"
+  },
+  {
+   "verse": "7.2",
+   "i": 0,
+   "pada": "jñānam",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "jñānavijñānaśabdayoḥ paunaruktyavyudāsāya upasargasiddhaṃ viśeṣaṃ darśayati vijñānaṃ viviktākāraviṣayaṃ jñānamiti",
+   "label": "OK"
+  },
+  {
+   "verse": "7.2",
+   "i": 3,
+   "pada": "savijñānam",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "jñānavijñānaśabdayoḥ paunaruktyavyudāsāya upasargasiddhaṃ viśeṣaṃ darśayati vijñānaṃ viviktākāraviṣayaṃ jñānamiti",
+   "label": "OK"
+  },
+  {
+   "verse": "7.2",
+   "i": 3,
+   "pada": "savijñānam",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "anavadhikātiśayāsaṅkhyeyakalyāṇaguṇagaṇaścānantamahāvibhūtiśceti pṛthagbahuvrīhibhyāmjñānaṃ tu vijñānaguṇopapannaṃ karmāśubhaṃ paśyati varjanīyam ityatrāpi vijñānaśabdenaitadeva vivakṣitam atiśayita viṣayajñānasyānyānādarahetutvāt",
+   "label": "OK"
+  },
+  {
+   "verse": "7.2",
+   "i": 3,
+   "pada": "savijñānam",
+   "category": "disputes",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "etena vijñānaśabdasyātra nididhyāsanaviṣayatvaṃ paroktaṃ pratyuktam",
+   "label": "OK"
+  },
+  {
+   "verse": "7.2",
+   "i": 3,
+   "pada": "savijñānam",
+   "category": "disputes",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "savijñānaṃ svānubhavasaṃyuktaṃ (śāṃ.bhā.) ityetadapākartuṃ vijñānapadārthamāha vijñānamiti",
+   "label": "OK"
+  },
+  {
+   "verse": "7.2",
+   "i": 4,
+   "pada": "idam",
+   "category": "construal",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "māmiti svasya prakṛtatvāt tatsambandhitvena jñānamapi prakṛtamiti bhāvaḥ",
+   "label": "OK"
+  },
+  {
+   "verse": "7.3",
+   "i": 0,
+   "pada": "manuṣyāṇām",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "manuṣyaśabdo'tra na jātiviśeṣābhiprāyaḥ devādīnāmapyadhikārasya śārīrake samarthitatvāt",
+   "label": "OK"
+  },
+  {
+   "verse": "7.3",
+   "i": 1,
+   "pada": "sahasreṣu",
+   "category": "construal",
+   "works": [
+    "Ānandagiri"
+   ],
+   "text": "sahasraśabdasya bahuvācakatvamupetya vyākaroti anekeṣviti",
+   "label": "OK"
+  },
+  {
+   "verse": "7.3",
+   "i": 3,
+   "pada": "cit",
+   "category": "disputes",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "kaścidvettyeveti vivakṣā cātra nirarthakā daurlabhyavacanaviruddhā ca ato'rthasvabhāvādvakṣyamāṇasaṃvādācca phalitaṃ durlabhatvābhiprāyaṃ darśayati na kaściditi",
+   "label": "W"
+  },
+  {
+   "verse": "7.3",
+   "i": 5,
+   "pada": "siddhaye",
+   "category": "disputes",
+   "works": [
+    "Dhanapati"
+   ],
+   "text": "apare tu siddhaye ātmajñānāya yatate",
+   "label": "OK"
+  },
+  {
+   "verse": "7.3",
+   "i": 10,
+   "pada": "cit",
+   "category": "disputes",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "kaścinmāṃ vetti ityatra kaścideva vetti na dvāviti vivakṣā vyāsabhīṣmādyanekadarśanādayuktā",
+   "label": "OK"
+  },
+  {
+   "verse": "7.3",
+   "i": 10,
+   "pada": "cit",
+   "category": "disputes",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "kaścidvettyeveti vivakṣā cātra nirarthakā daurlabhyavacanaviruddhā ca ato'rthasvabhāvādvakṣyamāṇasaṃvādācca phalitaṃ durlabhatvābhiprāyaṃ darśayati na kaściditi",
+   "label": "OK"
+  },
+  {
+   "verse": "7.3",
+   "i": 12,
+   "pada": "vetti",
+   "category": "disputes",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "kaścinmāṃ vetti ityatra kaścideva vetti na dvāviti vivakṣā vyāsabhīṣmādyanekadarśanādayuktā",
+   "label": "W"
+  },
+  {
+   "verse": "7.3",
+   "i": null,
+   "pada": null,
+   "category": "verse_construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "tattvataḥ iti viśiṣṭaṃ vedanaṃ sāmānyato'pi vedanamātre satyeva hi bhavati atoyatatāmapi siddhānāṃ kaścinmāṃ vettimadvidheṣu kaścinmāṃ tattvato vetti iti vākyadvayaṃ vivakṣitamityabhiprāyeṇasiddhiparyantaṃ yatamānānāmityādivākyabhedaḥ",
+   "label": "OK"
+  }
+ ],
+ "sample_1": [
+  {
+   "verse": "18.9",
+   "i": 1,
+   "pada": "iti",
+   "category": "construal",
+   "works": [
+    "Rāmānuja"
+   ],
+   "text": "nityanaimittikamahāyajñādivarṇāśramavihitaṃ karma madārādhanarūpatayā kāryaṃ svayaṃprayojanam iti matvā saṅgam karmaṇi mamatāṃ phalaṃ ca tyaktvā yat kriyate, sa tyāgaḥ sāttviko mataḥ, sa sattvamūlaḥ, yathāvasthitaśāstrārthajñānamūla ityarthaḥ",
+   "label": "W"
+  },
+  {
+   "verse": "9.19",
+   "i": 11,
+   "pada": "ca",
+   "category": "construal",
+   "works": [
+    "Baladeva Vidyābhūṣaṇa"
+   ],
+   "text": "gatiḥ sādhyasādhanabhūtā gamyata iyam anayā ca iti nirukteḥ",
+   "label": "W"
+  },
+  {
+   "verse": "13.24",
+   "i": 9,
+   "pada": "karmayogena",
+   "category": "disputes",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "dhyānenetyatra dhyānādīnāṃ kevalānāmeveśvaradarśanasādhanatvamucyata ityanyathāpratītinirāsārthamāha – karmiṇāmiti",
+   "label": "W"
+  },
+  {
+   "verse": "6.3",
+   "i": 0,
+   "pada": "ārurukṣoḥ",
+   "category": "disputes",
+   "works": [
+    "Dhanapati"
+   ],
+   "text": "yattu manernididhyāsanākhyajñānayogavataḥ śravaṇamananakrameṇa yogamārurukṣoriti tanna",
+   "label": "OK"
+  },
+  {
+   "verse": "18.14",
+   "i": 5,
+   "pada": "pṛthagvidham",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "karmahetuṣūpādīyamāneṣupṛthagvidham iti viśeṣaṇaṃ tadupayuktavyāpārākhyavidhāparamityāhakarmaniṣpattau pṛthagvyāpāramiti",
+   "label": "OK"
+  },
+  {
+   "verse": "13.2",
+   "i": 5,
+   "pada": "sarvakṣetreṣu",
+   "category": "disputes",
+   "works": [
+    "Śaṅkara"
+   ],
+   "text": "sarvam etad anupapannam ātmeśvaraikatve",
+   "label": "W"
+  },
+  {
+   "verse": "4.24",
+   "i": 0,
+   "pada": "brahmārpaṇam",
+   "category": "construal",
+   "works": [
+    "Ānandagiri"
+   ],
+   "text": "kartrā hūyata iti saṃbandhaḥ",
+   "label": "W"
+  },
+  {
+   "verse": "6.8",
+   "i": 7,
+   "pada": "samaloṣṭrāśmakāñcanaḥ",
+   "category": "disputes",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "atra bhāskaro'nvayamapaśyanparamātmā samāhitaḥ iti sampradāyāgataṃ pāṭhaṃ visṛjyaparātmasu samā matiḥ iti pāṭhāntaraṃ prakalpyasamā matiḥ iti tu āvartya saptamyā anvayamuktvā pūrvapāṭhe'nvayābhāva ityavādīt tadanena nāpahasitaṃ bhavati",
+   "label": "W"
+  },
+  {
+   "verse": "3.29",
+   "i": 1,
+   "pada": "guṇasammūḍhāḥ",
+   "category": "construal",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "prakṛterguṇasammūḍhāḥ ityatra guṇaśabdasya vivakṣitamarthaṃ vadan vigrahaṃ darśayati prakṛteriti",
+   "label": "OK"
+  },
+  {
+   "verse": "2.45",
+   "i": 5,
+   "pada": "nirdvaṃdvaḥ",
+   "category": "construal",
+   "works": [
+    "Nīlakaṇṭha"
+   ],
+   "text": "sukhaduḥkhe mānāpamānau śatrumitre śītoṣṇe ityādīni dvandvāni sapratipakṣapadārtharūpāṇi tebhyo nirgato nirdvandvaḥ",
+   "label": "OK"
+  },
+  {
+   "verse": "18.28",
+   "i": 0,
+   "pada": "ayuktaḥ",
+   "category": "disputes",
+   "works": [
+    "Puruṣottama"
+   ],
+   "text": "ayuktaḥ pūrvāparānusandhānarahitaḥ? prākṛtaḥ prakṛtijanyasadbhāvarahitaḥ? stabdhaḥ anamraḥ? śaṭho dhūrtaḥ? naikṛtikaḥ sarvāvamānī kṛtāvamānī vā? alasaḥ anudyamī? viṣādī akāryaśocanasvabhāvaḥ? dīrghasūtrī kṣaṇasādhyakāryasya māsasampādanaśīla etādṛśaḥ karttā tāmasa ucyate",
+   "label": "W"
+  },
+  {
+   "verse": "18.40",
+   "i": 3,
+   "pada": "pṛthivyām",
+   "category": "construal",
+   "works": [
+    "Dhanapati"
+   ],
+   "text": "ācāryaistu tṛtīyavāśabdābhāvātpṛthivīvivarātmakasya pātālasyāpi pṛthivīśabdena saṃgrahasaṃbhavātpratyojanaśūnyakliṣṭakalpanāyā ayuktatvāccaivaṃ na vyākhyātam",
+   "label": "OK"
+  },
+  {
+   "verse": "8.27",
+   "i": 3,
+   "pada": "pārtha",
+   "category": "disputes",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "naite sṛtī pārtha iti mārgajñānamātreṇa mohābhāvo'bhidhīyata iti pratītinirāsārthamāha – ete iti",
+   "label": "W"
+  },
+  {
+   "verse": "5.1",
+   "i": 3,
+   "pada": "punaḥ",
+   "category": "construal",
+   "works": [
+    "Ānandagiri"
+   ],
+   "text": "itiśabdo vākyabhedaprasaṅgahetudyotanārthaḥ",
+   "label": "W"
+  },
+  {
+   "verse": "10.27",
+   "i": 7,
+   "pada": "narāṇām",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "narādhipaśabdenaiva nirvāhakatvalakṣaṇo'tiśayaḥ siddhaḥ",
+   "label": "W"
+  },
+  {
+   "verse": "15.15",
+   "i": 8,
+   "pada": "apohanam",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "apoḍhadoṣaḥ ityādiprayogānusāreṇāpohanaśabdasya nivṛttiparatvam? nivṛtteḥ pratiyogisākāṅkṣatvena prakṛtajñānapratiyogikatvaṃ cābhipretyāhaapohanaṃ jñānanivṛttiriti",
+   "label": "OK"
+  },
+  {
+   "verse": "4.24",
+   "i": 1,
+   "pada": "brahmahaviḥ",
+   "category": "construal",
+   "works": [
+    "Baladeva Vidyābhūṣaṇa"
+   ],
+   "text": "vijñānaṃ brahma ced veda ity ādau jīve brahmaśabdaḥ",
+   "label": "OK"
+  },
+  {
+   "verse": "9.31",
+   "i": 2,
+   "pada": "dharmātmā",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "nanvatra dharmaśabdo varṇāśramadharmamātraparaḥ kiṃ na syāt ityatrāhaevaṃ rūpeti",
+   "label": "OK"
+  },
+  {
+   "verse": "6.27",
+   "i": 1,
+   "pada": "hi",
+   "category": "construal",
+   "works": [
+    "Madhusūdana Sarasvatī"
+   ],
+   "text": "manas tadvṛttyor abhāve suṣuptau svarūpasukhāvirbhāvaprasiddhiṃ dyotayati hiśabdaḥ",
+   "label": "OK"
+  },
+  {
+   "verse": "3.30",
+   "i": 2,
+   "pada": "karmāṇi",
+   "category": "disputes",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "karmāṇi parameśvarātmakatva pratipadyanta tatprāptaye kalpyanta ityadhyātmacetaseti vyākhyānamaśābdamiti bhāvena vyācaṣṭe ātmānamiti",
+   "label": "OK"
+  },
+  {
+   "verse": "6.29",
+   "i": 4,
+   "pada": "ātmani",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "nanvanyonyādhārādheyabhāvaḥ kathamupapadyate kathaṃ cāṇoḥ svātmanaḥ sarvabhūtasthatvaṃ viprakīrṇadeśāvasthitānāṃ ca sarvabhūtānāṃ kathamekadeśasthite svātmani sthitiḥ ato'yamātmaśabdaḥ paramātmaviṣayaḥ syāditi tatrāha sarvabhūtasamānākāramiti",
+   "label": "OK"
+  },
+  {
+   "verse": "3.42",
+   "i": 11,
+   "pada": "buddheḥ",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "ataḥ sa evātra sarvapradhānatayāyo buddheḥ paratastu saḥ iti nirdeśamarhati anyathā sa iti śabdasya viśeṣyamaupaniṣadaṃ dūrasthaṃ syāt yadi tvātmā'pyatra niyantavyatayā'bhimataḥ tadāindriyāṇi mano buddhiḥ [cite BhG 3.40] ityatrāpyātmāpyadhiṣṭhānatayā vyapadiśyeta na caitat tathākṛtam",
+   "label": "W"
+  },
+  {
+   "verse": "2.60",
+   "i": 2,
+   "pada": "api",
+   "category": "construal",
+   "works": [
+    "Ānandagiri"
+   ],
+   "text": "apiśabdasya prayatnaṃ kurvato'pīti saṃbandhaṃ gṛhītvā saṃbandhāntaramāha puruṣasyeti",
+   "label": "OK"
+  },
+  {
+   "verse": "18.18",
+   "i": 9,
+   "pada": "trividhaḥ",
+   "category": "construal",
+   "works": [
+    "Madhusūdana Sarasvatī"
+   ],
+   "text": "vidhiśabdasya cākhyātatvena daśalakārasādhāraṇenopādhinā puruṣapravṛttirūpārthabhāvanāṃprati vācakatvaṃ tajjñānahetutvamiti yāvat",
+   "label": "W"
+  },
+  {
+   "verse": "13.4",
+   "i": 3,
+   "pada": "chandobhiḥ",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "svarūpavaividhyasyachandobhiḥ iti bahuvacanenaiva lābhāt vividhaśabdaḥ prakṛtapratipādyaprakāravaividhyapara ityabhiprāyeṇāha – pṛthagvidhairiti",
+   "label": "OK"
+  },
+  {
+   "verse": "4.12",
+   "i": 8,
+   "pada": "mānuṣe",
+   "category": "construal",
+   "works": [
+    "Rāmānuja"
+   ],
+   "text": "manuṣyalokaśabdaḥ svargādīnām api pradarśanārthaḥ",
+   "label": "OK"
+  },
+  {
+   "verse": "4.24",
+   "i": 0,
+   "pada": "brahmārpaṇam",
+   "category": "construal",
+   "works": [
+    "Ānandagiri"
+   ],
+   "text": "arpaṇaśabdasya karaṇāviṣayatvaṃ darśayannarpaṇaṃ brahmeti padadvayapakṣe sāmānādhikaraṇyaṃ sādhayati yeneti",
+   "label": "OK"
+  },
+  {
+   "verse": "17.26",
+   "i": 12,
+   "pada": "yujyate",
+   "category": "construal",
+   "works": [
+    "Rāmānuja"
+   ],
+   "text": "tathā kenacit puruṣeṇānuṣṭhite laukike praśaste kalyāṇe karmaṇi satkarmedam iti sacchabdo yujyate prayujyate ityarthaḥ",
+   "label": "OK"
+  },
+  {
+   "verse": "8.3",
+   "i": 6,
+   "pada": "bhūtabhāvodbhavakaraḥ",
+   "category": "construal",
+   "works": [
+    "Viśvanātha Cakravartin"
+   ],
+   "text": "karmaśabdena jīvasya saṃsāra ucyata ity arthaḥ",
+   "label": "W"
+  },
+  {
+   "verse": "11.42",
+   "i": 9,
+   "pada": "vā",
+   "category": "construal",
+   "works": [
+    "Śaṅkara"
+   ],
+   "text": "athavāpi he 'cyuta ! tat samakṣam, tacchabdaḥ kriyāviśeṣaṇārthaḥ, pratyakṣaṃ vāsatkṛto 'si tat sarvam aparādhajātaṃ kṣāmaye kṣamāṃ kāraye tvām aham aprameyaṃ pramāṇātītam",
+   "label": "W"
+  },
+  {
+   "verse": "18.45",
+   "i": 1,
+   "pada": "sve",
+   "category": "construal",
+   "works": [
+    "Nīlakaṇṭha"
+   ],
+   "text": "sve sve manvādibhirukte'dhyāpanādau asādhāraṇe śamadamādau sādhāraṇe ca karmaṇi abhirato niṣṭhāvan saṃsiddhiṃ jñānayogyatāṃ labhate naraḥ",
+   "label": "W"
+  },
+  {
+   "verse": "18.18",
+   "i": 8,
+   "pada": "iti",
+   "category": "construal",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "kutaḥ iti hetorityanvayaḥ",
+   "label": "W"
+  },
+  {
+   "verse": "18.18",
+   "i": 8,
+   "pada": "iti",
+   "category": "construal",
+   "works": [
+    "Madhusūdana Sarasvatī"
+   ],
+   "text": "nanu ya eva laukikāḥ śabdāsta eva vaidikāsta eva cāmīṣāmarthā iti nyāyādvidhiśabdasya loke yatra śaktirgṛhītā vede'pi tadarthakenaiva tena bhavitavyaṃ? loke ca preṣaṇādipuruṣadharmavācitvaṃ klṛptamiti vede śabdabhāvanāvācitvaṃ kathamupapadyate",
+   "label": "W"
+  },
+  {
+   "verse": "4.28",
+   "i": 2,
+   "pada": "yogayajñāḥ",
+   "category": "construal",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "anena nāyaṃ yajñaśabdo bhāvārthaḥ kintu kartrarthaḥ",
+   "label": "OK"
+  },
+  {
+   "verse": "6.32",
+   "i": 7,
+   "pada": "vā",
+   "category": "construal",
+   "works": [
+    "Dhanapati"
+   ],
+   "text": "vāśabdau cārthe",
+   "label": "OK"
+  },
+  {
+   "verse": "6.6",
+   "i": 5,
+   "pada": "ātmā",
+   "category": "construal",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "na dvitīyaḥ ātmaśabdasya jīvavācitve vā manovācitve vā saṃsāriṇi tadabhāvasyāsambhavādityata āha anātmana iti",
+   "label": "OK"
+  },
+  {
+   "verse": "6.6",
+   "i": 5,
+   "pada": "ātmā",
+   "category": "construal",
+   "works": [
+    "Dhanapati"
+   ],
+   "text": "anyathā ātmaśabdasya mukhyāmukhyavṛttyā bahvarthakatvādanyadapi kiṃcitkalpayituṃ śakyam",
+   "label": "OK"
+  },
+  {
+   "verse": "17.26",
+   "i": 2,
+   "pada": "ca",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "trayāṇāṃ tribhiranvaye pratipipādayiṣitesadbhāve sādhubhāve ca ityaprastutopanyāsaḥ kimarthaḥ ityatrā''ha – athaiṣāmiti",
+   "label": "W"
+  },
+  {
+   "verse": "14.27",
+   "i": 1,
+   "pada": "hi",
+   "category": "disputes",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "brahmaṇo hi ityetatparabrahmaṇo hi iti vyācakṣate (śāṃ.) tadasat? pratiṣṭhā'hamiti vacanāt",
+   "label": "W"
+  },
+  {
+   "verse": "6.19",
+   "i": 8,
+   "pada": "yatacittasya",
+   "category": "disputes",
+   "works": [
+    "Dhanapati"
+   ],
+   "text": "nahi yogenātmākāratā cittasya saṃpādyate kiṃtu svataevātmākārasya sato nātmākāratā nivartyata iti tasmāddārṣṭāntikalābhapratipādanārthamātmapadamiti pratyuktam",
+   "label": "W"
+  }
+ ],
+ "sample_2": [
+  {
+   "verse": "5.29",
+   "i": 2,
+   "pada": "sarvalokamaheśvaram",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "bhagavatsamānādhikaraṇatayā sarvalokapratisambandhikatayā ca maheśvaraśabdasyātra na rūḍhiviśeṣeṇa pravṛttirityāha sarveṣāṃ lokeśvarāṇāmapīti",
+   "label": "OK"
+  },
+  {
+   "verse": "14.6",
+   "i": 5,
+   "pada": "sukhasaṅgena",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "na kāṅkṣe vijayam [cite 1.31] ityādivadatastava na saṅga ityabhiprāyeṇānaghaśabdaḥ",
+   "label": "W"
+  },
+  {
+   "verse": "5.25",
+   "i": 0,
+   "pada": "labhante",
+   "category": "construal",
+   "works": [
+    "Dhanapati"
+   ],
+   "text": "brahma nirvāṇaṃ labhanta ityanvayaḥ",
+   "label": "OK"
+  },
+  {
+   "verse": "9.19",
+   "i": 10,
+   "pada": "mṛtyuḥ",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "mṛtikāraṇābhidhāyimṛtyuśabdasahaprayogāt mṛtipratibandhakamātraviṣayo'yamamṛtaśabdaḥ sudhāparatve tu viṣeṇa saha paṭhitavyam amṛtasahapāṭhācca mṛtyuśabdasya vaivasvatādiparatvamayuktamityabhiprāyeṇāha – yeneti",
+   "label": "OK"
+  },
+  {
+   "verse": "6.8",
+   "i": 0,
+   "pada": "jñānavijñānatṛptātmā",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "jñānavijñānaśabdayoḥ paunaruktyavyudāsāyopasargadyotitaṃ viṣayaviśeṣaṃ vyañjayatiātmasvarūpetyādinā",
+   "label": "OK"
+  },
+  {
+   "verse": "17.26",
+   "i": 4,
+   "pada": "iti",
+   "category": "construal",
+   "works": [
+    "Puruṣottama"
+   ],
+   "text": "sadbhāve āstikyabhāve sādhubhāve uttamatvabhāve casat ityetannāma prayujyate tathā praśaste karmaṇi bhagavadarthake karmaṇi he pārthasat itiśabdo yujyate yukto bhavatīti bhāvaḥ",
+   "label": "W"
+  },
+  {
+   "verse": "3.29",
+   "i": 0,
+   "pada": "prakṛteḥ",
+   "category": "construal",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "nityasāpekṣatvādguṇaśabdasya nāsāmarthyamiti pradarśanāyaprakṛteḥ ityanuvādaḥ",
+   "label": "OK"
+  },
+  {
+   "verse": "6.6",
+   "i": 12,
+   "pada": "varteta",
+   "category": "construal",
+   "works": [
+    "Śaṅkara"
+   ],
+   "text": "anātmanas tv ajitātmanas tu śatrutve śatrubhāve varteta ātmaiva śatruvat, yathānātmā śatrur ātmano 'pakārī, tathātmā ātmano 'pakāre varteta ity arthaḥ",
+   "label": "W"
+  },
+  {
+   "verse": "11.34",
+   "i": 7,
+   "pada": "tathā",
+   "category": "construal",
+   "works": [
+    "Madhusūdana Sarasvatī"
+   ],
+   "text": "tathāśabdena karṇe 'pi",
+   "label": "OK"
+  },
+  {
+   "verse": "8.26",
+   "i": 12,
+   "pada": "punaḥ",
+   "category": "construal",
+   "works": [
+    "Ānandagiri"
+   ],
+   "text": "ārohāvarohayorabhyāsavācinā punaḥśabdena saṃsārasyānāditvaṃ sūcyate",
+   "label": "OK"
+  },
+  {
+   "verse": "4.28",
+   "i": 2,
+   "pada": "yogayajñāḥ",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "nanviha yogaśabdaḥ sākṣādyoge karmayogamātre vā kiṃ na vartate ityatrāha iheti",
+   "label": "OK"
+  },
+  {
+   "verse": "13.21",
+   "i": 1,
+   "pada": "prakṛtisthaḥ",
+   "category": "disputes",
+   "works": [
+    "Baladeva Vidyābhūṣaṇa"
+   ],
+   "text": "tac ca prakṛter iti yad uktaṃ tat tu tadvṛttiprācuryād eva yathā kareṇa bibhrati puruṣe karo bibhartīti vyapadeśas tathā prakṛtyā kurvati puruṣe prakṛtiḥ karotīti sa bhaved ity eke, prākṛtair dehādibhir yuktasyaiva puruṣasya yajñayuddhādikarmakartṛtvaṃ, na tu tair viyuktasya śuddhasyety ataḥ prakṛtes tad ity apare",
+   "label": "U"
+  },
+  {
+   "verse": "15.19",
+   "i": 0,
+   "pada": "yaḥ",
+   "category": "construal",
+   "works": [
+    "Baladeva Vidyābhūṣaṇa"
+   ],
+   "text": "evaṃ maduktaniruktyā na tv aśvakarṇādivat saṃjñāmātratvena",
+   "label": "W"
+  },
+  {
+   "verse": "5.25",
+   "i": 5,
+   "pada": "yatātmānaḥ",
+   "category": "construal",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "āyataśabdasya ātmaśabdasya cānekārthatvāt āyatātmāna ityetadvyācaṣṭe dīrgheti",
+   "label": "OK"
+  },
+  {
+   "verse": "6.6",
+   "i": 2,
+   "pada": "ātmanaḥ",
+   "category": "construal",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "na dvitīyaḥ ātmaśabdasya jīvavācitve vā manovācitve vā saṃsāriṇi tadabhāvasyāsambhavādityata āha anātmana iti",
+   "label": "OK"
+  },
+  {
+   "verse": "13.22",
+   "i": 8,
+   "pada": "ca",
+   "category": "construal",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "caśabdasya tatra sattve cetyanvayaḥ",
+   "label": "OK"
+  },
+  {
+   "verse": "11.21",
+   "i": 10,
+   "pada": "svasti",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "jitaṃ te [cite bhāga.3.13.344.24.33] ityādivat bhaktiparavaśānāṃ maṅgalāśāsanaṃ vā? sevyasandarśanamātre sevakasya vaktavyaḥ svastiśabdaḥ stutistu tadanantaraṃ guṇaprakarṣoktiḥ",
+   "label": "OK"
+  },
+  {
+   "verse": "11.34",
+   "i": 17,
+   "pada": "yudhyasva",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "dharmādharmabhayādikaṃ tu pṛṣṭhataḥ karomi droṇādayo hi taistairhetubhirdurjayāḥ śatravaḥ yuddhasiddhiśca cañcaleti bhīrurasmīti yadi bravīṣi? tarhi mā bhaiṣīrityabhiprāyeṇamā vyathiṣṭhāḥyudhyasva ityādikamucyata ityāhayatasta iti",
+   "label": "U"
+  },
+  {
+   "verse": "2.12",
+   "i": 1,
+   "pada": "tu",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "anabhimatapakṣaniṣedhāya vyatirekarūpe'pi vākye tuśabdadyotitamanvayamāha apitvāsamiti",
+   "label": "OK"
+  },
+  {
+   "verse": "15.2",
+   "i": 13,
+   "pada": "anubandhīni",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "samānādhikaraṇasamāsaucityāt karmaṇāmeva ca sarvatra mūlatvopapattestadanubandhināṃ guṇānāmanyeṣāṃ vā mūlatvanirdeśāyogamabhipretyāhakarmāṇyevānubandhīnīti",
+   "label": "OK"
+  },
+  {
+   "verse": "7.14",
+   "i": 5,
+   "pada": "māyā",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "māyāśabdasya parābhimatamarthaṃ dūṣayiṣyan svābhimatamarthaṃ tāvadāhaasyā iti",
+   "label": "OK"
+  },
+  {
+   "verse": "2.67",
+   "i": 9,
+   "pada": "prajñām",
+   "category": "disputes",
+   "works": [
+    "Nīlakaṇṭha"
+   ],
+   "text": "anye tu indriyāṇāṃ madhye yadindriyamanulakṣīkṛtya manaḥ pravartate tadindriyamasya sādhakasya manaso vā prajñāṃ haratīti yojayanti",
+   "label": "OK"
+  },
+  {
+   "verse": "15.16",
+   "i": 4,
+   "pada": "kṣaraḥ",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "nāpi hiraṇyagarbhādiḥ? tasya dehasambandhitvena kṣaraśabdanirdiṣṭatvāt nāpi muktātmā? rūḍhyādyaviṣayatvādityatastatra yogavṛttimabhipretya muktātmapara ityāha – acitsaṃsargaviyukta iti",
+   "label": "OK"
+  },
+  {
+   "verse": "18.63",
+   "i": 5,
+   "pada": "guhyataram",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "vimṛśyaitadaśeṣeṇa yathecchasi tathā kuru ityanantaravākyaparāmarśasvārasyādgītāśāstroktaṃ kṛtsnamiha guhyataraśabdena vivakṣitamiti gamyate",
+   "label": "OK"
+  },
+  {
+   "verse": "3.29",
+   "i": 3,
+   "pada": "guṇakarmasu",
+   "category": "construal",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "viṣayādītyuktyā guṇaśabdo'tra viṣayārtha iti darśayati",
+   "label": "OK"
+  },
+  {
+   "verse": "8.4",
+   "i": 10,
+   "pada": "dehe",
+   "category": "construal",
+   "works": [
+    "Madhva"
+   ],
+   "text": "anyo'dhiyajño'gnyādiḥ prasiddaḥ iti deha iti viśeṣaṇam",
+   "label": "OK"
+  },
+  {
+   "verse": "15.16",
+   "i": 13,
+   "pada": "akṣaraḥ",
+   "category": "construal",
+   "works": [
+    "Viśvanātha Cakravartin"
+   ],
+   "text": "akṣaraṃ brahma paramam iti smṛteś ca akṣaraśabdo brahmavācaka eva dṛṣṭaḥ",
+   "label": "OK"
+  },
+  {
+   "verse": "2.11",
+   "i": 3,
+   "pada": "prajñāvādān",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "atra prakṛṣṭajñānavācinā prajñāśabdena dehātmanoḥ svabhāvajñānamucyate",
+   "label": "OK"
+  },
+  {
+   "verse": "3.17",
+   "i": 5,
+   "pada": "ātmatṛptaḥ",
+   "category": "construal",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "alambuddhiriti pāṭhe tṛptaśabdārtha iti śeṣaḥ",
+   "label": "OK"
+  },
+  {
+   "verse": "18.9",
+   "i": 14,
+   "pada": "tyāgaḥ",
+   "category": "disputes",
+   "works": [
+    "Abhinavagupta"
+   ],
+   "text": "ata eva āha – rājasaṃ tāmasaṃ ca tyāgaṃ kṛtvā na kaścit [ tyāga ] phalasaṃbandhaḥ? iti",
+   "label": "W"
+  },
+  {
+   "verse": "8.3",
+   "i": 6,
+   "pada": "bhūtabhāvodbhavakaraḥ",
+   "category": "construal",
+   "works": [
+    "Ānandagiri"
+   ],
+   "text": "svakīyo bhāvaḥ svabhāvaḥ śrotrādikaraṇagrāmaḥ sa cātmani dehe'haṃpratyayavedyo vartata ityamuṃ pratibhāsaṃ vyāvartya svabhāvapadaṃ gṛhṇāti – svo bhāva iti",
+   "label": "W"
+  },
+  {
+   "verse": "5.1",
+   "i": 1,
+   "pada": "karmaṇām",
+   "category": "construal",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "karmayogaṃ iti vadatākarmaṇāṃ ityetadyogaśabdena sambadhyata ityuktaṃ bhavati",
+   "label": "OK"
+  },
+  {
+   "verse": "10.17",
+   "i": 5,
+   "pada": "sadā",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "yogiśabdaḥ prakaraṇaviśeṣāttvāṃ sadā paricintayan ityādeḥ sāmarthyācca yogiviśeṣaviṣaya ityāha – bhaktiyoganiṣṭhaḥ sanniti",
+   "label": "W"
+  },
+  {
+   "verse": "9.17",
+   "i": 1,
+   "pada": "aham",
+   "category": "construal",
+   "works": [
+    "Madhusūdana Sarasvatī"
+   ],
+   "text": "etad ekaikajñānam api bhagavadupāsanam iti kathayituṃ pratyekam ahaṃśabdaḥ",
+   "label": "OK"
+  },
+  {
+   "verse": "7.8",
+   "i": 9,
+   "pada": "śabdaḥ",
+   "category": "construal",
+   "works": [
+    "Abhinavagupta"
+   ],
+   "text": "yaḥ śabda iti sarvasyaiva śabdasya nabhoguṇatvāt atrāvadhāraṇam",
+   "label": "OK"
+  },
+  {
+   "verse": "2.20",
+   "i": 3,
+   "pada": "vā",
+   "category": "construal",
+   "works": [
+    "Baladeva Vidyābhūṣaṇa"
+   ],
+   "text": "cārthe vāśabdau",
+   "label": "OK"
+  },
+  {
+   "verse": "2.20",
+   "i": 10,
+   "pada": "vā",
+   "category": "construal",
+   "works": [
+    "Śaṅkara"
+   ],
+   "text": "vāśabdaḥ cārthe",
+   "label": "OK"
+  },
+  {
+   "verse": "18.14",
+   "i": 11,
+   "pada": "eva",
+   "category": "construal",
+   "works": [
+    "Madhusūdana Sarasvatī"
+   ],
+   "text": "evaśabdastathāśabdena saṃbadhyamāno'nātmatvabhauktikatvakalpitatvādyavadhāraṇārthaḥ pañcānāmapi",
+   "label": "OK"
+  },
+  {
+   "verse": "18.43",
+   "i": 6,
+   "pada": "api",
+   "category": "construal",
+   "works": [
+    "Puruṣottama"
+   ],
+   "text": "apiśabdena sarvatrā'palāyanatvaṃ? cakāreṇa dyūtādapīti",
+   "label": "OK"
+  },
+  {
+   "verse": "6.29",
+   "i": 5,
+   "pada": "īkṣate",
+   "category": "construal",
+   "works": [
+    "Ānandagiri"
+   ],
+   "text": "svamātmānamīkṣata iti saṃbandhaḥ",
+   "label": "OK"
+  }
+ ],
+ "sample_3_heldout": [
+  {
+   "verse": "5.6",
+   "i": 1,
+   "pada": "tu",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "tuśabdo'nyonyavaiṣamyaparaḥayogataḥ ityanena karmayogamantareṇa jñānayogasvarūpameva na siddhyatītyabhipretam tadāha karmayogādṛta iti",
+   "label": "OK"
+  },
+  {
+   "verse": "2.11",
+   "i": 7,
+   "pada": "agata",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "yadyapi gatāsūnagatāsūnitiśabdau niṣprāṇasaprāṇavācakau tathāpi tasyārthasya prakṛtāsaṅgateḥ aviśrāntamanālambamapātheyamadeśikam",
+   "label": "OK"
+  },
+  {
+   "verse": "4.18",
+   "i": 6,
+   "pada": "karma",
+   "category": "construal",
+   "works": [
+    "Ānandagiri"
+   ],
+   "text": "tatra karmaśabdasya pratyavāyākhyaphalahetutvaguṇayogād gauṇyaiva vṛttyā pravṛttirityāha tacceti",
+   "label": "OK"
+  },
+  {
+   "verse": "10.4",
+   "i": 9,
+   "pada": "bhavaḥ",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "bhāvaśabdasya manovṛttau prasiddhiprakarṣabalamagryaprāyanayaṃ cābhipretya satyaśabdasyātra lākṣaṇikatvamāhatadanuguṇeti",
+   "label": "W"
+  },
+  {
+   "verse": "2.9",
+   "i": 12,
+   "pada": "ha",
+   "category": "construal",
+   "works": [
+    "Dhanapati"
+   ],
+   "text": "svabhāvato jitālasye sarvaśatrutāpane ca tasminnāgantukamālasyamatāpakatvaṃ ca nāspadamadhyāsyatīti dyotiyituṃ haśabdaḥ",
+   "label": "OK"
+  },
+  {
+   "verse": "14.1",
+   "i": 0,
+   "pada": "param",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "paraśabdasyotkṛṣṭaparatve uttamaśabdena paunaruktyaṃ syādityanyathā vyācaṣṭepūrvoktādanyaditi",
+   "label": "OK"
+  },
+  {
+   "verse": "2.49",
+   "i": 1,
+   "pada": "hi",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "hiśabdasya hetvarthatāmabhiprayannāha ata iti",
+   "label": "OK"
+  },
+  {
+   "verse": "16.8",
+   "i": 6,
+   "pada": "aparasparasaṃbhūtam",
+   "category": "disputes",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "aparasparasambhūtaṃ ityasyāparaṃ parasmāt sambhūtamiti vyākhyānamasat pratiṣedhaprakaraṇāt",
+   "label": "OK"
+  },
+  {
+   "verse": "4.18",
+   "i": 9,
+   "pada": "buddhimān",
+   "category": "disputes",
+   "works": [
+    "Nīlakaṇṭha"
+   ],
+   "text": "yattu karmaṇi nitye parameśvarārthe'nuṣṭhīyamāne bandhahetutvābhāvādakarmedamiti yaḥ paśyettathā'karmaṇi nityakarmākaraṇe pratyavāyahetutvena karmedamiti ca yaḥ paśyetsa buddhimāniti tadasaṃgatameva",
+   "label": "OK"
+  },
+  {
+   "verse": "3.8",
+   "i": 7,
+   "pada": "akarmaṇaḥ",
+   "category": "construal",
+   "works": [
+    "Rāmānuja"
+   ],
+   "text": "\"naiṣkarmyaṃ puruṣo 'śunute\" iti prakramād akarmaśabdena jñānaniṣṭhaivocyate",
+   "label": "OK"
+  },
+  {
+   "verse": "2.20",
+   "i": 9,
+   "pada": "bhavitā",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "bhūtvā bhavitā ityanayoḥ kriyayoḥ pratyekaṃ nañanvayabhramavyudāsāyoktam na na bhaviteti",
+   "label": "OK"
+  },
+  {
+   "verse": "11.12",
+   "i": 1,
+   "pada": "sūryasahasrasya",
+   "category": "disputes",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "divi sūryasahasrasya iti viśvarūpasya sahasrasūryopamaprabhatvamucyate tatra sahasraśabdo daśaśatavācīti pratītinirāsārthamāha – sahasreti",
+   "label": "OK"
+  },
+  {
+   "verse": "2.20",
+   "i": 10,
+   "pada": "vā",
+   "category": "construal",
+   "works": [
+    "Baladeva Vidyābhūṣaṇa"
+   ],
+   "text": "cārthe vāśabdau",
+   "label": "OK"
+  },
+  {
+   "verse": "17.26",
+   "i": 11,
+   "pada": "pārtha",
+   "category": "construal",
+   "works": [
+    "Dhanapati"
+   ],
+   "text": "tathā praśte karmaṇi vivāhādau ca sa sacchabdaḥ prayujyate? pṛthāputre pārthaśabdo yatheti sacayannāha – pārtheti",
+   "label": "OK"
+  },
+  {
+   "verse": "3.29",
+   "i": 3,
+   "pada": "guṇakarmasu",
+   "category": "construal",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "viṣayādītyuktyā guṇaśabdo'tra viṣayārtha iti darśayati",
+   "label": "OK"
+  },
+  {
+   "verse": "18.45",
+   "i": 4,
+   "pada": "saṃsiddhim",
+   "category": "construal",
+   "works": [
+    "Ānandagiri"
+   ],
+   "text": "saṃsiddhiśabdasya mokṣārthatvaṃ gṛhītvā svadharmaniṣṭhatvamātreṇa tallābhe tādarthyena saṃnyāsādividhānānarthakyamiti manvānaḥ śaṅkate – kimiti",
+   "label": "OK"
+  },
+  {
+   "verse": "8.4",
+   "i": 5,
+   "pada": "adhidaivatam",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "adhidaivataśabde rūḍhibhramavyudāsāyāha – adhidaivataśabdanirdiṣṭa iti",
+   "label": "OK"
+  },
+  {
+   "verse": "2.14",
+   "i": 3,
+   "pada": "śītoṣṇasukhaduḥkhadāḥ",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "saṅgrāme śītoṣṇayoraprasaktatvātkimarthamidamucyata ityatrāha śītoṣṇaśabdaḥ pradarśanārtha iti",
+   "label": "OK"
+  },
+  {
+   "verse": "8.3",
+   "i": 6,
+   "pada": "bhūtabhāvodbhavakaraḥ",
+   "category": "construal",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "svaśabdenaivālaṃ kiṃbhāvaśabdena ityato bhāvaśabdaṃ tāvadanyathā vyācaṣṭe – sarvadeti",
+   "label": "W"
+  },
+  {
+   "verse": "15.19",
+   "i": 9,
+   "pada": "mām",
+   "category": "construal",
+   "works": [
+    "Baladeva Vidyābhūṣaṇa"
+   ],
+   "text": "evaṃ maduktaniruktyā na tv aśvakarṇādivat saṃjñāmātratvena",
+   "label": "W"
+  },
+  {
+   "verse": "2.11",
+   "i": 5,
+   "pada": "bhāṣase",
+   "category": "disputes",
+   "works": [
+    "Dhanapati"
+   ],
+   "text": "yattu prajñānāṃ paṇḍitānāmavādānvaktumayogyānbhāṣasa iti tadupekṣyam arhārthe ghaño durlabhatvāt viśeṣyādhyāhārasāpekṣatvācceti",
+   "label": "OK"
+  },
+  {
+   "verse": "8.4",
+   "i": 1,
+   "pada": "kṣaraḥ",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "śabdādyavasthātadvatorbhogyayordvayorapi kṣaraśabdena saṅgrahaṇāyakṣaraṇasvabhāva iti nirvacanam",
+   "label": "OK"
+  },
+  {
+   "verse": "16.1",
+   "i": 6,
+   "pada": "yajñaḥ",
+   "category": "construal",
+   "works": [
+    "Madhusūdana Sarasvatī"
+   ],
+   "text": "yajñaśabdena pañcavidhamahāyajñoktisambhave 'py asādhāraṇyena bramacāridharmatvakathanārthaṃ pṛthaguktiḥ",
+   "label": "OK"
+  },
+  {
+   "verse": "13.21",
+   "i": 1,
+   "pada": "prakṛtisthaḥ",
+   "category": "disputes",
+   "works": [
+    "Baladeva Vidyābhūṣaṇa"
+   ],
+   "text": "tac ca prakṛter iti yad uktaṃ tat tu tadvṛttiprācuryād eva yathā kareṇa bibhrati puruṣe karo bibhartīti vyapadeśas tathā prakṛtyā kurvati puruṣe prakṛtiḥ karotīti sa bhaved ity eke, prākṛtair dehādibhir yuktasyaiva puruṣasya yajñayuddhādikarmakartṛtvaṃ, na tu tair viyuktasya śuddhasyety ataḥ prakṛtes tad ity apare",
+   "label": "U"
+  },
+  {
+   "verse": "7.8",
+   "i": 2,
+   "pada": "apsu",
+   "category": "disputes",
+   "works": [
+    "Ānandagiri"
+   ],
+   "text": "apsu yo rasaḥ sārastasminmayi madhurarase kāraṇabhūte protā āpa itivaduttaratra sarvatra vyākhyānaṃ kartavyamityāha evamiti",
+   "label": "OK"
+  },
+  {
+   "verse": "2.20",
+   "i": 9,
+   "pada": "bhavitā",
+   "category": "construal",
+   "works": [
+    "Nīlakaṇṭha"
+   ],
+   "text": "bhūyo'sakṛt bhūtvā bhaviteti bhavanakriyādvayasya ktvāpratyayoktaṃ samānakartṛtvaṃ dhāraikyābhiprāyeṇa",
+   "label": "OK"
+  },
+  {
+   "verse": "15.16",
+   "i": 9,
+   "pada": "kṣaraḥ",
+   "category": "disputes",
+   "works": [
+    "Madhusūdana Sarasvatī"
+   ],
+   "text": "kecit tu kṣaraśabdenācetanavargam uktvā kūṭastho 'kṣara ucyata ity anena jīvam āhuḥ",
+   "label": "OK"
+  },
+  {
+   "verse": "11.21",
+   "i": 10,
+   "pada": "svasti",
+   "category": "disputes",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "ata eva gobrāhmaṇebhyo jagato vā svastīti paroktaṃ prakṛtāsaṅgatam",
+   "label": "OK"
+  },
+  {
+   "verse": "9.16",
+   "i": 4,
+   "pada": "svadhā",
+   "category": "construal",
+   "works": [
+    "Dhanapati"
+   ],
+   "text": "yadvā svadhāśabdena sādhāraṇamannaṃ gṛhyate",
+   "label": "OK"
+  },
+  {
+   "verse": "7.24",
+   "i": 8,
+   "pada": "ajānantaḥ",
+   "category": "disputes",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "idamaparaṃ rūpaṃ paraṃ tu rūpamajānanta iti pratītinirāsārthamāha bhāvamiti",
+   "label": "OK"
+  },
+  {
+   "verse": "4.18",
+   "i": 10,
+   "pada": "manuṣyeṣu",
+   "category": "disputes",
+   "works": [
+    "Nīlakaṇṭha"
+   ],
+   "text": "vastutastukarmaṇo hīti śloke karmavikarmākarmaṇāṃ gatiśabditaṃ paryavasānaṃ gahanatvādboddhavyamityupakṣiptaṃ tadvyākhyānaṃ karmaṇyakarma yaḥ paśyetsa manuṣyeṣu buddhimāniti",
+   "label": "W"
+  },
+  {
+   "verse": "4.28",
+   "i": 7,
+   "pada": "yatayaḥ",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "yatiśabdasyātrāśramaviśeṣaparatvānaucityātsarvakarmayoganiṣṭhasādhāraṇaviśeṣaparatvaucityācca prakṛtipratyayārthavibhāgena nirvaktiyatanaśīlā iti",
+   "label": "OK"
+  },
+  {
+   "verse": "2.50",
+   "i": 10,
+   "pada": "kauśalam",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "kauśalaśabdasya tātparyaṃ vaktuṃ vācyaṃ tāvadāha atisāmarthyamiti",
+   "label": "OK"
+  },
+  {
+   "verse": "10.4",
+   "i": 0,
+   "pada": "buddhiḥ",
+   "category": "disputes",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "buddhijñānaśabdayoradhyavasāyamokṣadhīviṣayatvena vyākhyānaṃ śabdadvayasaṅkocādiprasaṅgādanādṛtam",
+   "label": "OK"
+  },
+  {
+   "verse": "15.16",
+   "i": 4,
+   "pada": "kṣaraḥ",
+   "category": "disputes",
+   "works": [
+    "Madhusūdana Sarasvatī"
+   ],
+   "text": "kecit tu kṣaraśabdenācetanavargam uktvā kūṭastho 'kṣara ucyata ity anena jīvam āhuḥ",
+   "label": "OK"
+  },
+  {
+   "verse": "7.9",
+   "i": 8,
+   "pada": "jīvanam",
+   "category": "disputes",
+   "works": [
+    "Nīlakaṇṭha"
+   ],
+   "text": "anye tu jīvanaṃ āyuriti vyācakṣate tapaśceti",
+   "label": "OK"
+  },
+  {
+   "verse": "11.34",
+   "i": 7,
+   "pada": "tathā",
+   "category": "construal",
+   "works": [
+    "Ānandagiri"
+   ],
+   "text": "divyāstrasaṃpanna iti saṃbandhaḥ",
+   "label": "W"
+  },
+  {
+   "verse": "8.21",
+   "i": 14,
+   "pada": "paramam",
+   "category": "construal",
+   "works": [
+    "Vedānta Deśika"
+   ],
+   "text": "atra kimaparaṃ niyamanasthānaṃ yadvyavacchedāya paramaśabdaḥ ityatrāhaacetaneti",
+   "label": "OK"
+  },
+  {
+   "verse": "17.16",
+   "i": 2,
+   "pada": "maunam",
+   "category": "disputes",
+   "works": [
+    "Jayatīrtha"
+   ],
+   "text": "maunaṃ vāṅniyamanaṃ ityanyathāpratītinirāsārthamāha – maunamiti",
+   "label": "OK"
+  },
+  {
+   "verse": "2.20",
+   "i": 10,
+   "pada": "vā",
+   "category": "construal",
+   "works": [
+    "Madhusūdana Sarasvatī"
+   ],
+   "text": "vāśabdaḥ samuccayārthaḥ",
+   "label": "OK"
+  }
+ ]
+}

@@ -266,3 +266,371 @@ class Consistency(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ConstructionFilters(unittest.TestCase):
+    def test_ugly(self):
+        self.assertTrue(P.ugly("bewildermentless"))
+        self.assertTrue(P.ugly("decay unnot"))
+        self.assertTrue(P.ugly("insensitivityless"))
+        self.assertFalse(P.ugly("decayless"))
+        self.assertFalse(P.ugly("knowledge-eyed"))
+
+    def test_too_long(self):
+        """More than three content-bearing words (its docstring): prepositions, articles and 'and' do not count."""
+        self.assertTrue(P.too_long({"form": "mind and faculty of the sixth sense"}))       # mind faculty sixth sense
+        self.assertFalse(P.too_long({"form": "with mind for faculty of sixth"}))           # mind faculty sixth
+        self.assertFalse(P.too_long({"form": "free from pride and delusion"}))             # was 5 'words'
+        self.assertFalse(P.too_long({"form": "steady of thought"}))
+        self.assertTrue(P.too_long({"form": "not seeing the self within the body"}))      # negation carries content
+
+    def test_loses_negation(self):
+        sn = {"literal": "with the weapon of non-attachment", "members": [{"stem": "asaṅga"}, {"stem": "śastra"}]}
+        self.assertTrue(P.loses_negation(sn, "attachment's weapon"))
+        self.assertFalse(P.loses_negation(sn, "the weapon of nonattachment"))
+        self.assertFalse(P.loses_negation({"literal": "conquered the fault of clinging"}, "clinging's fault conquered"))
+
+
+class FormationComparison(unittest.TestCase):
+    def test_fused_member_is_rendered(self):
+        comp = {"type": "nañ-tatpuruṣa", "analysis": "", "members": [{"stem": "a", "class": "particle"},
+                                                                   {"stem": "mūḍha", "class": "content"}]}
+        c = card([W(0, "amūḍhāḥ", compound=comp)])
+        e = P.check_unit(out("the undeluded", [(0, "the undeluded", {"kind": "a", "parts": [
+            {"stem": "a", "english": "un-"}, {"stem": "mūḍha", "english": "deluded"}]})]), c)
+        self.assertFalse([x for x in e if "is given as" in x], e)
+
+    def test_long_phrase_must_answer_the_formation(self):
+        c = card([W(0, "nirmānamohāḥ", constructions=[{"form": "unproud"}])])
+        e = P.check_unit(out("whose pride and delusion have departed", [(0, "whose pride and delusion have departed",
+                                                                         {"kind": "c"})]), c)
+        self.assertTrue(any("the card offers" in x for x in e), e)
+        e = P.check_unit(out("whose pride and delusion have departed", [(0, "whose pride and delusion have departed",
+                                                                         {"kind": "c", "why": "'unproud' loses delusion"})]), c)
+        self.assertFalse([x for x in e if "the card offers" in x], e)
+        e = P.check_unit(out("unproud", [(0, "unproud", {"kind": "b"})]), c)
+        self.assertFalse([x for x in e if "the card offers" in x], e)
+
+
+class UncommonWords(unittest.TestCase):
+    def test_kind_b_must_be_a_vetted_candidate(self):
+        c = card([W(0, "oṣadhīḥ", candidates=[{"word": "herbs", "found_by": "meaning"}])])
+        e = P.check_unit(out("monocarps", [(0, "monocarps", {"kind": "b"})]), c)
+        self.assertTrue(any("uncommon word" in x for x in e), e)
+        e = P.check_unit(out("herbs", [(0, "herbs", {"kind": "b"})]), c)
+        self.assertFalse([x for x in e if "uncommon word" in x], e)
+
+
+# ---------------------------------------------------------------- structural gaps (audit of ch15-v8, 2026-11-09)
+HAVE_DATA = (P.ROOT / "internal/gita_pipeline/packets/analyses.sqlite").exists()
+
+
+@unittest.skipUnless(HAVE_DATA, "analysis store not present")
+class ChosenAnalysisGrammar(unittest.TestCase):
+    """Gap 1: the grammar of the chosen analysis comes from the analysis store by analysis_id."""
+
+    def test_sandhi_spelled_token_has_its_grammar_and_case_hint(self):
+        # dvaṃdvair: no packet form is spelled so; the grammar was empty and 'from' (with vimukta) lost
+        w = {"form": "dvaṃdvair", "analysis_id": "g-59530ce09a179c5f"}
+        self.assertNotIn("dvaṃdvair", P.C.verse_packet("15.5")["forms"])
+        self.assertEqual(P.gram_of("15.5", w), "tṛtīyā bahuvacana napuṃsakaliṅga")   # the parse's dvaṃdva (n.)
+        self.assertIn("from", P.case_rule(P.gram_of("15.5", w), "vimukta"))
+
+    def test_analysis_past_the_top_8(self):
+        # aham's chosen analysis (asmad prathamā) is 7th of the form's 13 and not among the packet's top 8
+        fa = P.C.verse_packet("15.15")["forms"]["aham"]
+        self.assertNotIn("g-2562fa72a2fe5d0f", [a["id"] for a in fa["analyses"]])
+        self.assertEqual(P.gram_of("15.15", {"form": "aham", "analysis_id": "g-2562fa72a2fe5d0f"}),
+                         "prathamā ekavacana puṃliṅga")
+
+    def test_gram_matches_the_packet_format_and_names_the_affix(self):
+        g, affix = P.grammar_of("15.3", {"form": "upalabhyate", "analysis_id": "g-0646cd30b090d92f"})
+        self.assertEqual(g, "laṭ prathama ekavacana ātmanepada karmaṇi")      # the packet's own gram string
+        self.assertIsNone(affix)
+        g, affix = P.grammar_of("15.4", {"form": "parimārgitavyam", "analysis_id": "g-2ea86116f766d81d"})
+        self.assertEqual((g, affix), ("prathamā ekavacana napuṃsakaliṅga", "kṛt tavya"))
+
+    def test_manual_gram_is_kept(self):
+        w = {"form": "x", "analysis_id": None, "manual": {"gram": "avyaya + avyaya", "krt": {"name": "ktvā"}}}
+        self.assertEqual(P.grammar_of("15.1", w), ("avyaya + avyaya", "kṛt ktvā"))
+
+
+def _sandhi(i, form, padas, cls="content", stem=None):
+    return {"i": i, "form": form, "analysis_id": None, "stem": stem or " + ".join(p.get("stem") or "?" for p in padas),
+            "root": None, "upasargas": [], "word_class": cls, "compound": None, "members": None,
+            "manual": {"kind": "sandhi", "padas": padas}, "relation": {"head": None, "role": "r"}}
+
+
+@unittest.skipUnless(HAVE_DATA, "analysis store not present")
+class SandhiPadas(unittest.TestCase):
+    """Gap 2: every content pada of a sandhi-joined token is a unit of its own."""
+    CONS = [{"locus": "15.3", "words": [
+        _sandhi(3, "tathopalabhyate;", [
+            {"pada": "tathā", "analysis_id": "g-d5c5109c8d4853a4", "stem": "tathā", "root": None, "word_class": "particle"},
+            {"pada": "upalabhyate", "analysis_id": "g-0646cd30b090d92f", "stem": "labh", "root": "√labh",
+             "upasargas": ["upa"], "word_class": "content"}], stem="labh")]},
+        {"locus": "15.10", "words": [
+            _sandhi(7, "nānupaśyanti", [
+                {"pada": "na", "analysis_id": "g-4565ef25e94d819a", "stem": "na", "root": None, "word_class": "particle"},
+                {"pada": "anupaśyanti", "analysis_id": "g-4b4cca197026a24d", "stem": "dṛś", "root": "√dṛś",
+                 "word_class": "content"}], stem="dṛś")]},
+        {"locus": "15.8", "words": [
+            _sandhi(5, "utkrāmatīśvaraḥ", [
+                {"pada": "utkrāmati", "analysis_id": "g-ead20d5b0ad79ec6", "stem": "kram", "root": "√kram",
+                 "upasargas": ["ud"], "word_class": "content"},
+                {"pada": "īśvaraḥ", "analysis_id": "g-63a0acc25ed24758", "stem": "īśvara", "root": "√īś",
+                 "word_class": "content"}])]},
+        {"locus": "15.20", "words": [
+            _sandhi(5, "mayānagha", [
+                {"pada": "mayā", "gram": "tṛtīyā ekavacana", "stem": "asmad", "root": None, "word_class": "pronoun"},
+                {"pada": "anagha", "gram": "sambodhana ekavacana puṃliṅga", "stem": "anagha", "root": None,
+                 "word_class": "content", "compound": {"type": "nañ-bahuvrīhi; 2.2.24 anekam anyapadārthe"},
+                 "members": [{"stem": "nañ", "word_class": "particle"}, {"stem": "agha", "word_class": "content"}]}],
+                cls="pronoun")]}]
+
+    def test_each_pada_has_its_lemma_with_upasargas(self):
+        pos, ents = P.lemma_map(self.CONS)
+        self.assertEqual(pos[("15.3", 3)]["padas"], {"upalabhyate": "upalabh"})      # was the bare root labh
+        self.assertEqual(ents["upalabh"]["upasargas"], ["upa"])
+        self.assertEqual(pos[("15.10", 7)]["padas"], {"anupaśyanti": "anudṛś"})      # upasarga from the analysis
+        self.assertEqual(pos[("15.8", 5)]["padas"], {"utkrāmati": "utkram", "īśvaraḥ": "īśvara"})  # both, not the last
+        self.assertEqual(pos[("15.20", 5)]["pada_members"], {"anagha": ["agha"]})   # a pada's own compound members
+        self.assertEqual(pos[("15.3", 3)]["word"], "upalabh")                          # main pada: the one with a root
+        self.assertEqual(pos[("15.8", 5)]["word"], "īśvara")                           # two rooted: the last
+
+    def test_unit_card_gives_every_content_pada_its_own_card(self):
+        pos, ents = P.lemma_map(self.CONS)
+        seen = []
+        orig = P.sanskrit_at, P.member_at
+        P.sanskrit_at = lambda e, loc, w: (seen.append((e["stem"], w.get("analysis_id"), tuple(w.get("upasargas") or ())))
+                                           or {"lemma": e["stem"]}) if e else {}
+        P.member_at = lambda e: {"lemma": e["stem"]} if e else {}
+        try:
+            card = P.unit_card(["15.3", "15.8", "15.20"], {c["locus"]: c for c in self.CONS}, pos, ents)
+        finally:
+            P.sanskrit_at, P.member_at = orig
+        w3, w8, w20 = (v["words"][0] for v in card["verses"])
+        self.assertEqual([(p["pada"], bool(p.get("sanskrit"))) for p in w3["padas"]], [("tathā", False), ("upalabhyate", True)])
+        self.assertEqual(w3["padas"][1]["grammar"], "laṭ prathama ekavacana ātmanepada karmaṇi")
+        self.assertEqual(w3["sanskrit"], {"lemma": "upalabh"})                     # the main pada's card
+        self.assertIn(("upalabh", "g-0646cd30b090d92f", ("upa",)), seen)
+        self.assertEqual([p.get("sanskrit") for p in w8["padas"]], [{"lemma": "utkram"}, {"lemma": "īśvara"}])
+        self.assertEqual(w20["padas"][1]["member_sanskrit"], {"agha": {"lemma": "agha"}})
+        self.assertEqual(w20["padas"][1]["compound"]["type"], "nañ-bahuvrīhi; 2.2.24 anekam anyapadārthe")
+        self.assertEqual(w8["compound"]["type"], P.SANDHI_JOIN)
+        self.assertEqual([m["stem"] for m in w8["compound"]["members"]], ["kram", "īśvara"])
+        mv = P.meaning_view(card)["verses"][0]["words"][0]
+        self.assertTrue(mv["padas"][1]["sanskrit_is_word"])                      # not repeated on the meaning card
+        self.assertNotIn("sanskrit", mv["padas"][1])
+
+
+class PadaSenses(unittest.TestCase):
+    """Gap 2: the meaning output's members are aligned to the padas."""
+
+    def test_alignment(self):
+        def sn(*stems):
+            return {"members": [{"stem": s, "senses": [{"words": s, "pos": "noun", "heads": [s]}]} for s in stems]}
+        padas = [{"pada": "tathā", "stem": "tathā", "lemma": "tathā", "class": "particle"},
+                 {"pada": "upalabhyate", "stem": "labh", "lemma": "upalabh", "upasargas": ["upa"], "class": "content"}]
+        self.assertEqual([x.get("stem") for x in P.pada_senses(padas, sn("tathā", "upa-labh"))], ["tathā", "upa-labh"])
+        padas = [{"pada": "manaḥṣaṣṭhāni", "stem": "manaḥṣaṣṭha", "lemma": "manaḥṣaṣṭha", "class": "content"},
+                 {"pada": "indriyāṇi", "stem": "indriya", "lemma": "indriya", "class": "content"}]
+        got = P.pada_senses(padas, sn("manas", "ṣaṣṭha", "indriya"))
+        self.assertEqual([m["stem"] for m in got[0]["members"]], ["manas", "ṣaṣṭha"])   # the compound pada's members
+        self.assertEqual(got[1]["stem"], "indriya")
+        padas = [{"pada": "adhī", "stem": "adhi", "class": "particle"},
+                 {"pada": "ātmanityāḥ", "stem": "adhyātmanitya", "lemma": "adhyātmanitya", "class": "content"}]
+        got = P.pada_senses(padas, sn("adhi", "ātman", "nitya"))
+        self.assertEqual([m["stem"] for m in got[1]["members"]], ["ātman", "nitya"])
+        padas = [{"pada": "ca", "stem": "ca", "lemma": "ca", "class": "particle"},
+                 {"pada": "oṣadhīḥ", "stem": "oṣadhi", "lemma": "oṣadhi", "class": "content"}]
+        got = P.pada_senses(padas, {"senses": [{"words": "herbs", "pos": "noun"}], "remembered": ["herbs"]})
+        self.assertEqual(got[0], {})                                                   # no members: the one content
+        self.assertEqual(got[1]["remembered"], ["herbs"])                              # pada takes the token's sense
+
+    def test_translate_card_gives_each_content_pada_candidates(self):
+        w = {"i": 3, "form": "tathopalabhyate", "lemma": "upalabh", "class": "content", "root": "√labh",
+             "compound": {"type": P.SANDHI_JOIN, "members": [{"stem": "tathā"}, {"stem": "labh"}]},
+             "padas": [{"pada": "tathā", "stem": "tathā", "lemma": "tathā", "class": "particle"},
+                       {"pada": "upalabhyate", "stem": "labh", "lemma": "upalabh", "class": "content", "root": "√labh",
+                        "upasargas": ["upa"], "sanskrit": {"lemma": "upalabh"}}],
+             "sanskrit": {"lemma": "upalabh"}}
+        sn = {"literal": "is perceived thus", "members": [
+            {"stem": "tathā", "senses": [{"words": "in that manner", "pos": "adverb", "heads": ["thus"]}]},
+            {"stem": "upa-labh", "senses": [{"words": "is perceived", "pos": "verb", "heads": ["perceive"]}]}]}
+        calls = []
+        orig = P.select_words
+        P.select_words = lambda s, root, k=6: calls.append((s["search"], root)) or [{"word": s["senses"][0]["heads"][0]}]
+        try:
+            card = P.translate_card({"verses": [{"locus": "15.3", "words": [w]}]}, {("15.3", 3): sn})
+        finally:
+            P.select_words = orig
+        d = card["verses"][0]["words"][0]
+        self.assertEqual(calls, [("is perceived", "√labh")])                         # the content pada only
+        self.assertEqual(d["candidates"], [{"word": "perceive", "pada": "labh"}])     # marked with its part's stem
+        self.assertEqual(d["padas"][1]["senses"][0]["words"], "is perceived")
+        self.assertNotIn("sanskrit", d["padas"][1])
+        self.assertNotIn("sanskrit", d)
+
+
+class MemberRows(unittest.TestCase):
+    """Gap 4 and gap 5: a member's row does not withhold the compound's candidates; it fixes that member's
+    words in the constructions; the meaning step's parts of speech reach formations.py in its names."""
+    W = {"i": 0, "form": "manuṣyaloke", "lemma": "manuṣyaloka", "class": "content", "root": None,
+         "compound": {"type": "ṣaṣṭhī-tatpuruṣa (2.2.8 ṣaṣṭhī)", "members": [{"stem": "manuṣya"}, {"stem": "loka"}]},
+         "standing": [{"term": "loka.world", "policy": "translate", "english": ["the world", "world", "the worlds", "people"],
+                       "member": "loka"}]}
+    SN = {"literal": "in the world of men", "senses": [{"words": "world of men", "pos": "noun", "heads": ["world"]}],
+          "search": "world of men",
+          "members": [{"stem": "manuṣya", "senses": [{"words": "human", "pos": "adjective", "heads": ["human"]}]},
+                      {"stem": "loka", "senses": [{"words": "realm", "pos": "noun", "heads": ["realm"]}]},
+                      {"stem": "eva", "senses": [{"words": "only", "pos": "adverb", "heads": ["only"]}]}]}
+
+    def test_member_words(self):
+        self.assertEqual(P.member_words(self.W), {"loka": ["world", "people"]})          # dictionary forms only
+        verb_row = {"member": "kāma", "policy": "translate", "english": ["longs", "long for"]}
+        self.assertEqual(P.member_words({"standing": [verb_row]}), {"kāma": ["longs"]})  # unless none is given
+
+    def test_member_row_keeps_candidates_and_fixes_the_members_words(self):
+        import formations as F
+        got = {}
+        orig = P.select_words, F.formations
+        P.select_words = lambda s, root, k=6: [{"word": "mankind"}]
+        F.formations = lambda ms, rel, k=6, **kw: got.setdefault("ms", ms) and []
+        try:
+            card = P.translate_card({"verses": [{"locus": "15.2", "words": [self.W]}]}, {("15.2", 0): self.SN})
+        finally:
+            P.select_words, F.formations = orig
+        self.assertEqual(card["verses"][0]["words"][0]["candidates"], [{"word": "mankind"}])
+        ms = {m["stem"]: m for m in got["ms"]}
+        self.assertEqual(ms["loka"]["words"], ["world", "people"])                    # the member's standing English
+        self.assertEqual(ms["manuṣya"]["pos"], "adj")                                 # 'adjective' -> 'adj'
+        self.assertEqual(ms["eva"]["pos"], "adv")                                     # 'adverb' -> 'adv'
+
+    def test_own_row_still_withholds(self):
+        w = dict(self.W, standing=[{"term": "x.y", "policy": "preserve", "keep": "manuṣyaloka"}])
+        card = P.translate_card({"verses": [{"locus": "15.2", "words": [w]}]}, {("15.2", 0): self.SN})
+        self.assertNotIn("candidates", card["verses"][0]["words"][0])
+
+    def test_hybrid_formations_are_dropped(self):
+        self.assertTrue(P.hybrid("guṇa-born"))
+        self.assertFalse(P.hybrid("knowledge-eyed"))
+
+
+class ContentBearingClosedClass(unittest.TestCase):
+    """Gap 11: adhas, tatas, sarva … carry content (a Sanskrit card and candidates); ca, eva, tad do not."""
+
+    def test_classes(self):
+        for lemma, cls in (("adhas", "particle"), ("tatas", "particle"), ("sarva", "pronoun"), ("māmaka", "pronoun"),
+                           ("mattaḥ", "pronoun"), ("evam", "particle")):
+            self.assertTrue(P.has_card(lemma, cls) and P.gets_candidates(lemma, cls), lemma)
+        for lemma, cls in (("ca", "particle"), ("eva", "particle"), ("tad", "pronoun"), ("asmad", "pronoun")):
+            self.assertFalse(P.has_card(lemma, cls) or P.gets_candidates(lemma, cls), lemma)
+        self.assertTrue(P.gets_candidates("as", "copula") and not P.has_card("as", "copula"))  # as before
+
+    def test_lemmas_include_them_and_their_members(self):
+        import evidence as E
+        cons = [{"locus": "15.1", "words": [
+            {"i": 1, "form": "adhaḥśākham", "stem": "adhaḥśākha", "word_class": "content", "analysis_id": None, "manual": None,
+             "members": [{"stem": "adhas", "word_class": "particle"}, {"stem": "śākhā", "word_class": "content"}]},
+            {"i": 2, "form": "adhaś", "stem": "adhas", "word_class": "particle", "analysis_id": None, "manual": None},
+            {"i": 3, "form": "ca", "stem": "ca", "word_class": "particle", "analysis_id": None, "manual": None}]}]
+        lem = E.lemmas_from_construals(cons)
+        self.assertIn("adhas", lem)
+        self.assertNotIn("ca", lem)
+        self.assertEqual(lem["adhas"]["places"], [{"locus": "15.1", "i": 1, "form": "adhaḥśākham", "member": True},
+                                                  {"locus": "15.1", "i": 2, "form": "adhaś"}])
+        pos, _ = P.lemma_map(cons)
+        self.assertEqual((pos[("15.1", 1)]["word"], pos[("15.1", 1)]["members"]), ("adhaḥśākha", ["adhas", "śākhā"]))
+        self.assertEqual((pos[("15.1", 2)]["word"], pos[("15.1", 2)]["members"]), ("adhas", []))  # its own place: a word
+
+    def test_searched_as_the_open_class_it_works_as(self):
+        sn = {"senses": [{"words": "all without exception", "pos": "pronoun"}, {"words": "x", "pos": "particle"}]}
+        self.assertEqual([x["pos"] for x in P.open_senses(sn, "sarva")["senses"]], ["adjective", "adverb"])
+        self.assertIs(P.open_senses(sn, "tad"), sn)
+
+    def test_translate_card_gives_candidates(self):
+        w = {"i": 2, "form": "adhaś", "lemma": "adhas", "class": "particle", "root": None}
+        orig = P.select_words
+        P.select_words = lambda s, root, k=6: [{"word": "below"}]
+        try:
+            card = P.translate_card({"verses": [{"locus": "15.2", "words": [w, dict(w, i=3, form="ca", lemma="ca")]}]},
+                                    {("15.2", 2): {"senses": [{"words": "below"}]}, ("15.2", 3): {"senses": [{"words": "and"}]}})
+        finally:
+            P.select_words = orig
+        a, b = card["verses"][0]["words"]
+        self.assertEqual(a["candidates"], [{"word": "below"}])
+        self.assertNotIn("candidates", b)
+
+
+class ReviewLoop(unittest.TestCase):
+    """Code settles second lines it can settle; a disputed literal goes back to step 1 once."""
+
+    def setUp(self):
+        from unittest import mock
+        self.mock = mock
+
+    def test_drop_alternative(self):
+        out = {"lines": {"1.1": "A b, c.", "1.2": "d e f"},
+               "alternative": {"lines": {"1.1": "a b c", "1.2": "d e g"}, "fork": "relation"}}
+        got, dropped = P.drop_alternative(out, {})
+        self.assertEqual(got["alternative"]["lines"], {"1.2": "d e g"})          # only the identical line goes
+        self.assertEqual([d["locus"] for d in dropped], ["1.1"])
+        self.assertEqual(dropped[0]["fork"], "relation")
+        # a relation fork English shows by order and function words is a different reading (ch15-v9 15.6)
+        mine = {"lines": {"15.6": "that is my supreme light, having reached which they do not turn back."},
+                "alternative": {"lines": {"15.6": "that supreme light, having reached which they do not turn back, is mine."}}}
+        self.assertEqual(P.drop_alternative(mine, {}), (mine, []))
+        only = {"lines": {"1.1": "a b c"}, "alternative": {"lines": {"1.1": "a b c"}}}
+        got, dropped = P.drop_alternative(only, {})
+        self.assertNotIn("alternative", got)
+        self.assertEqual(P.drop_alternative({"lines": {"1.1": "x"}}, {}), ({"lines": {"1.1": "x"}}, []))
+        with self.mock.patch.object(P, "check_unit", return_value=["second line: 1.2: bad"]):
+            got, dropped = P.drop_alternative(out, {}, final=True)
+        self.assertNotIn("alternative", got)
+        self.assertIn("second line: 1.2: bad", dropped[-1]["why"])
+        with self.mock.patch.object(P, "check_unit", return_value=["1.1: a first-line error"]):
+            got, _ = P.drop_alternative(out, {}, final=True)                    # first-line errors keep it
+        self.assertIn("alternative", got)
+
+    def _run(self, reviews, remean):
+        answers = iter([{"lines": {"1.1": f"v{n}"}} for n in range(1, 10)])
+        reviews = iter(reviews)
+        cards = []
+
+        def call(task, card, extra=""):
+            cards.append((task, card.get("tag")))
+            if task == "review":
+                return next(reviews), {"task": task}
+            return next(answers), {"task": task}
+        rec = {"calls": [], "rounds": []}
+        with self.mock.patch.object(P, "call", side_effect=call), \
+                self.mock.patch.object(P, "check_unit", return_value=[]), \
+                self.mock.patch.object(P, "measured", return_value={}), \
+                self.mock.patch.object(P, "repeats", return_value={}):
+            card = P._rounds(rec, {"tag": "old"}, {}, {}, {"lines": {"1.1": "v0"}}, remean=remean)
+        return rec, cards, card
+
+    def test_sense_finding_goes_back_to_step_one_once(self):
+        sense = {"severity": "S2", "kind": "sense", "locus": "1.1", "quote": "x", "says": "Amarakośa: y", "fix": "y"}
+        seen = []
+
+        def remean(fs):
+            seen.append(fs)
+            return {"tag": "new"}, {}, {}
+        rec, cards, card = self._run([{"findings": [sense]}, {"findings": [sense]}, {"findings": []}], remean)
+        self.assertEqual(len(seen), 1)                                   # once per unit
+        self.assertEqual(cards[1], ("translate", "new"))                 # the revision sees the new literal
+        self.assertEqual(card, {"tag": "new"})                           # and the record keeps that card
+
+    def test_declined_remean_keeps_the_card(self):
+        sense = {"severity": "S1", "kind": "sense", "locus": "1.1", "quote": "x", "says": "s", "fix": "f"}
+        rec, cards, card = self._run([{"findings": [sense]}, {"findings": []}], lambda fs: None)
+        self.assertEqual(card, {"tag": "old"})
+        self.assertEqual(cards[1], ("translate", "old"))
+
+    def test_no_remean_for_other_kinds(self):
+        line = {"severity": "S2", "kind": "line", "locus": "1.1", "quote": "x", "says": "s", "fix": "f"}
+        called = []
+        self._run([{"findings": [line]}, {"findings": []}], lambda fs: called.append(fs))
+        self.assertEqual(called, [])

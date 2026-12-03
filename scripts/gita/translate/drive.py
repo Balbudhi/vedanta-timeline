@@ -3,8 +3,6 @@
 author -> code check -> independent review -> revise until accepted or MAX_ROUNDS.
 
     python3 scripts/gita/translate/drive.py construe --chapter 12
-    python3 scripts/gita/translate/drive.py lexicon  --chapter 12
-    python3 scripts/gita/translate/drive.py verse    --chapter 12
 Outputs: internal/gita_pipeline/run/<run>/<stage>/<job>/{input,output,review*,events*,tool_calls}.json[l]
 """
 from __future__ import annotations
@@ -37,8 +35,6 @@ TOOL_FREE = {"construe", "review_construe"}  # the parse card is complete: gramm
 def prompt(name: str, with_criteria: bool = True) -> str:
     p = (PROMPTS / f"{name}.md").read_text(encoding="utf-8")
     tool_free = name in TOOL_FREE or (name == "revise" and with_criteria is None)
-    if with_criteria and name not in TOOL_FREE:
-        p += "\n\n" + (PROMPTS / "criteria.md").read_text(encoding="utf-8")
     if tool_free:
         return p + ("\n\nThese instructions are complete. Read only input.json, output.json and review.json in this "
                     "folder; run no other command. A command touching any other path fails the job.")
@@ -143,6 +139,23 @@ def run_job(job: Path, author: str, checker, review: bool, reviewer: str = "revi
     return rec
 
 
+def reparse(job: Path, findings: list[dict]) -> dict:
+    """Send a verse back to the parse with findings raised downstream (the translation reviewer's
+    kind "parse" findings): the author revises against them, then the usual check and grammar review
+    loop runs on the revision. Returns the job record."""
+    (job / "review.json").write_text(json.dumps({"code": [], "findings": findings}, ensure_ascii=False, indent=1),
+                                     encoding="utf-8")
+    inp = json.loads((job / "input.json").read_text(encoding="utf-8"))
+    out, _ = codex(job, prompt("revise", None), "output", "reparse", "read-only")
+    if out:
+        (job / "output.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    os.environ["GITA_REUSE_OUTPUT"] = "1"
+    try:
+        return run_job(job, "construe", lambda o: check.construe(o, inp), True, "review_construe")
+    finally:
+        os.environ.pop("GITA_REUSE_OUTPUT", None)
+
+
 def loci(ch: int) -> list[str]:
     return [f"{ch}.{v}" for v in range(1, CHAPTER_LENGTHS[ch - 1] + 1)]
 
@@ -165,7 +178,7 @@ def load_outputs(d: Path) -> list[dict]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["construe", "lexicon", "verse"])
+    ap.add_argument("stage", choices=["construe"])
     ap.add_argument("--chapter", type=int, required=True)
     ap.add_argument("--run", default="ch12-qual")
     ap.add_argument("--jobs", type=int, default=10)
@@ -184,44 +197,9 @@ def main() -> int:
             (job / "input.json").write_text(json.dumps(inp, ensure_ascii=False, indent=1), encoding="utf-8")
             work.append((job, "construe", (lambda o, inp=inp: check.construe(o, inp))))
         review = not a.no_review
-    elif a.stage == "lexicon":
-        cons = load_outputs(stage_dir(a.run, "construe"))
-        fams = C.families(cons)
-        batches, cur, size = [], [], 0
-        for k in sorted(fams, key=lambda k: -sum(len(v) for v in fams[k]["lemmas"].values())):
-            cur.append(k)
-            size += len(fams[k]["lemmas"])
-            if size >= 4:
-                batches.append(cur)
-                cur, size = [], 0
-        if cur:
-            batches.append(cur)
-        for n, b in enumerate(batches):
-            job = d / f"lex-{n:03d}"
-            job.mkdir(exist_ok=True)
-            inp = {"families": [C.family_input(fams[k]) for k in b]}
-            (job / "input.json").write_text(json.dumps(inp, ensure_ascii=False, indent=1), encoding="utf-8")
-            work.append((job, "lexicon", (lambda o, inp=inp, job=job: check.lexicon(o, inp, calls(job)))))
-        review = not a.no_review
-    else:
-        cons = {c["locus"]: c for c in load_outputs(stage_dir(a.run, "construe"))}
-        rows = {}
-        for o in load_outputs(stage_dir(a.run, "lexicon")):
-            for r in o.get("rows", []):
-                rows[r["sense_id"]] = r
-        for u in C.units(list(cons.values())):
-            if a.only and not set(u) & set(a.only):
-                continue
-            job = d / "-".join(u)
-            job.mkdir(exist_ok=True)
-            inp = C.unit_input(u, cons, rows)
-            (job / "input.json").write_text(json.dumps(inp, ensure_ascii=False, indent=1), encoding="utf-8")
-            work.append((job, "verse", (lambda o, inp=inp: check.verse(o, inp, rows))))
-        review = not a.no_review
     t = time.time()
     with ThreadPoolExecutor(a.jobs) as ex:
-        reviewer = {"construe": "review_construe", "lexicon": "review_lexicon"}.get(a.stage, "review")
-        recs = list(ex.map(lambda w: run_job(w[0], w[1], w[2], review, reviewer), work))
+        recs = list(ex.map(lambda w: run_job(w[0], w[1], w[2], review, "review_construe"), work))
     summary = {"stage": a.stage, "jobs": len(recs), "wall_s": round(time.time() - t),
                "accepted": sum(1 for r in recs if r.get("accepted")),
                "rounds": [len(r["rounds"]) for r in recs], "job_s": [round(r["seconds"]) for r in recs],

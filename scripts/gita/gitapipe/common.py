@@ -42,10 +42,10 @@ SCHEMA_PACKET = "gita-verse-packet-v1"
 SCHEMA_PRODUCER = "gita-producer-v2"
 
 BRIEFS = {
-    "lexicon": "docs/gita_briefs/LEXICON_BRIEF.md", "lexicon-fix": "docs/gita_briefs/LEXICON_BRIEF.md",
-    "lexicon-review": "docs/gita_briefs/LEXICON_BRIEF.md", "lexicon-rereview": "docs/gita_briefs/LEXICON_BRIEF.md",
-    "verse": "docs/gita_briefs/VERSE_BRIEF.md", "fix": "docs/gita_briefs/VERSE_BRIEF.md",
-    "review": "docs/gita_briefs/REVIEW_BRIEF.md", "rereview": "docs/gita_briefs/REVIEW_BRIEF.md",
+    "lexicon": "docs/history/gita/LEXICON_BRIEF.md", "lexicon-fix": "docs/history/gita/LEXICON_BRIEF.md",
+    "lexicon-review": "docs/history/gita/LEXICON_BRIEF.md", "lexicon-rereview": "docs/history/gita/LEXICON_BRIEF.md",
+    "verse": "docs/history/gita/VERSE_BRIEF.md", "fix": "docs/history/gita/VERSE_BRIEF.md",
+    "review": "docs/history/gita/REVIEW_BRIEF.md", "rereview": "docs/history/gita/REVIEW_BRIEF.md",
 }
 JUDGEMENT_TYPES = set(BRIEFS)
 MECHANICAL_TYPES = {"lexicon-merge", "expand", "build"}

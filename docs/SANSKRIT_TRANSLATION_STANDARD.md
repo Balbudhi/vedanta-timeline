@@ -1,9 +1,17 @@
 # Sanskrit translation standard
 
+*Note (2026-11-10): for the Gītā, the operative rules are [the rulebook](GITA_RULEBOOK.md) (`docs/GITA_RULEBOOK.md`), distilled from this document and the owner's requirements; this document keeps the reasons and the evidence. Where they differ, the rulebook governs.*
+
+*Amended 2026-11-11 (owner decisions; pipeline design v2, [GITA_PIPELINE_SPEC](GITA_PIPELINE_SPEC.md)): no
+Sanskrit–English dictionary anywhere in the meaning path (§6.4, §7.8); names and epithets never collapsed
+(§1, §7.10); English words looked up by key, never searched by description, and no limit on formations per line
+(§7.9, §7.17); krodha decided as kept (§8.4, §10).*
+
+
 How Sanskrit is translated and presented on this site. This is the **norm going
 forward** for every Sanskrit text we render — mūla (root text) *and* commentary.
 
-**Authority (amended 2026-11-09).** This document is the **single governing
+**Authority (amended 2026-11-09; for the Gītā, see the note above: the rulebook governs).** This document is the **single governing
 standard** for every Sanskrit reader on the site. Its preserve-or-translate
 decision table is `data/glossary/term_policy.json` (§8): the table holds the decided rows; this
 document holds the rules by which rows are made and applied. Project plans (for the
@@ -35,7 +43,7 @@ line is lossless (§1), the order in which meaning is established (§6.4) and th
 second-line rule (§6.5); they retire the earlier lexicon-first process (§5, §8.3) and
 the use of Sanskrit–English dictionaries as sources of meaning. The 2026-11-09 changes
 taken from ENGLISH_CRAFT §4 (items B, C, D, F, G, H, I, J and L, in §3.1, §5.1, §7.1,
-§7.16, §7.17 and §8.3) are **provisional**: lead decisions, applied because the current
+§7.16, §7.17 and §8.3; item I is superseded, 2026-11-11) are **provisional**: lead decisions, applied because the current
 pipeline already works that way, awaiting the owner's confirmation (listed in the plan's
 open decisions). Items A, E and K are open.
 
@@ -49,9 +57,9 @@ present and make it inspectable, rather than paraphrasing.
   use "he"). Respect gender, number, person, mood and voice (passives stay passive;
   statements stay statements, §7.8). Supplied copulas ("is") for nominal sentences
   and the other function words of §7.15 are fine; content words are never supplied.
-- **Every choice is significant.** Epithets and proper names are translated with
-  their etymology (Keśava, Pārtha, Kaunteya, Mahābāhu…), not left as opaque names
-  (form: §7.10).
+- **Every choice is significant.** Epithets and proper names are never collapsed and
+  never left as opaque names: each is kept (its meaning on the card), formed, or rendered
+  by its meaning where that carries the whole (form: §7.10).
 - **Untranslatables stay Sanskrit** and link to the glossary, but only when the
   three tests of §8 hold for that sense; `translatable: false` suppresses a forced
   English gloss.
@@ -533,14 +541,15 @@ step bounds what the next may choose:
 5. **The commentators, last**: their per-word glosses and construals at each verse,
    extracted by code from every commentary on disk (for the Gītā, 13 commentators;
    Śaṅkara, Rāmānuja and Madhva are each held in two witnesses, so a verse has 14–16
-   passages). They are witnesses: they choose among the senses the earlier steps admit
-   and they supply forks (§6.5). None is followed blindly (§9), and what a commentator
+   passages). They are witnesses, read after our line exists (rulebook W1): a valid
+   reading they advocate that the line does not hold is added to it (§6.5). None is followed blindly (§9), and what a commentator
    says a word refers to or implies is evidence for choosing the sense, not text for the
    line (§7.2).
 
-All of these are used; a source on disk that is not consulted is a defect.
-Monier-Williams and Apte may help locate a sense or a passage; they never supply a
-sense or its English. English comes from English dictionaries (§7.17).
+All of these are used; a source on disk that is not consulted is a defect. No
+Sanskrit–English dictionary (Monier-Williams, Apte or any other) is in the meaning path:
+none locates, supplies or decides a sense, a gender or an English word (owner decision,
+reaffirmed 2026-11-09). English comes from English dictionaries (§7.17).
 
 The library is `/Users/eeshan/Dev/prakriya/sources/` (`primary/etymology/`,
 `primary/lexica/`, `raw/upstream_data/kosha/`). A closed reader's card shows, for
@@ -595,14 +604,14 @@ rendered text — mūla, every commentary voice, the one-line `sense`, and
 scripts/validate_gita_slots.js` (§3 invariants), `node scripts/check_gita_terms.js`
 (§7.6 and §8) and each reader's builder in check mode, all run by
 `scripts/run_checks.sh`. The term checker reads only `term_policy.json`. Its legacy
-hard-coded PRESERVE/TRANSLATE tables (which still preserve *krodha*, against §8) are
+hard-coded PRESERVE/TRANSLATE tables are
 being retired; until they are removed, where they disagree with §8 and the table, this
 document governs and the disagreement is reported, not obeyed.
 
 *(2026-11-09.)* The additions to §7.1 (a universal under negation), §7.16 (the line pass;
 English constructions that are not devices) and §7.17 (formations; "upbearer" attested;
 `found_by`) come from ENGLISH_CRAFT §4 D, G, C, B and I. They are provisional, pending
-the owner's confirmation (see the header).
+the owner's confirmation (see the header). `found_by` is superseded (2026-11-11, §7.17).
 
 ### 7.1 Do not collapse meaning
 Every word and grammatical feature present in `words[]` must surface in the English
@@ -647,14 +656,19 @@ self-governed", not "biddable" (servility). *sneha* is the warm love-bond
 "affection" (Madhusūdana: the bond by which another's loss/gain becomes one's own),
 not the mild "fondness".
 
-### 7.6 Never render one Sanskrit word as a *different* Sanskrit word
+### 7.6 Never render one Sanskrit word as a *different* Sanskrit word; never collapse a richer word *(amended 2026-11-10)*
 A word is rendered either in its **own** IAST or in English — never as a different
 Sanskrit term. Do not print *saṅga* for *sneha*, or *manas* for *cetas*. Distinct
 near-synonyms get **distinct** English words; never collapse two Sanskrit words into
 one (e.g. *sneha* "affection" vs *prīti* "fondness"; *spṛhā* "longing" vs *tṛṣṇā*).
-The table's `reserved_english` records which English word belongs to which lemma. A
-word chosen only because the better one is reserved for another lemma is a finding
-unless the meaning itself supports it; the remedy is a better word, not elimination.
+The point is the richness of each word, not the distinctness of English strings (owner,
+2026-11-10): a word that carries more than another (*āditya* is the sun and Aditi's son;
+*sūrya* the sun) is never rendered by the plainer word's English, and is never kept in
+Sanskrit merely because that English is taken. Two words may share an English word only
+where neither loses anything by it. The table's `reserved_english` records which English
+word belongs to which lemma. A word chosen only because the better one is reserved for
+another lemma is a finding unless the meaning itself supports it; the remedy is a better
+word, not elimination.
 
 ### 7.7 Render the same sense the same way *(amended 2026-11-08)*
 The unit of consistency is the (lemma, sense) pair, not the string. Each pair is
@@ -678,8 +692,7 @@ A conditional is rendered as a conditional. Where a particle carries a condition
 sense, "If" renders that particle and is not an insertion: *atha* with an indicative
 protasis answered by *tataḥ* may be rendered "If …, then …" — the Gītā's own
 construction in 12.9 and 12.11, which Śaṅkara construes as a condition (*na śaknoṣi
-cet, tataḥ*, `shankara_gita_bhasya.txt:8506`; Apte s.v. *atha*, sense 3, `ap90.json#795`,
-locates the same sense with these verses); the same holds for *cet*, *yadi* and *atha
+cet, tataḥ*, `shankara_gita_bhasya.txt:8506`); the same holds for *cet*, *yadi* and *atha
 cet* (2.33, 18.58). An
 indicative protasis that continues such a series without its own particle, and that
 the commentators construe as a condition, may take "If" as a supplied function word
@@ -696,16 +709,25 @@ on", "standing in", "seated"), because the English past participle of such verbs
 not used actively ("leant on my yoga" misreads); the card names the kta. Decided
 2026-11-08: 12.6 *saṃnyasya* → "having laid down … in me"; 12.11 *āśritaḥ* → "leaning
 on" under the stative clause. Agent forms (tṛc, ṇvul, ṇini) take an
-attested English agent noun of the same sense and register (found by §7.17
-discovery); where none exists, a recorded formation (§7.17) or a construction decided
+attested English agent noun of the same sense and register (named by the translator
+and looked up, §7.17); where none exists, a recorded formation (§7.17) or a construction decided
 as a row (§7.16) — not an improvised calque. A form change for euphony violates §7.2;
 an unavoidable one is explained on the card in reader words.
 
-### 7.10 Epithets and vocatives *(new 2026-11-08)*
-Epithets and names that carry a meaning are translated by their etymology: *pārtha*
-"son of Pṛthā", *dhanaṃjaya* "winner of wealth", *kaunteya* "son of Kuntī",
-*mahābāho* "mighty-armed". A vocative takes "O" with lower case after it ("O son of
-Pṛthā"); the card gives the name and its formation in `parts`.
+### 7.10 Names, epithets and vocatives *(new 2026-11-08; amended 2026-11-10, 2026-11-11)*
+No name or epithet is collapsed. Each is kept in Sanskrit, formed, or rendered by its
+meaning only where that rendering carries the whole of what it says; the decision is per
+name and is a row (owner decision, 2026-11-10). A name or epithet whose derivation is all
+it says may be rendered by that derivation: *pārtha* "son of Pṛthā", *kaunteya* "son of
+Kuntī", *mahābāho* "mighty-armed", the sons of Pāṇḍu "the sons of the Pale One". A name
+that is at once a thing's conventional name and a
+live meaning (yogarūḍha: *āditya* the sun and Aditi's son, *śaśāṅka* the moon and the
+hare-marked, *pāvaka* fire and the purifier, *vaiśvānara*, *soma*) is neither collapsed to
+the thing ("sun", "moon", "fire") nor to the derivation ("hare-marked one", "purifier"):
+it is kept in Sanskrit, or rendered by a formation that holds both meanings (owner,
+2026-11-10; the decision is per word and is the owner's row). A vocative takes "O" with
+lower case after it ("O son of Pṛthā"); the card gives the name, every meaning and its
+formation in `parts`.
 
 ### 7.11 One English word for two Sanskrit words *(new 2026-11-08)*
 When one English word renders two Sanskrit words together, it is one multi-index slot
@@ -767,10 +789,12 @@ travail"); post-verbal negation where the row lists it ("shrinks not"); an attes
 agent noun ("upbearer", "knower").
 
 ### 7.17 Register: the plain and the rich candidate *(new 2026-11-08)*
-*(Amended 2026-11-09.)* The current pipeline records, per word, the kind of expression
-chosen (ENGLISH_CRAFT §2 step 3, kinds a–e) and how each candidate was found
-(`found_by`: retrieved by the sense search, or remembered), rather than a plain/rich
-pair. The choice rule below stands; replacing it with ENGLISH_CRAFT §4 amendment A (no
+*(Amended 2026-11-09, 2026-11-11.)* The current pipeline records, per word, the kind of
+expression chosen (ENGLISH_CRAFT §2 step 3, kinds a–e), the dictionary sense the choice
+cites, and, for a formation or a kept word, the candidates checked with the sense each
+lacks, rather than a plain/rich pair. The translator names the words it has in mind and
+code looks them up by key; the dictionary is never searched by a description of the sense
+(rulebook R12; `found_by` is superseded). The choice rule below stands; replacing it with ENGLISH_CRAFT §4 amendment A (no
 default between plain and rich) is an open owner decision.
 
 For every content word the wording record holds two candidates:
@@ -787,15 +811,17 @@ For every content word the wording record holds two candidates:
 never a reason by itself, to choose or to reject. The record states which was chosen
 and why; where the plainest word is also the richest, the record says so.
 
-**Formations.** A formation is admissible only when no attested word or short phrase
-is adequate after the whole dictionary stack has been searched (ENGLISH_CRAFT §2
-step 2). It records its parts with each part's sense and source, the relation between
+**Formations** *(amended 2026-11-10)*. A formation is admissible when no attested word,
+and no short, exact phrase of two or three words, is adequate after each candidate the
+translator names has been looked up and found lacking (ENGLISH_CRAFT §2 steps 2–3); a longer phrase or a clause does not
+pre-empt it, and the two are compared on sound, intelligibility and accuracy in the line. It records its parts with each part's sense and source, the relation between
 them, a plain paraphrase and the line it must read in; it is never labelled attested; it is
 rejected if it adds an image, agency or claim the Sanskrit lacks. Good formations are
 short, transparent and read as English. It is built only from whole real English words
 by a productive English pattern named with two attested models; it passes the tests of
-ENGLISH_CRAFT §2 step 3d; it is not a blend of word fragments or a Sanskrit–English
-hybrid; and a line holds at most one. The reviewer judges the whole formation, not its
+ENGLISH_CRAFT §2 step 3d; it is not a blend unless each part stays recognisable, nor a
+Sanskrit–English hybrid. A line may hold more than one (the one-per-line limit is removed,
+2026-11-11). The reviewer judges the whole formation, not its
 parts.
 
 **Worked examples** (chapter 12):
@@ -847,7 +873,7 @@ three** hold:
    in the line, and the card and the glossary explain it (§1, lossless in the line).
 
 If any test fails, the sense is translated with one fixed rendering (and its English
-forms). Two distinct Sanskrit words never share one English word (§7.6). Established
+forms). Two distinct Sanskrit words share one English word only where neither loses anything by it (§7.6). Established
 English forms count as kept: *brahman* → "Brahman", *ātman* → "the self". Use several
 English words when one will not do: two precise English words beat one lossy word and
 beat needlessly keeping the Sanskrit. Don't bloat the reader with Sanskrit English can
@@ -900,13 +926,12 @@ the card and glossary carry every reading.
 
 **Preserve:** *rāga*, *dveṣa* (noun), *guṇa*, *dharma*, *kāma*, *prajñā*, *buddhi*,
 *manas*, *indriya*, *yoga*, *rasa*, *ahaṃkāra*, *tṛṣṇā*, *samādhi*, *saṃsāra*, *bhakti*
-and *bhakta*; *karma* in the law-of-action sense; *kūṭastha* (§8.2). Note *prajñā* (the
+and *bhakta*; *krodha*, like *kāma* (owner decision 2026-08-01, reaffirmed 2026-11-10; row
+`krodha.system`); *karma* in the law-of-action sense; *kūṭastha* (§8.2). Note *prajñā* (the
 *sthita-prajña* title concept, ≠ buddhi, ≠ jñāna) and *buddhi* (the discriminating
 faculty, kept distinct from manas/prajñā).
 
-**Translate:** *krodha* → anger (emotion words translate; the table has no row yet —
-it is added when a row is made for the lemma; the earlier readers print "krodha" and
-are migrated under §10); *bhaya* → fear; *moha* → delusion; *duḥkha* → sorrow, and
+**Translate:** *bhaya* → fear; *moha* → delusion; *duḥkha* → sorrow, and
 "pain" where it is paired with *sukha* ("pleasure and pain", 12.13, 12.18), "with
 hardship" as the adverbial accusative (12.5); *sukha* → pleasure; *spṛhā* → longing;
 *sneha* → affection; *prīti* → fondness; *vidheya* → governable (§7.5); *jñāna* →
@@ -922,7 +947,7 @@ person → "lay down … in" (12.6; its non-finite form is owner item O12); *ana
 *jñāna-yoga* "the yoga of knowledge", *jñāna-niṣṭhā* "steadfastness in knowledge".
 
 **Open (owner; the plan lists every open decision):** the *karma-phala* rendering
-across chapters 5 and 12; *krodha* where it is paired with *kāma* (3.37).
+across chapters 5 and 12.
 
 **Orthography.** Printed IAST follows the witness: for the Gītā, BORI — *ahaṃkāra*,
 *saṃnyāsa*, *saṃtuṣṭa* (BORI has 10 × *ahaṃkār*, 0 × *ahaṅkār*).
@@ -973,8 +998,8 @@ becomes a row when one is made for its lemma, and from then the row governs.
 All readers on the site share one table. Readers built before it (`gita/sthitaprajna/`,
 `gita/kama/`, `gita/ch5/`) are migrated in one pass: `term` on every matching word, the
 row's rendering applied, card glosses that contradict slots corrected, epithets
-translated (§7.10), and context exceptions recorded as new sense rows, never as
+rendered under §7.10, and context exceptions recorded as new sense rows, never as
 one-offs. Until migrated, such a reader is listed as `legacy` in the checkers'
-registry; its violations are reported, not hidden. Known items: *krodha* printed in
-Sanskrit seven times (2.56, 2.62, 2.63, 3.37, 5.23, 5.26, 5.28); untranslated epithets
-in 2.54–2.72; swapped slots at 2.59 and 5.11. The migration is a task in the plan.
+registry; its violations are reported, not hidden. Known items: epithets in 2.54–2.72
+not yet decided under §7.10 (their printing of *krodha* in Sanskrit, 2.56, 2.62, 2.63,
+3.37, 5.23, 5.26, 5.28, now agrees with §8.4); swapped slots at 2.59 and 5.11. The migration is a task in the plan.
