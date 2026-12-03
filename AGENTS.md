@@ -4,6 +4,28 @@ Multiple Claude/Codex agents may operate on this repo concurrently. The rules be
 
 These rules prevent the recurrence.
 
+## Project purpose and current work
+
+Read [docs/PROJECT_PURPOSE.md](docs/PROJECT_PURPOSE.md) before planning philosophical,
+categorical, comparative or article work. It owns the connected reconstruction,
+mathematical and integration goals, including the systematic visual account.
+Source-first interpretation and mathematical verification are complementary.
+Successful bounded models and article releases do not close the broader programme.
+Use the current research index to locate active work; dated plans and completion
+audits retain only their stated historical scope. Preserve other agents' ownership.
+
+## Finding local sources
+
+Start source research at `docs/SOURCE_LOCATOR.md`. It maps the repository corpus,
+external tradition collections, secondary scholarship, and grammar library.
+The external philosophy collections now live in the existing private companion
+`/Users/eeshan/Dev/parishishta/materials/collections/`. Use that owner for new
+private or unreviewed holdings; do not create loose Dev libraries or copy restricted
+editions into this public repository. Source role and release permission differ.
+For Sāṅkhya, Nyāya–Vaiśeṣika, and Vijñānabhikṣu, read the linked collection
+`README.md` and `SOURCES.md` before searching the web or reporting a work missing.
+Presence in an acquisition manifest does not mean a text is verified for publication.
+
 ## UI design authority
 
 Read and follow `docs/UI_DESIGN_STANDARD.md` before changing public layout,

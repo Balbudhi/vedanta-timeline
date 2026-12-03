@@ -2,6 +2,13 @@
 
 **Live site: [vedanta.eeshan.xyz](https://vedanta.eeshan.xyz/)**
 
+The project's intellectual core is a source-grounded, category-theoretic reconstruction
+of Vedānta and its interlocutors: explain each tradition as a connected philosophy,
+develop its mathematical account, and test translations and a proposed integration.
+The article and visual accounts teach that work. “A realist tradition” is the guiding
+thesis to investigate, with its precise scope and arguments made explicit. See
+[the project purpose and completion standard](docs/PROJECT_PURPOSE.md).
+
 An interactive timeline of Vedāntic thinkers and the schools they argue with, plus
 word-by-word Sanskrit reading pages and a cross-linked glossary. Each thinker entry
 carries a core thesis, an `engaged_works` list with ascription tiers, key passages with
@@ -41,6 +48,10 @@ reviewed.
 ---
 
 ## Corpus
+
+**Finding a text or author:** start with [the local source guide](docs/SOURCE_LOCATOR.md).
+It includes the larger Sāṅkhya, Nyāya–Vaiśeṣika, and Vijñānabhikṣu collections
+alongside this repository's corpus, secondary scholarship, and Sanskrit grammar sources.
 
 | Path | Contents |
 |---|---|
