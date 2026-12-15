@@ -756,5 +756,99 @@
     "shade": 3,
     "short_description": "Malliṣeṇa's Syādvāda-Mañjarī, the canonical thirteenth-century commentary on Hemacandra's Anya-Yoga-Vyavaccheda-Dvātriṃśikā, that exposes anekānta-vāda as a meta-philosophical position covering all rival schools' positive theses.",
     "representative_thinker_ids": ["mallisena"]
+  },
+  "shakta-mahanaya-krama": {
+    "display_name": "Mahānaya-Krama",
+    "parent_school_color_token": "shakta-kalakula",
+    "shade": 3,
+    "short_description": "Krama hymns and treatises on time, perception and the circle of the goddesses.",
+    "representative_thinker_ids": [
+      "jnananetra",
+      "arnasimha",
+      "sitikantha",
+      "srivatsa-kalidasa"
+    ],
+    "source_record_ids": [
+      "sacrifice-jnananetra-1",
+      "sacrifice-jnananetra-2",
+      "sacrifice-jnananetra-3",
+      "sacrifice-arnasimha-1",
+      "sacrifice-arnasimha-2",
+      "sacrifice-arnasimha-3",
+      "sacrifice-srivatsa-kalidasa-1",
+      "sacrifice-srivatsa-kalidasa-2",
+      "sacrifice-srivatsa-kalidasa-3",
+      "sacrifice-sitikantha-1",
+      "sacrifice-sitikantha-2",
+      "sacrifice-sitikantha-3"
+    ]
+  },
+  "shakta-kadi-manorama": {
+    "display_name": "Kādi Śrīvidyā",
+    "parent_school_color_token": "shakta-srividya",
+    "shade": 3,
+    "short_description": "The two contributors to the Manoramā commentary on the Tantrarāja.",
+    "representative_thinker_ids": [
+      "subhaganandanatha",
+      "prakasananda-desika"
+    ],
+    "source_record_ids": [
+      "sacrifice-subhaganandanatha-1",
+      "sacrifice-subhaganandanatha-2",
+      "sacrifice-subhaganandanatha-3",
+      "sacrifice-subhaganandanatha-4",
+      "sacrifice-subhaganandanatha-5",
+      "sacrifice-prakasananda-desika-1",
+      "sacrifice-prakasananda-desika-2",
+      "sacrifice-prakasananda-desika-3",
+      "sacrifice-prakasananda-desika-4",
+      "sacrifice-prakasananda-desika-5"
+    ]
+  },
+  "virashaiva-siddhantasikhamani": {
+    "display_name": "Vīraśaiva / Siddhāntaśikhāmaṇi",
+    "parent_school_color_token": "virashaiva-comparator",
+    "shade": 3,
+    "short_description": "The dialogue of Reṇuka and Agastya and its Sanskrit commentary on the stages of the Vīraśaiva path.",
+    "representative_thinker_ids": [
+      "sivayogisivacarya",
+      "maritontadarya"
+    ],
+    "source_record_ids": [
+      "sacrifice-sivayogisivacarya-1",
+      "sacrifice-sivayogisivacarya-2",
+      "sacrifice-sivayogisivacarya-3",
+      "sacrifice-sivayogisivacarya-4",
+      "sacrifice-sivayogisivacarya-5",
+      "sacrifice-maritontadarya-1",
+      "sacrifice-maritontadarya-2",
+      "sacrifice-maritontadarya-3",
+      "sacrifice-maritontadarya-4",
+      "sacrifice-maritontadarya-5"
+    ]
+  },
+  "jaipur-vedic-interpretation": {
+    "display_name": "Jaipur school of Vedic interpretation",
+    "parent_school_color_token": "cross-tradition",
+    "shade": 3,
+    "short_description": "Modern interpretations of Vedic sacrifice by the Jaipur scholar Madhusūdana Ojhā and his student Motīlāl Śāstrī.",
+    "representative_thinker_ids": [
+      "madhusudan-ojha",
+      "motilal-shastri"
+    ],
+    "source_record_ids": [
+      "sacrifice-madhusudan-ojha-1",
+      "sacrifice-madhusudan-ojha-2",
+      "sacrifice-madhusudan-ojha-3",
+      "sacrifice-madhusudan-ojha-4",
+      "sacrifice-madhusudan-ojha-5",
+      "sacrifice-motilal-shastri-1",
+      "sacrifice-motilal-shastri-2",
+      "sacrifice-motilal-shastri-3",
+      "sacrifice-motilal-shastri-4",
+      "sacrifice-motilal-shastri-5",
+      "sacrifice-motilal-shastri-6",
+      "sacrifice-motilal-shastri-7"
+    ]
   }
 }

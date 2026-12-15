@@ -1,0 +1,206 @@
+{
+  "id": "srivatsa-kalidasa",
+  "name": "Srivatsa",
+  "name_iast": "Śrīvatsa",
+  "alternate_names": [
+    "Kālidāsa",
+    "Kālīdāsa"
+  ],
+  "school": "Bhairava-tantra",
+  "school_color_token": "shakta-kalakula",
+  "sub_school": "Mahānaya-Krama",
+  "sub_school_shade": 3,
+  "entity_kind": "comparator",
+  "dates_low": 1100,
+  "dates_high": 1300,
+  "dates_tier": "reconstructed",
+  "dates_notes": "Sanderson estimates the composition of the hymn between about 1100 and 1300 from its use of Arṇasiṃha and its citation by Maheśvarānanda. The interval dates the work. The identification with a poet known to Maṅkha is disputed.",
+  "chronology": {
+    "default_variant": "academic",
+    "traditional_status": "pending-evidence",
+    "variants": {
+      "academic": {
+        "low": 1100,
+        "high": 1300,
+        "tier": "reconstructed",
+        "source_kind": "academic",
+        "publication_status": "verified",
+        "evidence": [
+          {
+            "source_record_id": "sacrifice-srivatsa-kalidasa-2",
+            "citation": "cite://alexis-sanderson/sources-on-srivatsa-kalidasa/sacrifice-srivatsa-kalidasa-2",
+            "locus": "pp. 297–299, notes 204–210, and p. 416"
+          }
+        ],
+        "notes": "Sanderson estimates the composition of the hymn between about 1100 and 1300 from its use of Arṇasiṃha and its citation by Maheśvarānanda. The interval dates the work. The identification with a poet known to Maṅkha is disputed."
+      }
+    }
+  },
+  "lineage_in": [],
+  "lineage_out": [],
+  "lineage_polemical": [],
+  "editorial_contract": "v2",
+  "source_record_ids": [
+    "sacrifice-srivatsa-kalidasa-1",
+    "sacrifice-srivatsa-kalidasa-2",
+    "sacrifice-srivatsa-kalidasa-3"
+  ],
+  "editorial_dependencies": {
+    "review_areas": [
+      "srivatsa-kalidasa",
+      "shakta-kalakula"
+    ],
+    "update_when": [
+      "new-primary-witness",
+      "revised-attribution",
+      "new-chronology-evidence"
+    ]
+  },
+  "intro_claims": [
+    {
+      "id": "identity_or_context",
+      "text": "Śrīvatsa addresses Kālī in the Cidgaganacandrikā, a Sanskrit hymn of the Krama tradition. The poem gives his name near its close. Verse 306 also uses Kālidāsa, while the colophon has Kālīdāsa. These names do not establish identity with the classical poet.",
+      "claim_kind": "historical",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://srivatsa-kalidasa/cidgaganacandrika/sacrifice-srivatsa-kalidasa-1",
+        "cite://alexis-sanderson/sources-on-srivatsa-kalidasa/sacrifice-srivatsa-kalidasa-2"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "text_and_problem",
+      "text": "How does the goddess receive worship through a body that sees, hears and tastes? Śrīvatsa finds the powers that perform worship in the senses themselves. Their activity supplies the flowers, and what they encounter supplies the nectar offered to the goddess.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://srivatsa-kalidasa/cidgaganacandrika/sacrifice-srivatsa-kalidasa-1"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "argument_or_method",
+      "text": "The poem follows these powers in both directions. They reach outward, take hold of objects and bring the world back into awareness. A flame turns towards objects as its fuel. The goddess who brings the fire into being can consume the fire itself.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://srivatsa-kalidasa/cidgaganacandrika/sacrifice-srivatsa-kalidasa-1"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "philosophical_consequence",
+      "text": "The return reaches even the subject of perception. The rays of the goddess draw in the perceived thing, the act of apprehension and the perceiver. This gives the question of who receives an offering a different force once the worshipper too enters the process.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://srivatsa-kalidasa/cidgaganacandrika/sacrifice-srivatsa-kalidasa-1"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "source_limit_or_reception",
+      "text": "Alexis Sanderson traces close parallels with Arṇasiṃha’s Mahānayaprakāśa and shows how Śrīvatsa develops the account of the individual Kālīs. Later writers including Maheśvarānanda cite the hymn. These textual relationships provide the clearest evidence for its date.",
+      "claim_kind": "interpretive",
+      "evidence_level": "secondary",
+      "citations": [
+        "cite://alexis-sanderson/sources-on-srivatsa-kalidasa/sacrifice-srivatsa-kalidasa-2",
+        "cite://arnasimha/mahanayaprakasa-arnasimha/sacrifice-srivatsa-kalidasa-3"
+      ],
+      "status": "verified"
+    }
+  ],
+  "argument_sections": [
+    {
+      "id": "reading-1",
+      "title": "What the senses offer",
+      "claims": [
+        {
+          "id": "reading-1-claim",
+          "text": "The perpetual sacrificial celebration of verse 86 takes a concrete form in verses 186–188. Each power brings the activity particular to it as a flower. The pleasure of contact with objects becomes a drink for the goddess. The image gives each faculty a distinct part in worship while locating the whole event within awareness.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://srivatsa-kalidasa/cidgaganacandrika/sacrifice-srivatsa-kalidasa-1"
+          ],
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "reading-2",
+      "title": "The fate of the perceiver",
+      "claims": [
+        {
+          "id": "reading-2-claim",
+          "text": "Verses 239–240 place the fire that feeds on objects within the goddess’s power to create and consume. Verses 246–249 extend the movement to the one who grasps. Even Great Time, itself a devourer, can be swallowed. The hymn then addresses the goddess as the thirteenth in relation to the twelve powers.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://srivatsa-kalidasa/cidgaganacandrika/sacrifice-srivatsa-kalidasa-1"
+          ],
+          "status": "verified"
+        }
+      ]
+    }
+  ],
+  "legacy_coverage": {
+    "core_thesis": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_in": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_out": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_polemical": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "engaged_work_summaries": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "chronology": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    }
+  },
+  "engaged_works": [
+    {
+      "work_id": "cidgaganacandrika",
+      "title": "Cidgaganacandrikā",
+      "title_iast": "Cidgaganacandrikā",
+      "alternate_titles": [],
+      "ascription_tier": "securely-authored",
+      "ascription_evidence": [
+        {
+          "kind": "primary",
+          "description": "Śrīvatsa, Cidgaganacandrikā, Muktabodha M00014 via Pramāṇa · Verses 84–93, 186–188, 236–249, 290–292, 300–312 and colophon at 313"
+        },
+        {
+          "kind": "secondary",
+          "description": "Alexis Sanderson, The Śaiva Exegesis of Kashmir (2007) · pp. 297–299, notes 204–210, and p. 416"
+        }
+      ],
+      "ascription_source_record_ids": [
+        "sacrifice-srivatsa-kalidasa-1",
+        "sacrifice-srivatsa-kalidasa-2"
+      ],
+      "genre": "stotra",
+      "language": "sanskrit",
+      "source_status": "primary-text-consulted",
+      "editorial_summary": "The Cidgaganacandrikā follows the movements of Kālī through the senses, the objects they encounter and the awareness in which both appear. Śrīvatsa develops an account of the thirteen Kālīs in the form of praise. Sacrifice and the consumption of time give the poem two ways of asking what becomes of the perceiver when the whole field of perception returns to the goddess. [Source](cite://srivatsa-kalidasa/cidgaganacandrika/sacrifice-srivatsa-kalidasa-1) [Source](cite://alexis-sanderson/sources-on-srivatsa-kalidasa/sacrifice-srivatsa-kalidasa-2)",
+      "key_passage_ids": [],
+      "translation_coverage": "placeholder",
+      "entry_status": "reviewed"
+    }
+  ],
+  "key_passages": [],
+  "comparative_claim_ids": [],
+  "entry_status": "reviewed"
+}

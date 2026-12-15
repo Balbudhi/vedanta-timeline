@@ -1,0 +1,214 @@
+{
+  "id": "maritontadarya",
+  "name": "Maritontadarya",
+  "name_iast": "Maritoṇṭadārya",
+  "alternate_names": [
+    "Maritoṇḍadārya",
+    "Maritoṅṭadārya"
+  ],
+  "school": "Vīraśaiva",
+  "school_color_token": "virashaiva-comparator",
+  "sub_school": "Vīraśaiva / Siddhāntaśikhāmaṇi",
+  "sub_school_shade": 3,
+  "entity_kind": "comparator",
+  "dates_low": 1600,
+  "dates_high": 1699,
+  "dates_tier": "consensus-textual",
+  "dates_notes": "Seventeenth-century commentary according to Robert J. Zydenbos and Linga Raju. The interval marks the period of the commentary. Birth and death dates are unestablished.",
+  "chronology": {
+    "default_variant": "academic",
+    "traditional_status": "pending-evidence",
+    "variants": {
+      "academic": {
+        "low": 1600,
+        "high": 1699,
+        "tier": "consensus-textual",
+        "source_kind": "academic",
+        "publication_status": "verified",
+        "evidence": [
+          {
+            "source_record_id": "sacrifice-maritontadarya-1",
+            "citation": "cite://linga-raju/sources-on-maritontadarya/sacrifice-maritontadarya-1",
+            "locus": "Opening account of the work after the transliteration guide, pp. 7–8"
+          },
+          {
+            "source_record_id": "sacrifice-maritontadarya-2",
+            "citation": "cite://robert-j-zydenbos/sources-on-maritontadarya/sacrifice-maritontadarya-2",
+            "locus": "Discussion of Siddhāntaśikhāmaṇi 9.27 and 9.31, notes 17–20"
+          }
+        ],
+        "notes": "Seventeenth-century commentary according to Robert J. Zydenbos and Linga Raju. The interval marks the period of the commentary. Birth and death dates are unestablished."
+      }
+    }
+  },
+  "lineage_in": [],
+  "lineage_out": [],
+  "lineage_polemical": [],
+  "editorial_contract": "v2",
+  "source_record_ids": [
+    "sacrifice-maritontadarya-1",
+    "sacrifice-maritontadarya-2",
+    "sacrifice-maritontadarya-3",
+    "sacrifice-maritontadarya-4",
+    "sacrifice-maritontadarya-5"
+  ],
+  "editorial_dependencies": {
+    "review_areas": [
+      "maritontadarya",
+      "virashaiva-comparator"
+    ],
+    "update_when": [
+      "new-primary-witness",
+      "revised-attribution",
+      "new-chronology-evidence"
+    ]
+  },
+  "intro_claims": [
+    {
+      "id": "identity_or_context",
+      "text": "Maritoṇṭadārya wrote the Sanskrit Tattvapradīpikā on the Vīraśaiva Siddhāntaśikhāmaṇi. A small grammatical decision in his treatment of chapter twenty makes a difference to the entire account of what a yogin can experience in union with Śiva.",
+      "claim_kind": "historical",
+      "evidence_level": "secondary",
+      "citations": [
+        "cite://linga-raju/sources-on-maritontadarya/sacrifice-maritontadarya-1",
+        "cite://robert-j-zydenbos/sources-on-maritontadarya/sacrifice-maritontadarya-2"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "text_and_problem",
+      "text": "The root verses describe offering everything to Śiva and then enjoying the objects of the senses through his grace. Does grace simply make that enjoyment possible, or has the character of the things enjoyed also changed?",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://maritontadarya/tattva-pradipika/sacrifice-maritontadarya-5"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "argument_or_method",
+      "text": "The commentator prepares his answer with an example. When clay is known, a pot and a dish can both be recognized as clay. In the same way the constituents of experience are apprehended as inseparable from Śiva.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://maritontadarya/tattva-pradipika/sacrifice-maritontadarya-3"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "philosophical_consequence",
+      "text": "The inward fire is the light of the self. To offer something into that fire is to surrender it in identity with the recipient. The gloss expressly includes sound and the other objects of perception in this account.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://maritontadarya/tattva-pradipika/sacrifice-maritontadarya-4",
+        "cite://maritontadarya/tattva-pradipika/sacrifice-maritontadarya-5"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "source_limit_or_reception",
+      "text": "The decisive move comes at the end. The yogin enjoys the objects in the form of grace. This is the commentator’s precise reading of an expression in the root verse that on its own could suggest several different relations.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://maritontadarya/tattva-pradipika/sacrifice-maritontadarya-5"
+      ],
+      "status": "verified"
+    }
+  ],
+  "argument_sections": [
+    {
+      "id": "reading-1",
+      "title": "Why the clay matters",
+      "claims": [
+        {
+          "id": "reading-1-claim",
+          "text": "The pot and the dish are recognizable effects whose material can be understood together. This comparison explains how the yogin can continue to distinguish objects while seeing all of them as having their being in Śiva.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://maritontadarya/tattva-pradipika/sacrifice-maritontadarya-3"
+          ],
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "reading-2",
+      "title": "What is returned",
+      "claims": [
+        {
+          "id": "reading-2-claim",
+          "text": "Maritoṇṭadārya makes explicit the manner in which the objects are enjoyed. Sound itself can be received as grace. That reading goes beyond permission to enjoy something already owned. The difference is in how the recipient stands in relation to what is given.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://maritontadarya/tattva-pradipika/sacrifice-maritontadarya-4",
+            "cite://maritontadarya/tattva-pradipika/sacrifice-maritontadarya-5"
+          ],
+          "status": "verified"
+        }
+      ]
+    }
+  ],
+  "legacy_coverage": {
+    "core_thesis": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_in": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_out": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_polemical": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "engaged_work_summaries": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "chronology": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    }
+  },
+  "engaged_works": [
+    {
+      "work_id": "tattva-pradipika",
+      "title": "Tattvapradīpikā",
+      "title_iast": "Tattvapradīpikā",
+      "alternate_titles": [],
+      "ascription_tier": "attributed",
+      "ascription_evidence": [
+        {
+          "kind": "secondary",
+          "description": "Linga Raju, Siddhānta Śikhāmaṇi · Opening account of the work after the transliteration guide, pp. 7–8"
+        },
+        {
+          "kind": "secondary",
+          "description": "Robert J. Zydenbos, review of Jan Peter Schouten, Revolution of the Mystics · Discussion of Siddhāntaśikhāmaṇi 9.27 and 9.31, notes 17–20"
+        }
+      ],
+      "ascription_source_record_ids": [
+        "sacrifice-maritontadarya-1",
+        "sacrifice-maritontadarya-2"
+      ],
+      "genre": "commentary",
+      "language": "sanskrit",
+      "source_status": "primary-text-consulted",
+      "editorial_summary": "The commentary follows the stages of the Siddhāntaśikhāmaṇi. In the section on receiving grace it connects an analogy about clay, an account of offering in the light of the self and a grammatical gloss on the enjoyment that follows. Its final explanation concerns what the objects themselves are for the yogin. [Source](cite://maritontadarya/tattva-pradipika/sacrifice-maritontadarya-3) [Source](cite://maritontadarya/tattva-pradipika/sacrifice-maritontadarya-4) [Source](cite://maritontadarya/tattva-pradipika/sacrifice-maritontadarya-5)",
+      "key_passage_ids": [],
+      "translation_coverage": "placeholder",
+      "entry_status": "reviewed"
+    }
+  ],
+  "key_passages": [],
+  "comparative_claim_ids": [],
+  "entry_status": "reviewed"
+}

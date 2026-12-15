@@ -1,0 +1,206 @@
+{
+  "id": "jnananetra",
+  "name": "Jnananetra",
+  "name_iast": "Jñānanetra",
+  "alternate_names": [
+    "Jñānanetranātha",
+    "Śivānandanātha"
+  ],
+  "school": "Bhairava-tantra",
+  "school_color_token": "shakta-kalakula",
+  "sub_school": "Mahānaya-Krama",
+  "sub_school_shade": 3,
+  "entity_kind": "comparator",
+  "dates_low": 850,
+  "dates_high": 900,
+  "dates_tier": "reconstructed",
+  "dates_notes": "Alexis Sanderson estimates Jñānanetra’s period of activity from the generations of Krama teachers leading to Abhinavagupta. The range is approximate.",
+  "chronology": {
+    "default_variant": "academic",
+    "traditional_status": "pending-evidence",
+    "variants": {
+      "academic": {
+        "low": 850,
+        "high": 900,
+        "tier": "reconstructed",
+        "source_kind": "academic",
+        "publication_status": "verified",
+        "evidence": [
+          {
+            "source_record_id": "sacrifice-jnananetra-3",
+            "citation": "cite://alexis-sanderson/sources-on-jnananetra/sacrifice-jnananetra-3",
+            "locus": "pp. 268–274, especially notes 117, 123–132, and p. 411"
+          }
+        ],
+        "notes": "Alexis Sanderson estimates Jñānanetra’s period of activity from the generations of Krama teachers leading to Abhinavagupta. The range is approximate."
+      }
+    }
+  },
+  "lineage_in": [],
+  "lineage_out": [],
+  "lineage_polemical": [],
+  "editorial_contract": "v2",
+  "source_record_ids": [
+    "sacrifice-jnananetra-1",
+    "sacrifice-jnananetra-2",
+    "sacrifice-jnananetra-3"
+  ],
+  "editorial_dependencies": {
+    "review_areas": [
+      "jnananetra",
+      "shakta-kalakula"
+    ],
+    "update_when": [
+      "new-primary-witness",
+      "revised-attribution",
+      "new-chronology-evidence"
+    ]
+  },
+  "intro_claims": [
+    {
+      "id": "identity_or_context",
+      "text": "The teachers of the Kashmiri Krama traced their instruction back to Jñānanetra, also called Śivānandanātha. His surviving Sanskrit hymn, the Kālikāstotra, addresses the goddess Kālī as the awareness through which a whole world appears.",
+      "claim_kind": "historical",
+      "evidence_level": "secondary",
+      "citations": [
+        "cite://alexis-sanderson/sources-on-jnananetra/sacrifice-jnananetra-3",
+        "cite://jnananetra/kalikastotra/sacrifice-jnananetra-1"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "text_and_problem",
+      "text": "The hymn begins with a difficulty. How can the goddess have the form of all three worlds and yet be free of any fixed form? Jñānanetra approaches the question by asking what happens when she gives time a body.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://jnananetra/kalikastotra/sacrifice-jnananetra-1"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "argument_or_method",
+      "text": "He distinguishes three movements of her activity. She unfolds a world, sustains it and draws it back. Each movement has its own beginning, duration, dissolution and rest. Together these yield twelve aspects of the goddess.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://jnananetra/kalikastotra/sacrifice-jnananetra-1"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "philosophical_consequence",
+      "text": "Withdrawal has a beginning of its own, and even withdrawal comes to an end. The hymn locates Kālī at this limit while also finding her everywhere. This suggests a way to discover what exceeds succession by examining change itself.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://jnananetra/kalikastotra/sacrifice-jnananetra-1"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "source_limit_or_reception",
+      "text": "In the closing prayer Jñānanetra asks that what he saw in the great cremation ground become the condition of all three worlds. The location remains uncertain. The hymn speaks more clearly about the reach of the experience than about the place of its occurrence.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://jnananetra/kalikastotra/sacrifice-jnananetra-1",
+        "cite://alexis-sanderson/sources-on-jnananetra/sacrifice-jnananetra-3"
+      ],
+      "status": "verified"
+    }
+  ],
+  "argument_sections": [
+    {
+      "id": "reading-1",
+      "title": "How three movements become twelve",
+      "claims": [
+        {
+          "id": "reading-1-claim",
+          "text": "In verses 8–9 the four aspects recur within each of the three movements. Consider the consequence for duration. What holds together for a time must itself begin, persist, subside and come to rest. The same analysis applies to the emergence of a thing and to its disappearance. These divisions belong to the one goddess whose activity gives the world its changing form.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://jnananetra/kalikastotra/sacrifice-jnananetra-1"
+          ],
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "reading-2",
+      "title": "When time itself is consumed",
+      "claims": [
+        {
+          "id": "reading-2-claim",
+          "text": "Verse 13 pictures Great Time swallowing the three worlds and Kālī poised to swallow Great Time. Verse 18 asks what remains when dissolution itself subsides. Read together, the two passages turn the power that brings things to an end into something whose own limit can be contemplated.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://jnananetra/kalikastotra/sacrifice-jnananetra-1"
+          ],
+          "status": "verified"
+        }
+      ]
+    }
+  ],
+  "legacy_coverage": {
+    "core_thesis": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_in": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_out": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_polemical": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "engaged_work_summaries": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "chronology": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    }
+  },
+  "engaged_works": [
+    {
+      "work_id": "kalikastotra",
+      "title": "Kālikāstotra",
+      "title_iast": "Kālikāstotra",
+      "alternate_titles": [],
+      "ascription_tier": "securely-authored",
+      "ascription_evidence": [
+        {
+          "kind": "primary",
+          "description": "Jñānanetra, Kālikāstotra, Mahānaya Sanskrit transcription · Verses 1–9, 11, 13–14, 18–20 and colophon"
+        },
+        {
+          "kind": "secondary",
+          "description": "Alexis Sanderson, The Śaiva Exegesis of Kashmir (2007) · pp. 268–274, especially notes 117, 123–132, and p. 411"
+        }
+      ],
+      "ascription_source_record_ids": [
+        "sacrifice-jnananetra-1",
+        "sacrifice-jnananetra-3"
+      ],
+      "genre": "stotra",
+      "language": "sanskrit",
+      "source_status": "primary-text-consulted",
+      "editorial_summary": "The Kālikāstotra asks how one formless awareness can appear as the changing world. In twenty verses Jñānanetra praises Kālī through an analysis of time, a description of the power that consumes time itself and a prayer for all beings. Jayaratha later cites the hymn’s account of three movements and four aspects when discussing how to count the Kālīs. [Source](cite://jnananetra/kalikastotra/sacrifice-jnananetra-1) [Source](cite://jayaratha/tantraloka-viveka/sacrifice-jnananetra-2) [Source](cite://alexis-sanderson/sources-on-jnananetra/sacrifice-jnananetra-3)",
+      "key_passage_ids": [],
+      "translation_coverage": "placeholder",
+      "entry_status": "reviewed"
+    }
+  ],
+  "key_passages": [],
+  "comparative_claim_ids": [],
+  "entry_status": "reviewed"
+}

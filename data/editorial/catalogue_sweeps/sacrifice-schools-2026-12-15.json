@@ -1,0 +1,325 @@
+{
+  "reviewed": "2026-12-15",
+  "scope": "Selected reading list. Source notes, title records and normalized readings are separate units. The public timeline supplies no Sanskrit reader for these additions.",
+  "profile_evidence": "data/sources/research/sacrifice-schools/source-map.json",
+  "profiles": [
+    {
+      "thinker_id": "jnananetra",
+      "school": "Mahānaya-Krama",
+      "work_id": "kalikastotra",
+      "language": "sanskrit",
+      "chronology": "verified",
+      "selected_loci": 3
+    },
+    {
+      "thinker_id": "arnasimha",
+      "school": "Mahānaya-Krama",
+      "work_id": "mahanayaprakasa-arnasimha",
+      "language": "sanskrit",
+      "chronology": "verified",
+      "selected_loci": 3
+    },
+    {
+      "thinker_id": "srivatsa-kalidasa",
+      "school": "Mahānaya-Krama",
+      "work_id": "cidgaganacandrika",
+      "language": "sanskrit",
+      "chronology": "verified",
+      "selected_loci": 3
+    },
+    {
+      "thinker_id": "sitikantha",
+      "school": "Mahānaya-Krama",
+      "work_id": "mahanaya-prakasa",
+      "language": "apabhramsha",
+      "chronology": "verified",
+      "selected_loci": 3
+    },
+    {
+      "thinker_id": "sivayogisivacarya",
+      "school": "Vīraśaiva / Siddhāntaśikhāmaṇi",
+      "work_id": "siddhanta-sikhamani",
+      "language": "sanskrit",
+      "chronology": "pending-acquisition",
+      "selected_loci": 5
+    },
+    {
+      "thinker_id": "maritontadarya",
+      "school": "Vīraśaiva / Siddhāntaśikhāmaṇi",
+      "work_id": "tattva-pradipika",
+      "language": "sanskrit",
+      "chronology": "verified",
+      "selected_loci": 5
+    },
+    {
+      "thinker_id": "subhaganandanatha",
+      "school": "Kādi Śrīvidyā",
+      "work_id": "manorama-1-22",
+      "language": "sanskrit",
+      "chronology": "verified",
+      "selected_loci": 5
+    },
+    {
+      "thinker_id": "prakasananda-desika",
+      "school": "Kādi Śrīvidyā",
+      "work_id": "manorama-23-36",
+      "language": "sanskrit",
+      "chronology": "pending-acquisition",
+      "selected_loci": 5
+    },
+    {
+      "thinker_id": "madhusudan-ojha",
+      "school": "Jaipur school of Vedic interpretation",
+      "work_id": "maharsikulavaibhavam",
+      "language": "sanskrit",
+      "chronology": "verified",
+      "selected_loci": 5
+    },
+    {
+      "thinker_id": "motilal-shastri",
+      "school": "Jaipur school of Vedic interpretation",
+      "work_id": "satapathabrahmana-hindi-vijnanabhasya",
+      "language": "hindi",
+      "chronology": "verified",
+      "selected_loci": 7
+    },
+    {
+      "thinker_id": "swami-krishnananda",
+      "school": "Divine Life Society (modern Yoga-Vedānta)",
+      "work_id": "philosophy-of-the-bhagavadgita",
+      "language": "english",
+      "chronology": "verified",
+      "selected_loci": 7
+    },
+    {
+      "thinker_id": "kapali-sastry",
+      "school": "Integral Advaita",
+      "work_id": "siddhanjana",
+      "language": "sanskrit",
+      "chronology": "verified",
+      "selected_loci": 6
+    },
+    {
+      "thinker_id": "anandabodhendra",
+      "school": "Mokṣopāya / Yoga-Vāsiṣṭha textual tradition",
+      "work_id": "vasisthamaharamayana-tatparyaprakasa",
+      "language": "sanskrit",
+      "chronology": "verified",
+      "selected_loci": 5
+    },
+    {
+      "thinker_id": "kamalakrsna-sharman",
+      "school": "Svābhāvika-Bhedābheda (Dvaitādvaita)",
+      "work_id": "purusasukta-vyakhya",
+      "language": "sanskrit",
+      "chronology": "pending-acquisition",
+      "selected_loci": 8
+    },
+    {
+      "thinker_id": "kausika-govindaraja",
+      "school": "Viśiṣṭādvaita scholastic",
+      "work_id": "taittiriyopanisad-mitaksara",
+      "language": "sanskrit",
+      "chronology": "verified",
+      "selected_loci": 5
+    }
+  ],
+  "candidate_links": [
+    {
+      "thinker_id": "jnananetra",
+      "work_id": "kalikastotra",
+      "witness_id": "jnananetra-kalikastotra",
+      "candidate_id": "sacrifice-jnananetra-jnananetra-kalikastotra"
+    },
+    {
+      "thinker_id": "arnasimha",
+      "work_id": "mahanayaprakasa-arnasimha",
+      "witness_id": "arnasimha-mahanayaprakasa",
+      "candidate_id": "sacrifice-arnasimha-arnasimha-mahanayaprakasa"
+    },
+    {
+      "thinker_id": "srivatsa-kalidasa",
+      "work_id": "cidgaganacandrika",
+      "witness_id": "m00014",
+      "candidate_id": "sacrifice-srivatsa-kalidasa-m00014"
+    },
+    {
+      "thinker_id": "sivayogisivacarya",
+      "work_id": "siddhanta-sikhamani",
+      "witness_id": "m00207",
+      "candidate_id": "sacrifice-sivayogisivacarya-m00207"
+    },
+    {
+      "thinker_id": "maritontadarya",
+      "work_id": "tattva-pradipika",
+      "witness_id": "m00207",
+      "candidate_id": "sacrifice-maritontadarya-m00207"
+    },
+    {
+      "thinker_id": "subhaganandanatha",
+      "work_id": "manorama-1-22",
+      "witness_id": "m00122",
+      "candidate_id": "sacrifice-subhaganandanatha-m00122"
+    },
+    {
+      "thinker_id": "prakasananda-desika",
+      "work_id": "manorama-23-36",
+      "witness_id": "m00122",
+      "candidate_id": "sacrifice-prakasananda-desika-m00122"
+    },
+    {
+      "thinker_id": "amrtananda",
+      "work_id": "yogini-hrdaya-dipika",
+      "witness_id": "m00115",
+      "candidate_id": "sacrifice-amrtananda-m00115"
+    },
+    {
+      "thinker_id": "jayaratha",
+      "work_id": "tantraloka-viveka",
+      "witness_id": "m00092",
+      "candidate_id": "sacrifice-jayaratha-m00092"
+    },
+    {
+      "thinker_id": "jayaratha",
+      "work_id": "tantraloka-viveka",
+      "witness_id": "m00093",
+      "candidate_id": "sacrifice-jayaratha-m00093"
+    },
+    {
+      "thinker_id": "bhaskararaya",
+      "work_id": "saubhagya-bhaskara",
+      "witness_id": "m00057",
+      "candidate_id": "sacrifice-bhaskararaya-m00057"
+    },
+    {
+      "thinker_id": "bhaskararaya",
+      "work_id": "setubandha",
+      "witness_id": "m00052",
+      "candidate_id": "sacrifice-bhaskararaya-m00052"
+    },
+    {
+      "thinker_id": "anandabodhendra",
+      "work_id": "vasisthamaharamayana-tatparyaprakasa",
+      "candidate_id": "sacrifice-anandabodhendra-m00345",
+      "witness_id": "m00345"
+    }
+  ],
+  "other_witnesses": [
+    {
+      "witness_id": "m00033",
+      "title": "Mahānayaprakāśa · Śitikaṇṭha, Sanskrit gloss selections",
+      "edition": "KSTS 21, corrected Muktabodha e-text",
+      "reviewed_at": "2026-12-15",
+      "reference": "https://muktabodha-digital-library.org/texts/IAST/M00033",
+      "sha256": "30047cec2010098970377efea729f81a65818823842a56e1d6adea1cb03f6f38",
+      "hash_scope": "working text",
+      "note": "The selected Sanskrit commentary on II.1–2 and IV.5–6 is distinct from the vernacular root attributed to Śitikaṇṭha. Do not assign the commentary automatically."
+    },
+    {
+      "witness_id": "m00034",
+      "title": "Mahānayaprakāśa · Trivandrum",
+      "edition": "Trivandrum Sanskrit Series 130, 1937",
+      "reviewed_at": "2026-12-15",
+      "reference": "https://muktabodha-digital-library.org/texts/IAST/M00034",
+      "sha256": "0127b83aa92cce441b3b4d5f77bf481218bc795d512988a57f9c93932c3e1c39",
+      "hash_scope": "working text",
+      "note": "The Trivandrum Mahānayaprakāśa is anonymous in this catalogue. Competing attributions need review. Do not assign this to Arṇasiṃha, Śitikaṇṭha or Cidambarānanda."
+    },
+    {
+      "witness_id": "kramasadbhava",
+      "title": "Kramasadbhāva · online witness",
+      "edition": "Mahānaya Sanskrit text, online reading",
+      "reviewed_at": "2026-12-15",
+      "reference": "https://mahanaya.org/en/scriptures/kramasadbhavah/",
+      "sha256": "d548e7b49965fa9b04db26f3e4b8f3b5e67e05a5713a60adf3c28ea80abc0173",
+      "hash_scope": "working text",
+      "note": "Damaged opening. The name of Hrasvanātha in an existing profile does not settle the authorship of this witness."
+    },
+    {
+      "witness_id": "m00038",
+      "title": "Netratantra with Kṣemarāja’s Netroddyota",
+      "edition": "KSTS 46 and 61 via Sudhakar Malaviya",
+      "reviewed_at": "2026-12-15",
+      "reference": "https://muktabodha-digital-library.org/texts/IAST/M00038",
+      "sha256": "178b8b8c5178b4bbffe014c68dc13d90a50ef65a74a3c791fffa13f718645aef",
+      "hash_scope": "working text",
+      "note": "The Netroddyota belongs to Kṣemarāja. No separate work card yet for this commentary. The Netratantra is a different voice."
+    },
+    {
+      "witness_id": "sutagita-transliteral",
+      "title": "Sūtagītā · Sūtasaṃhitā, Yajñavaibhavakhaṇḍa",
+      "edition": "TransLiteral Foundations, Sanskrit chapter text. Underlying edition uncertain.",
+      "reviewed_at": "2026-12-15",
+      "reference": "https://www.transliteral.org/pages/z140113230301/view",
+      "sha256": "7b79835bb8b49a2a87c7c7d7e2e876a5e17de1db5b07fdbe6dfebc20d4bf2864",
+      "hash_scope": "working text",
+      "note": "A parallel for Bhāskararāya. Both quotations cover 5.50–54ab. The standalone text has a variant in 54. Do not assign the root to its citing author."
+    },
+    {
+      "witness_id": "sutagita-ia-v2",
+      "title": "Sūtagītā · Sūtasaṃhitā II, selected Sanskrit verses",
+      "edition": "Suta Samhita-Volume 2, Internet Archive, pp. 995, 999 and 1041. Tātparyadīpikā printed separately on each page.",
+      "reviewed_at": "2026-12-15",
+      "reference": "https://archive.org/download/SutaSamhita-volume2/SutaSamhita-volume2.pdf",
+      "sha256": "50427177444c4b6f7ff6620188a09f6f911645ebdacd3c14c871d557da3e26c6",
+      "hash_scope": "working text",
+      "note": "Print control for Sūtagītā 5.50–54 at p. 1041, PDF 449. The stored selection is not a transcription of the entire volume."
+    },
+    {
+      "witness_id": "ojha-maharsikulavaibhavam-59",
+      "title": "Madhusūdana Ojhā · Maharṣikulavaibhavam, Bhṛgu–Aṅgiras, p. 59",
+      "edition": "Rajasthan Oriental Research Institute series 59, mūlamātram",
+      "reviewed_at": "2026-12-15",
+      "reference": "https://shankarshikshayatan.org/wp-content/uploads/2024/08/Mahrishikulvaibhavam-1.pdf#page=92",
+      "sha256": "c295acdfd11a544792e7e71ef68e9ec0bde39150527cd14099b66fcf635f917b",
+      "hash_scope": "working text",
+      "note": "Page 59 selection only, not a full transcription."
+    },
+    {
+      "witness_id": "ojha-gita-vijnanabhasya-mulakanda",
+      "title": "Madhusūdana Ojhā · Gītāvijñānabhāṣya · Mūlakāṇḍa",
+      "edition": "Shri Shankar Shikshayatan scan",
+      "reviewed_at": "2026-12-15",
+      "reference": "https://shankarshikshayatan.org/wp-content/uploads/2024/08/GITA-VIJNANABHASY-SANSKRIT-2.pdf",
+      "sha256": "d2d92e6b5b1c6ca0e322647eda1e7dcb42695ef5e0998d7f5916a9ac1d339d16",
+      "hash_scope": "scan",
+      "note": "Scan only. No searchable text admission."
+    },
+    {
+      "witness_id": "ojha-vastusamiksha",
+      "title": "Madhusūdana Ojhā · Vastusamīkṣā",
+      "edition": "Shri Shankar Shikshayatan scan",
+      "reviewed_at": "2026-12-15",
+      "reference": "https://shankarshikshayatan.org/wp-content/uploads/2024/08/Vastusamiksha-1.pdf",
+      "sha256": "b5ec71afe29b788782f8c789ace76d3a65cc738e637a076e267c71e02ec32ad8",
+      "hash_scope": "scan",
+      "note": "Scan only. No searchable text admission."
+    },
+    {
+      "witness_id": "ojha-yajnasarasvati",
+      "title": "Madhusūdana Ojhā · Yajñasarasvatī",
+      "edition": "Shri Shankar Shikshayatan scan",
+      "reviewed_at": "2026-12-15",
+      "reference": "https://shankarshikshayatan.org/wp-content/uploads/2024/08/यज्ञसरस्वती-मधुसूदन-ओझा.pdf",
+      "sha256": "72e072fa54b90b3e856e7a2c4727157f22d777b9bca5cead03ec728bae938b98",
+      "hash_scope": "scan",
+      "note": "Scan only. Distinguish the title from Yajñamadhusūdana."
+    }
+  ],
+  "additional_reviews": [
+    {
+      "name": "Śaṅkarānanda",
+      "work": "Gītātātparyabodhinī",
+      "source": "https://indike.org/pramana/in.darsana.all.gita!samkarananda.3.15",
+      "locus": "3.13–16, 8.3 and 9.7",
+      "need": "Check the historical placement of this commentator and establish an attribution packet before joining to a dated record."
+    },
+    {
+      "name": "Vātsya Varadaguru",
+      "work": "Prapannapārijāta",
+      "source": "https://vishvasa.github.io/rAmAnujIyam/kriyA/venkaTa-nAtha-shAkhA/vAtsya-varadaH/prapanna-pArijAtaH/sarva-prastutiH/01_pramANa-paddhatiH/",
+      "locus": "I",
+      "need": "Verify author aliases and date independently before admission."
+    }
+  ]
+}

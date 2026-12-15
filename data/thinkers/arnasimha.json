@@ -1,0 +1,205 @@
+{
+  "id": "arnasimha",
+  "name": "Arnasimha",
+  "name_iast": "Arṇasiṃha",
+  "alternate_names": [
+    "Kulācārya Arṇasiṃha"
+  ],
+  "school": "Bhairava-tantra",
+  "school_color_token": "shakta-kalakula",
+  "sub_school": "Mahānaya-Krama",
+  "sub_school_shade": 3,
+  "entity_kind": "comparator",
+  "dates_low": 1050,
+  "dates_high": 1100,
+  "dates_tier": "reconstructed",
+  "dates_notes": "Sanderson places Arṇasiṃha’s activity around 1050–1100 by comparing generations in two Krama transmissions. Arṇasiṃha names the teachers in verses 152–169.",
+  "chronology": {
+    "default_variant": "academic",
+    "traditional_status": "pending-evidence",
+    "variants": {
+      "academic": {
+        "low": 1050,
+        "high": 1100,
+        "tier": "reconstructed",
+        "source_kind": "academic",
+        "publication_status": "verified",
+        "evidence": [
+          {
+            "source_record_id": "sacrifice-arnasimha-2",
+            "citation": "cite://alexis-sanderson/sources-on-arnasimha/sacrifice-arnasimha-2",
+            "locus": "pp. 292–293 and note 194, pp. 296–299, 308–309, 411"
+          }
+        ],
+        "notes": "Sanderson places Arṇasiṃha’s activity around 1050–1100 by comparing generations in two Krama transmissions. Arṇasiṃha names the teachers in verses 152–169."
+      }
+    }
+  },
+  "lineage_in": [],
+  "lineage_out": [],
+  "lineage_polemical": [],
+  "editorial_contract": "v2",
+  "source_record_ids": [
+    "sacrifice-arnasimha-1",
+    "sacrifice-arnasimha-2",
+    "sacrifice-arnasimha-3"
+  ],
+  "editorial_dependencies": {
+    "review_areas": [
+      "arnasimha",
+      "shakta-kalakula"
+    ],
+    "update_when": [
+      "new-primary-witness",
+      "revised-attribution",
+      "new-chronology-evidence"
+    ]
+  },
+  "intro_claims": [
+    {
+      "id": "identity_or_context",
+      "text": "Arṇasiṃha was a teacher of the Krama who records two lines of instruction in his Mahānayaprakāśa. He credits Someśvara with passing on the teaching and Nāga with initiating him. His account follows the course of worship through the workings of awareness.",
+      "claim_kind": "historical",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://arnasimha/mahanayaprakasa-arnasimha/sacrifice-arnasimha-1",
+        "cite://alexis-sanderson/sources-on-arnasimha/sacrifice-arnasimha-2"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "text_and_problem",
+      "text": "He opens with a puzzle about number. Consciousness appears everywhere in many forms, yet even the description of it as one gives it a shape. What can a sequence of acts of worship reveal about something that escapes both descriptions?",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://arnasimha/mahanayaprakasa-arnasimha/sacrifice-arnasimha-1"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "argument_or_method",
+      "text": "Arṇasiṃha starts with the body as a sacred seat. He describes the gathering of divine powers and the great sacrifice they celebrate perpetually. The distinction between what is grasped and what grasps it becomes the very thing these powers consume.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://arnasimha/mahanayaprakasa-arnasimha/sacrifice-arnasimha-1"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "philosophical_consequence",
+      "text": "The argument returns to ordinary perception. As the senses bring back their objects, awareness can take in the activity of the senses themselves. The goddess who sends forth the twelve powers of awareness also gathers them back into herself.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://arnasimha/mahanayaprakasa-arnasimha/sacrifice-arnasimha-1"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "source_limit_or_reception",
+      "text": "Arṇasiṃha says the whole circle of powers can appear undivided in the smallest part of an impulse. He closes by marking a limit to explanation. What exceeds his account of sequence and simultaneity requires instruction from a teacher.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://arnasimha/mahanayaprakasa-arnasimha/sacrifice-arnasimha-1"
+      ],
+      "status": "verified"
+    }
+  ],
+  "argument_sections": [
+    {
+      "id": "reading-1",
+      "title": "The place of the great sacrifice",
+      "claims": [
+        {
+          "id": "reading-1-claim",
+          "text": "Verses 11–24 treat the sacred seat, cremation ground, guardian, gathering and offering as five expressions of Kālī. Arṇasiṃha calls their sacrificial celebration perpetual. He then follows five currents of awareness from the first stir through engagement with objects and back. Sacrifice names one way the goddess acts within this larger account.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://arnasimha/mahanayaprakasa-arnasimha/sacrifice-arnasimha-1",
+            "cite://srivatsa-kalidasa/cidgaganacandrika/sacrifice-arnasimha-3"
+          ],
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "reading-2",
+      "title": "A sequence within a single impulse",
+      "claims": [
+        {
+          "id": "reading-2-claim",
+          "text": "In verses 217–226 the arising, persistence and withdrawal of a pulse of awareness appear together. Each can also be examined in four aspects. Arṇasiṃha invokes a thirteenth goddess who both issues and consumes the twelve. Verses 237–238 explain how a practitioner can encounter the entire circle at the first stir of activity.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://arnasimha/mahanayaprakasa-arnasimha/sacrifice-arnasimha-1"
+          ],
+          "status": "verified"
+        }
+      ]
+    }
+  ],
+  "legacy_coverage": {
+    "core_thesis": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_in": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_out": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_polemical": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "engaged_work_summaries": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "chronology": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    }
+  },
+  "engaged_works": [
+    {
+      "work_id": "mahanayaprakasa-arnasimha",
+      "title": "Mahānayaprakāśa",
+      "title_iast": "Mahānayaprakāśa",
+      "alternate_titles": [],
+      "ascription_tier": "securely-authored",
+      "ascription_evidence": [
+        {
+          "kind": "primary",
+          "description": "Arṇasiṃha, Mahānayaprakāśa, Mahānaya Sanskrit transcription · Verses 1–13, 16–30, 47–50, 61–74, 125–135, 152–169, 177–180, 212–238, 245–256 and colophon"
+        },
+        {
+          "kind": "secondary",
+          "description": "Alexis Sanderson, The Śaiva Exegesis of Kashmir (2007) · pp. 292–293 and note 194, pp. 296–299, 308–309, 411"
+        }
+      ],
+      "ascription_source_record_ids": [
+        "sacrifice-arnasimha-1",
+        "sacrifice-arnasimha-2"
+      ],
+      "genre": "prakarana",
+      "language": "sanskrit",
+      "source_status": "primary-text-consulted",
+      "editorial_summary": "Arṇasiṃha’s Mahānayaprakāśa interprets successive circles of Krama worship through perception, the return of attention and the manifestation of a world. It asks how awareness can exhibit a sequence while remaining undivided. The author names himself near the close and records two transmissions. His Sanskrit treatise is distinct from both the work attributed to Śitikaṇṭha with vernacular verses and a Sanskrit gloss and the anonymous Sanskrit text published in Trivandrum. [Source](cite://arnasimha/mahanayaprakasa-arnasimha/sacrifice-arnasimha-1) [Source](cite://alexis-sanderson/sources-on-arnasimha/sacrifice-arnasimha-2)",
+      "key_passage_ids": [],
+      "translation_coverage": "placeholder",
+      "entry_status": "reviewed"
+    }
+  ],
+  "key_passages": [],
+  "comparative_claim_ids": [],
+  "entry_status": "reviewed"
+}

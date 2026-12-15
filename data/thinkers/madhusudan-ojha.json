@@ -1,0 +1,214 @@
+{
+  "id": "madhusudan-ojha",
+  "name": "Madhusudan Ojha",
+  "name_iast": "Madhusūdana Ojhā",
+  "alternate_names": [
+    "Pandit Madhusudan Ojha",
+    "Madhusudana Ojha",
+    "Madhusudan Sharma Ojha",
+    "Madhusūdana Śarmā Ojhā"
+  ],
+  "school": "Veda-vijñāna",
+  "school_color_token": "cross-tradition",
+  "sub_school": "Jaipur school of Vedic interpretation",
+  "sub_school_shade": 3,
+  "entity_kind": "comparator",
+  "dates_low": 1866,
+  "dates_high": 1939,
+  "dates_tier": "confirmed-from-records",
+  "dates_notes": "Catherine Clémentin-Ojha dates the Jaipur court scholar to 1866–1939. Shri Shankar Shikshayatan gives the same years.",
+  "chronology": {
+    "default_variant": "academic",
+    "traditional_status": "pending-evidence",
+    "variants": {
+      "academic": {
+        "low": 1866,
+        "high": 1939,
+        "tier": "confirmed-from-records",
+        "source_kind": "academic",
+        "publication_status": "verified",
+        "evidence": [
+          {
+            "source_record_id": "sacrifice-madhusudan-ojha-4",
+            "citation": "cite://catherine-clementin-ojha/sources-on-madhusudan-ojha/sacrifice-madhusudan-ojha-4",
+            "locus": "Title, pp. 2–5 on the Jaipur court and interpretation of the Veda, pp. 6–8 on the disciples"
+          },
+          {
+            "source_record_id": "sacrifice-madhusudan-ojha-5",
+            "citation": "cite://shri-shankar-shikshayatan/sources-on-madhusudan-ojha/sacrifice-madhusudan-ojha-5",
+            "locus": "Biographical paragraph introducing Pandit Madhusudan Ojha"
+          }
+        ],
+        "notes": "Catherine Clémentin-Ojha dates the Jaipur court scholar to 1866–1939. Shri Shankar Shikshayatan gives the same years."
+      }
+    }
+  },
+  "lineage_in": [],
+  "lineage_out": [],
+  "lineage_polemical": [],
+  "editorial_contract": "v2",
+  "source_record_ids": [
+    "sacrifice-madhusudan-ojha-1",
+    "sacrifice-madhusudan-ojha-2",
+    "sacrifice-madhusudan-ojha-3",
+    "sacrifice-madhusudan-ojha-4",
+    "sacrifice-madhusudan-ojha-5"
+  ],
+  "editorial_dependencies": {
+    "review_areas": [
+      "madhusudan-ojha",
+      "cross-tradition"
+    ],
+    "update_when": [
+      "new-primary-witness",
+      "revised-attribution",
+      "new-chronology-evidence"
+    ]
+  },
+  "intro_claims": [
+    {
+      "id": "identity_or_context",
+      "text": "Madhusudan Ojha was a Sanskrit scholar at the court of Jaipur. In his interpretation of the Vedas, the language of sacrifice supplies a way of asking how anything comes to have a form of its own.",
+      "claim_kind": "historical",
+      "evidence_level": "secondary",
+      "citations": [
+        "cite://catherine-clementin-ojha/sources-on-madhusudan-ojha/sacrifice-madhusudan-ojha-4",
+        "cite://madhusudan-ojha/maharsikulavaibhavam/sacrifice-madhusudan-ojha-2"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "text_and_problem",
+      "text": "In the Maharṣikulavaibhavam he considers what binds three Vedic deities together. A diagram places Indra at the centre, Agni around that centre and Soma on the outside. The three positions correspond to self, vital breath and nourishment.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://madhusudan-ojha/maharsikulavaibhavam/sacrifice-madhusudan-ojha-1"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "argument_or_method",
+      "text": "A daily meal helps explain the picture. The body receives food as an offering. In Ojha’s account what enters as Soma takes on the character of Agni, which in turn renews the strength of Indra, the self. He describes this daily renewal as continuing until liberation.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://madhusudan-ojha/maharsikulavaibhavam/sacrifice-madhusudan-ojha-1",
+        "cite://madhusudan-ojha/maharsikulavaibhavam/sacrifice-madhusudan-ojha-2",
+        "cite://madhusudan-ojha/kadambini/sacrifice-madhusudan-ojha-3"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "philosophical_consequence",
+      "text": "Ojha extends this relation to every material thing. Its continued existence depends on what it receives and transforms. This gives a surprising reach to his account of sacred space. Each thing is itself a place of sacrifice.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://madhusudan-ojha/maharsikulavaibhavam/sacrifice-madhusudan-ojha-2",
+        "cite://madhusudan-ojha/kadambini/sacrifice-madhusudan-ojha-3"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "source_limit_or_reception",
+      "text": "In the Hindi introduction to Kādambinī, Ojha also distinguishes a principle beyond the powers that make up the world. His student Motilal Shastri took up these questions in his own Hindi commentary on the Śatapatha Brāhmaṇa.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://madhusudan-ojha/kadambini/sacrifice-madhusudan-ojha-3",
+        "cite://catherine-clementin-ojha/sources-on-madhusudan-ojha/sacrifice-madhusudan-ojha-4"
+      ],
+      "status": "verified"
+    }
+  ],
+  "argument_sections": [
+    {
+      "id": "reading-1",
+      "title": "Why every thing is a sacrificial ground",
+      "claims": [
+        {
+          "id": "reading-1-claim",
+          "text": "Ojha begins with a Vedic account of Agni, Soma and Indra at Kurukṣetra. He then asks where the relation described in that account occurs. Whenever an offering nourishes a vital power and that power sustains a self, a place for sacrifice already exists. On those grounds he extends the name Kurukṣetra to each particular thing.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://madhusudan-ojha/maharsikulavaibhavam/sacrifice-madhusudan-ojha-1",
+            "cite://madhusudan-ojha/maharsikulavaibhavam/sacrifice-madhusudan-ojha-2"
+          ],
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "reading-2",
+      "title": "What depends on the offering",
+      "claims": [
+        {
+          "id": "reading-2-claim",
+          "text": "The introduction to Kādambinī gives the sun and the human body the same problem. Each has to receive something if it is to persist. Ojha calls this continuing activity yajña. He also distinguishes three principles that supply support, effective action and material, and places parātpara beyond all three. His claim about the conditions for a thing to exist leaves this last distinction intact.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://madhusudan-ojha/kadambini/sacrifice-madhusudan-ojha-3"
+          ],
+          "status": "verified"
+        }
+      ]
+    }
+  ],
+  "legacy_coverage": {
+    "core_thesis": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_in": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_out": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_polemical": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "engaged_work_summaries": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "chronology": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    }
+  },
+  "engaged_works": [
+    {
+      "work_id": "maharsikulavaibhavam",
+      "title": "Maharṣikulavaibhavam",
+      "title_iast": "Maharṣikulavaibhavam",
+      "alternate_titles": [],
+      "ascription_tier": "securely-authored",
+      "ascription_evidence": [
+        {
+          "kind": "primary",
+          "description": "Madhusūdana Ojhā, Maharṣikulavaibhavam, Rajasthan Oriental Research Institute, Jodhpur, Rajasthan Purātana Granthamālā 59 · Title page (PDF 1) and printed p. 58 (PDF 91), the section on Indra, Agni and Soma and its concentric diagram"
+        }
+      ],
+      "ascription_source_record_ids": [
+        "sacrifice-madhusudan-ojha-1"
+      ],
+      "genre": "shastra",
+      "language": "sanskrit",
+      "source_status": "primary-text-consulted",
+      "editorial_summary": "How does a Vedic account of three gods at Kurukṣetra bear on the existence of ordinary things? In the section on Bhṛgu and Aṅgiras, Ojha draws the relation of Indra, Agni and Soma and describes how nourishment passes through it. His conclusion makes each thing a site of sacrifice. The account of this recurring process expressly marks liberation as its limit. [Source](cite://madhusudan-ojha/maharsikulavaibhavam/sacrifice-madhusudan-ojha-1) [Source](cite://madhusudan-ojha/maharsikulavaibhavam/sacrifice-madhusudan-ojha-2)",
+      "key_passage_ids": [],
+      "translation_coverage": "placeholder",
+      "entry_status": "reviewed"
+    }
+  ],
+  "key_passages": [],
+  "comparative_claim_ids": [],
+  "entry_status": "reviewed"
+}

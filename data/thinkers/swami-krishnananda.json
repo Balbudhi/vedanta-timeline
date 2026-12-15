@@ -1,0 +1,210 @@
+{
+  "id": "swami-krishnananda",
+  "name": "Swami Krishnananda",
+  "name_iast": "Svāmī Kṛṣṇānanda",
+  "alternate_names": [
+    "Swami Krishnanandaji Maharaj",
+    "Subbaraya",
+    "Krishnananda of the Divine Life Society"
+  ],
+  "school": "Advaita",
+  "school_color_token": "advaita",
+  "sub_school": "Divine Life Society (modern Yoga-Vedānta)",
+  "sub_school_shade": 3,
+  "entity_kind": "historical_author",
+  "dates_low": 1922,
+  "dates_high": 2001,
+  "dates_tier": "confirmed-from-records",
+  "dates_notes": "The Divine Life Society records his birth on 25 April 1922 and his death on 23 November 2001.",
+  "chronology": {
+    "default_variant": "academic",
+    "traditional_status": "pending-evidence",
+    "variants": {
+      "academic": {
+        "low": 1922,
+        "high": 2001,
+        "tier": "confirmed-from-records",
+        "source_kind": "academic",
+        "publication_status": "verified",
+        "evidence": [
+          {
+            "source_record_id": "sacrifice-swami-krishnananda-5",
+            "citation": "cite://the-divine-life-society/sources-on-swami-krishnananda/sacrifice-swami-krishnananda-5",
+            "locus": "Author biography, four paragraphs from birth in Puttur to death in 2001"
+          }
+        ],
+        "notes": "The Divine Life Society records his birth on 25 April 1922 and his death on 23 November 2001."
+      }
+    }
+  },
+  "lineage_in": [],
+  "lineage_out": [],
+  "lineage_polemical": [],
+  "editorial_contract": "v2",
+  "source_record_ids": [
+    "sacrifice-swami-krishnananda-1",
+    "sacrifice-swami-krishnananda-2",
+    "sacrifice-swami-krishnananda-3",
+    "sacrifice-swami-krishnananda-4",
+    "sacrifice-swami-krishnananda-5",
+    "sacrifice-swami-krishnananda-6",
+    "sacrifice-swami-krishnananda-7"
+  ],
+  "editorial_dependencies": {
+    "review_areas": [
+      "swami-krishnananda",
+      "advaita"
+    ],
+    "update_when": [
+      "new-primary-witness",
+      "revised-attribution",
+      "new-chronology-evidence"
+    ]
+  },
+  "intro_claims": [
+    {
+      "id": "identity_or_context",
+      "text": "Swami Krishnananda was an Advaita teacher and general secretary of the Divine Life Society. Swami Sivananda initiated him into monastic life in 1946. His English exposition of the Bhagavadgītā asks what a person gives up in an act of sacrifice.",
+      "claim_kind": "historical",
+      "evidence_level": "secondary",
+      "citations": [
+        "cite://the-divine-life-society/sources-on-swami-krishnananda/sacrifice-swami-krishnananda-5",
+        "cite://swami-krishnananda/questions-from-a-western-teacher/sacrifice-swami-krishnananda-6",
+        "cite://swami-krishnananda/philosophy-of-the-bhagavadgita/sacrifice-swami-krishnananda-7",
+        "cite://swami-krishnananda/philosophy-of-the-bhagavadgita/sacrifice-swami-krishnananda-1"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "text_and_problem",
+      "text": "The question arises because giving, guarding the senses and studying a text can all count as forms of yajña. Krishnananda looks for the movement of attention that can make such different activities instances of yoga.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://swami-krishnananda/philosophy-of-the-bhagavadgita/sacrifice-swami-krishnananda-1"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "argument_or_method",
+      "text": "An individual normally takes the desired object to be something outside the self. In contemplation the individual comes to recognise a self that includes both the person who desires and the object that seemed separate.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://swami-krishnananda/philosophy-of-the-bhagavadgita/sacrifice-swami-krishnananda-1"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "philosophical_consequence",
+      "text": "What one relinquishes in sacrifice is the claim to stand apart. Even the person who performs a generous act can keep a strong sense of being its sole author. Krishnananda asks what becomes of that claim when the whole participates in the act.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://swami-krishnananda/philosophy-of-the-bhagavadgita/sacrifice-swami-krishnananda-1",
+        "cite://swami-krishnananda/philosophy-of-the-bhagavadgita/sacrifice-swami-krishnananda-2"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "source_limit_or_reception",
+      "text": "He takes this argument as far as the absolute. Divine existence is the fulfilment of sacrifice because no separate ego remains there. The person can approach that understanding by degrees, while the absolute itself is already complete.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://swami-krishnananda/philosophy-of-the-bhagavadgita/sacrifice-swami-krishnananda-2",
+        "cite://swami-krishnananda/brhadaranyaka-upanisad/sacrifice-swami-krishnananda-3",
+        "cite://swami-krishnananda/philosophy-of-life/sacrifice-swami-krishnananda-4"
+      ],
+      "status": "verified"
+    }
+  ],
+  "argument_sections": [
+    {
+      "id": "reading-1",
+      "title": "What happens to the one who offers?",
+      "claims": [
+        {
+          "id": "reading-1-claim",
+          "text": "Krishnananda describes a deity presiding over the relation of a subject to an object. The deity represents a higher self that comprehends both. That higher self in turn can occupy the position of a subject with objects of its own. The distinction matters for practice. A meditator can give up a narrower standpoint without yet having realised the absolute.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://swami-krishnananda/philosophy-of-the-bhagavadgita/sacrifice-swami-krishnananda-1"
+          ],
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "reading-2",
+      "title": "How duty survives the surrender of agency",
+      "claims": [
+        {
+          "id": "reading-2-claim",
+          "text": "A person can give something away and still take full credit for the gift. Krishnananda questions this claim by asking which organ digests a meal. Attributing the work to the stomach alone overlooks the activity of the rest of the body. He extends that reasoning to human action. Giving remains a duty even as the giver relinquishes the claim to have acted alone.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://swami-krishnananda/philosophy-of-the-bhagavadgita/sacrifice-swami-krishnananda-2"
+          ],
+          "status": "verified"
+        }
+      ]
+    }
+  ],
+  "legacy_coverage": {
+    "core_thesis": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_in": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_out": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_polemical": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "engaged_work_summaries": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "chronology": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    }
+  },
+  "engaged_works": [
+    {
+      "work_id": "philosophy-of-the-bhagavadgita",
+      "title": "The Philosophy of the Bhagavadgita",
+      "title_iast": "The Philosophy of the Bhagavadgita",
+      "alternate_titles": [],
+      "ascription_tier": "securely-authored",
+      "ascription_evidence": [
+        {
+          "kind": "primary",
+          "description": "The Philosophy of the Bhagavadgita, Swami Krishnananda’s collected works · Title, byline and table of contents"
+        }
+      ],
+      "ascription_source_record_ids": [
+        "sacrifice-swami-krishnananda-7"
+      ],
+      "genre": "gita-bhashya",
+      "language": "english",
+      "source_status": "primary-text-consulted",
+      "editorial_summary": "Krishnananda reads the Bhagavadgītā as an inquiry into the relation between action and self-knowledge. Chapter 10 traces a common movement in giving, restraint and contemplation as the practitioner gives up a narrow understanding of the self. Chapter 18 asks why sacrifice, generosity and self-discipline remain necessary when no individual can claim sole responsibility for an action. He locates the fulfilment of sacrifice in freedom from egoism. [Source](cite://swami-krishnananda/philosophy-of-the-bhagavadgita/sacrifice-swami-krishnananda-1) [Source](cite://swami-krishnananda/philosophy-of-the-bhagavadgita/sacrifice-swami-krishnananda-2)",
+      "key_passage_ids": [],
+      "translation_coverage": "placeholder",
+      "entry_status": "reviewed"
+    }
+  ],
+  "key_passages": [],
+  "comparative_claim_ids": [],
+  "entry_status": "reviewed"
+}

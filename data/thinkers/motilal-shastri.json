@@ -1,0 +1,223 @@
+{
+  "id": "motilal-shastri",
+  "name": "Motilal Shastri",
+  "name_iast": "Motīlāla Śāstrī",
+  "alternate_names": [
+    "Pandit Motilal Shastri",
+    "Motilal Sharma",
+    "Motīlāla Śarmā",
+    "Motilal Sastri"
+  ],
+  "school": "Veda-vijñāna",
+  "school_color_token": "cross-tradition",
+  "sub_school": "Jaipur school of Vedic interpretation",
+  "sub_school_shade": 3,
+  "entity_kind": "comparator",
+  "dates_low": 1908,
+  "dates_high": 1960,
+  "dates_tier": "confirmed-from-records",
+  "dates_notes": "Catherine Clémentin-Ojha records 1908–1960 for the Jaipur scholar. The commemorative portrait in the edition of his Upāsanārahasya gives the same dates.",
+  "chronology": {
+    "default_variant": "academic",
+    "traditional_status": "pending-evidence",
+    "variants": {
+      "academic": {
+        "low": 1908,
+        "high": 1960,
+        "tier": "confirmed-from-records",
+        "source_kind": "academic",
+        "publication_status": "verified",
+        "evidence": [
+          {
+            "source_record_id": "sacrifice-motilal-shastri-5",
+            "citation": "cite://catherine-clementin-ojha/sources-on-motilal-shastri/sacrifice-motilal-shastri-5",
+            "locus": "Heading on Jaipur disciples, pp. 5–8, especially nn. 37–39"
+          },
+          {
+            "source_record_id": "sacrifice-motilal-shastri-6",
+            "citation": "cite://upasanarahasya/sources-on-motilal-shastri/sacrifice-motilal-shastri-6",
+            "locus": "PDF 4, dates beneath the portrait"
+          }
+        ],
+        "notes": "Catherine Clémentin-Ojha records 1908–1960 for the Jaipur scholar. The commemorative portrait in the edition of his Upāsanārahasya gives the same dates."
+      }
+    }
+  },
+  "lineage_in": [],
+  "lineage_out": [],
+  "lineage_polemical": [],
+  "editorial_contract": "v2",
+  "source_record_ids": [
+    "sacrifice-motilal-shastri-1",
+    "sacrifice-motilal-shastri-2",
+    "sacrifice-motilal-shastri-3",
+    "sacrifice-motilal-shastri-4",
+    "sacrifice-motilal-shastri-5",
+    "sacrifice-motilal-shastri-6",
+    "sacrifice-motilal-shastri-7"
+  ],
+  "editorial_dependencies": {
+    "review_areas": [
+      "motilal-shastri",
+      "cross-tradition"
+    ],
+    "update_when": [
+      "new-primary-witness",
+      "revised-attribution",
+      "new-chronology-evidence"
+    ]
+  },
+  "intro_claims": [
+    {
+      "id": "identity_or_context",
+      "text": "Motilal Shastri studied in Jaipur with Giridhara Sharma Chaturvedi and then with Madhusudan Ojha. His Hindi commentary on the Śatapatha Brāhmaṇa develops a central question of their Vedic interpretation. What makes sacrifice a condition of ordinary existence?",
+      "claim_kind": "historical",
+      "evidence_level": "secondary",
+      "citations": [
+        "cite://catherine-clementin-ojha/sources-on-motilal-shastri/sacrifice-motilal-shastri-5",
+        "cite://shri-shankar-shikshayatan/sources-on-motilal-shastri/sacrifice-motilal-shastri-7",
+        "cite://motilal-shastri/satapathabrahmana-hindi-vijnanabhasya/sacrifice-motilal-shastri-1",
+        "cite://motilal-shastri/satapathabrahmana-hindi-vijnanabhasya/sacrifice-motilal-shastri-2"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "text_and_problem",
+      "text": "Shastri starts with two familiar features of an offering, the fire that receives it and the substance placed in the fire. He asks how to recognise these same roles in a world of things that support one another.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://motilal-shastri/satapathabrahmana-hindi-vijnanabhasya/sacrifice-motilal-shastri-2"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "argument_or_method",
+      "text": "He calls the supporting term Agni and what enters it Soma. Their roles depend on the relation under consideration. Shastri traces the pattern through a succession of worlds, from the self-existent principle down to the moon.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://motilal-shastri/satapathabrahmana-hindi-vijnanabhasya/sacrifice-motilal-shastri-2"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "philosophical_consequence",
+      "text": "An ordinary meal shows how this works over time. Food replenishes strength, strength sustains vital activity, and expenditure brings hunger back. Shastri finds the continuity of a living being in this renewal through successive offerings.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://motilal-shastri/satapathabrahmana-hindi-vijnanabhasya/sacrifice-motilal-shastri-4"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "source_limit_or_reception",
+      "text": "He also asks how far the explanation extends. In mapping the degrees of reality accessible to a knower, he places parātpara, the principle that transcends the world, beyond the limits of what a person can grasp.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://motilal-shastri/satapathabrahmana-hindi-vijnanabhasya/sacrifice-motilal-shastri-3"
+      ],
+      "status": "verified"
+    }
+  ],
+  "argument_sections": [
+    {
+      "id": "reading-1",
+      "title": "How a supporting whole offers to itself",
+      "claims": [
+        {
+          "id": "reading-1-claim",
+          "text": "Shastri pictures Svayambhū, the self-existent, as the support into which further forms enter. Both the offering and the place that receives it belong to that same being. To offer these forms within itself is to extend its own body. In this reading, sacrifice explains how a single whole can contain differences within its own life.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://motilal-shastri/satapathabrahmana-hindi-vijnanabhasya/sacrifice-motilal-shastri-2"
+          ],
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "reading-2",
+      "title": "A centre can also depend on another centre",
+      "claims": [
+        {
+          "id": "reading-2-claim",
+          "text": "The earth depends on the sun and in its turn serves as a centre for the moon. What plays the dependent part in one pair can supply the support in another. Shastri uses these changing relations to explain why he calls the ongoing exchange among things a sacrifice.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://motilal-shastri/satapathabrahmana-hindi-vijnanabhasya/sacrifice-motilal-shastri-2"
+          ],
+          "status": "verified"
+        }
+      ]
+    }
+  ],
+  "legacy_coverage": {
+    "core_thesis": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_in": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_out": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_polemical": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "engaged_work_summaries": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "chronology": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    }
+  },
+  "engaged_works": [
+    {
+      "work_id": "satapathabrahmana-hindi-vijnanabhasya",
+      "title": "Śatapathabrāhmaṇa Hindī Vijñānabhāṣya",
+      "title_iast": "Śatapathabrāhmaṇa Hindī Vijñānabhāṣya",
+      "alternate_titles": [],
+      "ascription_tier": "securely-authored",
+      "ascription_evidence": [
+        {
+          "kind": "primary",
+          "description": "Motīlāla Śarmā, Śatapathabrāhmaṇa Hindī Vijñānabhāṣya, Jaipur · Kāṇḍa I, khaṇḍa 1, title page and list of publications, images 1 and 4"
+        },
+        {
+          "kind": "secondary",
+          "description": "Catherine Clémentin-Ojha, Pt Madhusūdana Ojhā (1866–1939) and his heirs, online manuscript, May 2021 · Heading on Jaipur disciples, pp. 5–8, especially nn. 37–39"
+        },
+        {
+          "kind": "secondary",
+          "description": "Shri Shankar Shikshayatan, Pandit Motilal Shastri · Opening biographical narrative and the list of works under the names Shastri and Sharma"
+        }
+      ],
+      "ascription_source_record_ids": [
+        "sacrifice-motilal-shastri-1",
+        "sacrifice-motilal-shastri-5",
+        "sacrifice-motilal-shastri-7"
+      ],
+      "genre": "veda-bhashya",
+      "language": "hindi",
+      "source_status": "primary-text-consulted",
+      "editorial_summary": "Shastri reads the Śatapatha Brāhmaṇa in Hindi through the question of how things sustain each other. His explanation of the ninth diagram takes Agni and Soma as roles in a relation between a support and what enters it. The discussion moves from a whole offering within itself to the changing positions of individual bodies in the cosmos. Elsewhere he follows the same process through hunger and nourishment. [Source](cite://motilal-shastri/satapathabrahmana-hindi-vijnanabhasya/sacrifice-motilal-shastri-2) [Source](cite://motilal-shastri/satapathabrahmana-hindi-vijnanabhasya/sacrifice-motilal-shastri-4)",
+      "key_passage_ids": [],
+      "translation_coverage": "placeholder",
+      "entry_status": "reviewed"
+    }
+  ],
+  "key_passages": [],
+  "comparative_claim_ids": [],
+  "entry_status": "reviewed"
+}

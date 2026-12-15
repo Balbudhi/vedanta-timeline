@@ -1,0 +1,214 @@
+{
+  "id": "subhaganandanatha",
+  "name": "Subhaganandanatha",
+  "name_iast": "Śubhagānandanātha",
+  "alternate_names": [
+    "Subhagānandanātha",
+    "Śrīkaṇṭheśa"
+  ],
+  "school": "Bhairava-tantra",
+  "school_color_token": "shakta-srividya",
+  "sub_school": "Kādi Śrīvidyā",
+  "sub_school_shade": 3,
+  "entity_kind": "comparator",
+  "dates_low": 1650,
+  "dates_high": 1750,
+  "dates_tier": "reconstructed",
+  "dates_notes": "Approximate range in N. P. Unni’s Tantra Literature of Kerala. The New Catalogus Catalogorum places him in the latter half of the seventeenth century. The endpoints are not vital dates.",
+  "chronology": {
+    "default_variant": "academic",
+    "traditional_status": "pending-evidence",
+    "variants": {
+      "academic": {
+        "low": 1650,
+        "high": 1750,
+        "tier": "reconstructed",
+        "source_kind": "academic",
+        "publication_status": "verified",
+        "evidence": [
+          {
+            "source_record_id": "sacrifice-subhaganandanatha-1",
+            "citation": "cite://n-p-unni/sources-on-subhaganandanatha/sacrifice-subhaganandanatha-1",
+            "locus": "pp. 303–04, Tantrarājavyākhyā-Manoramā"
+          },
+          {
+            "source_record_id": "sacrifice-subhaganandanatha-5",
+            "citation": "cite://new-catalogus-catalogorum/sources-on-subhaganandanatha/sacrifice-subhaganandanatha-5",
+            "locus": "Kādimata, entry for Manoramā"
+          }
+        ],
+        "notes": "Approximate range in N. P. Unni’s Tantra Literature of Kerala. The New Catalogus Catalogorum places him in the latter half of the seventeenth century. The endpoints are not vital dates."
+      }
+    }
+  },
+  "lineage_in": [],
+  "lineage_out": [],
+  "lineage_polemical": [],
+  "editorial_contract": "v2",
+  "source_record_ids": [
+    "sacrifice-subhaganandanatha-1",
+    "sacrifice-subhaganandanatha-2",
+    "sacrifice-subhaganandanatha-3",
+    "sacrifice-subhaganandanatha-4",
+    "sacrifice-subhaganandanatha-5"
+  ],
+  "editorial_dependencies": {
+    "review_areas": [
+      "subhaganandanatha",
+      "shakta-srividya"
+    ],
+    "update_when": [
+      "new-primary-witness",
+      "revised-attribution",
+      "new-chronology-evidence"
+    ]
+  },
+  "intro_claims": [
+    {
+      "id": "identity_or_context",
+      "text": "Śubhagānandanātha began the Manoramā, a Sanskrit commentary on the Tantrarāja of the Kādi tradition. Its opening asks the reader to take a verse of praise seriously as a statement about the subject of the entire book.",
+      "claim_kind": "historical",
+      "evidence_level": "secondary",
+      "citations": [
+        "cite://n-p-unni/sources-on-subhaganandanatha/sacrifice-subhaganandanatha-1",
+        "cite://subhaganandanatha/manorama-1-22/sacrifice-subhaganandanatha-2",
+        "cite://subhaganandanatha/manorama-1-22/sacrifice-subhaganandanatha-3"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "text_and_problem",
+      "text": "The first verse praises Vināyaka as time. What can it mean for time to have the three worlds under its power? The commentator looks for those worlds in the conditions of a single experience.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://subhaganandanatha/manorama-1-22/sacrifice-subhaganandanatha-3"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "argument_or_method",
+      "text": "He distinguishes the one who knows, the act of knowing and the thing known. Each belongs within a time that has neither beginning nor end and requires no external director to set it in motion.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://subhaganandanatha/manorama-1-22/sacrifice-subhaganandanatha-3"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "philosophical_consequence",
+      "text": "The reading changes the scale of the opening praise. The worlds over which Vināyaka presides include the reader in the act of understanding the verse. The commentator connects this interpretation with the universality of Lalitā and the practitioner’s identity with her.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://subhaganandanatha/manorama-1-22/sacrifice-subhaganandanatha-3"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "source_limit_or_reception",
+      "text": "The closing verses of the commentary identify a division of labour. Śubhagānandanātha’s share ends with chapter twenty-two. His disciple Prakāśānanda completed the remaining fourteen chapters, including the discussion of fire offerings in chapter thirty.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://subhaganandanatha/manorama-1-22/sacrifice-subhaganandanatha-2",
+        "cite://n-p-unni/sources-on-subhaganandanatha/sacrifice-subhaganandanatha-1"
+      ],
+      "status": "verified"
+    }
+  ],
+  "argument_sections": [
+    {
+      "id": "reading-1",
+      "title": "Why one text is needed",
+      "claims": [
+        {
+          "id": "reading-1-claim",
+          "text": "In the opening dialogue a listener who has heard many teachings remains confused because one account presupposes another. The request is for a teaching that can stand on its own. This is the setting in which the Kādi doctrine is introduced.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://tantraraja/tantraraja/sacrifice-subhaganandanatha-4"
+          ],
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "reading-2",
+      "title": "Reading the opening invocation",
+      "claims": [
+        {
+          "id": "reading-2-claim",
+          "text": "The gloss draws attention to the double sense of the name Vināyaka. It can name the familiar lord of obstacles or point to what has no director over it. The second reading helps explain why the verse dwells on the independence of time.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://subhaganandanatha/manorama-1-22/sacrifice-subhaganandanatha-3"
+          ],
+          "status": "verified"
+        }
+      ]
+    }
+  ],
+  "legacy_coverage": {
+    "core_thesis": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_in": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_out": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_polemical": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "engaged_work_summaries": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "chronology": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    }
+  },
+  "engaged_works": [
+    {
+      "work_id": "manorama-1-22",
+      "title": "Manoramā on the Tantrarāja, chapters 1–22",
+      "title_iast": "Manoramā on the Tantrarāja, chapters 1–22",
+      "alternate_titles": [],
+      "ascription_tier": "attributed",
+      "ascription_evidence": [
+        {
+          "kind": "primary",
+          "description": "Manoramā on the Tantrarājatantra (Lakṣmaṇa Śāstrī and John Woodroffe, 1929, Muktabodha M00122) · Final colophon, Indike 22.540–541"
+        },
+        {
+          "kind": "secondary",
+          "description": "N. P. Unni, Tantra Literature of Kerala · pp. 303–04, Tantrarājavyākhyā-Manoramā"
+        }
+      ],
+      "ascription_source_record_ids": [
+        "sacrifice-subhaganandanatha-2",
+        "sacrifice-subhaganandanatha-1"
+      ],
+      "genre": "commentary",
+      "language": "sanskrit",
+      "source_status": "primary-text-consulted",
+      "editorial_summary": "The opening commentary relates the praise of Vināyaka to the whole teaching. Its analysis of time and the three worlds introduces a way to read divine names through the structure of experience. The concluding account of authorship distinguishes this first portion of the commentary from the fourteen chapters supplied by Prakāśānanda. [Source](cite://subhaganandanatha/manorama-1-22/sacrifice-subhaganandanatha-2) [Source](cite://subhaganandanatha/manorama-1-22/sacrifice-subhaganandanatha-3)",
+      "key_passage_ids": [],
+      "translation_coverage": "placeholder",
+      "entry_status": "reviewed"
+    }
+  ],
+  "key_passages": [],
+  "comparative_claim_ids": [],
+  "entry_status": "reviewed"
+}

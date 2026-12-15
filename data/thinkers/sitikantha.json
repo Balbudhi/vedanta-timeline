@@ -1,0 +1,216 @@
+{
+  "id": "sitikantha",
+  "name": "Sitikantha",
+  "name_iast": "Śitikaṇṭha",
+  "alternate_names": [
+    "Rājanaka Śitikaṇṭha",
+    "Sitikantha Rajanaka"
+  ],
+  "school": "Bhairava-tantra",
+  "school_color_token": "shakta-kalakula",
+  "sub_school": "Mahānaya-Krama",
+  "sub_school_shade": 3,
+  "entity_kind": "comparator",
+  "dates_low": 1075,
+  "dates_high": 1100,
+  "dates_tier": "reconstructed",
+  "dates_notes": "Late eleventh century is the approximate textual placement reported by Jackson Barkley Stephenson after Alexis Sanderson. The interval represents a period of activity, without a claim about lifespan or the date of the Sanskrit gloss.",
+  "chronology": {
+    "default_variant": "academic",
+    "traditional_status": "pending-evidence",
+    "variants": {
+      "academic": {
+        "low": 1075,
+        "high": 1100,
+        "tier": "reconstructed",
+        "source_kind": "academic",
+        "publication_status": "verified",
+        "evidence": [
+          {
+            "source_record_id": "sacrifice-sitikantha-1",
+            "citation": "cite://jackson-barkley-stephenson/sources-on-sitikantha/sacrifice-sitikantha-1",
+            "locus": "Introduction, §§4 and 5.1–5.6"
+          }
+        ],
+        "notes": "Late eleventh century is the approximate textual placement reported by Jackson Barkley Stephenson after Alexis Sanderson. The interval represents a period of activity, without a claim about lifespan or the date of the Sanskrit gloss."
+      }
+    }
+  },
+  "lineage_in": [],
+  "lineage_out": [],
+  "lineage_polemical": [],
+  "editorial_contract": "v2",
+  "source_record_ids": [
+    "sacrifice-sitikantha-1",
+    "sacrifice-sitikantha-2",
+    "sacrifice-sitikantha-3"
+  ],
+  "editorial_dependencies": {
+    "review_areas": [
+      "sitikantha",
+      "shakta-kalakula"
+    ],
+    "update_when": [
+      "new-primary-witness",
+      "revised-attribution",
+      "new-chronology-evidence"
+    ]
+  },
+  "intro_claims": [
+    {
+      "id": "identity_or_context",
+      "text": "The Mahānayaprakāśa attributed to Śitikaṇṭha asks what a pilgrimage can mean when its most sacred destination is the body of the pilgrim. The work belongs to the Krama tradition of Kashmir, where the Goddess is encountered as consciousness.",
+      "claim_kind": "historical",
+      "evidence_level": "secondary",
+      "citations": [
+        "cite://jackson-barkley-stephenson/sources-on-sitikantha/sacrifice-sitikantha-1"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "text_and_problem",
+      "text": "Chapter four takes the reader from a sacred seat to a cremation ground and its guardian. The itinerary sounds geographical. As the journey proceeds, each place discloses a feature of the practitioner’s own experience.",
+      "claim_kind": "interpretive",
+      "evidence_level": "secondary",
+      "citations": [
+        "cite://jackson-barkley-stephenson/sources-on-sitikantha/sacrifice-sitikantha-1"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "argument_or_method",
+      "text": "At the cremation ground the activity of the faculties subsides. The guardian of the field turns out to be the self. What initially seemed to be a visit to a succession of places has become an enquiry into who experiences them.",
+      "claim_kind": "interpretive",
+      "evidence_level": "secondary",
+      "citations": [
+        "cite://jackson-barkley-stephenson/sources-on-sitikantha/sacrifice-sitikantha-1"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "philosophical_consequence",
+      "text": "The accompanying Sanskrit commentary pushes this question to an extreme. When the Goddess has given the powers of mind and life to Bhairava, one distinction remains. She is still the giver. Finally she offers herself.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://mahanaya-gloss/mahanaya-prakasa/sacrifice-sitikantha-2"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "source_limit_or_reception",
+      "text": "The distinction between the verses and their commentary matters. Jackson Barkley Stephenson argues that the verses are in Apabhraṃśa. The Sanskrit explanation of the offering is a separate textual voice whose authorship remains open here.",
+      "claim_kind": "interpretive",
+      "evidence_level": "secondary",
+      "citations": [
+        "cite://jackson-barkley-stephenson/sources-on-sitikantha/sacrifice-sitikantha-1",
+        "cite://mahanaya-gloss/mahanaya-prakasa/sacrifice-sitikantha-2"
+      ],
+      "status": "verified"
+    }
+  ],
+  "argument_sections": [
+    {
+      "id": "reading-1",
+      "title": "The body as a sacred place",
+      "claims": [
+        {
+          "id": "reading-1-claim",
+          "text": "The practice takes its bearings from the body. The sacred seat, the ground on which things are consumed and the guardian of that ground distinguish different aspects of knowing. Their sequence lets the practitioner ask what persists when the activity of the senses subsides.",
+          "claim_kind": "interpretive",
+          "evidence_level": "secondary",
+          "citations": [
+            "cite://jackson-barkley-stephenson/sources-on-sitikantha/sacrifice-sitikantha-1"
+          ],
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "reading-2",
+      "title": "What is left to give?",
+      "claims": [
+        {
+          "id": "reading-2-claim",
+          "text": "The gloss on IV.6 explicitly excludes the appetite to consume as the explanation of the Goddess’s action. The distinction between giving something and giving oneself makes its point. A series of objects could always leave a giver standing apart. Her last gift closes that distance.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://mahanaya-gloss/mahanaya-prakasa/sacrifice-sitikantha-2"
+          ],
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "reading-3",
+      "title": "How difference appears",
+      "claims": [
+        {
+          "id": "reading-3-claim",
+          "text": "In II.1–2 the gloss approaches the question from the other direction. It describes an initial stirring in unity and compares two inseparable powers to word and meaning. Will supplies the substance of manifestation. That explanation gives a limit to attempts to derive every operation from sacrifice alone.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://mahanaya-gloss/mahanaya-prakasa/sacrifice-sitikantha-3"
+          ],
+          "status": "verified"
+        }
+      ]
+    }
+  ],
+  "legacy_coverage": {
+    "core_thesis": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_in": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_out": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_polemical": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "engaged_work_summaries": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "chronology": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    }
+  },
+  "engaged_works": [
+    {
+      "work_id": "mahanaya-prakasa",
+      "title": "Mahānayaprakāśa",
+      "title_iast": "Mahānayaprakāśa",
+      "alternate_titles": [],
+      "ascription_tier": "attributed",
+      "ascription_evidence": [
+        {
+          "kind": "secondary",
+          "description": "Jackson Barkley Stephenson, Ornament of Reality, Religions 14 (2023), 456 · Introduction, §§4 and 5.1–5.6"
+        }
+      ],
+      "ascription_source_record_ids": [
+        "sacrifice-sitikantha-1"
+      ],
+      "genre": "tantra",
+      "language": "apabhramsha",
+      "source_status": "primary-text-consulted",
+      "editorial_summary": "The fourth chapter follows the pilgrimage through the body to the encounter with the Goddess. Its Sanskrit commentary makes the act of offering a test of how far the distinction between worshipper and divinity can persist. Identify this work by the Śitikaṇṭha attribution and its vernacular verses. Other works share the title. [Source](cite://jackson-barkley-stephenson/sources-on-sitikantha/sacrifice-sitikantha-1) [Source](cite://mahanaya-gloss/mahanaya-prakasa/sacrifice-sitikantha-2)",
+      "key_passage_ids": [],
+      "translation_coverage": "placeholder",
+      "entry_status": "reviewed"
+    }
+  ],
+  "key_passages": [],
+  "comparative_claim_ids": [],
+  "entry_status": "reviewed"
+}

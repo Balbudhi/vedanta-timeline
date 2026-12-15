@@ -1,0 +1,216 @@
+{
+  "id": "sivayogisivacarya",
+  "name": "Sivayogisivacarya",
+  "name_iast": "Śivayogiśivācārya",
+  "alternate_names": [
+    "Śivayogin",
+    "Śivayogi Śivācārya",
+    "Shivayogi Shivacharya"
+  ],
+  "school": "Vīraśaiva",
+  "school_color_token": "virashaiva-comparator",
+  "sub_school": "Vīraśaiva / Siddhāntaśikhāmaṇi",
+  "sub_school_shade": 3,
+  "entity_kind": "comparator",
+  "dates_low": 1200,
+  "dates_high": 1299,
+  "dates_tier": "contested",
+  "dates_notes": "Schouten’s thirteenth-century proposal for the work provides provisional placement only. Zydenbos questions its documentation. Linga Raju distinguishes an earlier traditional dating from a placement after Basava. Neither range establishes the compiler’s lifespan.",
+  "chronology": {
+    "default_variant": "academic",
+    "traditional_status": "pending-evidence",
+    "variants": {
+      "academic": {
+        "low": 1200,
+        "high": 1299,
+        "tier": "contested",
+        "source_kind": "academic",
+        "publication_status": "pending-acquisition",
+        "evidence": [
+          {
+            "source_record_id": "sacrifice-sivayogisivacarya-1",
+            "citation": "cite://linga-raju/sources-on-sivayogisivacarya/sacrifice-sivayogisivacarya-1",
+            "locus": "Opening account of the work after the transliteration guide, pp. 7–8"
+          },
+          {
+            "source_record_id": "sacrifice-sivayogisivacarya-2",
+            "citation": "cite://robert-j-zydenbos/sources-on-sivayogisivacarya/sacrifice-sivayogisivacarya-2",
+            "locus": "Discussion of Siddhāntaśikhāmaṇi 9.27 and 9.31, notes 17–20"
+          }
+        ],
+        "notes": "Schouten’s thirteenth-century proposal for the work provides provisional placement only. Zydenbos questions its documentation. Linga Raju distinguishes an earlier traditional dating from a placement after Basava. Neither range establishes the compiler’s lifespan."
+      }
+    }
+  },
+  "lineage_in": [],
+  "lineage_out": [],
+  "lineage_polemical": [],
+  "editorial_contract": "v2",
+  "source_record_ids": [
+    "sacrifice-sivayogisivacarya-1",
+    "sacrifice-sivayogisivacarya-2",
+    "sacrifice-sivayogisivacarya-3",
+    "sacrifice-sivayogisivacarya-4",
+    "sacrifice-sivayogisivacarya-5"
+  ],
+  "editorial_dependencies": {
+    "review_areas": [
+      "sivayogisivacarya",
+      "virashaiva-comparator"
+    ],
+    "update_when": [
+      "new-primary-witness",
+      "revised-attribution",
+      "new-chronology-evidence"
+    ]
+  },
+  "intro_claims": [
+    {
+      "id": "identity_or_context",
+      "text": "Śivayogiśivācārya is the name associated with the compilation of the Siddhāntaśikhāmaṇi, a Sanskrit exposition of Vīraśaiva teaching. In a dialogue between Reṇuka and Agastya, the work develops an account of spiritual practice arranged in 101 stages.",
+      "claim_kind": "historical",
+      "evidence_level": "secondary",
+      "citations": [
+        "cite://linga-raju/sources-on-sivayogisivacarya/sacrifice-sivayogisivacarya-1"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "text_and_problem",
+      "text": "One difficulty comes into view when the text describes the whole differentiated world as an offering. If the world itself is surrendered in the fire of knowledge, what can a yogin still see, hear or enjoy?",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://sivayogisivacarya/siddhanta-sikhamani/sacrifice-sivayogisivacarya-3",
+        "cite://sivayogisivacarya/siddhanta-sikhamani/sacrifice-sivayogisivacarya-5"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "argument_or_method",
+      "text": "In chapter fourteen the worshipper offers this world into a fire identified with consciousness. Chapter seventeen returns to the image, now asking what power the upheavals of ordinary existence can have over someone who makes that offering inwardly.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://sivayogisivacarya/siddhanta-sikhamani/sacrifice-sivayogisivacarya-3",
+        "cite://sivayogisivacarya/siddhanta-sikhamani/sacrifice-sivayogisivacarya-4"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "philosophical_consequence",
+      "text": "The sequence in chapter twenty is especially revealing. The yogin sees everything gathered into the light of the liṅga within. Having offered the objects of experience to Śiva, the yogin enjoys them through his grace.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://sivayogisivacarya/siddhanta-sikhamani/sacrifice-sivayogisivacarya-5"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "source_limit_or_reception",
+      "text": "The dialogue thus leaves room for experience after surrender. How precisely to understand that enjoyment becomes a question for the Sanskrit commentary. The date of the compilation remains disputed, and the speakers of the dialogue must be distinguished from its compiler.",
+      "claim_kind": "interpretive",
+      "evidence_level": "secondary",
+      "citations": [
+        "cite://linga-raju/sources-on-sivayogisivacarya/sacrifice-sivayogisivacarya-1",
+        "cite://robert-j-zydenbos/sources-on-sivayogisivacarya/sacrifice-sivayogisivacarya-2",
+        "cite://sivayogisivacarya/siddhanta-sikhamani/sacrifice-sivayogisivacarya-5"
+      ],
+      "status": "verified"
+    }
+  ],
+  "argument_sections": [
+    {
+      "id": "reading-1",
+      "title": "What goes into the fire?",
+      "claims": [
+        {
+          "id": "reading-1-claim",
+          "text": "The language of chapter fourteen gives an unusual answer. The differentiated world supplies the offering and consciousness supplies the fire. Knowledge is at issue on both sides, since the person who performs the sacrifice also comes to be described as the one who consumes the world offered there.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://sivayogisivacarya/siddhanta-sikhamani/sacrifice-sivayogisivacarya-3"
+          ],
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "reading-2",
+      "title": "Enjoyment after surrender",
+      "claims": [
+        {
+          "id": "reading-2-claim",
+          "text": "Read the verbs of 20.11–13 together. Seeing is followed by offering, then by enjoyment. The final verse qualifies that enjoyment by the grace of Śiva. The sequence makes it possible to distinguish the ending of attachment from the ending of sensory life.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://sivayogisivacarya/siddhanta-sikhamani/sacrifice-sivayogisivacarya-5"
+          ],
+          "status": "verified"
+        }
+      ]
+    }
+  ],
+  "legacy_coverage": {
+    "core_thesis": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_in": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_out": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_polemical": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "engaged_work_summaries": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "chronology": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    }
+  },
+  "engaged_works": [
+    {
+      "work_id": "siddhanta-sikhamani",
+      "title": "Siddhāntaśikhāmaṇi",
+      "title_iast": "Siddhāntaśikhāmaṇi",
+      "alternate_titles": [],
+      "ascription_tier": "attributed",
+      "ascription_evidence": [
+        {
+          "kind": "secondary",
+          "description": "Linga Raju, Siddhānta Śikhāmaṇi · Opening account of the work after the transliteration guide, pp. 7–8"
+        },
+        {
+          "kind": "secondary",
+          "description": "Robert J. Zydenbos, review of Jan Peter Schouten, Revolution of the Mystics · Discussion of Siddhāntaśikhāmaṇi 9.27 and 9.31, notes 17–20"
+        }
+      ],
+      "ascription_source_record_ids": [
+        "sacrifice-sivayogisivacarya-1",
+        "sacrifice-sivayogisivacarya-2"
+      ],
+      "genre": "dialogue",
+      "language": "sanskrit",
+      "source_status": "primary-text-consulted",
+      "editorial_summary": "The dialogue presents the path to unity with Śiva through an extended classification of stages. In chapters fourteen, seventeen and twenty, the relation between sensory experience and spiritual freedom takes the form of a question about sacrifice. How can someone who offers the whole world still experience it? The final sequence links enjoyment to grace. [Source](cite://linga-raju/sources-on-sivayogisivacarya/sacrifice-sivayogisivacarya-1) [Source](cite://sivayogisivacarya/siddhanta-sikhamani/sacrifice-sivayogisivacarya-3) [Source](cite://sivayogisivacarya/siddhanta-sikhamani/sacrifice-sivayogisivacarya-4) [Source](cite://sivayogisivacarya/siddhanta-sikhamani/sacrifice-sivayogisivacarya-5)",
+      "key_passage_ids": [],
+      "translation_coverage": "placeholder",
+      "entry_status": "reviewed"
+    }
+  ],
+  "key_passages": [],
+  "comparative_claim_ids": [],
+  "entry_status": "reviewed"
+}

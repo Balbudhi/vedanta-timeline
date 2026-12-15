@@ -1,0 +1,230 @@
+{
+  "id": "kamalakrsna-sharman",
+  "name": "Kamalakrishna Sharma",
+  "name_iast": "Kamalakṛṣṇa Śarman",
+  "alternate_names": [
+    "Kamalakṛṣṇa",
+    "Kamalakṛṣṇa Śarmā",
+    "Kamalakrishna Sharman",
+    "Kamalakrsna Sarman"
+  ],
+  "school": "Bhedābheda",
+  "school_color_token": "bhedabheda",
+  "sub_school": "Svābhāvika-Bhedābheda (Dvaitādvaita)",
+  "sub_school_shade": 4,
+  "entity_kind": "historical_author",
+  "dates_low": 1857,
+  "dates_high": 1858,
+  "dates_tier": "reconstructed",
+  "dates_notes": "The range marks the approximate completion of the commentary. The editor gives the year 1914, read here in the Vikrama era, approximately 1857–58 CE. The closing verse records completion. Neither birth nor death is dated.",
+  "chronology": {
+    "default_variant": "academic",
+    "traditional_status": "pending-evidence",
+    "variants": {
+      "academic": {
+        "low": 1857,
+        "high": 1858,
+        "tier": "reconstructed",
+        "source_kind": "academic",
+        "publication_status": "pending-acquisition",
+        "evidence": [
+          {
+            "source_record_id": "sacrifice-kamalakrsna-sharman-2",
+            "citation": "cite://dhundhiraja-sastri/purusasukta-collection/sacrifice-kamalakrsna-sharman-2",
+            "locus": "Editor’s preface, paragraph on the Nimbārka commentary and the closing verse quoted there (scan 7)"
+          },
+          {
+            "source_record_id": "sacrifice-kamalakrsna-sharman-3",
+            "citation": "cite://kamalakrsna-sharman/purusasukta-vyakhya/sacrifice-kamalakrsna-sharman-3",
+            "locus": "Printed p. 67, closing verse 3 and the colophon above the last hymn verse (scan 92)"
+          },
+          {
+            "source_record_id": "sacrifice-kamalakrsna-sharman-8",
+            "citation": "cite://kim-plofker/sources-on-kamalakrsna-sharman/sacrifice-kamalakrsna-sharman-8",
+            "locus": "Chapter 6, §6.1.1, p. 174, Biographical information in textual sources"
+          }
+        ],
+        "notes": "The range marks the approximate completion of the commentary. The editor gives the year 1914, read here in the Vikrama era, approximately 1857–58 CE. The closing verse records completion. Neither birth nor death is dated."
+      }
+    }
+  },
+  "lineage_in": [],
+  "lineage_out": [],
+  "lineage_polemical": [],
+  "editorial_contract": "v2",
+  "source_record_ids": [
+    "sacrifice-kamalakrsna-sharman-1",
+    "sacrifice-kamalakrsna-sharman-2",
+    "sacrifice-kamalakrsna-sharman-3",
+    "sacrifice-kamalakrsna-sharman-4",
+    "sacrifice-kamalakrsna-sharman-5",
+    "sacrifice-kamalakrsna-sharman-6",
+    "sacrifice-kamalakrsna-sharman-7",
+    "sacrifice-kamalakrsna-sharman-8"
+  ],
+  "editorial_dependencies": {
+    "review_areas": [
+      "kamalakrsna-sharman",
+      "bhedabheda"
+    ],
+    "update_when": [
+      "new-primary-witness",
+      "revised-attribution",
+      "new-chronology-evidence"
+    ]
+  },
+  "intro_claims": [
+    {
+      "id": "identity_or_context",
+      "text": "Kamalakṛṣṇa Śarman was a Sanskrit commentator of the Nimbārka school associated with Vṛndāvana. His reading of the Puruṣasūkta, the Vedic hymn to the cosmic Person, turns a question about eligibility to perform a sacrifice into a question about how a world can arise.",
+      "claim_kind": "historical",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://dhundhiraja-sastri/purusasukta-collection/sacrifice-kamalakrsna-sharman-2",
+        "cite://new-catalogus-catalogorum/sources-on-kamalakrsna-sharman/sacrifice-kamalakrsna-sharman-7",
+        "cite://kamalakrsna-sharman/purusasukta-vyakhya/sacrifice-kamalakrsna-sharman-5"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "text_and_problem",
+      "text": "A person who sponsors a sacrifice needs a fire, an offering and knowledge of the rite. The hymn makes the difficulty sharper by including the Vedas and the seers themselves among the things whose origin needs explaining. How can they all arise together?",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://kamalakrsna-sharman/purusasukta-vyakhya/sacrifice-kamalakrsna-sharman-5"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "argument_or_method",
+      "text": "Kamalakṛṣṇa begins with the relation between a whole and its limbs. The Lord both makes these things and supplies their substance. Sacrifice is the form of that whole. Its limbs can have different functions without ever standing apart from it.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://kamalakrsna-sharman/purusasukta-vyakhya/sacrifice-kamalakrsna-sharman-5"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "philosophical_consequence",
+      "text": "This account raises a further difficulty. Fuel burns away. If it belongs to the Lord as a limb, must the Lord perish too? Kamalakṛṣṇa answers by distinguishing what passes away in its manifest form from what endures in its cause.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://kamalakrsna-sharman/purusasukta-vyakhya/sacrifice-kamalakrsna-sharman-5"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "source_limit_or_reception",
+      "text": "The printed volume repeatedly puts Rāmānuja’s name above this commentary. A correction on the title page identifies the Nimbārka interpretation, and the closing lines give Kamalakṛṣṇa’s own name.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://dhundhiraja-sastri/purusasukta-collection/sacrifice-kamalakrsna-sharman-1",
+        "cite://kamalakrsna-sharman/purusasukta-vyakhya/sacrifice-kamalakrsna-sharman-3"
+      ],
+      "status": "verified"
+    }
+  ],
+  "argument_sections": [
+    {
+      "id": "reading-1",
+      "title": "A year made into an offering",
+      "claims": [
+        {
+          "id": "reading-1-claim",
+          "text": "In the sixth stanza, spring takes the place of clarified butter, summer supplies the fuel and autumn supplies the offering. Kamalakṛṣṇa asks what it means for time itself to furnish the limbs of a sacrifice. He has just identified the source of the world with the practitioner, the means and the end. Now the seasons too have their place in that whole.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://kamalakrsna-sharman/purusasukta-vyakhya/sacrifice-kamalakrsna-sharman-4",
+            "cite://kamalakrsna-sharman/purusasukta-vyakhya/sacrifice-kamalakrsna-sharman-5"
+          ],
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "reading-2",
+      "title": "Why the hymn says sacrifice twice",
+      "claims": [
+        {
+          "id": "reading-2-claim",
+          "text": "In the sixteenth stanza, the gods worship sacrifice by means of sacrifice. Kamalakṛṣṇa distinguishes the roles of the two occurrences by their grammatical cases. One names the means, the other the supreme Self whom the gods worship. That same Self is the fruit of worship. The example of a serpent and its coils shows how a distinction can hold within a single reality.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://kamalakrsna-sharman/purusasukta-vyakhya/sacrifice-kamalakrsna-sharman-6"
+          ],
+          "status": "verified"
+        }
+      ]
+    }
+  ],
+  "legacy_coverage": {
+    "core_thesis": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_in": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_out": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_polemical": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "engaged_work_summaries": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "chronology": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    }
+  },
+  "engaged_works": [
+    {
+      "work_id": "purusasukta-vyakhya",
+      "title": "Puruṣasūktavyākhyā",
+      "title_iast": "Puruṣasūktavyākhyā",
+      "alternate_titles": [],
+      "ascription_tier": "securely-authored",
+      "ascription_evidence": [
+        {
+          "kind": "primary",
+          "description": "Puruṣasūktam, ed. Ḍhuṇḍhirāja Śāstrī, Kāśī Sanskrit Series 12, eGangotri and Sarayu Trust scan · Title page, fourth commentary and starred correction at the foot of the page (scan 4)"
+        },
+        {
+          "kind": "primary",
+          "description": "Puruṣasūktam, ed. Ḍhuṇḍhirāja Śāstrī, Kāśī Sanskrit Series 12, eGangotri and Sarayu Trust scan · Printed p. 67, closing verse 3 and the colophon above the last hymn verse (scan 92)"
+        },
+        {
+          "kind": "secondary",
+          "description": "New Catalogus Catalogorum, vol. III, University of Madras, digital catalogue at Vande Mataram Library · Column 156b, entry Kamalakṛṣṇa"
+        }
+      ],
+      "ascription_source_record_ids": [
+        "sacrifice-kamalakrsna-sharman-1",
+        "sacrifice-kamalakrsna-sharman-3",
+        "sacrifice-kamalakrsna-sharman-7"
+      ],
+      "genre": "veda-bhashya",
+      "language": "sanskrit",
+      "source_status": "primary-text-consulted",
+      "editorial_summary": "How can the seers, the Vedas, the sponsor and the offerings arise together when they depend on one another? Kamalakṛṣṇa reads the hymn through the relation of a whole to its limbs. He then tests the argument against the perishability of the things offered and explains how the supreme Self can be both the object and the fruit of worship. [Source](cite://kamalakrsna-sharman/purusasukta-vyakhya/sacrifice-kamalakrsna-sharman-5) [Source](cite://kamalakrsna-sharman/purusasukta-vyakhya/sacrifice-kamalakrsna-sharman-6)",
+      "key_passage_ids": [],
+      "translation_coverage": "placeholder",
+      "entry_status": "reviewed"
+    }
+  ],
+  "key_passages": [],
+  "comparative_claim_ids": [],
+  "entry_status": "reviewed"
+}

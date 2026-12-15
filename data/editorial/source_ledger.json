@@ -11061,6 +11061,1431 @@
       "source_language": "English",
       "source_locus": "CWSA 19, First Series VIII, pp. 74–80; excerpt p. 74",
       "public_evidence_fragment": "READER-AURO-PLURALITY"
+    },
+    {
+      "id": "sacrifice-jnananetra-1",
+      "title_iast": "Jñānanetra, Kālikāstotra, Mahānaya Sanskrit transcription",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Jñānanetra, Kālikāstotra, Mahānaya Sanskrit transcription · Verses 1–9, 11, 13–14, 18–20 and colophon",
+      "source_url": "https://mahanaya.org/en/scriptures/kalikastotram/",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://jnananetra/kalikastotra/sacrifice-jnananetra-1"
+      ],
+      "review_areas": [
+        "jnananetra",
+        "shakta-kalakula",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-jnananetra-2",
+      "title_iast": "Jayaratha, Tantrālokaviveka on chapter 4, Muktabodha M00092 via Pramāṇa",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Jayaratha, Tantrālokaviveka on chapter 4, Muktabodha M00092 via Pramāṇa · Passages 4.1106–1113, corresponding to M00092 lines 16194–16213",
+      "source_url": "https://indike.org/pramana/in.sampradaya.saiva.trika.darsana.general.tantraloka!jayaratha.4.1107",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://jayaratha/tantraloka-viveka/sacrifice-jnananetra-2"
+      ],
+      "review_areas": [
+        "jnananetra",
+        "shakta-kalakula",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-jnananetra-3",
+      "title_iast": "Alexis Sanderson, The Śaiva Exegesis of Kashmir (2007)",
+      "source_level": "secondary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Alexis Sanderson, The Śaiva Exegesis of Kashmir (2007) · pp. 268–274, especially notes 117, 123–132, and p. 411",
+      "source_url": "https://www.academia.edu/9637503/The_%C5%9Aaiva_Exegesis_of_Kashmir_In_M%C3%A9langes_tantriques_%C3%A0_la_m%C3%A9moire_d_H%C3%A9l%C3%A8ne_Brunner_Tantric_Studies_in_Memory_of_H%C3%A9l%C3%A8ne_Brunner_edited_by_Dominic_Goodall_and_Andr%C3%A9_Padoux_Pondicherry_IFI_EFEO_2007_pp_231_442_and_bibliography_pp_551_582_with_front_matter_and_contents",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://alexis-sanderson/sources-on-jnananetra/sacrifice-jnananetra-3"
+      ],
+      "review_areas": [
+        "jnananetra",
+        "shakta-kalakula",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-arnasimha-1",
+      "title_iast": "Arṇasiṃha, Mahānayaprakāśa, Mahānaya Sanskrit transcription",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Arṇasiṃha, Mahānayaprakāśa, Mahānaya Sanskrit transcription · Verses 1–13, 16–30, 47–50, 61–74, 125–135, 152–169, 177–180, 212–238, 245–256 and colophon",
+      "source_url": "https://mahanaya.org/en/scriptures/mahanayaprakasah-arnasimhah/",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://arnasimha/mahanayaprakasa-arnasimha/sacrifice-arnasimha-1"
+      ],
+      "review_areas": [
+        "arnasimha",
+        "shakta-kalakula",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-arnasimha-2",
+      "title_iast": "Alexis Sanderson, The Śaiva Exegesis of Kashmir (2007)",
+      "source_level": "secondary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Alexis Sanderson, The Śaiva Exegesis of Kashmir (2007) · pp. 292–293 and note 194, pp. 296–299, 308–309, 411",
+      "source_url": "https://www.academia.edu/9637503/The_%C5%9Aaiva_Exegesis_of_Kashmir_In_M%C3%A9langes_tantriques_%C3%A0_la_m%C3%A9moire_d_H%C3%A9l%C3%A8ne_Brunner_Tantric_Studies_in_Memory_of_H%C3%A9l%C3%A8ne_Brunner_edited_by_Dominic_Goodall_and_Andr%C3%A9_Padoux_Pondicherry_IFI_EFEO_2007_pp_231_442_and_bibliography_pp_551_582_with_front_matter_and_contents",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://alexis-sanderson/sources-on-arnasimha/sacrifice-arnasimha-2"
+      ],
+      "review_areas": [
+        "arnasimha",
+        "shakta-kalakula",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-arnasimha-3",
+      "title_iast": "Śrīvatsa, Cidgaganacandrikā, Muktabodha M00014 via Pramāṇa",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Śrīvatsa, Cidgaganacandrikā, Muktabodha M00014 via Pramāṇa · Verses 84–93",
+      "source_url": "https://indike.org/pramana/in.sampradaya.saiva.trika.krama.cidgaganacandrika.86",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://srivatsa-kalidasa/cidgaganacandrika/sacrifice-arnasimha-3"
+      ],
+      "review_areas": [
+        "arnasimha",
+        "shakta-kalakula",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-srivatsa-kalidasa-1",
+      "title_iast": "Śrīvatsa, Cidgaganacandrikā, Muktabodha M00014 via Pramāṇa",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Śrīvatsa, Cidgaganacandrikā, Muktabodha M00014 via Pramāṇa · Verses 84–93, 186–188, 236–249, 290–292, 300–312 and colophon at 313",
+      "source_url": "https://indike.org/pramana/in.sampradaya.saiva.trika.krama.cidgaganacandrika",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://srivatsa-kalidasa/cidgaganacandrika/sacrifice-srivatsa-kalidasa-1"
+      ],
+      "review_areas": [
+        "srivatsa-kalidasa",
+        "shakta-kalakula",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-srivatsa-kalidasa-2",
+      "title_iast": "Alexis Sanderson, The Śaiva Exegesis of Kashmir (2007)",
+      "source_level": "secondary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Alexis Sanderson, The Śaiva Exegesis of Kashmir (2007) · pp. 297–299, notes 204–210, and p. 416",
+      "source_url": "https://www.academia.edu/9637503/The_%C5%9Aaiva_Exegesis_of_Kashmir_In_M%C3%A9langes_tantriques_%C3%A0_la_m%C3%A9moire_d_H%C3%A9l%C3%A8ne_Brunner_Tantric_Studies_in_Memory_of_H%C3%A9l%C3%A8ne_Brunner_edited_by_Dominic_Goodall_and_Andr%C3%A9_Padoux_Pondicherry_IFI_EFEO_2007_pp_231_442_and_bibliography_pp_551_582_with_front_matter_and_contents",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://alexis-sanderson/sources-on-srivatsa-kalidasa/sacrifice-srivatsa-kalidasa-2"
+      ],
+      "review_areas": [
+        "srivatsa-kalidasa",
+        "shakta-kalakula",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-srivatsa-kalidasa-3",
+      "title_iast": "Arṇasiṃha, Mahānayaprakāśa, Mahānaya Sanskrit transcription",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Arṇasiṃha, Mahānayaprakāśa, Mahānaya Sanskrit transcription · Verses 20–29, 212–236",
+      "source_url": "https://mahanaya.org/en/scriptures/mahanayaprakasah-arnasimhah/",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://arnasimha/mahanayaprakasa-arnasimha/sacrifice-srivatsa-kalidasa-3"
+      ],
+      "review_areas": [
+        "srivatsa-kalidasa",
+        "shakta-kalakula",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-sitikantha-1",
+      "title_iast": "Jackson Barkley Stephenson, Ornament of Reality, Religions 14 (2023), 456",
+      "source_level": "secondary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Jackson Barkley Stephenson, Ornament of Reality, Religions 14 (2023), 456 · Introduction, §§4 and 5.1–5.6",
+      "source_url": "https://www.mdpi.com/2077-1444/14/4/456",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://jackson-barkley-stephenson/sources-on-sitikantha/sacrifice-sitikantha-1"
+      ],
+      "review_areas": [
+        "sitikantha",
+        "shakta-kalakula",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-sitikantha-2",
+      "title_iast": "Mahānayaprakāśa, Sanskrit gloss in the Śitikaṇṭha edition (KSTS 21, corrected Muktabodha M00033)",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Mahānayaprakāśa, Sanskrit gloss in the Śitikaṇṭha edition (KSTS 21, corrected Muktabodha M00033) · IV.5–6, especially the gloss on IV.6, Indike 199",
+      "source_url": "https://indike.org/pramana/in.sampradaya.saiva.trika.krama.mahanayaprakasa-rajanaka-sitikantha.199",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://mahanaya-gloss/mahanaya-prakasa/sacrifice-sitikantha-2"
+      ],
+      "review_areas": [
+        "sitikantha",
+        "shakta-kalakula",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-sitikantha-3",
+      "title_iast": "Mahānayaprakāśa, Sanskrit gloss in the Śitikaṇṭha edition (KSTS 21, corrected Muktabodha M00033)",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Mahānayaprakāśa, Sanskrit gloss in the Śitikaṇṭha edition (KSTS 21, corrected Muktabodha M00033) · II.1–2, Indike 98 and 101",
+      "source_url": "https://indike.org/pramana/in.sampradaya.saiva.trika.krama.mahanayaprakasa-rajanaka-sitikantha.101",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://mahanaya-gloss/mahanaya-prakasa/sacrifice-sitikantha-3"
+      ],
+      "review_areas": [
+        "sitikantha",
+        "shakta-kalakula",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-sivayogisivacarya-1",
+      "title_iast": "Linga Raju, Siddhānta Śikhāmaṇi",
+      "source_level": "secondary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Linga Raju, Siddhānta Śikhāmaṇi · Opening account of the work after the transliteration guide, pp. 7–8",
+      "source_url": "https://vsna.org/wp-content/uploads/2025/06/6-Siddhanta-Sikhamani-Dr.-Linga-Raju.pdf#page=8",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://linga-raju/sources-on-sivayogisivacarya/sacrifice-sivayogisivacarya-1"
+      ],
+      "review_areas": [
+        "sivayogisivacarya",
+        "virashaiva-comparator",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-sivayogisivacarya-2",
+      "title_iast": "Robert J. Zydenbos, review of Jan Peter Schouten, Revolution of the Mystics",
+      "source_level": "secondary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Robert J. Zydenbos, review of Jan Peter Schouten, Revolution of the Mystics · Discussion of Siddhāntaśikhāmaṇi 9.27 and 9.31, notes 17–20",
+      "source_url": "https://philarchive.org/archive/ZYDVCR-3#page=7",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://robert-j-zydenbos/sources-on-sivayogisivacarya/sacrifice-sivayogisivacarya-2"
+      ],
+      "review_areas": [
+        "sivayogisivacarya",
+        "virashaiva-comparator",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-sivayogisivacarya-3",
+      "title_iast": "Siddhāntaśikhāmaṇi with Tattvapradīpikā (Varanasi 2006, Muktabodha M00207, rev. 1)",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Siddhāntaśikhāmaṇi with Tattvapradīpikā (Varanasi 2006, Muktabodha M00207, rev. 1) · Root 14.40–41, printed p. 273, Indike 16.146 onward",
+      "source_url": "https://indike.org/pramana/in.sampradaya.saiva.virasaiva.siddhantasikhamani!maritontadarya.16.146",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://sivayogisivacarya/siddhanta-sikhamani/sacrifice-sivayogisivacarya-3"
+      ],
+      "review_areas": [
+        "sivayogisivacarya",
+        "virashaiva-comparator",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-sivayogisivacarya-4",
+      "title_iast": "Siddhāntaśikhāmaṇi with Tattvapradīpikā (Varanasi 2006, Muktabodha M00207, rev. 1)",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Siddhāntaśikhāmaṇi with Tattvapradīpikā (Varanasi 2006, Muktabodha M00207, rev. 1) · Root 17.46–47, printed pp. 340–41, Indike 19.163",
+      "source_url": "https://indike.org/pramana/in.sampradaya.saiva.virasaiva.siddhantasikhamani!maritontadarya.19.163",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://sivayogisivacarya/siddhanta-sikhamani/sacrifice-sivayogisivacarya-4"
+      ],
+      "review_areas": [
+        "sivayogisivacarya",
+        "virashaiva-comparator",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-sivayogisivacarya-5",
+      "title_iast": "Siddhāntaśikhāmaṇi with Tattvapradīpikā (Varanasi 2006, Muktabodha M00207, rev. 1)",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Siddhāntaśikhāmaṇi with Tattvapradīpikā (Varanasi 2006, Muktabodha M00207, rev. 1) · Root 20.11–13, printed p. 423, Indike 23.36, 23.39 and 23.42",
+      "source_url": "https://indike.org/pramana/in.sampradaya.saiva.virasaiva.siddhantasikhamani!maritontadarya.23.36",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://sivayogisivacarya/siddhanta-sikhamani/sacrifice-sivayogisivacarya-5"
+      ],
+      "review_areas": [
+        "sivayogisivacarya",
+        "virashaiva-comparator",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-maritontadarya-1",
+      "title_iast": "Linga Raju, Siddhānta Śikhāmaṇi",
+      "source_level": "secondary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Linga Raju, Siddhānta Śikhāmaṇi · Opening account of the work after the transliteration guide, pp. 7–8",
+      "source_url": "https://vsna.org/wp-content/uploads/2025/06/6-Siddhanta-Sikhamani-Dr.-Linga-Raju.pdf#page=8",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://linga-raju/sources-on-maritontadarya/sacrifice-maritontadarya-1"
+      ],
+      "review_areas": [
+        "maritontadarya",
+        "virashaiva-comparator",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-maritontadarya-2",
+      "title_iast": "Robert J. Zydenbos, review of Jan Peter Schouten, Revolution of the Mystics",
+      "source_level": "secondary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Robert J. Zydenbos, review of Jan Peter Schouten, Revolution of the Mystics · Discussion of Siddhāntaśikhāmaṇi 9.27 and 9.31, notes 17–20",
+      "source_url": "https://philarchive.org/archive/ZYDVCR-3#page=7",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://robert-j-zydenbos/sources-on-maritontadarya/sacrifice-maritontadarya-2"
+      ],
+      "review_areas": [
+        "maritontadarya",
+        "virashaiva-comparator",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-maritontadarya-3",
+      "title_iast": "Siddhāntaśikhāmaṇi with Tattvapradīpikā (Varanasi 2006, Muktabodha M00207, rev. 1)",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Siddhāntaśikhāmaṇi with Tattvapradīpikā (Varanasi 2006, Muktabodha M00207, rev. 1) · Gloss on 20.10–11, Indike 23.33 and 23.37",
+      "source_url": "https://indike.org/pramana/in.sampradaya.saiva.virasaiva.siddhantasikhamani!maritontadarya.23.33",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://maritontadarya/tattva-pradipika/sacrifice-maritontadarya-3"
+      ],
+      "review_areas": [
+        "maritontadarya",
+        "virashaiva-comparator",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-maritontadarya-4",
+      "title_iast": "Siddhāntaśikhāmaṇi with Tattvapradīpikā (Varanasi 2006, Muktabodha M00207, rev. 1)",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Siddhāntaśikhāmaṇi with Tattvapradīpikā (Varanasi 2006, Muktabodha M00207, rev. 1) · Gloss on 20.12, printed p. 423, Indike 23.40",
+      "source_url": "https://indike.org/pramana/in.sampradaya.saiva.virasaiva.siddhantasikhamani!maritontadarya.23.40",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://maritontadarya/tattva-pradipika/sacrifice-maritontadarya-4"
+      ],
+      "review_areas": [
+        "maritontadarya",
+        "virashaiva-comparator",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-maritontadarya-5",
+      "title_iast": "Siddhāntaśikhāmaṇi with Tattvapradīpikā (Varanasi 2006, Muktabodha M00207, rev. 1)",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Siddhāntaśikhāmaṇi with Tattvapradīpikā (Varanasi 2006, Muktabodha M00207, rev. 1) · Gloss on 20.13, printed p. 423, Indike 23.43",
+      "source_url": "https://indike.org/pramana/in.sampradaya.saiva.virasaiva.siddhantasikhamani!maritontadarya.23.43",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://maritontadarya/tattva-pradipika/sacrifice-maritontadarya-5"
+      ],
+      "review_areas": [
+        "maritontadarya",
+        "virashaiva-comparator",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-subhaganandanatha-1",
+      "title_iast": "N. P. Unni, Tantra Literature of Kerala",
+      "source_level": "secondary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "N. P. Unni, Tantra Literature of Kerala · pp. 303–04, Tantrarājavyākhyā-Manoramā",
+      "source_url": "https://www.sanskrit.nic.in/books_archive/025_Tantra_Literature_of_Kerala_of_Dr_NP_Unni.pdf#page=315",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://n-p-unni/sources-on-subhaganandanatha/sacrifice-subhaganandanatha-1"
+      ],
+      "review_areas": [
+        "subhaganandanatha",
+        "shakta-srividya",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-subhaganandanatha-2",
+      "title_iast": "Manoramā on the Tantrarājatantra (Lakṣmaṇa Śāstrī and John Woodroffe, 1929, Muktabodha M00122)",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Manoramā on the Tantrarājatantra (Lakṣmaṇa Śāstrī and John Woodroffe, 1929, Muktabodha M00122) · Final colophon, Indike 22.540–541",
+      "source_url": "https://indike.org/pramana/in.sampradaya.saiva.agama.srividya.tantra.tantraraja.22.540",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://subhaganandanatha/manorama-1-22/sacrifice-subhaganandanatha-2"
+      ],
+      "review_areas": [
+        "subhaganandanatha",
+        "shakta-srividya",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-subhaganandanatha-3",
+      "title_iast": "Manoramā on the Tantrarājatantra (Lakṣmaṇa Śāstrī and John Woodroffe, 1929, Muktabodha M00122)",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Manoramā on the Tantrarājatantra (Lakṣmaṇa Śāstrī and John Woodroffe, 1929, Muktabodha M00122) · Commentary on 1.1, Indike 1.18",
+      "source_url": "https://indike.org/pramana/in.sampradaya.saiva.agama.srividya.tantra.tantraraja.1.18",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://subhaganandanatha/manorama-1-22/sacrifice-subhaganandanatha-3"
+      ],
+      "review_areas": [
+        "subhaganandanatha",
+        "shakta-srividya",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-subhaganandanatha-4",
+      "title_iast": "Manoramā on the Tantrarājatantra (Lakṣmaṇa Śāstrī and John Woodroffe, 1929, Muktabodha M00122)",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Manoramā on the Tantrarājatantra (Lakṣmaṇa Śāstrī and John Woodroffe, 1929, Muktabodha M00122) · Tantrarāja 1.2–4, Indike 1.20–22",
+      "source_url": "https://indike.org/pramana/in.sampradaya.saiva.agama.srividya.tantra.tantraraja.1.21",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://tantraraja/tantraraja/sacrifice-subhaganandanatha-4"
+      ],
+      "review_areas": [
+        "subhaganandanatha",
+        "shakta-srividya",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-subhaganandanatha-5",
+      "title_iast": "New Catalogus Catalogorum, vol. III",
+      "source_level": "secondary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "New Catalogus Catalogorum, vol. III · Kādimata, entry for Manoramā",
+      "source_url": "https://vmlt.in/ncc/3?page=186",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://new-catalogus-catalogorum/sources-on-subhaganandanatha/sacrifice-subhaganandanatha-5"
+      ],
+      "review_areas": [
+        "subhaganandanatha",
+        "shakta-srividya",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-prakasananda-desika-1",
+      "title_iast": "N. P. Unni, Tantra Literature of Kerala",
+      "source_level": "secondary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "N. P. Unni, Tantra Literature of Kerala · pp. 303–04, Tantrarājavyākhyā-Manoramā",
+      "source_url": "https://www.sanskrit.nic.in/books_archive/025_Tantra_Literature_of_Kerala_of_Dr_NP_Unni.pdf#page=315",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://n-p-unni/sources-on-prakasananda-desika/sacrifice-prakasananda-desika-1"
+      ],
+      "review_areas": [
+        "prakasananda-desika",
+        "shakta-srividya",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-prakasananda-desika-2",
+      "title_iast": "Manoramā on the Tantrarājatantra (Lakṣmaṇa Śāstrī and John Woodroffe, 1929, Muktabodha M00122)",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Manoramā on the Tantrarājatantra (Lakṣmaṇa Śāstrī and John Woodroffe, 1929, Muktabodha M00122) · Final colophon, Indike 22.540–541",
+      "source_url": "https://indike.org/pramana/in.sampradaya.saiva.agama.srividya.tantra.tantraraja.22.540",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://prakasananda-desika/manorama-23-36/sacrifice-prakasananda-desika-2"
+      ],
+      "review_areas": [
+        "prakasananda-desika",
+        "shakta-srividya",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-prakasananda-desika-3",
+      "title_iast": "Manoramā on the Tantrarājatantra (Lakṣmaṇa Śāstrī and John Woodroffe, 1929, Muktabodha M00122)",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Manoramā on the Tantrarājatantra (Lakṣmaṇa Śāstrī and John Woodroffe, 1929, Muktabodha M00122) · Commentary on 30.89–92, printed p. 596, Indike 18.153",
+      "source_url": "https://indike.org/pramana/in.sampradaya.saiva.agama.srividya.tantra.tantraraja.18.153",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://prakasananda-desika/manorama-23-36/sacrifice-prakasananda-desika-3"
+      ],
+      "review_areas": [
+        "prakasananda-desika",
+        "shakta-srividya",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-prakasananda-desika-4",
+      "title_iast": "Manoramā on the Tantrarājatantra (Lakṣmaṇa Śāstrī and John Woodroffe, 1929, Muktabodha M00122)",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Manoramā on the Tantrarājatantra (Lakṣmaṇa Śāstrī and John Woodroffe, 1929, Muktabodha M00122) · Root 30.92–93, printed p. 597, Indike 18.156–157",
+      "source_url": "https://indike.org/pramana/in.sampradaya.saiva.agama.srividya.tantra.tantraraja.18.156",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://tantraraja/tantraraja/sacrifice-prakasananda-desika-4"
+      ],
+      "review_areas": [
+        "prakasananda-desika",
+        "shakta-srividya",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-prakasananda-desika-5",
+      "title_iast": "Manoramā on the Tantrarājatantra (Lakṣmaṇa Śāstrī and John Woodroffe, 1929, Muktabodha M00122)",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Manoramā on the Tantrarājatantra (Lakṣmaṇa Śāstrī and John Woodroffe, 1929, Muktabodha M00122) · Commentary on 30.93, printed p. 597, Indike 18.162",
+      "source_url": "https://indike.org/pramana/in.sampradaya.saiva.agama.srividya.tantra.tantraraja.18.162",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://prakasananda-desika/manorama-23-36/sacrifice-prakasananda-desika-5"
+      ],
+      "review_areas": [
+        "prakasananda-desika",
+        "shakta-srividya",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-madhusudan-ojha-1",
+      "title_iast": "Madhusūdana Ojhā, Maharṣikulavaibhavam, Rajasthan Oriental Research Institute, Jodhpur, Rajasthan Purātana Granthamālā 59",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Madhusūdana Ojhā, Maharṣikulavaibhavam, Rajasthan Oriental Research Institute, Jodhpur, Rajasthan Purātana Granthamālā 59 · Title page (PDF 1) and printed p. 58 (PDF 91), the section on Indra, Agni and Soma and its concentric diagram",
+      "source_url": "https://shankarshikshayatan.org/wp-content/uploads/2024/08/Mahrishikulvaibhavam-1.pdf#page=91",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://madhusudan-ojha/maharsikulavaibhavam/sacrifice-madhusudan-ojha-1"
+      ],
+      "review_areas": [
+        "madhusudan-ojha",
+        "cross-tradition",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-madhusudan-ojha-2",
+      "title_iast": "Madhusūdana Ojhā, Maharṣikulavaibhavam, Bhṛgu–Aṅgiras",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Madhusūdana Ojhā, Maharṣikulavaibhavam, Bhṛgu–Aṅgiras · Printed p. 59 (PDF 92), following the Maitrāyaṇī and mantra citations, especially the second paragraph",
+      "source_url": "https://shankarshikshayatan.org/wp-content/uploads/2024/08/Mahrishikulvaibhavam-1.pdf#page=92",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://madhusudan-ojha/maharsikulavaibhavam/sacrifice-madhusudan-ojha-2"
+      ],
+      "review_areas": [
+        "madhusudan-ojha",
+        "cross-tradition",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-madhusudan-ojha-3",
+      "title_iast": "Madhusūdana Śarmā Ojhā, Kādambinī, Hindi introduction",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Madhusūdana Śarmā Ojhā, Kādambinī, Hindi introduction · Bhūmikā pp. 2–5 (PDF 65–68), signature on p. 16 (PDF 79)",
+      "source_url": "https://www.ebharatisampat.in/pdfs/ebharati-pdf-1686984554KadambiniVedicExplanationofRainsMadhusudanOjha.pdf#page=65",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://madhusudan-ojha/kadambini/sacrifice-madhusudan-ojha-3"
+      ],
+      "review_areas": [
+        "madhusudan-ojha",
+        "cross-tradition",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-madhusudan-ojha-4",
+      "title_iast": "Catherine Clémentin-Ojha, Pt Madhusūdana Ojhā (1866–1939) and his heirs, online manuscript, May 2021",
+      "source_level": "secondary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Catherine Clémentin-Ojha, Pt Madhusūdana Ojhā (1866–1939) and his heirs, online manuscript, May 2021 · Title, pp. 2–5 on the Jaipur court and interpretation of the Veda, pp. 6–8 on the disciples",
+      "source_url": "https://www.academia.edu/48924457/Pt_Madhus%C5%ABdana_Ojh%C4%81_1866_1939_and_his_heirs_Building_the_legacy_of_an_unconventional_Vedic_pandit",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://catherine-clementin-ojha/sources-on-madhusudan-ojha/sacrifice-madhusudan-ojha-4"
+      ],
+      "review_areas": [
+        "madhusudan-ojha",
+        "cross-tradition",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-madhusudan-ojha-5",
+      "title_iast": "Shri Shankar Shikshayatan, Bharatavarsha – The India Narrative",
+      "source_level": "secondary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Shri Shankar Shikshayatan, Bharatavarsha – The India Narrative · Biographical paragraph introducing Pandit Madhusudan Ojha",
+      "source_url": "https://shankarshikshayatan.org/bharatavarsha-the-india-narrative/",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://shri-shankar-shikshayatan/sources-on-madhusudan-ojha/sacrifice-madhusudan-ojha-5"
+      ],
+      "review_areas": [
+        "madhusudan-ojha",
+        "cross-tradition",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-motilal-shastri-1",
+      "title_iast": "Motīlāla Śarmā, Śatapathabrāhmaṇa Hindī Vijñānabhāṣya, Jaipur",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Motīlāla Śarmā, Śatapathabrāhmaṇa Hindī Vijñānabhāṣya, Jaipur · Kāṇḍa I, khaṇḍa 1, title page and list of publications, images 1 and 4",
+      "source_url": "https://thevyasa.in/granth/shatapathabrahman-1-1/p-1-10/#p1",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://motilal-shastri/satapathabrahmana-hindi-vijnanabhasya/sacrifice-motilal-shastri-1"
+      ],
+      "review_areas": [
+        "motilal-shastri",
+        "cross-tradition",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-motilal-shastri-2",
+      "title_iast": "Motilal Shastri, Śatapathabrāhmaṇa Hindī Vijñānabhāṣya, first volume",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Motilal Shastri, Śatapathabrāhmaṇa Hindī Vijñānabhāṣya, first volume · Kāṇḍa I, khaṇḍa 1, printed pp. 573–574, images 844–845, explanation of diagram 9",
+      "source_url": "https://thevyasa.in/granth/shatapathabrahman-1-1/p-841-850/#p844",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://motilal-shastri/satapathabrahmana-hindi-vijnanabhasya/sacrifice-motilal-shastri-2"
+      ],
+      "review_areas": [
+        "motilal-shastri",
+        "cross-tradition",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-motilal-shastri-3",
+      "title_iast": "Motilal Shastri, Śatapathabrāhmaṇa Hindī Vijñānabhāṣya, first volume",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Motilal Shastri, Śatapathabrāhmaṇa Hindī Vijñānabhāṣya, first volume · Kāṇḍa I, khaṇḍa 1, printed p. 584, image 860, numbered list and table",
+      "source_url": "https://thevyasa.in/granth/shatapathabrahman-1-1/p-851-860/#p860",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://motilal-shastri/satapathabrahmana-hindi-vijnanabhasya/sacrifice-motilal-shastri-3"
+      ],
+      "review_areas": [
+        "motilal-shastri",
+        "cross-tradition",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-motilal-shastri-4",
+      "title_iast": "Motilal Shastri, Śatapathabrāhmaṇa Hindī Vijñānabhāṣya, second volume",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Motilal Shastri, Śatapathabrāhmaṇa Hindī Vijñānabhāṣya, second volume · Kāṇḍa I, khaṇḍa 2, adhyāya 2, brāhmaṇa 3, printed p. 748, image 484, first two paragraphs",
+      "source_url": "https://thevyasa.in/granth/shatpath-brahman-1-2/p-481-490/#p484",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://motilal-shastri/satapathabrahmana-hindi-vijnanabhasya/sacrifice-motilal-shastri-4"
+      ],
+      "review_areas": [
+        "motilal-shastri",
+        "cross-tradition",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-motilal-shastri-5",
+      "title_iast": "Catherine Clémentin-Ojha, Pt Madhusūdana Ojhā (1866–1939) and his heirs, online manuscript, May 2021",
+      "source_level": "secondary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Catherine Clémentin-Ojha, Pt Madhusūdana Ojhā (1866–1939) and his heirs, online manuscript, May 2021 · Heading on Jaipur disciples, pp. 5–8, especially nn. 37–39",
+      "source_url": "https://www.academia.edu/48924457/Pt_Madhus%C5%ABdana_Ojh%C4%81_1866_1939_and_his_heirs_Building_the_legacy_of_an_unconventional_Vedic_pandit",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://catherine-clementin-ojha/sources-on-motilal-shastri/sacrifice-motilal-shastri-5"
+      ],
+      "review_areas": [
+        "motilal-shastri",
+        "cross-tradition",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-motilal-shastri-6",
+      "title_iast": "Upāsanārahasya, commemorative portrait of Motilal Shastri",
+      "source_level": "secondary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Upāsanārahasya, commemorative portrait of Motilal Shastri · PDF 4, dates beneath the portrait",
+      "source_url": "https://shankarshikshayatan.org/wp-content/uploads/2024/09/Upasanaarahasy.pdf#page=4",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://upasanarahasya/sources-on-motilal-shastri/sacrifice-motilal-shastri-6"
+      ],
+      "review_areas": [
+        "motilal-shastri",
+        "cross-tradition",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-motilal-shastri-7",
+      "title_iast": "Shri Shankar Shikshayatan, Pandit Motilal Shastri",
+      "source_level": "secondary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Shri Shankar Shikshayatan, Pandit Motilal Shastri · Opening biographical narrative and the list of works under the names Shastri and Sharma",
+      "source_url": "https://shankarshikshayatan.org/pandit-motilal-shastri/",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://shri-shankar-shikshayatan/sources-on-motilal-shastri/sacrifice-motilal-shastri-7"
+      ],
+      "review_areas": [
+        "motilal-shastri",
+        "cross-tradition",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-swami-krishnananda-1",
+      "title_iast": "Swami Krishnananda, The Philosophy of the Bhagavadgita",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Swami Krishnananda, The Philosophy of the Bhagavadgita · Ch. 10, Forms of Sacrifice and Concentration, opening discussion of sacrifice through knowledge and later distinction between psychological and metaphysical accounts of desire",
+      "source_url": "https://www.swami-krishnananda.org/gita/gita_10.html",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://swami-krishnananda/philosophy-of-the-bhagavadgita/sacrifice-swami-krishnananda-1"
+      ],
+      "review_areas": [
+        "swami-krishnananda",
+        "advaita",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-swami-krishnananda-2",
+      "title_iast": "Swami Krishnananda, The Philosophy of the Bhagavadgita",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Swami Krishnananda, The Philosophy of the Bhagavadgita · Ch. 18, The Yoga of the Liberation of Spirit, opening treatment of sacrifice, generosity and austerity through the example of digestion and the factors of action",
+      "source_url": "https://www.swami-krishnananda.org/gita/gita_18.html",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://swami-krishnananda/philosophy-of-the-bhagavadgita/sacrifice-swami-krishnananda-2"
+      ],
+      "review_areas": [
+        "swami-krishnananda",
+        "advaita",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-swami-krishnananda-3",
+      "title_iast": "Swami Krishnananda, The Bṛhadāraṇyaka Upaniṣad",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Swami Krishnananda, The Bṛhadāraṇyaka Upaniṣad · Introduction, discussion of the Aśvamedha, the Puruṣa hymn and Bhagavadgītā 4.24",
+      "source_url": "https://www.swami-krishnananda.org/brdup/brhad_introa.html",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://swami-krishnananda/brhadaranyaka-upanisad/sacrifice-swami-krishnananda-3"
+      ],
+      "review_areas": [
+        "swami-krishnananda",
+        "advaita",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-swami-krishnananda-4",
+      "title_iast": "Swami Krishnananda, The Philosophy of Life",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Swami Krishnananda, The Philosophy of Life · Ch. 12, Georg Wilhelm Friedrich Hegel, discussion immediately following the account of thesis, antithesis and synthesis",
+      "source_url": "https://www.swami-krishnananda.org/phil/phil_12.html",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://swami-krishnananda/philosophy-of-life/sacrifice-swami-krishnananda-4"
+      ],
+      "review_areas": [
+        "swami-krishnananda",
+        "advaita",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-swami-krishnananda-5",
+      "title_iast": "The Divine Life Society, Total Thinking, biographical note on Swami Krishnananda",
+      "source_level": "secondary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "The Divine Life Society, Total Thinking, biographical note on Swami Krishnananda · Author biography, four paragraphs from birth in Puttur to death in 2001",
+      "source_url": "https://www.dlshq.org/books/total-thinking/",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://the-divine-life-society/sources-on-swami-krishnananda/sacrifice-swami-krishnananda-5"
+      ],
+      "review_areas": [
+        "swami-krishnananda",
+        "advaita",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-swami-krishnananda-6",
+      "title_iast": "Swami Krishnananda, Questions from a Western Teacher",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Swami Krishnananda, Questions from a Western Teacher · 1999 conversation, exchange on the monastic community, its centres and observances",
+      "source_url": "https://www.swami-krishnananda.org/darshan-1999/43.Questions-from-a-Western-Teacher.html",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://swami-krishnananda/questions-from-a-western-teacher/sacrifice-swami-krishnananda-6"
+      ],
+      "review_areas": [
+        "swami-krishnananda",
+        "advaita",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-swami-krishnananda-7",
+      "title_iast": "The Philosophy of the Bhagavadgita, Swami Krishnananda’s collected works",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "The Philosophy of the Bhagavadgita, Swami Krishnananda’s collected works · Title, byline and table of contents",
+      "source_url": "https://www.swami-krishnananda.org/gita_00.html",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://swami-krishnananda/philosophy-of-the-bhagavadgita/sacrifice-swami-krishnananda-7"
+      ],
+      "review_areas": [
+        "swami-krishnananda",
+        "advaita",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-kapali-sastry-1",
+      "title_iast": "Kapāli Śāstrī, Ṛgvedasaṃhitā with the Siddhāñjana, first aṣṭaka, part 1, Pondicherry, 1950",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Kapāli Śāstrī, Ṛgvedasaṃhitā with the Siddhāñjana, first aṣṭaka, part 1, Pondicherry, 1950 · Sanskrit title page and imprint, PDF pp. 2–3",
+      "source_url": "https://truthsun.com/media/disciples/t-v-kapali-sastry/books/siddhanjana-rig-veda-bhashya.pdf#page=2",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://kapali-sastry/siddhanjana/sacrifice-kapali-sastry-1"
+      ],
+      "review_areas": [
+        "kapali-sastry",
+        "purna-advaita",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-kapali-sastry-2",
+      "title_iast": "Kapāli Śāstrī, Siddhāñjana, Ṛgbhāṣyabhūmikā II, Sanskrit edition",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Kapāli Śāstrī, Siddhāñjana, Ṛgbhāṣyabhūmikā II, Sanskrit edition · Printed pp. 37–38, PDF pp. 50–51, from the discussion of the Puruṣasūkta through the objection following Bhagavadgītā 3.10–11",
+      "source_url": "https://truthsun.com/media/disciples/t-v-kapali-sastry/books/siddhanjana-rig-veda-bhashya.pdf#page=50",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://kapali-sastry/siddhanjana/sacrifice-kapali-sastry-2"
+      ],
+      "review_areas": [
+        "kapali-sastry",
+        "purna-advaita",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-kapali-sastry-3",
+      "title_iast": "T. V. Kapali Sastry, Commentary on the Rig Veda, author’s foreword and introductory colophon",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "T. V. Kapali Sastry, Commentary on the Rig Veda, author’s foreword and introductory colophon · Signed Foreword, especially the paragraph on Sri Aurobindo’s review, and the final paragraph of the Introduction before the Conspectus",
+      "source_url": "https://motherandsriaurobindo.in/disciples/t-v-kapali-sastry/books/commentary-on-rig-veda/",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://kapali-sastry/commentary-on-rig-veda/sacrifice-kapali-sastry-3"
+      ],
+      "review_areas": [
+        "kapali-sastry",
+        "purna-advaita",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-kapali-sastry-4",
+      "title_iast": "Kapāli Śāstrī, Commentary on the Rig Veda, English translation by M. P. Pandit and S. Shankaranarayan",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Kapāli Śāstrī, Commentary on the Rig Veda, English translation by M. P. Pandit and S. Shankaranarayan · Ṛgveda 1.2.3, discussion of pressing Soma for Vāyu, and 1.12.6, gloss on Agni kindled by Agni",
+      "source_url": "https://motherandsriaurobindo.in/disciples/t-v-kapali-sastry/books/commentary-on-rig-veda/",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://kapali-sastry/commentary-on-rig-veda/sacrifice-kapali-sastry-4"
+      ],
+      "review_areas": [
+        "kapali-sastry",
+        "purna-advaita",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-kapali-sastry-5",
+      "title_iast": "Mother and Sri Aurobindo, T. V. Kapali Sastry, Vedic scholar and disciple of Sri Aurobindo",
+      "source_level": "secondary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Mother and Sri Aurobindo, T. V. Kapali Sastry, Vedic scholar and disciple of Sri Aurobindo · Biographical heading, note by M. P. Pandit, account of birth in Mylapore and residence in Pondicherry",
+      "source_url": "https://www.motherandsriaurobindo.in/disciples/t-v-kapali-sastry/",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://mother-and-sri-aurobindo/sources-on-kapali-sastry/sacrifice-kapali-sastry-5"
+      ],
+      "review_areas": [
+        "kapali-sastry",
+        "purna-advaita",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-kapali-sastry-6",
+      "title_iast": "Bibliothèque nationale de France, T. V. Kapali Sastry (1886–1953)",
+      "source_level": "secondary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Bibliothèque nationale de France, T. V. Kapali Sastry (1886–1953) · Authority record cb115724575, p. 1, birth and death fields",
+      "source_url": "https://data.bnf.fr/en/ark%3A/12148/cb115724575.pdf#page=1",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://bibliotheque-nationale-de-france/sources-on-kapali-sastry/sacrifice-kapali-sastry-6"
+      ],
+      "review_areas": [
+        "kapali-sastry",
+        "purna-advaita",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-anandabodhendra-1",
+      "title_iast": "Ānandabodhendra Sarasvatī, Tātparyaprakāśa on the Yogavāsiṣṭha, opening",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Ānandabodhendra Sarasvatī, Tātparyaprakāśa on the Yogavāsiṣṭha, opening · Vairāgyaprakaraṇa, prefatory verses 18–24 and gloss on 1.1.1, compare Muktabodha M00335 lines 121–171",
+      "source_url": "https://vishvasa.github.io/AgamaH_brAhmaH/yoga-vAsiShTha-shAstram/Ananda-bodhendra-TIkA/1_vairAgya-prakaraNam/01/",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://anandabodhendra/vasisthamaharamayana-tatparyaprakasa/sacrifice-anandabodhendra-1"
+      ],
+      "review_areas": [
+        "anandabodhendra",
+        "advaita",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-anandabodhendra-2",
+      "title_iast": "Ānandabodhendra Sarasvatī, Tātparyaprakāśa on the Yogavāsiṣṭha, Agni and Soma",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Ānandabodhendra Sarasvatī, Tātparyaprakāśa on the Yogavāsiṣṭha, Agni and Soma · Nirvāṇaprakaraṇa, first half, sarga 81, glosses on verses 78–88, 99–103 and 109–114, compare Muktabodha M00345 lines 21942–22044 and 22126–22238",
+      "source_url": "https://vishvasa.github.io/AgamaH_brAhmaH/yoga-vAsiShTha-shAstram/Ananda-bodhendra-TIkA/6_nirvANa-prakaraNam/1/081/",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://anandabodhendra/vasisthamaharamayana-tatparyaprakasa/sacrifice-anandabodhendra-2"
+      ],
+      "review_areas": [
+        "anandabodhendra",
+        "advaita",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-anandabodhendra-3",
+      "title_iast": "Ānandabodhendra Sarasvatī, Tātparyaprakāśa on the Yogavāsiṣṭha, conclusion",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Ānandabodhendra Sarasvatī, Tātparyaprakāśa on the Yogavāsiṣṭha, conclusion · Nirvāṇaprakaraṇa, latter half, closing verse 4 and final colophon after sarga 216 on the page numbered 215, compare the end of Muktabodha M00345",
+      "source_url": "https://vishvasa.github.io/AgamaH_brAhmaH/yoga-vAsiShTha-shAstram/Ananda-bodhendra-TIkA/6_nirvANa-prakaraNam/2/215/",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://anandabodhendra/vasisthamaharamayana-tatparyaprakasa/sacrifice-anandabodhendra-3"
+      ],
+      "review_areas": [
+        "anandabodhendra",
+        "advaita",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-anandabodhendra-4",
+      "title_iast": "Jürgen Hanneder, Introduction to The Mokṣopāya, Yogavāsiṣṭha and Related Texts",
+      "source_level": "secondary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Jürgen Hanneder, Introduction to The Mokṣopāya, Yogavāsiṣṭha and Related Texts · Opening discussion of the printed Yogavāsiṣṭha and notes 1–2",
+      "source_url": "https://fid4sa-repository.ub.uni-heidelberg.de/4401/1/JH-A11-Introduction.pdf#page=9",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://jurgen-hanneder/sources-on-anandabodhendra/sacrifice-anandabodhendra-4"
+      ],
+      "review_areas": [
+        "anandabodhendra",
+        "advaita",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-anandabodhendra-5",
+      "title_iast": "James Madaio, The Narrative Shape of Orthopraxy, Journal of Hindu Studies 14 (2021)",
+      "source_level": "secondary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "James Madaio, The Narrative Shape of Orthopraxy, Journal of Hindu Studies 14 (2021) · Note 75",
+      "source_url": "https://academic.oup.com/jhs/article-pdf/14/3/326/42192806/hiab029.pdf#page=41",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://james-madaio/sources-on-anandabodhendra/sacrifice-anandabodhendra-5"
+      ],
+      "review_areas": [
+        "anandabodhendra",
+        "advaita",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-kamalakrsna-sharman-1",
+      "title_iast": "Puruṣasūktam, ed. Ḍhuṇḍhirāja Śāstrī, Kāśī Sanskrit Series 12, eGangotri and Sarayu Trust scan",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Puruṣasūktam, ed. Ḍhuṇḍhirāja Śāstrī, Kāśī Sanskrit Series 12, eGangotri and Sarayu Trust scan · Title page, fourth commentary and starred correction at the foot of the page (scan 4)",
+      "source_url": "https://indike.org/pramana/api/scan-page?book=mkko_purush-suktam-compiled-by-sri-dundiraj-shastri-with-various-annotations-by-sayan&page=4&w=1600",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://dhundhiraja-sastri/purusasukta-collection/sacrifice-kamalakrsna-sharman-1"
+      ],
+      "review_areas": [
+        "kamalakrsna-sharman",
+        "bhedabheda",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-kamalakrsna-sharman-2",
+      "title_iast": "Puruṣasūktam, ed. Ḍhuṇḍhirāja Śāstrī, Kāśī Sanskrit Series 12, eGangotri and Sarayu Trust scan",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Puruṣasūktam, ed. Ḍhuṇḍhirāja Śāstrī, Kāśī Sanskrit Series 12, eGangotri and Sarayu Trust scan · Editor’s preface, paragraph on the Nimbārka commentary and the closing verse quoted there (scan 7)",
+      "source_url": "https://indike.org/pramana/api/scan-page?book=mkko_purush-suktam-compiled-by-sri-dundiraj-shastri-with-various-annotations-by-sayan&page=7&w=1600",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://dhundhiraja-sastri/purusasukta-collection/sacrifice-kamalakrsna-sharman-2"
+      ],
+      "review_areas": [
+        "kamalakrsna-sharman",
+        "bhedabheda",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-kamalakrsna-sharman-3",
+      "title_iast": "Puruṣasūktam, ed. Ḍhuṇḍhirāja Śāstrī, Kāśī Sanskrit Series 12, eGangotri and Sarayu Trust scan",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Puruṣasūktam, ed. Ḍhuṇḍhirāja Śāstrī, Kāśī Sanskrit Series 12, eGangotri and Sarayu Trust scan · Printed p. 67, closing verse 3 and the colophon above the last hymn verse (scan 92)",
+      "source_url": "https://indike.org/pramana/api/scan-page?book=mkko_purush-suktam-compiled-by-sri-dundiraj-shastri-with-various-annotations-by-sayan&page=92&w=1600",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://kamalakrsna-sharman/purusasukta-vyakhya/sacrifice-kamalakrsna-sharman-3"
+      ],
+      "review_areas": [
+        "kamalakrsna-sharman",
+        "bhedabheda",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-kamalakrsna-sharman-4",
+      "title_iast": "Puruṣasūktam, ed. Ḍhuṇḍhirāja Śāstrī, Kāśī Sanskrit Series 12, eGangotri and Sarayu Trust scan",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Puruṣasūktam, ed. Ḍhuṇḍhirāja Śāstrī, Kāśī Sanskrit Series 12, eGangotri and Sarayu Trust scan · Printed p. 20, last commentary, on stanza 6 (scan 39)",
+      "source_url": "https://indike.org/pramana/api/scan-page?book=mkko_purush-suktam-compiled-by-sri-dundiraj-shastri-with-various-annotations-by-sayan&page=39&w=1600",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://kamalakrsna-sharman/purusasukta-vyakhya/sacrifice-kamalakrsna-sharman-4"
+      ],
+      "review_areas": [
+        "kamalakrsna-sharman",
+        "bhedabheda",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-kamalakrsna-sharman-5",
+      "title_iast": "Puruṣasūktam, ed. Ḍhuṇḍhirāja Śāstrī, Kāśī Sanskrit Series 12, eGangotri and Sarayu Trust scan",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Puruṣasūktam, ed. Ḍhuṇḍhirāja Śāstrī, Kāśī Sanskrit Series 12, eGangotri and Sarayu Trust scan · Printed p. 34, corrected Nimbārka commentary, opening paragraph on the social orders and objections beginning with the Vedas and seers (scan 53)",
+      "source_url": "https://indike.org/pramana/api/scan-page?book=mkko_purush-suktam-compiled-by-sri-dundiraj-shastri-with-various-annotations-by-sayan&page=53&w=1600",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://kamalakrsna-sharman/purusasukta-vyakhya/sacrifice-kamalakrsna-sharman-5"
+      ],
+      "review_areas": [
+        "kamalakrsna-sharman",
+        "bhedabheda",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-kamalakrsna-sharman-6",
+      "title_iast": "Puruṣasūktam, ed. Ḍhuṇḍhirāja Śāstrī, Kāśī Sanskrit Series 12, eGangotri and Sarayu Trust scan",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Puruṣasūktam, ed. Ḍhuṇḍhirāja Śāstrī, Kāśī Sanskrit Series 12, eGangotri and Sarayu Trust scan · Printed p. 51, opening discussion of identity and the paragraph on the sixteenth stanza above the Bhagavadgītā citations (scan 70)",
+      "source_url": "https://indike.org/pramana/api/scan-page?book=mkko_purush-suktam-compiled-by-sri-dundiraj-shastri-with-various-annotations-by-sayan&page=70&w=1600",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://kamalakrsna-sharman/purusasukta-vyakhya/sacrifice-kamalakrsna-sharman-6"
+      ],
+      "review_areas": [
+        "kamalakrsna-sharman",
+        "bhedabheda",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-kamalakrsna-sharman-7",
+      "title_iast": "New Catalogus Catalogorum, vol. III, University of Madras, digital catalogue at Vande Mataram Library",
+      "source_level": "secondary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "New Catalogus Catalogorum, vol. III, University of Madras, digital catalogue at Vande Mataram Library · Column 156b, entry Kamalakṛṣṇa",
+      "source_url": "https://vmlt.in/ncc/3?page=92",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://new-catalogus-catalogorum/sources-on-kamalakrsna-sharman/sacrifice-kamalakrsna-sharman-7"
+      ],
+      "review_areas": [
+        "kamalakrsna-sharman",
+        "bhedabheda",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-kamalakrsna-sharman-8",
+      "title_iast": "Kim Plofker, Mathematics in India, Princeton University Press",
+      "source_level": "secondary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Kim Plofker, Mathematics in India, Princeton University Press · Chapter 6, §6.1.1, p. 174, Biographical information in textual sources",
+      "source_url": "https://sanskrit.uohyd.ac.in/faculty/amba/PUBLICATIONS/Lectures/IIT-Ropar/Material/Kim_Plofkar_Maths_in_India.pdf#page=189",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://kim-plofker/sources-on-kamalakrsna-sharman/sacrifice-kamalakrsna-sharman-8"
+      ],
+      "review_areas": [
+        "kamalakrsna-sharman",
+        "bhedabheda",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-kausika-govindaraja-1",
+      "title_iast": "Kauśika Govindarāja, Taittirīyopaniṣadbhāṣya, in Taittirīyopaniṣad with six commentaries, Academy of Sanskrit Research, Melkote",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Kauśika Govindarāja, Taittirīyopaniṣadbhāṣya, in Taittirīyopaniṣad with six commentaries, Academy of Sanskrit Research, Melkote · Bhṛguvallī 3.10, printed p. 253, from the opening gloss through the colophon immediately before the Prakāśikā",
+      "source_url": "https://archive.org/download/178-taittiriyopanisad-with-six-commentaries/page/n326_w1150.jpg",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://kausika-govindaraja/taittiriyopanisad-mitaksara/sacrifice-kausika-govindaraja-1"
+      ],
+      "review_areas": [
+        "kausika-govindaraja",
+        "vishishtadvaita",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-kausika-govindaraja-2",
+      "title_iast": "Bhashyam Swamy, Foreword to Taittirīyopaniṣad with six commentaries, Academy of Sanskrit Research, Melkote, 29 June 2005",
+      "source_level": "secondary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Bhashyam Swamy, Foreword to Taittirīyopaniṣad with six commentaries, Academy of Sanskrit Research, Melkote, 29 June 2005 · Printed pp. iii–v, especially p. iv, paragraph identifying paper manuscript 62043",
+      "source_url": "https://archive.org/download/178-taittiriyopanisad-with-six-commentaries/page/n11_w760.jpg",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://bhashyam-swamy/sources-on-kausika-govindaraja/sacrifice-kausika-govindaraja-2"
+      ],
+      "review_areas": [
+        "kausika-govindaraja",
+        "vishishtadvaita",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-kausika-govindaraja-3",
+      "title_iast": "University of Madras, New Catalogus Catalogorum, vol. VI",
+      "source_level": "secondary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "University of Madras, New Catalogus Catalogorum, vol. VI · Printed p. 204b, Govindarāja, entry for the Śrīvaiṣṇava of Kauśika gotra, first work",
+      "source_url": "https://vmlt.in/ncc/6?page=132",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://university-of-madras/sources-on-kausika-govindaraja/sacrifice-kausika-govindaraja-3"
+      ],
+      "review_areas": [
+        "kausika-govindaraja",
+        "vishishtadvaita",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-kausika-govindaraja-4",
+      "title_iast": "Academy of Sanskrit Research, Melkote, Taittirīyopaniṣad with six commentaries, appendix 9, Bhāṣyakartṝṇāṃ caritram",
+      "source_level": "secondary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Academy of Sanskrit Research, Melkote, Taittirīyopaniṣad with six commentaries, appendix 9, Bhāṣyakartṝṇāṃ caritram · Printed pp. 355–356, Kauśikagovindarāja, particularly the final two sentences on p. 356",
+      "source_url": "https://archive.org/download/178-taittiriyopanisad-with-six-commentaries/page/n429_w680.jpg",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://academy-of-sanskrit-research/sources-on-kausika-govindaraja/sacrifice-kausika-govindaraja-4"
+      ],
+      "review_areas": [
+        "kausika-govindaraja",
+        "vishishtadvaita",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "sacrifice-kausika-govindaraja-5",
+      "title_iast": "Taittirīya Upaniṣad, Bhṛguvallī, Academy of Sanskrit Research, Melkote",
+      "source_level": "primary",
+      "source_path": "data/sources/research/sacrifice-schools/source-map.json",
+      "witness": "Taittirīya Upaniṣad, Bhṛguvallī, Academy of Sanskrit Research, Melkote · Printed p. 250, tenth anuvāka, units 5–6 under Upāsanāphalam, before the first commentary",
+      "source_url": "https://archive.org/download/178-taittiriyopanisad-with-six-commentaries/page/n323_w700.jpg",
+      "rights_status": "public-metadata-and-original-analysis",
+      "citation_status": "selected-locus-reviewed",
+      "stable_cite_prefixes": [
+        "cite://taittiriya/taittiriyopanisad/sacrifice-kausika-govindaraja-5"
+      ],
+      "review_areas": [
+        "kausika-govindaraja",
+        "vishishtadvaita",
+        "sacrifice-schools"
+      ],
+      "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
     }
   ]
 }

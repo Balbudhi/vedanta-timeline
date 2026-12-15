@@ -1,0 +1,215 @@
+{
+  "id": "kapali-sastry",
+  "name": "T. V. Kapali Sastry",
+  "name_iast": "T. V. Kapāli Śāstrī",
+  "alternate_names": [
+    "Kapāli Bhāradvāja",
+    "T. V. Kapali Shastri",
+    "Kapali Sastri"
+  ],
+  "school": "Pūrṇa-Advaita",
+  "school_color_token": "purna-advaita",
+  "sub_school": "Integral Advaita",
+  "sub_school_shade": 1,
+  "entity_kind": "historical_author",
+  "dates_low": 1886,
+  "dates_high": 1953,
+  "dates_tier": "confirmed-from-records",
+  "dates_notes": "The Bibliothèque nationale de France gives 1886 and 1953 as the years of birth and death. The biographical material collected by Mother and Sri Aurobindo gives the same years.",
+  "chronology": {
+    "default_variant": "academic",
+    "traditional_status": "pending-evidence",
+    "variants": {
+      "academic": {
+        "low": 1886,
+        "high": 1953,
+        "tier": "confirmed-from-records",
+        "source_kind": "academic",
+        "publication_status": "verified",
+        "evidence": [
+          {
+            "source_record_id": "sacrifice-kapali-sastry-6",
+            "citation": "cite://bibliotheque-nationale-de-france/sources-on-kapali-sastry/sacrifice-kapali-sastry-6",
+            "locus": "Authority record cb115724575, p. 1, birth and death fields"
+          },
+          {
+            "source_record_id": "sacrifice-kapali-sastry-5",
+            "citation": "cite://mother-and-sri-aurobindo/sources-on-kapali-sastry/sacrifice-kapali-sastry-5",
+            "locus": "Biographical heading, note by M. P. Pandit, account of birth in Mylapore and residence in Pondicherry"
+          }
+        ],
+        "notes": "The Bibliothèque nationale de France gives 1886 and 1953 as the years of birth and death. The biographical material collected by Mother and Sri Aurobindo gives the same years."
+      }
+    }
+  },
+  "lineage_in": [],
+  "lineage_out": [],
+  "lineage_polemical": [],
+  "editorial_contract": "v2",
+  "source_record_ids": [
+    "sacrifice-kapali-sastry-1",
+    "sacrifice-kapali-sastry-2",
+    "sacrifice-kapali-sastry-3",
+    "sacrifice-kapali-sastry-4",
+    "sacrifice-kapali-sastry-5",
+    "sacrifice-kapali-sastry-6"
+  ],
+  "editorial_dependencies": {
+    "review_areas": [
+      "kapali-sastry",
+      "purna-advaita"
+    ],
+    "update_when": [
+      "new-primary-witness",
+      "revised-attribution",
+      "new-chronology-evidence"
+    ]
+  },
+  "intro_claims": [
+    {
+      "id": "identity_or_context",
+      "text": "T. V. Kapāli Śāstrī studied with Gaṇapati Muni and later lived at Sri Aurobindo Ashram in Pondicherry. His Sanskrit commentary on the Ṛgveda, the Siddhāñjana, takes up Sri Aurobindo’s interpretation of the hymns.",
+      "claim_kind": "historical",
+      "evidence_level": "secondary",
+      "citations": [
+        "cite://mother-and-sri-aurobindo/sources-on-kapali-sastry/sacrifice-kapali-sastry-5",
+        "cite://kapali-sastry/commentary-on-rig-veda/sacrifice-kapali-sastry-3",
+        "cite://kapali-sastry/siddhanjana/sacrifice-kapali-sastry-1"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "text_and_problem",
+      "text": "How could a rite practised by particular communities express a law that holds everywhere? In his introduction Kapāli reads the ceremony as a visible sign of an exchange on which the life of the world depends.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://kapali-sastry/siddhanjana/sacrifice-kapali-sastry-2"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "argument_or_method",
+      "text": "He begins with the Puruṣasūkta. Puruṣa gives of his own being to bring the world into existence. When a seer gives something of himself to the gods, they accept the giver to the extent that he gives himself.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://kapali-sastry/siddhanjana/sacrifice-kapali-sastry-2"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "philosophical_consequence",
+      "text": "The gods already act in the cosmos. What Kapāli calls their second birth occurs in the person whose gift they accept. As their powers become active in the giver, he shares in their immortality.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://kapali-sastry/siddhanjana/sacrifice-kapali-sastry-2"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "source_limit_or_reception",
+      "text": "Kapāli reads the mutual care of humans and gods in Bhagavadgītā 3.10–11 as a recovery of this Vedic teaching. He considers the objection that later interpreters supplied the inward meaning. His answer turns on the authority he accords the Gītā as an interpreter of the Veda.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://kapali-sastry/siddhanjana/sacrifice-kapali-sastry-2"
+      ],
+      "status": "verified"
+    }
+  ],
+  "argument_sections": [
+    {
+      "id": "reading-1",
+      "title": "What can the sacrificer offer as Soma?",
+      "claims": [
+        {
+          "id": "reading-1-claim",
+          "text": "In his reading of Ṛgveda 1.2.3 Kapāli asks how someone could press Soma for Vāyu if Soma is a delight that comes from above. He locates that delight even in the experience of ordinary objects. The sacrificer can separate the delight from the claim to enjoy it exclusively. Offered to the gods, it nourishes them in the very person who gave it.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://kapali-sastry/commentary-on-rig-veda/sacrifice-kapali-sastry-4"
+          ],
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "reading-2",
+      "title": "How can Agni kindle Agni?",
+      "claims": [
+        {
+          "id": "reading-2-claim",
+          "text": "In Ṛgveda 1.12.6 the same name belongs to the fire that kindles and the fire that is kindled. Kapāli gives each occurrence a distinct role. The sacrificer’s disciplined effort kindles an initial fire within. By that fire the sacrificer calls down Agni from the realm of truth consciousness. When the person offers himself completely, Agni becomes master and guardian of the house.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://kapali-sastry/commentary-on-rig-veda/sacrifice-kapali-sastry-4"
+          ],
+          "status": "verified"
+        }
+      ]
+    }
+  ],
+  "legacy_coverage": {
+    "core_thesis": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_in": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_out": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_polemical": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "engaged_work_summaries": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "chronology": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    }
+  },
+  "engaged_works": [
+    {
+      "work_id": "siddhanjana",
+      "title": "Siddhāñjana",
+      "title_iast": "Siddhāñjana",
+      "alternate_titles": [],
+      "ascription_tier": "securely-authored",
+      "ascription_evidence": [
+        {
+          "kind": "primary",
+          "description": "Kapāli Śāstrī, Ṛgvedasaṃhitā with the Siddhāñjana, first aṣṭaka, part 1, Pondicherry, 1950 · Sanskrit title page and imprint, PDF pp. 2–3"
+        },
+        {
+          "kind": "primary",
+          "description": "T. V. Kapali Sastry, Commentary on the Rig Veda, author’s foreword and introductory colophon · Signed Foreword, especially the paragraph on Sri Aurobindo’s review, and the final paragraph of the Introduction before the Conspectus"
+        }
+      ],
+      "ascription_source_record_ids": [
+        "sacrifice-kapali-sastry-1",
+        "sacrifice-kapali-sastry-3"
+      ],
+      "genre": "veda-bhashya",
+      "language": "sanskrit",
+      "source_status": "primary-text-consulted",
+      "editorial_summary": "The Siddhāñjana brings Sri Aurobindo’s interpretation of the Ṛgveda into a Sanskrit commentary modelled in part on Sāyaṇa’s treatment of words, grammar and accent. Kapāli credits Aurobindo with reading and commenting on the work and takes responsibility for his own lexical choices. His introduction explains sacrifice as an exchange that sustains the world. The glosses on Soma and Agni show how a person can participate in that exchange. [Source](cite://kapali-sastry/siddhanjana/sacrifice-kapali-sastry-1) [Source](cite://kapali-sastry/commentary-on-rig-veda/sacrifice-kapali-sastry-3) [Source](cite://kapali-sastry/siddhanjana/sacrifice-kapali-sastry-2) [Source](cite://kapali-sastry/commentary-on-rig-veda/sacrifice-kapali-sastry-4)",
+      "key_passage_ids": [],
+      "translation_coverage": "placeholder",
+      "entry_status": "reviewed"
+    }
+  ],
+  "key_passages": [],
+  "comparative_claim_ids": [],
+  "entry_status": "reviewed"
+}

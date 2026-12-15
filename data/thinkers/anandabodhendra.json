@@ -1,0 +1,218 @@
+{
+  "id": "anandabodhendra",
+  "name": "Anandabodhendra Sarasvati",
+  "name_iast": "Ānandabodhendra Sarasvatī",
+  "alternate_names": [
+    "Ānandabodhendra"
+  ],
+  "school": "Advaita",
+  "school_color_token": "advaita",
+  "sub_school": "Mokṣopāya / Yoga-Vāsiṣṭha textual tradition",
+  "sub_school_shade": 3,
+  "entity_kind": "historical_author",
+  "dates_low": 1710,
+  "dates_high": 1710,
+  "dates_tier": "consensus-textual",
+  "dates_notes": "Hanneder and Madaio date the commentary to 1710 CE. This dates Ānandabodhendra’s activity. His birth and death remain uncertain.",
+  "chronology": {
+    "default_variant": "academic",
+    "traditional_status": "pending-evidence",
+    "variants": {
+      "academic": {
+        "low": 1710,
+        "high": 1710,
+        "tier": "consensus-textual",
+        "source_kind": "academic",
+        "publication_status": "verified",
+        "evidence": [
+          {
+            "source_record_id": "sacrifice-anandabodhendra-4",
+            "citation": "cite://jurgen-hanneder/sources-on-anandabodhendra/sacrifice-anandabodhendra-4",
+            "locus": "Opening discussion of the printed Yogavāsiṣṭha and notes 1–2"
+          },
+          {
+            "source_record_id": "sacrifice-anandabodhendra-5",
+            "citation": "cite://james-madaio/sources-on-anandabodhendra/sacrifice-anandabodhendra-5",
+            "locus": "Note 75"
+          }
+        ],
+        "notes": "Hanneder and Madaio date the commentary to 1710 CE. This dates Ānandabodhendra’s activity. His birth and death remain uncertain."
+      }
+    }
+  },
+  "lineage_in": [],
+  "lineage_out": [],
+  "lineage_polemical": [],
+  "editorial_contract": "v2",
+  "source_record_ids": [
+    "sacrifice-anandabodhendra-1",
+    "sacrifice-anandabodhendra-2",
+    "sacrifice-anandabodhendra-3",
+    "sacrifice-anandabodhendra-4",
+    "sacrifice-anandabodhendra-5"
+  ],
+  "editorial_dependencies": {
+    "review_areas": [
+      "anandabodhendra",
+      "advaita"
+    ],
+    "update_when": [
+      "new-primary-witness",
+      "revised-attribution",
+      "new-chronology-evidence"
+    ]
+  },
+  "intro_claims": [
+    {
+      "id": "identity_or_context",
+      "text": "Ānandabodhendra Sarasvatī was an Advaita Vedāntin and a pupil of Gaṅgādharendra. He wrote a Sanskrit commentary on the Yogavāsiṣṭha for readers who needed help with difficult words. Once he has explained a word, he expects his readers to remember it.",
+      "claim_kind": "historical",
+      "evidence_level": "secondary",
+      "citations": [
+        "cite://james-madaio/sources-on-anandabodhendra/sacrifice-anandabodhendra-5",
+        "cite://anandabodhendra/vasisthamaharamayana-tatparyaprakasa/sacrifice-anandabodhendra-3",
+        "cite://anandabodhendra/vasisthamaharamayana-tatparyaprakasa/sacrifice-anandabodhendra-1"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "text_and_problem",
+      "text": "His first gloss asks what the poem means by the source from which beings arise, in which they live and into which they return. Reading the invocation alongside the Upaniṣads and the Brahmasūtra, he identifies this source with the innermost Self.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://anandabodhendra/vasisthamaharamayana-tatparyaprakasa/sacrifice-anandabodhendra-1"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "argument_or_method",
+      "text": "In the discussion of fire and Soma, Rāma asks how Soma can come from fire if fire itself comes from Soma. Ānandabodhendra compares the case of a seed and its sprout with the alternation of day and night.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://anandabodhendra/vasisthamaharamayana-tatparyaprakasa/sacrifice-anandabodhendra-2"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "philosophical_consequence",
+      "text": "A sprout grows out of the material of the seed. Day makes way for night in a different sense. The distinction lets the commentator ask exactly what each member of a pair contributes to the appearance of the other.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://anandabodhendra/vasisthamaharamayana-tatparyaprakasa/sacrifice-anandabodhendra-2"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "source_limit_or_reception",
+      "text": "The printed Yogavāsiṣṭha that appeared in 1880 carried his commentary alongside the poem. Readers of that edition encounter an Advaita interpretation completed in 1710, many centuries after the composition of the earlier Kashmiri Mokṣopāya.",
+      "claim_kind": "interpretive",
+      "evidence_level": "secondary",
+      "citations": [
+        "cite://jurgen-hanneder/sources-on-anandabodhendra/sacrifice-anandabodhendra-4",
+        "cite://james-madaio/sources-on-anandabodhendra/sacrifice-anandabodhendra-5"
+      ],
+      "status": "verified"
+    }
+  ],
+  "argument_sections": [
+    {
+      "id": "reading-1",
+      "title": "What would a denial of causation accomplish?",
+      "claims": [
+        {
+          "id": "reading-1-claim",
+          "text": "In his gloss on verse 88 of the first half of the Nirvāṇaprakaraṇa’s eighty-first chapter, Ānandabodhendra asks what someone who reduces causation to mere succession hopes to achieve by arguing. If the reasons offered produce conviction in a listener, the argument itself supplies an instance of causation. If those reasons have no power to bring about conviction, why offer them to anyone?",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://anandabodhendra/vasisthamaharamayana-tatparyaprakasa/sacrifice-anandabodhendra-2"
+          ],
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "reading-2",
+      "title": "What remains of fire and Soma in liberation?",
+      "claims": [
+        {
+          "id": "reading-2-claim",
+          "text": "At verse 80 Ānandabodhendra preserves two readings. In one, fire and Soma take turns gaining the upper hand. In the other, each lives on the other. Both readings make their relation reciprocal. His gloss on verses 109–110 sets a limit to that reciprocity. When the conditions that limit awareness fall away in final liberation, he says that fire alone remains and bliss becomes manifest. This last identification belongs to the commentator’s explanation of the verse.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://anandabodhendra/vasisthamaharamayana-tatparyaprakasa/sacrifice-anandabodhendra-2"
+          ],
+          "status": "verified"
+        }
+      ]
+    }
+  ],
+  "legacy_coverage": {
+    "core_thesis": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_in": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_out": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_polemical": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "engaged_work_summaries": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "chronology": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    }
+  },
+  "engaged_works": [
+    {
+      "work_id": "vasisthamaharamayana-tatparyaprakasa",
+      "title": "Vāsiṣṭhamahārāmāyaṇatātparyaprakāśa",
+      "title_iast": "Vāsiṣṭhamahārāmāyaṇatātparyaprakāśa",
+      "alternate_titles": [],
+      "ascription_tier": "securely-authored",
+      "ascription_evidence": [
+        {
+          "kind": "primary",
+          "description": "Ānandabodhendra Sarasvatī, Tātparyaprakāśa on the Yogavāsiṣṭha, conclusion · Nirvāṇaprakaraṇa, latter half, closing verse 4 and final colophon after sarga 216 on the page numbered 215, compare the end of Muktabodha M00345"
+        },
+        {
+          "kind": "secondary",
+          "description": "Jürgen Hanneder, Introduction to The Mokṣopāya, Yogavāsiṣṭha and Related Texts · Opening discussion of the printed Yogavāsiṣṭha and notes 1–2"
+        },
+        {
+          "kind": "secondary",
+          "description": "James Madaio, The Narrative Shape of Orthopraxy, Journal of Hindu Studies 14 (2021) · Note 75"
+        }
+      ],
+      "ascription_source_record_ids": [
+        "sacrifice-anandabodhendra-3",
+        "sacrifice-anandabodhendra-4",
+        "sacrifice-anandabodhendra-5"
+      ],
+      "genre": "tika",
+      "language": "sanskrit",
+      "source_status": "primary-text-consulted",
+      "editorial_summary": "Ānandabodhendra’s Tātparyaprakāśa reads the Yogavāsiṣṭha through the Upaniṣads and the Brahmasūtra. Its treatment of Agni and Soma shows how a question of wording can change the force of an argument. Two readings suggest alternation and mutual sustenance respectively. The commentator then asks what causal dependence means and how far the relation between fire and Soma extends into liberation. [Source](cite://anandabodhendra/vasisthamaharamayana-tatparyaprakasa/sacrifice-anandabodhendra-1) [Source](cite://anandabodhendra/vasisthamaharamayana-tatparyaprakasa/sacrifice-anandabodhendra-2) [Source](cite://anandabodhendra/vasisthamaharamayana-tatparyaprakasa/sacrifice-anandabodhendra-3) [Source](cite://jurgen-hanneder/sources-on-anandabodhendra/sacrifice-anandabodhendra-4)",
+      "key_passage_ids": [],
+      "translation_coverage": "placeholder",
+      "entry_status": "reviewed"
+    }
+  ],
+  "key_passages": [],
+  "comparative_claim_ids": [],
+  "entry_status": "reviewed"
+}

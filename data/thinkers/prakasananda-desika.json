@@ -1,0 +1,217 @@
+{
+  "id": "prakasananda-desika",
+  "name": "Prakasananda Desika",
+  "name_iast": "Prakāśānanda Deśika",
+  "alternate_names": [
+    "Śivarāma",
+    "Prakāśānanda of the Manoramā"
+  ],
+  "school": "Bhairava-tantra",
+  "school_color_token": "shakta-srividya",
+  "sub_school": "Kādi Śrīvidyā",
+  "sub_school_shade": 3,
+  "entity_kind": "comparator",
+  "dates_low": 1650,
+  "dates_high": 1750,
+  "dates_tier": "reconstructed",
+  "dates_notes": "Provisional layout in the period of the commentary project. Unni’s approximate range is for the teacher. The colophon attests succession, without supplying independent dates for the pupil.",
+  "chronology": {
+    "default_variant": "academic",
+    "traditional_status": "pending-evidence",
+    "variants": {
+      "academic": {
+        "low": 1650,
+        "high": 1750,
+        "tier": "reconstructed",
+        "source_kind": "academic",
+        "publication_status": "pending-acquisition",
+        "evidence": [
+          {
+            "source_record_id": "sacrifice-prakasananda-desika-1",
+            "citation": "cite://n-p-unni/sources-on-prakasananda-desika/sacrifice-prakasananda-desika-1",
+            "locus": "pp. 303–04, Tantrarājavyākhyā-Manoramā"
+          },
+          {
+            "source_record_id": "sacrifice-prakasananda-desika-2",
+            "citation": "cite://prakasananda-desika/manorama-23-36/sacrifice-prakasananda-desika-2",
+            "locus": "Final colophon, Indike 22.540–541"
+          }
+        ],
+        "notes": "Provisional layout in the period of the commentary project. Unni’s approximate range is for the teacher. The colophon attests succession, without supplying independent dates for the pupil."
+      }
+    }
+  },
+  "lineage_in": [],
+  "lineage_out": [],
+  "lineage_polemical": [],
+  "editorial_contract": "v2",
+  "source_record_ids": [
+    "sacrifice-prakasananda-desika-1",
+    "sacrifice-prakasananda-desika-2",
+    "sacrifice-prakasananda-desika-3",
+    "sacrifice-prakasananda-desika-4",
+    "sacrifice-prakasananda-desika-5"
+  ],
+  "editorial_dependencies": {
+    "review_areas": [
+      "prakasananda-desika",
+      "shakta-srividya"
+    ],
+    "update_when": [
+      "new-primary-witness",
+      "revised-attribution",
+      "new-chronology-evidence"
+    ]
+  },
+  "intro_claims": [
+    {
+      "id": "identity_or_context",
+      "text": "Prakāśānanda Deśika completed the Manoramā on the Tantrarāja at the direction of his teacher Śubhagānandanātha. Their names occur together at the end of the work. The last fourteen chapters belong to the pupil’s contribution.",
+      "claim_kind": "historical",
+      "evidence_level": "secondary",
+      "citations": [
+        "cite://n-p-unni/sources-on-prakasananda-desika/sacrifice-prakasananda-desika-1",
+        "cite://prakasananda-desika/manorama-23-36/sacrifice-prakasananda-desika-2"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "text_and_problem",
+      "text": "Chapter thirty poses an unusual problem for a commentator on worship. A person can place fuel and flowers in a fire. What would it mean for a person simply remaining in the nature of the self to make an offering?",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://prakasananda-desika/manorama-23-36/sacrifice-prakasananda-desika-3",
+        "cite://tantraraja/tantraraja/sacrifice-prakasananda-desika-4"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "argument_or_method",
+      "text": "The commentary begins with things that visibly differ. Pieces of wood, flowers and fruit can share one fate in the fire. In a subtler offering, words and the things they signify are brought together in the activity of knowing.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://prakasananda-desika/manorama-23-36/sacrifice-prakasananda-desika-3"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "philosophical_consequence",
+      "text": "When the mind that supplies distinctions itself comes to rest, the form of the offering changes again. The gloss registers a further view according to which abiding itself can count as the highest offering because differences have dissolved.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://prakasananda-desika/manorama-23-36/sacrifice-prakasananda-desika-3",
+        "cite://tantraraja/tantraraja/sacrifice-prakasananda-desika-4"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "source_limit_or_reception",
+      "text": "The next verse describes flames that need no fuel. Prakāśānanda explains their light through the independence of awareness and the stability of pure being. His account leaves room to distinguish an act of surrender from the condition it reveals.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://tantraraja/tantraraja/sacrifice-prakasananda-desika-4",
+        "cite://prakasananda-desika/manorama-23-36/sacrifice-prakasananda-desika-5"
+      ],
+      "status": "verified"
+    }
+  ],
+  "argument_sections": [
+    {
+      "id": "reading-1",
+      "title": "Two ways of reading the highest offering",
+      "claims": [
+        {
+          "id": "reading-1-claim",
+          "text": "The explanation of verse 89 gives the mind a specific role. The source of distinctions subsides in the undivided self. When the commentary reaches the first half of verse 92 it marks a further interpretation. Here remaining in that state is itself the offering.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://prakasananda-desika/manorama-23-36/sacrifice-prakasananda-desika-3",
+            "cite://tantraraja/tantraraja/sacrifice-prakasananda-desika-4"
+          ],
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "reading-2",
+      "title": "A fire without fuel",
+      "claims": [
+        {
+          "id": "reading-2-claim",
+          "text": "An ordinary flame depends on what it burns. The final interpretation removes that condition. The light in question needs no other support. Difference can disappear completely without depriving the fire of its source of illumination.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://tantraraja/tantraraja/sacrifice-prakasananda-desika-4",
+            "cite://prakasananda-desika/manorama-23-36/sacrifice-prakasananda-desika-5"
+          ],
+          "status": "verified"
+        }
+      ]
+    }
+  ],
+  "legacy_coverage": {
+    "core_thesis": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_in": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_out": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_polemical": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "engaged_work_summaries": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "chronology": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    }
+  },
+  "engaged_works": [
+    {
+      "work_id": "manorama-23-36",
+      "title": "Manoramā on the Tantrarāja, chapters 23–36",
+      "title_iast": "Manoramā on the Tantrarāja, chapters 23–36",
+      "alternate_titles": [],
+      "ascription_tier": "attributed",
+      "ascription_evidence": [
+        {
+          "kind": "primary",
+          "description": "Manoramā on the Tantrarājatantra (Lakṣmaṇa Śāstrī and John Woodroffe, 1929, Muktabodha M00122) · Final colophon, Indike 22.540–541"
+        },
+        {
+          "kind": "secondary",
+          "description": "N. P. Unni, Tantra Literature of Kerala · pp. 303–04, Tantrarājavyākhyā-Manoramā"
+        }
+      ],
+      "ascription_source_record_ids": [
+        "sacrifice-prakasananda-desika-2",
+        "sacrifice-prakasananda-desika-1"
+      ],
+      "genre": "commentary",
+      "language": "sanskrit",
+      "source_status": "primary-text-consulted",
+      "editorial_summary": "The later part of the Manoramā interprets a sequence of material, subtle and supreme offerings. The exposition moves from ritual objects through words and meanings to the activity that distinguishes them. In chapter thirty the commentary preserves more than one way of understanding how abiding in the self relates to the act of offering. [Source](cite://prakasananda-desika/manorama-23-36/sacrifice-prakasananda-desika-3) [Source](cite://tantraraja/tantraraja/sacrifice-prakasananda-desika-4) [Source](cite://prakasananda-desika/manorama-23-36/sacrifice-prakasananda-desika-5)",
+      "key_passage_ids": [],
+      "translation_coverage": "placeholder",
+      "entry_status": "reviewed"
+    }
+  ],
+  "key_passages": [],
+  "comparative_claim_ids": [],
+  "entry_status": "reviewed"
+}

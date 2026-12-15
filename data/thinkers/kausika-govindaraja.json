@@ -1,0 +1,227 @@
+{
+  "id": "kausika-govindaraja",
+  "name": "Kaushika Govindaraja",
+  "name_iast": "Kauśika Govindarāja",
+  "alternate_names": [
+    "Kausika Govindaraja",
+    "Govindarāja of the Kauśika gotra"
+  ],
+  "school": "Viśiṣṭādvaita",
+  "school_color_token": "vishishtadvaita",
+  "sub_school": "Viśiṣṭādvaita scholastic",
+  "sub_school_shade": 3,
+  "entity_kind": "historical_author",
+  "dates_low": 1500,
+  "dates_high": 1600,
+  "dates_tier": "reconstructed",
+  "dates_notes": "The Melkote editors place Govindarāja in the sixteenth century. The New Catalogus Catalogorum places his activity around the middle of that century. The range marks the century of activity. His birth and death dates remain uncertain.",
+  "chronology": {
+    "default_variant": "academic",
+    "traditional_status": "pending-evidence",
+    "variants": {
+      "academic": {
+        "low": 1500,
+        "high": 1600,
+        "tier": "reconstructed",
+        "source_kind": "academic",
+        "publication_status": "verified",
+        "evidence": [
+          {
+            "source_record_id": "sacrifice-kausika-govindaraja-3",
+            "citation": "cite://university-of-madras/sources-on-kausika-govindaraja/sacrifice-kausika-govindaraja-3",
+            "locus": "Printed p. 204b, Govindarāja, entry for the Śrīvaiṣṇava of Kauśika gotra, first work"
+          },
+          {
+            "source_record_id": "sacrifice-kausika-govindaraja-4",
+            "citation": "cite://academy-of-sanskrit-research/sources-on-kausika-govindaraja/sacrifice-kausika-govindaraja-4",
+            "locus": "Printed pp. 355–356, Kauśikagovindarāja, particularly the final two sentences on p. 356"
+          }
+        ],
+        "notes": "The Melkote editors place Govindarāja in the sixteenth century. The New Catalogus Catalogorum places his activity around the middle of that century. The range marks the century of activity. His birth and death dates remain uncertain."
+      }
+    }
+  },
+  "lineage_in": [],
+  "lineage_out": [],
+  "lineage_polemical": [],
+  "editorial_contract": "v2",
+  "source_record_ids": [
+    "sacrifice-kausika-govindaraja-1",
+    "sacrifice-kausika-govindaraja-2",
+    "sacrifice-kausika-govindaraja-3",
+    "sacrifice-kausika-govindaraja-4",
+    "sacrifice-kausika-govindaraja-5"
+  ],
+  "editorial_dependencies": {
+    "review_areas": [
+      "kausika-govindaraja",
+      "vishishtadvaita"
+    ],
+    "update_when": [
+      "new-primary-witness",
+      "revised-attribution",
+      "new-chronology-evidence"
+    ]
+  },
+  "intro_claims": [
+    {
+      "id": "identity_or_context",
+      "text": "Kauśika Govindarāja was a Śrīvaiṣṇava commentator active in the sixteenth century. His commentary on the Taittirīya Upaniṣad, known as the Mitākṣarā, asks what it means for a liberated person to sing about eating and being eaten.",
+      "claim_kind": "historical",
+      "evidence_level": "secondary",
+      "citations": [
+        "cite://university-of-madras/sources-on-kausika-govindaraja/sacrifice-kausika-govindaraja-3",
+        "cite://academy-of-sanskrit-research/sources-on-kausika-govindaraja/sacrifice-kausika-govindaraja-4",
+        "cite://kausika-govindaraja/taittiriyopanisad-mitaksara/sacrifice-kausika-govindaraja-1"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "text_and_problem",
+      "text": "At the close of the Bhṛguvallī the knower leaves this world, moves among worlds and sings. The singer claims to be food, then the eater of food, then the maker of a verse. Each declaration comes three times.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://taittiriya/taittiriyopanisad/sacrifice-kausika-govindaraja-5"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "argument_or_method",
+      "text": "Govindarāja takes the repetitions as signs of astonishment. The singer has attained Brahman and follows the Lord, free to assume whatever form the service of the Lord requires. The delight of that service breaks out in song.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://kausika-govindaraja/taittiriyopanisad-mitaksara/sacrifice-kausika-govindaraja-1"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "philosophical_consequence",
+      "text": "The words about food describe the same relation from two sides. The Lord takes delight in the liberated self. The self in turn experiences the Lord. Govindarāja makes the reversal especially vivid when the singer speaks of eating the very one who eats the singer.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://kausika-govindaraja/taittiriyopanisad-mitaksara/sacrifice-kausika-govindaraja-1",
+        "cite://taittiriya/taittiriyopanisad/sacrifice-kausika-govindaraja-5"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "source_limit_or_reception",
+      "text": "The closing lines of the commentary name Kauśika Govindarāja and place the exposition within the Vedāntahṛdaya. The Melkote editors published it alongside five other readings of the Upaniṣad, using a copy of a paper manuscript from the Adyar Library.",
+      "claim_kind": "interpretive",
+      "evidence_level": "primary",
+      "citations": [
+        "cite://kausika-govindaraja/taittiriyopanisad-mitaksara/sacrifice-kausika-govindaraja-1",
+        "cite://bhashyam-swamy/sources-on-kausika-govindaraja/sacrifice-kausika-govindaraja-2"
+      ],
+      "status": "verified"
+    }
+  ],
+  "argument_sections": [
+    {
+      "id": "reading-1",
+      "title": "Who eats whom?",
+      "claims": [
+        {
+          "id": "reading-1-claim",
+          "text": "When the singer calls himself food, Govindarāja supplies the missing eater. The self is a source of enjoyment for the Lord. When the singer becomes the eater, the Lord is the one experienced. In the last reversal Govindarāja glosses the verb for eating with a verb of experience. The act leaves both participants present, each delighting in the other.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://kausika-govindaraja/taittiriyopanisad-mitaksara/sacrifice-kausika-govindaraja-1",
+            "cite://taittiriya/taittiriyopanisad/sacrifice-kausika-govindaraja-5"
+          ],
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "reading-2",
+      "title": "What freedom allows the singer to do",
+      "claims": [
+        {
+          "id": "reading-2-claim",
+          "text": "Govindarāja imagines the liberated self accompanying the Lord on his descents and assuming the form of a parasol, a fly whisk or another attendant object. Even the capacity to compose verse belongs here. The poet serves by making a poem. The freedom to choose a form gives the singer many ways to express a continuing dependence on the Lord.",
+          "claim_kind": "interpretive",
+          "evidence_level": "primary",
+          "citations": [
+            "cite://kausika-govindaraja/taittiriyopanisad-mitaksara/sacrifice-kausika-govindaraja-1"
+          ],
+          "status": "verified"
+        }
+      ]
+    }
+  ],
+  "legacy_coverage": {
+    "core_thesis": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_in": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_out": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "lineage_polemical": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "engaged_work_summaries": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    },
+    "chronology": {
+      "status": "intentionally-omitted",
+      "reason": "New profile. There is no legacy record to migrate."
+    }
+  },
+  "engaged_works": [
+    {
+      "work_id": "taittiriyopanisad-mitaksara",
+      "title": "Taittirīyopaniṣadbhāṣya (Mitākṣarā)",
+      "title_iast": "Taittirīyopaniṣadbhāṣya (Mitākṣarā)",
+      "alternate_titles": [],
+      "ascription_tier": "traditionally-ascribed",
+      "ascription_evidence": [
+        {
+          "kind": "primary",
+          "description": "Kauśika Govindarāja, Taittirīyopaniṣadbhāṣya, in Taittirīyopaniṣad with six commentaries, Academy of Sanskrit Research, Melkote · Bhṛguvallī 3.10, printed p. 253, from the opening gloss through the colophon immediately before the Prakāśikā"
+        },
+        {
+          "kind": "secondary",
+          "description": "Bhashyam Swamy, Foreword to Taittirīyopaniṣad with six commentaries, Academy of Sanskrit Research, Melkote, 29 June 2005 · Printed pp. iii–v, especially p. iv, paragraph identifying paper manuscript 62043"
+        },
+        {
+          "kind": "secondary",
+          "description": "University of Madras, New Catalogus Catalogorum, vol. VI · Printed p. 204b, Govindarāja, entry for the Śrīvaiṣṇava of Kauśika gotra, first work"
+        },
+        {
+          "kind": "secondary",
+          "description": "Academy of Sanskrit Research, Melkote, Taittirīyopaniṣad with six commentaries, appendix 9, Bhāṣyakartṝṇāṃ caritram · Printed pp. 355–356, Kauśikagovindarāja, particularly the final two sentences on p. 356"
+        }
+      ],
+      "ascription_source_record_ids": [
+        "sacrifice-kausika-govindaraja-1",
+        "sacrifice-kausika-govindaraja-2",
+        "sacrifice-kausika-govindaraja-3",
+        "sacrifice-kausika-govindaraja-4"
+      ],
+      "genre": "upanisad-bhashya",
+      "language": "sanskrit",
+      "source_status": "primary-text-consulted",
+      "editorial_summary": "How can the same liberated person be food, eater and poet? Govindarāja reads the closing song of the Bhṛguvallī as an expression of joyful service. The singer experiences the Lord and is in turn a source of delight to the Lord. Composing the song is itself one of the ways the liberated person serves. [Source](cite://kausika-govindaraja/taittiriyopanisad-mitaksara/sacrifice-kausika-govindaraja-1) [Source](cite://taittiriya/taittiriyopanisad/sacrifice-kausika-govindaraja-5)",
+      "key_passage_ids": [],
+      "translation_coverage": "placeholder",
+      "entry_status": "reviewed",
+      "editorial_ascription_note": "The printed colophon names Kauśika Govindarāja. The Academy of Sanskrit Research identifies the commentary as the Mitākṣarā. [Source](cite://kausika-govindaraja/taittiriyopanisad-mitaksara/sacrifice-kausika-govindaraja-1) [Source](cite://bhashyam-swamy/sources-on-kausika-govindaraja/sacrifice-kausika-govindaraja-2)"
+    }
+  ],
+  "key_passages": [],
+  "comparative_claim_ids": [],
+  "entry_status": "reviewed"
+}
