@@ -23,8 +23,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 QUOTES_PATH = ROOT / "gita/vishnu-sahasranama/commentary-quotes.json"
 PACKET_PATH = ROOT / "data/sources/sanskrit/vedanta/bhagavadgita_sutrakrit_word_analysis.json"
-OUTPUT_PATH = ROOT / "gita/vishnu-sahasranama/commentary-quote-analysis.json"
-GLOSS_URL = "https://vedicscriptures.github.io/slok/{chapter}/{verse}"
+REVIEWED_PATH = ROOT / "gita/vishnu-sahasranama/commentary-quote-analysis.json"
+OUTPUT_PATH = REVIEWED_PATH.parent / "_build" / "commentary-quote-candidates.json"
+GLOSS_URL = "https://vedicscriptures.github.io/bhagavad-gita/{chapter}/{verse}/"
 
 SUP = {
     ("nominative", "singular"): "su (prathamā ekavacana)",
@@ -406,14 +407,15 @@ def validate(data: dict) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--vidyut-data", type=Path)
-    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--check", action="store_true", help="Check the stored reader analysis offline.")
     args = parser.parse_args()
     if args.check:
-        data = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
+        data = json.loads(REVIEWED_PATH.read_text(encoding="utf-8"))
     else:
         if not args.vidyut_data:
             raise ValueError("--vidyut-data is required when generating")
         data = build(args.vidyut_data)
+        OUTPUT_PATH.parent.mkdir(exist_ok=True)
         OUTPUT_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(validate(data), ensure_ascii=False, indent=2))
 
