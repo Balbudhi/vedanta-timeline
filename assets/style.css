@@ -126,6 +126,10 @@ a { color: inherit; }
   flex-shrink: 1;
   min-width: 0;
 }
+.topbar .vedanta-mark { vertical-align: middle; margin: -2px 4px 0 0; }
+@media (max-width: 960px) {
+  .topbar .vedanta-mark { display: none; }
+}
 .topbar h1 .title-short { display: none; }
 .topbar h1 .title-full { display: inline; }
 /* the live count + span reads as a continuation of the italic tagline,

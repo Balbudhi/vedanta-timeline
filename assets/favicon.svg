@@ -1,5 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vedanta rising sun">
-  <rect width="512" height="512" rx="96" fill="#1e2a3a"/>
-  <path d="M140 328a116 116 0 0 1 232 0H140Z" fill="#e1ad45"/>
-  <path d="M112 328h288" fill="none" stroke="#f7f1e3" stroke-linecap="round" stroke-width="24"/>
-</svg>
+<svg role="img" aria-label="Vedānta" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<rect width="512" height="512" rx="110" fill="#1e2a3a"/>
+<g transform="translate(256 256) scale(1) translate(-256 -256)">
+<g fill="#f7f1e3" transform="translate(0 37)"><path transform="rotate(-75 256 256)" d="M256 29C269 66 301 83 256 122C211 83 243 66 256 29Z"/>
+<path transform="rotate(-50 256 256)" d="M256 29C269 66 301 83 256 122C211 83 243 66 256 29Z"/>
+<path transform="rotate(-25 256 256)" d="M256 29C269 66 301 83 256 122C211 83 243 66 256 29Z"/>
+<path transform="rotate(0 256 256)" d="M256 29C269 66 301 83 256 122C211 83 243 66 256 29Z"/>
+<path transform="rotate(25 256 256)" d="M256 29C269 66 301 83 256 122C211 83 243 66 256 29Z"/>
+<path transform="rotate(50 256 256)" d="M256 29C269 66 301 83 256 122C211 83 243 66 256 29Z"/>
+<path transform="rotate(75 256 256)" d="M256 29C269 66 301 83 256 122C211 83 243 66 256 29Z"/></g><path fill="#e1ad45" d="M144 300A112 112 0 0 1 368 300Z"/><path fill="#f7f1e3" d="M40 321H472C356 359 156 359 40 321ZM101 377H411Q256 426 101 377ZM191 426H321Q256 465 191 426Z"/>
+</g></svg>

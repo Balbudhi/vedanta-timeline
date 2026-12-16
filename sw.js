@@ -14,6 +14,12 @@ const SHELL = [
   "/assets/favicon.svg",
   "/assets/favicon.png",
   "/assets/icon-192.png",
+  "/manifest.webmanifest?v=savitr-1",
+  "/assets/favicon.svg?v=savitr-1",
+  "/assets/favicon-32.png?v=savitr-1",
+  "/assets/favicon.png?v=savitr-1",
+  "/assets/icon-192.png?v=savitr-1",
+  "/assets/icon-maskable-512.png?v=savitr-1",
 ];
 
 self.addEventListener("install", (event) => {
