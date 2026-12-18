@@ -12966,6 +12966,102 @@
         "kabir"
       ],
       "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-gurus-kabir-comparison",
+      "title_iast": "Guru Granth Sahib, selected hymns",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Guru Granth Sahib, selected hymns · https://api.banidb.com/v2/angs/350",
+      "rights_status": "public historical short excerpts or original editorial summaries only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://gurus/kabir-comparison/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selections with exact loci. Comparison does not imply literary dependence."
+    },
+    {
+      "id": "kabir-study-kamal-gardener",
+      "title_iast": "Songs edited by David N. Lorenzen and Uma Thukral",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Songs edited by David N. Lorenzen and Uma Thukral · https://repositorio.colmex.mx/downloads/5425kb256?locale=en#page=11",
+      "rights_status": "public historical short excerpts or original editorial summaries only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://kamal/gardener/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selections with exact loci. Comparison does not imply literary dependence."
+    },
+    {
+      "id": "kabir-study-shraddhanand-memoir",
+      "title_iast": "Kalyan Marg ka Pathik",
+      "source_level": "secondary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Kalyan Marg ka Pathik · https://www.aryasamaj.co.in/wp-content/uploads/2023/07/KalyanMargkaPathik.pdf#page=68",
+      "rights_status": "public historical short excerpts or original editorial summaries only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://shraddhanand/memoir/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selections with exact loci. Comparison does not imply literary dependence."
+    },
+    {
+      "id": "kabir-study-bhagavata-kabir-comparison",
+      "title_iast": "Bhāgavata Purāṇa, GRETIL, Sanskrit text entered by Ulrich Stiehl",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Bhāgavata Purāṇa, GRETIL, Sanskrit text entered by Ulrich Stiehl · https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bhAgavatapurANa.htm",
+      "rights_status": "public historical short excerpts or original editorial summaries only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://bhagavata/kabir-comparison/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selections with exact loci. Comparison does not imply literary dependence."
+    },
+    {
+      "id": "kabir-study-epic-kabir-comparison",
+      "title_iast": "Bhagavad Gītā in the Mahābhārata, critical edition",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Bhagavad Gītā in the Mahābhārata, critical edition · https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/ext/bhgce__u.htm",
+      "rights_status": "public historical short excerpts or original editorial summaries only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://epic/kabir-comparison/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selections with exact loci. Comparison does not imply literary dependence."
+    },
+    {
+      "id": "kabir-study-valmiki-kabir-comparison",
+      "title_iast": "Rāmāyaṇa, critical edition",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Rāmāyaṇa, critical edition · https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_rAmAyaNa.htm",
+      "rights_status": "public historical short excerpts or original editorial summaries only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://valmiki/kabir-comparison/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selections with exact loci. Comparison does not imply literary dependence."
     }
   ]
 }

@@ -32,7 +32,7 @@ Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Gra
 
 The girls and boys have nothing to eat. The shaven ones go away full day after day. For us, bedding on the ground. For them, a cot.
 
-Goṇḍ 6, stanzas 2–3. The guests are introduced through the language of an angry household. Shabad OS lines DZ55 6VFF XJTJ.
+Goṇḍ 6, stanzas 2–3. The guests are introduced through the language of an angry household. Shabad OS lines DZ55 6VFF XJTJ. JR96 contrasts grain to chew with bread. The poem leaves the voice at particular transitions implicit.
 
 ## kabir-granth-mkh
 
@@ -90,7 +90,7 @@ Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Gra
 
 Says Kabīr, I have found that guru whose name is discernment.
 
-Sūhī Lalit, last line. The account has just been checked in the office of the king of justice. Shabad OS lines A2NY.
+Sūhī Lalit, last line. The account has just been checked in the office of the king of justice. Shabad OS lines A2NY. Compare UJW8 on the entry of the Name and 20UL on the unity of saint and Rām. The reckoning in cord lengths is an illustration of how the fraud could work.
 
 ## kabir-granth-wz2
 
@@ -138,7 +138,7 @@ Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Gra
 
 The gardener plucks leaves. In every leaf is life. The stone for which she plucks them is lifeless.
 
-Āsā, first stanza. Stanzas 2–4 move through the gods in the plant, the carver and the eaters. The text leaves the eaters unnamed. Shabad OS lines RE4M AX6F.
+Āsā, first stanza. Stanzas 2–4 move through the gods in the plant, the carver and the eaters. The text leaves the eaters unnamed. Shabad OS lines RE4M AX6F. The refrain contrasts the stone with the wakeful teacher. The last insult can be rendered “ashes in the mouth of this image”, with the force that it received nothing.
 
 ## kabir-granth-0xz
 
@@ -150,7 +150,7 @@ Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Gra
 
 You who call him Nanda’s son, whose son was Nanda? When there was no earth, sky or any of the ten directions, where was this Nanda?
 
-Refrain. Read the descent for devotion before it and the refusal of birth after it. Compare MKV 172 J157. Shabad OS lines TPF5 N5RN.
+Refrain. Read the descent for devotion before it and the refusal of birth after it. Compare MKV 172 J157. Shabad OS lines TPF5 N5RN. In 69XU, ਭਗਤਿ ਹੇਤਿ ਅਵਤਾਰੁ ਲੀਓ ਹੈ, “For the sake of devotion a descent was undertaken.” GR7P–EABL deny womb and parents. There is no explicit change of speaker in the opening. Compare the expositions attached to ang 338 by BaniDB. Sahib Singh supplies an interlocutor in the opening stanza. The Faridkot commentary allows descent and distinguishes Kṛṣṇa’s true nature from ordinary sonship.
 
 ## kabir-granth-2tc
 
@@ -186,7 +186,7 @@ Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Gra
 
 First I had the vision in Magahar, then I came to live in Kāśī.
 
-Stanza 2. The line resists a single itinerary inferred from the songs. Shabad OS lines 6YLB.
+Stanza 2. The line resists a single itinerary inferred from the songs. Shabad OS lines 6YLB. In 0MYC the singer trusts the Lord and settles in Magahar. In 30GU he explicitly reckons both places one. ਜੈਸਾ ਮਗਹਰੁ ਤੈਸੀ ਕਾਸੀ ਹਮ ਏਕੈ ਕਰਿ ਜਾਨੀ, “As Magahar, so Kāśī. I have known them as one.”
 
 ## kabir-granth-loi
 
@@ -222,7 +222,7 @@ Kabīr, attributed · *Millennium Kabīr Vāṇī* · [MKV 27 · S22, refrain an
 
 How will these children live, O God?
 
-Rām on the body. Filling the bobbin breaks the bond of love. The mother invokes Khudāi. Compare the two occurrences of Raghurāi in the Granth.
+Rām on the body. Filling the bobbin breaks the bond of love. The mother invokes Khudāi. Compare the two occurrences of Raghurāi in the Granth. S22 reads जब लग भरौं नली का भेव। तब लग तूटै मेरौ रांम संनेह॥ “As long as I am filling the bobbin, so long is my love of Rām broken off.” The rendering follows the weaving context. Other copies vary the last word of the first half. The explicit verb of forgetting comes in the related Granth song at 524.
 
 ## kabir-vani-294
 
@@ -232,7 +232,7 @@ Kabīr, attributed · *Millennium Kabīr Vāṇī* · [MKV 294 · S230, Āsāvar
 
 I grind one seer. He calls in about ten.
 
-The last line of S230 has release where A346 and V218 have devotion. Compare the household in Goṇḍ.
+The last line of S230 has release where A346 and V218 have devotion. Compare the household in Goṇḍ. The Jaipur line reads इन मुडियन बिन मुकति न होई, “Without these shaven fellows there is no release.” The grammar leaves open who is to be freed. The threat in stanza 7 is conditional.
 
 ## kabir-vani-37
 
@@ -258,7 +258,7 @@ Kabīr, attributed · *Millennium Kabīr Vāṇī* · [MKV 473 · Fatehpur 14](h
 
 Says Kabīr, my Mādhava, you pervade everything.
 
-F14 in the Callewaert edition. The singer addresses Viṭṭhal and Mādhava and asks what the forest diet has done for attachment. Compare Jaroslav Strnad in Triveṇī (2023), pp. 62–67, who counts fifteen songs.
+F14 in the Callewaert edition. The singer addresses Viṭṭhal and Mādhava and asks what the forest diet has done for attachment. Compare Jaroslav Strnad in Triveṇī (2023), pp. 62–67, who counts fifteen songs. The sinner is present earlier in F14 too. What changes at ang 856 is the self-description in the final comparison.
 
 ## kabir-vani-172
 
@@ -268,7 +268,7 @@ Kabīr, attributed · *Millennium Kabīr Vāṇī* · [MKV 172 · J157, stanzas 
 
 For devotion’s sake a descent was undertaken.
 
-The question about Nanda opens this version. The line affirming descent follows the denial of ordinary birth. Compare ang 338.
+The question about Nanda opens this version. The line affirming descent follows the denial of ordinary birth. Compare ang 338. Compare S127 on fol. 204b. S127 and Gop63.36 lack the explicit descent phrase. No direction of change is assumed. The last question in J157 is भगति बिना हरि काको रे, “Without devotion, whose Hari is he?”
 
 ## kabir-vani-205
 
@@ -348,13 +348,13 @@ The commentator distinguishes the descents of Nārāyaṇa from the manifestatio
 
 Viśvanāth Siṃh of Rewa · *Bījak with commentary, Bombay printing* · [Śabda 12, Bombay image 270 and Kāśī 1935 image 64](https://upload.wikimedia.org/wikipedia/commons/e/ed/%E0%A4%AC%E0%A5%80%E0%A4%9C%E0%A4%95_%E0%A4%AE%E0%A5%82%E0%A4%B2.djvu)
 
-Bombay reads saguṇa. The linked Kāśī page reads nirguṇa for the Brahman intoxicated in Vṛndāvan.
+Bombay reads saguṇa. The linked Kāśī page reads nirguṇa for the Brahman intoxicated in Vṛndāvan. Printed pages 220 in Bombay and 63 in Kāśī.
 
 ## visvanath-singh-bijak-end
 
 Viśvanāth Siṃh of Rewa · *Bījak with commentary, Bombay printing* · [Biographical preface, images 24–25 and 34](https://upload.wikimedia.org/wikipedia/commons/d/d7/%E0%A4%AC%E0%A5%80%E0%A4%9C%E0%A4%95.djvu)
 
-Ordeals and Gorakh. In the death story flowers can be divided in place of the dead body. The prose frame and the song have different endings.
+Ordeals and Gorakh. In the death story flowers can be divided in place of the dead body. The prose frame and the song have different endings. After the division of the flowers the preface has Kabīr appear in Mathurā, image 34.
 
 ## abul-fazl-ain-433
 
@@ -390,7 +390,7 @@ Anonymous · *Dabistān-i maẕāhib* · [Persian pp. 200–202, reverse order i
 
 Rāmānand the Brahmin
 
-Compare Shea and Troyer II, pp. 186–92. The pit, feet and words of recognition precede the water vessel, the flower, the perfect human and the supplier.
+Compare Shea and Troyer II, pp. 186–92. The pit, feet and words of recognition precede the water vessel, the flower, the perfect human and the supplier. On pp. 201–02 the wife seeks to withdraw after the guests are fed. Kabīr insists on fulfilment. The grocer notices her clean feet. Compare Shea and Troyer II, pp. 189–91.
 
 ## chishti-mirat-690
 
@@ -412,13 +412,13 @@ Anantadās · *The Hagiographies of Anantadās, ed. Callewaert with Sharma* · [
 
 Disciple of Rāmānand
 
-Compare copies 6 and 25 at p. 85. Copy 6 begins at §2. In 25 see pp. 81–82 for the social objection and command. Compare 26 at the sākat line. The 1588 recitation belongs to Nāmdev.
+Compare copies 6 and 25 at p. 85. Copy 6 begins at §2. In 25 see pp. 81–82 for the social objection and command. Compare 26 at the sākat line. The 1588 recitation belongs to Nāmdev. The short form occurs also in no. 27 (1676). For the hypothesis of a Śākta past see Purushottam Agrawal, Kabir, Kabir, Westland, 2021, chapter 2, discussion of the opening of the parcaī. A later polemic alone cannot establish former membership.
 
 ## anantadas-parcai-pipa
 
 Anantadās · *The Hagiographies of Anantadās, ed. Callewaert with Sharma* · [Pīpā parcaī, §§141–42, pp. 343–44](https://hindi-manuscripts.orient.cas.cz/BOOKS%20BY%20WINAND%20M.%20CALLEWAERT/The_Hagiographies_of_Anantadas.pdf#page=343)
 
-Sītā, the journey to the supplier, her feet and the rain. Compare the unnamed wife in the Dabistān.
+Sītā, the journey to the supplier, her feet and the rain. Compare the unnamed wife in the Dabistān. In this account Sītā decides to go. The contrast in agency is as important as the shared journey.
 
 ## nabhadas-bhaktamal-36
 
@@ -458,7 +458,7 @@ Loī, Kamāl and Kamālī form the household. The marriage specified here concer
 
 G. H. Westcott · *Kabir and the Kabir Panth, 1907* · [Pp. 11–15 and 39–43](https://gurmatveechar.com/books/English_Books/Kabir.and.Kabir.Panth.by.G.H.Westcott.%28GurmatVeechar.com%29.pdf#page=20)
 
-Marriage and its counter-narrative, cloth, foster family and the reported Jhusi account of Taqī. The author records multiple traditions.
+Marriage and its counter-narrative, cloth, foster family and the reported Jhusi account of Taqī. The author records multiple traditions. On pp. 41–43 the Jhusi narrative cites only the first half of the family couplet. The longer comparison appears in note 7. See note 8 for the informant.
 
 ## das-granthavali-dates
 
@@ -468,7 +468,7 @@ Marriage and its counter-narrative, cloth, foster family and the reported Jhusi 
 
 It was my supposition.
 
-VS 1505 and 1575. He had supposed an inscription and learned of none on inquiry. His dates for Sikandar are mistaken.
+VS 1505 and 1575. He had supposed an inscription and learned of none on inquiry. His dates for Sikandar are mistaken. The transcribed verse has bhae, the explanatory prose gaye. The editor favours the following year. The two lunar months refer to the competing death traditions.
 
 ## das-granthavali-guru
 
@@ -536,21 +536,23 @@ Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Gra
 
 > ਤੋਰਉ ਨ ਪਾਤੀ ਪੂਜਉ ਨ ਦੇਵਾ ॥
 >
+> ਰਾਮ ਭਗਤਿ ਬਿਨੁ ਨਿਹਫਲ ਸੇਵਾ ॥੨॥
+>
 > ਸਤਿਗੁਰੁ ਪੂਜਉ ਸਦਾ ਸਦਾ ਮਨਾਵਉ ॥
 
-I pluck no leaf. I worship no god. I worship the true guru, and seek always to please him.
+I pluck no leaf. I worship no god. Without devotion to Rām, service is fruitless. I worship the true guru, and seek always to please him.
 
-Bhairao. The target of worship changes. Compare MKV 402 and the gardener at 479. Shabad OS lines 6F68 HYHT.
+Bhairao. The target of worship changes. Compare MKV 402 and the gardener at 479. Shabad OS lines 6F68 9NUJ HYHT.
 
 ## kabir-granth-hfx
 
-Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 1377 · HFX](https://api.banidb.com/v2/angs/1377)
+Kabīr, addressed in the closing couplet · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 1377 · HFX](https://api.banidb.com/v2/angs/1377)
 
 > ਕਬੀਰ ਜਉ ਗ੍ਰਿਹੁ ਕਰਹਿ ਤ ਧਰਮੁ ਕਰੁ ਨਾਹੀ ਤ ਕਰੁ ਬੈਰਾਗੁ ॥
 >
 > ਬੈਰਾਗੀ ਬੰਧਨੁ ਕਰੈ ਤਾ ਕੋ ਬਡੋ ਅਭਾਗੁ ॥੨੪੩॥
 
-Kabīr, if you keep house, do your duty. Otherwise practise renunciation. Great is the misfortune of the renunciant who makes bonds.
+Kabīr, if you keep house, do your duty. Otherwise practise renunciation. Great is the misfortune of the renunciant who gets entangled.
 
 Salok 243. The sense of dharam here follows the conditional instruction to the householder. Shabad OS lines SLNR AJNP.
 
@@ -602,7 +604,7 @@ The blessing, the abandoned child and Nīrū and Nīmā are presented as traditi
 
 ## delhi-sultanate-lodi
 
-History of Civilizations of Central Asia, UNESCO · *The Delhi Sultanate* · [The Lōdīs (1451–1526), PDF p. 23](https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/vol_IVa%20silk%20road_the%20delhi%20sultanate.pdf#page=23)
+Riazul Islam and C. E. Bosworth · *The Delhi Sultanate* · [History of Civilizations of Central Asia IV.1, ch. 14, The Lōdīs, p. 295](https://unesdoc.unesco.org/ark:/48223/pf0000112856)
 
 Nizām Khan took the name Sikandar and ruled from 1489 to 1517. This dates the ruler independently of the stories about Kabīr.
 
@@ -623,3 +625,383 @@ Dharamdās, archive attribution · *Santon Na Laiye Vaarna, performed by Velagha
 Kabīr says to Kamāl, learn two things. Worship the Lord. Give food to the hungry.
 
 The archive credits the song to Dharamdās. The couplet gives Kabīr the speaking role and Kamāl the listening role. The wording dates the performance tradition only.
+
+## kabir-granth-b2k
+
+Tilochan and Nāmā, speakers within the Kabīr sequence · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 1375–1376 · B2K](https://api.banidb.com/v2/angs/1375)
+
+> ਨਾਮਾ ਕਹੈ ਤਿਲੋਚਨਾ ਮੁਖ ਤੇ ਰਾਮੁ ਸੰਮੑਾਲਿ ॥
+>
+> ਹਾਥ ਪਾਉ ਕਰਿ ਕਾਮੁ ਸਭੁ ਚੀਤੁ ਨਿਰੰਜਨ ਨਾਲਿ ॥੨੧੩॥
+
+Nāmā says, Tilochan, remember Rām with your mouth. Do all the work with hands and feet, your attention with the unstained One.
+
+Saloks 212–13. Tilochan asks why Nāmā prints cloth instead of attending to Rām. Speakers in the Kabīr section do not establish authorship. Shabad OS QN8P AHK1.
+
+## kabir-granth-q67
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 656 · Q67](https://api.banidb.com/v2/angs/656)
+
+> ਭੂਖੇ ਭਗਤਿ ਨ ਕੀਜੈ ॥
+>
+> ਯਹ ਮਾਲਾ ਅਪਨੀ ਲੀਜੈ ॥
+
+Hungry, I cannot practise devotion. Take back this rosary of yours.
+
+Sorath 11. The impersonal opening is voiced in the first person from the prayer that follows. Stanzas 2–4 ask for two seers of flour, ghee, salt, half a seer of pulses, two meals and bedding. The speaker denies greed. Compare MKV 566, AG656.11. Shabad OS HEYL C4DT. F008 reads ਦੁਇ ਸੇਰ ਮਾਂਗਉ ਚੂਨਾ, “I ask for two seers of flour.” Compare 3ZQ1, ਖਾਟ ਮਾਂਗਉ ਚਉਪਾਈ, “I ask for a cot with four legs.”
+
+## kabir-granth-7fh
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 873 · 7FH](https://api.banidb.com/v2/angs/873)
+
+> ਅੰਨੈ ਬਿਨਾ ਨ ਹੋਇ ਸੁਕਾਲੁ ॥
+>
+> ਤਜਿਐ ਅੰਨਿ ਨ ਮਿਲੈ ਗੁਪਾਲੁ ॥
+
+Without grain there is no plenty. Giving up grain does not bring one to Gopāl.
+
+Goṇḍ 8, conclusion. The pretence of living on milk alone precedes this. Shabad OS GFRL 86SW.
+
+## gurus-kabir-comparison-z3u
+
+Guru Arjan · *Guru Granth Sahib, selected hymns* · [Guru Granth Sahib, ang 1376 · Z3U](https://api.banidb.com/v2/angs/1376)
+
+> ਕਬੀਰਾ ਹਮਰਾ ਕੋ ਨਹੀ ਹਮ ਕਿਸ ਹੂ ਕੇ ਨਾਹਿ ॥
+
+Kabīr, no one is ours. We belong to no one.
+
+Salok 214 in the Kabīr sequence is explicitly headed Fifth Guru. Compare Guru Arjan at ang 965. This dates a parallel sentiment, not the qawwali ending. Shabad OS GCLZ.
+
+## kabir-granth-al1
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 484 · AL1](https://api.banidb.com/v2/angs/484)
+
+> ਮੇਰੀ ਬਹੁਰੀਆ ਕੋ ਧਨੀਆ ਨਾਉ ॥
+>
+> ਲੇ ਰਾਖਿਓ ਰਾਮ ਜਨੀਆ ਨਾਉ ॥੧॥
+
+My daughter-in-law’s name was Dhanīā. They gave her the name Rām Janīā.
+
+Āsā 33. The mother also speaks of her son. The name Loī does not occur in the song. Shabad OS SF98 YFV7.
+
+## kabir-granth-4v4
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 856 · 4V4](https://api.banidb.com/v2/angs/856)
+
+> ਕਹੁ ਕਬੀਰ ਮੇਰੇ ਮਾਧਵਾ ਤੂ ਸਰਬ ਬਿਆਪੀ ॥
+>
+> ਤੁਮ ਸਮਸਰਿ ਨਾਹੀ ਦਇਆਲੁ ਮੋਹਿ ਸਮਸਰਿ ਪਾਪੀ ॥੪॥੩॥
+
+Says Kabīr, my Mādhava, you pervade all. None as merciful as you, no sinner like me.
+
+Bilāval 3. Compare the beggar in F14, MKV 473. The next hymn is F0E. Shabad OS GGTD PM2G.
+
+## kabir-granth-f0e
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 856 · F0E](https://api.banidb.com/v2/angs/856)
+
+> ਸਰਬ ਸੁਖਾ ਕਾ ਏਕੁ ਹਰਿ ਸੁਆਮੀ ਸੋ ਗੁਰਿ ਨਾਮੁ ਦਇਓ ॥
+>
+> ਸੰਤ ਪ੍ਰਹਲਾਦ ਕੀ ਪੈਜ ਜਿਨਿ ਰਾਖੀ ਹਰਨਾਖਸੁ ਨਖ ਬਿਦਰਿਓ ॥੩॥
+>
+> ਘਰ ਕੇ ਦੇਵ ਪਿਤਰ ਕੀ ਛੋਡੀ ਗੁਰ ਕੋ ਸਬਦੁ ਲਇਓ ॥
+
+The one Hari is master of all joys. The guru gave that Name. He who upheld the honour of the saint Prahlād tore Harnākhās with his nails. Leaving the household gods and ancestors, I took the guru’s word.
+
+Bilāval 4. Compare the complaint about warp and weft, the family and the fatal wish in HYYN, Z2JM and JXAD. The subject of the last clause is supplied. Harnākhās is Hiraṇyakaśipu. Shabad OS K375 5KBJ 9SJH. ਹਮਾਰੇ ਕੁਲ ਕਉਨੇ ਰਾਮੁ ਕਹਿਓ, “Who in our family ever said Rām?” Read the question beside the parting with family worship. The line names no previous sect.
+
+## kabir-granth-ean
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 870 · EAN](https://api.banidb.com/v2/angs/870)
+
+> ਕੁੰਚਰੁ ਪੋਟ ਲੈ ਲੈ ਨਮਸਕਾਰੈ ॥
+>
+> ਬੂਝੀ ਨਹੀ ਕਾਜੀ ਅੰਧਿਆਰੈ ॥੩॥
+
+The elephant takes up the bundle and bows. In his darkness the judge did not understand.
+
+Goṇḍ, angs 870–71. The judge and driver appear, no named sultan or shaykh. Shabad OS R8SQ YJYS.
+
+## kabir-granth-hen
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 1350 · KVP](https://api.banidb.com/v2/angs/1350)
+
+> ਪਕਰਿ ਜੀਉ ਆਨਿਆ, ਦੇਹ ਬਿਨਾਸੀ ਮਾਟੀ ਕਉ ਬਿਸਮਿਲਿ ਕੀਆ ॥
+>
+> ਜੋਤਿ ਸਰੂਪ ਅਨਾਹਤ ਲਾਗੀ ਕਹੁ ਹਲਾਲੁ ਕਿਆ ਕੀਆ ॥੨॥
+
+You seized a living creature, destroyed the body and pronounced the slaughter formula over earth. The light is joined to the unstruck. Tell me, what did you make lawful?
+
+Prabhātī 4, stanza 2. The wording does not specify “sound”. Sahib Singh hears the imperishable light. Other readings stress the departure of the soul. The preceding stanza asks why the hen is killed. Shabad OS PLUS P3YL.
+
+## kabir-granth-kh2
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 331 · KH2](https://api.banidb.com/v2/angs/331)
+
+> ਕਉਨੁ ਕੋ ਪੂਤੁ ਪਿਤਾ ਕੋ ਕਾ ਕੋ ॥
+>
+> ਕਉਨੁ ਮਰੈ ਕੋ ਦੇਇ ਸੰਤਾਪੋ ॥੧॥
+
+Whose son is anyone? Whose father? Who dies? Who gives pain?
+
+Gauṛī 39. Compare the refrain on separation from Hari, 9KAE, and the conclusion in which the beguiler is recognized. Shabad OS Z7CP X0FD. The refrain asks ਹਰਿ ਕੇ ਬਿਓਗ ਕੈਸੇ ਜੀਅਉ ਮੇਰੀ ਮਾਈ, “Mother, how can I live separated from Hari?” A poetic vocative cannot identify a historical interlocutor.
+
+## kabir-granth-un3
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 1194 · UN3](https://api.banidb.com/v2/angs/1194)
+
+> ਪ੍ਰਭ ਥੰਭ ਤੇ ਨਿਕਸੇ ਕੈ ਬਿਸਥਾਰ ॥
+>
+> ਹਰਨਾਖਸੁ ਛੇਦਿਓ ਨਖ ਬਿਦਾਰ ॥੪॥
+>
+> ਓਇ ਪਰਮ ਪੁਰਖ ਦੇਵਾਧਿ ਦੇਵ ॥
+>
+> ਭਗਤਿ ਹੇਤਿ ਨਰਸਿੰਘ ਭੇਵ ॥
+
+The Lord came forth from the pillar, expanding. He pierced Harnākhās, tore him with his nails. That supreme person, God of gods. For devotion’s sake, the mystery of Narasiṃha.
+
+Basant 4, stanzas 4–5. Bhev can carry the sense of a secret. The explicit verb of assuming a guise belongs to S347. Shabad OS TGBY 2NZQ J7PN 7FAY.
+
+## gurus-kabir-comparison-hw1
+
+Guru Nānak · *Guru Granth Sahib, selected hymns* · [Guru Granth Sahib, ang 350 · HW1](https://api.banidb.com/v2/angs/350)
+
+> ਅੰਧੁਲੈ ਦਹਸਿਰਿ ਮੂੰਡੁ ਕਟਾਇਆ ਰਾਵਣੁ ਮਾਰਿ ਕਿਆ ਵਡਾ ਭਇਆ ॥੧॥
+
+The blind ten-headed one lost his heads. How did killing Rāvaṇa make you greater?
+
+Guru Nānak, Āsā, 350–51. The preceding line recalls the elements. The refrain addresses the one who fills all. Compare Kaṃsa in YU4T. Shabad OS GHB3.
+
+## gurus-kabir-comparison-qvy
+
+Guru Arjan · *Guru Granth Sahib, selected hymns* · [Guru Granth Sahib, ang 885 · QVY](https://api.banidb.com/v2/angs/885)
+
+> ਨਹ ਕੋ ਮੂਆ ਨ ਮਰਣੈ ਜੋਗੁ ॥
+
+No one died. No one is subject to death.
+
+Guru Arjan, Rāmkalī 10. Air, light and earth return to their elements. Compare the preceding question 8AG1. Shabad OS E5C2.
+
+## gurus-kabir-comparison-mj3
+
+Guru Arjan · *Guru Granth Sahib, selected hymns* · [Guru Granth Sahib, ang 999 · MJ3](https://api.banidb.com/v2/angs/999)
+
+> ਕੀਨੀ ਰਖਿਆ ਭਗਤ ਪ੍ਰਹਿਲਾਦੈ ਹਰਨਾਖਸ ਨਖਹਿ ਬਿਦਾਰੇ ॥
+
+He protected the devotee Prahlād and tore Harnākhās apart with his nails.
+
+Guru Arjan, Mārū 2. The refrain appeals for refuge among the countless people saved. Shabad OS JCUK.
+
+## gurus-kabir-comparison-nvq
+
+Guru Arjan · *Guru Granth Sahib, selected hymns* · [Guru Granth Sahib, ang 1083 · NVQ](https://api.banidb.com/v2/angs/1083)
+
+> ਆਪੇ ਗੋਪੀ ਆਪੇ ਕਾਨਾ ॥
+
+Himself the cowherd girl, himself Kṛṣṇa.
+
+Guru Arjan, Mārū 15. Read with the dwarf form at 1082 and the contrast of formed names and the primal Name in stanza 20. Shabad OS H5K4.
+
+## gurus-kabir-comparison-ge9
+
+Guru Arjan · *Guru Granth Sahib, selected hymns* · [Guru Granth Sahib, ang 1136 · GE9](https://api.banidb.com/v2/angs/1136)
+
+> ਸਗਲ ਪਰਾਧ ਦੇਹਿ ਲੋਰੋਨੀ ॥
+>
+> ਸੋ ਮੁਖੁ ਜਲਉ ਜਿਤੁ ਕਹਹਿ ਠਾਕੁਰੁ ਜੋਨੀ ॥੩॥
+
+Through all these offences you sing a lullaby. May that mouth burn with which you say the Master is in the womb.
+
+Guru Arjan, Bhairau 1. The song names Govind, the eighth lunar day and food. The last clause supplies “is in”. Jonī can also mean a condition of birth. The text specifies no law of karma. Shabad OS XL4J 58MC.
+
+## gurus-kabir-comparison-bzw
+
+Guru Amar Dās · *Guru Granth Sahib, selected hymns* · [Guru Granth Sahib, ang 1155 · BZW](https://api.banidb.com/v2/angs/1155)
+
+> ਕਰਤੈ ਅਪਣਾ ਰੂਪੁ ਦਿਖਾਇਆ ॥੧੩॥੧॥੨॥
+
+The Creator showed his own form.
+
+Guru Amar Dās, Bhairau 13. Read with the pillar, disclosure and killing on ang 1154, MSW2 and DQ33. Shabad OS KQ2Z.
+
+## kabir-granth-326-end
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 326 · 2TC](https://api.banidb.com/v2/angs/326)
+
+> ਮੁਆ ਕਬੀਰੁ ਰਮਤ ਸ੍ਰੀ ਰਾਮੈ ॥੫॥੧੫॥
+
+Kabīr died remembering glorious Rām.
+
+Gauṛī 15, final line. The identity of the one who dies is a question elsewhere in the songs. Shabad OS C6R7.
+
+## kabir-granth-969-end
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 969 · FS8](https://api.banidb.com/v2/angs/969)
+
+> ਅਬ ਤਉ ਜਾਇ ਚਢੇ ਸਿੰਘਾਸਨਿ ਮਿਲੇ ਹੈ ਸਾਰਿੰਗਪਾਨੀ ॥
+>
+> ਰਾਮ ਕਬੀਰਾ ਏਕ ਭਏ ਹੈ ਕੋਇ ਨ ਸਕੈ ਪਛਾਨੀ ॥੬॥੩॥
+
+Now, ascending the throne, I met the bearer of the bow. Rām and Kabīr have become one. No one can tell them apart.
+
+Rāmkalī 3, conclusion. Compare the opening vision at Magahar. The first person is understood. Shabad OS A5QZ KQUR.
+
+## kabir-granth-fv1
+
+Nāmā, signature within the Kabīr sequence · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 1377 · FV1](https://api.banidb.com/v2/angs/1377)
+
+> ਕਹਿ ਨਾਮਾ ਕਿਉ ਪਾਈਐ ਬਿਨੁ ਭਗਤਹੁ ਭਗਵੰਤੁ ॥੨੪੧॥
+
+Nāmā says, how can one find the Lord without devotees?
+
+Salok 241 names Nāmā. The next names Ravidās. Compare the address to Kabīr in 243. Shabad OS 74H7.
+
+## kabir-vani-459
+
+Kabīr, attributed · *Millennium Kabīr Vāṇī* · [MKV 459 · S347, Jaipur 236a, stanzas 1, 4–5](https://hindi-manuscripts.orient.cas.cz/OLD%20HINDI%20MANUSCRIPTS/Film%2042%20Jaipur%20Sharma/Film%20no.%2042%20Jaipur%20Sharma%20-%20Scans/scan_0048%20Kabir%20fol%20236ab%20pad%202%28=346%29-3%20to%20RAGA%20GUDA%20pad%201%28=353%29.tif)
+
+> महापुरिष देवाधिदेव। भगति हेत धर्यौ नरस्यंघ भेष।
+
+Great Being, God of gods, for devotion’s sake he took the guise of the man-lion.
+
+Rāmdās manuscript, Film 42, frame 48. The writing tablet precedes the pillar and the claws. M22 and J215 vary at the close. J215 retains Gopāl at the pillar. The schoolchild asks मेरी पाटी मंझि लिषि श्री गोपाल, “Write Śrī Gopāl on my tablet.” The folio is in the Jaipur collection catalogued as 1615–21. The collection dates the juxtaposition of the two poems, not the composition of either.
+
+## kabir-vani-43
+
+Kabīr, attributed · *Millennium Kabīr Vāṇī* · [MKV 43 · S35, closing line](https://hindi-manuscripts.orient.cas.cz/OLD%20HINDI%20TEXTS/Millennium%20Kabir%20Vani/Callewaert%20Millennium%20Kabir%20Vani%20corrected-dev.doc)
+
+> रूप मुवा
+
+The form died.
+
+Earth returns to earth, air to air. Compare A45 and the water pot in MKV 42, A44. Bījak 45 answers a similar opening with a list including Kṛṣṇa among those who died.
+
+## kabir-bijak-acts
+
+Kabīr, attributed · *Bījak* · [Śabda 8, pillar, wedding and conclusion](https://hindi-manuscripts.orient.cas.cz/OLD%20HINDI%20TEXTS/Kabir%20Bijak%20-%20S%20Singh/Kabir%20Bijak-dev.doc)
+
+> हिरनाकुस नष उदर बिदारे सो कर्त्ता नहिं होई
+>
+> […]
+>
+> सिरजनहार न ब्याही सीता जल पषान नहिं बन्धा
+
+The one who tore Hiraṇyakaśipu’s belly with his nails is not the Creator. The maker did not marry Sītā or bind stones on the water.
+
+Compare Kāśī Bījak Mūl, 1935, pp. 59–60. Śaṅkhāsura precedes the question. At the close what arises and passes away is called other. Near the close, है मेहरबान सबन को साहेब ना जीता ना हारा, “The Lord of all is merciful. He neither won nor lost.” Compare the question about enmity near the beginning.
+
+## lorenzen-kabir-avatars
+
+David N. Lorenzen · *Kabir and the Avatars, Kervan 25/1 (2021)* · [Kervan 25/1 (2021), pp. 239–40, 247–49, notes 32 and 40–41](https://ojs.unito.it/index.php/kervan/article/download/5783/5217)
+
+Lorenzen weighs the predominance of demotion or rejection against positive songs, allowing for multiple composers, transmission and change of mind.
+
+## kamal-gardener-a
+
+Kamāl, attributed · *Songs edited by David N. Lorenzen and Uma Thukral* · [Las canciones de Kamal, Estudios de Asia y África 29 (1994), pp. 263–64, 267–68, text A](https://repositorio.colmex.mx/downloads/5425kb256?locale=en#page=11)
+
+The mind as gardener, the flowering lotuses and the two rivers within. The editors list four witnesses, including D dated 1658. Their text E has a separate modern source.
+
+## shraddhanand-memoir-loi
+
+Swami Shraddhanand · *Kalyan Marg ka Pathik* · [1998 printing, p. 66, image 68](https://www.aryasamaj.co.in/wp-content/uploads/2023/07/KalyanMargkaPathik.pdf#page=68)
+
+> कहत कबीर सुनोरी लोई। हम नाहि किसी के हमरा न कोई।
+
+Kabīr says, listen, Loī. I belong to no one and no one belongs to me.
+
+Three addresses to the people precede the feminine address in a song the memoirist recalls singing.
+
+## hariaudh-kabir-initiation
+
+Ayodhyāsiṃh Upādhyāy Hariaudh · *Kabīr vacanāvalī, introduction* · [Kabīr vacanāvalī, introduction, Kāśī and Rāmānand](https://hindisamay.com/contentDetail.aspx?id=1220&pageno=1)
+
+Compare the repeated formula in the Hindisamay transcription, lines 97, 134 and 657, with the report of Śyāmsundardās about his own copies.
+
+## das-granthavali-house
+
+Śyāmsundardās · *Kabīr Granthāvalī, introduction* · [Introduction, Loī, and pad 103, final line](https://hindisamay.com/kabir-granthawali/pada.htm)
+
+> कहउ कबीर सुनहु रे लोई, हम तुम्ह बिनसि रहैगा सोई॥103॥
+
+Kabīr says, listen, loī. You and I will perish. That One will remain.
+
+Dās infers a shared household. The birds in the tree, market and two modes of disposing of the body sustain a wider address. Compare MKV 109 S84.
+
+## bhagavata-kabir-comparison-offerings
+
+Traditional narrative · *Bhāgavata Purāṇa, GRETIL, Sanskrit text entered by Ulrich Stiehl* · [Bhāgavata 3.29.21–27, 11.2.45–47 and 11.27.12–14, 47–49](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bhAgavatapurANa.htm)
+
+Kapila challenges worship that disregards living beings. Havi distinguishes grades of devotion. In the instructions to Uddhava, Kṛṣṇa distinguishes fixed and movable installations, gives eight kinds of image including mental and stone, and connects the place of faith to presence in all.
+
+## bhagavata-kabir-comparison-child
+
+Traditional narrative · *Bhāgavata Purāṇa, GRETIL, Sanskrit text entered by Ulrich Stiehl* · [Bhāgavata 10.3.24–31, 45–46 and 10.9.12–21](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bhAgavatapurANa.htm)
+
+Devakī speaks of the unmanifest and the womb. Kṛṣṇa tells his parents to think of him as son and as Brahman. In a different household Yaśodā ties the one without inside or outside. His pity on seeing her exertion precedes the statement that the independent Lord yields to his devotee.
+
+## bhagavata-kabir-comparison-friend
+
+Traditional narrative · *Bhāgavata Purāṇa, GRETIL, Sanskrit text entered by Ulrich Stiehl* · [Bhāgavata 7.1.1–7, 13–25 and 39–46](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bhAgavatapurANa.htm)
+
+Parīkṣit asks Śuka about favouring Indra. Nārada answers Yudhiṣṭhira in the embedded dialogue. The stanza about mistaking bodily destruction for that of the living being is 7.1.24 in the GRETIL transcription and 7.1.25 in the Bhaktivedanta edition. The two attendants return through further hostile births.
+
+## bhagavata-kabir-comparison-father
+
+Traditional narrative · *Bhāgavata Purāṇa, GRETIL, Sanskrit text entered by Ulrich Stiehl* · [Bhāgavata 7.8.16–19 and 7.10.15–22](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bhAgavatapurANa.htm)
+
+The statement of the devotee and pervasion of all beings are vindicated together at the pillar. The purpose clause is at 7.8.18 here, 7.8.17 in the Bhaktivedanta edition. Read the prayer for the father with the answer about the family and the order to perform the rites.
+
+## bhagavata-kabir-comparison-bridge
+
+Traditional narrative · *Bhāgavata Purāṇa, GRETIL, Sanskrit text entered by Ulrich Stiehl* · [Bhāgavata 9.11.19–22, especially 20](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bhAgavatapurANa.htm)
+
+The verse about the killing and the bridge follows 9.11.19. The local file mislabels it 09.10.020*. Compare Bhaktivedanta edition 9.11.20. The same stanza affirms the assumption of a body for play.
+
+## bhagavata-kabir-comparison-kamsa
+
+Traditional narrative · *Bhāgavata Purāṇa, GRETIL, Sanskrit text entered by Ulrich Stiehl* · [Bhāgavata 10.44.37–40](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_bhAgavatapurANa.htm)
+
+Kaṃsa has continually seen the discus bearer out of fear and attains that rare form. The narrative does not require an identical outcome for every adversary.
+
+## epic-kabir-comparison-gift
+
+Mahābhārata, traditional attribution to Vyāsa · *Bhagavad Gītā in the Mahābhārata, critical edition* · [Bhagavad Gītā 9.26–29](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/ext/bhgce__u.htm)
+
+Kṛṣṇa receives the leaf, flower, fruit or water of a devoted giver. The following instruction extends the offering to whatever one eats or does. The verse does not prescribe an installed image. In 9.26 the verb rendered “I partake” can mean eating or accepting. Whether the food physically disappears is a distinct question.
+
+## epic-kabir-comparison-birth
+
+Mahābhārata, traditional attribution to Vyāsa · *Bhagavad Gītā in the Mahābhārata, critical edition* · [Bhagavad Gītā 4.5–9 and 11.53–54](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/ext/bhgce__u.htm)
+
+The unborn speaker appears by his own power. He calls his birth and action divine. After the vision he associates knowing, seeing and entering with undivided devotion.
+
+## epic-kabir-comparison-agent
+
+Mahābhārata, traditional attribution to Vyāsa · *Bhagavad Gītā in the Mahābhārata, critical edition* · [Bhagavad Gītā 2.19–21, 9.29, 11.32–33 and 18.13–17](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/ext/bhgce__u.htm)
+
+Compare the self neither slaying nor slain, the speaker without a hated one, the already slain warriors and the conditions for action without bondage. In chapter 18 the speaker first distinguishes five factors of action.
+
+## epic-kabir-comparison-light
+
+Mahābhārata, traditional attribution to Vyāsa · *Mahābhārata, Sabhāparvan* · [Mahābhārata, Sabhāparvan 2.42.21–24, critical edition](https://gretil.sub.uni-goettingen.de/gretil/1_sanskr/2_epic/mbh/mbh_02_u.htm)
+
+The kings see radiance emerge from the slain king of Cedi, bow to Kṛṣṇa and enter him. This is a report about one enemy. It cannot stand for a rule about heaven.
+
+## valmiki-kabir-comparison-rama
+
+Vālmīki, traditional attribution · *Rāmāyaṇa, critical edition* · [Rāmāyaṇa 6.99.39 and 6.105.10–26](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_rAmAyaNa.htm)
+
+Rāma tells Vibhīṣaṇa to attend to Rāvaṇa’s funeral. Later Brahmā identifies Rāma, the self-described son of Daśaratha, as Viṣṇu in human form for the slaying of Rāvaṇa.
+
+## valmiki-kabir-comparison-vali
+
+Vālmīki, traditional attribution · *Rāmāyaṇa, critical edition* · [Rāmāyaṇa 4.17.17–20 and 4.18.1–55](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_rAmAyaNa.htm)
+
+Vālin challenges an attack during combat with someone else. Rāma defends his jurisdiction and sentence before claiming that lawful punishment cleanses at 4.18.30 and 55.
+
+## kabir-vani-birth
+
+Kabīr, attributed · *Millennium Kabīr Vāṇī* · [Jaipur Rāmdās manuscript, fol. 249b, Bārahpadī, Film 42, frame 59](https://hindi-manuscripts.orient.cas.cz/OLD%20HINDI%20MANUSCRIPTS/Film%2042%20Jaipur%20Sharma/Film%20no.%2042%20Jaipur%20Sharma%20-%20Scans/scan_0059%20Kabir%20fol%20249ab%20ramaini%205.tif)
+
+The poem denies a descent in the house of Daśaratha, Devakī’s womb and Yaśodā’s lap. The western and eastern forms differ. Compare Bījak ramainī 75 and the positive passage on fol. 236a in the same book.
