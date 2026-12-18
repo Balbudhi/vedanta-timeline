@@ -74,3 +74,8 @@ data/sources/**/ebharati/
 data/sources/_intake/ebharati_unicode/
 data/sources/_scan_intake/ebharatisampat/
 data/sources/**/*_ebharati[0-9]*_scan.pdf
+
+# Kabīr working texts and controls. Mixed and restricted witnesses stay local.
+/data/sources/hindi/bhakti/kabir/local/
+/data/sources/_unverified_ocr/hindi/bhakti/kabir/local/
+/data/sources/_scan_intake/hindi/bhakti/kabir/local/

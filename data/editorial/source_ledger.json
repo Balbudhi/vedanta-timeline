@@ -12486,6 +12486,486 @@
         "sacrifice-schools"
       ],
       "notes": "Selected interpretive note with a public locator. No text or translation is reproduced."
+    },
+    {
+      "id": "kabir-study-kabir-granth",
+      "title_iast": "Songs and couplets in the Guru Granth Sahib",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Songs and couplets in the Guru Granth Sahib · https://api.banidb.com/v2/angs/871",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://kabir/granth/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-ravidas-kabir",
+      "title_iast": "Malār in the Guru Granth Sahib",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Malār in the Guru Granth Sahib · https://api.banidb.com/v2/angs/1293",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://ravidas/kabir/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-gurdas-var",
+      "title_iast": "Vār 10",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Vār 10 · https://registry.npmjs.org/@shabados/database/-/database-5.0.0-next.0.tgz",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://gurdas/var/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-kabir-vani",
+      "title_iast": "Millennium Kabīr Vāṇī",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Millennium Kabīr Vāṇī · https://hindi-manuscripts.orient.cas.cz/OLD%20HINDI%20TEXTS/Millennium%20Kabir%20Vani/Callewaert%20Millennium%20Kabir%20Vani%20corrected-dev.doc",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://kabir/vani/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-kabir-bijak",
+      "title_iast": "Bījak",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Bījak · https://hindi-manuscripts.orient.cas.cz/OLD%20HINDI%20TEXTS/Kabir%20Bijak%20-%20S%20Singh/Kabir%20Bijak-dev.doc",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://kabir/bijak/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-visvanath-singh-bijak",
+      "title_iast": "Bījak with commentary, Bombay printing",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Bījak with commentary, Bombay printing · https://upload.wikimedia.org/wikipedia/commons/d/d7/%E0%A4%AC%E0%A5%80%E0%A4%9C%E0%A4%95.djvu",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://visvanath-singh/bijak/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-abul-fazl-ain",
+      "title_iast": "Āʾīn-i Akbarī, Persian I, ed. H. Blochmann, Calcutta 1872",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Āʾīn-i Akbarī, Persian I, ed. H. Blochmann, Calcutta 1872 · https://archive.org/download/Ain-iAkbari-VolumeIi/Ain-iAkbari-VolumeIi.pdf#page=466",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://abul-fazl/ain/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-abd-al-haqq-akhbar",
+      "title_iast": "Akhbār al-akhyār",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Akhbār al-akhyār · https://archive.org/download/AkhbarUl-AkhyarFiAsrarUl-Abrar-AbdulHaqMuhaddisDehlaviFarsi/Akhbar%20ul-Akhyar%20Fi%20Asrar%20ul-Abrar%20-%20Abdul%20Haq%20Muhaddis%20Dehlavi%20%28Farsi%29.pdf#page=646",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://abd-al-haqq/akhbar/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-dabistan-religions",
+      "title_iast": "Dabistān-i maẕāhib",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Dabistān-i maẕāhib · https://archive.org/download/dabistanimazahib00dabi/dabistanimazahib00dabi.pdf#page=205",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://dabistan/religions/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-chishti-mirat",
+      "title_iast": "Mirʾāt al-asrār",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Mirʾāt al-asrār · https://archive.org/download/dli.ministry.26399/17541.11381-.pdf#page=692",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://chishti/mirat/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-anantadas-parcai",
+      "title_iast": "The Hagiographies of Anantadās, ed. Callewaert with Sharma",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "The Hagiographies of Anantadās, ed. Callewaert with Sharma · https://hindi-manuscripts.orient.cas.cz/BOOKS%20BY%20WINAND%20M.%20CALLEWAERT/The_Hagiographies_of_Anantadas.pdf#page=85",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://anantadas/parcai/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-nabhadas-bhaktamal",
+      "title_iast": "Bhaktamāl with commentary, Malook Peeth print",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Bhaktamāl with commentary, Malook Peeth print · https://archive.org/download/Bhaktamal/Sri%20Bhaktmaal.pdf#page=54",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://nabhadas/bhaktamal/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-kabir-panth-sagar",
+      "title_iast": "Kabīr Sāgar, Khemraj, eleven parts",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Kabīr Sāgar, Khemraj, eleven parts · https://archive.org/download/giTY_kabir-sagar-complete-11-volumes-khemraj/Kabir%20Sagar%20Complete%2011%20Volumes%20-%20Khemraj.pdf",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://kabir-panth/sagar/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-kabir-panth-manshur",
+      "title_iast": "Kabīr Manshūr, Khemraj 2018",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Kabīr Manshūr, Khemraj 2018 · https://archive.org/download/kabir-mansoor-arthat-svayam-vedartha-prakash-urdu-to-hindi-swami-paramanada-ji-and-madhavacharya/Kabir%20Mansoor%20Arthat%20Svayam%20Vedartha%20Prakash%20Urdu%20to%20Hindi%20-%20Swami%20Paramanada%20Ji%20and%20Madhavacharya.pdf#page=304",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://kabir-panth/manshur/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-westcott-panth",
+      "title_iast": "Kabir and the Kabir Panth, 1907",
+      "source_level": "secondary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Kabir and the Kabir Panth, 1907 · https://gurmatveechar.com/books/English_Books/Kabir.and.Kabir.Panth.by.G.H.Westcott.%28GurmatVeechar.com%29.pdf#page=20",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://westcott/panth/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-das-granthavali",
+      "title_iast": "Kabīr Granthāvalī, introduction",
+      "source_level": "secondary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Kabīr Granthāvalī, introduction · https://hindisamay.com/kabir-granthawali/kabirgranth-prastawna.htm",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://das/granthavali/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-hariaudh-kabir",
+      "title_iast": "Kabīr vacanāvalī, introduction",
+      "source_level": "secondary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Kabīr vacanāvalī, introduction · https://hindisamay.com/contentDetail.aspx?id=1220&pageno=1",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://hariaudh/kabir/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-carlleyle-tours",
+      "title_iast": "Report of Tours in Gorakhpur, Saran, and Ghazipur, ASI XXII, 1885",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Report of Tours in Gorakhpur, Saran, and Ghazipur, ASI XXII, 1885 · https://upload.wikimedia.org/wikipedia/commons/e/ed/Annual_Report_of_the_Archaeological_Survey_of_India_Vol_22.pdf#page=82",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://carlleyle/tours/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-fuhrer-monuments",
+      "title_iast": "The Monumental Antiquities and Inscriptions in the North-Western Provinces and Oudh",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "The Monumental Antiquities and Inscriptions in the North-Western Provinces and Oudh · https://ignca.gov.in/Asi_data/48051.pdf#page=235",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://fuhrer/monuments/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-lorenzen-kabir",
+      "title_iast": "Kabir and the Avatars, Kervan 25/1 (2021)",
+      "source_level": "secondary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Kabir and the Avatars, Kervan 25/1 (2021) · https://ojs.unito.it/index.php/kervan/article/download/5783/5217",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://lorenzen/kabir/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-bangha-shifts",
+      "title_iast": "Shifts in Kabīr Contexts and Texts from Mughal to Modern Times",
+      "source_level": "secondary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Shifts in Kabīr Contexts and Texts from Mughal to Modern Times · https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/22/38/95/58/2022389558/2022389558.pdf#page=160",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://bangha/shifts/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-bhandarkar-vaisnavism",
+      "title_iast": "Vaiṣṇavism, Śaivism and Minor Religious Systems, 1913",
+      "source_level": "secondary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Vaiṣṇavism, Śaivism and Minor Religious Systems, 1913 · https://gretil.sub.uni-goettingen.de/gretil_elib/Bha913__Bhandarkar_VaisnavismSaivismMRS.pdf#page=70",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://bhandarkar/vaisnavism/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-agrawal-ramanand",
+      "title_iast": "In Search of Ramanand",
+      "source_level": "secondary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "In Search of Ramanand · https://pratilipi.in/2008/10/in-search-of-ramanand-purushottam-agrawal/4/",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://agrawal/ramanand/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-kabir-performance",
+      "title_iast": "Two performances",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Two performances · https://ajabshahar.com/songs/details/178/",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://kabir/performance/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-ramanand-basant",
+      "title_iast": "Basant in the Guru Granth Sahib",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Basant in the Guru Granth Sahib · https://api.banidb.com/v2/angs/1195",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://ramanand/basant/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-namdev-gond",
+      "title_iast": "Goṇḍ in the Guru Granth Sahib",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Goṇḍ in the Guru Granth Sahib · https://api.banidb.com/v2/angs/875",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://namdev/gond/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-farid-salok",
+      "title_iast": "Saloks in the Guru Granth Sahib",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Saloks in the Guru Granth Sahib · https://api.banidb.com/v2/angs/1381",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://farid/salok/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-delhi-sultanate",
+      "title_iast": "The Delhi Sultanate",
+      "source_level": "secondary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "The Delhi Sultanate · https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/vol_IVa%20silk%20road_the%20delhi%20sultanate.pdf#page=23",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://delhi/sultanate/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-oxford-kabir",
+      "title_iast": "Kabir/Kabir Panth",
+      "source_level": "secondary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Kabir/Kabir Panth · https://academic.oup.com/reference/62357/reference-article-abstract/554518400",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://oxford/kabir/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
+    },
+    {
+      "id": "kabir-study-dharamdas-performance",
+      "title_iast": "Santon Na Laiye Vaarna, performed by Velaghana Bhil",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Santon Na Laiye Vaarna, performed by Velaghana Bhil · https://ajabshahar.com/songs/details/24/",
+      "rights_status": "public short historical excerpts and editorial notes only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://dharamdas/performance/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selected loci only. Consult the linked edition or performance for context. No modern edition or recording is redistributed."
     }
   ]
 }
