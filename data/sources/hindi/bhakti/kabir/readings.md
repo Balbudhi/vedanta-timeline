@@ -354,7 +354,7 @@ Bombay reads saguṇa. The linked Kāśī page reads nirguṇa for the Brahman i
 
 Viśvanāth Siṃh of Rewa · *Bījak with commentary, Bombay printing* · [Biographical preface, images 24–25 and 34](https://upload.wikimedia.org/wikipedia/commons/d/d7/%E0%A4%AC%E0%A5%80%E0%A4%9C%E0%A4%95.djvu)
 
-Ordeals and Gorakh. In the death story flowers can be divided in place of the dead body. The prose frame and the song have different endings. After the division of the flowers the preface has Kabīr appear in Mathurā, image 34.
+Ordeals and Gorakh. In the death story flowers can be divided in place of the dead body. The prefatory life and the song have different endings. After the division of the flowers the preface has Kabīr appear in Mathurā, image 34.
 
 ## abul-fazl-ain-433
 
@@ -1005,3 +1005,543 @@ Vālin challenges an attack during combat with someone else. Rāma defends his j
 Kabīr, attributed · *Millennium Kabīr Vāṇī* · [Jaipur Rāmdās manuscript, fol. 249b, Bārahpadī, Film 42, frame 59](https://hindi-manuscripts.orient.cas.cz/OLD%20HINDI%20MANUSCRIPTS/Film%2042%20Jaipur%20Sharma/Film%20no.%2042%20Jaipur%20Sharma%20-%20Scans/scan_0059%20Kabir%20fol%20249ab%20ramaini%205.tif)
 
 The poem denies a descent in the house of Daśaratha, Devakī’s womb and Yaśodā’s lap. The western and eastern forms differ. Compare Bījak ramainī 75 and the positive passage on fol. 236a in the same book.
+
+## bangha-shifts-age
+
+Imre Bangha · *Shifts in Kabīr Contexts and Texts from Mughal to Modern Times* · [Pp. 132–34, n. 42, 148–50](https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/22/38/95/58/2022389558/2022389558.pdf#page=172)
+
+The alternatives for the Bihar colophon depend on the era. The edition used here does not give us a readable copy of that manuscript. Compare the first three stanzas of MKV 416 across M3, AG792 and A340. The hair colours are an interpretation of the birds. The date of a whole compilation and that of a song in it need different evidence.
+
+## kabir-granth-54c
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 792 · 54C](https://api.banidb.com/v2/angs/792)
+
+> ਰੈਨਿ ਗਈ ਮਤ ਦਿਨੁ ਭੀ ਜਾਇ ॥
+>
+> ਭਵਰ ਗਏ ਬਗ ਬੈਠੇ ਆਇ ॥੧॥ ਰਹਾਉ ॥
+>
+> ਕਾਚੈ ਕਰਵੈ ਰਹੈ ਨ ਪਾਨੀ ॥
+>
+> ਹੰਸੁ ਚਲਿਆ ਕਾਇਆ ਕੁਮਲਾਨੀ ॥੨॥
+
+Night has gone. Do not let the day go too. The bees have gone. The herons have come and settled. Water will not stay in an unfired pot. The swan has gone. The body has withered.
+
+Sūhī, refrain and stanza 2. Mat gives the warning. In stanza 3 an unmarried girl dresses in the absence of her beloved. Shabad OS 5LDG 8MKR J5BL NFGY.
+
+## kabir-bijak-106
+
+Kabīr, attributed · *Bījak* · [Śabda 106, opening](https://hindi-manuscripts.orient.cas.cz/OLD%20HINDI%20TEXTS/Kabir%20Bijak%20-%20S%20Singh/Kabir%20Bijak-dev.doc)
+
+> भौंर उडे बक बैठे आय रैन गई दिवसो चलि जाय
+
+Bees flew off. Herons came and settled. Night has gone. Day goes too.
+
+Compare ang 792. The unbaked vessel and withering body occur in both. No priority inferred.
+
+## kabir-vani-416
+
+Kabīr, attributed · *Millennium Kabīr Vāṇī* · [MKV 416 · M3, opening](https://hindi-manuscripts.orient.cas.cz/OLD%20HINDI%20TEXTS/Millennium%20Kabir%20Vani/Callewaert%20Millennium%20Kabir%20Vani%20corrected-dev.doc)
+
+> थर थर कंपै बाला जीऊ। न जाना किया करसी पीऊ॥
+
+The young soul trembles. I do not know what the beloved will do.
+
+This is the opening in the Mohan collection witness. Compare AG792 and the beginning with night in A340.
+
+## kabir-vani-329
+
+Kabīr, attributed · *Millennium Kabīr Vāṇī* · [MKV 329 · Fatehpur 1](https://hindi-manuscripts.orient.cas.cz/OLD%20HINDI%20TEXTS/Millennium%20Kabir%20Vani/Callewaert%20Millennium%20Kabir%20Vani%20corrected-dev.doc)
+
+> सरवर तटि हंसिनी तिसाई। जुगति बिना हरि जलु पीयो न जाई॥ […] सहज सुभाइ मुहि मिले वनवारी॥
+
+A female swan thirsts at the water’s edge. Without the means one cannot drink Hari’s water. […] In natural ease the forest garland wearer met me.
+
+F1. The water carrier in the next line lacks a rope. Banvārī is a name of Kṛṣṇa. The rendering takes sahaj subhāi together. The last line does not prescribe a technique.
+
+## kabir-vani-64
+
+Kabīr, attributed · *Millennium Kabīr Vāṇī* · [MKV 64 · Fatehpur 3](https://hindi-manuscripts.orient.cas.cz/OLD%20HINDI%20TEXTS/Millennium%20Kabir%20Vani/Callewaert%20Millennium%20Kabir%20Vani%20corrected-dev.doc)
+
+> राम राम ए भनि राम चितावनि। […] पैम गांठि दीजै छुटि न जाइसि॥
+
+Say Rām, Rām. Bring Rām to mind. […] Tie a knot of love so it will not slip away.
+
+F3. Between the two commands the singer places the treasure in the lotus of the heart. Compare remembrance strung at the neck at ang 971.
+
+## kabir-granth-ck2
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 1369–1370 · CK2](https://api.banidb.com/v2/angs/1369)
+
+> ਕਬੀਰ ਮਾਇ ਮੂੰਡਉ ਤਿਹ ਗੁਰੂ ਕੀ ਜਾ ਤੇ ਭਰਮੁ ਨ ਜਾਇ ॥
+>
+> ਆਪ ਡੁਬੇ ਚਹੁ ਬੇਦ ਮਹਿ ਚੇਲੇ ਦੀਏ ਬਹਾਇ ॥੧੦੪॥
+
+Kabīr, shave the mother of that guru through whom delusion does not go. Drowned in the four Vedas himself, he has let the pupils be swept away.
+
+Salok 104. The first clause is an imprecation. Failure to dispel confusion is the condition of the attack. Shabad OS 6Z53 9VN3.
+
+## kabir-granth-4er
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 1373 · 4ER](https://api.banidb.com/v2/angs/1373)
+
+> ਕਬੀਰ ਸੇਵਾ ਕਉ ਦੁਇ ਭਲੇ ਏਕੁ ਸੰਤੁ ਇਕੁ ਰਾਮੁ ॥
+>
+> ਰਾਮੁ ਜੁ ਦਾਤਾ ਮੁਕਤਿ ਕੋ ਸੰਤੁ ਜਪਾਵੈ ਨਾਮੁ ॥੧੬੪॥
+
+Kabīr, two are good to serve, a saint and Rām. Rām gives release. The saint gets one to repeat the Name.
+
+Salok 164. The second verb is causative. Shabad OS 6ZQB 69PP.
+
+## kabir-granth-v46
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 1372 · V46](https://api.banidb.com/v2/angs/1372)
+
+> ਕਬੀਰ ਸਾਚਾ ਸਤਿਗੁਰੁ ਮੈ ਮਿਲਿਆ ਸਬਦੁ ਜੁ ਬਾਹਿਆ ਏਕੁ ॥
+>
+> ਲਾਗਤ ਹੀ ਭੁਇ ਮਿਲਿ ਗਇਆ ਪਰਿਆ ਕਲੇਜੇ ਛੇਕੁ ॥੧੫੭॥
+
+Kabīr, I met the true teacher, who shot a single word. As it struck I fell to the ground. A hole opened in my heart.
+
+Salok 157. Read with 158. The word is a projectile here. Shabad OS XHDB 1THY.
+
+## kabir-granth-097
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 1372 · 097](https://api.banidb.com/v2/angs/1372)
+
+> ਕਬੀਰ ਸਾਚਾ ਸਤਿਗੁਰੁ, ਕਿਆ ਕਰੈ ਜਉ ਸਿਖਾ ਮਹਿ ਚੂਕ ॥
+
+Kabīr, what can the true teacher do if the fault lies with the pupils?
+
+Salok 158. The second line has blindness and blowing into bamboo. Shabad OS Y0BC.
+
+## nair-wisdom-farmuli
+
+Shankar Nair · *Translating Wisdom* · [Pp. 43–44, Farmulī and the shorter Yoga-Vāsiṣṭha](https://webfiles.ucpress.edu/oa/9780520975750_WEB.pdf)
+
+Nair reports the translator’s profession of discipleship in 1602. This is evidence through Nair, without a new collation of the Persian manuscripts. His date for Kabīr’s death is a separate question.
+
+## gandhi-dara-lamp
+
+Supriya Gandhi · *The Emperor Who Never Was* · [Belknap, 2020, pp. 170–71 and notes 97–100](https://macmillan.yale.edu/middleeast/publications/emperor-who-never-was)
+
+Gandhi translates and discusses Dārā’s account of Bābā Lāl, the four guides and the funeral. Compare Ḥasanāt al-ʿārifīn, pp. 49 and 53–55, as cited there. The inference about teaching teachers is ours. The additional quatrain belongs to the prince. Link to the book description.
+
+## lorenzen-legends-stories
+
+David N. Lorenzen · *La vida de Kabir en las leyendas* · [La vida de Kabir en las leyendas, Estudios de Asia y África 28.2, 1993, p. 203](https://www.jstor.org/stable/40312397)
+
+Lorenzen recounts variants of the trident and thread and, separately, the attempt to escape fame. For the latter he refers to Anantadās, Kabīr parcaī 4.9–6.6. The earlier of these two stories on the page is absent from Anantadās in this account.
+
+## gorakh-bani-17
+
+Gorakh, attributed · *Gorakh-bāṇī, ed. P. D. Barthwal* · [Pad 17, refrain and stanza 4](https://hindi-manuscripts.orient.cas.cz/OLD%20HINDI%20TEXTS/Gorakh%20Bani/Gorakh%20Bani-dev.doc)
+
+> काटत बेली कूंपल मेल्ही सींचतडां कुमलाये
+
+Cut, the vine puts out shoots. Watered, it withers.
+
+The closing names Machindra and Gorakh. Compare saying 51 on taking hold of the breath and the unstruck music. Compare the Rām creeper at MKV 186.
+
+## kabir-vani-186
+
+Kabīr, attributed · *Millennium Kabīr Vāṇī* · [MKV 186 · Gop57.16](https://hindi-manuscripts.orient.cas.cz/OLD%20HINDI%20TEXTS/Millennium%20Kabir%20Vani/Callewaert%20Millennium%20Kabir%20Vani%20corrected-dev.doc)
+
+> रांम गुन बेलडी रे अवधू। गोरषनाथ जांणीं। […] काटत बेली कूपल मेल्ही। सींचतडां कुमिलांणीं।
+
+The little vine of Rām’s qualities, ascetic, Gorakhnāth knew it. […] Cut, the vine puts out shoots. Watered, it withers.
+
+Gopāldās collection. The concluding line names Kabīr. For the overlap between collections compare Bangha p. 128 n. 13. No direction of borrowing is implied.
+
+## kabir-granth-zkt
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 333 · ZKT](https://api.banidb.com/v2/angs/333)
+
+> ਉਲਟਤ ਪਵਨ ਚਕ੍ਰ ਖਟੁ ਭੇਦੇ ਸੁਰਤਿ ਸੁੰਨ ਅਨਰਾਗੀ ॥
+>
+> ਆਵੈ ਨ ਜਾਇ ਮਰੈ ਨ ਜੀਵੈ ਤਾਸੁ ਖੋਜੁ ਬੈਰਾਗੀ ॥੧॥
+>
+> ਮੇਰੇ ਮਨ ਮਨ ਹੀ ਉਲਟਿ ਸਮਾਨਾ ॥
+>
+> ਗੁਰ ਪਰਸਾਦਿ ਅਕਲਿ ਭਈ ਅਵਰੈ ਨਾਤਰੁ ਥਾ ਬੇਗਾਨਾ ॥੧॥ ਰਹਾਉ ॥
+
+Turning the breath back, piercing the six wheels, awareness loves the void. Seek the one who neither comes nor goes, dies nor lives, renunciant. O my mind, turning back, the mind has merged in mind. Through the teacher’s grace my understanding changed. Otherwise I was a stranger.
+
+Gauṛī Bairāgaṇ, opening and refrain. The sequence of participles permits different supplied subjects. The refrain turns from breath to mind. Shabad OS 9FRC GHUS 9CRR VGBX.
+
+## kabir-granth-fyw
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 333 · FYW](https://api.banidb.com/v2/angs/333)
+
+> ਜੀਵਨ ਮਿਰਤੁ ਨ ਦੁਖੁ ਸੁਖੁ ਬਿਆਪੈ ਸੁੰਨ ਸਮਾਧਿ ਦੋਊ ਤਹ ਨਾਹੀ ॥੧॥
+>
+> ਸਹਜ ਕੀ ਅਕਥ ਕਥਾ ਹੈ ਨਿਰਾਰੀ ॥
+>
+> ਤੁਲਿ ਨਹੀ ਚਢੈ, ਜਾਇ ਨ ਮੁਕਾਤੀ ਹਲੁਕੀ ਲਗੈ ਨ ਭਾਰੀ ॥੧॥ ਰਹਾਉ ॥
+>
+> ਕਹੁ ਕਬੀਰ ਬਲਿ ਜਾਉ ਗੁਰ ਅਪੁਨੇ ਸਤਸੰਗਤਿ ਮਿਲਿ ਰਹੀਐ ॥੩॥੪॥੪੮॥
+
+Life and death, pain and pleasure do not touch it. Neither void nor absorption is there. The untellable tale of natural ease is unique. It cannot be weighed or valued, it feels neither light nor heavy. […] Kabīr says, I give myself to my teacher. Let us keep the company of the true.
+
+Gauṛī, 48. The negation in stanza 1 checks any identification of the goal with a particular state. Compare the role of grace in stanza 3. Shabad OS JE58 4HB9 HF4X ZXJ7.
+
+## kabir-bijak-2
+
+Kabīr, attributed · *Bījak* · [Śabda 2, stanzas 1, 4–5 and end](https://hindi-manuscripts.orient.cas.cz/OLD%20HINDI%20TEXTS/Kabir%20Bijak%20-%20S%20Singh/Kabir%20Bijak-dev.doc)
+
+> उलटा बान पारधी लागे सूरा होय सो बूझे […] अनबोला नित गावै
+
+The arrow turns back and strikes the hunter. The brave one understands. […] The silent one sings constantly.
+
+The Ganges drains the sea. The final lines give a drink without a cup and Rām’s nectar. The hunter also occurs in the Kāśī print, p. 55. Compare MKV 185, A157 and V154.
+
+## visvanath-singh-bijak-arrow
+
+Viśvanāth Siṃh of Rewa · *Bījak with commentary, Bombay printing* · [Śabda 2, Bombay pp. 192–93, images 242–43](https://upload.wikimedia.org/wikipedia/commons/d/d7/%E0%A4%AC%E0%A5%80%E0%A4%9C%E0%A4%95.djvu)
+
+> पारथिव
+
+King.
+
+The Bombay reading makes a different target possible. The commentator takes the arrow as attention directed toward Rāmacandra.
+
+## kabir-granth-ejc
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 477 · EJC](https://api.banidb.com/v2/angs/477)
+
+> ਹਿੰਦੂ ਤੁਰਕ ਕਹਾ ਤੇ ਆਏ ਕਿਨਿ ਏਹ ਰਾਹ ਚਲਾਈ ॥
+>
+> ਜਉ ਰੇ ਖੁਦਾਇ ਮੋਹਿ ਤੁਰਕੁ ਕਰੈਗਾ ਆਪਨ ਹੀ ਕਟਿ ਜਾਈ ॥੨॥
+>
+> ਸੁੰਨਤਿ ਕੀਏ ਤੁਰਕੁ ਜੇ ਹੋਇਗਾ ਅਉਰਤ ਕਾ ਕਿਆ ਕਰੀਐ ॥
+>
+> ਅਰਧ ਸਰੀਰੀ ਨਾਰਿ ਨ ਛੋਡੈ ਤਾ ਤੇ ਹਿੰਦੂ ਹੀ ਰਹੀਐ ॥੩॥
+>
+> ਛਾਡਿ ਕਤੇਬ ਰਾਮੁ ਭਜੁ ਬਉਰੇ ਜੁਲਮ ਕਰਤ ਹੈ ਭਾਰੀ ॥
+
+Where did Hindu and Turk come from? Who set these paths going? […] If God would make me a Turk, the cutting would happen of itself. If circumcision makes a Turk, what shall we do with the woman? One does not abandon the wife who is half the body. Thus one remains Hindu. […] Leave the book, worship Rām, fool. You commit great oppression.
+
+Āsā, 8. Turk here is a religious designation. The preceding address is to the qāzī. Read the premise as a conditional. Compare the separate challenge about reading at ang 1350. Shabad OS DYBY EWVN 1JTW W8ML A6K9.
+
+## kabir-granth-e3s
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 1349–1350 · E3S](https://api.banidb.com/v2/angs/1349)
+
+> ਅਵਲਿ ਅਲਹ ਨੂਰੁ ਉਪਾਇਆ ਕੁਦਰਤਿ ਕੇ ਸਭ ਬੰਦੇ ॥
+>
+> ਏਕ ਨੂਰ ਤੇ ਸਭੁ ਜਗੁ ਉਪਜਿਆ ਕਉਨ ਭਲੇ ਕੋ ਮੰਦੇ ॥੧॥
+>
+> ਖਾਲਿਕੁ ਖਲਕ ਖਲਕ ਮਹਿ ਖਾਲਿਕੁ ਪੂਰਿ ਰਹਿਓ ਸ੍ਰਬ ਠਾਂਈ ॥੧॥ ਰਹਾਉ ॥
+>
+> ਮਾਟੀ ਏਕ ਅਨੇਕ ਭਾਂਤਿ ਕਰਿ ਸਾਜੀ ਸਾਜਨਹਾਰੈ ॥
+>
+> ਅਲਹੁ ਅਲਖੁ ਨ ਜਾਈ ਲਖਿਆ ਗੁਰਿ ਗੁੜੁ ਦੀਨਾ ਮੀਠਾ ॥
+>
+> ਕਹਿ ਕਬੀਰ ਮੇਰੀ ਸੰਕਾ ਨਾਸੀ ਸਰਬ ਨਿਰੰਜਨੁ ਡੀਠਾ ॥੪॥੩॥
+
+First Allah brought forth light. All are servants of his power. From one light the whole world arose. Who is good, who bad? […] Creator and creation, the Creator in creation, filling every place. The maker shaped the one clay in many ways. […] Allah is imperceptible, beyond perception. The guru gave sweet unrefined sugar. Kabīr says, my doubt vanished. I saw the unstained One everywhere.
+
+Prabhātī, opening, refrain and stanzas 2 and 4. The compact first half of the refrain may also be heard as an equation. The last stanza plays on the sounds alah and alakh. Shabad OS XQU9 JPX7 1X8Z SLGH TNT3 JNUG.
+
+## kabir-granth-njv
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 478–479 · NJV](https://api.banidb.com/v2/angs/478)
+
+> ਹਜ ਹਮਾਰੀ ਗੋਮਤੀ ਤੀਰ ॥
+>
+> ਜਹਾ ਬਸਹਿ ਪੀਤੰਬਰ ਪੀਰ ॥੧॥
+>
+> ਕੰਠੇ ਮਾਲਾ ਜਿਹਵਾ ਰਾਮੁ ॥
+>
+> ਸਹੰਸ ਨਾਮੁ ਲੈ ਲੈ ਕਰਉ ਸਲਾਮੁ ॥੩॥
+>
+> ਕਹਤ ਕਬੀਰ ਰਾਮ ਗੁਨ ਗਾਵਉ ॥
+>
+> ਹਿੰਦੂ ਤੁਰਕ ਦੋਊ ਸਮਝਾਵਉ ॥੪॥੪॥੧੩॥
+
+My pilgrimage to Mecca is on the bank of the Gomati where the yellow-robed pīr dwells. […] Beads at my neck, Rām on my tongue, I salute him taking the thousand names. Says Kabīr, I sing Rām’s qualities. I instruct Hindu and Turk alike.
+
+Āsā, 13, angs 478–79. The Persian title and the yellow garment occur together. Haj is rendered by its destination. The poem does not specify the singer’s institutional affiliation. Shabad OS 0547 LC2T JEUU 8GX9 BJZP D2GS.
+
+## kabir-granth-6x4
+
+Fifth Guru heading, Kabīr in the closing line · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 1136 · 6X4](https://api.banidb.com/v2/angs/1136)
+
+> ਭੈਰਉ ਮਹਲਾ ੫ ॥
+>
+> ਨਾ ਹਮ ਹਿੰਦੂ ਨ ਮੁਸਲਮਾਨ ॥
+>
+> ਅਲਹ ਰਾਮ ਕੇ ਪਿੰਡੁ ਪਰਾਨ ॥੪॥
+>
+> ਕਹੁ ਕਬੀਰ ਇਹੁ ਕੀਆ ਵਖਾਨਾ ॥
+
+Bhairau, Fifth Guru. […] We are neither Hindu nor Muslim. Body and breath belong to Allah and Rām. Say, Kabīr, this declaration has been made.
+
+Stanzas 4–5. The heading and the internal address must both be preserved. The lines cannot resolve historical membership by themselves. Shabad OS J88T 254Y NATX BS9Q.
+
+## namdev-granth-16a
+
+Nāmdev, attributed · *Guru Granth Sahib, songs* · [Guru Granth Sahib, ang 525 · 16A](https://api.banidb.com/v2/angs/525)
+
+> ਕਿਸੁ ਹਉ ਪੂਜਉ ਦੂਜਾ ਨਦਰਿ ਨ ਆਈ ॥੩॥
+>
+> ਏਕੈ ਪਾਥਰ ਕੀਜੈ ਭਾਉ ॥
+>
+> ਦੂਜੈ ਪਾਥਰ ਧਰੀਐ ਪਾਉ ॥
+>
+> ਜੇ ਓਹੁ ਦੇਉ ਤ ਓਹੁ ਭੀ ਦੇਵਾ ॥
+>
+> ਕਹਿ ਨਾਮਦੇਉ ਹਮ ਹਰਿ ਕੀ ਸੇਵਾ ॥੪॥੧॥
+
+Whom shall I worship? I see no second. To one stone one gives love, on another one sets a foot. If that one is a god, this one too is a god. Nāmdev says, I serve Hari.
+
+Gūjarī 1, end of stanza 3 and stanza 4. The conditional can extend sacredness or challenge the distinction between two stones. Shabad OS D7BF NPAM XCWL Z1BN MFNC.
+
+## namdev-granth-c8h
+
+Nāmdev, attributed · *Guru Granth Sahib, songs* · [Guru Granth Sahib, ang 1163–1164 · C8H](https://api.banidb.com/v2/angs/1163)
+
+> ਦੂਧੁ ਪੀਉ ਗੋਬਿੰਦੇ ਰਾਇ ॥
+>
+> ਦੂਧੁ ਪੀਉ ਮੇਰੋ ਮਨੁ ਪਤੀਆਇ ॥
+>
+> ਨਾਹੀ ਤ ਘਰ ਕੋ ਬਾਪੁ ਰਿਸਾਇ ॥੧॥ ਰਹਾਉ ॥
+>
+> ਨਾਮੇ ਦੇਖਿ ਨਰਾਇਨੁ ਹਸੈ ॥੩॥
+>
+> ਦੂਧੁ ਪੀਆਇ ਭਗਤੁ ਘਰਿ ਗਇਆ ॥
+>
+> ਨਾਮੇ ਹਰਿ ਕਾ ਦਰਸਨੁ ਭਇਆ ॥੪॥੩॥
+
+Drink the milk, King Govind. Drink the milk, satisfy my mind, else my father at home will be angry. […] Nārāyaṇa smiles on seeing Nāmā. Having given the milk to drink, the devotee went home. Nāmā had the sight of Hari.
+
+Bhairau 3. The poem names a bowl and describes a response. The material of an image and an abandonment of worship are both absent. Shabad OS F8SH FDVV REVG EA6S MBPM L6TD.
+
+## kabir-granth-amu
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 1350 · AMU](https://api.banidb.com/v2/angs/1350)
+
+> ਲੇਹੁ ਆਰਤੀ, ਹੋ ਪੁਰਖ ਨਿਰੰਜਨ ਸਤਿਗੁਰ ਪੂਜਹੁ ਭਾਈ ॥
+>
+> ਤਤੁ ਤੇਲੁ, ਨਾਮੁ ਕੀਆ ਬਾਤੀ ਦੀਪਕੁ ਦੇਹ, ਉਜੵਾਰਾ ॥
+>
+> ਪੰਚੇ ਸਬਦ ਅਨਾਹਦ ਬਾਜੇ ਸੰਗੇ ਸਾਰਿੰਗਪਾਨੀ ॥
+>
+> ਕਬੀਰ ਦਾਸ ਤੇਰੀ ਆਰਤੀ ਕੀਨੀ ਨਿਰੰਕਾਰ ਨਿਰਬਾਨੀ ॥੩॥੫॥
+
+Receive this offering of light, unstained one. Worship the true teacher, brothers. […] The essence is oil, the Name has been made the wick, the body the shining lamp. […] The five unstruck sounds ring out. The bow-bearer is present. Servant Kabīr has performed your lamp offering, formless one, free of bonds.
+
+Prabhātī 5. Sāriṅgapāṇī bears the bow Śārṅga, a title of Viṣṇu. Nirbānī can also be rendered beyond desire. Shabad OS 50FZ JJWY MTGV 716E.
+
+## kabir-granth-gardener-refrain
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 479 · FZH](https://api.banidb.com/v2/angs/479)
+
+> ਭੂਲੀ ਮਾਲਨੀ ਹੈ ਏਉ ॥
+>
+> ਸਤਿਗੁਰੁ ਜਾਗਤਾ ਹੈ ਦੇਉ ॥੧॥ ਰਹਾਉ ॥
+
+The gardener has gone astray in this. The true guru is the wakeful deity.
+
+Āsā, refrain. The repeated response identifies a positive object of worship. Shabad OS YBJX 8D7F.
+
+## kabir-granth-26r
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 971 · 26R](https://api.banidb.com/v2/angs/971)
+
+> ਐਸਾ ਸਿਮਰਨੁ ਕਰਿ ਮਨ ਮਾਹਿ ॥
+>
+> ਬਿਨੁ ਸਿਮਰਨ ਮੁਕਤਿ ਕਤ ਨਾਹਿ ॥੧॥ ਰਹਾਉ ॥
+>
+> ਸੋ ਸਿਮਰਨੁ ਰਖੁ ਕੰਠਿ ਪਰੋਇ ॥
+>
+> ਗੁਰ ਪਰਸਾਦੀ ਉਤਰਹਿ ਪਾਰਿ ॥੪॥
+>
+> ਸਿਮਰਿ ਸਿਮਰਿ ਹਰਿ ਹਰਿ ਮਨਿ ਗਾਈਐ ॥
+>
+> ਇਹੁ ਸਿਮਰਨੁ ਸਤਿਗੁਰ ਤੇ ਪਾਈਐ ॥੬॥
+>
+> ਸਦਾ ਸਦਾ ਸਿਮਰਿ ਦਿਨੁ ਰਾਤਿ ॥
+>
+> ਊਠਤ ਬੈਠਤ ਸਾਸਿ ਗਿਰਾਸਿ ॥
+>
+> ਸੋ ਸਿਮਰਨੁ ਰਾਮ ਨਾਮ ਅਧਾਰੁ ॥
+
+Practise such remembrance in the mind. Without remembrance there is no release anywhere. […] Keep that remembrance strung at your neck. […] By the guru’s grace you cross. […] Remembering, remembering, sing Hari, Hari in the mind. This remembrance comes from the true guru. Remember always, day and night, rising and sitting, with breath and morsel. […] That remembrance rests on Rām’s Name.
+
+Rāmkalī, refrain and stanzas 4, 6–8. Compare stanza 3 on lust and anger. The poem supplies times and occasions, without a count of repetitions. Shabad OS N5X5 ZRSF YAZT MG3R BYV4 8L0T YRF9 TXK3 NG6H.
+
+## kabir-granth-w8b
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 1367 · W8B](https://api.banidb.com/v2/angs/1367)
+
+> ਕਬੀਰ ਮੁਕਤਿ ਦੁਆਰਾ ਸੰਕੁਰਾ ਰਾਈ ਦਸਏਂ ਭਾਇ ॥
+>
+> ਮਨੁ ਤਉ ਮੈਗਲੁ ਹੋਇ ਰਹਿਓ ਨਿਕਸੋ ਕਿਉ ਕੈ ਜਾਇ ॥੫੮॥
+
+Kabīr, the gate of release is narrow, a tenth of a mustard seed. The mind has become an elephant. How shall it get through?
+
+Salok 58. The figure is answered by the next saying. Shabad OS 5XUF 30BG.
+
+## kabir-granth-xxh
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 1367 · XXH](https://api.banidb.com/v2/angs/1367)
+
+> ਕਬੀਰ ਐਸਾ ਸਤਿਗੁਰੁ ਜੇ ਮਿਲੈ ਤੁਠਾ ਕਰੇ ਪਸਾਉ ॥
+>
+> ਮੁਕਤਿ ਦੁਆਰਾ ਮੋਕਲਾ ਸਹਜੇ ਆਵਉ ਜਾਉ ॥੫੯॥
+
+Kabīr, should I meet such a true guru, pleased to bestow his favour, the gate of release is wide. I come and go at ease.
+
+Salok 59. The size of the opening changes. The saying leaves the size of the elephant unspecified. Shabad OS 776N 31K1.
+
+## kabir-granth-y7b
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 1372 · Y7B](https://api.banidb.com/v2/angs/1372)
+
+> ਕਬੀਰ ਮਾਇਆ ਤਜੀ ਤ ਕਿਆ ਭਇਆ ਜਉ ਮਾਨੁ ਤਜਿਆ ਨਹੀ ਜਾਇ ॥
+>
+> ਮਾਨ ਮੁਨੀ ਮੁਨਿਵਰ ਗਲੇ ਮਾਨੁ ਸਭੈ ਕਉ ਖਾਇ ॥੧੫੬॥
+
+Kabīr, what came of leaving māyā if you cannot leave pride? Sages have wasted away in pride. Pride consumes everyone.
+
+Salok 156. Compare the juxtaposition of ascetic discipline and conceit at ang 335, 9JV. Shabad OS 9UPW MH7P.
+
+## kabir-bijak-69
+
+Kabīr, attributed · *Bījak* · [Śabda 69, stanzas 1–3](https://hindi-manuscripts.orient.cas.cz/OLD%20HINDI%20TEXTS/Kabir%20Bijak%20-%20S%20Singh/Kabir%20Bijak-dev.doc)
+
+> मुष के नाल स्रवन के तुंबा सतगुरु साज बनाया […] जिभ्या तार नासिका चरई माया मोम लगाया […] कहैं कबिर जन भये बिबेकी जिन्ह जंत्री मन लाया
+
+Mouth for the neck, ears for the gourds, the true teacher made the instrument. […] Tongue a string, nose a peg, he put on the wax of māyā. […] Kabīr says, those who set their minds on the musician gained discernment.
+
+Compare Kāśī p. 97 and MKV 207, S159.3. The opening plays on jantrī and jantra. The mapping of stringed instrument to body is in the song.
+
+## visvanath-singh-bijak-wax
+
+Viśvanāth Siṃh of Rewa · *Bījak with commentary, Bombay printing* · [Śabda 69, Bombay pp. 342–44, images 390–92](https://upload.wikimedia.org/wikipedia/commons/d/d7/%E0%A4%AC%E0%A5%80%E0%A4%9C%E0%A4%95.djvu)
+
+> माया जो है गुरूकी कृपा
+
+The māyā that is the teacher’s compassion.
+
+The gloss, on p. 344, belongs to the interpreter. The text also allows the ordinary sense of the power that entangles.
+
+## kabir-bijak-7
+
+Kabīr, attributed · *Bījak* · [Śabda 7, middle and close](https://hindi-manuscripts.orient.cas.cz/OLD%20HINDI%20TEXTS/Kabir%20Bijak%20-%20S%20Singh/Kabir%20Bijak-dev.doc)
+
+> निर्गुन अलष लषाई […] सहज मिलै रघुराई
+
+He showed the unseeable, without qualities. […] In natural ease one meets the Lord of the Raghus.
+
+The guru’s grace precedes the showing. The next line says that wherever the speaker looks, there is that same one.
+
+## kabir-granth-sq6
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 1368 · SQ6](https://api.banidb.com/v2/angs/1368)
+
+> ਕਬੀਰ ਬਿਰਹੁ ਭੁਯੰਗਮੁ ਮਨਿ ਬਸੈ ਮੰਤੁ ਨ ਮਾਨੈ ਕੋਇ ॥
+>
+> ਰਾਮ ਬਿਓਗੀ ਨਾ ਜੀਐ ਜੀਐ ਤ ਬਉਰਾ ਹੋਇ ॥੭੬॥
+
+Kabīr, the snake of separation lives in the mind and obeys no spell. One parted from Rām cannot live, or lives mad.
+
+Salok 76. The last word is baurā. Compare the differing ending of Granthāvalī, Birah 18. Shabad OS 3M0Y VZ4D.
+
+## kabir-sakhi-strings
+
+Kabīr, attributed · *Kabīr Granthāvalī, ed. Śyāmsundardās* · [Birah kau aṅg, sayings 5, 18 and 20](https://hindisamay.com/kabir-granthawali/saakhi.htm)
+
+> सब रग तंत रबाब तन, बिरह बजावै नित्त। और न कोई सुणि सकै, कै साई के चित्त॥20॥
+
+Every vein a string, the body a lute. Separation plays it constantly. No one else can hear it, only the Lord or the heart.
+
+The woman asks a traveller for one word about her beloved in 5. The snake in 18 inhabits the body. In 20 longing plays the instrument. The last half-line can also be heard as referring to the heart of the Lord.
+
+## kabir-granth-ftt
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 482 · FTT](https://api.banidb.com/v2/angs/482)
+
+> ਰਾਮ ਰਾਇ ਸਿਉ ਭਾਵਰਿ ਲੈਹਉ ਆਤਮ ਤਿਹ ਰੰਗਿ ਰਾਤੀ ॥੧॥
+>
+> ਗਾਉ ਗਾਉ ਰੀ ਦੁਲਹਨੀ ਮੰਗਲਚਾਰਾ ॥
+>
+> ਮੇਰੇ ਗ੍ਰਿਹ ਆਏ ਰਾਜਾ ਰਾਮ ਭਤਾਰਾ ॥੧॥ ਰਹਾਉ ॥
+>
+> ਨਾਭਿ ਕਮਲ ਮਹਿ ਬੇਦੀ ਰਚਿ ਲੇ ਬ੍ਰਹਮ ਗਿਆਨ ਉਚਾਰਾ ॥
+
+I shall make the wedding circuit with King Rām, my soul dyed in his colour. Sing, sing, women, the songs of good fortune. King Rām has come to my house as my husband. In the lotus at the navel set up the wedding altar. Knowledge of Brahman is spoken.
+
+Āsā, 24. The five elements are the wedding party. The final stanza names Kabīr as the one married. Shabad OS LSMB 6HJL C607 39UX.
+
+## kabir-granth-be0
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 1375 · BE0](https://api.banidb.com/v2/angs/1375)
+
+> ਕਬੀਰ ਮੇਰਾ ਮੁਝ ਮਹਿ, ਕਿਛੁ ਨਹੀ ਜੋ ਕਿਛੁ ਹੈ ਸੋ ਤੇਰਾ ॥
+>
+> ਤੇਰਾ ਤੁਝ ਕਉ ਸਉਪਤੇ ਕਿਆ ਲਾਗੈ ਮੇਰਾ ॥੨੦੩॥
+
+Kabīr, nothing in me is mine. Whatever there is belongs to you. In handing back to you what is yours, what does it cost me?
+
+Salok 203. The distinction is between the one who surrenders and a claim to ownership. Shabad OS QL0U NAY4.
+
+## kabir-granth-mfp
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 339 · MFP](https://api.banidb.com/v2/angs/339)
+
+> ਜਬ ਹਮ ਹੋਤੇ, ਤਬ ਤੁਮ ਨਾਹੀ ਅਬ ਤੁਮ ਹਹੁ, ਹਮ ਨਾਹੀ ॥
+>
+> ਅਬ ਹਮ ਤੁਮ, ਏਕ ਭਏ ਹਹਿ ਏਕੈ ਦੇਖਤ ਮਨੁ ਪਤੀਆਹੀ ॥੧॥
+>
+> ਕਹਿ ਕਬੀਰ ਬੁਧਿ ਹਰਿ ਲਈ ਮੇਰੀ ਬੁਧਿ ਬਦਲੀ ਸਿਧਿ ਪਾਈ ॥੨॥੨੧॥੭੨॥
+
+When I was, you were not. Now you are and I am not. Now you and I have become one. Seeing only one, the mind is satisfied. […] Kabīr says, my understanding was taken away. With understanding changed, I attained fulfilment.
+
+Gauṛī 72. The speaker addresses King Rām in the refrain. Ham may also be translated as we. The last stanza is decisive for a reading in terms of transformed perception. Shabad OS W9QM 1VW9 YV36.
+
+## kabir-granth-em6
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 326–327 · EM6](https://api.banidb.com/v2/angs/326)
+
+> ਬੈਰੀ ਉਲਟਿ ਭਏ ਹੈ ਮੀਤਾ ॥
+>
+> ਸਾਂਤਿ ਭਈ ਜਬ ਗੋਬਿਦੁ ਜਾਨਿਆ ॥੧॥ ਰਹਾਉ ॥
+>
+> ਉਲਟਿ ਭਈ ਸੁਖ ਸਹਜਿ ਸਮਾਧਿ ॥
+>
+> ਤਬ ਜਾਨਿਆ ਜਬ ਜੀਵਤ ਮੂਆ ॥
+>
+> ਆਪਿ ਨ ਡਰਉ ਨ ਅਵਰ ਡਰਾਵਉ ॥੩॥੧੭॥
+
+Enemies turned into friends. […] Peace came when I knew Govind. […] It turned to the joy of natural absorption. […] I knew when I died while living. […] I fear no one myself, and I frighten no one else.
+
+Gauṛī 17, on the turn. The subject of the reversal in stanza 2 is the turmoil in the body. The final line gives the practical consequence. Shabad OS 61W0 61U1 6W45 9UDU RHGJ.
+
+## kabir-granth-x4k
+
+Kabīr, attributed · *Songs and couplets in the Guru Granth Sahib* · [Guru Granth Sahib, ang 327 · X4K](https://api.banidb.com/v2/angs/327)
+
+> ਜਿਹ ਮਰਨੈ ਸਭੁ ਜਗਤੁ ਤਰਾਸਿਆ ॥
+>
+> ਸੋ ਮਰਨਾ ਗੁਰ ਸਬਦਿ ਪ੍ਰਗਾਸਿਆ ॥੧॥
+>
+> ਸਹਜੇ ਮਰੈ ਅਮਰੁ ਹੋਇ ਸੋਈ ॥੨॥
+>
+> ਗਇਆ ਭਰਮੁ ਰਹਿਆ ਪਰਮਾਨੰਦਾ ॥੩॥੨੦॥
+
+The death the whole world fears, the guru’s word illuminated that death. […] The one who dies in natural ease becomes immortal. […] Delusion has gone. Supreme joy remains.
+
+Gauṛī 20. The song contrasts this death with the repeated deaths of those who do not know Rām. Shabad OS FUSY 7287 9AV4 T77M.
+
+## bangha-shifts-communities
+
+Imre Bangha · *Shifts in Kabīr Contexts and Texts from Mughal to Modern Times* · [Pp. 131–32, 140 and n. 75](https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/22/38/95/58/2022389558/2022389558.pdf#page=164)
+
+Bījak and Jñānsāgar in two branches. Bangha cites Friedlander for the interpretive settings of the search song. A performance setting is not evidence that the song occurs in either foundational book.
+
+## hess-bodies-choice
+
+Linda Hess · *Bodies of Song* · [Oxford, 2015, p. 97](https://academic.oup.com/book/9305)
+
+Hess contrasts the ending sung by her Malwa collaborators with the K. M. Sen reading via Dvivedi 1971, p. 234. She explains her own published choice. This is testimony about her editorial practice.

@@ -204,6 +204,24 @@ There are several routes back. In the Punjab, collections associated with Goindv
 
 To the west, devotees of Viṣṇu and followers of Dādū kept anthologies in which we can watch a refrain move or the last word change from release to devotion. In the east, the Kabīr Panth preserved the *Bījak*. It has songs, longer compositions called *ramainīs*, and compact utterances called *sākhīs*, witnesses. The forms circulated before we can be sure of the order or contents of the book. Singers still put a saying in front of a song, interrupt it with another, and return to the refrain with a meaning it did not have when we first heard it.
 
+An especially awkward date belongs to a copy of the Bījak from Bihar. The scribe supplied the year twelve hundred and twelve. Reckon by one calendar in use in India and the year began in 1797. Reckon by another and it began in 1802. Either way we are about three centuries from the weaver. A reader who trusted the age of the book alone might put it aside. [Pp. 132–34, n. 42, 148–50](cite://bangha/shifts/age)
+
+Now listen to a short song in a modern edition of the Bījak.
+
+The bees have flown off. The herons have come to roost. Night is gone. Day is going too. [Śabda 106, opening](cite://kabir/bijak/106)
+
+Look at an old man’s head. Where the dark bees used to cluster the white birds have settled. What is happening to the rest of him? Water will not stay in a pot of unbaked clay. The swan flies away and the body withers.
+
+We can find that fragile pot, those birds and that vanishing day together in the early collections. In one of the books associated with Goindval the little drama begins with a young soul trembling. “I don’t know what my beloved will do.” In the Guru Granth Sahib the night comes before the birds. There is a small word here, *mat*, which means “don’t.” [MKV 416 · M3, opening](cite://kabir/vani/416)
+
+Night is gone. Don’t let the day go too. [Guru Granth Sahib, ang 792 · 54C](cite://kabir/granth/54c)
+
+The first time through we watched the day going. This time somebody thinks there is still something we can do with it. For the student trying to get back to Kabīr, the birds are good evidence that the compilers of the Bījak had access to some very old poetry. They give us no way to decide whether the warning was added or lost.
+
+The Fatehpur songs bring us up against a further difficulty. In the first, a swan is thirsty at the water’s edge. A woman is standing there with a jar. “Without a rope, how will the woman draw water?” The opening has already given us a word for the swan’s difficulty. Without *jugati*, a way of doing it, one cannot drink Hari’s water. What use is it to be told that the water of Hari is everywhere if one has no means of drinking? [MKV 329 · Fatehpur 1](cite://kabir/vani/329)
+
+The song ends, “In natural ease the wearer of the forest garland met me.” That is Kṛṣṇa. The woman could have told us what she needed to get the water up. The singer can tell us what happened when the distance disappeared. The person he was seeking came to meet him. The question of what he did to bring about the meeting is still with us.
+
 These collections give us a way to hear an early repertoire. Even agreement across regions need not mean that two singers inherited their songs independently. A book can travel too. It helps to ask first how much of a song the copies share. Sometimes the common question is considerably older than our evidence for any one answer.
 
 ## What a teacher gives
@@ -278,9 +296,53 @@ Is there a sense in which Kabīr could have found his teacher within? In one son
 
 If the cord is short, the same field measures more cord lengths. It is possible to keep an impeccable record of each measurement and end up with a fraudulent debt. The song gives the victory to the saving Name. I take the short cord as a clue to the work of discernment. The first thing to question is the measure itself. A human teacher could teach the pupil to do just that. The pupil would need the ability long after the teacher had gone.
 
+A pair of sayings in the Guru Granth Sahib lets us hear a lesson go both ways.
+
+“I met the true teacher. He shot a single word. The instant it struck, I fell to the ground. It pierced my heart.” [Guru Granth Sahib, ang 1372 · V46](cite://kabir/granth/v46)
+
+Then, “What can the true teacher do if the fault lies with the pupils?” [Guru Granth Sahib, ang 1372 · 097](cite://kabir/granth/097)
+
+This is one of the uses of *śabda*, a word or sound. The same term can name a whole song of the Bījak. Here the teacher has got through with one shot. The saying that follows it is for anyone who thought that sitting within earshot would be enough. Elsewhere the teacher himself is cursed. He has drowned in the four Vedas and let his pupils be swept away. The charge against him is quite specific. After all that study he has left their confusion intact. [Guru Granth Sahib, ang 1369–1370 · CK2](cite://kabir/granth/ck2)
+
+Even the seemingly solitary act of repeating a name can begin with someone else. “Two are good to serve, a saint and Rām. Rām gives release. The saint gets you to say the Name.” A saint, or *sant*, can be the person you hear singing, the person whose company makes the next repetition possible. [Guru Granth Sahib, ang 1373 · 4ER](cite://kabir/granth/4er)
+
+One man who called himself Kabīr’s disciple was translating a Sanskrit work into Persian in 1602. His name was Farmulī. The work was the shorter version of the Yoga Vāsiṣṭha, a long instruction on freedom given by the sage Vasiṣṭha to the young prince Rāma. The historian Shankar Nair reports the translator’s description of himself as Kabīr’s lowliest disciple. On any of the likely dates for Kabīr’s death we would have trouble arranging a meeting. A claim to discipleship could reach across generations. [Pp. 43–44, Farmulī and the shorter Yoga-Vāsiṣṭha](cite://nair/wisdom/farmuli)
+
+Half a century later a Mughal prince, Dārā Shukoh, recorded something his teacher Bābā Lāl said he had learned from Kabīr. In the account translated by the historian Supriya Gandhi, the subject is the kinds of spiritual guide. [Belknap, 2020, pp. 170–71 and notes 97–100](cite://gandhi/dara/lamp)
+
+One is like gold. Precious in himself, he cannot produce any more gold. Another is like the elixir of the alchemists. What it touches turns to gold. A third is like sandalwood. He can turn a receptive tree into another sandalwood tree. With an unreceptive one he can do nothing. The perfect guide is like a lamp.
+
+The third teacher has to find the right pupil. The second teacher has already achieved the ambition of a great many teachers. He can transform everyone he touches. But try touching another piece of metal with the gold he has made. Now try lighting a third lamp from the one you have just lit.
+
+The prince liked the comparison well enough to add a little poem of his own about one candle lighting a thousand. We are hearing what a teaching ascribed to Kabīr could become in Persian, in the hands of a man who could himself pass it on.
+
+## The vine that withers when watered
+
+In a story told about Kabīr and the yogi Gorakh, the two are to hold a debate. Gorakh plants his iron trident in the ground, sits up on its points and invites Kabīr to join him. The weaver throws a thread into the air and takes a seat on it. [La vida de Kabir en las leyendas, Estudios de Asia y África 28.2, 1993, p. 203](cite://lorenzen/legends/stories)
+
+Gorakh stands at the head of a great tradition of yogis known as the Nāths. Mastery of the breath and the powers it can give are among their concerns. The storytellers can settle the question of spiritual authority before either man has made an argument. They give the weaver a seat more precarious than the yogi’s.
+
+What happens when we let them sing? In a collection of verses under Gorakh’s name there is a creeper which grows without water. “Cut the vine and it puts out shoots. Water it and it withers.” In the last line it is Gorakh who speaks, by the grace of his teacher. [Pad 17, refrain and stanza 4](cite://gorakh/bani/17)
+
+In a collection made by Gopāldās the same extraordinary plant grows. Now we learn that it is a vine of the qualities of Rām. Gorakh knew it. And when we get to the last line the man who speaks is Kabīr. [MKV 186 · Gop57.16](cite://kabir/vani/186)
+
+Even the wording of the line about cutting and watering is nearly identical. A poet might have taken over a song, or singers might have supplied it with different endings as it travelled. We have much better evidence for a shared song than for a debate between two men.
+
+In the Guru Granth Sahib one Kabīr song begins with the reversal of the breath, the piercing of six wheels and an awareness drawn to the void. The wheels are centres within the body as the yogi understands it. The usual direction of the breath can be reversed. So can the direction in which we look for the one who neither comes nor goes. In the refrain the mind turns back and sinks into mind itself. “Through the teacher’s grace my understanding changed.” [Guru Granth Sahib, ang 333 · ZKT](cite://kabir/granth/zkt)
+
+On the very same page another song speaks of a place where there is neither the void nor the absorption of the meditator. What has become of the goal we seemed to be approaching? “The untellable tale of natural ease is a thing apart. You cannot put it on a scale. It feels neither light nor heavy.” The song ends with gratitude to the teacher and a wish to stay in good company. [Guru Granth Sahib, ang 333 · FYW](cite://kabir/granth/fyw)
+
+The word translated here as natural ease is *sahaj*. We heard it beside the water in the first Fatehpur song. It can describe the way a meeting happens, of itself. Here it names what the singer cannot weigh. A listener who used the number of centres pierced as a measure of attainment would have good reason to be uneasy about that scale.
+
+There is a kind of poem in which the whole world behaves like the creeper. In one of these songs of reversal the Ganges runs backwards and drinks up the sea. A man sitting inside a cave sees the entire world. Outside it he can see nothing. “The arrow turns back and strikes the hunter.” [Śabda 2, stanzas 1, 4–5 and end](cite://kabir/bijak/2)
+
+Suppose that in trying to find out what is wrong with the world I become the object of my own inquiry. That would make me a good candidate for the hunter. A commentator we met earlier, Viśvanāth Siṃh, has a different word in his text. His arrow strikes a king. He can explain the flight of attention towards the divine king Rāma. One word has changed the direction of the exercise. [Śabda 2, Bombay pp. 192–93, images 242–43](cite://visvanath-singh/bijak/arrow)
+
+Then the song says that the singer never sings. “The silent one sings all the time.” The only way to deliver this line in song is to let the audience hear a singer sing that he never does. Who, then, is making the music?
+
 ## The education of a parrot
 
-Another singer in the Kabīr tradition administers an examination of his own to a religious teacher. This one bears the Persian title of pīr, a spiritual elder.
+The weaver who examined a Brahmin has a question for another religious teacher. This one bears the Persian title of pīr, a spiritual elder.
 
 In the speech of northern India *pīr* can also mean pain. One of the longer poems in the Bījak asks who has ordered the slaughter of the goat and the hen. At whose word do you wield the knife? “You have no knowledge of pain, and you let yourself be called a pīr.” *Dard na jānahu, pīr kahāvahu.* The word he uses for pain is *dard*. Someone hearing the other word for pain in the title might catch an extra sting. [Ramainī 49, after the questions about slaughter](cite://kabir/bijak/49)
 
@@ -292,15 +354,43 @@ The next stanza makes a strange companion to that reproach. You have destroyed t
 
 The knife reaches the body. It cannot reach the light. The singer who makes that distinction is also the one who asks why anyone should use the knife on the bird. We shall need both parts of his argument when a god does the killing.
 
+In another song the singer turns to a *qāzī*, a Muslim judge. “Where did Hindu and Turk come from? Who set these paths going?” Turk here means a Muslim. The singer proposes a test. Suppose the operation of circumcision makes a man a Muslim. What shall we do about the woman? The wife, he says, is half her husband’s body. He is hardly going to give her up. So he remains a Hindu after all. [Guru Granth Sahib, ang 477 · EJC](cite://kabir/granth/ejc)
+
+When the Brahmin claimed a privilege by birth, Kabīr had asked him why he came into the world by the same road as everybody else. The point of the second question is that a woman can belong to a Muslim household without undergoing the operation that is supposed to make her husband a Muslim. Both tests ask how a difference people make among themselves came to be credited to God.
+
+Neither the scholarly Brahmin nor the judge has to concede the case. The Brahmin could point to inherited obligations. The judge could say that a man undergoes circumcision because he belongs to the community. That is a perfectly good reason for belonging to come first and the operation second. What would still need defending is a claim to superior knowledge of God on either ground.
+
+The song addressed to the judge ends with an order to leave the book and worship Rām. We have just heard the warning against calling the books false. The two instructions make sense together if the person who should lay down the book is the very one who uses it to justify oppression. That is the last charge the singer brings against the judge. Even so, telling a Muslim judge to worship Rām is an aggressive way of putting the case.
+
 Consider the mosque. “If Allah dwells only in the mosque, whose is the rest of the country?” The song goes on to ask what the Hindu has found in the image. It considers the direction in which one turns to pray. Then it does the same thing with time. If one month belongs to God, what has happened to the other eleven? To put one’s forehead on the ground with deceit in the heart is a strange way to address someone who can be found right there in the heart.
 
 The refrain is a prayer. *Alah Rām, jīvau tere nāī.* “Allah, Rām, I live by your name.” And a little later, “So many women and men you fashioned. These are all your forms.” [Guru Granth Sahib, ang 1349 · DLW](cite://kabir/granth/dlw)
 
+There is a prayer in which we can hear the two religious languages working on each other almost word by word. “My pilgrimage to Mecca is on the bank of the Gomati, where the yellow-robed pīr lives.” Yellow is the colour of Viṣṇu’s garment. The singer has beads at his neck and Rām on his tongue. He greets his master with a *salām*, a salutation, as he recites the thousand names. He intends, he says, to teach both Hindu and Turk. [Guru Granth Sahib, ang 478–479 · NJV](cite://kabir/granth/njv)
+
+If he simply wanted to say that it makes no difference what name one uses, it would be hard to explain the trouble he has taken to give the pīr the right clothes. A hearer who recognized the garment would have to consider what it meant to approach Viṣṇu as a Muslim might approach his spiritual master. A hearer who knew the salutation would discover a thousand ways of making it.
+
+There is a famous line, “We are neither Hindu nor Muslim.” In the Guru Granth Sahib the hymn bears the heading of the fifth Guru, Arjan. Near the end we hear “Say, Kabīr.” To print the declaration on its own as Kabīr’s answer to a question about his religious identity would conceal a problem that is visible on the very page. Listen to the next line. “Body and breath belong to Allah and Rām.” What has been taken away from the two communities has been given to someone. [Guru Granth Sahib, ang 1136 · 6X4](cite://kabir/granth/6x4)
+
+Another song begins in the language of creation. “First Allah brought forth light. From one light the whole world arose. Who is good and who bad?” One clay, one potter, a great many vessels. The refrain puts the maker in the very thing he makes. The last stanza puts a limit on our ability to see him. In the sound of the line, *Allah* almost becomes *alakh*, the one we cannot perceive. Then, “The teacher gave me sweet unrefined sugar.” And finally, “Kabīr says, my doubt vanished. I saw the unstained One everywhere.” [Guru Granth Sahib, ang 1349–1350 · E3S](cite://kabir/granth/e3s)
+
+Keep the taste of that sugar in mind.
+
 On the particular question of where to worship, Kabīr sounds very close to Nāmdev. Nāmdev has seen Viṭṭhal. He concludes that he serves the One where there is neither temple nor mosque. By contrast, in a pair of sayings attributed to the Sufi Farīd a man is reproached for failing to go to the mosque. “Up, Farīd, wash for prayer. Offer the morning prayer.” A man can be well aware of the danger of outward piety and conclude that what he most needs to do about it is get out of bed. On the question of where to pray, the closest of these two voices to Kabīr is Nāmdev’s. That judgment has a much narrower reach than a judgment about the religious identity of any of the three. [Ang 875 · HYY, stanza 4](cite://namdev/gond/875)[Ang 1381 · saloks 70–71](cite://farid/salok/71)
 
-Nāmdev can tell us where he serves the Lord. A gardener in another of Kabīr’s songs has brought an offering to the place where she believes she can serve him.
+Nāmdev’s best-known puzzle about a temple is easily mistaken for a simple prohibition. “On one stone you bestow your love. On another you set your foot. If that one is a god, this one too is a god.” Just before this he asks whom he can worship when he sees no second being. His very next words after the two stones are “I serve Hari.” [Guru Granth Sahib, ang 525 · 16A](cite://namdev/granth/16a)
+
+One could take the first stone down from its pedestal. One could also bend down over the step. The conditional gives considerable encouragement to the second reading. If I have really seen who is here, I have learnt something about the ground I walk on. My service can continue. What I have lost is the right to say that beyond this spot the Lord is absent.
+
+In another song Nāmdev milks a cow, fills a bowl and pleads with Govind to drink. His father will be angry if he fails. Nārāyaṇa smiles. Having given the Lord the milk to drink, the devotee goes home. He has seen Hari. The song never tells us what an image was made of. It gives us a devotee who could tell when his gift had been received. [Guru Granth Sahib, ang 1163–1164 · C8H](cite://namdev/granth/c8h)
+
+Both songs are in the same northern collection. There is no need to invent a day on which Nāmdev ceased to serve Viṭṭhal, the Lord worshipped at Pandharpur, in order to explain how he came to see him everywhere. Nor do the two songs furnish a diary of his later worship. The order in which a teacher might use them is much easier to see than the order in which a man lived them.
+
+Kabīr’s gardener faces a harder objection. She has brought an offering to the place where she believes she can serve the Lord.
 
 The first line almost makes us hear the leaves coming off one at a time. *Pātī pātī jīu.* In every leaf, life. The stone for which she breaks them off is lifeless. [Guru Granth Sahib, ang 479 · FZH](cite://kabir/granth/fzh)
+
+In a performance that returns to the refrain, the charge against her is followed each time by the singer’s own profession of faith. “The true teacher is the wakeful deity.” The critical word is *wakeful*. A teacher who can wake somebody else is about to be compared with a recipient who sleeps through a remarkable series of indignities. [Guru Granth Sahib, ang 479 · FZH](cite://kabir/granth/gardener-refrain)
 
 Now the singer puts Brahmā in the leaf, Viṣṇu in the branch and Śiva in the flower. You are breaking off three gods in plain sight. Whom are you going to worship?
 
@@ -316,6 +406,16 @@ On that point the Bhāgavata has a warning of its own. The sage Kapila speaks in
 
 One song goes considerably further. “I pluck no leaf. I worship no god. Without devotion to Rām, service is fruitless. I worship the true guru, and seek always to please him.” It recommends a different recipient for the act of worship, and tells us what even service to the teacher requires. The song bearing Kamāl’s name gives yet another answer. It keeps the gardener, the water and the flowers, and moves the entire act of worship within. [Guru Granth Sahib, ang 1158 · 5AD](cite://kabir/granth/5ad)[Las canciones de Kamal, Estudios de Asia y África 29 (1994), pp. 263–64, 267–68, text A](cite://kamal/gardener/a)
 
+In a life told by Anantadās, Kabīr tries to rid himself of the crowds that come to see him. He walks through the market on the arm of a prostitute and pretends to drink liquor. A king who had honoured him treats him with contempt. Kabīr pours the water in his jug over his own feet. At that very moment, he explains, a priest at the temple of Jagannāth in faraway Puri has spilt boiling water on his feet. The king sends men to investigate. They come back with the very news most likely to bring the crowds back to Kabīr. [La vida de Kabir en las leyendas, Estudios de Asia y África 28.2, 1993, p. 203](cite://lorenzen/legends/stories)
+
+That is the story as the historian David Lorenzen recounts it. It gives us a critic of temple worship who will sacrifice his hard-won bad reputation to save a temple priest from a burn.
+
+We can hear Kabīr himself in the role of a worshipper offering light. The rite is called *āratī*. A burning lamp is presented to the deity, often to the accompaniment of singing. “Receive this offering of light,” he sings. Then he tells us how to make the lamp. The oil is the very essence of things. The wick is the Name. The body is the lamp. Music sounds without a stroke being struck. Beside him is the bearer of the bow, Viṣṇu. The last words address the recipient as the formless one. [Guru Granth Sahib, ang 1350 · AMU](cite://kabir/granth/amu)
+
+The worshipper has kept the song, the light, the gesture of giving and a Lord with a familiar emblem. He has supplied a body for the rite, his own. A worshipper who also lit a lamp in a temple could learn from every line of this hymn. She would still have to reckon with the gardener’s song, where the stone is expressly called lifeless.
+
+## What to do with a name
+
 The gardener might reasonably ask the man who recites a divine name what happens in his mouth.
 
 “Does the mouth grow sweet at the word sugar?” The fortieth song of the Bījak tries fire on the feet, water on thirst, food on hunger. If saying “wealth” made a man rich there would be no poor people. A parrot in human company says Hari. Once it flies back into the forest, it forgets Hari. [Śabda 40, opening through conclusion](cite://kabir/bijak/40)
@@ -324,7 +424,33 @@ It matters that the bird gets out.
 
 While it is in human company it can give exactly the right answer to every test of pronunciation. It may even move the people who hear it to remember God. What the song wants to know is whether anything has happened to the bird. It demands *daras* and *paras*, sight and touch, encounter and contact. It ends by insisting on devotion to Rām.
 
-The name on the weaver’s body can be as lifeless as the stone. The question that remains is how we could recognize a living encounter.
+The singer who said the teacher gave him sugar had managed to convey the difference in a single verb. Someone gave it to him.
+
+We can hear how to begin in the third song under Kabīr’s name in the Fatehpur book. “Say Rām, Rām. Bring Rām to mind.” Keep him hidden in the lotus of the heart. “Tie a knot of love so it won’t slip.” Here saying the name is the first instruction. The danger is that the person named will slip away while the syllables are still perfectly clear. [MKV 64 · Fatehpur 3](cite://kabir/vani/64)
+
+The practice is called *simran*, remembrance. A long song in the Guru Granth Sahib compares it to something strung around the neck. The singer who told God to take back his rosary when he was hungry might have liked the instructions about when to wear this one. “Remember always, day and night, rising and sitting, with every breath and every mouthful.” [Guru Granth Sahib, ang 971 · 26R](cite://kabir/granth/26r)
+
+The mouthful is as important as the breath. A man determined to remember while he eats has to find a way of doing it while his mouth is full. The song has already told him to sing Hari, Hari in his mind. It names two things this practice is supposed to drive out, lust and anger. And it says that remembrance itself is received from the true teacher.
+
+This is a good place to give devotion its Indian name, *bhakti*. In these songs it includes what a person does over and over for the sake of someone he loves, the pleasure he takes in it and the dependence on that other person which the exercise brings home to him. A man can arrange to say a name every day. He cannot arrange to be glad to hear it.
+
+The Bījak has an extraordinary account of the instrument on which this music is played. The true teacher made it. The mouth is the neck, the ears are the hollow gourds that make the sound resonate. The tongue is a string and the nose a peg. There is even wax to hold the thing together. [Śabda 69, stanzas 1–3](cite://kabir/bijak/69)
+
+The wax is *māyā*, a word that can mean the deceptive power of appearances or our attachment to them. We usually meet this word when something has got too strong a hold on us. “What have you gained by giving up māyā,” Kabīr asks, “if you can’t give up pride?” A man could walk away from his possessions and go on enjoying the thought of what a remarkable man he was to have walked away. [Guru Granth Sahib, ang 1372 · Y7B](cite://kabir/granth/y7b)
+
+Here the instrument seems to need the very stuff that makes things stick. Viśvanāth Siṃh has a beautiful explanation. The wax, he says, is the compassion of the teacher. The song leaves that question open. It does tell us who acquires discernment. Those who set their minds on the musician. [Śabda 69, Bombay pp. 342–44, images 390–92](cite://visvanath-singh/bijak/wax)
+
+The parrot had a tongue too. In the instrument the teacher has made, the ears are part of the equipment for producing sound. What the singer hears as he sings might change his singing.
+
+Two consecutive sayings make the difficulty of practising for the sake of release wonderfully concrete. “The gate of release is narrow, a tenth of a mustard seed. My mind has turned into an elephant. How will it ever get through?” [Guru Granth Sahib, ang 1367 · W8B](cite://kabir/granth/w8b)
+
+There would seem to be a lifetime of work ahead of the pupil, getting the elephant down to size.
+
+“If I meet such a true teacher, pleased to show me favour, the gate of release is wide. I come and go at ease.” [Guru Granth Sahib, ang 1367 · XXH](cite://kabir/granth/xxh)
+
+It is the gate that has changed size.
+
+The name on the weaver’s body can be as lifeless as the stone. Yet the songs ask the weaver to find in a name the means of keeping someone he loves present through every breath. If the teacher can do that much for the pupil, how much can love do to bring the Lord within reach?
 
 ## Whose son was Nanda?
 
@@ -422,6 +548,38 @@ Even a change to the beginning of a word can change which Lord comes into view. 
 
 A verse in the Jaipur manuscript says, “He brings together the unqualified and the qualified.” The singer has just spoken of giving up “I” and “you” and rising beyond the four ranks of society. If I can no longer use a distinction between you and me to settle which of us has access to God, there may be something equally suspect about using a distinction between two ways of speaking of God to settle the same question. [MKV 205 · S157, fol. 209a](cite://kabir/vani/205)
 
+What can it mean to love someone without qualities? In the seventh song of the Bījak the teacher shows the singer the unseeable, the one without qualities. In the very next line the singer meets the Lord of the Raghus in the ease we have been calling *sahaj*. Wherever he looks, there is that same one. [Śabda 7, middle and close](cite://kabir/bijak/7)
+
+We could replace the name Rām everywhere in Kabīr with a word like “the absolute.” It would make some of the denials of birth easier to follow. It would cost us the shock of hearing the name of a royal family at the moment the unseeable becomes visible. We could decide instead that every occurrence of Rām refers to the prince of Ayodhyā. We would then have to explain why one of the singers is so sure that the Creator never married the prince’s wife.
+
+It is worth asking what sort of education a listener would get from learning to sing these poems. To follow the line about the Raghus, he would need to know who Rāma was. To follow the song about the pillar, he would need to know why the boy was in danger. In order to hear everything that happens to Allah in the song of the one light he would need an ear for the language of a Muslim telling how the world began.
+
+On the evidence of the early songs I would teach Kabīr within the history of devotion to Viṣṇu. The names, the stories, the practice of remembrance and the expectation of grace explain too much to be treated as a convenient way of addressing a Hindu audience. The questions about what a true Brahmin knows and what devotion requires of a worshipper are questions someone within that history could ask. We have heard the Bhāgavata ask several of them.
+
+There is a difference between finding a home for the poetry in that history and assigning its author a religious allegiance. The man who calls himself a weaver speaks from a community with a history of its own. The songs can teach the judge how to think about Allah, address a pīr, or ask for life in the name of Allah and Rām together. To decide which of those names he meant in earnest on the basis of his birth would repeat the very mistake he keeps exposing. The best reason to read him alongside a Sufi like Farīd is to find out where their instructions converge and where a pupil would actually have to choose.
+
+## The wedding in the body
+
+There is a cost to being able to address God as someone one loves. A word the poets use for it is *birah*, the suffering of separation.
+
+A woman stands beside the road. She runs up to a traveller. “Say one word about my beloved. When will he come to meet me?” In the same collection of sayings, every vein becomes a string. The body is a lute. Separation plays it day and night. Who could hear that music? Only the heart or the Lord. [Birah kau aṅg, sayings 5, 18 and 20](cite://kabir/sakhi/strings)
+
+In the Granth, separation is a snake that has taken up residence in the mind. No charm works on it. “One parted from Rām cannot live. If he lives, he goes mad.” [Guru Granth Sahib, ang 1368 · SQ6](cite://kabir/granth/sq6)
+
+It would be cruel to tell the woman by the road what the weaver already knows, that the Lord is everywhere. The traveller could be standing right in front of her with excellent news of the beloved and she would still have reason to ask when he was coming. A teaching about the extent of God’s presence leaves open the entire question of the experience of his absence.
+
+In a wedding song under Kabīr’s name the women have at last been asked to sing. “Sing the songs of good fortune. King Rām has come to my house as my husband.” The five elements that make up the body accompany the bridegroom. The altar is prepared in the lotus at the navel. Knowledge of Brahman is recited. And the person who goes away married in the last line is Kabīr. [Guru Granth Sahib, ang 482 · FTT](cite://kabir/granth/ftt)
+
+We have had to ask whether the woman who talks back to Kabīr in the kitchen was his wife. Here we know exactly who the bride is. The change of voice allows the man whose words we have been hearing to take the part of the woman who has to wait. It also gives him a wedding big enough to include the gods and small enough to fit inside his body.
+
+One more turn is possible. In a song addressed to King Rām we hear three accounts of who is there, one after the other. “When I was, you were not. Now you are and I am not. Now you and I have become one.” [Guru Granth Sahib, ang 339 · MFP](cite://kabir/granth/mfp)
+
+If the first sentence were about the existence of God, the singer would have been there before God was. The next words are “Seeing only one, the mind is satisfied.” At the close it is his understanding that has changed. What would it mean for an “I” to disappear while the person who said it is still there to sing?
+
+A couplet makes one such disappearance quite intelligible. “There is nothing of mine in me. Whatever there is belongs to you. When I hand you back what is yours, what does it cost me?” Take away the claim of ownership and you can still hear someone speaking to the owner. [Guru Granth Sahib, ang 1375 · BE0](cite://kabir/granth/be0)
+
+The song goes further. A servant could give back everything he had been entrusted with and still see two people in the room. This singer sees one. It would be as difficult to account for that satisfaction by obedience alone as to account for the wedding by saying that the distinction between the two was a mistake. A single song can bring the mind to rest in seeing one and give the singer a refrain in which he goes on calling to the king.
+
 In a modern performance the singer Prahlad Singh Tipanya makes a bed for the king without qualities. The bed is made of qualities. In the very next breath the temple is empty of its god. Why go on striking the gong? [Prahlad Singh Tipanya, Thāra Rangmahal, Ajab Shahar 178, lines 15–17 in the song transcription](cite://kabir/performance/tipanya)
 
 A bed is an excellent thing to have ready for a guest. It is a poor way of making sure he comes.
@@ -440,9 +598,37 @@ Here the word *loī* returns. The singer has just called out to the people of Ha
 
 In a third song the speaker says he settled in Magahar trusting the Lord. He goes on to say that he received his first vision there and came afterwards to live in Kāśī. “As Magahar, so Kāśī. I have known them as one.” The closing lines take us further still. He has met the Lord who bears the bow. “Rām and Kabīr have become one. No one can tell them apart.” First the two places. Now Rām and Kabīr. [Guru Granth Sahib, ang 969 · FS8](cite://kabir/granth/fs8)[Guru Granth Sahib, ang 969 · FS8](cite://kabir/granth/969-end)
 
+We have heard three songs about the place to die. Elsewhere Kabīr asks what sort of dying can be done while one is still alive.
+
+“The death the whole world fears, the teacher’s word lit up that death.” The people who have never known Rām die over and over. The person who dies in natural ease becomes immortal. By the end of the song, delusion has gone and joy remains. [Guru Granth Sahib, ang 327 · X4K](cite://kabir/granth/x4k)
+
+In another song the word for turning back, which we heard in the account of the breath, keeps returning. Enemies turn into friends. The turmoil in the body turns into the stillness of absorption. The mind turns. “I knew it when I died while living.” [Guru Granth Sahib, ang 326–327 · EM6](cite://kabir/granth/em6)
+
+The song ends, “I am not afraid, and I frighten no one.”
+
+A man who had lost the fear of death could be a very dangerous neighbour. The second half of the line tells us something about the death the singer has in mind that we could never have learnt from the first. The neighbour too has been released from a fear.
+
 The stories of the death ask who may have the body. Hindus want to burn it. Muslims want to bury it. In a song of the Bījak, one party claims the right to cremate Kabīr and the other calls him “my pīr.” Earlier even the great yogi Gorakh, master of the breath, has failed to master what he needed to know. There is a limit to what one can do by holding on to one’s breath. There is a limit to what one can do by holding on to somebody else’s body. [Odisha, p. 393, lines 16–18](cite://abul-fazl/ain/393)[Śabda 90, opening, Gorakh and final couplet](cite://kabir/bijak/90)
 
 In a life prefixed to a printed Bījak, Kabīr has had flowers brought. When the time comes there are flowers to divide and no body. One party burns its share and the other buries its share. Then comes one more line. Kabīr appeared in Mathurā. In the book that so fiercely questions the comings and goings of God, a storyteller has given Kabīr himself the freedom to appear again. [Biographical preface, images 24–25 and 34](cite://visvanath-singh/bijak/end)
+
+The Mughal prince Dārā Shukoh already knew a version of the story about the flowers in the seventeenth century. His account has a cell whose door is opened after the rivals have staked their claims. The prince could include Kabīr among the people who knew God, compose a poem about his teaching and still call the Hindus who came to claim him unbelievers. Reverence for the same man did surprisingly little to secure agreement about who belonged to him. [Belknap, 2020, pp. 170–71 and notes 97–100](cite://gandhi/dara/lamp)
+
+## Where to look for Kabīr
+
+In Banaras, the community at Kabīr Chaurā treats the Bījak as the authoritative voice of the master. Among the followers of Dharamdās in Chhattisgarh a different book has that kind of standing. Its name means the Ocean of Knowledge. It takes the form of a conversation in verse between Kabīr and a merchant, Dharamdās. A manuscript is known from 1737. That dates a copy of the conversation. The date of the merchant himself is disputed. [Pp. 131–32, 140 and n. 75](cite://bangha/shifts/communities)
+
+The difference between the two communities can be heard in the first person of a song. “Where are you looking for me? I am right beside you.”
+
+Who is speaking? In one reading reported from Kabīr Chaurā, God is speaking to Kabīr. In a telling among the followers of Dharamdās, the merchant has sung a song and Kabīr is singing back to him. In the first performance the master is a seeker like the rest of us. In the second the disciple may discover that the one he was seeking is the man singing to him. The historian of the texts, Imre Bangha, records both ways of hearing it. [Pp. 131–32, 140 and n. 75](cite://bangha/shifts/communities)
+
+A modern scholar, Linda Hess, gives an unusually candid account of what she did with the last line. The singers she worked with in Malwa, in central India, had gone through a list of places where they would fail to find the speaker. Temple, mosque, holy mountain. Then they gave their answer. “I am in faith.” [Oxford, 2015, p. 97](cite://hess/bodies/choice)
+
+Hess found another ending in a printed collection. “I am in the breath of the breath.” She practised a form of Buddhist meditation in which she attended to the breath. The second ending spoke to her. She printed it and explained her choice in a note.
+
+A student could have taken her book to the singers hoping to learn how they watched the breath. He would have had a question for the translator.
+
+This is one reason for keeping more than one Kabīr on the shelf. The song with which a great singer can teach us most today may be one we have little reason to put in the mouth of a particular weaver in the fifteenth century. For his history I would start with the early collections and ask what the different lines of transmission have in common. To learn what it has meant to follow him, I would want to hear the merchant’s question and both endings of the song.
 
 ## Supper
 

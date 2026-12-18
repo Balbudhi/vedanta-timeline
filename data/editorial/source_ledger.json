@@ -13062,6 +13062,118 @@
         "kabir"
       ],
       "notes": "Selections with exact loci. Comparison does not imply literary dependence."
+    },
+    {
+      "id": "kabir-study-namdev-granth",
+      "title_iast": "Guru Granth Sahib, songs",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Guru Granth Sahib, songs · https://api.banidb.com/v2/angs/525",
+      "rights_status": "public historical short excerpts or original editorial summaries only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://namdev/granth/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selections with exact loci. Comparison does not imply literary dependence."
+    },
+    {
+      "id": "kabir-study-gorakh-bani",
+      "title_iast": "Gorakh-bāṇī, ed. P. D. Barthwal",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Gorakh-bāṇī, ed. P. D. Barthwal · https://hindi-manuscripts.orient.cas.cz/OLD%20HINDI%20TEXTS/Gorakh%20Bani/Gorakh%20Bani-dev.doc",
+      "rights_status": "public historical short excerpts or original editorial summaries only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://gorakh/bani/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selections with exact loci. Comparison does not imply literary dependence."
+    },
+    {
+      "id": "kabir-study-nair-wisdom",
+      "title_iast": "Translating Wisdom",
+      "source_level": "secondary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Translating Wisdom · https://webfiles.ucpress.edu/oa/9780520975750_WEB.pdf",
+      "rights_status": "public historical short excerpts or original editorial summaries only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://nair/wisdom/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selections with exact loci. Comparison does not imply literary dependence."
+    },
+    {
+      "id": "kabir-study-gandhi-dara",
+      "title_iast": "The Emperor Who Never Was",
+      "source_level": "secondary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "The Emperor Who Never Was · https://macmillan.yale.edu/middleeast/publications/emperor-who-never-was",
+      "rights_status": "public historical short excerpts or original editorial summaries only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://gandhi/dara/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selections with exact loci. Comparison does not imply literary dependence."
+    },
+    {
+      "id": "kabir-study-hess-bodies",
+      "title_iast": "Bodies of Song",
+      "source_level": "secondary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Bodies of Song · https://academic.oup.com/book/9305",
+      "rights_status": "public historical short excerpts or original editorial summaries only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://hess/bodies/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selections with exact loci. Comparison does not imply literary dependence."
+    },
+    {
+      "id": "kabir-study-kabir-sakhi",
+      "title_iast": "Kabīr Granthāvalī, ed. Śyāmsundardās",
+      "source_level": "primary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "Kabīr Granthāvalī, ed. Śyāmsundardās · https://hindisamay.com/kabir-granthawali/saakhi.htm",
+      "rights_status": "public historical short excerpts or original editorial summaries only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://kabir/sakhi/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selections with exact loci. Comparison does not imply literary dependence."
+    },
+    {
+      "id": "kabir-study-lorenzen-legends",
+      "title_iast": "La vida de Kabir en las leyendas",
+      "source_level": "secondary",
+      "source_path": "data/sources/hindi/bhakti/kabir/readings.md",
+      "witness": "La vida de Kabir en las leyendas · https://www.jstor.org/stable/40312397",
+      "rights_status": "public historical short excerpts or original editorial summaries only",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://lorenzen/legends/"
+      ],
+      "review_areas": [
+        "kabir"
+      ],
+      "notes": "Selections with exact loci. Comparison does not imply literary dependence."
     }
   ]
 }
