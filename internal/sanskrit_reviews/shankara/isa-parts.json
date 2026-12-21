@@ -1,0 +1,1754 @@
+{
+  "inputs": {
+    "words.json": "8d92e22ef084a0fdebef3ac9800483da44970fed160504c785f0c31599e6bb4b",
+    "verse7.json": "40889d5b512c827785b422c3f45c9c0ac7e61470f96faef86a320334228849b4"
+  },
+  "patches": [
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 10,
+      "iast": "saḥ",
+      "add": {
+        "parts": [
+          {
+            "form": "sa-",
+            "gloss": "he, that one"
+          },
+          {
+            "form": "-ḥ",
+            "gloss": "nominative singular, dropped here before hi"
+          }
+        ],
+        "affix": "su, omitted before the following consonant"
+      },
+      "evidence": [
+        "41002",
+        "72102",
+        "72106",
+        "61132",
+        "82066",
+        "83015"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 12,
+      "iast": "sarvam",
+      "add": {
+        "parts": [
+          {
+            "form": "sarva",
+            "gloss": "all"
+          },
+          {
+            "form": "-am",
+            "gloss": "neuter singular, the object"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "71024",
+        "61107"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 15,
+      "iast": "ātmā",
+      "add": {
+        "parts": [
+          {
+            "form": "ātman",
+            "gloss": "Self"
+          },
+          {
+            "form": "su → ∅",
+            "gloss": "nominative singular, with the final n lost and a lengthened to ā"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "61068",
+        "64008",
+        "82007"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 25,
+      "iast": "kim",
+      "add": {
+        "parts": [
+          {
+            "form": "kim",
+            "gloss": "what"
+          },
+          {
+            "form": "su → ∅",
+            "gloss": "no separate ending in the neuter singular"
+          }
+        ],
+        "affix": "su drops in the neuter nominative singular"
+      },
+      "evidence": [
+        "41002",
+        "71023"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 26,
+      "iast": "idam",
+      "add": {
+        "parts": [
+          {
+            "form": "idam",
+            "gloss": "this"
+          },
+          {
+            "form": "su → ∅",
+            "gloss": "no separate ending in the neuter singular"
+          }
+        ],
+        "affix": "su drops in the neuter nominative singular"
+      },
+      "evidence": [
+        "41002",
+        "71023"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 27,
+      "iast": "sarvam",
+      "add": {
+        "parts": [
+          {
+            "form": "sarva",
+            "gloss": "all"
+          },
+          {
+            "form": "-am",
+            "gloss": "neuter singular, the subject or what is said of it"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "71024",
+        "61107"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 28,
+      "iast": "yat",
+      "add": {
+        "parts": [
+          {
+            "form": "yad",
+            "gloss": "what, which"
+          },
+          {
+            "form": "su → ∅",
+            "gloss": "no separate ending in the neuter singular"
+          }
+        ],
+        "affix": "su drops in the neuter nominative singular"
+      },
+      "evidence": [
+        "41002",
+        "71023",
+        "82039",
+        "84055",
+        "84056"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 29,
+      "iast": "kim",
+      "add": {
+        "parts": [
+          {
+            "form": "kim",
+            "gloss": "what"
+          },
+          {
+            "form": "su → ∅",
+            "gloss": "no separate ending in the neuter singular"
+          }
+        ],
+        "affix": "su drops in the neuter nominative singular"
+      },
+      "evidence": [
+        "41002",
+        "71023"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 31,
+      "iast": "yat",
+      "add": {
+        "parts": [
+          {
+            "form": "yad",
+            "gloss": "what, which"
+          },
+          {
+            "form": "su → ∅",
+            "gloss": "no separate ending in the neuter singular"
+          }
+        ],
+        "affix": "su drops in the neuter nominative singular"
+      },
+      "evidence": [
+        "41002",
+        "71023",
+        "82039",
+        "84055",
+        "84056"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 32,
+      "iast": "kim",
+      "add": {
+        "parts": [
+          {
+            "form": "kim",
+            "gloss": "what"
+          },
+          {
+            "form": "su → ∅",
+            "gloss": "no separate ending in the neuter singular"
+          }
+        ],
+        "affix": "su drops in the neuter nominative singular"
+      },
+      "evidence": [
+        "41002",
+        "71023"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 36,
+      "iast": "jagat",
+      "add": {
+        "parts": [
+          {
+            "form": "jagat",
+            "gloss": "what moves"
+          },
+          {
+            "form": "su → ∅",
+            "gloss": "no separate ending in the neuter singular"
+          }
+        ],
+        "affix": "su drops in the neuter nominative singular"
+      },
+      "evidence": [
+        "41002",
+        "71023",
+        "82039",
+        "84055",
+        "84056"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 37,
+      "iast": "tat",
+      "add": {
+        "parts": [
+          {
+            "form": "tad",
+            "gloss": "that"
+          },
+          {
+            "form": "su → ∅",
+            "gloss": "no separate ending in the neuter singular"
+          }
+        ],
+        "affix": "su drops in the neuter nominative singular"
+      },
+      "evidence": [
+        "41002",
+        "71023",
+        "82039",
+        "84055",
+        "84056"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 38,
+      "iast": "sarvam",
+      "add": {
+        "parts": [
+          {
+            "form": "sarva",
+            "gloss": "all"
+          },
+          {
+            "form": "-am",
+            "gloss": "neuter singular, the subject or what is said of it"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "71024",
+        "61107"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 43,
+      "iast": "aham",
+      "add": {
+        "parts": [
+          {
+            "form": "aha-",
+            "gloss": "first person, the speaker"
+          },
+          {
+            "form": "-am",
+            "gloss": "nominative singular"
+          }
+        ],
+        "affix": "am in place of su, with the pronoun base aha-"
+      },
+      "evidence": [
+        "41002",
+        "71028",
+        "72090",
+        "72091",
+        "72094",
+        "61107"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 45,
+      "iast": "idam",
+      "add": {
+        "parts": [
+          {
+            "form": "idam",
+            "gloss": "this"
+          },
+          {
+            "form": "su → ∅",
+            "gloss": "no separate ending in the neuter singular"
+          }
+        ],
+        "affix": "su drops in the neuter nominative singular"
+      },
+      "evidence": [
+        "41002",
+        "71023"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 46,
+      "iast": "sarvam",
+      "add": {
+        "parts": [
+          {
+            "form": "sarva",
+            "gloss": "all"
+          },
+          {
+            "form": "-am",
+            "gloss": "neuter singular, the subject or what is said of it"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "71024",
+        "61107"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 50,
+      "iast": "idam",
+      "add": {
+        "parts": [
+          {
+            "form": "idam",
+            "gloss": "this"
+          },
+          {
+            "form": "su → ∅",
+            "gloss": "no separate ending in the neuter singular"
+          }
+        ],
+        "affix": "su drops in the neuter nominative singular"
+      },
+      "evidence": [
+        "41002",
+        "71023"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 51,
+      "iast": "sarvam",
+      "add": {
+        "parts": [
+          {
+            "form": "sarva",
+            "gloss": "all"
+          },
+          {
+            "form": "-am",
+            "gloss": "neuter singular, the subject or what is said of it"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "71024",
+        "61107"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 56,
+      "iast": "yathā",
+      "add": {
+        "parts": [
+          {
+            "form": "ya-",
+            "gloss": "which"
+          },
+          {
+            "form": "-thā",
+            "gloss": "in that manner"
+          }
+        ],
+        "affix": "thāl, marking the manner of an action"
+      },
+      "evidence": [
+        "53002",
+        "53023",
+        "72102"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 66,
+      "iast": "tadvat",
+      "add": {
+        "affix": "vati, marking similarity between actions"
+      },
+      "evidence": [
+        "51115"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 73,
+      "iast": "jagat",
+      "add": {
+        "parts": [
+          {
+            "form": "jagat",
+            "gloss": "the world"
+          },
+          {
+            "form": "su → ∅",
+            "gloss": "no separate ending in the neuter singular"
+          }
+        ],
+        "affix": "su drops in the neuter nominative singular"
+      },
+      "evidence": [
+        "41002",
+        "71023",
+        "82039"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 80,
+      "iast": "sarvam",
+      "add": {
+        "parts": [
+          {
+            "form": "sarva",
+            "gloss": "all"
+          },
+          {
+            "form": "-am",
+            "gloss": "neuter singular, the subject or what is said of it"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "71024",
+        "61107"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 92,
+      "iast": "adhikāraḥ",
+      "add": {
+        "parts": [
+          {
+            "form": "adhikāra",
+            "gloss": "qualification"
+          },
+          {
+            "form": "-ḥ",
+            "gloss": "nominative singular, marking the one named"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "23046",
+        "82066",
+        "83015"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 99,
+      "iast": "arthaḥ",
+      "add": {
+        "parts": [
+          {
+            "form": "artha",
+            "gloss": "meaning"
+          },
+          {
+            "form": "-ḥ",
+            "gloss": "nominative singular, marking the one named"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "23046",
+        "82066",
+        "83015"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 104,
+      "iast": "putraḥ",
+      "add": {
+        "parts": [
+          {
+            "form": "putra",
+            "gloss": "son"
+          },
+          {
+            "form": "-ḥ",
+            "gloss": "nominative singular, marking the one named"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "23046",
+        "82066",
+        "83015"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 108,
+      "iast": "ātmānam",
+      "add": {
+        "parts": [
+          {
+            "form": "ātmān-",
+            "gloss": "oneself, the strengthened form of ātman"
+          },
+          {
+            "form": "-am",
+            "gloss": "the one protected"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "23002",
+        "64008"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 110,
+      "iast": "ataḥ",
+      "add": {
+        "parts": [
+          {
+            "form": "a-",
+            "gloss": "this, in place of etad"
+          },
+          {
+            "form": "-taḥ",
+            "gloss": "from, hence"
+          }
+        ]
+      },
+      "evidence": [
+        "53002",
+        "53005",
+        "53007",
+        "82066",
+        "83015"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 113,
+      "iast": "ayam",
+      "add": {
+        "parts": [
+          {
+            "form": "ay-",
+            "gloss": "this, masculine form of the pronoun"
+          },
+          {
+            "form": "-am",
+            "gloss": "retained part of the pronoun itself, not an accusative ending"
+          }
+        ],
+        "affix": "su drops after the final consonant"
+      },
+      "evidence": [
+        "41002",
+        "72108",
+        "72111",
+        "61068"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 115,
+      "iast": "arthaḥ",
+      "add": {
+        "parts": [
+          {
+            "form": "artha",
+            "gloss": "meaning"
+          },
+          {
+            "form": "-ḥ",
+            "gloss": "nominative singular, marking the one named"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "23046",
+        "82066",
+        "83015"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 120,
+      "iast": "tvam",
+      "add": {
+        "parts": [
+          {
+            "form": "tva-",
+            "gloss": "second person, the one addressed"
+          },
+          {
+            "form": "-am",
+            "gloss": "nominative singular"
+          }
+        ],
+        "affix": "am in place of su, with the pronoun base tva-"
+      },
+      "evidence": [
+        "41002",
+        "71028",
+        "72090",
+        "72091",
+        "72094",
+        "61107"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 130,
+      "iast": "dhanam",
+      "add": {
+        "parts": [
+          {
+            "form": "dhana",
+            "gloss": "wealth"
+          },
+          {
+            "form": "-am",
+            "gloss": "neuter singular, the object"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "71024",
+        "61107"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 131,
+      "iast": "kasya",
+      "add": {
+        "parts": [
+          {
+            "form": "ka-",
+            "gloss": "who, someone with cit"
+          },
+          {
+            "form": "-sya",
+            "gloss": "of"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "72103",
+        "71012"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 136,
+      "iast": "dhanam",
+      "add": {
+        "parts": [
+          {
+            "form": "dhana",
+            "gloss": "wealth"
+          },
+          {
+            "form": "-am",
+            "gloss": "neuter singular, the object"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "71024",
+        "61107"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 140,
+      "iast": "arthaḥ",
+      "add": {
+        "parts": [
+          {
+            "form": "artha",
+            "gloss": "meaning"
+          },
+          {
+            "form": "-ḥ",
+            "gloss": "nominative singular, marking the one named"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "23046",
+        "82066",
+        "83015"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 144,
+      "iast": "nipātaḥ",
+      "add": {
+        "parts": [
+          {
+            "form": "nipāta",
+            "gloss": "particle"
+          },
+          {
+            "form": "-ḥ",
+            "gloss": "nominative singular, marking the one named"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "23046",
+        "82066",
+        "83015"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 151,
+      "iast": "dhanam",
+      "add": {
+        "parts": [
+          {
+            "form": "dhana",
+            "gloss": "wealth"
+          },
+          {
+            "form": "-am",
+            "gloss": "neuter singular, the subject or what is said of it"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "71024",
+        "61107"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 155,
+      "iast": "kasya",
+      "add": {
+        "parts": [
+          {
+            "form": "ka-",
+            "gloss": "who, someone with cit"
+          },
+          {
+            "form": "-sya",
+            "gloss": "of"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "72103",
+        "71012"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 157,
+      "iast": "dhanam",
+      "add": {
+        "parts": [
+          {
+            "form": "dhana",
+            "gloss": "wealth"
+          },
+          {
+            "form": "-am",
+            "gloss": "neuter singular, the subject or what is said of it"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "71024",
+        "61107"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 159,
+      "iast": "yat",
+      "add": {
+        "parts": [
+          {
+            "form": "yad",
+            "gloss": "what, which"
+          },
+          {
+            "form": "su → ∅",
+            "gloss": "no separate ending in the neuter singular"
+          }
+        ],
+        "affix": "su drops in the neuter nominative singular"
+      },
+      "evidence": [
+        "41002",
+        "71023",
+        "82039",
+        "84056"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 161,
+      "iast": "ātmā",
+      "add": {
+        "parts": [
+          {
+            "form": "ātman",
+            "gloss": "Self"
+          },
+          {
+            "form": "su → ∅",
+            "gloss": "nominative singular, with the final n lost and a lengthened to ā"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "61068",
+        "64008",
+        "82007"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 163,
+      "iast": "idam",
+      "add": {
+        "parts": [
+          {
+            "form": "idam",
+            "gloss": "this"
+          },
+          {
+            "form": "su → ∅",
+            "gloss": "no separate ending in the neuter singular"
+          }
+        ],
+        "affix": "su drops in the neuter nominative singular"
+      },
+      "evidence": [
+        "41002",
+        "71023"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 164,
+      "iast": "sarvam",
+      "add": {
+        "parts": [
+          {
+            "form": "sarva",
+            "gloss": "all"
+          },
+          {
+            "form": "-am",
+            "gloss": "neuter singular, the subject or what is said of it"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "71024",
+        "61107"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 167,
+      "iast": "sarvam",
+      "add": {
+        "parts": [
+          {
+            "form": "sarva",
+            "gloss": "all"
+          },
+          {
+            "form": "-am",
+            "gloss": "neuter singular, the subject or what is said of it"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "71024",
+        "61107"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 169,
+      "iast": "ataḥ",
+      "add": {
+        "parts": [
+          {
+            "form": "a-",
+            "gloss": "this, in place of etad"
+          },
+          {
+            "form": "-taḥ",
+            "gloss": "from, hence"
+          }
+        ]
+      },
+      "evidence": [
+        "53002",
+        "53005",
+        "53007",
+        "82066",
+        "83015"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 172,
+      "iast": "idam",
+      "add": {
+        "parts": [
+          {
+            "form": "idam",
+            "gloss": "this"
+          },
+          {
+            "form": "su → ∅",
+            "gloss": "no separate ending in the neuter singular"
+          }
+        ],
+        "affix": "su drops in the neuter nominative singular"
+      },
+      "evidence": [
+        "41002",
+        "71023"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 173,
+      "iast": "sarvam",
+      "add": {
+        "parts": [
+          {
+            "form": "sarva",
+            "gloss": "all"
+          },
+          {
+            "form": "-am",
+            "gloss": "neuter singular, the subject or what is said of it"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "71024",
+        "61107"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 174,
+      "iast": "ātmā",
+      "add": {
+        "parts": [
+          {
+            "form": "ātman",
+            "gloss": "Self"
+          },
+          {
+            "form": "su → ∅",
+            "gloss": "nominative singular, with the final n lost and a lengthened to ā"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "61068",
+        "64008",
+        "82007"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 177,
+      "iast": "sarvam",
+      "add": {
+        "parts": [
+          {
+            "form": "sarva",
+            "gloss": "all"
+          },
+          {
+            "form": "-am",
+            "gloss": "neuter singular, the subject or what is said of it"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "71024",
+        "61107"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 178,
+      "iast": "ataḥ",
+      "add": {
+        "parts": [
+          {
+            "form": "a-",
+            "gloss": "this, in place of etad"
+          },
+          {
+            "form": "-taḥ",
+            "gloss": "from, hence"
+          }
+        ]
+      },
+      "evidence": [
+        "53002",
+        "53005",
+        "53007",
+        "82066",
+        "83015"
+      ]
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 184,
+      "iast": "arthaḥ",
+      "add": {
+        "parts": [
+          {
+            "form": "artha",
+            "gloss": "meaning"
+          },
+          {
+            "form": "-ḥ",
+            "gloss": "nominative singular, marking the one named"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "23046",
+        "82066",
+        "83015"
+      ]
+    },
+    {
+      "id": "IS_C01_V07_B01",
+      "i": 7,
+      "iast": "tāni",
+      "add": {
+        "parts": [
+          {
+            "form": "ta-",
+            "gloss": "that"
+          },
+          {
+            "form": "-āni",
+            "gloss": "neuter plural, referring to those beings"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "72102",
+        "71020",
+        "71072",
+        "64008"
+      ]
+    },
+    {
+      "id": "IS_C01_V07_B01",
+      "i": 12,
+      "iast": "ātmā",
+      "add": {
+        "parts": [
+          {
+            "form": "ātman",
+            "gloss": "Self"
+          },
+          {
+            "form": "su → ∅",
+            "gloss": "nominative singular, with the final n lost and a lengthened to ā"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "61068",
+        "64008",
+        "82007"
+      ]
+    },
+    {
+      "id": "IS_C01_V07_B01",
+      "i": 15,
+      "iast": "ātmā",
+      "add": {
+        "parts": [
+          {
+            "form": "ātman",
+            "gloss": "Self"
+          },
+          {
+            "form": "su → ∅",
+            "gloss": "nominative singular, with the final n lost and a lengthened to ā"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "61068",
+        "64008",
+        "82007"
+      ]
+    },
+    {
+      "id": "IS_C01_V07_B01",
+      "i": 26,
+      "iast": "kaḥ",
+      "add": {
+        "parts": [
+          {
+            "form": "ka-",
+            "gloss": "what"
+          },
+          {
+            "form": "-ḥ",
+            "gloss": "nominative singular, marking the one named"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "23046",
+        "82066",
+        "83015",
+        "72103"
+      ]
+    },
+    {
+      "id": "IS_C01_V07_B01",
+      "i": 28,
+      "iast": "kaḥ",
+      "add": {
+        "parts": [
+          {
+            "form": "ka-",
+            "gloss": "what"
+          },
+          {
+            "form": "-ḥ",
+            "gloss": "nominative singular, marking the one named"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "23046",
+        "82066",
+        "83015",
+        "72103"
+      ]
+    },
+    {
+      "id": "IS_C01_V07_B01",
+      "i": 43,
+      "iast": "kaḥ",
+      "add": {
+        "parts": [
+          {
+            "form": "ka-",
+            "gloss": "what"
+          },
+          {
+            "form": "-ḥ",
+            "gloss": "nominative singular, marking the one named"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "23046",
+        "82066",
+        "83015",
+        "72103"
+      ]
+    },
+    {
+      "id": "IS_C01_V07_B01",
+      "i": 45,
+      "iast": "kaḥ",
+      "add": {
+        "parts": [
+          {
+            "form": "ka-",
+            "gloss": "what"
+          },
+          {
+            "form": "-ḥ",
+            "gloss": "nominative singular, marking the one named"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "23046",
+        "82066",
+        "83015",
+        "72103"
+      ]
+    },
+    {
+      "id": "IS_C01_V07_I01",
+      "i": 0,
+      "iast": "imam",
+      "add": {
+        "parts": [
+          {
+            "form": "ima-",
+            "gloss": "this"
+          },
+          {
+            "form": "-am",
+            "gloss": "accusative singular, agreeing with the object artham"
+          }
+        ],
+        "affix": "am, with the masculine pronoun form ima-"
+      },
+      "evidence": [
+        "41002",
+        "72102",
+        "72109",
+        "61107"
+      ]
+    },
+    {
+      "id": "IS_C01_V07_I01",
+      "i": 2,
+      "iast": "artham",
+      "add": {
+        "parts": [
+          {
+            "form": "artha",
+            "gloss": "point, meaning"
+          },
+          {
+            "form": "-am",
+            "gloss": "accusative singular, the object of āha"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "61107"
+      ]
+    },
+    {
+      "id": "IS_C01_V07_I01",
+      "i": 3,
+      "iast": "anyaḥ",
+      "add": {
+        "parts": [
+          {
+            "form": "anya",
+            "gloss": "another"
+          },
+          {
+            "form": "-ḥ",
+            "gloss": "nominative singular, marking the one named"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "23046",
+        "82066",
+        "83015"
+      ]
+    },
+    {
+      "id": "IS_C01_V07_I01",
+      "i": 5,
+      "iast": "mantraḥ",
+      "add": {
+        "parts": [
+          {
+            "form": "mantra",
+            "gloss": "mantra"
+          },
+          {
+            "form": "-ḥ",
+            "gloss": "nominative singular, marking the one named"
+          }
+        ]
+      },
+      "evidence": [
+        "41002",
+        "23046",
+        "82066",
+        "83015"
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 110,
+      "iast": "ataḥ",
+      "was": {
+        "stem": "idam"
+      },
+      "set": {
+        "stem": "etad"
+      },
+      "evidence": [
+        "53003",
+        "53005",
+        "53007"
+      ],
+      "reason": "Kāśikā at 5.3.5 explicitly gives ataḥ and atra under etad. The base idam takes i under 5.3.3."
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 169,
+      "iast": "ataḥ",
+      "was": {
+        "stem": "idam"
+      },
+      "set": {
+        "stem": "etad"
+      },
+      "evidence": [
+        "53003",
+        "53005",
+        "53007"
+      ],
+      "reason": "Kāśikā at 5.3.5 explicitly gives ataḥ and atra under etad. The base idam takes i under 5.3.3."
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 178,
+      "iast": "ataḥ",
+      "was": {
+        "stem": "idam"
+      },
+      "set": {
+        "stem": "etad"
+      },
+      "evidence": [
+        "53003",
+        "53005",
+        "53007"
+      ],
+      "reason": "Kāśikā at 5.3.5 explicitly gives ataḥ and atra under etad. The base idam takes i under 5.3.3."
+    }
+  ],
+  "evidence": {
+    "41002": {
+      "sutra": "स्वौजसमौट्छष्टाभ्याम्भिस्ङेभ्याम्भ्यस्ङसिभ्याम्भ्यस्ङसोसाङ्ङ्योस्सुप्",
+      "source": "Aṣṭādhyāyī and Kāśikā 4.1.2",
+      "sutra_lines": [
+        1252
+      ],
+      "kashika": "ङ्याप्प्रातिपदिकादित्यधिकृतम्। ङ्याप्प्रातिपदिकात् स्वादयः प्रत्यया भवन्ति। उकारादयोऽनुबन्धा यथायोगमुच्चारणविशेषणार्थाः। औटष्टकारःसुडिति प्रत्याहारग्रहणार्थः। पकारः सुबिति प्रत्याहारार्थः। संख्या कर्मादयश्च स्वादीनामर्थाः शास्त्रान्तरेण विहिताः, तेन सहास्यैकवाक्यता। ङ्यन्तात् तावत् — कुमारी। गौरी। शार्ङ्गरवी। ङीब्ङीष्ङ"
+    },
+    "72102": {
+      "sutra": "त्यदादीनामः",
+      "source": "Aṣṭādhyāyī and Kāśikā 7.2.102",
+      "sutra_lines": [
+        3381
+      ],
+      "kashika": "त्यदित्येवमादीनामकारादेशो भवति विभक्तौ परतः। त्यद् — स्यः, त्यौ, त्ये। तद् — सः, तौ, ते। यद् — यः, यौ, ये। एतद् — एषः, एतौ, एते। इदम् — अयम्, इमौ, इमे। अदस् — असौ, अमू, अमी। द्वि — द्वौ, द्वाभ्याम्। द्विपर्यन्तानां त्यदादीनामत्वमिष्यते। इह न भवति — भवत् — भवान्। संज्ञोपसर्जनीभूतास्त्यदादयः पाठादेव पर्युदस्ता इतीह न भवत"
+    },
+    "72106": {
+      "sutra": "तदोः सः सावनन्त्ययोः",
+      "source": "Aṣṭādhyāyī and Kāśikā 7.2.106",
+      "sutra_lines": [
+        3385
+      ],
+      "kashika": "त्यदादीनां तकारदकारयोरनन्त्ययोः सकारादेशो भवति सौ परतः। त्यद् — स्यः। तद् — सः। एतद् — एषः। अदस् — असौ। अनन्त्ययोरिति किम्? हे स। सा॥"
+    },
+    "61132": {
+      "sutra": "एतत्तदोः सुलोपोऽकोरनञ्समासे हलि",
+      "source": "Aṣṭādhyāyī and Kāśikā 6.1.132",
+      "sutra_lines": [
+        2572
+      ],
+      "kashika": "एतत्तदौ यावककारौ नञ्समासे न वर्तते तयोर्यः सुशब्दः, कश्च तयोः सुशब्दः ? यस्तदर्थेन संबद्धः, तस्य संहितायां विषये हलि परतो लोपो भवति। एष ददाति। स ददाति। एष भुङ्क्ते। स भुङ्क्ते। एतत्तदोरिति किम् ? यो ददाति। यो भुङ्क्ते। सुग्रहणं किम् ? एतौ गावौ चरतः। अकोरिति किम् ? एषको ददाति। सको ददाति। <<तन्मध्यपतितस्तद्ग्रहणेन गृह्यत"
+    },
+    "82066": {
+      "sutra": "ससजुषो रुः",
+      "source": "Aṣṭādhyāyī and Kāśikā 8.2.66",
+      "sutra_lines": [
+        3754
+      ],
+      "kashika": "सकारान्तस्य पदस्य सजुष् इत्येतस्य च रुर्भवति। सकारान्तस्य — अग्निरत्र। वायुरत्र। सजुषः — स॒जू॑र्ऋ॒तु॑भिः॒ (मै०सं० २.८.१.)। स॒जूर्दे॒वेभिः॑ (ऋ०७.३४.१५)। जुषेः क्विपि सपूर्वस्य रूपमेतत्॥"
+    },
+    "83015": {
+      "sutra": "खरवसानयोर्विसर्जनीयः",
+      "source": "Aṣṭādhyāyī and Kāśikā 8.3.15",
+      "sutra_lines": [
+        3811
+      ],
+      "kashika": "र इति वर्तते। रेफान्तस्य पदस्य खरि परतोऽवसाने च विसर्जनीयादेशो भवति। वृक्षश्छादयति। प्लक्षश्छादयति। वृक्षस्तरति। प्लक्षस्तरति। अवसाने — वृक्षः। प्लक्षः। खरवसानयोरिति किम्? अग्निर्नयति। वायुर्नयति। इह नृकुट्यां भवो नार्कुटः, नृपतेरपत्यं नार्पत्य इति वृद्धेर्बहिरङ्गलक्षणत्वात् तदाश्रयस्य रेफस्य <<असिद्धं बहिरङ्गम्०>> इत्"
+    },
+    "71024": {
+      "sutra": "अतोऽम्",
+      "source": "Aṣṭādhyāyī and Kāśikā 7.1.24",
+      "sutra_lines": [
+        3200
+      ],
+      "kashika": "अकारान्ताद् नपुंसकादुत्तरयोः स्वमोरमित्ययमादेशो भवति। कुण्डं तिष्ठति। कुण्डं पश्य। वनम्। पीठम् । मकारः कस्माद् न क्रियते? दीर्घत्वं [[७.३.१०२]] प्राप्नोति॥"
+    },
+    "61107": {
+      "sutra": "अमि पूर्वः",
+      "source": "Aṣṭādhyāyī and Kāśikā 6.1.107",
+      "sutra_lines": [
+        2547
+      ],
+      "kashika": "अक इत्येव। अमि परतोऽकः पूर्वपरयोः स्थाने पूर्वरूपम् एकादेशो भवति। वृक्षम्। प्लक्षम्। अग्निम्। वायुम्। पूर्वग्रहणं किम् ? पूर्व एव यथा स्यात्, पूर्वसवर्णोऽन्तरतमो मा भूदिति, कुमारीमित्यत्र हि त्रिमात्रः स्यात्। वा छन्दसीत्येव — शमीं॑ च(काठ० सं० ३६.६), शम्यं च। गौरीं च, गौ॒र्यं॑(ऋ०४.१२.६) च॥"
+    },
+    "61068": {
+      "sutra": "हल्ङ्याब्भ्यो दीर्घात् सुतिस्यपृक्तं हल्",
+      "source": "Aṣṭādhyāyī and Kāśikā 6.1.68",
+      "sutra_lines": [
+        2508
+      ],
+      "kashika": "लोप इति वर्तते। तदिह लौकिकेनार्थेनार्थवत् कर्मसाधनं द्रष्टव्यम्। लुप्यत इति लोपः। हलन्ताद् ङ्यन्तादाबन्तात् च दीर्घात् परं सु ति सि इत्येतदपृक्तं  हल् लुप्यते। हलन्तात् सुलोपः — राजा। तक्षा। उखास्रत्। पर्णध्वत्। ङ्यन्तात् — कुमारी। गौरी। शार्ङ्गरवी। आबन्तात् — खट्वा। बहुराजा। कारीषगन्ध्या। हलन्तादेव तिलोपः सिलोपश्च। तत"
+    },
+    "64008": {
+      "sutra": "सर्वनामस्थाने चासम्बुद्धौ",
+      "source": "Aṣṭādhyāyī and Kāśikā 6.4.8",
+      "sutra_lines": [
+        3009
+      ],
+      "kashika": "सर्वनामस्थाने च परतोऽसंबुद्धौ नोपधाया दीर्घो भवति। राजा, राजानौ, राजानः। राजानम्, राजानौ। सामानि तिष्ठन्ति। सामानि पश्य। सर्वनामस्थान इति किम्? राजनि। सामनि। असंबुद्धाविति किम्? हे राजन्। हे तक्षन्॥"
+    },
+    "82007": {
+      "sutra": "नलोपः प्रातिपदिकान्तस्य",
+      "source": "Aṣṭādhyāyī and Kāśikā 8.2.7",
+      "sutra_lines": [
+        3695
+      ],
+      "kashika": "पदस्येति वर्तते। प्रातिपदिकस्य पदस्य योऽन्त्यो नकारस्तस्य लोपो भवति। राजा। राजभ्याम्। राजभिः। राजता। राजतरः। राजतमः। प्रातिपदिकग्रहणं किम् ? अह॒न्नहि॑म् (ऋ० १.३२.२)। अन्तग्रहणं किम्? राजानौ। राजानः। प्रातिपदिकग्रहणमसमस्तमेव <<सुपां सुलुक्०>>[[७.१.३९]] इति षष्ठ्या लुका निर्दिष्टम्॥ अह्नो नलोपप्रतिषेधो वक्तव्यः॥ अहः। अहो"
+    },
+    "71023": {
+      "sutra": "स्वमोर्नपुंसकात्",
+      "source": "Aṣṭādhyāyī and Kāśikā 7.1.23",
+      "sutra_lines": [
+        3199
+      ],
+      "kashika": "सु अम् इत्येतयोर्नपुंसकादुत्तरयोर्लुग् भवति। दधि तिष्ठति। दधि पश्य। मधु तिष्ठति। मधु पश्य। त्रपु। जतु। तद् ब्राह्मणकुलमित्यत्र लुका त्यदाद्यत्वं [[७.२.१०२]] बाध्यते पूर्वविप्रतिषेधेन,नित्यत्वाद् वा। लुको हि निमित्तम् <<अतोऽम्>>[[७.१.२४]] इति लक्षणान्तरेण विहन्यते, न पुनस्त्यदाद्यत्वेनैव। <<यस्य च लक्षणान्तरेण निमित्तं "
+    },
+    "82039": {
+      "sutra": "झलां जशोऽन्ते",
+      "source": "Aṣṭādhyāyī and Kāśikā 8.2.39",
+      "sutra_lines": [
+        3727
+      ],
+      "kashika": "झलां जश आदेशा भवन्ति पदस्यान्ते वर्तमानानाम्। वागत्र। श्वलिडत्र। अग्निचिदत्र। त्रिष्टुबत्र। अन्तग्रहणं झलीत्येतस्य निवृत्त्यर्थम्। वस्ता। वस्तव्यम्॥"
+    },
+    "84055": {
+      "sutra": "खरि च",
+      "source": "Aṣṭādhyāyī and Kāśikā 8.4.55",
+      "sutra_lines": [
+        3970
+      ],
+      "kashika": "खरि च परतो झलां चरादेशो भवति। जश्ग्रहणं नानुवर्तते पूर्वसूत्रे चानुकृष्टत्वात्। भेत्ता। भेत्तुम्। भेत्तव्यम्। युयुत्सते। आरिप्सते। आलिप्सते॥"
+    },
+    "84056": {
+      "sutra": "वाऽवसाने",
+      "source": "Aṣṭādhyāyī and Kāśikā 8.4.56",
+      "sutra_lines": [
+        3971
+      ],
+      "kashika": "झलां चरिति वर्तते। अवसाने वर्तमानानां झलां वा चरादेशो भवति। वाक् ,वाग्। त्वक्, त्वग्। श्वलिट्, श्वलिड्। त्रिष्टुप्, त्रिष्टुब्॥"
+    },
+    "71028": {
+      "sutra": "ङे प्रथमयोरम्",
+      "source": "Aṣṭādhyāyī and Kāśikā 7.1.28",
+      "sutra_lines": [
+        3204
+      ],
+      "kashika": "ङे इत्यविभक्तिकोऽयं निर्देशः। ङ इत्येतस्य प्रथमयोश्च विभक्त्योः प्रथमाद्वितीययोर्युष्मदस्मद्भ्यामुत्तरयोरमित्ययमादेशो भवति। तुभ्यं दीयते। मह्यं दीयते। प्रथमयोः — त्वम्। अहम्। युवाम्। आवाम्। यूयम्। वयम्। त्वाम्। माम्। युवाम्। आवाम्॥"
+    },
+    "72090": {
+      "sutra": "शेषे लोपः",
+      "source": "Aṣṭādhyāyī and Kāśikā 7.2.90",
+      "sutra_lines": [
+        3369
+      ],
+      "kashika": "शेषे विभक्तौ युष्मदस्मदोर्लोपो भवति। कश्च शेषः? यत्राकारो यकारश्च न विहितः।\n\nपञ्चम्याश्च चतुर्थ्याश्च षष्ठीप्रथमयोरपि।\n\nयान्यद्विवचनान्यत्र तेषु लोपो विधीयते॥\n\nत्वम्। अहम् । यूयम्। वयम्। तुभ्यम्। मह्यम्। युष्मभ्यम्। अस्मभ्यम्। त्वत्। मत्। युष्मत्। अस्मत्। तव। मम। युष्माकम्। अस्माकम्। शेषग्रहणं विस्पष्टार्थम्। शेषे लोपे"
+    },
+    "72091": {
+      "sutra": "मपर्यन्तस्य",
+      "source": "Aṣṭādhyāyī and Kāśikā 7.2.91",
+      "sutra_lines": [
+        3370
+      ],
+      "kashika": "मपर्यन्तस्येत्ययमधिकारः। यदित ऊर्ध्वमनुक्रमिष्यामो मपर्यन्तस्येत्येवं तद् वेदितव्यम्। वक्ष्यति — <<युवावौ द्विवचने>> [[७.२.९२]] — युवाम्। आवाम्। मपर्यन्तस्येति किम्? युवकाम्, आवकामिति साकच्कस्य मा भूत्। <<त्वमावेकवचने>> [[७.२.९७]] — त्वया। मया। मपर्यन्तस्येति किम्? सर्वस्य मा भूत्। तथा च सति त्वमयोरकारस्य <<योऽचि>> [[७"
+    },
+    "72094": {
+      "sutra": "त्वाहौ सौ",
+      "source": "Aṣṭādhyāyī and Kāśikā 7.2.94",
+      "sutra_lines": [
+        3373
+      ],
+      "kashika": "युष्मदस्मदोर्मपर्यन्तस्य सौ परे त्व अह इत्येतावादेशौ भवतः। त्वम्। अहम्। परमत्वम्। परमाहम्। अतित्वम्। अत्यहम्॥"
+    },
+    "53002": {
+      "sutra": "किंसर्वनामबहुभ्योऽद्व्यादिभ्यः",
+      "source": "Aṣṭādhyāyī and Kāśikā 5.3.2",
+      "sutra_lines": [
+        2163
+      ],
+      "kashika": "प्राग् दिश इत्येव। किमः सर्वनाम्नो बहुशब्दात् च प्राग् दिशः प्रत्यया वेदितव्याः। सर्वनामत्वात् प्राप्ते ग्रहणे द्व्यादिपर्युदासः क्रियते। कुतः। कुत्र। यतः। यत्र। ततः। तत्र। बहुतः। बहुत्र। अद्व्यादिभ्य इति किम् ? द्वाभ्याम्। द्वयोः। प्रकृतिपरिसंख्यानं किम् ? वृक्षात्। वृक्षे। प्राग् दिश इत्येव — वैयाकरणपाशः। सर्वनामत्वा"
+    },
+    "53023": {
+      "sutra": "प्रकारवचने थाल्",
+      "source": "Aṣṭādhyāyī and Kāśikā 5.3.23",
+      "sutra_lines": [
+        2184
+      ],
+      "kashika": "<<किंसर्वनामबहुभ्योऽद्व्यादिभ्यः>> [[५.३.२]] इति वर्तते। सप्तम्या इति काल इति च निवृत्तम्। सामान्यस्य भेदको विशेषः प्रकारः। प्रकृत्यर्थविशेषणं चैतत्। प्रकारवृत्तिभ्यः किंसर्वनामबहुभ्यः स्वार्थे थाल् प्रत्ययो भवति। तेन प्रकारेण तथा। यथा। सर्वथा। जातीयरोऽपीदृशमेव लक्षणम्। स तु स्वभावात् प्रकारवति वर्तते, थाल् पुनः प्रकार"
+    },
+    "51115": {
+      "sutra": "तेन तुल्यं क्रिया चेद्वतिः",
+      "source": "Aṣṭādhyāyī and Kāśikā 5.1.115",
+      "sutra_lines": [
+        2000
+      ],
+      "kashika": "तेनेति तृतीयासमर्थात् तुल्यमित्येतस्मिन्नर्थे वतिः प्रत्ययो भवति, यत् तुल्यं क्रिया चेत् सा भवति। ब्राह्मणेन तुल्यं वर्तते ब्राह्मणवत्। राजवत्। क्रियाग्रहणं किम् ? गुणद्रव्यतुल्ये मा भूत्। पुत्रेण तुल्यः स्थूलः। पुत्रेण तुल्यः पिङ्गलः। पुत्रेण तुल्यो गोमान्॥"
+    },
+    "23046": {
+      "sutra": "प्रातिपदिकार्थलिङ्गपरिमाणवचनमात्रे प्रथमा",
+      "source": "Aṣṭādhyāyī and Kāśikā 2.3.46",
+      "sutra_lines": [
+        507
+      ],
+      "kashika": "प्रातिपदिकार्थः सत्ता। लिङ्गं — स्त्रीलिङ्गपुँल्लिङ्गनपुंसकानि। परिमाणं — द्रोणः, खारी, आढकम्। वचनम् — एकत्वद्वित्वबहुत्वानि। मात्रशब्दः प्रत्येकमभिसंबध्यते। प्रातिपदिकार्थमात्रे, लिङ्गमात्रे, परिमाणमात्रे, वचनमात्रे प्रथमा विभक्तिर्भवति। प्रातिपदिकार्थमात्रे — उच्चैः। नीचैः। लिङ्गग्रहणं किम्? कुमारी, वृक्षः, कुण्डमित्"
+    },
+    "23002": {
+      "sutra": "कर्मणि द्वितीया",
+      "source": "Aṣṭādhyāyī and Kāśikā 2.3.2",
+      "sutra_lines": [
+        463
+      ],
+      "kashika": "द्वितीयादयः शब्दाः पूर्वाचार्यैः सुपां त्रिकेषु स्मर्यन्ते, तैरेवात्र व्यवहारः। कर्मणि कारके या संख्या तत्र द्वितीया विभक्तिर्भवति। कटं करोति। ग्रामं गच्छति।\n\nउभसर्वतसोः कार्या धिगुपर्यादिषु त्रिषु।\n\nद्वितीयाम्रेडितान्तेषु ततोन्यत्रापि दृश्यते॥\n\nउभयतो ग्रामम्। सर्वतो ग्रामम्। धिग् देवदत्तम्। उपर्युपरि ग्रामम्। अध्यधि ग"
+    },
+    "53005": {
+      "sutra": "एतदोऽश्",
+      "source": "Aṣṭādhyāyī and Kāśikā 5.3.5",
+      "sutra_lines": [
+        2166
+      ],
+      "kashika": "प्राग् दिश इत्येव। एतदः प्राग्दिशीये  परतोऽशित्ययमादेशो भवति। शकारः सर्वादेशार्थः। अतः। अत्र। एतद इति योगविभागः कर्तव्यः। एतदो रथोः परत एत इत् इत्येतावादेशौ भवतः। एतर्हि। इत्थम्। रेफादिः <<अनद्यतने र्हिलन्यतरस्याम्>> [[५.३.२१]] इति विद्यत एव। थमुप्रत्ययः पुनरेतद उपसंख्येयः॥"
+    },
+    "53007": {
+      "sutra": "पञ्चम्यास्तसिल्",
+      "source": "Aṣṭādhyāyī and Kāśikā 5.3.7",
+      "sutra_lines": [
+        2168
+      ],
+      "kashika": "पञ्चम्यन्तेभ्यः किंसर्वनामबहुभ्यस्तसिल् प्रत्ययो भवति। कुतः। यतः। ततः। बहुतः॥"
+    },
+    "53003": {
+      "sutra": "इदम इश्",
+      "source": "Aṣṭādhyāyī and Kāśikā 5.3.3",
+      "sutra_lines": [
+        2164
+      ],
+      "kashika": "प्राग् दिश इत्येव। इदम इश् इत्ययमादेशो भवति प्राग्दिशीयेषु प्रत्ययेषु परतः। शकारः सर्वादेशार्थः। इह॥"
+    },
+    "72108": {
+      "sutra": "इदमो मः",
+      "source": "Aṣṭādhyāyī and Kāśikā 7.2.108",
+      "sutra_lines": [
+        3387
+      ],
+      "kashika": "इदमः सौ परतो मकारोऽन्तादेशो भवति। इयम्। अयम्। इदमो मकारस्य मकारवचनं त्यदाद्यत्वबाधनार्थम्॥"
+    },
+    "72111": {
+      "sutra": "इदोऽय् पुंसि",
+      "source": "Aṣṭādhyāyī and Kāśikā 7.2.111",
+      "sutra_lines": [
+        3390
+      ],
+      "kashika": "इदम इद्रूपस्य पुंसि सौ परतोऽय् इत्ययमादेशो भवति। अयं ब्राह्मणः। पुंसीति किम्? इयं ब्राह्मणी॥"
+    },
+    "72103": {
+      "sutra": "किमः कः",
+      "source": "Aṣṭādhyāyī and Kāśikā 7.2.103",
+      "sutra_lines": [
+        3382
+      ],
+      "kashika": "किम् इत्येतस्य क इत्ययमादेशो भवति विभक्तौ परतः। कः,कौ, के। साकच्कस्याप्ययमादेशो भवति, तेनाकार एव किमो न विधीयते — किमोऽदिति॥"
+    },
+    "71012": {
+      "sutra": "टाङसिङसामिनात्स्याः",
+      "source": "Aṣṭādhyāyī and Kāśikā 7.1.12",
+      "sutra_lines": [
+        3188
+      ],
+      "kashika": "अकारान्तादङ्गादुत्तरेषां टाङसिङसाम् इन आत् स्य इत्येत आदेशा भवन्ति यथासंख्यम्। टा इत्येतस्येनादेशो भवति — वृक्षेण। प्लक्षेण। ङसीत्येतस्य आत् — वृक्षात्। प्लक्षात्। ङसित्येतस्य स्यादेशो भवति — वृक्षस्य। प्लक्षस्य। अत इति किम्? सख्या। पत्या। अतिजरसिन अतिजरसादिति केचिदिच्छन्ति। यथा तु भाष्ये (३.३०९) तथा नैतदिष्यत इति लक्ष"
+    },
+    "72109": {
+      "sutra": "दश्च",
+      "source": "Aṣṭādhyāyī and Kāśikā 7.2.109",
+      "sutra_lines": [
+        3388,
+        3763
+      ],
+      "kashika": "इदमो दकारस्य स्थाने मकारादेशो भवति विभक्तौ परतः। इमौ, इमे। इमम्, इमौ, इमान्॥"
+    },
+    "71020": {
+      "sutra": "जश्शसोः शिः",
+      "source": "Aṣṭādhyāyī and Kāśikā 7.1.20",
+      "sutra_lines": [
+        3196
+      ],
+      "kashika": "नपुंसकादङ्गादुत्तरयोर्जश्शसोः शि इत्ययमादेशो भवति। कुण्डानि तिष्ठन्ति। कुण्डानि पश्य। दधीनि। मधूनि। त्रपूणि। जतूनि। जसा सहचरितस्य शसो ग्रहणादिह न भवति — कुण्डशो ददाति, वनशः प्रविशन्तीति॥"
+    },
+    "71072": {
+      "sutra": "नपुंसकस्य झलचः",
+      "source": "Aṣṭādhyāyī and Kāśikā 7.1.72",
+      "sutra_lines": [
+        3248
+      ],
+      "kashika": "नपुंसकस्य झलन्तस्याजन्तस्य च सर्वनामस्थाने परतो नुमागमो भवति। उदश्विन्ति। शकृन्ति। यशांसि। पयांसि। अजन्तस्य — कुण्डानि। वनानि। त्रपूणि। जतूनि। नपुंसकस्येति किम्? अग्निचिद् ब्राह्मणः। झलच इति किम्? बहुपुरि। बहुधुरि। विमलदिवि। चत्वारि। अहानि। उगितो झलन्तस्य नपुंसकस्य परत्वादनेनैव नुम् भवति। श्रेयांसि। भूयांसि। कुर्वन्ति।"
+    }
+  },
+  "variant": {
+    "key": "53005",
+    "rawSutra": "एतदोऽन्",
+    "usedSutra": "एतदोऽश्",
+    "basis": "Clean collated sūtra line 2166, corroborated by Kāśikā 5.3.5, collated line 2538 and raw key 53005. The bhāṣya is unchanged."
+  },
+  "withheld": [
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 87,
+      "iast": "evam",
+      "reason": "Fixed adverb here. No further split asserted."
+    },
+    {
+      "id": "IS_C01_V01_B01",
+      "i": 118,
+      "iast": "evam",
+      "reason": "Fixed adverb here. No further split asserted."
+    }
+  ],
+  "witnessPaths": [
+    "primary/panini/ashtadhyayi/ashtadhyayi_collated_clean.txt",
+    "primary/panini/kashika/kashika_collated_clean.txt",
+    "raw/panini/sutrapatha/ashtadhyayi.json",
+    "raw/panini/commentary/kashika/kashika.json"
+  ]
+}

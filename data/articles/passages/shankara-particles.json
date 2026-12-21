@@ -1,0 +1,1473 @@
+[
+  {
+    "deva": "इति",
+    "iast": "iti",
+    "gloss": "thus, in these words",
+    "morph": "indeclinable particle marking a quotation or formulation",
+    "stem": "iti",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "iti",
+        "gloss": "thus, in these words"
+      }
+    ],
+    "note": "It can close direct speech, a thought or a quoted formula. In Chāndogya 3.16.2 Śaṅkara takes it to mark the end of the mantra.",
+    "evidence": [
+      "Gaṇapāṭha, cādi (1.4.57)",
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Ch_C03_S16_V02_B01",
+      "Ch_C06_S16_V03_B02"
+    ]
+  },
+  {
+    "deva": "च",
+    "iast": "ca",
+    "gloss": "and, also",
+    "morph": "indeclinable connecting particle",
+    "stem": "ca",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "ca",
+        "gloss": "and, also"
+      }
+    ],
+    "note": "Usually follows what it joins. Repeated after two terms, it can mean “both … and”.",
+    "evidence": [
+      "Gaṇapāṭha, cādi (1.4.57)",
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Nirukta 1.4 (line 31)",
+      "Nirukta 1.4 (line 32)"
+    ]
+  },
+  {
+    "deva": "न",
+    "iast": "na",
+    "gloss": "not, no",
+    "morph": "indeclinable particle of negation or comparison",
+    "stem": "na",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "na",
+        "gloss": "not, no"
+      }
+    ],
+    "note": "In ordinary speech it negates what follows. In Vedic usage, after a standard of comparison, it may mean “like”.",
+    "evidence": [
+      "Gaṇapāṭha, cādi (1.4.57)",
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Nirukta 1.4 (line 19)",
+      "Nirukta 1.4 (line 21)",
+      "Nirukta 1.4 (line 23)"
+    ]
+  },
+  {
+    "deva": "ह",
+    "iast": "ha",
+    "gloss": "indeed, as the story goes",
+    "morph": "indeclinable particle of emphasis or narration",
+    "stem": "ha",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "ha",
+        "gloss": "indeed, as the story goes"
+      }
+    ],
+    "note": "It can single out a preceding word. Śaṅkara reads ha vai as recalling a past event at 1.2.1 and as emphatic at 1.6.7.",
+    "evidence": [
+      "Gaṇapāṭha, cādi (1.4.57)",
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Nirukta 1.5 (line 40)",
+      "Ch_C01_S02_V01_B01",
+      "Ch_C01_S06_V07_B01"
+    ]
+  },
+  {
+    "deva": "हि",
+    "iast": "hi",
+    "gloss": "for, indeed",
+    "morph": "indeclinable explanatory particle",
+    "stem": "hi",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "hi",
+        "gloss": "for, indeed"
+      }
+    ],
+    "note": "It often gives a reason. In a question such as kathaṃ hi it can press the question or voice disapproval.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Nirukta 1.5 (line 44)",
+      "Nirukta 1.5 (line 45)",
+      "Aṣṭādhyāyī and Kāśikā 8.1.34"
+    ]
+  },
+  {
+    "deva": "वा",
+    "iast": "vā",
+    "gloss": "or, alternatively",
+    "morph": "indeclinable connecting particle",
+    "stem": "vā",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "vā",
+        "gloss": "or, alternatively"
+      }
+    ],
+    "note": "It presents alternatives. In some Vedic passages it joins two items, as Śaṅkara explains at 1.12.1. A written vā can also represent vai before a vowel, as in gāyatrī vā idaṃ at 3.12.1.",
+    "evidence": [
+      "Gaṇapāṭha, cādi (1.4.57)",
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Nirukta 1.4 (line 35)",
+      "Nirukta 1.4 (line 37)",
+      "Ch_C01_S12_V01_B01",
+      "Ch_C03_S12_V01_B01",
+      "Aṣṭādhyāyī and Kāśikā 6.1.78",
+      "Aṣṭādhyāyī and Kāśikā 8.3.19"
+    ]
+  },
+  {
+    "deva": "एव",
+    "iast": "eva",
+    "gloss": "only, precisely, indeed",
+    "morph": "indeclinable focusing particle",
+    "stem": "eva",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "eva",
+        "gloss": "only, precisely, indeed"
+      }
+    ],
+    "note": "The focus falls on the preceding expression. In 6.2.1 Śaṅkara asks exactly what the word excludes.",
+    "evidence": [
+      "Gaṇapāṭha, cādi (1.4.57)",
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Ch_C01_S04_V03_B01",
+      "Ch_C06_S02_V01_B01"
+    ]
+  },
+  {
+    "deva": "अथ",
+    "iast": "atha",
+    "gloss": "now, next, then",
+    "morph": "indeclinable transitional particle",
+    "stem": "atha",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "atha",
+        "gloss": "now, next, then"
+      }
+    ],
+    "note": "Often opens a new topic or step. At 3.14.1 Śaṅkara reads the combination atha khalu as giving a reason.",
+    "evidence": [
+      "Gaṇapāṭha, cādi (1.4.57)",
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Ch_C01_S01_V09_B01",
+      "Ch_C03_S14_V01_B01"
+    ]
+  },
+  {
+    "deva": "उ",
+    "iast": "u",
+    "gloss": "indeed, in turn",
+    "morph": "indeclinable particle of emphasis or contrast",
+    "stem": "u",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "u",
+        "gloss": "indeed, in turn"
+      }
+    ],
+    "note": "It can set one expression against another. Yāska also gives uses with no separate English equivalent.",
+    "evidence": [
+      "Gaṇapāṭha, cādi (1.4.57)",
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Nirukta 1.5 (line 42)",
+      "Nirukta 1.5 (line 43)",
+      "Ch_C01_S01_V08_B01"
+    ]
+  },
+  {
+    "deva": "वै",
+    "iast": "vai",
+    "gloss": "indeed, surely",
+    "morph": "indeclinable particle of emphasis",
+    "stem": "vai",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "vai",
+        "gloss": "indeed, surely"
+      }
+    ],
+    "note": "Śaṅkara explains vai as making a restriction at 3.12.1. In ha vai the pair can introduce something already familiar.",
+    "evidence": [
+      "Gaṇapāṭha, cādi (1.4.57)",
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Ch_C03_S12_V01_B01",
+      "Ch_C04_S16_V01_B01"
+    ]
+  },
+  {
+    "deva": "तु",
+    "iast": "tu",
+    "gloss": "but, however, for its part",
+    "morph": "indeclinable contrastive particle",
+    "stem": "tu",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "tu",
+        "gloss": "but, however, for its part"
+      }
+    ],
+    "note": "Often follows the expression set apart from what precedes it.",
+    "evidence": [
+      "Gaṇapāṭha, cādi (1.4.57)",
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Ch_C01_S01_I03",
+      "Aṣṭādhyāyī and Kāśikā 8.1.39"
+    ]
+  },
+  {
+    "deva": "अपि",
+    "iast": "api",
+    "gloss": "also, even",
+    "morph": "indeclinable additive particle",
+    "stem": "api",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "api",
+        "gloss": "also, even"
+      }
+    ],
+    "note": "May add an item or bring out a surprising case. Other uses include concession and possibility.",
+    "evidence": [
+      "Gaṇapāṭha, prādi (1.4.58)",
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 1.4.96",
+      "Ch_C01_S01_V02_B01"
+    ]
+  },
+  {
+    "deva": "इव",
+    "iast": "iva",
+    "gloss": "like, as if",
+    "morph": "indeclinable particle of comparison",
+    "stem": "iva",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "iva",
+        "gloss": "like, as if"
+      }
+    ],
+    "note": "Ordinarily follows the expression supplying the comparison.",
+    "evidence": [
+      "Gaṇapāṭha, cādi (1.4.57)",
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Nirukta 1.4 (line 17)",
+      "Nirukta 1.4 (line 18)"
+    ]
+  },
+  {
+    "deva": "यदि",
+    "iast": "yadi",
+    "gloss": "if",
+    "morph": "indeclinable conditional particle",
+    "stem": "yadi",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "yadi",
+        "gloss": "if"
+      }
+    ],
+    "note": "Introduces a supposition. The corresponding result can be introduced by tarhi, “then”.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 8.1.30",
+      "Ch_C01_S01_V04_B01"
+    ]
+  },
+  {
+    "deva": "चेत्",
+    "iast": "cet",
+    "gloss": "if, should it be the case",
+    "morph": "indeclinable conditional particle",
+    "stem": "cet",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "cet",
+        "gloss": "if, should it be the case"
+      }
+    ],
+    "note": "Follows a word or clause. In argument, iti cet introduces a possible objection.",
+    "evidence": [
+      "Gaṇapāṭha, cādi (1.4.57)",
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 8.1.30",
+      "Ch_C01_S01_I02"
+    ]
+  },
+  {
+    "deva": "ननु",
+    "iast": "nanu",
+    "gloss": "surely, is it not so?",
+    "morph": "indeclinable questioning particle",
+    "stem": "nanu",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "nanu",
+        "gloss": "surely, is it not so?"
+      }
+    ],
+    "note": "Often gives the opening of an objection, asking the listener to grant a point.",
+    "evidence": [
+      "Gaṇapāṭha, cādi (1.4.57)",
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Nirukta 1.5 (line 46)",
+      "Ch_C01_S01_V04_B01"
+    ]
+  },
+  {
+    "deva": "नु",
+    "iast": "nu",
+    "gloss": "now, indeed, then",
+    "morph": "indeclinable particle of emphasis or inquiry",
+    "stem": "nu",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "nu",
+        "gloss": "now, indeed, then"
+      }
+    ],
+    "note": "Yāska gives kathaṃ nu as a way of pressing a question and also records a comparative use.",
+    "evidence": [
+      "Gaṇapāṭha, cādi (1.4.57)",
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Nirukta 1.4 (line 26)",
+      "Nirukta 1.4 (line 27)"
+    ]
+  },
+  {
+    "deva": "हे",
+    "iast": "he",
+    "gloss": "O, listen",
+    "morph": "indeclinable particle of address",
+    "stem": "he",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "he",
+        "gloss": "O, listen"
+      }
+    ],
+    "note": "Calls attention to the person addressed, often immediately before a vocative.",
+    "evidence": [
+      "Gaṇapāṭha, svarādi (1.1.37)",
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Ch_C01_S10_V07_B01"
+    ]
+  },
+  {
+    "deva": "खलु",
+    "iast": "khalu",
+    "gloss": "indeed, surely",
+    "morph": "indeclinable particle of emphasis",
+    "stem": "khalu",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "khalu",
+        "gloss": "indeed, surely"
+      }
+    ],
+    "note": "It may lend weight to the sentence without adding a separate assertion. See Śaṅkara on “all this is Brahman” at 3.14.1.",
+    "evidence": [
+      "Gaṇapāṭha, cādi (1.4.57)",
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Nirukta 1.5 (line 48)",
+      "Ch_C03_S14_V01_B01"
+    ]
+  },
+  {
+    "deva": "किल",
+    "iast": "kila",
+    "gloss": "so it is said, indeed",
+    "morph": "indeclinable particle of report or emphasis",
+    "stem": "kila",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "kila",
+        "gloss": "so it is said, indeed"
+      }
+    ],
+    "note": "Often marks a received account. Yāska also records it in questions.",
+    "evidence": [
+      "Gaṇapāṭha, cādi (1.4.57)",
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Nirukta 1.5 (line 46)",
+      "Ch_C03_S16_V07_B01"
+    ]
+  },
+  {
+    "deva": "स्म",
+    "iast": "sma",
+    "gloss": "in former time, once",
+    "morph": "indeclinable narrative particle",
+    "stem": "sma",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "sma",
+        "gloss": "in former time, once"
+      }
+    ],
+    "note": "A present verb with sma can tell of a past occurrence. At 1.2.13 Śaṅkara explains āgāyati sma as a past action.",
+    "evidence": [
+      "Gaṇapāṭha, cādi (1.4.57)",
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 3.2.118",
+      "Ch_C01_S02_V13_B01"
+    ]
+  },
+  {
+    "deva": "हन्त",
+    "iast": "hanta",
+    "gloss": "come now, well then",
+    "morph": "indeclinable particle introducing an initiative",
+    "stem": "hanta",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "hanta",
+        "gloss": "come now, well then"
+      }
+    ],
+    "note": "Often introduces a proposal or an invitation to act.",
+    "evidence": [
+      "Gaṇapāṭha, cādi (1.4.57)",
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 8.1.30",
+      "Ch_C01_S10_V07_B01"
+    ]
+  },
+  {
+    "deva": "वाव",
+    "iast": "vāva",
+    "gloss": "just, indeed, precisely",
+    "morph": "indeclinable emphatic particle",
+    "stem": "vāva",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "vāva",
+        "gloss": "just, indeed, precisely"
+      }
+    ],
+    "note": "At 4.3.1 Śaṅkara glosses vāva as singling something out, and at 3.16.1 he explains the person himself as the sacrifice.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Ch_C04_S03_V01_B01",
+      "Ch_C03_S16_V01_B01"
+    ]
+  },
+  {
+    "deva": "सह",
+    "iast": "saha",
+    "gloss": "together with",
+    "morph": "indeclinable particle of accompaniment",
+    "stem": "saha",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "saha",
+        "gloss": "together with"
+      }
+    ],
+    "note": "A companion can be expressed in the instrumental case with saha.",
+    "evidence": [
+      "Gaṇapāṭha, cādi (1.4.57)",
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 2.3.19"
+    ]
+  },
+  {
+    "deva": "प्रति",
+    "iast": "prati",
+    "gloss": "towards, with respect to, in return",
+    "morph": "indeclinable relational particle or verbal prefix",
+    "stem": "prati",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "prati",
+        "gloss": "towards, with respect to, in return"
+      }
+    ],
+    "note": "The construction decides its force. With a noun it may indicate a point of reference, a counterpart or an exchange.",
+    "evidence": [
+      "Gaṇapāṭha, prādi (1.4.58)",
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 1.4.59",
+      "Aṣṭādhyāyī and Kāśikā 1.4.90",
+      "Aṣṭādhyāyī and Kāśikā 1.4.92",
+      "Ch_C01_S02_V08_B01"
+    ]
+  },
+  {
+    "deva": "मा",
+    "iast": "mā",
+    "gloss": "do not, may … not",
+    "morph": "indeclinable particle of prohibition",
+    "stem": "mā",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "mā",
+        "gloss": "do not, may … not"
+      }
+    ],
+    "note": "This is its prohibitive use, as in mā gṛdhaḥ in Īśā 1. The pronoun mā, “me”, has the same spelling, as in Chāndogya 6.8.7.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Nirukta 1.5 (line 47)",
+      "Aṣṭādhyāyī and Kāśikā 3.3.175",
+      "Aṣṭādhyāyī and Kāśikā 1.4.57",
+      "Aṣṭādhyāyī and Kāśikā 8.1.23",
+      "Ch_C06_S08_V07_B01"
+    ]
+  },
+  {
+    "deva": "पुनः",
+    "iast": "punaḥ",
+    "gloss": "again, in turn, on the other hand",
+    "morph": "indeclinable adverb",
+    "stem": "punar",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "punar",
+        "gloss": "again, in turn, on the other hand"
+      }
+    ],
+    "note": "Can indicate recurrence or take up a new question. Final r is represented by visarga at a pause or before a voiceless sound.",
+    "evidence": [
+      "Gaṇapāṭha, svarādi (1.1.37)",
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 8.3.15",
+      "Ch_C01_S04_V04_I01"
+    ]
+  },
+  {
+    "deva": "अथवा",
+    "iast": "athavā",
+    "gloss": "or else, alternatively",
+    "morph": "indeclinable connective expression",
+    "stem": "athavā",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "atha",
+        "gloss": "now"
+      },
+      {
+        "form": "vā",
+        "gloss": "or"
+      }
+    ],
+    "note": "Introduces a different possibility or interpretation.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Ch_C01_S05_V01_B01",
+      "Aṣṭādhyāyī and Kāśikā 1.4.57"
+    ]
+  },
+  {
+    "deva": "एवम्",
+    "iast": "evam",
+    "gloss": "thus, in this way",
+    "morph": "indeclinable adverb",
+    "stem": "evam",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "evam",
+        "gloss": "thus, in this way"
+      }
+    ],
+    "note": "Refers to the manner just described or about to be specified.",
+    "evidence": [
+      "Gaṇapāṭha, cādi (1.4.57)",
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Ch_C01_S01_V01_B01"
+    ]
+  },
+  {
+    "deva": "एवं",
+    "iast": "evaṃ",
+    "gloss": "thus, in this way",
+    "morph": "indeclinable adverb",
+    "stem": "evam",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "evam",
+        "gloss": "thus, in this way"
+      }
+    ],
+    "note": "Refers to the manner just described or about to be specified. The final m is written as anusvāra before a consonant.",
+    "evidence": [
+      "Gaṇapāṭha, cādi (1.4.57)",
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Ch_C01_S01_V01_B01",
+      "Aṣṭādhyāyī and Kāśikā 8.3.23"
+    ]
+  },
+  {
+    "deva": "स्वयम्",
+    "iast": "svayam",
+    "gloss": "oneself, in person",
+    "morph": "indeclinable adverb",
+    "stem": "svayam",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "svayam",
+        "gloss": "oneself, in person"
+      }
+    ],
+    "note": "Emphasises the person or thing itself.",
+    "evidence": [
+      "Gaṇapāṭha, svarādi (1.1.37)",
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Ch_C07_S04_V03_B01"
+    ]
+  },
+  {
+    "deva": "स्वयं",
+    "iast": "svayaṃ",
+    "gloss": "oneself, in person",
+    "morph": "indeclinable adverb",
+    "stem": "svayam",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "svayam",
+        "gloss": "oneself, in person"
+      }
+    ],
+    "note": "Emphasises the person or thing itself. The final m is written as anusvāra before a consonant.",
+    "evidence": [
+      "Gaṇapāṭha, svarādi (1.1.37)",
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Ch_C07_S04_V03_B01",
+      "Aṣṭādhyāyī and Kāśikā 8.3.23"
+    ]
+  },
+  {
+    "deva": "यथा",
+    "iast": "yathā",
+    "gloss": "as, just as",
+    "morph": "indeclinable adverb",
+    "stem": "yad",
+    "affix": "thāl marks manner.",
+    "parts": [
+      {
+        "form": "yad",
+        "gloss": "which"
+      },
+      {
+        "form": "-thā",
+        "gloss": "in the manner of"
+      }
+    ],
+    "note": "Introduces a manner or comparison, often answered by tathā.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.38",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.2",
+      "Aṣṭādhyāyī and Kāśikā 5.3.23",
+      "Aṣṭādhyāyī and Kāśikā 5.3.1",
+      "Aṣṭādhyāyī and Kāśikā 7.2.102"
+    ]
+  },
+  {
+    "deva": "तथा",
+    "iast": "tathā",
+    "gloss": "so, in that manner",
+    "morph": "indeclinable adverb",
+    "stem": "tad",
+    "affix": "thāl marks manner.",
+    "parts": [
+      {
+        "form": "tad",
+        "gloss": "that"
+      },
+      {
+        "form": "-thā",
+        "gloss": "in the manner of"
+      }
+    ],
+    "note": "Can answer yathā or extend an example to another case.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.38",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.2",
+      "Aṣṭādhyāyī and Kāśikā 5.3.23",
+      "Aṣṭādhyāyī and Kāśikā 5.3.1",
+      "Aṣṭādhyāyī and Kāśikā 7.2.102"
+    ]
+  },
+  {
+    "deva": "अन्यथा",
+    "iast": "anyathā",
+    "gloss": "otherwise, differently",
+    "morph": "indeclinable adverb",
+    "stem": "anya",
+    "affix": "thāl marks manner.",
+    "parts": [
+      {
+        "form": "anya",
+        "gloss": "other"
+      },
+      {
+        "form": "-thā",
+        "gloss": "in the manner of"
+      }
+    ],
+    "note": "Describes a different manner or introduces what would follow otherwise.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.38",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.2",
+      "Aṣṭādhyāyī and Kāśikā 5.3.23"
+    ]
+  },
+  {
+    "deva": "सर्वथा",
+    "iast": "sarvathā",
+    "gloss": "in every way",
+    "morph": "indeclinable adverb",
+    "stem": "sarva",
+    "affix": "thāl marks manner.",
+    "parts": [
+      {
+        "form": "sarva",
+        "gloss": "all"
+      },
+      {
+        "form": "-thā",
+        "gloss": "in the manner of"
+      }
+    ],
+    "note": "Extends a statement to every manner or respect.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.38",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.2",
+      "Aṣṭādhyāyī and Kāśikā 5.3.23"
+    ]
+  },
+  {
+    "deva": "तत्र",
+    "iast": "tatra",
+    "gloss": "there, in that case",
+    "morph": "indeclinable adverb",
+    "stem": "tad",
+    "affix": "tral expresses a locative relation.",
+    "parts": [
+      {
+        "form": "tad",
+        "gloss": "that"
+      },
+      {
+        "form": "-tra",
+        "gloss": "in, at"
+      }
+    ],
+    "note": "Points to a place or a point under discussion.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.38",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.2",
+      "Aṣṭādhyāyī and Kāśikā 5.3.10",
+      "Aṣṭādhyāyī and Kāśikā 5.3.1",
+      "Aṣṭādhyāyī and Kāśikā 7.2.102"
+    ]
+  },
+  {
+    "deva": "यत्र",
+    "iast": "yatra",
+    "gloss": "where, in which case",
+    "morph": "indeclinable adverb",
+    "stem": "yad",
+    "affix": "tral expresses a locative relation.",
+    "parts": [
+      {
+        "form": "yad",
+        "gloss": "which"
+      },
+      {
+        "form": "-tra",
+        "gloss": "in, at"
+      }
+    ],
+    "note": "Often introduces the situation answered by tatra.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.38",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.2",
+      "Aṣṭādhyāyī and Kāśikā 5.3.10",
+      "Aṣṭādhyāyī and Kāśikā 5.3.1",
+      "Aṣṭādhyāyī and Kāśikā 7.2.102"
+    ]
+  },
+  {
+    "deva": "अत्र",
+    "iast": "atra",
+    "gloss": "here, in this case",
+    "morph": "indeclinable adverb",
+    "stem": "etad",
+    "affix": "tral expresses a locative relation.",
+    "parts": [
+      {
+        "form": "etad",
+        "gloss": "this"
+      },
+      {
+        "form": "-tra",
+        "gloss": "in, at"
+      }
+    ],
+    "note": "The pronoun takes the form a- before the suffix.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.38",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.2",
+      "Aṣṭādhyāyī and Kāśikā 5.3.10",
+      "Aṣṭādhyāyī and Kāśikā 5.3.5"
+    ]
+  },
+  {
+    "deva": "अन्यत्र",
+    "iast": "anyatra",
+    "gloss": "elsewhere",
+    "morph": "indeclinable adverb",
+    "stem": "anya",
+    "affix": "tral expresses a locative relation.",
+    "parts": [
+      {
+        "form": "anya",
+        "gloss": "other"
+      },
+      {
+        "form": "-tra",
+        "gloss": "in, at"
+      }
+    ],
+    "note": "Points to a different place or case.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.38",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.2",
+      "Aṣṭādhyāyī and Kāśikā 5.3.10"
+    ]
+  },
+  {
+    "deva": "सर्वत्र",
+    "iast": "sarvatra",
+    "gloss": "everywhere",
+    "morph": "indeclinable adverb",
+    "stem": "sarva",
+    "affix": "tral expresses a locative relation.",
+    "parts": [
+      {
+        "form": "sarva",
+        "gloss": "all"
+      },
+      {
+        "form": "-tra",
+        "gloss": "in, at"
+      }
+    ],
+    "note": "Extends a statement to every place or case.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.38",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.2",
+      "Aṣṭādhyāyī and Kāśikā 5.3.10"
+    ]
+  },
+  {
+    "deva": "इह",
+    "iast": "iha",
+    "gloss": "here, in this world",
+    "morph": "indeclinable adverb",
+    "stem": "idam",
+    "affix": "ha in a locative sense after idam.",
+    "parts": [
+      {
+        "form": "idam",
+        "gloss": "this"
+      },
+      {
+        "form": "-ha",
+        "gloss": "in, at"
+      }
+    ],
+    "note": "The pronoun takes the form i- in this formation.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.38",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.3",
+      "Aṣṭādhyāyī and Kāśikā 5.3.11"
+    ]
+  },
+  {
+    "deva": "तदा",
+    "iast": "tadā",
+    "gloss": "then, at that time",
+    "morph": "indeclinable adverb",
+    "stem": "tad",
+    "affix": "dā marks time.",
+    "parts": [
+      {
+        "form": "tad",
+        "gloss": "that"
+      },
+      {
+        "form": "-dā",
+        "gloss": "at the time of"
+      }
+    ],
+    "note": "An expression of time. Yadā and tadā can be paired as “when … then”.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.38",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.15",
+      "Aṣṭādhyāyī and Kāśikā 5.3.1",
+      "Aṣṭādhyāyī and Kāśikā 7.2.102"
+    ]
+  },
+  {
+    "deva": "यदा",
+    "iast": "yadā",
+    "gloss": "when",
+    "morph": "indeclinable adverb",
+    "stem": "yad",
+    "affix": "dā marks time.",
+    "parts": [
+      {
+        "form": "yad",
+        "gloss": "which"
+      },
+      {
+        "form": "-dā",
+        "gloss": "at the time of"
+      }
+    ],
+    "note": "An expression of time. Yadā and tadā can be paired as “when … then”.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.38",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.15",
+      "Aṣṭādhyāyī and Kāśikā 5.3.1",
+      "Aṣṭādhyāyī and Kāśikā 7.2.102"
+    ]
+  },
+  {
+    "deva": "कदा",
+    "iast": "kadā",
+    "gloss": "when?",
+    "morph": "indeclinable adverb",
+    "stem": "kim",
+    "affix": "dā marks time.",
+    "parts": [
+      {
+        "form": "kim",
+        "gloss": "what"
+      },
+      {
+        "form": "-dā",
+        "gloss": "at the time of"
+      }
+    ],
+    "note": "An expression of time. Yadā and tadā can be paired as “when … then”.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.38",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.15",
+      "Aṣṭādhyāyī and Kāśikā 7.2.103"
+    ]
+  },
+  {
+    "deva": "सर्वदा",
+    "iast": "sarvadā",
+    "gloss": "always",
+    "morph": "indeclinable adverb",
+    "stem": "sarva",
+    "affix": "dā marks time.",
+    "parts": [
+      {
+        "form": "sarva",
+        "gloss": "all"
+      },
+      {
+        "form": "-dā",
+        "gloss": "at the time of"
+      }
+    ],
+    "note": "An expression of time. Yadā and tadā can be paired as “when … then”.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.38",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.15"
+    ]
+  },
+  {
+    "deva": "तर्हि",
+    "iast": "tarhi",
+    "gloss": "then, in that case",
+    "morph": "indeclinable adverb",
+    "stem": "tad",
+    "affix": "rhil marks time.",
+    "parts": [
+      {
+        "form": "tad",
+        "gloss": "that"
+      },
+      {
+        "form": "-rhi",
+        "gloss": "then"
+      }
+    ],
+    "note": "It can introduce the consequence of a supposition, as in the question “What then?”",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.38",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.21",
+      "Ch_C01_S01_V10_B01",
+      "Aṣṭādhyāyī and Kāśikā 5.3.1",
+      "Aṣṭādhyāyī and Kāśikā 7.2.102"
+    ]
+  },
+  {
+    "deva": "अधुना",
+    "iast": "adhunā",
+    "gloss": "now, at present",
+    "morph": "indeclinable adverb",
+    "stem": "idam",
+    "affix": "The form adhunā is specifically taught for present time.",
+    "parts": [
+      {
+        "form": "idam",
+        "gloss": "this"
+      },
+      {
+        "form": "-dhunā",
+        "gloss": "at the time of"
+      }
+    ],
+    "note": "The pronoun is represented by initial a-.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.38",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.17"
+    ]
+  },
+  {
+    "deva": "इदानीम्",
+    "iast": "idānīm",
+    "gloss": "now, at this point",
+    "morph": "indeclinable adverb",
+    "stem": "idam",
+    "affix": "dānīm marks time.",
+    "parts": [
+      {
+        "form": "idam",
+        "gloss": "this"
+      },
+      {
+        "form": "-dānīm",
+        "gloss": "at the time of"
+      }
+    ],
+    "note": "Points to the present time or stage of the discussion.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.38",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.18",
+      "Ch_C01_S03_V08_B01"
+    ]
+  },
+  {
+    "deva": "इदानीं",
+    "iast": "idānīṃ",
+    "gloss": "now, at this point",
+    "morph": "indeclinable adverb",
+    "stem": "idam",
+    "affix": "dānīm marks time.",
+    "parts": [
+      {
+        "form": "idam",
+        "gloss": "this"
+      },
+      {
+        "form": "-dānīm",
+        "gloss": "at the time of"
+      }
+    ],
+    "note": "Points to the present time or stage of the discussion. Final m is written as anusvāra before a consonant.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.38",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.18",
+      "Ch_C01_S03_V08_B01",
+      "Aṣṭādhyāyī and Kāśikā 8.3.23"
+    ]
+  },
+  {
+    "deva": "कथम्",
+    "iast": "katham",
+    "gloss": "how, in what way?",
+    "morph": "indeclinable adverb",
+    "stem": "kim",
+    "affix": "thamu asks about manner.",
+    "parts": [
+      {
+        "form": "kim",
+        "gloss": "what"
+      },
+      {
+        "form": "-tham",
+        "gloss": "in the manner of"
+      }
+    ],
+    "note": "It often introduces a question about how a claim can hold.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.38",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.25",
+      "Aṣṭādhyāyī and Kāśikā 7.2.103"
+    ]
+  },
+  {
+    "deva": "कथं",
+    "iast": "kathaṃ",
+    "gloss": "how, in what way?",
+    "morph": "indeclinable adverb",
+    "stem": "kim",
+    "affix": "thamu asks about manner.",
+    "parts": [
+      {
+        "form": "kim",
+        "gloss": "what"
+      },
+      {
+        "form": "-tham",
+        "gloss": "in the manner of"
+      }
+    ],
+    "note": "It often introduces a question about how a claim can hold. Final m is written as anusvāra before a consonant.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.38",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.25",
+      "Aṣṭādhyāyī and Kāśikā 7.2.103",
+      "Aṣṭādhyāyī and Kāśikā 8.3.23"
+    ]
+  },
+  {
+    "deva": "अतः",
+    "iast": "ataḥ",
+    "gloss": "from this, therefore",
+    "morph": "indeclinable adverb",
+    "stem": "etad",
+    "affix": "tasil marks an ablative relation.",
+    "parts": [
+      {
+        "form": "etad",
+        "gloss": "this"
+      },
+      {
+        "form": "-tas",
+        "gloss": "from"
+      }
+    ],
+    "note": "Points back to a basis for a conclusion.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.38",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.7",
+      "Aṣṭādhyāyī and Kāśikā 8.2.66",
+      "Aṣṭādhyāyī and Kāśikā 8.3.15",
+      "Aṣṭādhyāyī and Kāśikā 5.3.5"
+    ]
+  },
+  {
+    "deva": "अतो",
+    "iast": "ato",
+    "gloss": "from this, therefore",
+    "morph": "indeclinable adverb",
+    "stem": "etad",
+    "affix": "tasil marks an ablative relation.",
+    "parts": [
+      {
+        "form": "etad",
+        "gloss": "this"
+      },
+      {
+        "form": "-tas",
+        "gloss": "from"
+      }
+    ],
+    "note": "Points back to a basis for a conclusion. The ending -as appears as -o in connected speech before certain sounds.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.38",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.7",
+      "Aṣṭādhyāyī and Kāśikā 8.2.66",
+      "Aṣṭādhyāyī and Kāśikā 8.3.15",
+      "Aṣṭādhyāyī and Kāśikā 5.3.5",
+      "Aṣṭādhyāyī and Kāśikā 6.1.113",
+      "Aṣṭādhyāyī and Kāśikā 6.1.114"
+    ]
+  },
+  {
+    "deva": "यतः",
+    "iast": "yataḥ",
+    "gloss": "from which, since",
+    "morph": "indeclinable adverb",
+    "stem": "yad",
+    "affix": "tasil marks an ablative relation.",
+    "parts": [
+      {
+        "form": "yad",
+        "gloss": "which"
+      },
+      {
+        "form": "-tas",
+        "gloss": "from"
+      }
+    ],
+    "note": "Can introduce the reason for a statement.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.38",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.7",
+      "Aṣṭādhyāyī and Kāśikā 8.2.66",
+      "Aṣṭādhyāyī and Kāśikā 8.3.15",
+      "Aṣṭādhyāyī and Kāśikā 5.3.1",
+      "Aṣṭādhyāyī and Kāśikā 7.2.102"
+    ]
+  },
+  {
+    "deva": "यतो",
+    "iast": "yato",
+    "gloss": "from which, since",
+    "morph": "indeclinable adverb",
+    "stem": "yad",
+    "affix": "tasil marks an ablative relation.",
+    "parts": [
+      {
+        "form": "yad",
+        "gloss": "which"
+      },
+      {
+        "form": "-tas",
+        "gloss": "from"
+      }
+    ],
+    "note": "Can introduce the reason for a statement. The ending -as appears as -o in connected speech before certain sounds.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.38",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.7",
+      "Aṣṭādhyāyī and Kāśikā 8.2.66",
+      "Aṣṭādhyāyī and Kāśikā 8.3.15",
+      "Aṣṭādhyāyī and Kāśikā 6.1.113",
+      "Aṣṭādhyāyī and Kāśikā 6.1.114",
+      "Aṣṭādhyāyī and Kāśikā 5.3.1",
+      "Aṣṭādhyāyī and Kāśikā 7.2.102"
+    ]
+  },
+  {
+    "deva": "ततः",
+    "iast": "tataḥ",
+    "gloss": "from there, then, consequently",
+    "morph": "indeclinable adverb",
+    "stem": "tad",
+    "affix": "tasil marks an ablative relation.",
+    "parts": [
+      {
+        "form": "tad",
+        "gloss": "that"
+      },
+      {
+        "form": "-tas",
+        "gloss": "from"
+      }
+    ],
+    "note": "Can indicate a starting point, the next step or a result.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.38",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.7",
+      "Aṣṭādhyāyī and Kāśikā 8.2.66",
+      "Aṣṭādhyāyī and Kāśikā 8.3.15",
+      "Aṣṭādhyāyī and Kāśikā 5.3.1",
+      "Aṣṭādhyāyī and Kāśikā 7.2.102"
+    ]
+  },
+  {
+    "deva": "ततो",
+    "iast": "tato",
+    "gloss": "from there, then, consequently",
+    "morph": "indeclinable adverb",
+    "stem": "tad",
+    "affix": "tasil marks an ablative relation.",
+    "parts": [
+      {
+        "form": "tad",
+        "gloss": "that"
+      },
+      {
+        "form": "-tas",
+        "gloss": "from"
+      }
+    ],
+    "note": "Can indicate a starting point, the next step or a result. The ending -as appears as -o in connected speech before certain sounds.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.38",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.7",
+      "Aṣṭādhyāyī and Kāśikā 8.2.66",
+      "Aṣṭādhyāyī and Kāśikā 8.3.15",
+      "Aṣṭādhyāyī and Kāśikā 6.1.113",
+      "Aṣṭādhyāyī and Kāśikā 6.1.114",
+      "Aṣṭādhyāyī and Kāśikā 5.3.1",
+      "Aṣṭādhyāyī and Kāśikā 7.2.102"
+    ]
+  },
+  {
+    "deva": "कुतः",
+    "iast": "kutaḥ",
+    "gloss": "from where, on what grounds?",
+    "morph": "indeclinable adverb",
+    "stem": "kim",
+    "affix": "tasil marks an ablative relation.",
+    "parts": [
+      {
+        "form": "kim",
+        "gloss": "what"
+      },
+      {
+        "form": "-tas",
+        "gloss": "from"
+      }
+    ],
+    "note": "Asks about an origin or a reason.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.38",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.7",
+      "Aṣṭādhyāyī and Kāśikā 8.2.66",
+      "Aṣṭādhyāyī and Kāśikā 8.3.15",
+      "Aṣṭādhyāyī and Kāśikā 7.2.104"
+    ]
+  },
+  {
+    "deva": "तथापि",
+    "iast": "tathāpi",
+    "gloss": "even so, nevertheless",
+    "morph": "indeclinable connective expression",
+    "stem": "tathāpi",
+    "affix": "No case ending is expressed.",
+    "parts": [
+      {
+        "form": "tathā",
+        "gloss": "so"
+      },
+      {
+        "form": "api",
+        "gloss": "even"
+      }
+    ],
+    "note": "It concedes a point while bringing in a qualification. The two vowels ā and a join as ā.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.37",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.23",
+      "Aṣṭādhyāyī and Kāśikā 1.4.96",
+      "Aṣṭādhyāyī and Kāśikā 6.1.101"
+    ]
+  },
+  {
+    "deva": "अद्य",
+    "iast": "adya",
+    "gloss": "today, now",
+    "morph": "indeclinable adverb of time",
+    "stem": "adya",
+    "affix": "Adya is taught as a fixed expression for time.",
+    "parts": [
+      {
+        "form": "adya",
+        "gloss": "today, now"
+      }
+    ],
+    "note": "In 6.4.5 Śaṅkara explains adya with idānīm, “now”.",
+    "evidence": [
+      "Aṣṭādhyāyī and Kāśikā 1.1.38",
+      "Aṣṭādhyāyī and Kāśikā 2.4.82",
+      "Aṣṭādhyāyī and Kāśikā 5.3.22",
+      "Ch_C06_S04_V05_B01"
+    ]
+  }
+]

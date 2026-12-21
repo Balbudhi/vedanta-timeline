@@ -382,7 +382,7 @@ function setChronologyMode(mode, options = {}) {
     try {
       const url = new URL(location.href);
       url.searchParams.set("chronology", mode);
-      history.replaceState(null, "", url.pathname + url.search + url.hash);
+      history.replaceState(history.state, "", url.pathname + url.search + url.hash);
     } catch (_) {}
   }
   updateChronologyControl();
@@ -420,7 +420,7 @@ function setViewMode(mode) {
 }
 
 // ---------- loaders -----------
-const DATA_VERSION = "__BUILD_ID__-gita-voices-v2";
+const DATA_VERSION = "__BUILD_ID__-reading-links-v3";
 
 async function loadJSON(path) {
   try {
@@ -2044,6 +2044,7 @@ function clearDetailPaneWidth() {
 }
 
 function openPanel(tab) {
+  if (tab !== "article" && panelState.activeTab === "article") panelState.reading?.leave();
   panelState.open = true;
   document.body.classList.add("is-detail-open");
   detailPane.setAttribute("aria-hidden", "false");
@@ -2052,6 +2053,8 @@ function openPanel(tab) {
 }
 
 function closePanel() {
+  if (panelState.reading?.back()) return;
+  panelState.reading = null;
   invalidateArticleLoad();
   // Closing while full-screen must also leave reading mode, or the timeline
   // stays hidden behind a now-empty panel (blank screen).
@@ -2115,6 +2118,7 @@ function applyTabContext(kind) {
     dpReaderMode.hidden = true;
   }
   const visible = kind === "article" ? ["article"] : ["thinker"];
+  if (kind !== "article" && panelState.reading?.away) visible.push("article");
   dpTabBar.querySelectorAll(".dp-tab").forEach((btn) => {
     btn.hidden = !visible.includes(btn.dataset.pane);
   });
@@ -2128,6 +2132,7 @@ if (dpTabBar) {
     btn.addEventListener("click", () => {
       const t = btn.dataset.pane;
       if (!t) return;
+      if (t === "article" && panelState.reading?.back()) return;
       if (t !== panelState.activeTab) panelNavigationVersion += 1;
       setPanelTab(t);
       // When the user clicks a tab directly, reflect the active surface in
@@ -2248,7 +2253,14 @@ const router = {
     if (!target) return;
     if (location.hash === target) return;
     try {
-      history.replaceState(null, "", location.pathname + location.search + target);
+      const url = location.pathname + location.search + target;
+      // Preserve the reading as one Back step, even if the reader then
+      // follows more references within the same thinker panel.
+      if (panelState.reading?.away && location.hash === this.serialize(panelState.articleRoute)) {
+        history.pushState({ returnToReading: panelState.reading.entry }, "", url);
+      } else {
+        history.replaceState(panelState.reading ? history.state : null, "", url);
+      }
     } catch (_) {
       location.hash = target.replace(/^#/, "");
     }
@@ -2267,7 +2279,7 @@ const router = {
         openReader(parsed.workId, parsed.thinkerId);
       } else if (parsed.kind === "citation") {
         openThinker(parsed.thinkerId);
-        openCitationPanel(parsed.citeKey, null);
+        openCitationPanel(parsed.citeKey, null, { direct: true });
       } else if (parsed.kind === "article" || parsed.kind === "perspective") {
         openArticleBySlug(parsed);
       }
@@ -2285,13 +2297,17 @@ function setUrlViewState(patch) {
   }
   const qs = params.toString();
   const next = `${location.pathname}${qs ? `?${qs}` : ""}${location.hash || ""}`;
-  try { history.replaceState(null, "", next); } catch (_) {}
+  try { history.replaceState(history.state, "", next); } catch (_) {}
 }
 
 function restoreGlossaryFromUrl(value) {
   const q = String(value || "").trim();
   if (!q) return;
-  openGlossary(null, document.getElementById("glossaryBtn"), { initialQuery: q, fromUrl: true });
+  state.ensureSupport().then(() => {
+    if (new URLSearchParams(location.search).get("g") !== q) return;
+    openGlossary(state.glossary.has(q) ? q : null, document.getElementById("glossaryBtn"),
+      { initialQuery: state.glossary.has(q) ? "" : q, fromUrl: true });
+  });
 }
 
 function applyUrlViewState() {
@@ -2992,8 +3008,12 @@ document.addEventListener("click", (e) => {
 
 // ---------- Translation tab (full work translation, in the unified panel) -----------
 async function openReader(workId, thinkerId) {
-  const t = state.thinkersById.get(thinkerId);
-  if (!t) return;
+  // The timeline index has no works. A direct link or article preview may
+  // arrive before the full thinker record, and may be left during either load.
+  if (!state.thinkersById.has(thinkerId)) return;
+  const request = ++panelNavigationVersion;
+  const t = await loadThinkerById(thinkerId);
+  if (!t || request !== panelNavigationVersion) return;
   const work = (t.engaged_works || []).find((w) => w.work_id === workId);
   if (!work) return;
   // Show the tab + open it immediately with a spinner so the click feels responsive.
@@ -3007,6 +3027,7 @@ async function openReader(workId, thinkerId) {
   }
   if (dpTranslationBody) dpTranslationBody.innerHTML = "<article><p style=\"padding:0 8px;color:var(--muted);font-style:italic\">Loading…</p></article>";
   openPanel("translation");
+  router.push({ kind: "translation", thinkerId, workId });
 
   const url = `data/full_translations/${thinkerId}__${workId}.md`;
   const r = await fetch(url);
@@ -3059,13 +3080,13 @@ ${engagedLine}
 
 ${passagesBlock}`;
   }
+  if (request !== panelNavigationVersion) return;
   if (dpTranslationBody) {
     dpTranslationBody.innerHTML = `<article>${renderTranslationDocument(body, { thinkerId, workId, work, thinker: t })}</article>`;
     dpTranslationBody.scrollTop = 0;
     wireTranslationDisclosures(dpTranslationBody, { thinkerId, workId });
   }
   panelState.loaded.translation = true;
-  router.push({ kind: "translation", thinkerId, workId });
 }
 
 // ---------- Translation document parser + reading-first renderer -----------
@@ -3616,8 +3637,6 @@ function openGlossary(termKey, anchorEl, opts) {
   // If a termKey was passed but is not in the glossary, abort silently
   // (matches the previous behaviour of "click-only" entry points).
   if (termKey != null && !state.glossary.get(termKey)) return;
-  if (termKey) syncGlossaryUrl(termKey);
-  else if (initialQuery) syncGlossaryUrl(initialQuery);
   // `fromReader` (opened from the Gītā word-card "Explain …" button): the
   // popover must persist until the user explicitly closes it (× / Esc) — no
   // close-on-scroll or click-away — and it parks in the reading column's side
@@ -3633,6 +3652,7 @@ function openGlossary(termKey, anchorEl, opts) {
   // Single-popover discipline: any other open popover (glossary, citation)
   // is dismissed before this one opens.
   popoverManager.closeAll();
+  if (termKey || initialQuery) syncGlossaryUrl(termKey || initialQuery);
   // Belt-and-braces cleanup in case a popover failed to register itself.
   document.querySelectorAll(".glossary-popover, .gloss-scrim").forEach((el) => el.remove());
   const pop = document.createElement("div");
@@ -4319,12 +4339,12 @@ const sourceTabState = {
 // thinker tabs, so replacing their pane would strand the reader in Citation.
 // Mobile retains its existing bottom-sheet popover; other desktop routes use
 // the citation tab, including route restoration without an anchor.
-async function openCitationPanel(key, anchorEl) {
+async function openCitationPanel(key, anchorEl, { direct = false } = {}) {
   // A reference changes the active surface, not the cached article content:
   // supplemental passages may finish while the citation is being inspected.
   const request = ++panelNavigationVersion;
   const isCurrent = () => request === panelNavigationVersion;
-  if (isPanelMobile() || anchorEl?.closest?.(".dp-article-body")) {
+  if (!direct && (isPanelMobile() || anchorEl?.closest?.(".dp-article-body"))) {
     return openCitationPopover(key, anchorEl, isCurrent);
   }
   showTab("citation");
@@ -5220,7 +5240,7 @@ const dpShareBtn = document.getElementById("dpShare");
 if (dpShareBtn) {
   dpShareBtn.addEventListener("click", async () => {
     const title = dpTabTitle?.textContent || document.title;
-    const url = location.href;
+    const url = panelState.reading?.shareUrl() || location.href;
     if (shouldUseNativeShare()) {
       try {
         await navigator.share({ title, url });
@@ -5921,6 +5941,7 @@ function showArticleLoadError(request, retry, message = "This reading could not 
 function prepareArticle(a) {
   // Articles render in the unified panel's Article tab. The articles
   // chooser modal closes on selection (the user picked one already).
+  panelState.reading = null;
   const request = invalidateArticleLoad();
   state.activeId = null;
   panelState.loaded.article = false;
@@ -5947,7 +5968,7 @@ function prepareArticle(a) {
   }
   if (dpArticleBody) dpArticleBody.innerHTML = "<article><p style=\"color:var(--muted);font-style:italic\">Loading…</p></article>";
   openPanel("article");
-  if (a.interactive || a.slug === "shankara-aurobindo") setReadingMode(true, { skipAutoOpen: true });
+  if (a.interactive) setReadingMode(true, { skipAutoOpen: true });
 
   panelState.articleRoute = { kind: a.kind === "perspective" ? "perspective" : "article", slug: a.slug };
   if (a.section) panelState.articleRoute.section = a.section;
@@ -5955,16 +5976,93 @@ function prepareArticle(a) {
   return request;
 }
 
+// Keep the mounted text and its open disclosures while visiting references.
+// Keys belong to history entries, not hashes: two visits to the same verse
+// can have different scroll offsets. Drop the map when the reader is replaced.
+function trackReading(root) {
+  const pane = dpArticleBody;
+  const title = dpTabTitle?.textContent || "";
+  const toc = root.querySelector(".sa-toc");
+  const positions = new Map();
+  let sequence = 0;
+  function mark() {
+    const entry = panelState.articleLoadGeneration + ":" + (++sequence);
+    history.replaceState({ readingEntry: entry }, "");
+    return entry;
+  }
+  function save(entry) {
+    root.cancelAlignment?.();
+    const focus = document.activeElement;
+    positions.set(entry, {
+      scroll: pane.scrollTop, contents: toc?.open,
+      focus: root.contains(focus) ? focus : null,
+    });
+    window.GitaReader?.clearWords();
+    popoverManager.closeAll();
+  }
+  return {
+    entry: mark(), away: false,
+    leave() {
+      save(this.entry);
+      this.away = true;
+    },
+    back() {
+      if (!this.away || !location.hash) return false;
+      if (history.state?.returnToReading === this.entry) history.back();
+      else location.hash = router.serialize(panelState.articleRoute);
+      return true;
+    },
+    resume(route) {
+      if (route.kind !== "article" || route.slug !== panelState.articleRoute.slug) return false;
+      panelNavigationVersion++;
+      if (!this.away) save(this.entry);
+      else {
+        this.away = false;
+        popoverManager.closeAll();
+        state.activeId = null;
+        applyTabContext("article");
+        openPanel("article");
+        if (dpTabTitle) dpTabTitle.textContent = title;
+        setReadingMode(new URLSearchParams(location.search).get("r") === "1", {skipAutoOpen:true});
+        // Finish only the width transition before restoring a nested scroll.
+        // Otherwise the browser anchors text at the narrower thinker width.
+        for (const animation of stage.getAnimations()) {
+          if (animation.transitionProperty === "grid-template-columns") animation.finish();
+        }
+      }
+      panelState.articleRoute = route;
+      const saved = positions.get(history.state?.readingEntry);
+      if (saved) {
+        this.entry = history.state.readingEntry;
+        if (toc) toc.open = saved.contents;
+        pane.scrollTop = saved.scroll;
+        saved.focus?.focus({preventScroll:true});
+      } else {
+        this.entry = mark();
+        root.goToSection?.(route.section);
+      }
+      return true;
+    },
+    shareUrl() {
+      if (this.away || !root.goToSection) return null;
+      const top = pane.getBoundingClientRect().top + 16;
+      const current = [...root.querySelectorAll("section[data-locus]")].find(el => {
+        const r = el.getBoundingClientRect();
+        return r.top <= top && r.bottom > top;
+      });
+      if (!current) return null;
+      const url = new URL(location.href);
+      const section = current.closest("[data-part]").dataset.part + "/" + current.dataset.locus;
+      url.hash = router.serialize({ ...panelState.articleRoute, section });
+      return url.href;
+    }
+  };
+}
+
 async function openArticleBySlug(parsed) {
   // A passage link in the current reading must not discard the article,
   // open footnotes, word cards, or other reader choices and rebuild the DOM.
-  const current = dpArticleBody?.firstElementChild;
-  if (panelState.open && panelState.activeTab === "article" && parsed.kind === "article"
-      && current?.dataset.articleSlug === parsed.slug && current.goToSection) {
-    panelState.articleRoute = parsed;
-    current.goToSection(parsed.section);
-    return;
-  }
+  if (panelState.reading?.resume(parsed)) return;
   const list = parsed.kind === "perspective"
     ? perspectivesManifest?.perspectives : articlesManifest?.articles;
   const found = parsed.kind === "article"
@@ -6004,6 +6102,7 @@ async function openGitaReading(slug, token, mount) {
     if (!isCurrentArticleLoad(token, mount)) return;
   }
   await loadScriptOnce(`assets/gita.js?v=${DATA_VERSION}`);
+  if (state.ensureSupport) await state.ensureSupport();
   if (!isCurrentArticleLoad(token, mount)) return;
   if (dpArticleHead) {
     dpArticleHead.hidden = false;
@@ -6119,6 +6218,10 @@ async function openArticle(a) {
       }
       if (!isCurrentArticleLoad(token, mount)) return;
       panelState.loaded.article = true;
+      if (a.interactive.startsWith("gita-")) {
+        dpArticleBody.scrollTop = 0;
+        panelState.reading = trackReading(mount);
+      }
       return;
     }
 
@@ -6139,6 +6242,7 @@ async function openArticle(a) {
         closePreview: () => popoverManager.closeAll(),
       });
       panelState.loaded.article = true;
+      panelState.reading = trackReading(dpArticleBody.firstElementChild);
       return;
     }
     const path = a.source_doc || (a.kind === "perspective"
@@ -6389,7 +6493,7 @@ function renderMarkdownFull(src) {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     if (document.querySelector(".wcard:not([hidden])") && window.GitaReader?.clearWords) {
-      window.GitaReader.clearWords();
+      window.GitaReader.clearWords({returnFocus:true});
       e.preventDefault();
       e.stopImmediatePropagation();
       return;

@@ -8,20 +8,45 @@ The reader pairs English translations with an interpretive essay in 230 sections
 
 ## Reading and source record
 
-Each chapter in [the article data](../data/articles/source/shankara-aurobindo) contains the received source order. Each source row records its edition ID, kind, Devanagari, IAST and linked glosses. Each note covers a half-open range of row indices and has its own citation key. The presentation puts the root text before its commentary. A continued argument repeats its root passage for context. An independent preface or conclusion can stand alone. Select the passage number to inspect its source. The article opens at Īśā 1 and continues through Chāndogya 8 in the same reading pane. **Contents and introduction** holds the opening essay, Śaṅkara’s prologue, the English-only option and links within the text. Existing chapter and passage links scroll to the relevant place in the article. Each Upaniṣad passage and Śaṅkara passage carries its own English translation. **Our reading** follows the passage group and explains Śaṅkara’s argument in Sri Aurobindo’s vocabulary. **Argument and textual notes** opens the extended interpretation. Ānandagiri’s separately numbered Sanskrit glosses remain attached to the relevant lines.
+Each chapter in [the article data](../data/articles/source/shankara-aurobindo) contains the received source order. Each source row records its edition ID, kind, Devanagari, IAST and linked glosses. Each note covers a half-open range of row indices and has its own citation key. The presentation puts the root text before its commentary. A continued argument repeats its root passage for context. An independent preface or conclusion can stand alone. Use the source control to inspect the citation. The article opens at Īśā 1 and continues through Chāndogya 8 in the same reading pane. **Contents and introduction** holds the opening essay, Śaṅkara’s prologue, the English-only option and links within the text. Existing chapter and passage links scroll to the relevant place in the article. Each Upaniṣad passage and Śaṅkara passage carries its own English translation. **Our reading** follows the passage group and explains Śaṅkara’s argument in Sri Aurobindo’s vocabulary. **Argument and textual notes** opens the extended interpretation. Ānandagiri’s separately numbered Sanskrit glosses remain attached to the relevant lines.
 
 ### English editions and word cards
 
 The [translation files](../data/articles/passages/) use the same source IDs. The 647 root passages and 660 commentarial and introductory passages have English. Section headings and colophons retain their separate role. The commentary translations are working translations from the paired Sanskrit. Independent review sampled difficult readings. The source record verifies identification and alignment. A full independent philological review remains open.
 
 - [F. Max Müller’s 1879 text and alignment record](SHANKARA_MULLER.md) supplies 613 Chāndogya translations in the reading view. Five places where the edition abbreviates or omits a reading and eleven word studies have their own site translations. Müller’s attributed English sometimes differs from the construal adopted by Śaṅkara. See especially 4.10.3 and the division of 8.12.5–6.
-- The shared Gītā reader supplies 613 word cards across Īśā 1–18, Chāndogya 6.1.4–7, 6.3.1–2, 7.24.1, 7.26.1, 8.5.4, 8.12.3 and 8.14.1, and the sentence beginning *sarvaṃ ca nāmarūpādi* in 6.3.2. The last reuses the [existing eleven-word analysis](../data/articles/passages/medhananda.json) with the punctuation and English of this edition. Joined source forms can point to several words. The transliteration in these lines shows the resolved words.
-- Elsewhere the overlay compares the two scripts and English at passage scale. Word-by-word segmentation, full derivation and literal alignment remain incomplete. Ānandagiri’s 3,407 glosses are supplied in Sanskrit only.
+- The initial 613 aligned word records cover Īśā 1–18, Chāndogya 6.1.4–7, 6.3.1–2, 7.24.1, 7.26.1, 8.5.4, 8.12.3 and 8.14.1, and the sentence beginning *sarvaṃ ca nāmarūpādi* in 6.3.2. The last reuses the [existing eleven-word analysis](../data/articles/passages/medhananda.json) with the punctuation and English of this edition. Joined source forms can point to several words. The transliteration in these lines shows the resolved words.
+- [Four additional studies](../data/articles/passages/shankara-studies.json) cover 353 words in Śaṅkara on Īśā 1, the introduction and commentary to Īśā 7, and the clay example at Chāndogya 6.1.4. The 317 headings and colophons have [700 aligned words](../data/articles/passages/shankara-frames.json). The 1,666 records include these headings and colophons. Full contextual alignment covers 29 of the 647 root passages and four of the 660 introductions and commentaries. See the [grammar review records](../internal/sanskrit_reviews/shankara/).
+- In the remaining text, select either script to see the paired form. Where available, the card gives a lexical sense or a cited parallel. The [concordance builder](../scripts/build_shankara_concordance.js) indexes exact spellings. The English remains aligned at passage scale in these cases. Word division, full derivation and literal alignment remain incomplete. Ānandagiri’s 3,407 glosses are supplied in Sanskrit only.
 - At 5.1.5 the translation follows *svānām* in the root for *mvānām* in the commentary. At 6.3.2 compare the attribution of the second quotation in [GRETIL](../data/sources/sanskrit/vedic/chandogya_upanisad_gretil.txt#L6911). At 8.12.5 the translation keeps the reference to the Lord of all distinct from Ānandagiri’s explanation in gloss 3321.
+
+### Reader contract
+
+The Articles catalogue opens one interactive reading alongside Gītā Kāma.
+The Upaniṣad, Śaṅkara’s commentary and the editorial reading stay in one
+document. Work and passage identifiers locate text inside that document.
+A passage heading does not open a new article. The share action names the
+passage in view. Following an author or source and returning must restore
+the same passage, selected voices, open notes and scroll position.
+
+Use the Gītā word control for both scripts. Keep two kinds of evidence
+separate. An analysed word has a contextual translation and a grammatical
+record. A printed form can be looked up in the other script and compared
+with occurrences in analysed passages. A matching spelling elsewhere
+cannot supply the missing derivation here. Where the text lacks a reviewed
+word division or English alignment, state that limit inside the card.
+Preserve every character of the paired witness, including the five places
+where a single Devanagari sequence spans two romanized strings. Keep
+Ānandagiri’s glosses separate and in their own transmitted script.
+
+Check the catalogue, all source and gloss identifiers, paired selections,
+the boundaries of partial analyses, keyboard use and dismissals, and both
+directions of navigation from a cold link and an open article. Run the same
+browser checks at phone and desktop widths before and after publication.
 
 ### Reader checks
 
-The initial publication treated this as an essay and tested source and note coverage alone. The reader test now exercises the join by source ID, script boundaries, English slots and actual word cards. Run `node scripts/test_shankara_article.js` and `python3 scripts/test_shankara_reader.py http://127.0.0.1:8764` with the site served at that address. The browser check covers keyboard and pointer input, independent script and translation visibility, annotations, citations and both themes.
+The initial publication treated this as an essay and tested source and note coverage alone. The reader test now exercises the join by source ID, script boundaries, English slots and actual word cards. Run `node scripts/test_shankara_article.js` and `python3 scripts/test_shankara_reader.py http://127.0.0.1:8764` with the site served at that address. The browser check covers keyboard and pointer input, independent script and translation visibility, annotations, citations and both themes. Run `python3 scripts/test_shankara_navigation.py http://127.0.0.1:8764` to check navigation, restoration and the printed word controls across the article. Supply the deployed origin to repeat both browser checks after publication.
 
 On 21 December 2026 the nine public chapter pages were compared with both script layers and the linked commentary data. The hashes below are SHA-256 of the paired UTF-8 text before corrections, tab separated in the order ID, kind, Devanagari, IAST, one LF per record. Presentation whitespace and soft hyphens were removed, keeping verse numbering in the text rather than adding a second decorative number. These checks establish the digital source and passage alignment. The edition has had selected textual checks, not a complete manuscript collation.
 

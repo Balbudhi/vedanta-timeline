@@ -2,7 +2,7 @@
 const assert = require("node:assert/strict");
 const manifest = require("../data/articles/manifest.json");
 const entry = manifest.articles.find(a => a.slug === "shankara-aurobindo");
-assert.ok(entry && entry.kind === "essay" && entry.status !== "unpublished", "listed essay");
+assert.ok(entry && entry.kind === "reading" && entry.interactive === entry.slug && entry.status !== "unpublished", "listed primary-text reading");
 const { parts } = require("../" + entry.source_doc);
 assert.deepEqual(parts.map(p => p.id), ["isha", ...Array.from({length:8},(_,i)=>"chandogya-"+(i+1))]);
 const index = require("../data/citation_index.json").entries;
@@ -46,18 +46,41 @@ console.log("Śaṅkara essay, passages, paired texts and glosses OK");
 (async () => {
   const source = require("node:fs").readFileSync(require.resolve("../assets/shankara-study.js"),"utf8");
   const study = await import("data:text/javascript;base64," + Buffer.from(source).toString("base64"));
-  const counts = {root:0, commentary:0, analyzed:0, words:0};
+  const counts = {root:0, commentary:0, frames:0, analyzed:0, words:0};
   const load = path => JSON.parse(JSON.stringify(require("../" + path)));
-  const {readings} = await study.prepare({parts}, "", load);
+  const {readings,particles} = await study.prepare({parts}, "", load);
+  const lexicon = new Map(particles.map(w=>[w.deva,w]));
+  assert.equal(lexicon.size,particles.length);
+  for (const entry of particles) {
+    assert.ok(entry.morph && entry.gloss && entry.iast && entry.evidence.length);
+  }
+  const surface = {paired:0,splits:0,gloss:0};
+  const sources = new Set();
+  const checkTokens = (sa,roman,id) => {
+    const tokens = study.printedForms(sa,roman);
+    assert.equal(tokens.map(w=>w.deva).join(""),sa.replace(/[^\u0900-\u0963\ua8f3\u200c\u200d]/gu,""),id);
+    if (roman) {
+      assert.equal(tokens.map(w=>w.iast.replaceAll(" ","")).join(""),roman.replace(/[^\p{L}\p{M}']/gu,""),id);
+      surface.paired += tokens.length;
+      for (const w of tokens) {
+        if (w.iast.includes(" ")) surface.splits++;
+        const entry = lexicon.get(w.deva);
+        if (entry) assert.equal(w.iast,entry.iast,id);
+      }
+    } else surface.gloss += tokens.length;
+  };
   assert.deepEqual(readings.map(r=>r.part),parts);
   for (const {text, translations} of readings) {
     const seen = new Set();
-    for (const [id,kind,sa,roman] of text.rows) {
-      if (kind === "colophon" || kind.endsWith("heading")) continue;
+    for (const [id,kind,sa,roman,glosses] of text.rows) {
+      checkTokens(sa,roman,id);
+      for (const [key,gloss] of glosses) checkTokens(gloss,null,key);
+      sources.add(id);
+      const frame = kind === "colophon" || kind.endsWith("heading");
       const p = translations.get(id);
       assert.ok(p?.english.trim() && !/\uFFFD|\/Users\/|file:\/\//.test(p.english), id);
       seen.add(id);
-      counts[kind === "verse" ? "root" : "commentary"]++;
+      counts[frame ? "frames" : kind === "verse" ? "root" : "commentary"]++;
       if (!p.words && !p.wordStudy) {
         assert.ok(!/[{}]/.test(p.english), id);
         continue;
@@ -71,7 +94,7 @@ console.log("Śaṅkara essay, passages, paired texts and glosses OK");
         assert.equal(p.english.split(english.replace(/\{[\d,]+:([^}]*)\}/g,"$1")).length, 2, id);
       } else {
         assert.equal(printed, sa, id);
-        counts.analyzed++;
+        if (!frame) counts.analyzed++;
       }
       const indices = words.map((w,i)=>{
         assert.ok(w.i===i && w.gloss && w.morph && w.iast && w.deva, id+" word "+i);
@@ -83,10 +106,29 @@ console.log("Śaṅkara essay, passages, paired texts and glosses OK");
       assert.deepEqual(ordered(slots), indices, id+" English");
       assert.deepEqual(ordered(sourceSegments.flatMap(s=>s.word_indices)), indices, id+" script");
     }
-    assert.equal(seen.size, text.rows.filter(r=>r[1]!=="colophon" && !r[1].endsWith("heading")).length);
+    assert.equal(seen.size, text.rows.length);
   }
+  assert.equal(sources.size,1624);
+  assert.equal(surface.splits,5);
+  assert.equal(surface.paired,47589);
+  assert.equal(surface.gloss,33252);
+  console.log("Printed forms",surface);
   console.log("Translated and aligned", counts);
+  assert.equal(counts.frames,317);
   assert.equal(counts.root,647);
   assert.equal(counts.commentary,660);
-  assert.equal(counts.analyzed,29);
+  const studies = require("../data/articles/passages/shankara-studies.json").passages;
+  assert.equal(counts.analyzed,29+studies.length);
+  for (const id of ["IS_C01_V01_B01","IS_C01_V07_I01","IS_C01_V07_B01","Ch_C06_S01_V04_B01"]) {
+    assert.ok(studies.some(s=>s.id===id),id);
+  }
+  for (const study of studies) {
+    for (const w of study.words) {
+      if (w.root) {
+        const d = w.dhatupatha;
+        assert.ok(w.rootGloss && d?.locus && d.aupadeshika_devanagari && d.artha_sanskrit,study.id+" "+w.iast);
+      }
+    }
+  }
+  require("node:child_process").execFileSync(process.execPath,[require.resolve("./build_shankara_concordance.js"),"--check"]);
 })().catch(err=>{ console.error(err.message.slice(0,350)); process.exitCode=1; });

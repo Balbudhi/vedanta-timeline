@@ -4295,7 +4295,7 @@ html[data-theme="dark"] .filter-drawer { background: var(--bg); }
   }
   .dp-source-viewer .csv-body--md h1 { font-size: 1.4rem; }
   .dp-source-viewer .csv-body--md h2, .dp-source-viewer .csv-body--pre h2.csv-heading { font-size: 1.2rem; }
-  .sa-study .voice-block :is(.ix-en, .voice-en) { font-size: 1rem; line-height: var(--reading-leading); }
+  .sa-study .sa-bhasya, .sa-study .voice-block :is(.ix-en, .voice-en) { font-size: 1rem; line-height: var(--reading-leading); }
   .sa-study .voice-block .ix-pada { font-size: 1rem; line-height: 1.75; }
   .sa-study .voice-block .ix-deva { font-size: 1.0625rem; line-height: 1.7; }
 }
@@ -4401,7 +4401,9 @@ body.is-article-context .detail-pane { transition: none; }
    The essay has only the following additional navigation and textual notes. */
 .sa-study { overflow-wrap: anywhere; }
 .sa-study a:not(.verse-speaker) { color: var(--reference-ink); text-underline-offset: .18em; }
-.sa-study .verse-speaker { text-decoration: none; }
+.sa-study .verse-speaker { font-size: .8rem; color: var(--text-meta); }
+.sa-study .w[data-wi^="p"] { padding: 0; }
+.sa-study :is(.sa-bhasya, .sa-reading) { max-width: 72ch; }
 .sa-study .sa-cite {
   border: 0; background: none; padding: 0; cursor: pointer;
   font-family: inherit; text-align: left; flex: none;
@@ -4421,12 +4423,12 @@ body.is-article-context .detail-pane { transition: none; }
 .sa-study .sa-reading .sa-long { font: inherit; }
 .sa-study .sa-gloss p { font: normal 1rem/1.7 var(--serif); margin: .5rem 0; }
 .sa-study .sa-gloss a { display: block; }
-.sa-study .sa-pair { cursor: pointer; }
+.sa-study .sa-pair .ix-en { cursor: pointer; }
 .sa-study .sa-pair[aria-expanded=true] { background: var(--bg-warm); }
 .sa-study .ix-en { white-space: pre-line; }
 .sa-study .sa-rubric { font: .8125rem/1.5 var(--sans); color: var(--text-meta); }
-.sa-study .sa-rubric span { display: block; }
-.sa-study .sa-rubric [lang] { font: 1rem/1.65 var(--serif); }
+.sa-study .sa-rubric .ix { font-family: var(--serif); }
+.sa-study .sa-rubric .ix > div { font-size: 1rem; line-height: 1.65; margin-bottom: 0; }
 .sa-study .verse-readings { margin-top: 0; }
 .sa-study.sa-english :is(.ix-deva, .ix-pada, .sa-rubric [lang], .sa-gloss) { display: none; }
 .sa-study :is(summary, a, button, [role=button], .sa-pair):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
@@ -4436,7 +4438,7 @@ body.is-article-context .detail-pane { transition: none; }
 .passage-comparison p[lang=sa-Deva] { font-size: 1.3125rem; }
 .passage-comparison p[lang=sa-Latn] { color: var(--ink-soft); margin: .5rem 0; }
 @media (hover:hover) {
-  .sa-study :is(.sa-cite, .verse-speaker):hover { text-decoration: underline; }
+  .sa-study .sa-cite:hover { text-decoration: underline; }
 }
 @media print {
   .sa-study :is(.voicebar, .sa-toc > summary, .sa-toc nav, .sa-toc label) { display: none; }

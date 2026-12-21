@@ -56,7 +56,8 @@
       "slug": "shankara-aurobindo",
       "title": "Śaṅkara in Sri Aurobindo’s framework",
       "subtitle": "What does a knower see? A passage-by-passage reading of Śaṅkara on the Īśā and Chāndogya Upaniṣads.",
-      "kind": "essay",
+      "kind": "reading",
+      "interactive": "shankara-aurobindo",
       "source_doc": "data/articles/source/shankara-aurobindo/contents.json",
       "tags": [
         "Śaṅkara",

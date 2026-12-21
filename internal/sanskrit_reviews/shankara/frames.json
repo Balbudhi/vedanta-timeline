@@ -1,0 +1,3467 @@
+{
+  "manifest": "clean-witness-manifest:a4d099cc15ef6d446da03cf0fab6ae1ad12bd6a700912e4b525127b9b2c246d0",
+  "primary": {
+    "sources/primary/panini/ashtadhyayi/ashtadhyayi_collated_clean.txt": {
+      "id": "clean-witness-629be6a02b6b42dac278f9f3",
+      "sha256": "f447f40e7c77cd3a95ee3032fcca09f0df12574d2b749db1e51766d95e91444d",
+      "status": "collated_clean"
+    },
+    "sources/primary/panini/kashika/kashika_collated_clean.txt": {
+      "id": "clean-witness-7b9bcac78998bc11cb3fefd7",
+      "sha256": "263f927fa08a1ab176a4fb71c5f89f9122d159bba658497ccb57d42e18474642",
+      "status": "collated_clean"
+    },
+    "sources/primary/panini/dhatupatha/dhatupatha_upstream.txt": {
+      "id": "clean-witness-914b717a01aa606839c27071",
+      "sha256": "9a18f2b18be5a17d58f1d747551b3d3cdf708b138d219d9f67fbd57bae46a897",
+      "status": "provisional_clean"
+    }
+  },
+  "grammar": {
+    "1.1.26": {
+      "sutra": "क्तक्तवतू निष्ठा",
+      "primary_lines": [
+        26
+      ],
+      "kasika_primary_lines": [
+        42
+      ],
+      "raw_key": "11026"
+    },
+    "2.1.57": {
+      "sutra": "विशेषणं विशेष्येण बहुलम्",
+      "primary_lines": [
+        408
+      ],
+      "kasika_primary_lines": [
+        477
+      ],
+      "raw_key": "21057"
+    },
+    "2.1.58": {
+      "sutra": "पूर्वापरप्रथमचरमजघन्यसमानमध्यमध्यमवीराश्च",
+      "primary_lines": [
+        409
+      ],
+      "kasika_primary_lines": [
+        478
+      ],
+      "raw_key": "21058"
+    },
+    "2.2.8": {
+      "sutra": "षष्ठी",
+      "primary_lines": [
+        431
+      ],
+      "kasika_primary_lines": [
+        502
+      ],
+      "raw_key": "22008"
+    },
+    "2.3.36": {
+      "sutra": "सप्तम्यधिकरणे च",
+      "primary_lines": [
+        497
+      ],
+      "kasika_primary_lines": [
+        597
+      ],
+      "raw_key": "23036"
+    },
+    "2.3.46": {
+      "sutra": "प्रातिपदिकार्थलिङ्गपरिमाणवचनमात्रे प्रथमा",
+      "primary_lines": [
+        507
+      ],
+      "kasika_primary_lines": [
+        611
+      ],
+      "raw_key": "23046"
+    },
+    "2.3.50": {
+      "sutra": "षष्ठी शेषे",
+      "primary_lines": [
+        511
+      ],
+      "kasika_primary_lines": [
+        615
+      ],
+      "raw_key": "23050"
+    },
+    "2.4.71": {
+      "sutra": "सुपो धातुप्रातिपदिकयोः",
+      "primary_lines": [
+        605
+      ],
+      "kasika_primary_lines": [
+        729
+      ],
+      "raw_key": "24071"
+    },
+    "3.1.109": {
+      "sutra": "एतिस्तुशास्वृदृजुषः क्यप्",
+      "primary_lines": [
+        728
+      ],
+      "kasika_primary_lines": [
+        886
+      ],
+      "raw_key": "31109"
+    },
+    "3.1.124": {
+      "sutra": "ऋहलोर्ण्यत्",
+      "primary_lines": [
+        743
+      ],
+      "kasika_primary_lines": [
+        908
+      ],
+      "raw_key": "31124"
+    },
+    "3.1.133": {
+      "sutra": "ण्वुल्तृचौ",
+      "primary_lines": [
+        752
+      ],
+      "kasika_primary_lines": [
+        920
+      ],
+      "raw_key": "31133"
+    },
+    "3.2.102": {
+      "sutra": "निष्ठा",
+      "primary_lines": [
+        871
+      ],
+      "kasika_primary_lines": [
+        1049
+      ],
+      "raw_key": "32102"
+    },
+    "3.3.21": {
+      "sutra": "इङश्च",
+      "primary_lines": [
+        582,
+        978
+      ],
+      "kasika_primary_lines": [
+        1177
+      ],
+      "raw_key": "33021"
+    },
+    "3.3.94": {
+      "sutra": "स्त्रियां क्तिन्",
+      "primary_lines": [
+        1051
+      ],
+      "kasika_primary_lines": [
+        1245,
+        1247,
+        1249,
+        1251
+      ],
+      "raw_key": "33094"
+    },
+    "4.1.2": {
+      "sutra": "स्वौजसमौट्छष्टाभ्याम्भिस्ङेभ्याम्भ्यस्ङसिभ्याम्भ्यस्ङसोसाङ्ङ्योस्सुप्",
+      "primary_lines": [
+        1252
+      ],
+      "kasika_primary_lines": [
+        1460
+      ],
+      "raw_key": "41002"
+    },
+    "5.2.48": {
+      "sutra": "तस्य पूरणे डट्",
+      "primary_lines": [
+        2069
+      ],
+      "kasika_primary_lines": [
+        2429
+      ],
+      "raw_key": "52048"
+    },
+    "5.2.49": {
+      "sutra": "नान्तादसंख्यादेर्मट्",
+      "primary_lines": [
+        2070
+      ],
+      "kasika_primary_lines": [
+        2430
+      ],
+      "raw_key": "52049"
+    },
+    "5.2.51": {
+      "sutra": "षट्कतिकतिपयचतुरां थुक्",
+      "primary_lines": [
+        2072
+      ],
+      "kasika_primary_lines": [
+        2432
+      ],
+      "raw_key": "52051"
+    },
+    "5.2.54": {
+      "sutra": "द्वेस्तीयः",
+      "primary_lines": [
+        2075
+      ],
+      "kasika_primary_lines": [
+        2435
+      ],
+      "raw_key": "52054"
+    },
+    "5.2.55": {
+      "sutra": "त्रेः सम्प्रसारणं च",
+      "primary_lines": [
+        2076
+      ],
+      "kasika_primary_lines": [
+        2436
+      ],
+      "raw_key": "52055"
+    },
+    "5.2.56": {
+      "sutra": "विंशत्यादिभ्यस्तमडन्यतरस्याम्",
+      "primary_lines": [
+        2077
+      ],
+      "kasika_primary_lines": [
+        2437
+      ],
+      "raw_key": "52056"
+    },
+    "5.2.94": {
+      "sutra": "तदस्यास्त्यस्मिन्निति मतुप्",
+      "primary_lines": [
+        2115
+      ],
+      "kasika_primary_lines": [
+        2475,
+        2693
+      ],
+      "raw_key": "52094"
+    },
+    "6.1.77": {
+      "sutra": "इको यणचि",
+      "primary_lines": [
+        2517
+      ],
+      "kasika_primary_lines": [
+        2933
+      ],
+      "raw_key": "61077"
+    },
+    "6.1.78": {
+      "sutra": "एचोऽयवायावः",
+      "primary_lines": [
+        2518
+      ],
+      "kasika_primary_lines": [
+        2934
+      ],
+      "raw_key": "61078"
+    },
+    "6.1.87": {
+      "sutra": "आद्गुणः",
+      "primary_lines": [
+        2527
+      ],
+      "kasika_primary_lines": [
+        2943
+      ],
+      "raw_key": "61087"
+    },
+    "6.1.101": {
+      "sutra": "अकः सवर्णे दीर्घः",
+      "primary_lines": [
+        2541
+      ],
+      "kasika_primary_lines": [
+        2957
+      ],
+      "raw_key": "61101"
+    },
+    "6.1.109": {
+      "sutra": "एङः पदान्तादति",
+      "primary_lines": [
+        2549
+      ],
+      "kasika_primary_lines": [
+        2965
+      ],
+      "raw_key": "61109"
+    },
+    "6.1.113": {
+      "sutra": "अतो रोरप्लुतादप्लुते",
+      "primary_lines": [
+        2553
+      ],
+      "kasika_primary_lines": [
+        2969
+      ],
+      "raw_key": "61113"
+    },
+    "6.3.47": {
+      "sutra": "द्व्यष्टनः संख्यायामबहुव्रीह्यशीत्योः",
+      "primary_lines": [
+        2909
+      ],
+      "kasika_primary_lines": [
+        3353
+      ],
+      "raw_key": "63047"
+    },
+    "6.3.48": {
+      "sutra": "त्रेस्त्रयः",
+      "primary_lines": [
+        2910,
+        3229
+      ],
+      "kasika_primary_lines": [
+        3354
+      ],
+      "raw_key": "63048"
+    },
+    "7.1.1": {
+      "sutra": "युवोरनाकौ",
+      "primary_lines": [
+        3177
+      ],
+      "kasika_primary_lines": [
+        3675
+      ],
+      "raw_key": "71001"
+    },
+    "7.1.12": {
+      "sutra": "टाङसिङसामिनात्स्याः",
+      "primary_lines": [
+        3188
+      ],
+      "kasika_primary_lines": [
+        3700
+      ],
+      "raw_key": "71012"
+    },
+    "7.1.24": {
+      "sutra": "अतोऽम्",
+      "primary_lines": [
+        3200
+      ],
+      "kasika_primary_lines": [
+        3720
+      ],
+      "raw_key": "71024"
+    },
+    "7.2.27": {
+      "sutra": "वा दान्तशान्तपूर्णदस्तस्पष्टच्छन्नज्ञप्ताः",
+      "primary_lines": [
+        3306
+      ],
+      "kasika_primary_lines": [
+        3926
+      ],
+      "raw_key": "72027"
+    },
+    "7.2.115": {
+      "sutra": "अचो ञ्णिति",
+      "primary_lines": [
+        3394
+      ],
+      "kasika_primary_lines": [
+        4028
+      ],
+      "raw_key": "72115"
+    },
+    "7.2.116": {
+      "sutra": "अत उपधायाः",
+      "primary_lines": [
+        3395
+      ],
+      "kasika_primary_lines": [
+        4029
+      ],
+      "raw_key": "72116"
+    },
+    "7.3.118": {
+      "sutra": "औत्",
+      "primary_lines": [
+        3515
+      ],
+      "kasika_primary_lines": [
+        4171
+      ],
+      "raw_key": "73118"
+    },
+    "7.3.119": {
+      "sutra": "अच्च घेः",
+      "primary_lines": [
+        3516
+      ],
+      "kasika_primary_lines": [
+        4172
+      ],
+      "raw_key": "73119"
+    },
+    "8.2.39": {
+      "sutra": "झलां जशोऽन्ते",
+      "primary_lines": [
+        3727
+      ],
+      "kasika_primary_lines": [
+        4421
+      ],
+      "raw_key": "82039"
+    },
+    "8.2.42": {
+      "sutra": "रदाभ्यां निष्ठातो नः पूर्वस्य च दः",
+      "primary_lines": [
+        3730
+      ],
+      "kasika_primary_lines": [
+        4424
+      ],
+      "raw_key": "82042"
+    },
+    "8.2.57": {
+      "sutra": "न ध्याख्यापॄमूर्छिमदाम्",
+      "primary_lines": [
+        3745
+      ],
+      "kasika_primary_lines": [
+        4443
+      ],
+      "raw_key": "82057"
+    },
+    "8.2.66": {
+      "sutra": "ससजुषो रुः",
+      "primary_lines": [
+        3754
+      ],
+      "kasika_primary_lines": [
+        4452
+      ],
+      "raw_key": "82066"
+    },
+    "8.3.15": {
+      "sutra": "खरवसानयोर्विसर्जनीयः",
+      "primary_lines": [
+        3811
+      ],
+      "kasika_primary_lines": [
+        4525
+      ],
+      "raw_key": "83015"
+    },
+    "8.4.1": {
+      "sutra": "रषाभ्यां नो णः समानपदे",
+      "primary_lines": [
+        3916
+      ],
+      "kasika_primary_lines": [
+        4662
+      ],
+      "raw_key": "84001"
+    },
+    "8.4.40": {
+      "sutra": "स्तोः श्चुना श्चुः",
+      "primary_lines": [
+        3955
+      ],
+      "kasika_primary_lines": [
+        4707
+      ],
+      "raw_key": "84040"
+    },
+    "8.4.63": {
+      "sutra": "शश्छोऽटि",
+      "primary_lines": [
+        3978
+      ],
+      "kasika_primary_lines": [
+        4730
+      ],
+      "raw_key": "84063"
+    }
+  },
+  "roots": {
+    "01.0286": {
+      "dhatu": "व्रज्",
+      "aupadeshik": "व्रजँ",
+      "gana": "1",
+      "pada": "P",
+      "artha": "गतौ",
+      "primary_stem_line": 856
+    },
+    "01.0696": {
+      "dhatu": "भाष्",
+      "aupadeshik": "भाषँ",
+      "gana": "1",
+      "pada": "A",
+      "artha": "व्यक्तायां वाचि",
+      "primary_stem_line": 2086
+    },
+    "02.0041": {
+      "dhatu": "इ",
+      "aupadeshik": "इङ्",
+      "gana": "2",
+      "pada": "A",
+      "artha": "अध्ययने",
+      "primary_stem_line": 3599
+    },
+    "02.0070": {
+      "dhatu": "शास्",
+      "aupadeshik": "शासुँ",
+      "gana": "2",
+      "pada": "P",
+      "artha": "अनुशिष्टौ",
+      "primary_stem_line": 3686
+    },
+    "05.0016": {
+      "dhatu": "आप्",
+      "aupadeshik": "आपॢँ",
+      "gana": "5",
+      "pada": "P",
+      "artha": "व्याप्तौ",
+      "primary_stem_line": 4316
+    },
+    "08.0010": {
+      "dhatu": "कृ",
+      "aupadeshik": "डुकृञ्",
+      "gana": "8",
+      "pada": "U",
+      "artha": "करणे",
+      "primary_stem_line": 5009
+    },
+    "10.0144": {
+      "dhatu": "पूज्",
+      "aupadeshik": "पूजँ",
+      "gana": "10",
+      "pada": "U",
+      "artha": "पूजायाम्",
+      "primary_stem_line": 5654
+    },
+    "10.0334": {
+      "dhatu": "पूर्",
+      "aupadeshik": "पूरीँ",
+      "gana": "10",
+      "pada": "U",
+      "artha": "आप्यायने",
+      "primary_stem_line": 6224
+    }
+  },
+  "rows": [
+    {
+      "id": "Ch_C01_S01",
+      "source": "प्रथमः खण्डः",
+      "roman": "prathamaḥ khaṇḍaḥ",
+      "segments": [
+        "prathamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C01_S01_E001",
+      "source": "इति प्रथमखण्डभाष्यम् ॥",
+      "roman": "iti prathamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "prathamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C01_S02",
+      "source": "द्वितीयः खण्डः",
+      "roman": "dvitīyaḥ khaṇḍaḥ",
+      "segments": [
+        "dvitīyaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C01_S02_E002",
+      "source": "इति द्वितीयखण्डभाष्यम् ॥",
+      "roman": "iti dvitīyakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "dvitīyakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C01_S03",
+      "source": "तृतीयः खण्डः",
+      "roman": "tṛtīyaḥ khaṇḍaḥ",
+      "segments": [
+        "tṛtīyaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C01_S03_E003",
+      "source": "इति तृतीयखण्डभाष्यम् ॥",
+      "roman": "iti tṛtīyakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "tṛtīyakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C01_S04",
+      "source": "चतुर्थः खण्डः",
+      "roman": "caturthaḥ khaṇḍaḥ",
+      "segments": [
+        "caturthaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C01_S04_E004",
+      "source": "इति चतुर्थखण्डभाष्यम् ॥",
+      "roman": "iti caturthakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "caturthakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C01_S05",
+      "source": "पञ्चमः खण्डः",
+      "roman": "pañcamaḥ khaṇḍaḥ",
+      "segments": [
+        "pañcamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C01_S05_E005",
+      "source": "इति पञ्चमखण्डभाष्यम् ॥",
+      "roman": "iti pañcamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "pañcamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C01_S06",
+      "source": "षष्ठः खण्डः",
+      "roman": "ṣaṣṭhaḥ khaṇḍaḥ",
+      "segments": [
+        "ṣaṣṭhaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C01_S06_E006",
+      "source": "इति षष्ठखण्डभाष्यम् ॥",
+      "roman": "iti ṣaṣṭhakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ṣaṣṭhakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C01_S07",
+      "source": "सप्तमः खण्डः",
+      "roman": "saptamaḥ khaṇḍaḥ",
+      "segments": [
+        "saptamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C01_S07_E007",
+      "source": "इति सप्तमखण्डभाष्यम् ॥",
+      "roman": "iti saptamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "saptamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C01_S08",
+      "source": "अष्टमः खण्डः",
+      "roman": "aṣṭamaḥ khaṇḍaḥ",
+      "segments": [
+        "aṣṭamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C01_S08_E008",
+      "source": "इति अष्टमखण्डभाष्यम् ॥",
+      "roman": "iti aṣṭamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "aṣṭamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C01_S09",
+      "source": "नवमः खण्डः",
+      "roman": "navamaḥ khaṇḍaḥ",
+      "segments": [
+        "navamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C01_S09_E009",
+      "source": "इति नवमखण्डभाष्यम् ॥",
+      "roman": "iti navamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "navamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C01_S10",
+      "source": "दशमः खण्डः",
+      "roman": "daśamaḥ khaṇḍaḥ",
+      "segments": [
+        "daśamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C01_S10_E010",
+      "source": "इति दशमखण्डभाष्यम् ॥",
+      "roman": "iti daśamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "daśamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C01_S11",
+      "source": "एकादशः खण्डः",
+      "roman": "ekādaśaḥ khaṇḍaḥ",
+      "segments": [
+        "ekādaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C01_S11_E011",
+      "source": "इति एकादशखण्डभाष्यम् ॥",
+      "roman": "iti ekādaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ekādaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C01_S12",
+      "source": "द्वादशः खण्डः",
+      "roman": "dvādaśaḥ khaṇḍaḥ",
+      "segments": [
+        "dvādaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C01_S12_E012",
+      "source": "इति द्वादशखण्डभाष्यम् ॥",
+      "roman": "iti dvādaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "dvādaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C01_S13",
+      "source": "त्रयोदशः खण्डः",
+      "roman": "trayodaśaḥ khaṇḍaḥ",
+      "segments": [
+        "trayodaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C01_S13_E013",
+      "source": "इति त्रयोदशखण्डभाष्यम् ॥",
+      "roman": "iti trayodaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "trayodaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C01_E014",
+      "source": "इति श्रीमत्परमहंसपरिव्राजकाचार्यस्य श्रीगोविन्दभगवत्पूज्यपादशिष्यस्य श्रीमच्छङ्करभगवतः कृतौ छान्दोग्योपनिषद्भाष्ये प्रथमोऽध्यायः समाप्तः ॥",
+      "roman": "iti śrīmatparamahaṃsaparivrājakācāryasya śrīgovindabhagavatpūjyapādaśiṣyasya śrīmacchaṅkarabhagavataḥ kṛtau chāndogyopaniṣadbhāṣye prathamo'dhyāyaḥ samāptaḥ ..",
+      "segments": [
+        "iti ",
+        "śrīmatparamahaṃsaparivrājakācāryasya ",
+        "śrīgovindabhagavatpūjyapādaśiṣyasya ",
+        "śrīmacchaṅkarabhagavataḥ ",
+        "kṛtau ",
+        "chāndogyopaniṣadbhāṣye ",
+        "prathamo'dhyāyaḥ ",
+        "samāptaḥ .."
+      ]
+    },
+    {
+      "id": "Ch_C02_S01",
+      "source": "प्रथमः खण्डः",
+      "roman": "prathamaḥ khaṇḍaḥ",
+      "segments": [
+        "prathamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C02_S01_E015",
+      "source": "इति प्रथमखण्डभाष्यम् ॥",
+      "roman": "iti prathamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "prathamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C02_S02",
+      "source": "द्वितीयः खण्डः",
+      "roman": "dvitīyaḥ khaṇḍaḥ",
+      "segments": [
+        "dvitīyaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C02_S02_E016",
+      "source": "इति द्वितीयखण्डभाष्यम् ॥",
+      "roman": "iti dvitīyakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "dvitīyakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C02_S03",
+      "source": "तृतीयः खण्डः",
+      "roman": "tṛtīyaḥ khaṇḍaḥ",
+      "segments": [
+        "tṛtīyaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C02_S03_E017",
+      "source": "इति तृतीयखण्डभाष्यम् ॥",
+      "roman": "iti tṛtīyakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "tṛtīyakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C02_S04",
+      "source": "चतुर्थः खण्डः",
+      "roman": "caturthaḥ khaṇḍaḥ",
+      "segments": [
+        "caturthaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C02_S04_E018",
+      "source": "इति चतुर्थखण्डभाष्यम् ॥",
+      "roman": "iti caturthakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "caturthakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C02_S05",
+      "source": "पञ्चमः खण्डः",
+      "roman": "pañcamaḥ khaṇḍaḥ",
+      "segments": [
+        "pañcamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C02_S05_E019",
+      "source": "इति पञ्चमखण्डभाष्यम् ॥",
+      "roman": "iti pañcamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "pañcamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C02_S06",
+      "source": "षष्ठः खण्डः",
+      "roman": "ṣaṣṭhaḥ khaṇḍaḥ",
+      "segments": [
+        "ṣaṣṭhaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C02_S06_E020",
+      "source": "इति षष्ठखण्डभाष्यम् ॥",
+      "roman": "iti ṣaṣṭhakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ṣaṣṭhakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C02_S07",
+      "source": "सप्तमः खण्डः",
+      "roman": "saptamaḥ khaṇḍaḥ",
+      "segments": [
+        "saptamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C02_S07_E021",
+      "source": "इति सप्तमखण्डभाष्यम् ॥",
+      "roman": "iti saptamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "saptamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C02_S08",
+      "source": "अष्टमः खण्डः",
+      "roman": "aṣṭamaḥ khaṇḍaḥ",
+      "segments": [
+        "aṣṭamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C02_S08_E022",
+      "source": "इति अष्टमखण्डभाष्यम् ॥",
+      "roman": "iti aṣṭamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "aṣṭamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C02_S09",
+      "source": "नवमः खण्डः",
+      "roman": "navamaḥ khaṇḍaḥ",
+      "segments": [
+        "navamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C02_S09_E023",
+      "source": "इति नवमखण्डभाष्यम् ॥",
+      "roman": "iti navamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "navamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C02_S10",
+      "source": "दशमः खण्डः",
+      "roman": "daśamaḥ khaṇḍaḥ",
+      "segments": [
+        "daśamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C02_S10_E024",
+      "source": "इति दशमखण्डभाष्यम् ॥",
+      "roman": "iti daśamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "daśamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C02_S11",
+      "source": "एकादशः खण्डः",
+      "roman": "ekādaśaḥ khaṇḍaḥ",
+      "segments": [
+        "ekādaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C02_S11_E025",
+      "source": "इति एकादशखण्डभाष्यम् ॥",
+      "roman": "iti ekādaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ekādaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C02_S12",
+      "source": "द्वादशः खण्डः",
+      "roman": "dvādaśaḥ khaṇḍaḥ",
+      "segments": [
+        "dvādaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C02_S12_E026",
+      "source": "इति द्वादशखण्डभाष्यम् ॥",
+      "roman": "iti dvādaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "dvādaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C02_S13",
+      "source": "त्रयोदशः खण्डः",
+      "roman": "trayodaśaḥ khaṇḍaḥ",
+      "segments": [
+        "trayodaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C02_S13_E027",
+      "source": "इति त्रयोदशखण्डभाष्यम् ॥",
+      "roman": "iti trayodaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "trayodaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C02_S14",
+      "source": "चतुर्दशः खण्डः",
+      "roman": "caturdaśaḥ khaṇḍaḥ",
+      "segments": [
+        "caturdaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C02_S14_E028",
+      "source": "इति चतुर्दशखण्डभाष्यम् ॥",
+      "roman": "iti caturdaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "caturdaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C02_S15",
+      "source": "पञ्चदशः खण्डः",
+      "roman": "pañcadaśaḥ khaṇḍaḥ",
+      "segments": [
+        "pañcadaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C02_S15_E029",
+      "source": "इति पञ्चदशखण्डभाष्यम् ॥",
+      "roman": "iti pañcadaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "pañcadaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C02_S16",
+      "source": "षोडशः खण्डः",
+      "roman": "ṣoḍaśaḥ khaṇḍaḥ",
+      "segments": [
+        "ṣoḍaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C02_S16_E030",
+      "source": "इति षोडशखण्डभाष्यम् ॥",
+      "roman": "iti ṣoḍaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ṣoḍaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C02_S17",
+      "source": "सप्तदशः खण्डः",
+      "roman": "saptadaśaḥ khaṇḍaḥ",
+      "segments": [
+        "saptadaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C02_S17_E031",
+      "source": "इति सप्तदशखण्डभाष्यम् ॥",
+      "roman": "iti saptadaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "saptadaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C02_S18",
+      "source": "अष्टादशः खण्डः",
+      "roman": "aṣṭādaśaḥ khaṇḍaḥ",
+      "segments": [
+        "aṣṭādaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C02_S18_E032",
+      "source": "इति अष्टादशखण्डभाष्यम् ॥",
+      "roman": "iti aṣṭādaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "aṣṭādaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C02_S19",
+      "source": "एकोनविंशः खण्डः",
+      "roman": "ekonaviṃśaḥ khaṇḍaḥ",
+      "segments": [
+        "ekonaviṃśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C02_S19_E033",
+      "source": "इति एकोनविंशखण्डभाष्यम् ॥",
+      "roman": "iti ekonaviṃśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ekonaviṃśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C02_S20",
+      "source": "विंशः खण्डः",
+      "roman": "viṃśaḥ khaṇḍaḥ",
+      "segments": [
+        "viṃśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C02_S20_E034",
+      "source": "इति विंशखण्डभाष्यम् ॥",
+      "roman": "iti viṃśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "viṃśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C02_S21",
+      "source": "एकविंशः खण्डः",
+      "roman": "ekaviṃśaḥ khaṇḍaḥ",
+      "segments": [
+        "ekaviṃśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C02_S21_E035",
+      "source": "इति एकविंशखण्डभाष्यम् ॥",
+      "roman": "iti ekaviṃśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ekaviṃśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C02_S22",
+      "source": "द्वाविंशः खण्डः",
+      "roman": "dvāviṃśaḥ khaṇḍaḥ",
+      "segments": [
+        "dvāviṃśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C02_S22_E036",
+      "source": "इति द्वाविंशखण्डभाष्यम् ॥",
+      "roman": "iti dvāviṃśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "dvāviṃśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C02_S23",
+      "source": "त्रयोविंशः खण्डः",
+      "roman": "trayoviṃśaḥ khaṇḍaḥ",
+      "segments": [
+        "trayoviṃśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C02_S23_E037",
+      "source": "इति त्रयोविंशखण्डभाष्यम् ॥",
+      "roman": "iti trayoviṃśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "trayoviṃśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C02_S24",
+      "source": "चतुर्विंशः खण्डः",
+      "roman": "caturviṃśaḥ khaṇḍaḥ",
+      "segments": [
+        "caturviṃśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C02_S24_E038",
+      "source": "इति चतुर्विंशखण्डभाष्यम् ॥",
+      "roman": "iti caturviṃśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "caturviṃśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C02_E039",
+      "source": "इति श्रीमत्परमहंसपरिव्राजकाचार्यस्य श्रीगोविन्दभगवत्पूज्यपादशिष्यस्य श्रीमच्छङ्करभगवतः कृतौ छान्दोग्योपनिषद्भाष्ये द्वितीयोऽध्यायः समाप्तः ॥",
+      "roman": "iti śrīmatparamahaṃsaparivrājakācāryasya śrīgovindabhagavatpūjyapādaśiṣyasya śrīmacchaṅkarabhagavataḥ kṛtau chāndogyopaniṣadbhāṣye dvitīyo'dhyāyaḥ samāptaḥ ..",
+      "segments": [
+        "iti ",
+        "śrīmatparamahaṃsaparivrājakācāryasya ",
+        "śrīgovindabhagavatpūjyapādaśiṣyasya ",
+        "śrīmacchaṅkarabhagavataḥ ",
+        "kṛtau ",
+        "chāndogyopaniṣadbhāṣye ",
+        "dvitīyo'dhyāyaḥ ",
+        "samāptaḥ .."
+      ]
+    },
+    {
+      "id": "Ch_C03_S01",
+      "source": "प्रथमः खण्डः",
+      "roman": "prathamaḥ khaṇḍaḥ",
+      "segments": [
+        "prathamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C03_S01_E040",
+      "source": "इति प्रथमखण्डभाष्यम् ॥",
+      "roman": "iti prathamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "prathamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C03_S02",
+      "source": "द्वितीयः खण्डः",
+      "roman": "dvitīyaḥ khaṇḍaḥ",
+      "segments": [
+        "dvitīyaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C03_S02_E041",
+      "source": "इति द्वितीयखण्डभाष्यम् ॥",
+      "roman": "iti dvitīyakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "dvitīyakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C03_S03",
+      "source": "तृतीयः खण्डः",
+      "roman": "tṛtīyaḥ khaṇḍaḥ",
+      "segments": [
+        "tṛtīyaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C03_S03_E042",
+      "source": "इति तृतीयखण्डभाष्यम् ॥",
+      "roman": "iti tṛtīyakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "tṛtīyakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C03_S04",
+      "source": "चतुर्थः खण्डः",
+      "roman": "caturthaḥ khaṇḍaḥ",
+      "segments": [
+        "caturthaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C03_S04_E043",
+      "source": "इति चतुर्थखण्डभाष्यम् ॥",
+      "roman": "iti caturthakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "caturthakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C03_S05",
+      "source": "पञ्चमः खण्डः",
+      "roman": "pañcamaḥ khaṇḍaḥ",
+      "segments": [
+        "pañcamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C03_S05_E044",
+      "source": "इति पञ्चमखण्डभाष्यम् ॥",
+      "roman": "iti pañcamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "pañcamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C03_S06",
+      "source": "षष्ठः खण्डः",
+      "roman": "ṣaṣṭhaḥ khaṇḍaḥ",
+      "segments": [
+        "ṣaṣṭhaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C03_S06_E045",
+      "source": "इति षष्ठखण्डभाष्यम् ॥",
+      "roman": "iti ṣaṣṭhakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ṣaṣṭhakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C03_S07",
+      "source": "सप्तमः खण्डः",
+      "roman": "saptamaḥ khaṇḍaḥ",
+      "segments": [
+        "saptamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C03_S07_E046",
+      "source": "इति सप्तमखण्डभाष्यम् ॥",
+      "roman": "iti saptamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "saptamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C03_S08",
+      "source": "अष्टमः खण्डः",
+      "roman": "aṣṭamaḥ khaṇḍaḥ",
+      "segments": [
+        "aṣṭamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C03_S08_E047",
+      "source": "इति अष्टमखण्डभाष्यम् ॥",
+      "roman": "iti aṣṭamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "aṣṭamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C03_S09",
+      "source": "नवमः खण्डः",
+      "roman": "navamaḥ khaṇḍaḥ",
+      "segments": [
+        "navamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C03_S09_E048",
+      "source": "इति नवमः खण्डः ॥",
+      "roman": "iti navamaḥ khaṇḍaḥ ..",
+      "segments": [
+        "iti ",
+        "navamaḥ ",
+        "khaṇḍaḥ .."
+      ]
+    },
+    {
+      "id": "Ch_C03_S10",
+      "source": "दशमः खण्डः",
+      "roman": "daśamaḥ khaṇḍaḥ",
+      "segments": [
+        "daśamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C03_S10_E049",
+      "source": "इति दशमः खण्डः ॥",
+      "roman": "iti daśamaḥ khaṇḍaḥ ..",
+      "segments": [
+        "iti ",
+        "daśamaḥ ",
+        "khaṇḍaḥ .."
+      ]
+    },
+    {
+      "id": "Ch_C03_S11",
+      "source": "एकादशः खण्डः",
+      "roman": "ekādaśaḥ khaṇḍaḥ",
+      "segments": [
+        "ekādaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C03_S11_E050",
+      "source": "इति एकादशखण्डभाष्यम् ॥",
+      "roman": "iti ekādaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ekādaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C03_S12",
+      "source": "द्वादशः खण्डः",
+      "roman": "dvādaśaḥ khaṇḍaḥ",
+      "segments": [
+        "dvādaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C03_S12_E051",
+      "source": "इति द्वादशखण्डभाष्यम् ॥",
+      "roman": "iti dvādaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "dvādaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C03_S13",
+      "source": "त्रयोदशः खण्डः",
+      "roman": "trayodaśaḥ khaṇḍaḥ",
+      "segments": [
+        "trayodaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C03_S13_E052",
+      "source": "इति त्रयोदशखण्डभाष्यम् ॥",
+      "roman": "iti trayodaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "trayodaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C03_S14",
+      "source": "चतुर्दशः खण्डः",
+      "roman": "caturdaśaḥ khaṇḍaḥ",
+      "segments": [
+        "caturdaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C03_S14_E053",
+      "source": "इति चतुर्दशखण्डभाष्यम् ॥",
+      "roman": "iti caturdaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "caturdaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C03_S15",
+      "source": "पञ्चदशः खण्डः",
+      "roman": "pañcadaśaḥ khaṇḍaḥ",
+      "segments": [
+        "pañcadaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C03_S15_E054",
+      "source": "इति पञ्चदशखण्डभाष्यम् ॥",
+      "roman": "iti pañcadaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "pañcadaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C03_S16",
+      "source": "षोडशः खण्डः",
+      "roman": "ṣoḍaśaḥ khaṇḍaḥ",
+      "segments": [
+        "ṣoḍaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C03_S16_E055",
+      "source": "इति षोडशखण्डभाष्यम् ॥",
+      "roman": "iti ṣoḍaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ṣoḍaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C03_S17",
+      "source": "सप्तदशः खण्डः",
+      "roman": "saptadaśaḥ khaṇḍaḥ",
+      "segments": [
+        "saptadaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C03_S17_E056",
+      "source": "इति सप्तदशखण्डभाष्यम् ॥",
+      "roman": "iti saptadaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "saptadaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C03_S18",
+      "source": "अष्टादशः खण्डः",
+      "roman": "aṣṭādaśaḥ khaṇḍaḥ",
+      "segments": [
+        "aṣṭādaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C03_S18_E057",
+      "source": "इति अष्टादशखण्डभाष्यम् ॥",
+      "roman": "iti aṣṭādaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "aṣṭādaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C03_S19",
+      "source": "एकोनविंशः खण्डः",
+      "roman": "ekonaviṃśaḥ khaṇḍaḥ",
+      "segments": [
+        "ekonaviṃśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C03_S19_E058",
+      "source": "इति एकोनविंशखण्डभाष्यम् ॥",
+      "roman": "iti ekonaviṃśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ekonaviṃśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C03_E059",
+      "source": "इति श्रीमत्परमहंसपरिव्राजकाचार्यस्य श्रीगोविन्दभगवत्पूज्यपादशिष्यस्य श्रीमच्छङ्करभगवतः कृतौ छान्दोग्योपनिषद्भाष्ये तृतीयोऽध्यायः समाप्तः ॥",
+      "roman": "iti śrīmatparamahaṃsaparivrājakācāryasya śrīgovindabhagavatpūjyapādaśiṣyasya śrīmacchaṅkarabhagavataḥ kṛtau chāndogyopaniṣadbhāṣye tṛtīyo'dhyāyaḥ samāptaḥ ..",
+      "segments": [
+        "iti ",
+        "śrīmatparamahaṃsaparivrājakācāryasya ",
+        "śrīgovindabhagavatpūjyapādaśiṣyasya ",
+        "śrīmacchaṅkarabhagavataḥ ",
+        "kṛtau ",
+        "chāndogyopaniṣadbhāṣye ",
+        "tṛtīyo'dhyāyaḥ ",
+        "samāptaḥ .."
+      ]
+    },
+    {
+      "id": "Ch_C04_S01",
+      "source": "प्रथमः खण्डः",
+      "roman": "prathamaḥ khaṇḍaḥ",
+      "segments": [
+        "prathamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C04_S01_E060",
+      "source": "इति प्रथमखण्डभाष्यम् ॥",
+      "roman": "iti prathamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "prathamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C04_S02",
+      "source": "द्वितीयः खण्डः",
+      "roman": "dvitīyaḥ khaṇḍaḥ",
+      "segments": [
+        "dvitīyaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C04_S02_E061",
+      "source": "इति द्वितीयखण्डभाष्यम् ॥",
+      "roman": "iti dvitīyakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "dvitīyakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C04_S03",
+      "source": "तृतीयः खण्डः",
+      "roman": "tṛtīyaḥ khaṇḍaḥ",
+      "segments": [
+        "tṛtīyaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C04_S03_E062",
+      "source": "इति तृतीयखण्डभाष्यम् ॥",
+      "roman": "iti tṛtīyakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "tṛtīyakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C04_S04",
+      "source": "चतुर्थः खण्डः",
+      "roman": "caturthaḥ khaṇḍaḥ",
+      "segments": [
+        "caturthaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C04_S04_E063",
+      "source": "इति चतुर्थखण्डभाष्यम् ॥",
+      "roman": "iti caturthakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "caturthakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C04_S05",
+      "source": "पञ्चमः खण्डः",
+      "roman": "pañcamaḥ khaṇḍaḥ",
+      "segments": [
+        "pañcamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C04_S05_E064",
+      "source": "इति पञ्चमखण्डभाष्यम् ॥",
+      "roman": "iti pañcamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "pañcamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C04_S06",
+      "source": "षष्ठः खण्डः",
+      "roman": "ṣaṣṭhaḥ khaṇḍaḥ",
+      "segments": [
+        "ṣaṣṭhaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C04_S06_E065",
+      "source": "इति षष्ठखण्डभाष्यम् ॥",
+      "roman": "iti ṣaṣṭhakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ṣaṣṭhakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C04_S07",
+      "source": "सप्तमः खण्डः",
+      "roman": "saptamaḥ khaṇḍaḥ",
+      "segments": [
+        "saptamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C04_S07_E066",
+      "source": "इति सप्तमखण्डभाष्यम् ॥",
+      "roman": "iti saptamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "saptamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C04_S08",
+      "source": "अष्टमः खण्डः",
+      "roman": "aṣṭamaḥ khaṇḍaḥ",
+      "segments": [
+        "aṣṭamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C04_S08_E067",
+      "source": "इति अष्टमखण्डभाष्यम् ॥",
+      "roman": "iti aṣṭamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "aṣṭamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C04_S09",
+      "source": "नवमः खण्डः",
+      "roman": "navamaḥ khaṇḍaḥ",
+      "segments": [
+        "navamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C04_S09_E068",
+      "source": "इति नवमखण्डभाष्यम् ॥",
+      "roman": "iti navamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "navamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C04_S10",
+      "source": "दशमः खण्डः",
+      "roman": "daśamaḥ khaṇḍaḥ",
+      "segments": [
+        "daśamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C04_S10_E069",
+      "source": "इति दशमखण्डभाष्यम् ॥",
+      "roman": "iti daśamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "daśamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C04_S11",
+      "source": "एकादशः खण्डः",
+      "roman": "ekādaśaḥ khaṇḍaḥ",
+      "segments": [
+        "ekādaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C04_S11_E070",
+      "source": "इति एकादशखण्डभाष्यम् ॥",
+      "roman": "iti ekādaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ekādaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C04_S12",
+      "source": "द्वादशः खण्डः",
+      "roman": "dvādaśaḥ khaṇḍaḥ",
+      "segments": [
+        "dvādaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C04_S12_E071",
+      "source": "इति द्वादशखण्डभाष्यम् ॥",
+      "roman": "iti dvādaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "dvādaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C04_S13",
+      "source": "त्रयोदशः खण्डः",
+      "roman": "trayodaśaḥ khaṇḍaḥ",
+      "segments": [
+        "trayodaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C04_S13_E072",
+      "source": "इति त्रयोदशखण्डभाष्यम् ॥",
+      "roman": "iti trayodaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "trayodaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C04_S14",
+      "source": "चतुर्दशः खण्डः",
+      "roman": "caturdaśaḥ khaṇḍaḥ",
+      "segments": [
+        "caturdaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C04_S14_E073",
+      "source": "इति चतुर्दशखण्डभाष्यम् ॥",
+      "roman": "iti caturdaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "caturdaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C04_S15",
+      "source": "पञ्चदशः खण्डः",
+      "roman": "pañcadaśaḥ khaṇḍaḥ",
+      "segments": [
+        "pañcadaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C04_S15_E074",
+      "source": "इति पञ्चदशखण्डभाष्यम् ॥",
+      "roman": "iti pañcadaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "pañcadaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C04_S16",
+      "source": "षोडशः खण्डः",
+      "roman": "ṣoḍaśaḥ khaṇḍaḥ",
+      "segments": [
+        "ṣoḍaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C04_S16_E075",
+      "source": "इति षोडशखण्डभाष्यम् ॥",
+      "roman": "iti ṣoḍaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ṣoḍaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C04_S17",
+      "source": "सप्तदशः खण्डः",
+      "roman": "saptadaśaḥ khaṇḍaḥ",
+      "segments": [
+        "saptadaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C04_S17_E076",
+      "source": "इति सप्तदशखण्डभाष्यम् ॥",
+      "roman": "iti saptadaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "saptadaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C04_E077",
+      "source": "इति श्रीमत्परमहंसपरिव्राजकाचार्यस्य श्रीगोविन्दभगवत्पूज्यपादशिष्यस्य श्रीमच्छङ्करभगवतः कृतौ छान्दोग्योपनिषद्भाष्ये चतुर्थोऽध्यायः समाप्तः ॥",
+      "roman": "iti śrīmatparamahaṃsaparivrājakācāryasya śrīgovindabhagavatpūjyapādaśiṣyasya śrīmacchaṅkarabhagavataḥ kṛtau chāndogyopaniṣadbhāṣye caturtho'dhyāyaḥ samāptaḥ ..",
+      "segments": [
+        "iti ",
+        "śrīmatparamahaṃsaparivrājakācāryasya ",
+        "śrīgovindabhagavatpūjyapādaśiṣyasya ",
+        "śrīmacchaṅkarabhagavataḥ ",
+        "kṛtau ",
+        "chāndogyopaniṣadbhāṣye ",
+        "caturtho'dhyāyaḥ ",
+        "samāptaḥ .."
+      ]
+    },
+    {
+      "id": "Ch_C05_S01",
+      "source": "प्रथमः खण्डः",
+      "roman": "prathamaḥ khaṇḍaḥ",
+      "segments": [
+        "prathamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C05_S01_E078",
+      "source": "इति प्रथमखण्डभाष्यम् ॥",
+      "roman": "iti prathamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "prathamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C05_S02",
+      "source": "द्वितीयः खण्डः",
+      "roman": "dvitīyaḥ khaṇḍaḥ",
+      "segments": [
+        "dvitīyaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C05_S02_E079",
+      "source": "इति द्वितीयखण्डभाष्यम् ॥",
+      "roman": "iti dvitīyakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "dvitīyakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C05_S03",
+      "source": "तृतीयः खण्डः",
+      "roman": "tṛtīyaḥ khaṇḍaḥ",
+      "segments": [
+        "tṛtīyaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C05_S03_E080",
+      "source": "इति तृतीयखण्डभाष्यम् ॥",
+      "roman": "iti tṛtīyakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "tṛtīyakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C05_S04",
+      "source": "चतुर्थः खण्डः",
+      "roman": "caturthaḥ khaṇḍaḥ",
+      "segments": [
+        "caturthaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C05_S04_E081",
+      "source": "इति चतुर्थखण्डभाष्यम् ॥",
+      "roman": "iti caturthakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "caturthakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C05_S05",
+      "source": "पञ्चमः खण्डः",
+      "roman": "pañcamaḥ khaṇḍaḥ",
+      "segments": [
+        "pañcamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C05_S05_E082",
+      "source": "इति पञ्चमखण्डभाष्यम् ॥",
+      "roman": "iti pañcamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "pañcamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C05_S06",
+      "source": "षष्ठः खण्डः",
+      "roman": "ṣaṣṭhaḥ khaṇḍaḥ",
+      "segments": [
+        "ṣaṣṭhaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C05_S06_E083",
+      "source": "इति षष्ठखण्डभाष्यम् ॥",
+      "roman": "iti ṣaṣṭhakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ṣaṣṭhakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C05_S07",
+      "source": "सप्तमः खण्डः",
+      "roman": "saptamaḥ khaṇḍaḥ",
+      "segments": [
+        "saptamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C05_S07_E084",
+      "source": "इति सप्तमखण्डभाष्यम् ॥",
+      "roman": "iti saptamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "saptamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C05_S08",
+      "source": "अष्टमः खण्डः",
+      "roman": "aṣṭamaḥ khaṇḍaḥ",
+      "segments": [
+        "aṣṭamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C05_S08_E085",
+      "source": "इति अष्टमखण्डभाष्यम् ॥",
+      "roman": "iti aṣṭamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "aṣṭamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C05_S09",
+      "source": "नवमः खण्डः",
+      "roman": "navamaḥ khaṇḍaḥ",
+      "segments": [
+        "navamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C05_S09_E086",
+      "source": "इति नवमखण्डभाष्यम् ॥",
+      "roman": "iti navamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "navamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C05_S10",
+      "source": "दशमः खण्डः",
+      "roman": "daśamaḥ khaṇḍaḥ",
+      "segments": [
+        "daśamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C05_S10_E087",
+      "source": "इति दशमखण्डभाष्यम् ॥",
+      "roman": "iti daśamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "daśamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C05_S11",
+      "source": "एकादशः खण्डः",
+      "roman": "ekādaśaḥ khaṇḍaḥ",
+      "segments": [
+        "ekādaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C05_S11_E088",
+      "source": "इति एकादशखण्डभाष्यम् ॥",
+      "roman": "iti ekādaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ekādaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C05_S12",
+      "source": "द्वादशः खण्डः",
+      "roman": "dvādaśaḥ khaṇḍaḥ",
+      "segments": [
+        "dvādaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C05_S12_E089",
+      "source": "इति द्वादशखण्डभाष्यम् ॥",
+      "roman": "iti dvādaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "dvādaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C05_S13",
+      "source": "त्रयोदशः खण्डः",
+      "roman": "trayodaśaḥ khaṇḍaḥ",
+      "segments": [
+        "trayodaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C05_S13_E090",
+      "source": "इति त्रयोदशखण्डभाष्यम् ॥",
+      "roman": "iti trayodaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "trayodaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C05_S14",
+      "source": "चतुर्दशः खण्डः",
+      "roman": "caturdaśaḥ khaṇḍaḥ",
+      "segments": [
+        "caturdaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C05_S14_E091",
+      "source": "इति चतुर्दशखण्डभाष्यम् ॥",
+      "roman": "iti caturdaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "caturdaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C05_S15",
+      "source": "पञ्चदशः खण्डः",
+      "roman": "pañcadaśaḥ khaṇḍaḥ",
+      "segments": [
+        "pañcadaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C05_S15_E092",
+      "source": "इति पञ्चदशखण्डभाष्यम् ॥",
+      "roman": "iti pañcadaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "pañcadaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C05_S16",
+      "source": "षोडशः खण्डः",
+      "roman": "ṣoḍaśaḥ khaṇḍaḥ",
+      "segments": [
+        "ṣoḍaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C05_S16_E093",
+      "source": "इति षोडशखण्डभाष्यम् ॥",
+      "roman": "iti ṣoḍaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ṣoḍaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C05_S17",
+      "source": "सप्तदशः खण्डः",
+      "roman": "saptadaśaḥ khaṇḍaḥ",
+      "segments": [
+        "saptadaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C05_S17_E094",
+      "source": "इति सप्तदशखण्डभाष्यम् ॥",
+      "roman": "iti saptadaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "saptadaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C05_S18",
+      "source": "अष्टादशः खण्डः",
+      "roman": "aṣṭādaśaḥ khaṇḍaḥ",
+      "segments": [
+        "aṣṭādaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C05_S18_E095",
+      "source": "इति अष्टादशखण्डभाष्यम् ॥",
+      "roman": "iti aṣṭādaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "aṣṭādaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C05_S19",
+      "source": "एकोनविंशः खण्डः",
+      "roman": "ekonaviṃśaḥ khaṇḍaḥ",
+      "segments": [
+        "ekonaviṃśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C05_S19_E096",
+      "source": "इति एकोनविंशखण्डभाष्यम् ॥",
+      "roman": "iti ekonaviṃśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ekonaviṃśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C05_S20",
+      "source": "विंशः खण्डः",
+      "roman": "viṃśaḥ khaṇḍaḥ",
+      "segments": [
+        "viṃśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C05_S20_E097",
+      "source": "इति विंशः खण्डः ॥",
+      "roman": "iti viṃśaḥ khaṇḍaḥ ..",
+      "segments": [
+        "iti ",
+        "viṃśaḥ ",
+        "khaṇḍaḥ .."
+      ]
+    },
+    {
+      "id": "Ch_C05_S21",
+      "source": "एकविंशः खण्डः",
+      "roman": "ekaviṃśaḥ khaṇḍaḥ",
+      "segments": [
+        "ekaviṃśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C05_S21_E098",
+      "source": "इति एकविंशः खण्डः ॥",
+      "roman": "iti ekaviṃśaḥ khaṇḍaḥ ..",
+      "segments": [
+        "iti ",
+        "ekaviṃśaḥ ",
+        "khaṇḍaḥ .."
+      ]
+    },
+    {
+      "id": "Ch_C05_S22",
+      "source": "द्वाविंशः खण्डः",
+      "roman": "dvāviṃśaḥ khaṇḍaḥ",
+      "segments": [
+        "dvāviṃśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C05_S22_E099",
+      "source": "इति द्वाविंशः खण्डः ॥",
+      "roman": "iti dvāviṃśaḥ khaṇḍaḥ ..",
+      "segments": [
+        "iti ",
+        "dvāviṃśaḥ ",
+        "khaṇḍaḥ .."
+      ]
+    },
+    {
+      "id": "Ch_C05_S23",
+      "source": "त्रयोविंशः खण्डः",
+      "roman": "trayoviṃśaḥ khaṇḍaḥ",
+      "segments": [
+        "trayoviṃśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C05_S23_E100",
+      "source": "इति त्रयोविंशखण्डभाष्यम् ॥",
+      "roman": "iti trayoviṃśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "trayoviṃśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C05_S24",
+      "source": "चतुर्विंशः खण्डः",
+      "roman": "caturviṃśaḥ khaṇḍaḥ",
+      "segments": [
+        "caturviṃśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C05_S24_E101",
+      "source": "इति चतुर्विंशखण्डभाष्यम् ॥",
+      "roman": "iti caturviṃśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "caturviṃśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C05_E102",
+      "source": "इति श्रीमत्परमहंसपरिव्राजकाचार्यस्य श्रीगोविन्दभगवत्पूज्यपादशिष्यस्य श्रीमच्छङ्करभगवतः कृतौ छान्दोग्योपनिषद्भाष्ये पञ्चमोऽध्यायः समाप्तः ॥",
+      "roman": "iti śrīmatparamahaṃsaparivrājakācāryasya śrīgovindabhagavatpūjyapādaśiṣyasya śrīmacchaṅkarabhagavataḥ kṛtau chāndogyopaniṣadbhāṣye pañcamo'dhyāyaḥ samāptaḥ ..",
+      "segments": [
+        "iti ",
+        "śrīmatparamahaṃsaparivrājakācāryasya ",
+        "śrīgovindabhagavatpūjyapādaśiṣyasya ",
+        "śrīmacchaṅkarabhagavataḥ ",
+        "kṛtau ",
+        "chāndogyopaniṣadbhāṣye ",
+        "pañcamo'dhyāyaḥ ",
+        "samāptaḥ .."
+      ]
+    },
+    {
+      "id": "Ch_C06_S01",
+      "source": "प्रथमः खण्डः",
+      "roman": "prathamaḥ khaṇḍaḥ",
+      "segments": [
+        "prathamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C06_S01_E103",
+      "source": "इति प्रथमखण्डभाष्यम् ॥",
+      "roman": "iti prathamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "prathamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C06_S02",
+      "source": "द्वितीयः खण्डः",
+      "roman": "dvitīyaḥ khaṇḍaḥ",
+      "segments": [
+        "dvitīyaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C06_S02_E104",
+      "source": "इति द्वितीयखण्डभाष्यम् ॥",
+      "roman": "iti dvitīyakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "dvitīyakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C06_S03",
+      "source": "तृतीयः खण्डः",
+      "roman": "tṛtīyaḥ khaṇḍaḥ",
+      "segments": [
+        "tṛtīyaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C06_S03_E105",
+      "source": "इति तृतीयखण्डभाष्यम् ॥",
+      "roman": "iti tṛtīyakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "tṛtīyakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C06_S04",
+      "source": "चतुर्थः खण्डः",
+      "roman": "caturthaḥ khaṇḍaḥ",
+      "segments": [
+        "caturthaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C06_S04_E106",
+      "source": "इति चतुर्थखण्डभाष्यम् ॥",
+      "roman": "iti caturthakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "caturthakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C06_S05",
+      "source": "पञ्चमः खण्डः",
+      "roman": "pañcamaḥ khaṇḍaḥ",
+      "segments": [
+        "pañcamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C06_S05_E107",
+      "source": "इति पञ्चमखण्डभाष्यम् ॥",
+      "roman": "iti pañcamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "pañcamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C06_S06",
+      "source": "षष्ठः खण्डः",
+      "roman": "ṣaṣṭhaḥ khaṇḍaḥ",
+      "segments": [
+        "ṣaṣṭhaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C06_S06_E108",
+      "source": "इति षष्ठखण्डभाष्यम् ॥",
+      "roman": "iti ṣaṣṭhakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ṣaṣṭhakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C06_S07",
+      "source": "सप्तमः खण्डः",
+      "roman": "saptamaḥ khaṇḍaḥ",
+      "segments": [
+        "saptamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C06_S07_E109",
+      "source": "इति सप्तमखण्डभाष्यम् ॥",
+      "roman": "iti saptamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "saptamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C06_S08",
+      "source": "अष्टमः खण्डः",
+      "roman": "aṣṭamaḥ khaṇḍaḥ",
+      "segments": [
+        "aṣṭamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C06_S08_E110",
+      "source": "इति अष्टमखण्डभाष्यम् ॥",
+      "roman": "iti aṣṭamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "aṣṭamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C06_S09",
+      "source": "नवमः खण्डः",
+      "roman": "navamaḥ khaṇḍaḥ",
+      "segments": [
+        "navamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C06_S09_E111",
+      "source": "इति नवमखण्डभाष्यम् ॥",
+      "roman": "iti navamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "navamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C06_S10",
+      "source": "दशमः खण्डः",
+      "roman": "daśamaḥ khaṇḍaḥ",
+      "segments": [
+        "daśamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C06_S10_E112",
+      "source": "इति दशमखण्डभाष्यम् ॥",
+      "roman": "iti daśamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "daśamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C06_S11",
+      "source": "एकादशः खण्डः",
+      "roman": "ekādaśaḥ khaṇḍaḥ",
+      "segments": [
+        "ekādaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C06_S11_E113",
+      "source": "इति एकादशखण्डभाष्यम् ॥",
+      "roman": "iti ekādaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ekādaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C06_S12",
+      "source": "द्वादशः खण्डः",
+      "roman": "dvādaśaḥ khaṇḍaḥ",
+      "segments": [
+        "dvādaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C06_S12_E114",
+      "source": "इदि द्वादशखण्डभाष्यम् ॥",
+      "roman": "idi dvādaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "idi ",
+        "dvādaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C06_S13",
+      "source": "त्रयोदशः खण्डः",
+      "roman": "trayodaśaḥ khaṇḍaḥ",
+      "segments": [
+        "trayodaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C06_S13_E115",
+      "source": "इति त्रयोदशखण्डभाष्यम् ॥",
+      "roman": "iti trayodaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "trayodaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C06_S14",
+      "source": "चतुर्दशः खण्डः",
+      "roman": "caturdaśaḥ khaṇḍaḥ",
+      "segments": [
+        "caturdaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C06_S14_E116",
+      "source": "इति चतुर्दशखण्डभाष्यम् ॥",
+      "roman": "iti caturdaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "caturdaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C06_S15",
+      "source": "पञ्चदशः खण्डः",
+      "roman": "pañcadaśaḥ khaṇḍaḥ",
+      "segments": [
+        "pañcadaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C06_S15_E117",
+      "source": "इति पञ्चदशखण्डभाष्यम् ॥",
+      "roman": "iti pañcadaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "pañcadaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C06_S16",
+      "source": "षोडशः खण्डः",
+      "roman": "ṣoḍaśaḥ khaṇḍaḥ",
+      "segments": [
+        "ṣoḍaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C06_S16_E118",
+      "source": "इति षोडशखण्डभाष्यम् ॥",
+      "roman": "iti ṣoḍaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ṣoḍaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C06_E119",
+      "source": "इति श्रीमत्परमहंसपरिव्राजकाचार्यस्य श्रीगोविन्दभगवत्पूज्यपादशिष्यस्य श्रीमच्छङ्करभगवतः कृतौ छान्दोग्योपनिषद्भाष्ये षष्ठोऽध्यायः समाप्तः ॥",
+      "roman": "iti śrīmatparamahaṃsaparivrājakācāryasya śrīgovindabhagavatpūjyapādaśiṣyasya śrīmacchaṅkarabhagavataḥ kṛtau chāndogyopaniṣadbhāṣye ṣaṣṭho'dhyāyaḥ samāptaḥ ..",
+      "segments": [
+        "iti ",
+        "śrīmatparamahaṃsaparivrājakācāryasya ",
+        "śrīgovindabhagavatpūjyapādaśiṣyasya ",
+        "śrīmacchaṅkarabhagavataḥ ",
+        "kṛtau ",
+        "chāndogyopaniṣadbhāṣye ",
+        "ṣaṣṭho'dhyāyaḥ ",
+        "samāptaḥ .."
+      ]
+    },
+    {
+      "id": "Ch_C07_S01",
+      "source": "प्रथमः खण्डः",
+      "roman": "prathamaḥ khaṇḍaḥ",
+      "segments": [
+        "prathamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C07_S01_E120",
+      "source": "इति प्रथमखण्डभाष्यम् ॥",
+      "roman": "iti prathamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "prathamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C07_S02",
+      "source": "द्वितीयः खण्डः",
+      "roman": "dvitīyaḥ khaṇḍaḥ",
+      "segments": [
+        "dvitīyaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C07_S02_E121",
+      "source": "इति द्वितीयखण्डभाष्यम् ॥",
+      "roman": "iti dvitīyakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "dvitīyakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C07_S03",
+      "source": "तृतीयः खण्डः",
+      "roman": "tṛtīyaḥ khaṇḍaḥ",
+      "segments": [
+        "tṛtīyaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C07_S03_E122",
+      "source": "इति तृतीयखण्डभाष्यम् ॥",
+      "roman": "iti tṛtīyakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "tṛtīyakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C07_S04",
+      "source": "चतुर्थः खण्डः",
+      "roman": "caturthaḥ khaṇḍaḥ",
+      "segments": [
+        "caturthaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C07_S04_E123",
+      "source": "इति चतुर्थखण्डभाष्यम् ॥",
+      "roman": "iti caturthakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "caturthakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C07_S05",
+      "source": "पञ्चमः खण्डः",
+      "roman": "pañcamaḥ khaṇḍaḥ",
+      "segments": [
+        "pañcamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C07_S05_E124",
+      "source": "इति पञ्चमखण्डभाष्यम् ॥",
+      "roman": "iti pañcamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "pañcamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C07_S06",
+      "source": "षष्ठः खण्डः",
+      "roman": "ṣaṣṭhaḥ khaṇḍaḥ",
+      "segments": [
+        "ṣaṣṭhaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C07_S06_E125",
+      "source": "इति षष्ठखण्डभाष्यम् ॥",
+      "roman": "iti ṣaṣṭhakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ṣaṣṭhakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C07_S07",
+      "source": "सप्तमः खण्डः",
+      "roman": "saptamaḥ khaṇḍaḥ",
+      "segments": [
+        "saptamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C07_S07_E126",
+      "source": "इति सप्तमखण्डभाष्यम् ॥",
+      "roman": "iti saptamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "saptamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C07_S08",
+      "source": "अष्टमः खण्डः",
+      "roman": "aṣṭamaḥ khaṇḍaḥ",
+      "segments": [
+        "aṣṭamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C07_S08_E127",
+      "source": "इति अष्टमखण्डभाष्यम् ॥",
+      "roman": "iti aṣṭamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "aṣṭamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C07_S09",
+      "source": "नवमः खण्डः",
+      "roman": "navamaḥ khaṇḍaḥ",
+      "segments": [
+        "navamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C07_S09_E128",
+      "source": "इति नवमखण्डभाष्यम् ॥",
+      "roman": "iti navamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "navamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C07_S10",
+      "source": "दशमः खण्डः",
+      "roman": "daśamaḥ khaṇḍaḥ",
+      "segments": [
+        "daśamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C07_S10_E129",
+      "source": "इति दशमखण्डभाष्यम् ॥",
+      "roman": "iti daśamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "daśamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C07_S11",
+      "source": "एकादशः खण्डः",
+      "roman": "ekādaśaḥ khaṇḍaḥ",
+      "segments": [
+        "ekādaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C07_S11_E130",
+      "source": "इति एकादशखण्डभाष्यम् ॥",
+      "roman": "iti ekādaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ekādaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C07_S12",
+      "source": "द्वादशः खण्डः",
+      "roman": "dvādaśaḥ khaṇḍaḥ",
+      "segments": [
+        "dvādaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C07_S12_E131",
+      "source": "इति द्वादशखण्डभाष्यम् ॥",
+      "roman": "iti dvādaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "dvādaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C07_S13",
+      "source": "त्रयोदशः खण्डः",
+      "roman": "trayodaśaḥ khaṇḍaḥ",
+      "segments": [
+        "trayodaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C07_S13_E132",
+      "source": "इति त्रयोदशखण्डभाष्यम् ॥",
+      "roman": "iti trayodaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "trayodaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C07_S14",
+      "source": "चतुर्दशः खण्डः",
+      "roman": "caturdaśaḥ khaṇḍaḥ",
+      "segments": [
+        "caturdaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C07_S14_E133",
+      "source": "इति चतुर्दशखण्डभाष्यम् ॥",
+      "roman": "iti caturdaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "caturdaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C07_S15",
+      "source": "पञ्चदशः खण्डः",
+      "roman": "pañcadaśaḥ khaṇḍaḥ",
+      "segments": [
+        "pañcadaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C07_S15_E134",
+      "source": "इति पञ्चदशखण्डभाष्यम् ॥",
+      "roman": "iti pañcadaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "pañcadaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C07_S16",
+      "source": "षोडशः खण्डः",
+      "roman": "ṣoḍaśaḥ khaṇḍaḥ",
+      "segments": [
+        "ṣoḍaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C07_S16_E135",
+      "source": "इति षोडशखण्डभाष्यम् ॥",
+      "roman": "iti ṣoḍaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ṣoḍaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C07_S17",
+      "source": "सप्तदशः खण्डः",
+      "roman": "saptadaśaḥ khaṇḍaḥ",
+      "segments": [
+        "saptadaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C07_S17_E136",
+      "source": "इति सप्तदशखण्डभाष्यम् ॥",
+      "roman": "iti saptadaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "saptadaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C07_S18",
+      "source": "अष्टादशः खण्डः",
+      "roman": "aṣṭādaśaḥ khaṇḍaḥ",
+      "segments": [
+        "aṣṭādaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C07_S18_E137",
+      "source": "इति अष्टादशखण्डभाष्यम् ॥",
+      "roman": "iti aṣṭādaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "aṣṭādaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C07_S19",
+      "source": "एकोनविंशः खण्डः",
+      "roman": "ekonaviṃśaḥ khaṇḍaḥ",
+      "segments": [
+        "ekonaviṃśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C07_S19_E138",
+      "source": "इति एकोनविंशतितमखण्डभाष्यम् ॥",
+      "roman": "iti ekonaviṃśatitamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ekonaviṃśatitamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C07_S20",
+      "source": "विंशः खण्डः",
+      "roman": "viṃśaḥ khaṇḍaḥ",
+      "segments": [
+        "viṃśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C07_S20_E139",
+      "source": "इति विंशतितमखण्डभाष्यम् ॥",
+      "roman": "iti viṃśatitamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "viṃśatitamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C07_S21",
+      "source": "एकविंशः खण्डः",
+      "roman": "ekaviṃśaḥ khaṇḍaḥ",
+      "segments": [
+        "ekaviṃśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C07_S21_E140",
+      "source": "इति एकविंशखण्डभाष्यम् ॥",
+      "roman": "iti ekaviṃśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ekaviṃśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C07_S22",
+      "source": "द्वाविंशः खण्डः",
+      "roman": "dvāviṃśaḥ khaṇḍaḥ",
+      "segments": [
+        "dvāviṃśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C07_S22_E141",
+      "source": "इदि द्वाविंशखण्डभाष्यम् ॥",
+      "roman": "idi dvāviṃśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "idi ",
+        "dvāviṃśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C07_S23",
+      "source": "त्रयोविंशः खण्डः",
+      "roman": "trayoviṃśaḥ khaṇḍaḥ",
+      "segments": [
+        "trayoviṃśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C07_S23_E142",
+      "source": "इति त्रयोविंशखण्डभाष्यम् ॥",
+      "roman": "iti trayoviṃśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "trayoviṃśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C07_S24",
+      "source": "चतुर्विंशः खण्डः",
+      "roman": "caturviṃśaḥ khaṇḍaḥ",
+      "segments": [
+        "caturviṃśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C07_S24_E143",
+      "source": "इति चतुर्विंशखण्डभाष्यम् ॥",
+      "roman": "iti caturviṃśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "caturviṃśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C07_S25",
+      "source": "पञ्चविंशः खण्डः",
+      "roman": "pañcaviṃśaḥ khaṇḍaḥ",
+      "segments": [
+        "pañcaviṃśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C07_S25_E144",
+      "source": "इति पञ्चविंशखण्डभाष्यम् ॥",
+      "roman": "iti pañcaviṃśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "pañcaviṃśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C07_S26",
+      "source": "षड्विंशः खण्डः",
+      "roman": "ṣaḍviṃśaḥ khaṇḍaḥ",
+      "segments": [
+        "ṣaḍviṃśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C07_S26_E145",
+      "source": "इति षड्विंशखण्डभाष्यम् ॥",
+      "roman": "iti ṣaḍviṃśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ṣaḍviṃśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C07_E146",
+      "source": "इति श्रीमत्परमहंसपरिव्राजकाचार्यस्य श्रीगोविन्दभगवत्पूज्यपादशिष्यस्य श्रीमत्छङ्करभगवतः कृतौ छान्दोग्योपनिषद्भाष्ये सप्तमोऽध्यायः समाप्तः ॥",
+      "roman": "iti śrīmatparamahaṃsaparivrājakācāryasya śrīgovindabhagavatpūjyapādaśiṣyasya śrīmatchaṅkarabhagavataḥ kṛtau chāndogyopaniṣadbhāṣye saptamo'dhyāyaḥ samāptaḥ ..",
+      "segments": [
+        "iti ",
+        "śrīmatparamahaṃsaparivrājakācāryasya ",
+        "śrīgovindabhagavatpūjyapādaśiṣyasya ",
+        "śrīmatchaṅkarabhagavataḥ ",
+        "kṛtau ",
+        "chāndogyopaniṣadbhāṣye ",
+        "saptamo'dhyāyaḥ ",
+        "samāptaḥ .."
+      ]
+    },
+    {
+      "id": "Ch_C08_S01",
+      "source": "प्रथमः खण्डः",
+      "roman": "prathamaḥ khaṇḍaḥ",
+      "segments": [
+        "prathamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C08_S01_E147",
+      "source": "इति प्रथमखण्डभाष्यम् ॥",
+      "roman": "iti prathamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "prathamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C08_S02",
+      "source": "द्वितीयः खण्डः",
+      "roman": "dvitīyaḥ khaṇḍaḥ",
+      "segments": [
+        "dvitīyaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C08_S02_E148",
+      "source": "इति द्वितीयखण्डभाष्यम् ॥",
+      "roman": "iti dvitīyakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "dvitīyakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C08_S03",
+      "source": "तृतीयः खण्डः",
+      "roman": "tṛtīyaḥ khaṇḍaḥ",
+      "segments": [
+        "tṛtīyaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C08_S03_E149",
+      "source": "इति तृतीयखण्डभाष्यम् ॥",
+      "roman": "iti tṛtīyakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "tṛtīyakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C08_S04",
+      "source": "चतुर्थः खण्डः",
+      "roman": "caturthaḥ khaṇḍaḥ",
+      "segments": [
+        "caturthaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C08_S04_E150",
+      "source": "इति चतुर्थखण्डभाष्यम् ॥",
+      "roman": "iti caturthakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "caturthakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C08_S05",
+      "source": "पञ्चमः खण्डः",
+      "roman": "pañcamaḥ khaṇḍaḥ",
+      "segments": [
+        "pañcamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C08_S05_E151",
+      "source": "इति पञ्चमखण्डभाष्यम् ॥",
+      "roman": "iti pañcamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "pañcamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C08_S06",
+      "source": "षष्ठः खण्डः",
+      "roman": "ṣaṣṭhaḥ khaṇḍaḥ",
+      "segments": [
+        "ṣaṣṭhaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C08_S06_E152",
+      "source": "इति षष्ठखण्डभाष्यम् ॥",
+      "roman": "iti ṣaṣṭhakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ṣaṣṭhakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C08_S07",
+      "source": "सप्तमः खण्डः",
+      "roman": "saptamaḥ khaṇḍaḥ",
+      "segments": [
+        "saptamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C08_S07_E153",
+      "source": "इति सप्तमखण्डभाष्यम् ॥",
+      "roman": "iti saptamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "saptamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C08_S08",
+      "source": "अष्टमः खण्डः",
+      "roman": "aṣṭamaḥ khaṇḍaḥ",
+      "segments": [
+        "aṣṭamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C08_S08_E154",
+      "source": "इति अष्टमखण्डभाष्यम् ॥",
+      "roman": "iti aṣṭamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "aṣṭamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C08_S09",
+      "source": "नवमः खण्डः",
+      "roman": "navamaḥ khaṇḍaḥ",
+      "segments": [
+        "navamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C08_S09_E155",
+      "source": "इति नवमखण्डभाष्यम् ॥",
+      "roman": "iti navamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "navamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C08_S10",
+      "source": "दशमः खण्डः",
+      "roman": "daśamaḥ khaṇḍaḥ",
+      "segments": [
+        "daśamaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C08_S10_E156",
+      "source": "इति दशमखण्डभाष्यम् ॥",
+      "roman": "iti daśamakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "daśamakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C08_S11",
+      "source": "एकादशः खण्डः",
+      "roman": "ekādaśaḥ khaṇḍaḥ",
+      "segments": [
+        "ekādaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C08_S11_E157",
+      "source": "इति एकादशखण्डभाष्यम् ॥",
+      "roman": "iti ekādaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "ekādaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C08_S12",
+      "source": "द्वादशः खण्डः",
+      "roman": "dvādaśaḥ khaṇḍaḥ",
+      "segments": [
+        "dvādaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C08_S12_E158",
+      "source": "इति द्वादशखण्डभाष्यम् ॥",
+      "roman": "iti dvādaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "dvādaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C08_S13",
+      "source": "त्रयोदशः खण्डः",
+      "roman": "trayodaśaḥ khaṇḍaḥ",
+      "segments": [
+        "trayodaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C08_S13_E159",
+      "source": "इति त्रयोदशखण्डभाष्यम् ॥",
+      "roman": "iti trayodaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "trayodaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C08_S14",
+      "source": "चतुर्दशः खण्डः",
+      "roman": "caturdaśaḥ khaṇḍaḥ",
+      "segments": [
+        "caturdaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C08_S14_E160",
+      "source": "इति चतुर्दशखण्डभाष्यम् ॥",
+      "roman": "iti caturdaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "caturdaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C08_S15",
+      "source": "पञ्चदशः खण्डः",
+      "roman": "pañcadaśaḥ khaṇḍaḥ",
+      "segments": [
+        "pañcadaśaḥ ",
+        "khaṇḍaḥ"
+      ]
+    },
+    {
+      "id": "Ch_C08_S15_E161",
+      "source": "इति पञ्चदशखण्डभाष्यम् ॥",
+      "roman": "iti pañcadaśakhaṇḍabhāṣyam ..",
+      "segments": [
+        "iti ",
+        "pañcadaśakhaṇḍabhāṣyam .."
+      ]
+    },
+    {
+      "id": "Ch_C08_E162",
+      "source": "इति श्रीमत्परमहंसपरिव्राजकाचार्यस्य श्रीगोविन्दभगवत्पूज्यपादशिष्यस्य श्रीमत्छङ्करभगवतः कृतौ छान्दोग्योपनिषद्भाष्ये अष्टमोऽध्यायः समाप्तः ॥",
+      "roman": "iti śrīmatparamahaṃsaparivrājakācāryasya śrīgovindabhagavatpūjyapādaśiṣyasya śrīmatchaṅkarabhagavataḥ kṛtau chāndogyopaniṣadbhāṣye aṣṭamo'dhyāyaḥ samāptaḥ ..",
+      "segments": [
+        "iti ",
+        "śrīmatparamahaṃsaparivrājakācāryasya ",
+        "śrīgovindabhagavatpūjyapādaśiṣyasya ",
+        "śrīmatchaṅkarabhagavataḥ ",
+        "kṛtau ",
+        "chāndogyopaniṣadbhāṣye ",
+        "aṣṭamo'dhyāyaḥ ",
+        "samāptaḥ .."
+      ]
+    },
+    {
+      "id": "IS_C01_E001",
+      "source": "इति श्रीमत्परमहंसपरिव्राजकाचार्यस्य श्रीगोविन्दभगवत्पूज्यपादशिष्यस्य श्रीमच्छङ्करभगवतः कृतौ ईशावास्योपनिषद्भाष्यम् सम्पूर्णम् ॥",
+      "roman": "iti śrīmatparamahaṃsaparivrājakācāryasya śrīgovindabhagavatpūjyapādaśiṣyasya śrīmacchaṅkarabhagavataḥ kṛtau īśāvāsyopaniṣadbhāṣyam sampūrṇam ..",
+      "segments": [
+        "iti ",
+        "śrīmatparamahaṃsaparivrājakācāryasya ",
+        "śrīgovindabhagavatpūjyapādaśiṣyasya ",
+        "śrīmacchaṅkarabhagavataḥ ",
+        "kṛtau ",
+        "īśāvāsyopaniṣadbhāṣyam ",
+        "sampūrṇam .."
+      ]
+    }
+  ]
+}

@@ -10,7 +10,30 @@ export async function prepare({ parts }, section = "", loadJSON) {
     if (!files.has(path)) files.set(path, loadJSON(path));
     return files.get(path);
   }
-  return { section, readings: await Promise.all(parts.map(part => loadPart(part, once))) };
+  const [readings, concordance, frames, studies, particles] = await Promise.all([
+    Promise.all(parts.map(part => loadPart(part, once))),
+    once("data/articles/passages/shankara-concordance.json"),
+    once("data/articles/passages/shankara-frames.json"),
+    once("data/articles/passages/shankara-studies.json"),
+    once("data/articles/passages/shankara-particles.json"),
+  ]);
+  const rubrics = new Map(frames.passages.map(p => [p.id,p]));
+  const aligned = new Map(studies.passages.map(p => [p.id,p]));
+  for (const {text,translations} of readings) {
+    for (const [id,kind] of text.rows) {
+      if (kind === "colophon" || kind.endsWith("heading")) {
+        if (!rubrics.has(id)) throw Error("Missing editorial frame " + id);
+        translations.set(id,rubrics.get(id));
+      } else if (aligned.has(id)) {
+        const study = aligned.get(id);
+        const original = translations.get(id);
+        if (study.english.replace(/\{[\d, ]+:([^}]*)\}/g,"$1") !== original?.english)
+          throw Error("Study changes translation at " + id);
+        translations.set(id,{...original,...study});
+      }
+    }
+  }
+  return { section, readings, concordance, particles };
 }
 
 async function loadPart(part, loadJSON) {
@@ -58,14 +81,76 @@ function introduction() {
     <p>For Sri Aurobindo’s own assessment of Śaṅkara, see <a href="https://library.sriaurobindoashram.org/sriaurobindo/cwsa21_22/chapter/35/">“Reality and the Cosmic Illusion”</a> and <a href="https://library.sriaurobindoashram.org/sriaurobindo/cwsa29/chapter/43/">his letters on Advaita</a>.</p>`;
 }
 
-// Section titles and closing formulae belong to the edition, outside the two voices.
-function rubric(id, kind, iast) {
-  const [,chapter,section] = id.match(/^Ch_C(\d+)(?:_S(\d+))?/) || [];
-  if (kind.endsWith("heading")) return "Section " + Number(section);
-  if (section) return "Thus ends " + (iast.includes("bhāṣyam") ? "the commentary on " : "") + "section " + Number(section) + ".";
-  const work = chapter ? "chapter " + Number(chapter) + " of the commentary on the Chāndogya Upaniṣad"
-    : "the commentary on the Īśāvāsya Upaniṣad";
-  return "Thus ends " + work + " by the venerable Śaṅkara, teacher among the wandering paramahaṃsas and disciple of the revered Govinda.";
+// Only the printed boundaries. Five sequences in this edition have an
+// extra space in IAST. These are verified pairs, not sandhi analyses.
+const joined = new Set(["मनउपाधिः", "यदूर्ध्वमपराह्णात्प्रागस्तमयात्सउपद्रवस्तदस्यारण्या", "नमउक्तिं", "मनउपशमद्वारेणेन्द्रियविषयेभ्यो"]);
+const devaToken = /[\u0900-\u0963\ua8f3\u200c\u200d]+/gu;
+const romanToken = /[\p{L}\p{M}']+/gu;
+export function printedForms(sa, iast) {
+  const script = [...sa.matchAll(devaToken)];
+  const roman = iast ? [...iast.matchAll(romanToken)] : [];
+  let j = 0;
+  const forms = script.map(([deva]) => {
+    const begin = j++;
+    if (roman.length > script.length && joined.has(deva)) j++;
+    return {deva, iast:roman.slice(begin,j).map(m=>m[0]).join(" ")};
+  });
+  if (iast && j !== roman.length) throw Error("Unpaired source scripts");
+  return forms;
+}
+
+function printedLines(sa, iast, esc, offset=0) {
+  const forms = printedForms(sa,iast);
+  function line(source, isRoman) {
+    let from = 0, html = "";
+    forms.forEach((form,i) => {
+      const word = isRoman ? form.iast : form.deva;
+      const at = source.indexOf(word,from);
+      if (at < 0 || !word) throw Error("Source word missing");
+      html += esc(source.slice(from,at)) +
+        `<span class="w" data-wi="p${offset+i}" tabindex="0" role="button">${esc(word)}</span>`;
+      from = at + word.length;
+    });
+    return html + esc(source.slice(from));
+  }
+  return [line(sa,false), iast && line(iast,true), forms.length];
+}
+
+// A match in a different passage is an example, never this occurrence's parse.
+function lookupFor(readings, concordance, particles) {
+  const lexical = new Map(particles.map(w => [w.deva,w]));
+  const cited = new Map(), spellings = new Map(), groups = new Map();
+  for (const {part,text,translations} of readings) {
+    for (const [id,kind,sa,iast] of text.rows) {
+      for (const form of printedForms(sa,iast)) spellings.set(form.deva,form.iast);
+      if (kind === "colophon" || kind.endsWith("heading")) continue;
+      const p = translations.get(id);
+      const label = part.id === "isha" ? "Īśā "+Number(id.match(/_V(\d+)/)?.[1]) :
+        "Chāndogya "+id.match(/\d+/g).slice(0,3).map(Number).join(".");
+      const source = id.includes("_B") || id.includes("_I") ? "Śaṅkara on "+label : label;
+      const words = p?.words || p?.clause?.words || [];
+      for (const segment of p?.sourceSegments || p?.wordStudy?.sourceSegments || []) {
+        const parts = segment.word_indices.map(i=>words[i]);
+        const forms = segment.text.match(devaToken);
+        if (parts.length > 1 && forms?.length === 1 && !groups.has(forms[0])) {
+          groups.set(forms[0],{source,parts});
+        }
+      }
+      for (const w of words) {
+        if (!cited.has(w.iast)) cited.set(w.iast, {source,
+          gloss:w.gloss, morph:w.morph, root:w.root && w.rootGloss && w.root+" · "+w.rootGloss});
+      }
+    }
+  }
+  return (scope, key) => {
+    const tokens = [...scope.querySelectorAll(`[data-wi="${key}"]`)];
+    const deva = tokens[0].textContent;
+    const entry = lexical.get(deva);
+    const iast = tokens[1]?.textContent || spellings.get(deva) || entry?.iast || concordance?.deva[deva];
+    if (entry && entry.iast === iast) return {...entry, lexical:true, glossaryKey:iast};
+    const examples = [cited.get(iast), ...concordance?.examples[iast] || []].filter(Boolean).slice(0,2);
+    return {deva, iast, examples, parallel:groups.get(deva), glossaryKey:iast, printed:true};
+  };
 }
 
 function sources(rows, note, translations, esc, opts, voice) {
@@ -81,20 +166,19 @@ function sources(rows, note, translations, esc, opts, voice) {
     const p = translations.get(id);
     const root = kind === "verse";
     const frame = kind.endsWith("heading") || kind === "colophon";
-    const english = p?.english || (frame && rubric(id, kind, iast));
+    const english = p?.english;
     if (!english) throw Error("Missing translation for " + id);
     const edition = p?.translator || "Vedānta Timeline";
     const gloss = glosses.length ? `<details class="sa-gloss verse-readings">
       <summary>Ānandagiri’s Sanskrit glosses (${glosses.length})</summary>
-      <a href="#" data-thinker-link="anandagiri">Ānandagiri</a>
-      ${glosses.map(([key, text]) => `<p lang="sa"><small>${Number(key.slice(-4))}</small> ${esc(text)}</p>`).join("")}</details>` : "";
-    if (frame) return `<div class="sa-rubric" data-source="${id}"><span lang="sa">${esc(sa)}</span>
-      <span lang="sa-Latn">${esc(iast)}</span><span class="ix-en">${esc(english)}</span></div>`;
+      <a href="#/thinker/anandagiri" data-thinker-link="anandagiri">Ānandagiri</a>
+      ${glosses.map(([key, text]) => `<p lang="sa" data-wscope="${key}"><small>${Number(key.slice(-4))}</small> ${printedLines(text,null,esc)[0]}</p>`).join("")}</details>` : "";
     const num = id.startsWith("Ch_") && id.includes("_V") ? id.match(/\d+/g).slice(0,3).map(Number).join(".") : "";
     const credit = root && num ? `<div class="voice-src">${esc(num)} · ${esc(edition)}</div>` : "";
     const body = p.words
       ? window.GitaReader.interactiveBlock(p.words, english, null, sa, root ? "verse-deva" : "", p.sourceSegments)
       : pairedText(sa, iast, p, root, esc, opts);
+    if (frame) return `<div data-source="${id}" class="sa-rubric">${body}</div>`;
     const variant = p.textualNote && !id.startsWith("Ch_C03_") ? `<p class="sa-variant">${esc(p.textualNote)}</p>` : "";
     return `<div data-source="${id}" class="${root ? "sa-root" : "sa-bhasya"}">${credit}${body}${variant}${gloss}</div>`;
   }
@@ -128,10 +212,9 @@ function sources(rows, note, translations, esc, opts, voice) {
 // This existing article annotation is an extract. Bind its word IDs to the
 // exact clause only. The rest of the paragraph remains a passage translation.
 function pairedText(sa, iast, p, root, esc, opts) {
-  let script = esc(sa);
-  let roman = opts.linkifyGlossary(iast);
+  let script, roman;
   let text = opts.linkifyGlossary(p.english);
-  let scope = "";
+  let scope = ` data-wscope="${esc(p.id)}"`;
   if (p.clause) {
     const study = p.wordStudy;
     const original = study.sourceSegments.map(s => s.text).join("");
@@ -141,26 +224,30 @@ function pairedText(sa, iast, p, root, esc, opts) {
       null, original, "", study.sourceSegments);
     const ix = lines.firstElementChild;
     scope = ` data-wscope="${ix.dataset.wscope}"`;
-    script = sa.split(original).map(esc).join(ix.querySelector(".ix-deva").innerHTML);
-    roman = iast.split(study.iast).map(opts.linkifyGlossary).join(ix.querySelector(".ix-pada").innerHTML);
+    const [left,right] = sa.split(original);
+    const [before,after] = iast.split(study.iast);
+    const prefix = printedLines(left,before,esc);
+    const suffix = printedLines(right,after,esc,prefix[2]);
+    script = prefix[0]+ix.querySelector(".ix-deva").innerHTML+suffix[0];
+    roman = prefix[1]+ix.querySelector(".ix-pada").innerHTML+suffix[1];
     text = p.english.split(translated).map(opts.linkifyGlossary).join(ix.querySelector(".ix-en").innerHTML);
-  }
+  } else [script,roman] = printedLines(sa,iast,esc);
   return `<div class="ix sa-pair"${scope}>
     <div class="ix-deva${root ? " verse-deva" : ""}" lang="sa-Deva">${script}</div>
     <div class="ix-pada" lang="sa-Latn">${roman}</div>
     <div class="ix-en">${text}</div></div>`;
 }
 
-export function mount(host, {readings, section}, md, esc, opts) {
+export function mount(host, {readings, section, concordance, particles}, md, esc, opts) {
   const el = document.createElement("article");
   el.className = "sa-study gita-reader";
   el.dataset.articleSlug = "shankara-aurobindo";
   const reader = window.GitaReader;
   const layers = reader.commentaryVoices([
-    {id:"sankara", name:"Śaṅkara", thinkerId:"sankara", school:"Advaita"},
+    {id:"sankara", name:"Śaṅkara", thinkerId:"sankara"},
     {id:"reading", name:"Our reading"},
   ]);
-  reader.bindWords(el, opts);
+  reader.bindWords(el, {...opts, printedLookup:lookupFor(readings,concordance,particles)});
 
   function renderPart({part,text,translations}) {
     const {rows,notes,intro} = text;
@@ -178,8 +265,8 @@ export function mount(host, {readings, section}, md, esc, opts) {
         <details class="sa-long verse-readings"><summary>Argument and textual notes</summary><div>${md(note.argument)}</div></details></div>`;
       return `<section class="verse" data-locus="${id}" tabindex="-1">
         <header class="verse-head">
-          <button class="verse-locus sa-cite" type="button" data-source-key="${esc(note.cite)}" aria-label="View source for ${esc(part.label)} ${esc(note.locus)}" title="View source">${esc(note.locus)}</button>
-          <a class="verse-speaker" href="${home}/${part.id}/${id}">${esc(note.title)}</a>
+          <button class="verse-locus sa-cite" type="button" data-source-key="${esc(note.cite)}" aria-label="View source for ${esc(part.label)} ${esc(note.locus)}" title="View source">${part.id === "isha" ? "Īśā " : ""}${esc(note.locus)}</button>
+          <span class="verse-speaker">${esc(note.title)}</span>
         </header>
         ${sources(rows,note,translations,esc,opts,layers[0])}
         ${reader.renderVoiceBlock(layers[1],reading)}
@@ -243,7 +330,7 @@ export function mount(host, {readings, section}, md, esc, opts) {
   el.addEventListener("click", event => {
     const b = event.target.closest("button");
     const pair = event.target.closest(".sa-pair");
-    if (pair && !event.target.closest("[data-term],.w,.we,.wsg") && !window.getSelection()?.toString()) {
+    if (pair && (pair === event.target || event.target.closest(".ix-en")) && !event.target.closest("[data-term],.w,.we,.wsg") && !window.getSelection()?.toString()) {
       event.stopPropagation();
       reader.comparePassage(pair, [
         {lang:"sa-Deva", text:pair.querySelector(".ix-deva").textContent},
@@ -285,6 +372,7 @@ export function mount(host, {readings, section}, md, esc, opts) {
   });
   host.replaceChildren(el);
   let cancelAlignment;
+  el.cancelAlignment = () => cancelAlignment?.();
   el.goToSection = (path = "") => {
     cancelAlignment?.();
     reader.clearWords();

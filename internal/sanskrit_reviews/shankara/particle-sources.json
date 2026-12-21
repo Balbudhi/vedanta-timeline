@@ -1,0 +1,644 @@
+{
+  "files": {
+    "primary/panini/ashtadhyayi/ashtadhyayi_collated_clean.txt": "f447f40e7c77cd3a95ee3032fcca09f0df12574d2b749db1e51766d95e91444d",
+    "primary/panini/kashika/kashika_collated_clean.txt": "263f927fa08a1ab176a4fb71c5f89f9122d159bba658497ccb57d42e18474642",
+    "primary/panini/ganapatha/ganapatha_upstream_clean.txt": "8c0c7d724e11c3672351d9b19b49f14ba737b287fa8325fdce90a243a13e9ad7",
+    "primary/etymology/nirukta/nirukta_wikisource_13_chapters_clean.txt": "1668b37be0edb166c376bb1291f95e6b5f0d0301608cde353d6de8d1a37e9dcc",
+    "raw/panini/sutrapatha/ashtadhyayi.json": "6a22591f418cd924ba4bd621944de2359cc06721b5ada79ef08d70f17a07bcc6",
+    "raw/panini/commentary/kashika/kashika.json": "ccd6d554d10acbe89fd566730a59731ace38b2aad982becbbd653b77cca93254",
+    "raw/panini/lexica/ganapatha.json": "4b69d16c434de95c56a97311fd3186e55ba2cbd71776a0ef9e75f4ec6660e542",
+    "raw/etymology/nirukta/nirukta_wikisource.json": "3378ea2ba00411687d7f187dd09a550bced22755df10694af7dcb1a683c8ff3c"
+  },
+  "manifest": "clean-witness-manifest:a4d099cc15ef6d446da03cf0fab6ae1ad12bd6a700912e4b525127b9b2c246d0",
+  "loci": {
+    "Gaṇapāṭha, cādi (1.4.57)": {
+      "primary_line": 6,
+      "raw_index": 3
+    },
+    "Aṣṭādhyāyī and Kāśikā 1.1.37": {
+      "raw_key": "11037",
+      "sutra": "स्वरादिनिपातमव्ययम्",
+      "primary_sutra_lines": [
+        37
+      ],
+      "kasika_lines": [
+        59
+      ]
+    },
+    "Aṣṭādhyāyī and Kāśikā 2.4.82": {
+      "raw_key": "24082",
+      "sutra": "अव्ययादाप्सुपः",
+      "primary_sutra_lines": [
+        616
+      ],
+      "kasika_lines": [
+        740
+      ]
+    },
+    "Ch_C03_S16_V02_B01": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-3.json",
+      "id": "Ch_C03_S16_V02_B01"
+    },
+    "Ch_C06_S16_V03_B02": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-6.json",
+      "id": "Ch_C06_S16_V03_B02"
+    },
+    "Nirukta 1.4 (line 31)": {
+      "primary_line": 31,
+      "raw_page": "9657",
+      "prefix": "चेति समुच्"
+    },
+    "Nirukta 1.4 (line 32)": {
+      "primary_line": 32,
+      "raw_page": "9657",
+      "prefix": "अहं च त्वं"
+    },
+    "Nirukta 1.4 (line 19)": {
+      "primary_line": 19,
+      "raw_page": "9657",
+      "prefix": "नेति प्रति"
+    },
+    "Nirukta 1.4 (line 21)": {
+      "primary_line": 21,
+      "raw_page": "9657",
+      "prefix": "इति प्रतिष"
+    },
+    "Nirukta 1.4 (line 23)": {
+      "primary_line": 23,
+      "raw_page": "9657",
+      "prefix": "इत्युपमार्"
+    },
+    "Nirukta 1.5 (line 40)": {
+      "primary_line": 40,
+      "raw_page": "9657",
+      "prefix": "अह इति च ह"
+    },
+    "Ch_C01_S02_V01_B01": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-1.json",
+      "id": "Ch_C01_S02_V01_B01"
+    },
+    "Ch_C01_S06_V07_B01": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-1.json",
+      "id": "Ch_C01_S06_V07_B01"
+    },
+    "Nirukta 1.5 (line 44)": {
+      "primary_line": 44,
+      "raw_page": "9657",
+      "prefix": "हीत्येषोऽन"
+    },
+    "Nirukta 1.5 (line 45)": {
+      "primary_line": 45,
+      "raw_page": "9657",
+      "prefix": "कथं हि करि"
+    },
+    "Aṣṭādhyāyī and Kāśikā 8.1.34": {
+      "raw_key": "81034",
+      "sutra": "हि च",
+      "primary_sutra_lines": [
+        3648
+      ],
+      "kasika_lines": [
+        4312
+      ]
+    },
+    "Nirukta 1.4 (line 35)": {
+      "primary_line": 35,
+      "raw_page": "9657",
+      "prefix": "वेति विचार"
+    },
+    "Nirukta 1.4 (line 37)": {
+      "primary_line": 37,
+      "raw_page": "9657",
+      "prefix": "अथापि समुच"
+    },
+    "Ch_C01_S12_V01_B01": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-1.json",
+      "id": "Ch_C01_S12_V01_B01"
+    },
+    "Ch_C03_S12_V01_B01": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-3.json",
+      "id": "Ch_C03_S12_V01_B01"
+    },
+    "Aṣṭādhyāyī and Kāśikā 6.1.78": {
+      "raw_key": "61078",
+      "sutra": "एचोऽयवायावः",
+      "primary_sutra_lines": [
+        2518
+      ],
+      "kasika_lines": [
+        2934
+      ]
+    },
+    "Aṣṭādhyāyī and Kāśikā 8.3.19": {
+      "raw_key": "83019",
+      "sutra": "लोपः शाकल्यस्य",
+      "primary_sutra_lines": [
+        3815
+      ],
+      "kasika_lines": [
+        4529
+      ]
+    },
+    "Ch_C01_S04_V03_B01": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-1.json",
+      "id": "Ch_C01_S04_V03_B01"
+    },
+    "Ch_C06_S02_V01_B01": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-6.json",
+      "id": "Ch_C06_S02_V01_B01"
+    },
+    "Ch_C01_S01_V09_B01": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-1.json",
+      "id": "Ch_C01_S01_V09_B01"
+    },
+    "Ch_C03_S14_V01_B01": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-3.json",
+      "id": "Ch_C03_S14_V01_B01"
+    },
+    "Nirukta 1.5 (line 42)": {
+      "primary_line": 42,
+      "raw_page": "9657",
+      "prefix": "अथाप्युकार"
+    },
+    "Nirukta 1.5 (line 43)": {
+      "primary_line": 43,
+      "raw_page": "9657",
+      "prefix": "इदमु । तदु"
+    },
+    "Ch_C01_S01_V08_B01": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-1.json",
+      "id": "Ch_C01_S01_V08_B01"
+    },
+    "Ch_C04_S16_V01_B01": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-4.json",
+      "id": "Ch_C04_S16_V01_B01"
+    },
+    "Ch_C01_S01_I03": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-1.json",
+      "id": "Ch_C01_S01_I03"
+    },
+    "Aṣṭādhyāyī and Kāśikā 8.1.39": {
+      "raw_key": "81039",
+      "sutra": "तुपश्यपश्यताहैः पूजायाम्",
+      "primary_sutra_lines": [
+        3653
+      ],
+      "kasika_lines": [
+        4317
+      ]
+    },
+    "Gaṇapāṭha, prādi (1.4.58)": {
+      "primary_line": 8,
+      "raw_index": 4
+    },
+    "Aṣṭādhyāyī and Kāśikā 1.4.96": {
+      "raw_key": "14096",
+      "sutra": "अपिः पदार्थसम्भावनान्ववसर्गगर्हासमुच्चयेषु",
+      "primary_sutra_lines": [
+        337
+      ],
+      "kasika_lines": [
+        400
+      ]
+    },
+    "Ch_C01_S01_V02_B01": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-1.json",
+      "id": "Ch_C01_S01_V02_B01"
+    },
+    "Nirukta 1.4 (line 17)": {
+      "primary_line": 17,
+      "raw_page": "9657",
+      "prefix": "इवेति भाषा"
+    },
+    "Nirukta 1.4 (line 18)": {
+      "primary_line": 18,
+      "raw_page": "9657",
+      "prefix": "अग्निरिव ।"
+    },
+    "Aṣṭādhyāyī and Kāśikā 8.1.30": {
+      "raw_key": "81030",
+      "sutra": "निपातैर्यद्यदिहन्तकुविन्नेच्चेच्चण्कच्चिद्यत्रयुक्तम्",
+      "primary_sutra_lines": [
+        3644
+      ],
+      "kasika_lines": [
+        4308
+      ]
+    },
+    "Ch_C01_S01_V04_B01": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-1.json",
+      "id": "Ch_C01_S01_V04_B01"
+    },
+    "Ch_C01_S01_I02": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-1.json",
+      "id": "Ch_C01_S01_I02"
+    },
+    "Nirukta 1.5 (line 46)": {
+      "primary_line": 46,
+      "raw_page": "9657",
+      "prefix": "किलेति विद"
+    },
+    "Nirukta 1.4 (line 26)": {
+      "primary_line": 26,
+      "raw_page": "9657",
+      "prefix": "नु इत्येषो"
+    },
+    "Nirukta 1.4 (line 27)": {
+      "primary_line": 27,
+      "raw_page": "9657",
+      "prefix": "अथाप्युपमा"
+    },
+    "Gaṇapāṭha, svarādi (1.1.37)": {
+      "primary_line": 4,
+      "raw_index": 2
+    },
+    "Ch_C01_S10_V07_B01": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-1.json",
+      "id": "Ch_C01_S10_V07_B01"
+    },
+    "Nirukta 1.5 (line 48)": {
+      "primary_line": 48,
+      "raw_page": "9657",
+      "prefix": "खल्विति च "
+    },
+    "Ch_C03_S16_V07_B01": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-3.json",
+      "id": "Ch_C03_S16_V07_B01"
+    },
+    "Aṣṭādhyāyī and Kāśikā 3.2.118": {
+      "raw_key": "32118",
+      "sutra": "लट् स्मे",
+      "primary_sutra_lines": [
+        887
+      ],
+      "kasika_lines": [
+        1065
+      ]
+    },
+    "Ch_C01_S02_V13_B01": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-1.json",
+      "id": "Ch_C01_S02_V13_B01"
+    },
+    "Ch_C04_S03_V01_B01": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-4.json",
+      "id": "Ch_C04_S03_V01_B01"
+    },
+    "Ch_C03_S16_V01_B01": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-3.json",
+      "id": "Ch_C03_S16_V01_B01"
+    },
+    "Aṣṭādhyāyī and Kāśikā 2.3.19": {
+      "raw_key": "23019",
+      "sutra": "सहयुक्तेऽप्रधाने",
+      "primary_sutra_lines": [
+        480
+      ],
+      "kasika_lines": [
+        577
+      ]
+    },
+    "Aṣṭādhyāyī and Kāśikā 1.4.59": {
+      "raw_key": "14059",
+      "sutra": "उपसर्गाः क्रियायोगे",
+      "primary_sutra_lines": [
+        300
+      ],
+      "kasika_lines": [
+        363
+      ]
+    },
+    "Aṣṭādhyāyī and Kāśikā 1.4.90": {
+      "raw_key": "14090",
+      "sutra": "लक्षणेत्थम्भूताख्यानभागवीप्सासु प्रतिपर्यनवः",
+      "primary_sutra_lines": [
+        331
+      ],
+      "kasika_lines": [
+        394
+      ]
+    },
+    "Aṣṭādhyāyī and Kāśikā 1.4.92": {
+      "raw_key": "14092",
+      "sutra": "प्रतिः प्रतिनिधिप्रतिदानयोः",
+      "primary_sutra_lines": [
+        333
+      ],
+      "kasika_lines": [
+        396
+      ]
+    },
+    "Ch_C01_S02_V08_B01": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-1.json",
+      "id": "Ch_C01_S02_V08_B01"
+    },
+    "Nirukta 1.5 (line 47)": {
+      "primary_line": 47,
+      "raw_page": "9657",
+      "prefix": "मेति प्रति"
+    },
+    "Aṣṭādhyāyī and Kāśikā 3.3.175": {
+      "raw_key": "33175",
+      "sutra": "माङि लुङ्",
+      "primary_sutra_lines": [
+        1132
+      ],
+      "kasika_lines": [
+        1336
+      ]
+    },
+    "Aṣṭādhyāyī and Kāśikā 1.4.57": {
+      "raw_key": "14057",
+      "sutra": "चादयोऽसत्त्वे",
+      "primary_sutra_lines": [
+        298
+      ],
+      "kasika_lines": [
+        361
+      ]
+    },
+    "Aṣṭādhyāyī and Kāśikā 8.1.23": {
+      "raw_key": "81023",
+      "sutra": "त्वामौ द्वितीयायाः",
+      "primary_sutra_lines": [
+        3637
+      ],
+      "kasika_lines": [
+        4301
+      ]
+    },
+    "Ch_C06_S08_V07_B01": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-6.json",
+      "id": "Ch_C06_S08_V07_B01"
+    },
+    "Aṣṭādhyāyī and Kāśikā 8.3.15": {
+      "raw_key": "83015",
+      "sutra": "खरवसानयोर्विसर्जनीयः",
+      "primary_sutra_lines": [
+        3811
+      ],
+      "kasika_lines": [
+        4525
+      ]
+    },
+    "Ch_C01_S04_V04_I01": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-1.json",
+      "id": "Ch_C01_S04_V04_I01"
+    },
+    "Ch_C01_S05_V01_B01": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-1.json",
+      "id": "Ch_C01_S05_V01_B01"
+    },
+    "Ch_C01_S01_V01_B01": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-1.json",
+      "id": "Ch_C01_S01_V01_B01"
+    },
+    "Aṣṭādhyāyī and Kāśikā 8.3.23": {
+      "raw_key": "83023",
+      "sutra": "मोऽनुस्वारः",
+      "primary_sutra_lines": [
+        3819
+      ],
+      "kasika_lines": [
+        4533
+      ]
+    },
+    "Ch_C07_S04_V03_B01": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-7.json",
+      "id": "Ch_C07_S04_V03_B01"
+    },
+    "Aṣṭādhyāyī and Kāśikā 1.1.38": {
+      "raw_key": "11038",
+      "sutra": "तद्धितश्चासर्वविभक्तिः",
+      "primary_sutra_lines": [
+        38
+      ],
+      "kasika_lines": [
+        64
+      ]
+    },
+    "Aṣṭādhyāyī and Kāśikā 5.3.2": {
+      "raw_key": "53002",
+      "sutra": "किंसर्वनामबहुभ्योऽद्व्यादिभ्यः",
+      "primary_sutra_lines": [
+        2163
+      ],
+      "kasika_lines": [
+        2535
+      ]
+    },
+    "Aṣṭādhyāyī and Kāśikā 5.3.23": {
+      "raw_key": "53023",
+      "sutra": "प्रकारवचने थाल्",
+      "primary_sutra_lines": [
+        2184
+      ],
+      "kasika_lines": [
+        2556
+      ]
+    },
+    "Aṣṭādhyāyī and Kāśikā 5.3.1": {
+      "raw_key": "53001",
+      "sutra": "प्राग्दिशो विभक्तिः",
+      "primary_sutra_lines": [
+        2162
+      ],
+      "kasika_lines": [
+        2534
+      ]
+    },
+    "Aṣṭādhyāyī and Kāśikā 7.2.102": {
+      "raw_key": "72102",
+      "sutra": "त्यदादीनामः",
+      "primary_sutra_lines": [
+        3381
+      ],
+      "kasika_lines": [
+        4007
+      ]
+    },
+    "Aṣṭādhyāyī and Kāśikā 5.3.10": {
+      "raw_key": "53010",
+      "sutra": "सप्तम्यास्त्रल्",
+      "primary_sutra_lines": [
+        2171
+      ],
+      "kasika_lines": [
+        2543
+      ]
+    },
+    "Aṣṭādhyāyī and Kāśikā 5.3.5": {
+      "raw_key": "53005",
+      "sutra": "एतदोऽश्",
+      "primary_sutra_lines": [
+        2166
+      ],
+      "kasika_lines": [
+        2538
+      ],
+      "raw_sutra": "एतदोऽन्",
+      "textualNote": "The collated reading is supported by Kāśikā, which mentions ś and expressly gives ataḥ and atra."
+    },
+    "Aṣṭādhyāyī and Kāśikā 5.3.3": {
+      "raw_key": "53003",
+      "sutra": "इदम इश्",
+      "primary_sutra_lines": [
+        2164
+      ],
+      "kasika_lines": [
+        2536
+      ]
+    },
+    "Aṣṭādhyāyī and Kāśikā 5.3.11": {
+      "raw_key": "53011",
+      "sutra": "इदमो हः",
+      "primary_sutra_lines": [
+        2172
+      ],
+      "kasika_lines": [
+        2544
+      ]
+    },
+    "Aṣṭādhyāyī and Kāśikā 5.3.15": {
+      "raw_key": "53015",
+      "sutra": "सर्वैकान्यकिंयत्तदः काले दा",
+      "primary_sutra_lines": [
+        2176
+      ],
+      "kasika_lines": [
+        2548
+      ]
+    },
+    "Aṣṭādhyāyī and Kāśikā 7.2.103": {
+      "raw_key": "72103",
+      "sutra": "किमः कः",
+      "primary_sutra_lines": [
+        3382
+      ],
+      "kasika_lines": [
+        4008
+      ]
+    },
+    "Aṣṭādhyāyī and Kāśikā 5.3.21": {
+      "raw_key": "53021",
+      "sutra": "अनद्यतने र्हिलन्यतरस्याम्",
+      "primary_sutra_lines": [
+        2182
+      ],
+      "kasika_lines": [
+        2554
+      ]
+    },
+    "Ch_C01_S01_V10_B01": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-1.json",
+      "id": "Ch_C01_S01_V10_B01"
+    },
+    "Aṣṭādhyāyī and Kāśikā 5.3.17": {
+      "raw_key": "53017",
+      "sutra": "अधुना",
+      "primary_sutra_lines": [
+        2178
+      ],
+      "kasika_lines": [
+        2550
+      ]
+    },
+    "Aṣṭādhyāyī and Kāśikā 5.3.18": {
+      "raw_key": "53018",
+      "sutra": "दानीं च",
+      "primary_sutra_lines": [
+        2179
+      ],
+      "kasika_lines": [
+        2551
+      ]
+    },
+    "Ch_C01_S03_V08_B01": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-1.json",
+      "id": "Ch_C01_S03_V08_B01"
+    },
+    "Aṣṭādhyāyī and Kāśikā 5.3.25": {
+      "raw_key": "53025",
+      "sutra": "किमश्च",
+      "primary_sutra_lines": [
+        2186
+      ],
+      "kasika_lines": [
+        2558
+      ]
+    },
+    "Aṣṭādhyāyī and Kāśikā 5.3.7": {
+      "raw_key": "53007",
+      "sutra": "पञ्चम्यास्तसिल्",
+      "primary_sutra_lines": [
+        2168
+      ],
+      "kasika_lines": [
+        2540
+      ]
+    },
+    "Aṣṭādhyāyī and Kāśikā 8.2.66": {
+      "raw_key": "82066",
+      "sutra": "ससजुषो रुः",
+      "primary_sutra_lines": [
+        3754
+      ],
+      "kasika_lines": [
+        4452
+      ]
+    },
+    "Aṣṭādhyāyī and Kāśikā 6.1.113": {
+      "raw_key": "61113",
+      "sutra": "अतो रोरप्लुतादप्लुते",
+      "primary_sutra_lines": [
+        2553
+      ],
+      "kasika_lines": [
+        2969
+      ]
+    },
+    "Aṣṭādhyāyī and Kāśikā 6.1.114": {
+      "raw_key": "61114",
+      "sutra": "हशि च",
+      "primary_sutra_lines": [
+        2554
+      ],
+      "kasika_lines": [
+        2970
+      ]
+    },
+    "Aṣṭādhyāyī and Kāśikā 7.2.104": {
+      "raw_key": "72104",
+      "sutra": "कु तिहोः",
+      "primary_sutra_lines": [
+        3383
+      ],
+      "kasika_lines": [
+        4009
+      ]
+    },
+    "Aṣṭādhyāyī and Kāśikā 6.1.101": {
+      "raw_key": "61101",
+      "sutra": "अकः सवर्णे दीर्घः",
+      "primary_sutra_lines": [
+        2541
+      ],
+      "kasika_lines": [
+        2957
+      ]
+    },
+    "Aṣṭādhyāyī and Kāśikā 5.3.22": {
+      "raw_key": "53022",
+      "sutra": "सद्यःपरुत्परार्यैषमःपरेद्यव्यद्यपूर्वेद्युरन्येद्युरन्यतरेद्युरितरेद्युरपरेद्युरधरेद्युरुभयेद्युरुत्तरेद्युः",
+      "primary_sutra_lines": [
+        2183
+      ],
+      "kasika_lines": [
+        2555
+      ]
+    },
+    "Ch_C06_S04_V05_B01": {
+      "source": "data/articles/source/shankara-aurobindo/chandogya-6.json",
+      "id": "Ch_C06_S04_V05_B01"
+    }
+  }
+}

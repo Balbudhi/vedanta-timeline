@@ -1,0 +1,861 @@
+{
+  "witnesses": {
+    "ashtadhyayi_collated_clean.txt": {
+      "clean": "sources/primary/panini/ashtadhyayi/ashtadhyayi_collated_clean.txt",
+      "hash": "f447f40e7c77cd3a95ee3032fcca09f0df12574d2b749db1e51766d95e91444d",
+      "raw_assets": [
+        {
+          "manifest_id": "ashtadhyayi",
+          "path": "sources/raw/panini/sutrapatha/ashtadhyayi.json",
+          "sha256": "6a22591f418cd924ba4bd621944de2359cc06721b5ada79ef08d70f17a07bcc6"
+        }
+      ]
+    },
+    "ashtadhyayi_upstream.txt": {
+      "clean": "sources/primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt",
+      "hash": "fec4a385b81ebcca47a830cd057fae890386f9ad3ddbd6cb507a6a5c91e5379f",
+      "raw_assets": [
+        {
+          "manifest_id": "ashtadhyayi",
+          "path": "sources/raw/panini/sutrapatha/ashtadhyayi.json",
+          "sha256": "6a22591f418cd924ba4bd621944de2359cc06721b5ada79ef08d70f17a07bcc6"
+        }
+      ]
+    },
+    "kashika_collated_clean.txt": {
+      "clean": "sources/primary/panini/kashika/kashika_collated_clean.txt",
+      "hash": "263f927fa08a1ab176a4fb71c5f89f9122d159bba658497ccb57d42e18474642",
+      "raw_assets": [
+        {
+          "manifest_id": "kashikavrtti",
+          "path": "sources/raw/panini/commentary/kashika/kashika.json",
+          "sha256": "ccd6d554d10acbe89fd566730a59731ace38b2aad982becbbd653b77cca93254"
+        }
+      ]
+    },
+    "siddhantakaumudi_sarit_clean.txt": {
+      "clean": "sources/primary/panini/siddhantakaumudi/siddhantakaumudi_sarit_clean.txt",
+      "hash": "d49c2d2df32498b35c355a8a5f7b3451fb929a563e63eb99ac1443051a012d70",
+      "raw_assets": [
+        {
+          "manifest_id": "siddhantakaumudi_sarit",
+          "path": "sources/raw/panini/commentary/siddhantakaumudi_sarit/bhattojidiksita-siddhantakaumudi.xml",
+          "sha256": "261a13a7a1e9d7d420c46777b0aa199e664073e6720c2035d6fbcae228cc5fd5"
+        }
+      ]
+    },
+    "dhatupatha_collated_vs_wikisource_clean.txt": {
+      "clean": "sources/primary/panini/dhatupatha/dhatupatha_collated_vs_wikisource_clean.txt",
+      "hash": "86b52feb1df6f36e0bbc30f45e548926d3631ed89e0fc1aedb8fd8667fc2f261",
+      "raw_assets": [
+        {
+          "manifest_id": "dhatupatha",
+          "path": "sources/raw/panini/lexica/dhatupatha.json",
+          "sha256": "e8c0e929294c4ab68455b461ee81234e7a0febac1b72e6873ea832354a28b641"
+        }
+      ]
+    },
+    "dhatupatha_upstream.txt": {
+      "clean": "sources/primary/panini/dhatupatha/dhatupatha_upstream.txt",
+      "hash": "9a18f2b18be5a17d58f1d747551b3d3cdf708b138d219d9f67fbd57bae46a897",
+      "raw_assets": [
+        {
+          "manifest_id": "dhatupatha",
+          "path": "sources/raw/panini/lexica/dhatupatha.json",
+          "sha256": "e8c0e929294c4ab68455b461ee81234e7a0febac1b72e6873ea832354a28b641"
+        }
+      ]
+    },
+    "kashika_upstream.txt": {
+      "clean": "sources/primary/panini/kashika/kashika_upstream.txt",
+      "hash": "b1f453ec33c04775895e95104640d4d99de936bdf0202c4964ff3271ccb68866",
+      "raw_assets": [
+        {
+          "manifest_id": "kashikavrtti",
+          "path": "sources/raw/panini/commentary/kashika/kashika.json",
+          "sha256": "ccd6d554d10acbe89fd566730a59731ace38b2aad982becbbd653b77cca93254"
+        }
+      ]
+    }
+  },
+  "rows": {
+    "IS_C01_V01_B01": {
+      "count": 185,
+      "sourceSegments": 130,
+      "english": 2152,
+      "sourceHash": "fab9ef10b83919c9717eebcaec0c5485e46888cf4c3b42c16b7b00bfa9759196",
+      "iastHash": "22b122d5ef10efe2fb7df50ce0af2f91b2cb6f9675ee4708fdd80499b1d34f51",
+      "englishHash": "150facd54470a5157e8a9e6af3f51466694abef032b3ae33b0caf3cb90939480",
+      "fileHash": "8d92e22ef084a0fdebef3ac9800483da44970fed160504c785f0c31599e6bb4b"
+    },
+    "IS_C01_V07_I01": {
+      "count": 7,
+      "sourceSegments": 3,
+      "english": 42,
+      "sourceHash": "df895ce3d14239faed9578a5b72db8a278d1075bad5366b4c76b10f2b6158e81",
+      "iastHash": "614a4fe6fb3eeea9d97acc1fbd1cb777f1db8b005002bf74958572fb6403a067",
+      "englishHash": "f4e430253f14709ee84a1b14b5c343ebce426d314082b90288b5db30cf20c791",
+      "fileHash": "40889d5b512c827785b422c3f45c9c0ac7e61470f96faef86a320334228849b4"
+    },
+    "IS_C01_V07_B01": {
+      "count": 59,
+      "sourceSegments": 42,
+      "english": 669,
+      "sourceHash": "ca4d64b1a0c87f783580cda7b897f721af062d9422866cf9ace8f407cca96227",
+      "iastHash": "cfe72d233db86282750252117084fcbab2964af65067b75ad03cd77298fd5d05",
+      "englishHash": "fd180e83222324a22efdacf0d5716f16c229112a9d7ad3fa3d431ac433079825",
+      "fileHash": "40889d5b512c827785b422c3f45c9c0ac7e61470f96faef86a320334228849b4"
+    }
+  },
+  "rules": {
+    "32076": {
+      "sutra": "क्विप् च",
+      "asLine": 845,
+      "kashikaOpening": "सर्वधातुभ्यः सोपपदेभ्यो निरुपपदेभ्यश्च छन्दसि भाषायां च क्विप् प्रत्ययो भवत",
+      "kashikaLine": null
+    },
+    "61067": {
+      "sutra": "वेरपृक्तस्य",
+      "asLine": 2507,
+      "kashikaOpening": "लोप इति वर्तते। वेरिति क्विबादयो विशेषाननुबन्धानुत्सृज्य सामान्येन गृह्यन्त",
+      "kashikaLine": null
+    },
+    "34067": {
+      "sutra": "कर्तरि कृत्",
+      "asLine": 1200,
+      "kashikaOpening": "कृत्संज्ञकाः प्रत्ययाः कर्तरि कारके भवन्ति। कृदुत्पत्तिवाक्यानामयं शेषः। तत",
+      "kashikaLine": 1406
+    },
+    "41002": {
+      "sutra": "स्वौजसमौट्छष्टाभ्याम्भिस्ङेभ्याम्भ्यस्ङसिभ्याम्भ्यस्ङसोसाङ्ङ्योस्सुप्",
+      "asLine": 1252,
+      "kashikaOpening": "ङ्याप्प्रातिपदिकादित्यधिकृतम्। ङ्याप्प्रातिपदिकात् स्वादयः प्रत्यया भवन्ति।",
+      "kashikaLine": null
+    },
+    "23018": {
+      "sutra": "कर्तृकरणयोस्तृतीया",
+      "asLine": 479,
+      "kashikaOpening": "कर्तरि करणे च कारके तृतीया विभक्तिर्भवति। देवदत्तेन कृतम्। यज्ञदत्तेन भुक्त",
+      "kashikaLine": null
+    },
+    "13012": {
+      "sutra": "अनुदात्तङित आत्मनेपदम्",
+      "asLine": 160,
+      "kashikaOpening": "अविशेषेण धातोरात्मनेपदं परस्मैपदं च विधास्यते, तत्रायं नियमः क्रियते - अनुद",
+      "kashikaLine": 214
+    },
+    "24072": {
+      "sutra": "अदिप्रभृतिभ्यः शपः",
+      "asLine": 606,
+      "kashikaOpening": "अदिप्रभृतिभ्य उत्तरस्य शपो लुग् भवति। अत्ति। हन्ति। द्वेष्टि॥",
+      "kashikaLine": null
+    },
+    "34078": {
+      "sutra": "तिप्तस्झिसिप्थस्थमिब्वस्मस् तातांझथासाथांध्वमिड्वहिमहिङ्",
+      "asLine": 1211,
+      "kashikaOpening": "लस्य तिबादय आदेशा भवन्ति। तिप्सिप्मिपां पकारः स्वरार्थः। इटष्टकार <<इटोऽत्>",
+      "kashikaLine": 1417
+    },
+    "34079": {
+      "sutra": "टित आत्मनेपदानां टेरे",
+      "asLine": 1212,
+      "kashikaOpening": "टितो लकारस्य स्थाने यान्यात्मनेपदानि तेषां टेरेकारादेशो भवति। तथा चैवोदाहृत",
+      "kashikaLine": null
+    },
+    "82036": {
+      "sutra": "व्रश्चभ्रस्जसृजमृजयजराजभ्राजच्छशां षः",
+      "asLine": 3724,
+      "kashikaOpening": "व्रश्च भ्रस्ज सृज मृज यज राज भ्राज इत्येतेषाम्, छकारान्तानाम्, शकारान्तानां",
+      "kashikaLine": 4418
+    },
+    "84041": {
+      "sutra": "ष्टुना ष्टुः",
+      "asLine": 3956,
+      "kashikaOpening": "स्तोरिति वर्तते। सकारतवर्गयोः षकारटवर्गाभ्यां संनिपाते षकारटवर्गावादेशौ भवत",
+      "kashikaLine": 4708
+    },
+    "14057": {
+      "sutra": "चादयोऽसत्त्वे",
+      "asLine": 298,
+      "kashikaOpening": "चादयो निपातसंज्ञा भवन्ति, न चेत्सत्त्वे वर्तन्ते। प्रसज्यप्रतिषेधोऽयम्, सत्",
+      "kashikaLine": 361
+    },
+    "61068": {
+      "sutra": "हल्ङ्याब्भ्यो दीर्घात् सुतिस्यपृक्तं हल्",
+      "asLine": 2508,
+      "kashikaOpening": "लोप इति वर्तते। तदिह लौकिकेनार्थेनार्थवत् कर्मसाधनं द्रष्टव्यम्। लुप्यत इति",
+      "kashikaLine": null
+    },
+    "82039": {
+      "sutra": "झलां जशोऽन्ते",
+      "asLine": 3727,
+      "kashikaOpening": "झलां जश आदेशा भवन्ति पदस्यान्ते वर्तमानानाम्। वागत्र। श्वलिडत्र। अग्निचिदत्",
+      "kashikaLine": 4421
+    },
+    "84056": {
+      "sutra": "वाऽवसाने",
+      "asLine": 3971,
+      "kashikaOpening": "झलां चरिति वर्तते। अवसाने वर्तमानानां झलां वा चरादेशो भवति। वाक् ,वाग्। त्व",
+      "kashikaLine": 4723
+    },
+    "23046": {
+      "sutra": "प्रातिपदिकार्थलिङ्गपरिमाणवचनमात्रे प्रथमा",
+      "asLine": 507,
+      "kashikaOpening": "प्रातिपदिकार्थः सत्ता। लिङ्गं — स्त्रीलिङ्गपुँल्लिङ्गनपुंसकानि। परिमाणं — द",
+      "kashikaLine": null
+    },
+    "31133": {
+      "sutra": "ण्वुल्तृचौ",
+      "asLine": 752,
+      "kashikaOpening": "धातोरिति वर्तते। सर्वधातुभ्यो ण्वुल्तृचौ प्रत्ययौ भवतः। कारकः। कर्ता। हारकः",
+      "kashikaLine": null
+    },
+    "72035": {
+      "sutra": "आर्धधातुकस्येड् वलादेः",
+      "asLine": 3314,
+      "kashikaOpening": "छन्दसीति निवृत्तम्। आर्धधातुकस्य वलादेरिडागमो भवति। लविता। लवितुम्। लवितव्य",
+      "kashikaLine": null
+    },
+    "72008": {
+      "sutra": "नेड् वशि कृति",
+      "asLine": 3287,
+      "kashikaOpening": "वशादौ कृति प्रत्यये परत इडागमो न भवति। वरमनादौ प्रयोजनम्। ईशिता। ईशितुम्। ई",
+      "kashikaLine": 3835
+    },
+    "32175": {
+      "sutra": "स्थेशभासपिसकसो वरच्",
+      "asLine": 944,
+      "kashikaOpening": "<<ष्ठा गतिनिवृत्तौ>> <<ईश ऐश्वर्ये>> <<भासृ दीप्तौ>> <<पिसृ पेसृ गतौ>> <<कस",
+      "kashikaLine": null
+    },
+    "61087": {
+      "sutra": "आद्गुणः",
+      "asLine": 2527,
+      "kashikaOpening": "अचीत्यनुवर्तते। अवर्णात् परो योऽच् अचि च पूर्वो योऽवर्णः, तयोः पूर्वपरयोरवर",
+      "kashikaLine": null
+    },
+    "61101": {
+      "sutra": "अकः सवर्णे दीर्घः",
+      "asLine": 2541,
+      "kashikaOpening": "अकः सवर्णेऽचि परतः पूर्वपरयोः स्थाने दीर्घ एकादेशो भवति। दण्डाग्रम्। दधीन्द",
+      "kashikaLine": 2957
+    },
+    "23050": {
+      "sutra": "षष्ठी शेषे",
+      "asLine": 511,
+      "kashikaOpening": "कर्मादिभ्योऽन्यः प्रातिपदिकार्थव्यतिरिक्तः स्वस्वामिसंबन्धादिः शेषः, तत्र ष",
+      "kashikaLine": 615
+    },
+    "23002": {
+      "sutra": "कर्मणि द्वितीया",
+      "asLine": null,
+      "kashikaOpening": "द्वितीयादयः शब्दाः पूर्वाचार्यैः सुपां त्रिकेषु स्मर्यन्ते, तैरेवात्र व्यवह",
+      "kashikaLine": 542
+    },
+    "23052": {
+      "sutra": "अधीगर्थदयेशां कर्मणि",
+      "asLine": 513,
+      "kashikaOpening": "शेष इति वर्तते। अधीगर्थाः स्मरणार्थाः। <<दय दानगतिरक्षणेषु>>। <<ईश ऐश्वर्य>",
+      "kashikaLine": null
+    },
+    "32126": {
+      "sutra": "लक्षणहेत्वोः क्रियायाः",
+      "asLine": 895,
+      "kashikaOpening": "लक्ष्यते चिह्न्यते येन तल्लक्षणम्। जनको हेतुः। धात्वर्थविशेषणं चैतत्। लक्षण",
+      "kashikaLine": 1073
+    },
+    "32127": {
+      "sutra": "तौ सत्",
+      "asLine": 896,
+      "kashikaOpening": "तौ शतृशानचौ सत्संज्ञौ भवतः। तौग्रहणमुपाध्यसंसर्गार्थम्। शतृशानज्मात्रस्य सं",
+      "kashikaLine": 1074
+    },
+    "51119": {
+      "sutra": "तस्य भावस्त्वतलौ",
+      "asLine": 2004,
+      "kashikaOpening": "तस्येति षष्ठीसमर्थाद् भाव इत्येतस्मिन्नर्थे त्वतलौ प्रत्ययौ भवतः। भवतोऽस्मा",
+      "kashikaLine": null
+    },
+    "31124": {
+      "sutra": "ऋहलोर्ण्यत्",
+      "asLine": 743,
+      "kashikaOpening": "पञ्चम्यर्थे षष्ठी, ऋवर्णान्ताद् धातोर्हलन्ताच्च ण्यत् प्रत्ययो भवति। कार्यम",
+      "kashikaLine": 908
+    },
+    "72116": {
+      "sutra": "अत उपधायाः",
+      "asLine": 3395,
+      "kashikaOpening": "अङ्गोपधाया अकारस्य स्थाने ञिति णिति च प्रत्यये वृद्धिर्भवति। पाकः। त्यागः। ",
+      "kashikaLine": 4029
+    },
+    "31025": {
+      "sutra": "सत्यापपाशरूपवीणातूलश्लोकसेनालोमत्वचवर्मवर्णचूर्णचुरादिभ्यो णिच्",
+      "asLine": 644,
+      "kashikaOpening": "सत्यादिभ्यश्चूर्णपर्यन्तेभ्यश्चुरादिभ्यश्च णिच् प्रत्ययो भवति। सत्यमाचष्टे,",
+      "kashikaLine": 776
+    },
+    "31096": {
+      "sutra": "तव्यत्तव्यानीयरः",
+      "asLine": 715,
+      "kashikaOpening": "धातोरिति वर्तते। धातोस्तव्यत् तव्य अनीयर् इत्येते प्रत्यया भवन्ति। तकाररेफौ",
+      "kashikaLine": null
+    },
+    "61074": {
+      "sutra": "आङ्माङोश्च",
+      "asLine": 2514,
+      "kashikaOpening": "तुगित्यनुवर्तते, छ इति च। आङ ो ङित ईषदादिषु चतुर्ष्वर्थेषु वर्तमानस्य, माङ ",
+      "kashikaLine": 2930
+    },
+    "64051": {
+      "sutra": "णेरनिटि",
+      "asLine": 3052,
+      "kashikaOpening": "अनिडादावार्धधातुके णेर्लोपो भवति। इयङ्यण्गुणवृद्धिदीर्घाणामपवादः। अततक्षत्।",
+      "kashikaLine": 3530
+    },
+    "23036": {
+      "sutra": "सप्तम्यधिकरणे च",
+      "asLine": 497,
+      "kashikaOpening": "सप्तमी विभक्तिर्भवत्यधिकरणे कारके, चकाराद् दूरान्तिकार्थेभ्यश्च। कटे आस्ते।",
+      "kashikaLine": null
+    },
+    "61077": {
+      "sutra": "इको यणचि",
+      "asLine": 2517,
+      "kashikaOpening": "अचि परत इको यणादेशो भवति। दध्यत्र। मध्वत्र। कर्त्रर्थम्। हर्त्रर्थम्। लाकृत",
+      "kashikaLine": 2933
+    },
+    "32098": {
+      "sutra": "पञ्चम्यामजातौ",
+      "asLine": 867,
+      "kashikaOpening": "पञ्चम्यन्त उपपदे जातिवर्जिते जनेर्डः प्रत्ययो भवति। बुद्धिजः। संस्कारजः। दु",
+      "kashikaLine": 1045
+    },
+    "33115": {
+      "sutra": "ल्युट् च",
+      "asLine": 1072,
+      "kashikaOpening": "नपुंसकलिङ्गे भावे धातोर्ल्युट् प्रत्ययो भवति। हसनं छात्रस्य। शोभनम्। जल्पनम",
+      "kashikaLine": null
+    },
+    "31067": {
+      "sutra": "सार्वधातुके यक्",
+      "asLine": 686,
+      "kashikaOpening": "भावकर्मवाचिनि सार्वधातुके परतो धातोर्यक् प्रत्ययो भवति। आस्यते भवता। शय्यते",
+      "kashikaLine": 836
+    },
+    "11026": {
+      "sutra": "क्तक्तवतू निष्ठा",
+      "asLine": 26,
+      "kashikaOpening": "क्तश्च क्तवतुश्च  क्तक्तवतू प्रत्ययौ निष्ठासंज्ञौ भवतः। कृतः। कृतवान्। भुक्",
+      "kashikaLine": 42
+    },
+    "32102": {
+      "sutra": "निष्ठा",
+      "asLine": null,
+      "kashikaOpening": "<<क्तक्तवतू निष्ठा>> [[१.१.२६]] इत्युक्तम्, स निष्ठासंज्ञकः प्रत्ययो भूते भ",
+      "kashikaLine": null
+    },
+    "72017": {
+      "sutra": "विभाषा भावादिकर्मणोः",
+      "asLine": 3296,
+      "kashikaOpening": "भाव आदिकर्मणि च आदितो धातोर्विभाषा निष्ठायामिडागमो न भवति। मिन्नमनेन, मेदित",
+      "kashikaLine": null
+    },
+    "23025": {
+      "sutra": "विभाषा गुणेऽस्त्रियाम्",
+      "asLine": 486,
+      "kashikaOpening": "हेताविति वर्तते। गुणे हेतावस्त्रीलिङ्गे विभाषा पञ्चमी विभक्तिर्भवति। जाड्या",
+      "kashikaLine": null
+    },
+    "82030": {
+      "sutra": "चोः कुः",
+      "asLine": 3718,
+      "kashikaOpening": "चवर्गस्य कवर्गादेशो भवति झलि परतः पदान्ते च। पक्ता। पक्तुम्। पक्तव्यम्। ओदन",
+      "kashikaLine": 4412
+    },
+    "33161": {
+      "sutra": "विधिनिमन्त्रणामन्त्रणाधीष्टसंप्रश्नप्रार्थनेषु लिङ्",
+      "asLine": 1118,
+      "kashikaOpening": "विधिः प्रेरणम्। निमन्त्रणं नियोगकरणम्। आमन्त्रणं कामचारकरणम्। अधीष्टः सत्का",
+      "kashikaLine": 1322
+    },
+    "33114": {
+      "sutra": "नपुंसके भावे क्तः",
+      "asLine": 1071,
+      "kashikaOpening": "नपुंसकलिङ्गे भावे धातोः क्तः प्रत्ययो भवति। हसितम्। सहितम्। जल्पितम्॥",
+      "kashikaLine": null
+    },
+    "34070": {
+      "sutra": "तयोरेव कृत्यक्तखलर्थाः",
+      "asLine": 1203,
+      "kashikaOpening": "तयोरेव भावकर्मणोः कृत्यसंज्ञकाः क्तखलर्थाश्च प्रत्यया भवन्ति। एवकारः कर्तुर",
+      "kashikaLine": 1409
+    },
+    "33018": {
+      "sutra": "भावे",
+      "asLine": null,
+      "kashikaOpening": "भावे वाच्ये धातोर्घञ् प्रत्ययो भवति। पाकः। त्यागः। रागः। क्रियासामान्यवाची ",
+      "kashikaLine": 1174
+    },
+    "73052": {
+      "sutra": "चजोः कु घिण्ण्यतोः",
+      "asLine": 3449,
+      "kashikaOpening": "चकाराजकारयोः कवर्गादेशो भवति घिति ण्यति च प्रत्यये परतः।  घिति — पाकः। त्या",
+      "kashikaLine": 4091
+    },
+    "34072": {
+      "sutra": "गत्यर्थाकर्मकश्लिषशीङ्स्थाऽऽसवसजनरुहजीर्यतिभ्यश्च",
+      "asLine": 1205,
+      "kashikaOpening": "गत्यर्थेभ्यो धातुभ्योऽकर्मकेभ्यः श्लिषादिभ्यश्च यः क्तः, स कर्तरि भवति। चका",
+      "kashikaLine": null
+    },
+    "31112": {
+      "sutra": "भृञोऽसंज्ञायाम्",
+      "asLine": 731,
+      "kashikaOpening": "भृञो धातोरसंज्ञायां विषये क्यप् प्रत्ययो भवति। भृत्याः कर्मकराः। भर्तव्या इ",
+      "kashikaLine": 889
+    },
+    "61071": {
+      "sutra": "ह्रस्वस्य पिति कृति तुक्",
+      "asLine": 2511,
+      "kashikaOpening": "पिति कृति परतो ह्रस्वान्तस्य धातोः तुगागमो भवति। अग्निचित्। सोमसुत्। प्रकृत",
+      "kashikaLine": 2927
+    },
+    "31068": {
+      "sutra": "कर्तरि शप्",
+      "asLine": 687,
+      "kashikaOpening": "कर्तृवाचिनि सार्वधातुके परतो धातोः शप् प्रत्ययो भवति। पकारः स्वरार्थः, शकार",
+      "kashikaLine": 837
+    },
+    "53007": {
+      "sutra": "पञ्चम्यास्तसिल्",
+      "asLine": 2168,
+      "kashikaOpening": "पञ्चम्यन्तेभ्यः किंसर्वनामबहुभ्यस्तसिल् प्रत्ययो भवति। कुतः। यतः। ततः। बहुत",
+      "kashikaLine": 2540
+    },
+    "13066": {
+      "sutra": "भुजोऽनवने",
+      "asLine": 214,
+      "kashikaOpening": "<<भुज पालनाभ्यवहारयोः>> (धा० पा० १४५५) इति रुधादौ पठ्यते। तस्मादनवनेऽपालने ",
+      "kashikaLine": null
+    },
+    "31078": {
+      "sutra": "रुधादिभ्यः श्नम्",
+      "asLine": 697,
+      "kashikaOpening": "<<रुधिर् आवरणे>> इत्येवमादिभ्यो धातुभ्यः श्नम् प्रत्ययो भवति। शपोऽपवादः। मक",
+      "kashikaLine": null
+    },
+    "34102": {
+      "sutra": "लिङस्सीयुट्",
+      "asLine": 1235,
+      "kashikaOpening": "लिङादेशानां सीयुडागमो भवति। टकारो देशविध्यर्थः। उकार उच्चारणार्थः। पचेत, पच",
+      "kashikaLine": 1441
+    },
+    "34107": {
+      "sutra": "सुट् तिथोः",
+      "asLine": 1240,
+      "kashikaOpening": "लिङ इत्येव। लिङ्संबन्धिनोस्तकारथकारयोः सुडागमो भवति। तकारथकारावागमिनौ, लिङ्",
+      "kashikaLine": null
+    },
+    "61066": {
+      "sutra": "लोपो व्योर्वलि",
+      "asLine": 2506,
+      "kashikaOpening": "धातोरिति  प्रकृतं  यत्  तद् धात्वादेरिति पुनर्धातुग्रहणाद् निवृत्तम्। तेन ध",
+      "kashikaLine": 2918
+    },
+    "72079": {
+      "sutra": "लिङः सलोपोऽनन्त्यस्य",
+      "asLine": 3358,
+      "kashikaOpening": "सार्वधातुक इति वर्तते। सार्वधातुके यो लिङ् तस्यानन्त्यस्य सकारस्य लोपो भवति",
+      "kashikaLine": null
+    },
+    "61088": {
+      "sutra": "वृद्धिरेचि",
+      "asLine": 2528,
+      "kashikaOpening": "आदिति वर्तते। अवर्णात् परो य एच्, एचि च पूर्वो योऽवर्णः, तयोः पूर्वपरयोरवर्",
+      "kashikaLine": null
+    },
+    "83034": {
+      "sutra": "विसर्जनीयस्य सः",
+      "asLine": 3830,
+      "kashikaOpening": "खरीत्यनुवर्तते। विसर्जनीयस्य सकार आदेशो भवति खरि परतः। वृक्षश्छादयति। प्लक्",
+      "kashikaLine": 4544
+    },
+    "12048": {
+      "sutra": "गोस्त्रियोरुपसर्जनस्य",
+      "asLine": 123,
+      "kashikaOpening": "प्रातिपदिकस्येति वर्तते। गो इति स्वरूपग्रहणम्, स्त्रीति प्रत्ययग्रहणं स्वरि",
+      "kashikaLine": null
+    },
+    "31043": {
+      "sutra": "च्लि लुङि",
+      "asLine": 662,
+      "kashikaOpening": "धातोश्च्लिः प्रत्ययो भवति लुङि परतः। इकार उच्चारणार्थः, चकारः स्वरार्थः। अस",
+      "kashikaLine": 808
+    },
+    "31055": {
+      "sutra": "पुषादिद्युताद्यॢदितः परस्मैपदेषु",
+      "asLine": 674,
+      "kashikaOpening": "पुषादिभ्यो द्युतादिभ्य, ऌदिद्भ्यश्च धातुभ्यः परस्य च्लेः परस्मैपदेषु परतोऽङ",
+      "kashikaLine": 824
+    },
+    "33175": {
+      "sutra": "माङि लुङ्",
+      "asLine": 1132,
+      "kashikaOpening": "माङ्युपपदे धातोर्लुङ् प्रत्ययो भवति। सर्वलकाराणामपवादः। मा कार्षीत्। मा हार",
+      "kashikaLine": null
+    },
+    "64074": {
+      "sutra": "न माङ्योगे",
+      "asLine": 3075,
+      "kashikaOpening": "माङ्योगे लुङ्लङ्लृङ्क्षु यदुक्त ं तन्न भवति। मा भवान् कार्षीत्। मा भवान् हा",
+      "kashikaLine": 3559
+    },
+    "31044": {
+      "sutra": "च्लेः सिच्",
+      "asLine": 663,
+      "kashikaOpening": "च्लेः सिजादेशो भवति। इकार उच्चारणार्थः, चकारः स्वरार्थः। अकार्षीत्। अहार्षी",
+      "kashikaLine": 809
+    },
+    "72001": {
+      "sutra": "सिचि वृद्धिः परस्मैपदेषु",
+      "asLine": 3280,
+      "kashikaOpening": "परस्मैपदपरे सिचि परत इगन्तस्याङ्गस्य वृद्धिर्भवति। अचैषीत्। अनैषीत्। अलावीत",
+      "kashikaLine": null
+    },
+    "73096": {
+      "sutra": "अस्तिसिचोऽपृक्ते",
+      "asLine": 3493,
+      "kashikaOpening": "अस्तेरङ्गात् सिजन्तात् च परस्यापृक्तस्य सार्वधातुकस्य ईडागमो भवति। अस्तेः —",
+      "kashikaLine": 4149
+    },
+    "32123": {
+      "sutra": "वर्तमाने लट्",
+      "asLine": 892,
+      "kashikaOpening": "प्रारब्धोऽपरिसमाप्तश्च वर्तमानः। तस्मिन् वर्तमानेऽर्थे वर्तमानाद् धातोर्लट्",
+      "kashikaLine": 1070
+    },
+    "34084": {
+      "sutra": "ब्रुवः पञ्चानामादित आहो ब्रुवः",
+      "asLine": 1217,
+      "kashikaOpening": "परस्मैपदानामित्येव, लटो वेति च। ब्रुवः परस्य लटः परस्मैपदानां पञ्चानामादिभू",
+      "kashikaLine": null
+    },
+    "61015": {
+      "sutra": "वचिस्वपियजादीनां किति",
+      "asLine": 2455,
+      "kashikaOpening": "संप्रसारणमिति वर्तते। ष्यङ इति निवृत्तम्। वचि — <<वच परिभाषणे>>  <<ब्रुवो व",
+      "kashikaLine": null
+    },
+    "24077": {
+      "sutra": "गातिस्थाघुपाभूभ्यः सिचः परस्मैपदेषु",
+      "asLine": 611,
+      "kashikaOpening": "लुगनुवर्तते, न श्लुः। गाति स्था घु पा भू इत्येतेभ्यः परस्य सिचो लुग् भवति प",
+      "kashikaLine": 735
+    },
+    "32110": {
+      "sutra": "लुङ्",
+      "asLine": null,
+      "kashikaOpening": "भूत इत्येव। भूतेऽर्थ वर्तमानाद् धातोर्लुङ् प्रत्ययो भवति। अकार्षीत्। अहार्ष",
+      "kashikaLine": 1057
+    },
+    "34100": {
+      "sutra": "इतश्च",
+      "asLine": null,
+      "kashikaOpening": "ङितो इत्येव। ङिल्लकारसंबन्धिन इकारस्य नित्यं लोपो भवति। अपचत्। अपाक्षीत्। प",
+      "kashikaLine": null
+    },
+    "64071": {
+      "sutra": "लुङ्लङ्लृङ्क्ष्वडुदात्तः",
+      "asLine": 3072,
+      "kashikaOpening": "लुङ् लङ् लृङ् इत्येतेषु परतोऽङ्गस्याडागमो भवति, उदात्तश्च स भवति । लुङ् — अ",
+      "kashikaLine": 3556
+    },
+    "73088": {
+      "sutra": "भूसुवोस्तिङि",
+      "asLine": 3485,
+      "kashikaOpening": "भू सू इत्येतयोस्तिङि सार्वधातुके गुणो न भवति। अभूत्। अभूः। अभूवम्। सुवै, सु",
+      "kashikaLine": 4141
+    },
+    "31081": {
+      "sutra": "क्र्यादिभ्यः श्ना",
+      "asLine": 700,
+      "kashikaOpening": "<<डुक्रीञ् द्रव्यविनिमये>> इत्येवमादिभ्यो धातुभ्यः श्नाप्रत्ययो भवति। शपोऽप",
+      "kashikaLine": null
+    },
+    "32124": {
+      "sutra": "लटः शतृशानचावप्रथमासमानाधिकरणे",
+      "asLine": 893,
+      "kashikaOpening": "लटः शतृशानचावित्येतावादेशौ भवतः, अप्रथमान्तेन चेत् तस्य सामानाधिकरण्यं भवति",
+      "kashikaLine": null
+    },
+    "64112": {
+      "sutra": "श्नाऽभ्यस्तयोरातः",
+      "asLine": 3113,
+      "kashikaOpening": "श्ना इत्येतस्याभ्यस्तानां चाङ्गानामाकारस्य लोपो भवति सार्वधातुके क्ङिति परत",
+      "kashikaLine": 3597
+    },
+    "73079": {
+      "sutra": "ज्ञाजनोर्जा",
+      "asLine": 3476,
+      "kashikaOpening": "ज्ञा जन इत्येतयोर्जादेशो भवति शिति परतः। जानाति। जायते। जनेर्दैवादिकस्य ग्र",
+      "kashikaLine": 4118
+    },
+    "53010": {
+      "sutra": "सप्तम्यास्त्रल्",
+      "asLine": 2171,
+      "kashikaOpening": "किंसर्वनामबहुभ्यः सप्तम्यन्तेभ्यः त्रल् प्रत्ययो भवति। कुत्र। यत्र। तत्र। ब",
+      "kashikaLine": null
+    },
+    "73084": {
+      "sutra": "सार्वधातुकार्धधातुकयोः",
+      "asLine": 3481,
+      "kashikaOpening": "सार्वधातुक आर्धधातुके च प्रत्यये परत इगन्तस्याङ्गस्य गुणो भवति। तरति। नयति।",
+      "kashikaLine": 4123
+    },
+    "82040": {
+      "sutra": "झषस्तथोर्धोऽधः",
+      "asLine": 3728,
+      "kashikaOpening": "झष उत्तरयोस्तकारथकारयोः स्थाने धकार आदेशो भवति, दधातिं वर्जयित्वा। लब्धा। ल",
+      "kashikaLine": 4422
+    },
+    "84053": {
+      "sutra": "झलां जश् झशि",
+      "asLine": 3968,
+      "kashikaOpening": "झलां स्थाने जशादेशो भवति झशि परतः। लब्धा। लब्धुम्। लब्धव्यम्। दोग्धा। दोग्ध",
+      "kashikaLine": 4720
+    },
+    "73078": {
+      "sutra": "पाघ्राध्मास्थाम्नादाण्दृश्यर्त्तिसर्त्तिशदसदां पिबजिघ्रधमतिष्ठमनयच्छपश्यर्च्छधौशीयसीदाः",
+      "asLine": 3475,
+      "kashikaOpening": "पा घ्रा ध्मा स्था म्ना दाण् दृशि अर्ति सर्ति श सद इत्येतेषां पिब जिघ्र धम त",
+      "kashikaLine": 4117
+    },
+    "72115": {
+      "sutra": "अचो ञ्णिति",
+      "asLine": 3394,
+      "kashikaOpening": "अजन्तस्याङ्गस्य ञिति णिति च प्रत्यये वृद्धिर्भवति। ञिति — एकस्तण्डुलनिश्चाय",
+      "kashikaLine": null
+    },
+    "31026": {
+      "sutra": "हेतुमति च",
+      "asLine": 645,
+      "kashikaOpening": "हेतुः स्वतन्त्रस्य कर्तुः प्रयोजकः, तदीयो व्यापारः प्रेषणादिलक्षणो हेतुमान्",
+      "kashikaLine": 777
+    }
+  },
+  "roots": {
+    "02.0010": {
+      "locus": "02.0010",
+      "aupadeshika_devanagari": "ईशँ",
+      "artha_sanskrit": "ऐश्वर्ये",
+      "cleanLines": [
+        3506
+      ]
+    },
+    "02.0060": {
+      "locus": "02.0060",
+      "aupadeshika_devanagari": "असँ",
+      "artha_sanskrit": "भुवि",
+      "cleanLines": [
+        3656
+      ]
+    },
+    "02.0013": {
+      "locus": "02.0013",
+      "aupadeshika_devanagari": "वसँ",
+      "artha_sanskrit": "आच्छादने",
+      "cleanLines": [
+        3515
+      ]
+    },
+    "10.0370": {
+      "locus": "10.0370",
+      "aupadeshika_devanagari": "छदँ",
+      "artha_sanskrit": "अपवारणे",
+      "cleanLines": [
+        6332
+      ]
+    },
+    "04.0044": {
+      "locus": "04.0044",
+      "aupadeshika_devanagari": "जनीँ",
+      "artha_sanskrit": "प्रादुर्भावे",
+      "cleanLines": [
+        3915
+      ]
+    },
+    "01.0805": {
+      "locus": "01.0805",
+      "aupadeshika_devanagari": "घृषुँ",
+      "artha_sanskrit": "सङ्घर्षे",
+      "cleanLines": [
+        2413
+      ]
+    },
+    "04.0106": {
+      "locus": "04.0106",
+      "aupadeshika_devanagari": "असुँ",
+      "artha_sanskrit": "क्षेपणे",
+      "cleanLines": [
+        4101
+      ]
+    },
+    "01.1141": {
+      "locus": "01.1141",
+      "aupadeshika_devanagari": "त्यजँ",
+      "artha_sanskrit": "हानौ",
+      "cleanLines": [
+        3401
+      ]
+    },
+    "07.0007": {
+      "locus": "07.0007",
+      "aupadeshika_devanagari": "युजिँर्",
+      "artha_sanskrit": "योगे",
+      "cleanLines": [
+        4925
+      ]
+    },
+    "06.0139": {
+      "locus": "06.0139",
+      "aupadeshika_devanagari": "मृङ्",
+      "artha_sanskrit": "प्राणत्यागे",
+      "cleanLines": [
+        4799
+      ]
+    },
+    "01.1045": {
+      "locus": "01.1045",
+      "aupadeshika_devanagari": "भृञ्",
+      "artha_sanskrit": "भरणे",
+      "cleanLines": [
+        3113
+      ]
+    },
+    "10.0098": {
+      "locus": "10.0098",
+      "aupadeshika_devanagari": "पालँ",
+      "artha_sanskrit": "रक्षणे",
+      "cleanLines": [
+        5516
+      ]
+    },
+    "07.0017": {
+      "locus": "07.0017",
+      "aupadeshika_devanagari": "भुजँ",
+      "artha_sanskrit": "पालनाभ्यवहारयोः",
+      "cleanLines": [
+        4955
+      ]
+    },
+    "04.0161": {
+      "locus": "04.0161",
+      "aupadeshika_devanagari": "गृधुँ",
+      "artha_sanskrit": "अभिकाङ्क्षायाम्",
+      "cleanLines": [
+        4266
+      ]
+    },
+    "01.0760": {
+      "locus": "01.0760",
+      "aupadeshika_devanagari": "काक्षिँ",
+      "artha_sanskrit": "काङ्क्षायाम्",
+      "cleanLines": [
+        2278
+      ]
+    },
+    "08.0010": {
+      "locus": "08.0010",
+      "aupadeshika_devanagari": "डुकृञ्",
+      "artha_sanskrit": "करणे",
+      "cleanLines": [
+        5009
+      ]
+    },
+    "02.0039": {
+      "locus": "02.0039",
+      "aupadeshika_devanagari": "ब्रूञ्",
+      "artha_sanskrit": "व्यक्तायां वाचि",
+      "cleanLines": [
+        3593
+      ]
+    },
+    "01.0001": {
+      "locus": "01.0001",
+      "aupadeshika_devanagari": "भू",
+      "artha_sanskrit": "सत्तायाम्",
+      "cleanLines": [
+        1
+      ]
+    },
+    "02.0058": {
+      "locus": "02.0058",
+      "aupadeshika_devanagari": "वचँ",
+      "artha_sanskrit": "परिभाषणे",
+      "cleanLines": [
+        3650,
+        6362
+      ]
+    },
+    "01.1143": {
+      "locus": "01.1143",
+      "aupadeshika_devanagari": "दृशिँर्",
+      "artha_sanskrit": "प्रेक्षणे",
+      "cleanLines": [
+        3407
+      ]
+    },
+    "01.0862": {
+      "locus": "01.0862",
+      "aupadeshika_devanagari": "वृतुँ",
+      "artha_sanskrit": "वर्तने",
+      "cleanLines": [
+        2584
+      ]
+    },
+    "09.0043": {
+      "locus": "09.0043",
+      "aupadeshika_devanagari": "ज्ञा",
+      "artha_sanskrit": "अवबोधने",
+      "cleanLines": [
+        5138
+      ]
+    },
+    "04.0095": {
+      "locus": "04.0095",
+      "aupadeshika_devanagari": "मुहँ",
+      "artha_sanskrit": "वैचित्त्ये",
+      "cleanLines": [
+        4068
+      ]
+    },
+    "01.0210": {
+      "locus": "01.0210",
+      "aupadeshika_devanagari": "शुचँ",
+      "artha_sanskrit": "शोके",
+      "cleanLines": [
+        628
+      ]
+    },
+    "04.0088": {
+      "locus": "04.0088",
+      "aupadeshika_devanagari": "शुधँ",
+      "artha_sanskrit": "शौचे",
+      "cleanLines": [
+        4047
+      ]
+    },
+    "07.0003": {
+      "locus": "07.0003",
+      "aupadeshika_devanagari": "छिदिँर्",
+      "artha_sanskrit": "द्वैधीकरणे",
+      "cleanLines": [
+        4913
+      ]
+    }
+  },
+  "input": {
+    "data/articles/source/shankara-aurobindo/isha.json": "fa362c8efffcb54aa7f15b0f0d7d141aa7e60f2c49889025aa42025ac447af60",
+    "data/articles/passages/shankara-isha-commentary.json": "153fc2535a14d15c3eb0ac68d8791cd417c30e5ee387b62b7a1b94aa8e9f7390"
+  }
+}

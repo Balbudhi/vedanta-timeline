@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright, expect
 with sync_playwright() as driver:
     browser = driver.chromium.launch(channel="chrome")
     page = browser.new_page(service_workers="block", reduced_motion="reduce")
-    page.set_default_timeout(12000)
+    page.set_default_timeout(30000)
     home = sys.argv[1].rstrip("/") + "/?r=1#/article/shankara-aurobindo"
     # The real Kāma reader is the control. Check computed geometry and colour
     # so a parallel set of big chips cannot pass by reusing class names.
@@ -32,12 +32,21 @@ with sync_playwright() as driver:
     expect(study.locator(".sa-reading")).to_have_count(230)
     expect(study.locator("[data-part]")).to_have_count(9)
     assert not study.locator(".sa-options,.sa-help,.sa-skip").count()
+    assert not study.locator('a[href="#"],.voice-school,.verse-head a').count()
     assert not study.get_by_text("All chapters", exact=True).count()
     study.evaluate("e => window.firstStudy = e")
     for selector, style in reference.items():
         assert appearance(".sa-study " + selector) == style, (selector,style,appearance(".sa-study " + selector))
     first = page.locator('section[data-locus="1"]')
     expect(first.locator(".sa-root")).to_be_in_viewport()
+    # The opening explanation has a different inflection of īś from the mantra.
+    onset = first.locator(".sa-bhasya")
+    first_verb = onset.locator(".ix-pada .w").filter(has_text="īṣṭe").first
+    first_verb.scroll_into_view_if_needed()
+    first_verb.click()
+    expect(page.locator(".wcard:visible")).to_contain_text("02.0010")
+    expect(onset.locator(".ix-en .we.hi").first).to_contain_text("He who rules")
+    page.keyboard.press("Escape")
     page.locator(".sa-study .vchip").first.click()
     expect(first.locator(".sa-bhasya").first).to_be_hidden()
     page.locator(".sa-study .vchip").first.click()
@@ -55,6 +64,18 @@ with sync_playwright() as driver:
     root = section.locator('[data-source="IS_C01_V07"]')
     commentary = section.locator('[data-source="IS_C01_V07_B01"]')
     assert section.locator(".sa-skip").count() == 0
+    def check_printed(row):
+        for script in (".ix-deva", ".ix-pada"):
+            word = row.locator(script+" .w").first
+            word.scroll_into_view_if_needed()
+            page.wait_for_timeout(160)
+            word.click()
+            expect(page.locator(".wcard:visible")).to_have_count(1)
+            for line in (".ix-deva", ".ix-pada"):
+                expect(row.locator(line+" .hi").first).to_be_visible()
+            page.keyboard.press("Escape")
+            expect(row.locator(".hi")).to_have_count(0)
+    check_printed(study.locator('[data-source="IS_C01_V06_B01"]'))
     assert root.locator(".ix-en").count() == 1, "Missing translation of the Upaniṣad"
     assert commentary.locator(".ix-en").count() == 1, "Missing translation of the commentary"
     assert section.evaluate("""s => [...s.querySelectorAll('.sa-root,.sa-bhasya,.sa-reading')]
@@ -79,12 +100,17 @@ with sync_playwright() as driver:
     page.locator("#dpArticleBody").evaluate("e=>e.scrollTop+=40")
     expect(card).to_have_count(0)
     assert section.bounding_box()["x"] < page.viewport_size["width"] and page.url.endswith("/isha/7")
-    compare = commentary.locator(".sa-pair")
+    expect(commentary.locator(".ix-pada .w").first).to_have_text("yasmin")
+    commentary.locator(".ix-pada .w").first.click()
+    expect(commentary.locator(".ix-en .we.hi").first).to_be_visible()
+    page.keyboard.press("Escape")
+    unaligned = study.locator('[data-source="IS_C01_V06_B01"]')
+    compare = unaligned.locator(".sa-pair")
     compare.locator(".ix-en").scroll_into_view_if_needed()
     page.wait_for_timeout(80)
     compare.locator(".ix-en").click(position={"x": 4, "y": 6})
-    expect(card.locator("[lang=en]")).to_have_text(commentary.locator(".ix-en").inner_text())
-    expect(card.locator("[lang=sa-Deva]")).to_have_text(commentary.locator(".ix-deva").inner_text())
+    expect(card.locator("[lang=en]")).to_have_text(unaligned.locator(".ix-en").inner_text())
+    expect(card.locator("[lang=sa-Deva]")).to_have_text(unaligned.locator(".ix-deva").inner_text())
     compare.locator(".ix-en").click(position={"x": 4, "y": 6})
     expect(card).to_have_count(0)
     section.locator(".sa-long summary").click()
@@ -100,8 +126,19 @@ with sync_playwright() as driver:
     expect(root.locator(".ix-deva")).to_be_visible()
     section.locator(".sa-gloss summary").first.click()
     expect(section.locator(".sa-gloss[open] [lang=sa]").first).to_be_visible()
+    gloss = section.locator(".sa-gloss[open] p .w").first
+    gloss.click()
+    expect(card).to_contain_text(gloss.inner_text())
+    page.keyboard.press("Escape")
     section.locator(".sa-cite").click()
     expect(page.locator(".cite-popover:visible, .citation-popover:visible").first).to_be_visible()
+    page.keyboard.press("Escape")
+    page.goto(home + "/chandogya-6/6.1.4")
+    clay = study.locator('[data-source="Ch_C06_S01_V04_B01"]')
+    expect(clay).to_be_in_viewport()
+    clay.locator(".ix-en .we").filter(has_text="is no other than").click()
+    expect(clay.locator(".ix-pada .w.hi")).to_contain_text("ananyatvāt")
+    expect(clay.locator(".ix-deva .hi")).to_have_count(1)
     page.keyboard.press("Escape")
     page.goto(home + "/chandogya-6/6.3.2")
     ch = page.locator('section[data-locus="6.3.2"]')
@@ -110,7 +147,7 @@ with sync_playwright() as driver:
     expect(ch.locator(".sa-root .ix-en")).to_be_visible()
     expect(ch.locator(".sa-bhasya .ix-en").first).to_be_visible()
     expect(ch.locator(".sa-reading")).to_be_visible()
-    clause = ch.locator(".sa-bhasya .w").filter(has_text="sadātmanā")
+    clause = ch.locator('.sa-bhasya .w[data-wi="3"]').filter(has_text="sadātmanā")
     clause.scroll_into_view_if_needed()
     page.wait_for_timeout(100)
     clause.click()
