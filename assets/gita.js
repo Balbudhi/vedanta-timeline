@@ -190,8 +190,7 @@ function buildVoices(verses, data) {
     if (ps.length) { ensure("parallels", "Other traditions", "parallel", 9500); add(loc, "parallels", { kind: "parallels", list: ps }); }
   }
   const voices = Object.values(meta).sort((a, b) => (a.year - b.year) || a.name.localeCompare(b.name));
-  voices.forEach((vc, i) => { vc.color = PALETTE[i % PALETTE.length]; });
-  return { voices, byVerse };
+  return { voices: commentaryVoices(voices), byVerse };
 }
 
 /* ---------- per-verse + voice rendering ---------- */
@@ -225,19 +224,29 @@ let AUDIO_MANIFEST = null;
 let AUDIO_SEG = Object.create(null);
 function hasAudio() { return !!(AUDIO_MANIFEST && Array.isArray(AUDIO_MANIFEST.verses) && AUDIO_MANIFEST.verses.length); }
 
+function renderVoiceBlock(voice, body) {
+  const who = (voice.thinkerId && HOST_THINKER)
+      ? `<button class="voice-who voice-who-link" data-thinker="${esc(voice.thinkerId)}" type="button">${esc(voice.name)}${voice.school && voice.school !== "parallel" ? ` <span class="voice-school">${esc(voice.school)}</span>` : ""} <span class="who-go" aria-hidden="true">›</span></button>`
+      : `<div class="voice-who">${esc(voice.name)}${voice.school && voice.school !== "parallel" ? ` <span class="voice-school">${esc(voice.school)}</span>` : ""}</div>`;
+  return `<div class="voice-block" data-voice="${esc(voice.id)}" style="--vc:${voice.color}">
+        ${who}
+        ${body}
+      </div>`;
+}
+
+// Embedded commentary readers use the same voice order, palette and controls,
+// while keeping selections local to their own reading.
+function commentaryVoices(entries) {
+  return entries.map((v,i) => ({...v, color: PALETTE[i % PALETTE.length]}));
+}
+
 function renderVerse(v, vb) {
   const sp = speakerLabel(v.speaker);
   const muIx = interactiveBlock(v.words, v.english, null, v.devanagari, "verse-deva");
   const blocks = (VOICES || []).map(voice => {
     const entry = vb[voice.id];
     if (!entry) return "";
-    const who = (voice.thinkerId && HOST_THINKER)
-      ? `<button class="voice-who voice-who-link" data-thinker="${esc(voice.thinkerId)}" type="button">${esc(voice.name)}${voice.school && voice.school !== "parallel" ? ` <span class="voice-school">${esc(voice.school)}</span>` : ""} <span class="who-go" aria-hidden="true">›</span></button>`
-      : `<div class="voice-who">${esc(voice.name)}${voice.school && voice.school !== "parallel" ? ` <span class="voice-school">${esc(voice.school)}</span>` : ""}</div>`;
-    return `<div class="voice-block" data-voice="${esc(voice.id)}" style="--vc:${voice.color}">
-        ${who}
-        ${renderVoiceInner(entry)}
-      </div>`;
+    return renderVoiceBlock(voice, renderVoiceInner(entry));
   }).join("");
   const playBtn = AUDIO_SEG[v.locus]
     ? `<button class="verse-play" type="button" data-locus="${esc(v.locus)}" aria-label="Play verse ${esc(v.locus)}" title="Play this verse"><span class="vp-icon" aria-hidden="true"></span></button>`
@@ -249,15 +258,16 @@ function renderVerse(v, vb) {
   </article>`;
 }
 
-function renderVoiceBar() {
-  if (!VOICES.length) return "";
-  const chips = VOICES.map(voice =>
+function renderVoiceBar(voices = VOICES, moves = ["gloss","interpretation","citation","objection","reply"]) {
+  if (!voices.length) return "";
+  const chips = voices.map(voice =>
     `<button class="vchip" data-voice="${esc(voice.id)}" type="button" aria-pressed="false" style="--vc:${voice.color}">
        <span class="vdot" aria-hidden="true"></span>${esc(voice.name)}</button>`).join("");
-  return `<div class="voicebar"><span class="voicebar-label" id="vbLabel">Commentary —</span>
-    <div class="voicebar-chips" role="group" aria-labelledby="vbLabel">${chips}</div></div>
-    <div class="seg-legend"><span class="seg-legend-label">in each commentary:</span>` +
-    ["gloss", "interpretation", "citation", "objection", "reply"].map(k =>
+  const bar = `<div class="voicebar"><span class="voicebar-label" id="vbLabel">Commentary —</span>
+    <div class="voicebar-chips" role="group" aria-labelledby="vbLabel">${chips}</div></div>`;
+  if (!moves.length) return bar;
+  return bar + `<div class="seg-legend"><span class="seg-legend-label">in each commentary:</span>` +
+    moves.map(k =>
       `<span class="seg-key seg-${k}">${k}</span>`).join("") + `</div>`;
 }
 
@@ -1278,7 +1288,7 @@ function clearWords() {
   hideGrammarCard();
 }
 
-window.GitaReader = { comparePassage, stopAudio, render, renderPassages, interactiveBlock, interactiveInline, bindWords, clearWords, repositionCard: place };
+window.GitaReader = { commentaryVoices, renderVoiceBlock, renderVoiceBar, comparePassage, stopAudio, render, renderPassages, interactiveBlock, interactiveInline, bindWords, clearWords, repositionCard: place };
 
 // Standalone page bootstrap (no-op inside the app, where #gitaRoot is absent).
 document.addEventListener("DOMContentLoaded", () => {

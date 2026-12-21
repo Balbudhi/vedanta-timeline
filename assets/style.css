@@ -2803,8 +2803,7 @@ html[data-theme="dark"] .glossary-popover .gp-cog-tag.cog-greek { --c: #84b3e4; 
   color: var(--ink);
 }
 .dp-article-body > article, .dp-translation-body > article {
-  /* No fixed reading-measure cap: the article column fills the panel, so
-     dragging the panel's left-edge handle wider also widens the text. */
+  /* Desktop prose has a shared measure below. Interactive readers fill the pane. */
   max-width: none;
   margin: 0 auto;
   font-family: var(--serif);
@@ -4239,8 +4238,69 @@ html[data-theme="dark"] .filter-bulk-btn { color: var(--muted); }
 html[data-theme="dark"] .filter-bulk-btn:hover { color: var(--ink); }
 html[data-theme="dark"] .filter-drawer { background: var(--bg); }
 
-/* The long category-theory course uses a book measure within the existing
-   reader; other article and translation typography remains unchanged. */
+/* Reading scale shared by desktop essays and translations. Keep the Gītā
+   verse rhythm and compact controls independent of the article text size. */
+@media (min-width: 721px) {
+  :root {
+    --reading-prose: 1.2rem;
+    --reading-leading: 1.65;
+    --reading-gap: 1rem;
+  }
+  .dp-article-body > article:not(:where(.gita-reader)), .dp-translation-body > article,
+  .sa-study :is(.sa-toc, [data-part]) > p {
+    font-size: var(--reading-prose);
+    line-height: var(--reading-leading);
+    max-width: 70ch;
+    overflow-wrap: anywhere;
+  }
+  .dp-article-body > article > p, .dp-translation-body .tx-default-lang p,
+  .sa-study :is(.sa-toc, [data-part]) > p { margin: 0 0 var(--reading-gap); }
+  .dp-article-body > article > :is(ul, ol, blockquote) { margin-block: var(--reading-gap); }
+  :is(.dp-article-body, .dp-translation-body) h1 {
+    font-size: 1.65rem; line-height: 1.25; margin: 0 0 1rem;
+  }
+  :is(.dp-article-body, .dp-translation-body) h2 {
+    font-size: 1.4rem; line-height: 1.3; margin: 2rem 0 .75rem;
+  }
+  :is(.dp-article-body, .dp-translation-body) h3 {
+    font-size: 1.15rem; line-height: 1.4; margin: 1.5rem 0 .5rem;
+    text-transform: none; letter-spacing: normal;
+  }
+  .dp-article-body table, .dp-translation-body table,
+  .dp-article-body .cite-fn-list { font-size: 1rem; line-height: 1.55; }
+  .dp-article-body .cite-fn-attrib, .dp-pane-head .dp-attrib { font-size: .9rem; line-height: 1.5; }
+  .dp-translation-body .tx-default-lang, .dp-translation-body .tx-iast {
+    font-size: var(--reading-prose); line-height: var(--reading-leading);
+  }
+  .dp-translation-body .tx-devanagari { font-size: 1.4rem; line-height: var(--reading-leading); }
+  .dp-translation-body .tx-note, .dp-translation-body .tx-morph-block,
+  .dp-article-body .article-passage-grammar { font-size: 1rem; line-height: 1.6; }
+  .dp-article-body .article-passage .ix-en, .dp-article-body .article-passage .ix-pada {
+    font-size: var(--reading-prose); line-height: var(--reading-leading);
+  }
+  /* Keep prose in compact panels readable without scaling the timeline,
+     toolbar, chronology, voice chips, or other controls. */
+  #dpPaneThinker > #detailContent, #detailContent :is(.thesis, .profile-section-body, .work-card .summary,
+    .passage-card .english, .passage-card .sanskrit, .compclaim-card .body p),
+  .dp-source-viewer .csv-body, .dp-source-viewer .csv-body--pre .csv-block {
+    font-size: 1.0625rem; line-height: var(--reading-leading);
+  }
+  #detailContent .work-card .title { font-size: 1.125rem; line-height: 1.4; }
+  #detailContent .thesis-claims { gap: var(--reading-gap); }
+  #detailContent .argument-claim + .argument-claim { margin-top: var(--reading-gap); }
+  .citation-popover :is(.cp-en, .cp-sk), .cite-passage-anchor :is(.cpa-en, .cpa-sk),
+  .glossary-popover :is(.gp-framing, .gp-row, .gp-history-summary),
+  .dp-source-viewer .csv-body--md h3, .dp-source-viewer .csv-body--pre h3.csv-heading {
+    font-size: 1rem; line-height: 1.6;
+  }
+  .dp-source-viewer .csv-body--md h1 { font-size: 1.4rem; }
+  .dp-source-viewer .csv-body--md h2, .dp-source-viewer .csv-body--pre h2.csv-heading { font-size: 1.2rem; }
+  .sa-study .voice-block :is(.ix-en, .voice-en) { font-size: 1rem; line-height: var(--reading-leading); }
+  .sa-study .voice-block .ix-pada { font-size: 1rem; line-height: 1.75; }
+  .sa-study .voice-block .ix-deva { font-size: 1.0625rem; line-height: 1.7; }
+}
+
+/* Preserve the category-theory course's own reading measure and heading hierarchy. */
 .dp-article-body > article[data-article-slug="vedanta-category-theory"] {
   max-width: 70ch;
   margin-inline: auto;
@@ -4337,78 +4397,48 @@ body.is-article-context .detail-pane { transition: none; }
   .view-toggle-btn[data-view="network"]::before { content: "N"; }
 }
 
-/* The essay inherits ordinary article typography. The textual layers share
-   the Gītā reader's verse, script, voice, word and disclosure components. */
+/* Use the Gītā reader's verse, script, voice, chip and word styles directly.
+   The essay has only the following additional navigation and textual notes. */
 .sa-study { overflow-wrap: anywhere; }
-.sa-study :is(p, .ix, .sa-long > div) { max-width: 72ch; }
-.sa-study :is(a, .sa-cite) {
-  color: var(--reference-ink); text-decoration: underline;
-  text-underline-offset: .18em; text-decoration-thickness: 1px;
-}
+.sa-study a:not(.verse-speaker) { color: var(--reference-ink); text-underline-offset: .18em; }
+.sa-study .verse-speaker { text-decoration: none; }
 .sa-study .sa-cite {
-  font: .8125rem/1.45 var(--sans); text-decoration-style: dotted;
-  background: none; border: none; padding: 0; cursor: pointer;
+  border: 0; background: none; padding: 0; cursor: pointer;
+  font-family: inherit; text-align: left; flex: none;
 }
-.sa-study :is(.sa-help, .sa-variant, .sa-credit, .sa-voices, nav:not([aria-label]), small, .sa-byline) {
-  color: var(--text-meta); font: .8125rem/1.45 var(--sans);
+.sa-study .voicebar:focus { outline: none; }
+.sa-study .sa-toc { margin: 0 0 12px; font-family: var(--serif); }
+.sa-study .sa-toc > summary { font: 12px/1.5 var(--sans); color: var(--text-meta); }
+.sa-study .sa-toc nav { margin: .5rem 0; }
+.sa-study .sa-toc label { display: inline-flex; margin-bottom: 1rem; align-items: center; gap: .25rem; cursor: pointer; }
+.sa-study :is(.sa-variant, .sa-credit, .sa-toc nav, .sa-toc label, small) {
+  font: .8125rem/1.45 var(--sans); color: var(--text-meta);
 }
-.sa-study nav:not([aria-label]) { margin: 0 0 .75rem; }
-.sa-study .verse { padding: .875rem 0; scroll-margin-top: .5rem; border-radius: 0; }
-.sa-study .verse-head { justify-content: space-between; margin: 0; }
-.sa-study .verse-head h2 { margin: 0; }
-.sa-study .verse-head a { text-decoration: none; }
-.sa-study .sa-root + .sa-root { margin-top: 1.5rem; }
-.sa-study .sa-cite { flex-shrink: 0; min-height: 44px; }
-.sa-study .sa-source, .sa-study .sa-reading { margin: .75rem 0; }
-.sa-study .sa-byline { margin-bottom: .5rem; }
-.sa-study .voice-block { display: block; margin: 1.25rem 0; }
-.sa-study .voice-who { font: 600 .8125rem/1.45 var(--sans); color: var(--ink); margin: 0; letter-spacing: normal; text-transform: none; }
-.sa-study .voice-who-link { text-decoration: underline; text-underline-offset: .18em; }
-.sa-study .sa-bhasya, .sa-study .sa-sankara { --vc: var(--c-advaita); }
-.sa-study .sa-reading, .sa-study .sa-editor { --vc: var(--ink-soft); }
-.sa-study .sa-reading p { margin: .5rem 0; }
-.sa-study .sa-long > div, .sa-study .sa-reading p { font: 1.0625rem/1.65 var(--serif); }
-.sa-study .sa-options, .sa-study .sa-voices {
-  display: flex; align-items: center; flex-wrap: wrap; gap: .5rem;
-}
-.sa-study .sa-author { margin-inline-start: .75rem; }
-.sa-study .sa-pair { cursor: pointer; }
-.sa-study .sa-pair:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.sa-study .sa-pair[aria-expanded=true] { background: var(--bg-warm); }
-.sa-study .sa-pair .ix-pada { cursor: pointer; }
-.sa-study .sa-options, .sa-study .sa-voices { margin: .5rem 0; }
-.sa-study .sa-options button, .sa-study .vchip {
-  border-radius: 2rem; border: 1px solid var(--ink-soft); padding: .5rem .875rem;
-  min-height: 44px; font: .8125rem/1.45 var(--sans); color: var(--ink);
-  background: var(--bg); cursor: pointer;
-}
-.sa-study .sa-options [aria-pressed=true] { background: var(--ink); color: var(--bg); }
-.sa-study .vchip.is-active { font-weight: 600; border-color: var(--vc); }
-.sa-study .sa-toc ul { font: 1rem/1.55 var(--serif); }
-.sa-study .sa-toc li { margin: .5rem 0; font: inherit; }
-.sa-study .sa-gloss p, .sa-study .ix .ix-deva { font: normal 1.3125rem/1.65 var(--serif); }
-.sa-study .ix .ix-pada { color: var(--ink-soft); font: 1.0625rem/1.7 var(--serif); }
-.sa-study .ix .ix-en { font: 1.0625rem/1.65 var(--serif); white-space: pre-line; }
-.sa-study .sa-rubric { font: .8125rem/1.5 var(--sans); color: var(--text-meta); margin: .75rem 0; }
-.sa-rubric span { display: block; }
-.sa-study .sa-rubric [lang] { font: 1.0625rem/1.65 var(--serif); }
-.sa-study .sa-rubric [lang=sa] { font-size: 1.3125rem; }
+.sa-study .sa-source + .voice-block, .sa-study .sa-source > * + * { margin-top: 16px; }
+.sa-study .sa-bhasya + .sa-bhasya { margin-top: 14px; }
+.sa-study .sa-reading p { margin: 0 0 .8em; }
+.sa-study .sa-reading p:last-of-type { margin-bottom: 0; }
+.sa-study .sa-reading .sa-long { font: inherit; }
+.sa-study .sa-gloss p { font: normal 1rem/1.7 var(--serif); margin: .5rem 0; }
 .sa-study .sa-gloss a { display: block; }
-.sa-study .sa-gloss p { margin: .5rem 0; }
+.sa-study .sa-pair { cursor: pointer; }
+.sa-study .sa-pair[aria-expanded=true] { background: var(--bg-warm); }
+.sa-study .ix-en { white-space: pre-line; }
+.sa-study .sa-rubric { font: .8125rem/1.5 var(--sans); color: var(--text-meta); }
+.sa-study .sa-rubric span { display: block; }
+.sa-study .sa-rubric [lang] { font: 1rem/1.65 var(--serif); }
 .sa-study .verse-readings { margin-top: 0; }
-.sa-study.sa-english :is(.ix-deva, .ix-pada, .sa-rubric [lang], .sa-gloss),
-.sa-study.sa-hide-sankara .sa-bhasya,
-.sa-study.sa-hide-reading .sa-reading { display: none; }
-.sa-study :is(summary, a, button, [role=button]):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.sa-study :is(h1,section)[tabindex="-1"]:focus { outline: none; }
+.sa-study.sa-english :is(.ix-deva, .ix-pada, .sa-rubric [lang], .sa-gloss) { display: none; }
+.sa-study :is(summary, a, button, [role=button], .sa-pair):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.sa-study :is([data-part],section)[tabindex="-1"]:focus { outline: none; }
 .wcard.passage-comparison { overflow-wrap: anywhere; padding: 1rem; border-radius: 8px; }
 .passage-comparison p { font: 1.0625rem/1.65 var(--serif); white-space: pre-line; margin: 0; }
 .passage-comparison p[lang=sa-Deva] { font-size: 1.3125rem; }
 .passage-comparison p[lang=sa-Latn] { color: var(--ink-soft); margin: .5rem 0; }
 @media (hover:hover) {
-  .sa-study :is(.sa-cite, h2 a):hover { text-decoration: underline; }
+  .sa-study :is(.sa-cite, .verse-speaker):hover { text-decoration: underline; }
 }
 @media print {
-  .sa-study :is(.sa-options, .sa-voices, .sa-help, .sa-toc, nav:not([aria-label])) { display: none; }
+  .sa-study :is(.voicebar, .sa-toc > summary, .sa-toc nav, .sa-toc label) { display: none; }
   .sa-study details::details-content { content-visibility: visible; }
 }

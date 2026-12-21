@@ -48,8 +48,9 @@ console.log("Śaṅkara essay, passages, paired texts and glosses OK");
   const study = await import("data:text/javascript;base64," + Buffer.from(source).toString("base64"));
   const counts = {root:0, commentary:0, analyzed:0, words:0};
   const load = path => JSON.parse(JSON.stringify(require("../" + path)));
-  for (const part of parts) {
-    const {text, translations} = await study.prepare({parts}, part.id, load);
+  const {readings} = await study.prepare({parts}, "", load);
+  assert.deepEqual(readings.map(r=>r.part),parts);
+  for (const {text, translations} of readings) {
     const seen = new Set();
     for (const [id,kind,sa,roman] of text.rows) {
       if (kind === "colophon" || kind.endsWith("heading")) continue;

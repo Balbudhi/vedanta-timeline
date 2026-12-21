@@ -6,10 +6,52 @@ with sync_playwright() as driver:
     browser = driver.chromium.launch(channel="chrome")
     page = browser.new_page(service_workers="block", reduced_motion="reduce")
     page.set_default_timeout(12000)
-    home = sys.argv[1].rstrip("/") + "/#/article/shankara-aurobindo"
+    home = sys.argv[1].rstrip("/") + "/?r=1#/article/shankara-aurobindo"
+    # The real Kāma reader is the control. Check computed geometry and colour
+    # so a parallel set of big chips cannot pass by reusing class names.
+    def appearance(selector):
+        return page.locator(selector).filter(visible=True).first.evaluate("""e => {
+          const css = getComputedStyle(e);
+          return ['fontSize','lineHeight','fontWeight','fontFamily','color','backgroundColor',
+                  'borderLeftColor','borderLeftWidth','padding','borderRadius','boxShadow']
+                 .map(prop => css[prop]);
+        }""")
+    page.goto(home.replace("shankara-aurobindo","gita-kama"))
+    chip = ".voicebar .vchip"
+    page.locator(chip).first.click()
+    page.mouse.move(0,0)
+    page.wait_for_timeout(200)
+    reference = {s: appearance(s) for s in (chip, ".voice-who-link", ".verse-locus",
+          ".verse .ix-deva.verse-deva", ".verse .ix-pada", ".verse .ix-en")}
+    page.goto(home)
+    page.locator(".sa-study .voicebar").wait_for()
+    study = page.locator(".sa-study")
+    expect(study).to_have_count(1)
+    expect(study.locator(".voicebar")).to_have_count(1)
+    expect(study.locator(".verse[data-locus]")).to_have_count(230)
+    expect(study.locator(".sa-reading")).to_have_count(230)
+    expect(study.locator("[data-part]")).to_have_count(9)
+    assert not study.locator(".sa-options,.sa-help,.sa-skip").count()
+    assert not study.get_by_text("All chapters", exact=True).count()
+    study.evaluate("e => window.firstStudy = e")
+    for selector, style in reference.items():
+        assert appearance(".sa-study " + selector) == style, (selector,style,appearance(".sa-study " + selector))
+    first = page.locator('section[data-locus="1"]')
+    expect(first.locator(".sa-root")).to_be_in_viewport()
+    page.locator(".sa-study .vchip").first.click()
+    expect(first.locator(".sa-bhasya").first).to_be_hidden()
+    page.locator(".sa-study .vchip").first.click()
+    expect(first.locator(".sa-bhasya").first).to_be_visible()
+    page.locator(".sa-toc > summary").click()
+    intro = study.locator(".sa-toc > p").first
+    assert intro.evaluate("""p=>parseFloat(getComputedStyle(p).fontSize)>=20 &&
+        parseFloat(getComputedStyle(p).lineHeight)>=32"""), "Small desktop article type"
+    page.locator('.sa-toc nav a[href$="/prologue"]').click()
+    expect(page.locator('section[data-locus="prologue"]')).to_be_in_viewport()
     page.goto(home + "/isha/7", wait_until="domcontentloaded")
     section = page.locator('section[data-locus="7"]')
-    section.wait_for()
+    expect(section).to_be_in_viewport()
+    assert study.evaluate("e => e === window.firstStudy")
     root = section.locator('[data-source="IS_C01_V07"]')
     commentary = section.locator('[data-source="IS_C01_V07_B01"]')
     assert section.locator(".sa-skip").count() == 0
@@ -47,12 +89,14 @@ with sync_playwright() as driver:
     expect(card).to_have_count(0)
     section.locator(".sa-long summary").click()
     expect(section.locator(".sa-long p").first).to_be_visible()
-    page.get_by_role("button", name="English only", exact=True).click()
+    page.locator(".sa-toc > summary").click()
+    english = page.get_by_role("checkbox", name="English only")
+    english.check()
     expect(root.locator(".ix-deva")).to_be_hidden()
     expect(root.locator(".ix-en")).to_be_visible()
     expect(commentary.locator(".ix-en")).to_be_visible()
     expect(section.locator(".sa-reading")).to_be_visible()
-    page.get_by_role("button", name="Full text", exact=True).click()
+    english.uncheck()
     expect(root.locator(".ix-deva")).to_be_visible()
     section.locator(".sa-gloss summary").first.click()
     expect(section.locator(".sa-gloss[open] [lang=sa]").first).to_be_visible()
@@ -61,7 +105,8 @@ with sync_playwright() as driver:
     page.keyboard.press("Escape")
     page.goto(home + "/chandogya-6/6.3.2")
     ch = page.locator('section[data-locus="6.3.2"]')
-    ch.wait_for()
+    expect(ch).to_be_in_viewport()
+    assert study.evaluate("e => e === window.firstStudy")
     expect(ch.locator(".sa-root .ix-en")).to_be_visible()
     expect(ch.locator(".sa-bhasya .ix-en").first).to_be_visible()
     expect(ch.locator(".sa-reading")).to_be_visible()

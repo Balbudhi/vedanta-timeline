@@ -420,7 +420,7 @@ function setViewMode(mode) {
 }
 
 // ---------- loaders -----------
-const DATA_VERSION = "__BUILD_ID__-vsn-reader-classification-v44";
+const DATA_VERSION = "__BUILD_ID__-gita-voices-v2";
 
 async function loadJSON(path) {
   try {
@@ -5947,7 +5947,7 @@ function prepareArticle(a) {
   }
   if (dpArticleBody) dpArticleBody.innerHTML = "<article><p style=\"color:var(--muted);font-style:italic\">Loading…</p></article>";
   openPanel("article");
-  if (a.interactive) setReadingMode(true, { skipAutoOpen: true });
+  if (a.interactive || a.slug === "shankara-aurobindo") setReadingMode(true, { skipAutoOpen: true });
 
   panelState.articleRoute = { kind: a.kind === "perspective" ? "perspective" : "article", slug: a.slug };
   if (a.section) panelState.articleRoute.section = a.section;
@@ -5956,6 +5956,15 @@ function prepareArticle(a) {
 }
 
 async function openArticleBySlug(parsed) {
+  // A passage link in the current reading must not discard the article,
+  // open footnotes, word cards, or other reader choices and rebuild the DOM.
+  const current = dpArticleBody?.firstElementChild;
+  if (panelState.open && panelState.activeTab === "article" && parsed.kind === "article"
+      && current?.dataset.articleSlug === parsed.slug && current.goToSection) {
+    panelState.articleRoute = parsed;
+    current.goToSection(parsed.section);
+    return;
+  }
   const list = parsed.kind === "perspective"
     ? perspectivesManifest?.perspectives : articlesManifest?.articles;
   const found = parsed.kind === "article"
@@ -6120,7 +6129,7 @@ async function openArticle(a) {
       if (!isCurrentArticleLoad(token)) return;
       const [view] = await Promise.all([
         study.prepare(contents, a.section, loadJSON),
-        a.section && loadScriptOnce(`assets/gita.js?v=${DATA_VERSION}`),
+        loadScriptOnce(`assets/gita.js?v=${DATA_VERSION}`),
         state.ensureSupport?.()
       ]);
       if (!isCurrentArticleLoad(token)) return;

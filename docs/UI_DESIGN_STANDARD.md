@@ -75,6 +75,17 @@ enlargement. They replace per-component arbitrary sizes as components migrate.
 | Word-card explanation | 15px / 1.55 | Sans; headword 18px serif |
 | Compact graph ticks / nonessential counts | 11–12px / 1.3 | Sans; explicit density exception, not a reader default |
 
+Desktop essays and prose translations use 1.2rem/1.65 with a 1rem paragraph
+gap and a 70ch measure. The Gītā Kāma reading is the visual reference for
+the continuous Śaṅkara article. Reuse the Gītā voice bar, palette, headings, verse
+rhythm and word cards. Keep the compact controls independent of the larger
+prose size. Śaṅkara’s longer prose translations and interpretive notes use
+1rem/1.65 on desktop. Open directly on Īśā 1. Use one voice bar and one scroll
+position across both Upaniṣads. Existing links land on headings and passages
+in place. Keep the introductory essays, prologue and English-only choice
+accessible without putting an index page ahead of the text. Do not add a second
+row of mode buttons or repeat navigation instructions at every passage.
+
 The existing category-theory course is a retained **large reading preset**:
 20px/1.65 prose, 70ch measure, 28/24/20px headings, 18px tables and 16px source
 lists with 14px attribution. It serves extended lesson reading. Its current
