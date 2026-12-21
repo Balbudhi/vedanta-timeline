@@ -57,6 +57,20 @@ with sync_playwright() as driver:
         parseFloat(getComputedStyle(p).lineHeight)>=32"""), "Small desktop article type"
     page.locator('.sa-toc nav a[href$="/prologue"]').click()
     expect(page.locator('section[data-locus="prologue"]')).to_be_in_viewport()
+    # For the opening run the reconstructed words and English need
+    # reciprocal links in every row of commentary, including introductions.
+    for number in range(1, 8):
+        group = study.locator(f'[data-part="isha"] [data-locus="{number}"]')
+        assert group.locator(".sa-bhasya").count()
+        assert not group.locator(".sa-bhasya .sa-pair").count(), number
+    page.goto(home + "/isha/4", wait_until="domcontentloaded")
+    wind = study.locator('[data-source="IS_C01_V04"] .ix-pada .w').filter(has_text="mātariśvā")
+    wind.scroll_into_view_if_needed()
+    page.wait_for_timeout(160)
+    wind.click()
+    expect(page.locator(".wcard:visible")).to_contain_text("01.1165")
+    expect(page.locator(".wcard:visible")).to_contain_text("Uṇādi 1.157")
+    page.keyboard.press("Escape")
     page.goto(home + "/isha/7", wait_until="domcontentloaded")
     section = page.locator('section[data-locus="7"]')
     expect(section).to_be_in_viewport()
@@ -75,18 +89,6 @@ with sync_playwright() as driver:
                 expect(row.locator(line+" .hi").first).to_be_visible()
             page.keyboard.press("Escape")
             expect(row.locator(".hi")).to_have_count(0)
-    unparsed = study.locator('[data-source="IS_C01_V06_B01"]')
-    check_printed(unparsed)
-    # The long form has no local analysis. Only the containing translation
-    # is available and it must be identified at the correct level.
-    long_form = unparsed.locator(".ix-pada .w").filter(has_text='sarvapratyayasākṣibhūtaścetayitā').first
-    long_form.scroll_into_view_if_needed()
-    page.wait_for_timeout(160)
-    long_form.click()
-    fallback = page.locator(".wcard:visible .wc-context")
-    expect(fallback).to_contain_text("Passage translation")
-    expect(fallback).to_contain_text(unparsed.locator(".ix-en").inner_text())
-    page.keyboard.press("Escape")
     assert root.locator(".ix-en").count() == 1, "Missing translation of the Upaniṣad"
     assert commentary.locator(".ix-en").count() == 1, "Missing translation of the commentary"
     assert section.evaluate("""s => [...s.querySelectorAll('.sa-root,.sa-bhasya,.sa-reading')]
@@ -115,15 +117,6 @@ with sync_playwright() as driver:
     commentary.locator(".ix-pada .w").first.click()
     expect(commentary.locator(".ix-en .we.hi").first).to_be_visible()
     page.keyboard.press("Escape")
-    unaligned = study.locator('[data-source="IS_C01_V06_B01"]')
-    compare = unaligned.locator(".sa-pair")
-    compare.locator(".ix-en").scroll_into_view_if_needed()
-    page.wait_for_timeout(80)
-    compare.locator(".ix-en").click(position={"x": 4, "y": 6})
-    expect(card.locator("[lang=en]")).to_have_text(unaligned.locator(".ix-en").inner_text())
-    expect(card.locator("[lang=sa-Deva]")).to_have_text(unaligned.locator(".ix-deva").inner_text())
-    compare.locator(".ix-en").click(position={"x": 4, "y": 6})
-    expect(card).to_have_count(0)
     section.locator(".sa-long summary").click()
     expect(section.locator(".sa-long p").first).to_be_visible()
     page.locator(".sa-toc > summary").click()
@@ -174,6 +167,26 @@ with sync_playwright() as driver:
     expect(card).to_contain_text("by having Sat as its self")
     expect(ch.locator(".sa-bhasya .we.hi")).to_have_text("with Being as its Self")
     page.keyboard.press("Escape")
+    unparsed = study.locator('[data-source="Ch_C06_S03_V02_B02"]')
+    check_printed(unparsed)
+    # The long form has no local analysis. Only the containing translation
+    # is available and it must be identified at the correct level.
+    long_form = unparsed.locator(".ix-pada .w").filter(has_text='buddhipūrvakamanekaśatasahasrānarthāśrayaṃ').first
+    long_form.scroll_into_view_if_needed()
+    page.wait_for_timeout(160)
+    long_form.click()
+    fallback = page.locator(".wcard:visible .wc-context")
+    expect(fallback).to_contain_text("Passage translation")
+    expect(fallback).to_contain_text(unparsed.locator(".ix-en").inner_text())
+    page.keyboard.press("Escape")
+    compare = unparsed.locator(".sa-pair")
+    compare.locator(".ix-en").scroll_into_view_if_needed()
+    page.wait_for_timeout(80)
+    compare.locator(".ix-en").click(position={"x": 4, "y": 6})
+    expect(card.locator("[lang=en]")).to_have_text(unparsed.locator(".ix-en").inner_text())
+    expect(card.locator("[lang=sa-Deva]")).to_have_text(unparsed.locator(".ix-deva").inner_text())
+    compare.locator(".ix-en").click(position={"x": 4, "y": 6})
+    expect(card).to_have_count(0)
     for theme in ("light", "dark"):
         page.emulate_media(color_scheme=theme)
         page.reload(wait_until="domcontentloaded")

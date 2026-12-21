@@ -69,5 +69,127 @@
       }
     ],
     "basis": "IS_C01_V02_B01 इह कर्माणि अग्निहोत्रादीनि … The n of karman is part of the stem. 7.1.72 is included here only as an exclusion check. Its num applies to a neuter base ending in jhal or a vowel. See Kāśikā 6.4.8 सामानि पश्य and 8.4.2 चर्मणा। वर्मणा।"
+  },
+  {
+    "id": "IS_C01_V04",
+    "i": 17,
+    "witnesses": [
+      {
+        "locus": "IS_C01_V04_B01",
+        "reading": "मातरिश्वा मातरि अन्तरिक्षे श्वयति गच्छतीति मातरिश्वा वायुः",
+        "basis": "Śaṅkara gives the locative, its contextual referent, the verb and the sense of motion. He does not specify the suffix."
+      },
+      {
+        "locus": "Dhātupāṭha 01.1165",
+        "primary": "primary/panini/dhatupatha/dhatupatha_upstream.txt 3473–3475",
+        "raw": "raw/panini/lexica/dhatupatha.json baseindex 01.1165",
+        "basis": "The two senses are movement and growth. The bhāṣya explicitly chooses movement."
+      },
+      {
+        "locus": "Uṇādi 1.157",
+        "primary": "primary/panini/unadi/unadi_pancapadi_upstream_clean.txt 157",
+        "raw": "raw/panini/commentary/unadi/unadi_pancapadi.json i=1157",
+        "rule": "श्वन्नुक्षन्पूषन्प्लीहन्क्लेदन्स्नेहन्मूर्धन्मज्जन्नर्यमन्विश्वप्सन्परिज्जन्मातरिश्वन्मघवन्निति",
+        "pratyaya": "कनिन्",
+        "basis": "The Uṇādi list gives the exceptional stem mātariśvan. The affix continues from 1.154. Its commentary, rather than the bare sūtra, explains i deletion."
+      },
+      {
+        "locus": "Uṇādi 1.157 with commentary",
+        "primary": "primary/panini/unadi/unadi_wikisource_clean.txt 166",
+        "raw": "raw/panini/commentary/unadi_wikisource/unadi_wikisource.json 182",
+        "reading": "मातरि अन्तरिक्षे श्वयतीति मातरिश्वा । धातोरिकारलोपः"
+      },
+      {
+        "locus": "Dhātupradīpa 698",
+        "primary": "primary/etymology/dhatupradipa/dhatupradipa_samsaadhanii_clean.txt 821",
+        "raw": "raw/etymology/dhatu_commentaries/dhatupradipa.xml 823",
+        "reading": "श्वयति",
+        "basis": "The finite verb in Śaṅkara’s explanation. It is not the suffix-bearing stem of the name."
+      },
+      {
+        "locus": "4.1.2",
+        "rule": "स्वौजसमौट्छष्टाभ्याम्भिस्ङेभ्याम्भ्यस्ङसिभ्याम्भ्यस्ङसोसाङ्ङ्योस्सुप्",
+        "sutrapatha_raw": "raw/panini/sutrapatha/ashtadhyayi.json data.i=41002",
+        "sutrapatha_primary": "primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt line 1252",
+        "kashika_raw": "raw/panini/commentary/kashika/kashika.json 41002",
+        "kashika_primary": "primary/panini/kashika/kashika_upstream.txt line 1459"
+      },
+      {
+        "locus": "2.3.36",
+        "rule": "सप्तम्यधिकरणे च",
+        "sutrapatha_raw": "raw/panini/sutrapatha/ashtadhyayi.json data.i=23036",
+        "sutrapatha_primary": "primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt line 497",
+        "kashika_raw": "raw/panini/commentary/kashika/kashika.json 23036",
+        "kashika_primary": "primary/panini/kashika/kashika_upstream.txt line 555"
+      },
+      {
+        "locus": "2.3.46",
+        "rule": "प्रातिपदिकार्थलिङ्गपरिमाणवचनमात्रे प्रथमा",
+        "sutrapatha_raw": "raw/panini/sutrapatha/ashtadhyayi.json data.i=23046",
+        "sutrapatha_primary": "primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt line 507",
+        "kashika_raw": "raw/panini/commentary/kashika/kashika.json 23046",
+        "kashika_primary": "primary/panini/kashika/kashika_upstream.txt line 611"
+      },
+      {
+        "locus": "1.4.54",
+        "rule": "स्वतन्त्रः कर्ता",
+        "sutrapatha_raw": "raw/panini/sutrapatha/ashtadhyayi.json data.i=14054",
+        "sutrapatha_primary": "primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt line 295",
+        "kashika_raw": "raw/panini/commentary/kashika/kashika.json 14054",
+        "kashika_primary": "primary/panini/kashika/kashika_upstream.txt line 357"
+      },
+      {
+        "locus": "6.4.8",
+        "rule": "सर्वनामस्थाने चासम्बुद्धौ",
+        "sutrapatha_raw": "raw/panini/sutrapatha/ashtadhyayi.json data.i=64008",
+        "sutrapatha_primary": "primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt line 3009",
+        "kashika_raw": "raw/panini/commentary/kashika/kashika.json 64008",
+        "kashika_primary": "primary/panini/kashika/kashika_upstream.txt line 3469"
+      },
+      {
+        "locus": "6.1.68",
+        "rule": "हल्ङ्याब्भ्यो दीर्घात् सुतिस्यपृक्तं हल्",
+        "sutrapatha_raw": "raw/panini/sutrapatha/ashtadhyayi.json data.i=61068",
+        "sutrapatha_primary": "primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt line 2508",
+        "kashika_raw": "raw/panini/commentary/kashika/kashika.json 61068",
+        "kashika_primary": "primary/panini/kashika/kashika_upstream.txt line 2920"
+      },
+      {
+        "locus": "8.2.7",
+        "rule": "नलोपः प्रातिपदिकान्तस्य",
+        "sutrapatha_raw": "raw/panini/sutrapatha/ashtadhyayi.json data.i=82007",
+        "sutrapatha_primary": "primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt line 3695",
+        "kashika_raw": "raw/panini/commentary/kashika/kashika.json 82007",
+        "kashika_primary": "primary/panini/kashika/kashika_upstream.txt line 4375"
+      }
+    ],
+    "basis": "Śaṅkara glosses śvayati with gacchati. The Uṇādi commentary gives the formal analysis."
+  },
+  {
+    "id": "IS_C01_V04",
+    "i": 16,
+    "basis": "The analysis follows Ānandagiri on Śaṅkara’s reading. He cites the liquids used in rites and the dependence of vital activity on water. The contextual English reflects the bhāṣya.",
+    "witnesses": [
+      {
+        "locus": "IS_C01_V04_B01",
+        "reading": "अपः कर्माणि प्राणिनां चेष्टालक्षणानि"
+      },
+      {
+        "locus": "AIS_C01_Q0038",
+        "reading": "कारणवाचकः शब्दः कार्ये लक्षणया प्रयुक्ता इत्यर्थः"
+      },
+      {
+        "locus": "Amarakośa 1.10.3",
+        "primary": "primary/lexica/amarakosha/amarakosha_upstream.txt 268",
+        "raw": "raw/lexica/amara.json 1.10.3",
+        "reading": "आपः स्त्री भूम्नि"
+      },
+      {
+        "locus": "Kāśikā on 6.1.171",
+        "primary": "primary/panini/kashika/kashika_upstream.txt 3045",
+        "raw": "raw/panini/commentary/kashika/kashika.json 61171",
+        "reading": "अ॒पः प॑श्य"
+      }
+    ]
   }
 ]

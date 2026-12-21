@@ -2659,8 +2659,8 @@
           "iast": "apaḥ",
           "deva": "अपः",
           "gloss": "works",
-          "morph": "accusative plural",
-          "note": "Śaṅkara reads “works”, karmāṇi. The form can also be read as “waters”.",
+          "morph": "accusative plural feminine",
+          "note": "Śaṅkara glosses apaḥ as karmāṇi, “works”. Ānandagiri explains how “waters” can mean works here. Water makes the activities possible, so the word for the cause stands for its effects.",
           "stem": "ap",
           "karaka": "Karman, what Mātariśvan apportions.",
           "evidence": {
@@ -2670,16 +2670,19 @@
               "Aṣṭādhyāyī 2.3.2",
               "Aṣṭādhyāyī 1.4.49",
               "Aṣṭādhyāyī 8.2.66",
-              "Aṣṭādhyāyī 6.1.114"
+              "Aṣṭādhyāyī 6.1.114",
+              "Amarakośa 1.10.3",
+              "Kāśikā on 6.1.171"
             ],
-            "commentary_witness": "IS_C01_V04_B01"
+            "commentary_witness": "IS_C01_V04_B01",
+            "gloss_witness": "AIS_C01_Q0038"
           },
           "root": null,
           "affix": "śas (dvitīyā bahuvacana)",
           "parts": [
             {
               "form": "ap",
-              "gloss": "activity"
+              "gloss": "water"
             },
             {
               "form": "śas",
@@ -2694,31 +2697,53 @@
           "deva": "मातरिश्वा",
           "gloss": "Mātariśvan",
           "morph": "nominative singular masculine",
-          "note": "Śaṅkara identifies him with Vāyu.",
+          "note": "Śaṅkara identifies Mātariśvan with Vāyu, the wind. He takes mātari, “in the mother”, to mean “in the mid-space”, and glosses śvayati as “moves”. Uṇādi 1.157 lists the name as a special formation. Its commentary explains that śvi loses its final i.",
           "stem": "mātariśvan",
           "karaka": "Kartṛ, the one who apportions the works.",
           "evidence": {
             "text_witness": "IS_C01_V04",
             "grammar_witnesses": [
+              "Dhātupāṭha 01.1165",
+              "Uṇādi 1.157",
+              "Dhātupradīpa 698",
               "Aṣṭādhyāyī 4.1.2",
+              "Aṣṭādhyāyī 2.3.36",
               "Aṣṭādhyāyī 2.3.46",
               "Aṣṭādhyāyī 1.4.54",
-              "Aṣṭādhyāyī 6.4.8"
+              "Aṣṭādhyāyī 6.4.8",
+              "Aṣṭādhyāyī 6.1.68",
+              "Aṣṭādhyāyī 8.2.7"
             ],
             "commentary_witness": "IS_C01_V04_B01"
           },
-          "root": null,
-          "affix": "su (prathamā ekavacana)",
+          "root": "√śvi (bhvādi, 1P)",
+          "affix": "kanin (Uṇādi formation) + su (prathamā ekavacana)",
           "parts": [
             {
-              "form": "mātariśvan",
-              "gloss": "Mātariśvan"
+              "form": "mātari",
+              "gloss": "in the mother, here the mid-space"
+            },
+            {
+              "form": "√śvi",
+              "gloss": "move"
+            },
+            {
+              "form": "kanin",
+              "gloss": "forms the name of the one who moves"
             },
             {
               "form": "su",
               "gloss": "nominative singular"
             }
-          ]
+          ],
+          "rootGloss": "go, move or grow",
+          "dhatupatha": {
+            "locus": "01.1165",
+            "aupadeshika_devanagari": "टुओँश्वि",
+            "artha_sanskrit": "गतिवृद्ध्योः",
+            "gana": "bhvādi (1)",
+            "pada": "parasmaipada"
+          }
         },
         {
           "i": 18,

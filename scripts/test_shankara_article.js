@@ -126,16 +126,23 @@ assert.ok(!instrument.aliases.includes("kāraṇa"), "cause opens the instrument
   assert.equal(counts.analyzed,29+studies.length);
   for (const id of [
     "IS_C01_I01", "IS_C01_V01_B01", "IS_C01_V02_I01", "IS_C01_V02_B01", "IS_C01_V02_B02",
-    "IS_C01_V07_I01", "IS_C01_V07_B01", "Ch_C06_S01_V04_B01",
+    "IS_C01_V03_I01", "IS_C01_V03_B01", "IS_C01_V04_I01", "IS_C01_V04_B01",
+    "IS_C01_V05_I01", "IS_C01_V05_B01", "IS_C01_V06_B01",
+    "IS_C01_V07_I01", "IS_C01_V07_B01", "Ch_C06_S01_V04_B01", "Ch_C01_S01_V01_B01",
     "Ch_C01_S01_V01", "Ch_C01_S01_V02", "Ch_C01_S01_V03"
   ]) {
     assert.ok(studies.some(s=>s.id===id),id);
   }
   const proofs = new Map();
-  for (const name of ["ch1root","clay","isa1","isa1-verse7","isa2","isa2b","prologue"]) {
-    const file = require("../internal/sanskrit_reviews/shankara/" + name + "-evidence.json");
-    for (const proof of [file].flat()) proofs.set(proof.source,proof);
+  const reviews = require("node:path").resolve(__dirname, "../internal/sanskrit_reviews/shankara");
+  for (const name of require("node:fs").readdirSync(reviews)) {
+    if (!name.endsWith("-evidence.json")) continue;
+    for (const proof of [require(reviews + "/" + name)].flat()) {
+      assert.ok(!proofs.has(proof.source),proof.source);
+      proofs.set(proof.source,proof);
+    }
   }
+  assert.equal(proofs.size,studies.length);
   const rows = new Map(readings.flatMap(({text})=>text.rows.map(row=>[row[0],row])));
   for (const study of studies) {
     const proof = proofs.get(study.id);

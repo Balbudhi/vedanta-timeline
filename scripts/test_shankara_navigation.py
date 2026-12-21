@@ -40,6 +40,12 @@ with sync_playwright() as driver:
     page.keyboard.press("Escape")
     expect(card).to_have_count(0)
     expect(linked).to_be_focused()
+    printed = study.locator('[data-source="Ch_C06_S03_V02_B02"] .ix-pada .w').filter(has_text="buddhipūrvakamanekaśatasahasrānarthāśrayaṃ").first
+    activate(printed)
+    expect(card).to_contain_text("buddhipūrvakamanekaśatasahasrānarthāśrayaṃ")
+    expect(card.locator(".wc-gl")).to_have_count(0)
+    page.keyboard.press("Tab")
+    expect(card).to_have_count(0)
     header = study.locator(".sa-rubric").first
     activate(header.locator(".ix-pada .w").first)
     expect(header.locator(".ix-en .we.hi").first).to_be_visible()
@@ -47,12 +53,6 @@ with sync_playwright() as driver:
     page.goto(base + "/isha/7")
     verse = study.locator('[data-locus="7"]')
     expect(verse).to_be_in_viewport()
-    printed = study.locator('[data-source="IS_C01_V06_B01"] .ix-pada .w').first
-    activate(printed)
-    expect(card).to_contain_text("yastu")
-    expect(card.locator(".wc-gl")).to_have_count(0)
-    page.keyboard.press("Tab")
-    expect(card).to_have_count(0)
     verse.locator(".sa-long summary").click()
     gloss = verse.locator(".sa-gloss").first
     gloss.locator("summary").click()
