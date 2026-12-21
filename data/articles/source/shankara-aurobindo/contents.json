@@ -1,0 +1,58 @@
+{
+  "parts": [
+    {
+      "id": "isha",
+      "label": "Īśā",
+      "title": "The Self that does not move",
+      "count": 20
+    },
+    {
+      "id": "chandogya-1",
+      "label": "Chāndogya 1",
+      "title": "What sings in us?",
+      "count": 26
+    },
+    {
+      "id": "chandogya-2",
+      "label": "Chāndogya 2",
+      "title": "The whole movement of the song",
+      "count": 28
+    },
+    {
+      "id": "chandogya-3",
+      "label": "Chāndogya 3",
+      "title": "From the honey of the sun to the light in the heart",
+      "count": 21
+    },
+    {
+      "id": "chandogya-4",
+      "label": "Chāndogya 4",
+      "title": "The power that gathers the world",
+      "count": 21
+    },
+    {
+      "id": "chandogya-5",
+      "label": "Chāndogya 5",
+      "title": "The life that eats in every body",
+      "count": 27
+    },
+    {
+      "id": "chandogya-6",
+      "label": "Chāndogya 6",
+      "title": "The Being of this world and the Self of Śvetaketu",
+      "count": 30
+    },
+    {
+      "id": "chandogya-7",
+      "label": "Chāndogya 7",
+      "title": "What can be wanting to one who knows so much?",
+      "count": 27
+    },
+    {
+      "id": "chandogya-8",
+      "label": "Chāndogya 8",
+      "title": "The room in the heart and the freedom of the seer",
+      "count": 30
+    }
+  ]
+}

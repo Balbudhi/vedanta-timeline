@@ -53,6 +53,24 @@
       "status": "provisional"
     },
     {
+      "slug": "shankara-aurobindo",
+      "title": "Śaṅkara in Sri Aurobindo’s framework",
+      "subtitle": "What does a knower see? A passage-by-passage reading of Śaṅkara on the Īśā and Chāndogya Upaniṣads.",
+      "kind": "essay",
+      "source_doc": "data/articles/source/shankara-aurobindo/contents.json",
+      "tags": [
+        "Śaṅkara",
+        "Shankara",
+        "Sri Aurobindo",
+        "Īśā",
+        "Isha",
+        "Chāndogya",
+        "Chandogya",
+        "Advaita"
+      ],
+      "date": "2026-12-21"
+    },
+    {
       "slug": "kabir",
       "title": "Who will feed Kabīr’s children?",
       "subtitle": "An introduction to the weaver of Banaras through his songs, his disputed life and the communities that sing in his name. What can a teacher give, how does one remember God, and what changes when one does?",

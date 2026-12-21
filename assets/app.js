@@ -2214,7 +2214,9 @@ const router = {
       return { kind: "thinker", thinkerId: tid };
     }
     if (parts[0] === "article" && parts[1]) {
-      return { kind: "article", slug: parts[1] };
+      const route = { kind: "article", slug: parts[1] };
+      if (parts[1] === "shankara-aurobindo" && parts[2]) route.section = parts.slice(2, 4).join("/");
+      return route;
     }
     if (parts[0] === "perspective" && parts[1]) {
       return { kind: "perspective", slug: parts[1] };
@@ -2232,7 +2234,7 @@ const router = {
       const keyParts = (state.citeKey || "").split("/").map(enc).join("/");
       return `#/thinker/${enc(tid)}/citation/${keyParts}`;
     }
-    if (state.kind === "article") return `#/article/${enc(state.slug)}`;
+    if (state.kind === "article") return `#/article/${enc(state.slug)}` + (state.section ? "/" + enc(state.section) : "");
     if (state.kind === "perspective") return `#/perspective/${enc(state.slug)}`;
     return "";
   },
@@ -5945,6 +5947,7 @@ function prepareArticle(a) {
   if (a.interactive) setReadingMode(true, { skipAutoOpen: true });
 
   panelState.articleRoute = { kind: a.kind === "perspective" ? "perspective" : "article", slug: a.slug };
+  if (a.section) panelState.articleRoute.section = a.section;
   router.push(panelState.articleRoute, { allowDuringApply: true });
   return request;
 }
@@ -5955,7 +5958,7 @@ async function openArticleBySlug(parsed) {
   const found = parsed.kind === "article"
     ? resolveArticleEntry(list, parsed.slug)
     : list?.find((a) => a.slug === parsed.slug);
-  if (found) return openArticle({ ...found, kind: parsed.kind });
+  if (found) return openArticle({ ...found, kind: parsed.kind, section: parsed.section });
   if (list) return;
   const request = prepareArticle({ ...parsed, title: "Loading reading…" });
   const navigation = panelNavigationVersion;
@@ -5974,7 +5977,7 @@ async function openArticleBySlug(parsed) {
       ? resolveArticleEntry(loaded, parsed.slug)
       : loaded?.find((a) => a.slug === parsed.slug);
     if (!article) throw new Error("Reading is not available");
-    return openArticle({ ...article, kind: parsed.kind });
+    return openArticle({ ...article, kind: parsed.kind, section: parsed.section });
   } catch (_) {
     showArticleLoadError(request, () => openArticleBySlug(parsed));
   }
@@ -6106,6 +6109,17 @@ async function openArticle(a) {
       return;
     }
 
+    if (a.slug === "shankara-aurobindo") {
+      const [study, contents] = await Promise.all([
+        import(`./shankara-study.js?v=${DATA_VERSION}`), loadJSON(a.source_doc)
+      ]);
+      if (!isCurrentArticleLoad(token)) return;
+      const view = await study.prepare(contents, a.section, loadJSON);
+      if (!isCurrentArticleLoad(token)) return;
+      study.mount(dpArticleBody, view, renderMarkdownFull, escape);
+      panelState.loaded.article = true;
+      return;
+    }
     const path = a.source_doc || (a.kind === "perspective"
       ? `data/perspectives/source/${a.slug}.md` : `data/articles/source/${a.slug}.md`);
     const r = await fetch(path);

@@ -13174,6 +13174,177 @@
         "kabir"
       ],
       "notes": "Selections with exact loci. Comparison does not imply literary dependence."
+    },
+    {
+      "id": "shankara-study-isha",
+      "title_iast": "Īśā Upaniṣad · Śaṅkarabhāṣya · 1",
+      "source_level": "primary",
+      "source_path": "data/articles/source/shankara-aurobindo/isha.json",
+      "source_url": "https://advaitasharada.sringeri.net/read/isha-bhashya/1/",
+      "source_language": "Sanskrit",
+      "witness": "Advaita Śāradā, Śṛṅgeri. Paired text with identified corrections and separately attributed Ānandagiri glosses.",
+      "rights_status": "Ancient Sanskrit texts. Source credited in reading and documentation.",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://sankara/isa-bhasya/study-IS_C01_"
+      ],
+      "review_areas": [
+        "integrative-vedanta",
+        "source-quotation"
+      ],
+      "notes": "Verification concerns the source addresses. Interpretive commentary, not a literal translation. See docs/SHANKARA_READING.md."
+    },
+    {
+      "id": "shankara-study-chandogya-1",
+      "title_iast": "Chāndogya Upaniṣad · Śaṅkarabhāṣya · 1",
+      "source_level": "primary",
+      "source_path": "data/articles/source/shankara-aurobindo/chandogya-1.json",
+      "source_url": "https://advaitasharada.sringeri.net/read/chandogya-bhashya/1/",
+      "source_language": "Sanskrit",
+      "witness": "Advaita Śāradā, Śṛṅgeri. Paired text with identified corrections and separately attributed Ānandagiri glosses.",
+      "rights_status": "Ancient Sanskrit texts. Source credited in reading and documentation.",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://sankara/chandogya-bhasya/study-Ch_C01_"
+      ],
+      "review_areas": [
+        "integrative-vedanta",
+        "source-quotation"
+      ],
+      "notes": "Verification concerns the source addresses. Interpretive commentary, not a literal translation. See docs/SHANKARA_READING.md."
+    },
+    {
+      "id": "shankara-study-chandogya-2",
+      "title_iast": "Chāndogya Upaniṣad · Śaṅkarabhāṣya · 2",
+      "source_level": "primary",
+      "source_path": "data/articles/source/shankara-aurobindo/chandogya-2.json",
+      "source_url": "https://advaitasharada.sringeri.net/read/chandogya-bhashya/2/",
+      "source_language": "Sanskrit",
+      "witness": "Advaita Śāradā, Śṛṅgeri. Paired text with identified corrections and separately attributed Ānandagiri glosses.",
+      "rights_status": "Ancient Sanskrit texts. Source credited in reading and documentation.",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://sankara/chandogya-bhasya/study-Ch_C02_"
+      ],
+      "review_areas": [
+        "integrative-vedanta",
+        "source-quotation"
+      ],
+      "notes": "Verification concerns the source addresses. Interpretive commentary, not a literal translation. See docs/SHANKARA_READING.md."
+    },
+    {
+      "id": "shankara-study-chandogya-3",
+      "title_iast": "Chāndogya Upaniṣad · Śaṅkarabhāṣya · 3",
+      "source_level": "primary",
+      "source_path": "data/articles/source/shankara-aurobindo/chandogya-3.json",
+      "source_url": "https://advaitasharada.sringeri.net/read/chandogya-bhashya/3/",
+      "source_language": "Sanskrit",
+      "witness": "Advaita Śāradā, Śṛṅgeri. Paired text with identified corrections and separately attributed Ānandagiri glosses.",
+      "rights_status": "Ancient Sanskrit texts. Source credited in reading and documentation.",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://sankara/chandogya-bhasya/study-Ch_C03_"
+      ],
+      "review_areas": [
+        "integrative-vedanta",
+        "source-quotation"
+      ],
+      "notes": "Verification concerns the source addresses. Interpretive commentary, not a literal translation. See docs/SHANKARA_READING.md."
+    },
+    {
+      "id": "shankara-study-chandogya-4",
+      "title_iast": "Chāndogya Upaniṣad · Śaṅkarabhāṣya · 4",
+      "source_level": "primary",
+      "source_path": "data/articles/source/shankara-aurobindo/chandogya-4.json",
+      "source_url": "https://advaitasharada.sringeri.net/read/chandogya-bhashya/4/",
+      "source_language": "Sanskrit",
+      "witness": "Advaita Śāradā, Śṛṅgeri. Paired text with identified corrections and separately attributed Ānandagiri glosses.",
+      "rights_status": "Ancient Sanskrit texts. Source credited in reading and documentation.",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://sankara/chandogya-bhasya/study-Ch_C04_"
+      ],
+      "review_areas": [
+        "integrative-vedanta",
+        "source-quotation"
+      ],
+      "notes": "Verification concerns the source addresses. Interpretive commentary, not a literal translation. See docs/SHANKARA_READING.md."
+    },
+    {
+      "id": "shankara-study-chandogya-5",
+      "title_iast": "Chāndogya Upaniṣad · Śaṅkarabhāṣya · 5",
+      "source_level": "primary",
+      "source_path": "data/articles/source/shankara-aurobindo/chandogya-5.json",
+      "source_url": "https://advaitasharada.sringeri.net/read/chandogya-bhashya/5/",
+      "source_language": "Sanskrit",
+      "witness": "Advaita Śāradā, Śṛṅgeri. Paired text with identified corrections and separately attributed Ānandagiri glosses.",
+      "rights_status": "Ancient Sanskrit texts. Source credited in reading and documentation.",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://sankara/chandogya-bhasya/study-Ch_C05_"
+      ],
+      "review_areas": [
+        "integrative-vedanta",
+        "source-quotation"
+      ],
+      "notes": "Verification concerns the source addresses. Interpretive commentary, not a literal translation. See docs/SHANKARA_READING.md."
+    },
+    {
+      "id": "shankara-study-chandogya-6",
+      "title_iast": "Chāndogya Upaniṣad · Śaṅkarabhāṣya · 6",
+      "source_level": "primary",
+      "source_path": "data/articles/source/shankara-aurobindo/chandogya-6.json",
+      "source_url": "https://advaitasharada.sringeri.net/read/chandogya-bhashya/6/",
+      "source_language": "Sanskrit",
+      "witness": "Advaita Śāradā, Śṛṅgeri. Paired text with identified corrections and separately attributed Ānandagiri glosses.",
+      "rights_status": "Ancient Sanskrit texts. Source credited in reading and documentation.",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://sankara/chandogya-bhasya/study-Ch_C06_"
+      ],
+      "review_areas": [
+        "integrative-vedanta",
+        "source-quotation"
+      ],
+      "notes": "Verification concerns the source addresses. Interpretive commentary, not a literal translation. See docs/SHANKARA_READING.md."
+    },
+    {
+      "id": "shankara-study-chandogya-7",
+      "title_iast": "Chāndogya Upaniṣad · Śaṅkarabhāṣya · 7",
+      "source_level": "primary",
+      "source_path": "data/articles/source/shankara-aurobindo/chandogya-7.json",
+      "source_url": "https://advaitasharada.sringeri.net/read/chandogya-bhashya/7/",
+      "source_language": "Sanskrit",
+      "witness": "Advaita Śāradā, Śṛṅgeri. Paired text with identified corrections and separately attributed Ānandagiri glosses.",
+      "rights_status": "Ancient Sanskrit texts. Source credited in reading and documentation.",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://sankara/chandogya-bhasya/study-Ch_C07_"
+      ],
+      "review_areas": [
+        "integrative-vedanta",
+        "source-quotation"
+      ],
+      "notes": "Verification concerns the source addresses. Interpretive commentary, not a literal translation. See docs/SHANKARA_READING.md."
+    },
+    {
+      "id": "shankara-study-chandogya-8",
+      "title_iast": "Chāndogya Upaniṣad · Śaṅkarabhāṣya · 8",
+      "source_level": "primary",
+      "source_path": "data/articles/source/shankara-aurobindo/chandogya-8.json",
+      "source_url": "https://advaitasharada.sringeri.net/read/chandogya-bhashya/8/",
+      "source_language": "Sanskrit",
+      "witness": "Advaita Śāradā, Śṛṅgeri. Paired text with identified corrections and separately attributed Ānandagiri glosses.",
+      "rights_status": "Ancient Sanskrit texts. Source credited in reading and documentation.",
+      "citation_status": "working-witness",
+      "stable_cite_prefixes": [
+        "cite://sankara/chandogya-bhasya/study-Ch_C08_"
+      ],
+      "review_areas": [
+        "integrative-vedanta",
+        "source-quotation"
+      ],
+      "notes": "Verification concerns the source addresses. Interpretive commentary, not a literal translation. See docs/SHANKARA_READING.md."
     }
   ]
 }
