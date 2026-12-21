@@ -49,6 +49,7 @@ if require_command "Node.js runtime" node; then
     run_check "Citation source notes" node scripts/test_citation_source_notes.js
     run_check "Article footnote metadata" node scripts/test_article_footnote_metadata.js
     run_check "Article loading lifecycle" node scripts/test_article_loading.js
+    run_check "Śaṅkara translations and word alignment" node scripts/test_shankara_article.js
     run_check "Article mathematical typesetting" node scripts/test_article_math.js
     run_check "Article alias routing" node scripts/test_article_aliases.js
     run_check "Article alias validation" node scripts/test_article_alias_manifest.js

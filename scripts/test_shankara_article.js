@@ -41,3 +41,51 @@ assert.equal(parts.reduce((s,p)=>s+p.count,0),230);
 assert.equal(ids.size,1624);
 assert.equal(glosses.size,3407);
 console.log("Śaṅkara essay, passages, paired texts and glosses OK");
+
+// Exercise the same data join as a direct link, not a parallel manifest.
+(async () => {
+  const source = require("node:fs").readFileSync(require.resolve("../assets/shankara-study.js"),"utf8");
+  const study = await import("data:text/javascript;base64," + Buffer.from(source).toString("base64"));
+  const counts = {root:0, commentary:0, analyzed:0, words:0};
+  const load = path => JSON.parse(JSON.stringify(require("../" + path)));
+  for (const part of parts) {
+    const {text, translations} = await study.prepare({parts}, part.id, load);
+    const seen = new Set();
+    for (const [id,kind,sa,roman] of text.rows) {
+      if (kind === "colophon" || kind.endsWith("heading")) continue;
+      const p = translations.get(id);
+      assert.ok(p?.english.trim() && !/\uFFFD|\/Users\/|file:\/\//.test(p.english), id);
+      seen.add(id);
+      counts[kind === "verse" ? "root" : "commentary"]++;
+      if (!p.words && !p.wordStudy) {
+        assert.ok(!/[{}]/.test(p.english), id);
+        continue;
+      }
+      const {words} = p.clause || p;
+      const {sourceSegments,english} = p.wordStudy || p;
+      const printed = sourceSegments.map(s=>s.text).join("");
+      if (p.wordStudy) {
+        assert.equal(sa.split(printed).length, 2, id);
+        assert.equal(roman.split(p.wordStudy.iast).length, 2, id);
+        assert.equal(p.english.split(english.replace(/\{[\d,]+:([^}]*)\}/g,"$1")).length, 2, id);
+      } else {
+        assert.equal(printed, sa, id);
+        counts.analyzed++;
+      }
+      const indices = words.map((w,i)=>{
+        assert.ok(w.i===i && w.gloss && w.morph && w.iast && w.deva, id+" word "+i);
+        return i;
+      });
+      counts.words += indices.length;
+      const slots = [...english.matchAll(/\{([\d, ]+):([^}]+)\}/g)].flatMap(m=>m[1].split(",").map(Number));
+      const ordered = ns => [...new Set(ns)].sort((a,b)=>a-b);
+      assert.deepEqual(ordered(slots), indices, id+" English");
+      assert.deepEqual(ordered(sourceSegments.flatMap(s=>s.word_indices)), indices, id+" script");
+    }
+    assert.equal(seen.size, text.rows.filter(r=>r[1]!=="colophon" && !r[1].endsWith("heading")).length);
+  }
+  console.log("Translated and aligned", counts);
+  assert.equal(counts.root,647);
+  assert.equal(counts.commentary,660);
+  assert.equal(counts.analyzed,29);
+})().catch(err=>{ console.error(err.message.slice(0,350)); process.exitCode=1; });

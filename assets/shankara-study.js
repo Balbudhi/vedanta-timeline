@@ -1,14 +1,36 @@
 // One article, with shareable chapters and passages. Only fetch a part in the index.
 const home = "#/article/shankara-aurobindo";
 let englishOnly = false;
+const voices = new Set(["sankara", "reading"]);
 
 export async function prepare({ parts }, section = "", loadJSON) {
   const [id, locus] = section.split("/");
   const part = parts.find(p => p.id === id);
   if (!part) return { parts };
-  const text = await loadJSON("data/articles/source/shankara-aurobindo/" + part.id + ".json");
-  if (!text || text.notes.length !== part.count) throw Error("Incomplete chapter");
-  return { parts, part, text, locus };
+  const chapter = part.id.split("-")[1];
+  const files = chapter
+    ? ["chandogya-root", chapter === "6" ? "ch6" : "commentary-" + chapter]
+    : ["isha", "isha-commentary"];
+  const [text, roots, commentary, study] = await Promise.all([
+    loadJSON("data/articles/source/shankara-aurobindo/" + part.id + ".json"),
+    ...files.map(f => loadJSON("data/articles/passages/shankara-" + f + ".json")),
+    chapter === "6" ? loadJSON("data/articles/passages/medhananda.json")
+      : ["7", "8"].includes(chapter) ? loadJSON("data/articles/passages/shankara-words-" + chapter + ".json") : null
+  ]);
+  if (!text || text.notes.length !== part.count || !roots || !commentary) throw Error("Incomplete chapter");
+  // The local word-by-word edition takes precedence over the historical translation.
+  const translations = new Map(roots.passages.map(p => [p.id, {...p,
+    translator: p.translator || (chapter ? "F. Max Müller, 1879" : "Vedānta Timeline")}]));
+  for (const p of commentary.passages) translations.set(p.id, p);
+  if (chapter === "6") {
+    const passage = translations.get("Ch_C06_S03_V02_B02");
+    const clause = study?.passages.find(p => p.id === passage.wordStudy.id);
+    if (!clause) throw Error("Missing 6.3.2 word study");
+    passage.clause = clause;
+  } else if (["7", "8"].includes(chapter)) {
+    for (const p of study.passages) translations.set(p.id, p);
+  }
+  return { parts, part, text, locus, translations };
 }
 
 function introduction(parts, esc) {
@@ -17,7 +39,7 @@ function introduction(parts, esc) {
     <p>Suppose you knew every ornament in a house, its shape, its use, even the hands through which it had passed. Could you still have missed what gold is?</p>
     <p>Now put a ruby in the necklace. You can point to the gold and leave out the ruby. What could you point to in the world and leave out of Being? What would you do with the hand that points?</p>
     <p>Follow Śaṅkara from the being of the thing known to the Self of the knower. When Śvetaketu discovers what is real in everything he sees, his father can say to him, “That thou art.”</p>
-    <p>Each passage gives the Upaniṣad, Śaṅkara’s commentary and our account of his argument in the language of Sri Aurobindo’s philosophy. We draw on distinctions such as the difference between consciousness and its instruments, or between vital desire and a will free from want. Open the full argument for the Sanskrit terms, objections and alternative readings.</p>
+    <p>Read the Upaniṣad and its English translation first, then Śaṅkara’s Sanskrit commentary and its translation. <strong>Our reading</strong> explains his argument in Sri Aurobindo’s terms. The longer note follows objections and alternative readings.</p>
     <nav aria-label="Read the commentaries">
     <h2>Īśā Upaniṣad</h2><p>${item(parts[0])}</p>
     <h2>Chāndogya Upaniṣad</h2>
@@ -35,10 +57,19 @@ function introduction(parts, esc) {
     <p>For Sri Aurobindo’s own assessment of Śaṅkara, see <a href="https://library.sriaurobindoashram.org/sriaurobindo/cwsa21_22/chapter/35/">“Reality and the Cosmic Illusion”</a> and <a href="https://library.sriaurobindoashram.org/sriaurobindo/cwsa29/chapter/43/">his letters on Advaita</a>.</p>`;
 }
 
-function sources(rows, note, base, esc) {
-  const group = rows.slice(note.begin,note.end);
+// Section titles and closing formulae belong to the edition, outside the two voices.
+function rubric(id, kind, iast) {
+  const [,chapter,section] = id.match(/^Ch_C(\d+)(?:_S(\d+))?/) || [];
+  if (kind.endsWith("heading")) return "Section " + Number(section);
+  if (section) return "Thus ends " + (iast.includes("bhāṣyam") ? "the commentary on " : "") + "section " + Number(section) + ".";
+  const work = chapter ? "chapter " + Number(chapter) + " of the commentary on the Chāndogya Upaniṣad"
+    : "the commentary on the Īśāvāsya Upaniṣad";
+  return "Thus ends " + work + " by the venerable Śaṅkara, teacher among the wandering paramahaṃsas and disciple of the revered Govinda.";
+}
+
+function sources(rows, note, translations, esc, opts) {
+  const group = rows.slice(note.begin, note.end);
   const roots = group.filter(r => r[1] === "verse");
-  const prose = group.filter(r => r[1] !== "verse");
   if (!roots.length && group[0][0].startsWith("Ch_")) {
     const first = group[0][0];
     const context = first.includes("_B") ? rows.find(r => r[0] === first.split("_B")[0])
@@ -46,25 +77,90 @@ function sources(rows, note, base, esc) {
     if (context?.[1] === "verse") roots.push(context);
   }
   function row([id, kind, sa, iast, glosses]) {
-    const label = kind === "colophon" ? "Colophon" :
-      kind.endsWith("heading") ? "Section" : "";
-    const gl = glosses.length ? `<details class="sa-gloss"><summary>Ānandagiri · ${glosses.length}</summary>
-      ${glosses.map(([k,g]) => `<p lang="sa"><small>${Number(k.slice(-4))}</small> ${esc(g)}</p>`).join("")}</details>` : "";
-    return `<div data-source="${esc(id)}">${label ? `<small>${label}</small>` : ""}
-      <p lang="sa">${esc(sa)}</p><p lang="sa-Latn">${esc(iast)}</p>${gl}</div>`;
+    const p = translations.get(id);
+    const root = kind === "verse";
+    const frame = kind.endsWith("heading") || kind === "colophon";
+    const english = p?.english || (frame && rubric(id, kind, iast));
+    if (!english) throw Error("Missing translation for " + id);
+    const edition = p?.translator || "Vedānta Timeline";
+    const gloss = glosses.length ? `<details class="sa-gloss verse-readings">
+      <summary>Ānandagiri’s Sanskrit glosses (${glosses.length})</summary>
+      <a href="#" data-thinker-link="anandagiri">Ānandagiri</a>
+      ${glosses.map(([key, text]) => `<p lang="sa"><small>${Number(key.slice(-4))}</small> ${esc(text)}</p>`).join("")}</details>` : "";
+    if (frame) return `<div class="sa-rubric" data-source="${id}"><span lang="sa">${esc(sa)}</span>
+      <span lang="sa-Latn">${esc(iast)}</span><span class="ix-en">${esc(english)}</span></div>`;
+    const loc = id.match(/_V(\d+)/)?.[1];
+    const num = id.startsWith("Ch_") && loc ? id.match(/\d+/g).slice(0,3).map(Number).join(".") : "";
+
+    const byline = root ? `<span class="verse-locus">${num || "Upaniṣad"}</span>`
+      : `<button class="voice-who voice-who-link" type="button" data-thinker="sankara">Śaṅkara</button>${kind.endsWith("avatarika") ? " · Introduction" : ""}`;
+    const credit = root && id.startsWith("Ch_") ? `<span class="sa-author">${esc(edition)}</span>` : "";
+    const body = p.words
+      ? window.GitaReader.interactiveBlock(p.words, english, null, sa, root ? "verse-deva" : "", p.sourceSegments)
+      : pairedText(sa, iast, p, root, esc, opts);
+    return `<div data-source="${id}" class="${root ? "sa-root" : "sa-bhasya voice-block"}">
+      <div class="sa-byline">${byline}${credit}</div>
+      ${body}${p.textualNote && !id.startsWith("Ch_C03_") ? `<p class="sa-variant">${esc(p.textualNote)}</p>` : ""}${gloss}</div>`;
   }
-  const block = (items,cls,title) => items.length ? `<div class="${cls}"><h3><a href="${esc(base)}#${esc(items[0][0])}" target="_blank" rel="noopener">${title}</a></h3>${items.map(row).join("")}</div>` : "";
-  return `<div class="sa-source">${block(roots,"sa-root","Upaniṣad")}${block(prose,"sa-bhasya","Śaṅkara’s commentary")}</div>`;
+  // Keep each verse next to its own commentary, including prefatory remarks
+  // that precede the quoted verse in the edition. Preserve split continuations.
+  const ordered = group.slice();
+  for (const root of roots) {
+    const at = ordered.indexOf(root);
+    if (at >= 0) ordered.splice(at, 1);
+    const preface = ordered.findIndex(r => r[0].startsWith(root[0] + "_I"));
+    ordered.splice(preface >= 0 ? preface : Math.max(0, at), 0, root);
+  }
+  return `<div class="sa-source">${ordered.map(row).join("")}</div>`;
 }
 
-export function mount(host, {parts,part,text,locus}, md, esc) {
+// This existing article annotation is an extract. Bind its word IDs to the
+// exact clause only. The rest of the paragraph remains a passage translation.
+function pairedText(sa, iast, p, root, esc, opts) {
+  let script = esc(sa);
+  let roman = opts.linkifyGlossary(iast);
+  let text = opts.linkifyGlossary(p.english);
+  let scope = "";
+  if (p.clause) {
+    const study = p.wordStudy;
+    const original = study.sourceSegments.map(s => s.text).join("");
+    const translated = study.english.replace(/\{[\d,]+:([^}]*)\}/g, "$1");
+    const lines = document.createElement("div");
+    lines.innerHTML = window.GitaReader.interactiveBlock(p.clause.words, study.english,
+      null, original, "", study.sourceSegments);
+    const ix = lines.firstElementChild;
+    scope = ` data-wscope="${ix.dataset.wscope}"`;
+    script = sa.split(original).map(esc).join(ix.querySelector(".ix-deva").innerHTML);
+    roman = iast.split(study.iast).map(opts.linkifyGlossary).join(ix.querySelector(".ix-pada").innerHTML);
+    text = p.english.split(translated).map(opts.linkifyGlossary).join(ix.querySelector(".ix-en").innerHTML);
+  }
+  return `<div class="ix sa-pair"${scope}>
+    <div class="ix-deva${root ? " verse-deva" : ""}" lang="sa-Deva">${script}</div>
+    <div class="ix-pada" lang="sa-Latn">${roman}</div>
+    <div class="ix-en">${text}</div></div>`;
+}
+
+export function mount(host, {parts,part,text,locus,translations}, md, esc, opts) {
   const el = document.createElement("article");
   el.className = "sa-study";
   el.dataset.articleSlug = "shankara-aurobindo";
   let target;
   if (!part) {
     el.innerHTML = introduction(parts,esc);
+    // Tag prose only. A chapter link must always navigate, even on a term.
+    for (const node of el.querySelectorAll("p,li")) {
+      const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+      const texts = [];
+      while (walker.nextNode()) if (!walker.currentNode.parentElement.closest("a")) texts.push(walker.currentNode);
+      for (const t of texts) {
+        const template = document.createElement("template");
+        template.innerHTML = opts.linkifyGlossary(t.data);
+        t.replaceWith(template.content);
+      }
+    }
   } else {
+    const reader = window.GitaReader;
+    reader.bindWords(el, opts);
     const {rows,notes,source,intro} = text;
     const counts = new Map();
     const entries = notes.map(n => {
@@ -78,60 +174,122 @@ export function mount(host, {parts,part,text,locus}, md, esc) {
     const back = `<a href="${home}">All chapters</a>`;
     el.innerHTML = `<nav>${back} · ${esc(part.label)}</nav><h1>${esc(part.title)}</h1>
       ${intro ? md(intro) : ""}
-      <details class="sa-toc"><summary>Find a passage · ${notes.length}</summary>
+      <details class="sa-toc verse-readings"><summary>Jump to a passage (${notes.length})</summary>
       <ul>${entries.map(e=>`<li>${e.link}</li>`).join("")}</ul></details>
       <div class="sa-options" role="group" aria-label="Reading view"><button type="button">Full text</button><button type="button">English only</button></div>
-      ${entries.map(({note,id,link})=>`<section data-locus="${id}" tabindex="-1">
-        <h2>${link}</h2>${sources(rows,note,source,esc)}
-        <div class="sa-reading"><h3>Our reading</h3>${md(note.reading)}</div>
-        <details class="sa-long"><summary>Full argument and textual notes</summary>${md(note.argument)}</details>
-        <nav>${back} · <a href="${home}/${part.id}">${esc(part.label)} contents</a></nav>
+      <div class="sa-voices" role="group" aria-label="Commentary layers">
+        <span>Show</span>
+        <button class="vchip sa-sankara" type="button" data-layer="sankara"><span class="vdot"></span>Śaṅkara</button>
+        <button class="vchip sa-editor" type="button" data-layer="reading"><span class="vdot"></span>Our reading</button>
+      </div>
+      <p class="sa-help">Tap an underlined word for its meaning or a passage to compare the two texts.</p>
+      ${entries.map(({note,id,link})=>`<section class="verse" data-locus="${id}" tabindex="-1">
+        <header class="verse-head"><h2>${link}</h2><button class="sa-cite" type="button" data-source-key="${esc(note.cite)}" aria-label="View source for ${esc(part.label)} ${esc(note.locus)}">Source</button></header>
+        ${sources(rows,note,translations,esc,opts)}
+        <div class="sa-reading voice-block"><h3 class="voice-who">Our reading</h3>${md(note.reading)}
+          <details class="sa-long verse-readings"><summary>Argument and textual notes</summary><div>${md(note.argument)}</div></details>
+        </div>
       </section>`).join("")}
       ${next ? `<p><a href="${home}/${next.id}">Next · ${esc(next.label)} · ${esc(next.title)}</a></p>` : ""}
-      <p class="sa-credit">Corrected Sanskrit text from <a href="${esc(source)}">Advaita Śāradā, Śṛṅgeri</a>, checked against GRETIL and selected printed readings. <a href="https://github.com/Balbudhi/vedanta-timeline/blob/main/docs/SHANKARA_READING.md">Sources and corrections</a></p>`;
-    for (const section of el.querySelectorAll("section")) {
-      const jump = document.createElement("button");
-      jump.className = "sa-skip";
-      jump.textContent = "Skip to our reading";
-      jump.onclick = () => {
-        const heading = section.querySelector(".sa-reading h3");
-        heading.tabIndex = -1;
-        heading.focus({preventScroll:true});
-        heading.scrollIntoView({block:"start"});
-      };
-      section.querySelector("h2").after(jump);
-    }
+      <p class="sa-credit">English by Vedānta Timeline unless credited otherwise. Corrected Sanskrit text from <a href="${esc(source)}">Advaita Śāradā, Śṛṅgeri</a>, checked against GRETIL and selected printed readings. <a href="https://github.com/Balbudhi/vedanta-timeline/blob/main/docs/SHANKARA_READING.md">Sources and corrections</a></p>`;
     const buttons = el.querySelectorAll(".sa-options button");
     function mode(english) {
+      reader.clearWords();
       englishOnly = english;
       el.classList.toggle("sa-english",english);
       buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(english === (i === 1))));
     }
     buttons.forEach((b,i)=>b.addEventListener("click",()=>mode(i === 1)));
     mode(englishOnly);
+    for (const button of el.querySelectorAll("[data-layer]")) {
+      const layer = button.dataset.layer;
+      const update = () => {
+        const visible = voices.has(layer);
+        el.classList.toggle("sa-hide-" + layer, !visible);
+        button.classList.toggle("is-active", visible);
+        button.setAttribute("aria-pressed", String(visible));
+      };
+      button.onclick = () => {
+        if (voices.has(layer)) voices.delete(layer); else voices.add(layer);
+        update();
+      };
+      update();
+    }
     const toc = el.querySelector(".sa-toc");
-    const sections = [...el.querySelectorAll("section")];
-    target = sections.find(s => s.dataset.locus === locus);
+    target = [...el.querySelectorAll("section")].find(s => s.dataset.locus === locus);
     el.addEventListener("click", event => {
+      const b = event.target.closest("button");
+      const pair = event.target.closest(".sa-pair");
+      if (pair && !event.target.closest("[data-term],.w,.we,.wsg") && !window.getSelection()?.toString()) {
+        event.stopPropagation();
+        reader.comparePassage(pair, [
+          {lang:"sa-Deva", text:pair.querySelector(".ix-deva").textContent},
+          {lang:"sa-Latn", text:pair.querySelector(".ix-pada").textContent},
+          {lang:"en", text:pair.querySelector(".ix-en").textContent}
+        ], event);
+        return;
+      }
+      if (b?.matches(".sa-cite")) return opts.onSource(b.dataset.sourceKey,b);
       const a = event.target.closest("a");
       if (!a || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      if (a.hash === home + "/" + part.id) {
-        event.preventDefault();
-        toc.open = true;
-        toc.querySelector("summary").focus({preventScroll:true});
-        toc.scrollIntoView({block:"start"});
-      } else if (a.hash === location.hash && target) {
+      if (a.hash === location.hash && target) {
         event.preventDefault();
         toc.open = false;
         target.focus({preventScroll:true});
         target.scrollIntoView({block:"start"});
       }
     });
+    el.addEventListener("click", e => {
+      if (e.target.closest(".w,.we,.wsg,.sa-pair")) opts.closePreview();
+    }, true);
+    for (const pair of el.querySelectorAll(".sa-pair")) {
+      pair.tabIndex = 0;
+      pair.setAttribute("aria-label", "Compare Sanskrit and English");
+      pair.setAttribute("role", "group");
+      pair.setAttribute("aria-keyshortcuts", "Enter Space");
+    }
+    for (const phrase of el.querySelectorAll(".we")) {
+      phrase.tabIndex = 0;
+      phrase.setAttribute("role","button");
+    }
   }
+  for (const term of el.querySelectorAll("span.term")) {
+    term.tabIndex = 0;
+    term.setAttribute("role","button");
+  }
+  el.addEventListener("keydown", e => {
+    if (e.target.matches("span.term,.sa-pair") && (e.key === "Enter" || e.key === " ")) {
+      e.preventDefault();
+      e.target.click();
+    }
+  });
   host.replaceChildren(el);
   host.scrollTop = 0;
   const focus = target || el.querySelector("h1");
   focus.tabIndex = -1;
   focus.focus({preventScroll:true});
-  if (target) target.scrollIntoView({block:"start"});
+  if (target) alignPassage(host, el, target);
+}
+
+// Long chapters reflow by many screens as the panel opens and the webfonts
+// replace fallback type. Follow the requested passage only until the reader
+// takes control. Scroll the article pane alone, never an embedding page.
+function alignPassage(host, article, target) {
+  const controller = new AbortController();
+  function stop() {
+    observer.disconnect();
+    controller.abort();
+  }
+  function align() {
+    if (controller.signal.aborted || !article.isConnected) return stop();
+    host.scrollTop += target.getBoundingClientRect().top - host.getBoundingClientRect().top - 8;
+  }
+  const observer = new ResizeObserver(align);
+  for (const event of ["pointerdown", "keydown", "wheel", "touchstart"]) {
+    host.addEventListener(event, stop, {capture:true, passive:true, signal:controller.signal});
+  }
+  observer.observe(article);
+  observer.observe(host);
+  align();
+  document.fonts.ready.then(align);
 }

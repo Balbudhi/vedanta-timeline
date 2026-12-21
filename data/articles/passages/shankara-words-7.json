@@ -1,0 +1,1582 @@
+{
+  "passages": [
+    {
+      "id": "Ch_C07_S24_V01",
+      "words": [
+        {
+          "i": 0,
+          "iast": "yatra",
+          "deva": "यत्र",
+          "gloss": "where",
+          "morph": "indecl. relative adverb",
+          "parts": [
+            {
+              "form": "ya-",
+              "gloss": "which"
+            },
+            {
+              "form": "-tra",
+              "gloss": "in a place"
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "iast": "na",
+          "deva": "न",
+          "gloss": "not",
+          "morph": "indecl. negative particle"
+        },
+        {
+          "i": 2,
+          "iast": "anyat",
+          "deva": "अन्यत्",
+          "gloss": "another thing",
+          "morph": "acc. sg. neut.",
+          "stem": "anya",
+          "sandhi": "na + anyat → nānyat. At the next junction anyat + śṛṇoti → anyac chṛṇoti, while anyat + vijānāti → anyad vijānāti."
+        },
+        {
+          "i": 3,
+          "iast": "paśyati",
+          "deva": "पश्यति",
+          "gloss": "one sees",
+          "morph": "third person singular present active",
+          "parts": [
+            {
+              "form": "paśya-",
+              "gloss": "see"
+            },
+            {
+              "form": "-ti",
+              "gloss": "third person singular"
+            }
+          ]
+        },
+        {
+          "i": 4,
+          "iast": "na",
+          "deva": "न",
+          "gloss": "not",
+          "morph": "indecl. negative particle"
+        },
+        {
+          "i": 5,
+          "iast": "anyat",
+          "deva": "अन्यत्",
+          "gloss": "another thing",
+          "morph": "acc. sg. neut.",
+          "stem": "anya",
+          "sandhi": "na + anyat → nānyat. At the next junction anyat + śṛṇoti → anyac chṛṇoti, while anyat + vijānāti → anyad vijānāti."
+        },
+        {
+          "i": 6,
+          "iast": "śṛṇoti",
+          "deva": "शृणोति",
+          "gloss": "one hears",
+          "morph": "third person singular present active",
+          "parts": [
+            {
+              "form": "√śru",
+              "gloss": "hear"
+            },
+            {
+              "form": "-no-",
+              "gloss": "present stem"
+            },
+            {
+              "form": "-ti",
+              "gloss": "third person singular"
+            }
+          ]
+        },
+        {
+          "i": 7,
+          "iast": "na",
+          "deva": "न",
+          "gloss": "not",
+          "morph": "indecl. negative particle"
+        },
+        {
+          "i": 8,
+          "iast": "anyat",
+          "deva": "अन्यत्",
+          "gloss": "another thing",
+          "morph": "acc. sg. neut.",
+          "stem": "anya",
+          "sandhi": "na + anyat → nānyat. At the next junction anyat + śṛṇoti → anyac chṛṇoti, while anyat + vijānāti → anyad vijānāti."
+        },
+        {
+          "i": 9,
+          "iast": "vijānāti",
+          "deva": "विजानाति",
+          "gloss": "one understands",
+          "morph": "third person singular present active",
+          "parts": [
+            {
+              "form": "vi-",
+              "gloss": "distinctly"
+            },
+            {
+              "form": "jānā-",
+              "gloss": "know"
+            },
+            {
+              "form": "-ti",
+              "gloss": "third person singular"
+            }
+          ]
+        },
+        {
+          "i": 10,
+          "iast": "saḥ",
+          "deva": "सः",
+          "gloss": "that",
+          "morph": "nom. sg. masc.",
+          "note": "Points to bhūmā, a masculine noun.",
+          "sandhi": "saḥ loses its final visarga before a following consonant."
+        },
+        {
+          "i": 11,
+          "iast": "bhūmā",
+          "deva": "भूमा",
+          "gloss": "Fullness",
+          "morph": "nom. sg. masc.",
+          "stem": "bhūman",
+          "note": "Śaṅkara glosses the term at 7.23.1 as great, unsurpassed and abundant."
+        },
+        {
+          "i": 12,
+          "iast": "atha",
+          "deva": "अथ",
+          "gloss": "then, but",
+          "morph": "indecl. connective"
+        },
+        {
+          "i": 13,
+          "iast": "yatra",
+          "deva": "यत्र",
+          "gloss": "where",
+          "morph": "indecl. relative adverb",
+          "parts": [
+            {
+              "form": "ya-",
+              "gloss": "which"
+            },
+            {
+              "form": "-tra",
+              "gloss": "in a place"
+            }
+          ]
+        },
+        {
+          "i": 14,
+          "iast": "anyat",
+          "deva": "अन्यत्",
+          "gloss": "another thing",
+          "morph": "acc. sg. neut.",
+          "stem": "anya",
+          "sandhi": "na + anyat → nānyat. At the next junction anyat + śṛṇoti → anyac chṛṇoti, while anyat + vijānāti → anyad vijānāti."
+        },
+        {
+          "i": 15,
+          "iast": "paśyati",
+          "deva": "पश्यति",
+          "gloss": "one sees",
+          "morph": "third person singular present active",
+          "parts": [
+            {
+              "form": "paśya-",
+              "gloss": "see"
+            },
+            {
+              "form": "-ti",
+              "gloss": "third person singular"
+            }
+          ]
+        },
+        {
+          "i": 16,
+          "iast": "anyat",
+          "deva": "अन्यत्",
+          "gloss": "another thing",
+          "morph": "acc. sg. neut.",
+          "stem": "anya",
+          "sandhi": "na + anyat → nānyat. At the next junction anyat + śṛṇoti → anyac chṛṇoti, while anyat + vijānāti → anyad vijānāti."
+        },
+        {
+          "i": 17,
+          "iast": "śṛṇoti",
+          "deva": "शृणोति",
+          "gloss": "one hears",
+          "morph": "third person singular present active",
+          "parts": [
+            {
+              "form": "√śru",
+              "gloss": "hear"
+            },
+            {
+              "form": "-no-",
+              "gloss": "present stem"
+            },
+            {
+              "form": "-ti",
+              "gloss": "third person singular"
+            }
+          ]
+        },
+        {
+          "i": 18,
+          "iast": "anyat",
+          "deva": "अन्यत्",
+          "gloss": "another thing",
+          "morph": "acc. sg. neut.",
+          "stem": "anya",
+          "sandhi": "na + anyat → nānyat. At the next junction anyat + śṛṇoti → anyac chṛṇoti, while anyat + vijānāti → anyad vijānāti."
+        },
+        {
+          "i": 19,
+          "iast": "vijānāti",
+          "deva": "विजानाति",
+          "gloss": "one understands",
+          "morph": "third person singular present active",
+          "parts": [
+            {
+              "form": "vi-",
+              "gloss": "distinctly"
+            },
+            {
+              "form": "jānā-",
+              "gloss": "know"
+            },
+            {
+              "form": "-ti",
+              "gloss": "third person singular"
+            }
+          ]
+        },
+        {
+          "i": 20,
+          "iast": "tat",
+          "deva": "तत्",
+          "gloss": "that",
+          "morph": "nom. sg. neut.",
+          "sandhi": "The final t becomes d before a vowel and n before m."
+        },
+        {
+          "i": 21,
+          "iast": "alpam",
+          "deva": "अल्पम्",
+          "gloss": "small, limited",
+          "morph": "nom. sg. neut.",
+          "stem": "alpa"
+        },
+        {
+          "i": 22,
+          "iast": "yaḥ",
+          "deva": "यः",
+          "gloss": "what",
+          "morph": "nom. sg. masc. relative pronoun",
+          "sandhi": "yaḥ + vai → yo vai."
+        },
+        {
+          "i": 23,
+          "iast": "vai",
+          "deva": "वै",
+          "gloss": "indeed",
+          "morph": "indecl. emphatic particle"
+        },
+        {
+          "i": 24,
+          "iast": "bhūmā",
+          "deva": "भूमा",
+          "gloss": "Fullness",
+          "morph": "nom. sg. masc.",
+          "stem": "bhūman",
+          "note": "Śaṅkara glosses the term at 7.23.1 as great, unsurpassed and abundant."
+        },
+        {
+          "i": 25,
+          "iast": "tat",
+          "deva": "तत्",
+          "gloss": "that",
+          "morph": "nom. sg. neut.",
+          "sandhi": "The final t becomes d before a vowel and n before m."
+        },
+        {
+          "i": 26,
+          "iast": "amṛtam",
+          "deva": "अमृतम्",
+          "gloss": "immortal",
+          "morph": "nom. sg. neut.",
+          "parts": [
+            {
+              "form": "a-",
+              "gloss": "not"
+            },
+            {
+              "form": "mṛta",
+              "gloss": "dead"
+            }
+          ]
+        },
+        {
+          "i": 27,
+          "iast": "atha",
+          "deva": "अथ",
+          "gloss": "then, but",
+          "morph": "indecl. connective"
+        },
+        {
+          "i": 28,
+          "iast": "yat",
+          "deva": "यत्",
+          "gloss": "what",
+          "morph": "nom. sg. neut. relative pronoun",
+          "sandhi": "yat + alpam → yad alpam."
+        },
+        {
+          "i": 29,
+          "iast": "alpam",
+          "deva": "अल्पम्",
+          "gloss": "small, limited",
+          "morph": "nom. sg. neut.",
+          "stem": "alpa"
+        },
+        {
+          "i": 30,
+          "iast": "tat",
+          "deva": "तत्",
+          "gloss": "that",
+          "morph": "nom. sg. neut.",
+          "sandhi": "The final t becomes d before a vowel and n before m."
+        },
+        {
+          "i": 31,
+          "iast": "martyam",
+          "deva": "मर्त्यम्",
+          "gloss": "mortal",
+          "morph": "nom. sg. neut.",
+          "stem": "martya"
+        },
+        {
+          "i": 32,
+          "iast": "saḥ",
+          "deva": "सः",
+          "gloss": "that",
+          "morph": "nom. sg. masc.",
+          "note": "Points to bhūmā, a masculine noun.",
+          "sandhi": "saḥ loses its final visarga before a following consonant."
+        },
+        {
+          "i": 33,
+          "iast": "bhagavaḥ",
+          "deva": "भगवः",
+          "gloss": "venerable sir",
+          "morph": "voc. sg. masc.",
+          "stem": "bhagavat"
+        },
+        {
+          "i": 34,
+          "iast": "kasmin",
+          "deva": "कस्मिन्",
+          "gloss": "on what",
+          "morph": "loc. sg. interrogative pronoun"
+        },
+        {
+          "i": 35,
+          "iast": "pratiṣṭhitaḥ",
+          "deva": "प्रतिष्ठितः",
+          "gloss": "established",
+          "morph": "nom. sg. masc. past participle",
+          "sandhi": "The final visarga disappears before iti.",
+          "parts": [
+            {
+              "form": "prati-",
+              "gloss": "upon"
+            },
+            {
+              "form": "√sthā",
+              "gloss": "stand"
+            },
+            {
+              "form": "-ta",
+              "gloss": "past participle"
+            }
+          ]
+        },
+        {
+          "i": 36,
+          "iast": "iti",
+          "deva": "इति",
+          "gloss": "thus, marking the end of a quotation",
+          "morph": "indecl. quotation particle"
+        },
+        {
+          "i": 37,
+          "iast": "sve",
+          "deva": "स्वे",
+          "gloss": "its own",
+          "morph": "loc. sg. masc.",
+          "stem": "sva",
+          "karaka": "Qualifies mahimni."
+        },
+        {
+          "i": 38,
+          "iast": "mahimni",
+          "deva": "महिम्नि",
+          "gloss": "on greatness",
+          "morph": "loc. sg. masc.",
+          "stem": "mahiman",
+          "sandhi": "In the final occurrence, mahimni + iti → mahimnīti.",
+          "parts": [
+            {
+              "form": "mahiman",
+              "gloss": "greatness"
+            },
+            {
+              "form": "-i",
+              "gloss": "on"
+            }
+          ]
+        },
+        {
+          "i": 39,
+          "iast": "yadi",
+          "deva": "यदि",
+          "gloss": "if",
+          "morph": "indecl. conditional particle",
+          "note": "Śaṅkara supplies the condition “if you ask for the ultimate truth itself”."
+        },
+        {
+          "i": 40,
+          "iast": "vā",
+          "deva": "वा",
+          "gloss": "or",
+          "morph": "indecl. alternative particle"
+        },
+        {
+          "i": 41,
+          "iast": "na",
+          "deva": "न",
+          "gloss": "not",
+          "morph": "indecl. negative particle"
+        },
+        {
+          "i": 42,
+          "iast": "mahimni",
+          "deva": "महिम्नि",
+          "gloss": "on greatness",
+          "morph": "loc. sg. masc.",
+          "stem": "mahiman",
+          "sandhi": "In the final occurrence, mahimni + iti → mahimnīti.",
+          "parts": [
+            {
+              "form": "mahiman",
+              "gloss": "greatness"
+            },
+            {
+              "form": "-i",
+              "gloss": "on"
+            }
+          ]
+        },
+        {
+          "i": 43,
+          "iast": "iti",
+          "deva": "इति",
+          "gloss": "thus, marking the end of a quotation",
+          "morph": "indecl. quotation particle"
+        }
+      ],
+      "english": "“{0:Where} {3:one sees} {1,2:no other}, {6:hears} {4,5:no other}, {9:understands} {7,8:no other}, {10:that} is {11:Fullness}. {12:But} {13:where} {15:one sees} {14:another}, {17:hears} {16:another}, {19:understands} {18:another}, {20:that} is {21:small}. {22:What} {23:indeed} is {24:Fullness}, {25:that} is {26:immortal}. {27:But} {28:what} is {29:small}, {30:that} is {31:mortal}.”\n\n“{33:Venerable sir}, {34:on what} is {32:that} {35,36:established?”}\n\n“{37,38:On its own greatness}. {39,40:Or else}, {41:not} {42,43:on greatness.”}",
+      "sourceSegments": [
+        {
+          "text": "यत्र ",
+          "word_indices": [
+            0
+          ]
+        },
+        {
+          "text": "नान्यत्पश्यति ",
+          "word_indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "text": "नान्यच्छृणोति ",
+          "word_indices": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "text": "नान्यद्विजानाति ",
+          "word_indices": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "text": "स ",
+          "word_indices": [
+            10
+          ]
+        },
+        {
+          "text": "भूमाथ ",
+          "word_indices": [
+            11,
+            12
+          ]
+        },
+        {
+          "text": "यत्रान्यत्पश्यत्यन्यच्छृणोत्यन्यद्विजानाति ",
+          "word_indices": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        },
+        {
+          "text": "तदल्पं ",
+          "word_indices": [
+            20,
+            21
+          ]
+        },
+        {
+          "text": "यो ",
+          "word_indices": [
+            22
+          ]
+        },
+        {
+          "text": "वै ",
+          "word_indices": [
+            23
+          ]
+        },
+        {
+          "text": "भूमा ",
+          "word_indices": [
+            24
+          ]
+        },
+        {
+          "text": "तदमृतमथ ",
+          "word_indices": [
+            25,
+            26,
+            27
+          ]
+        },
+        {
+          "text": "यदल्पं ",
+          "word_indices": [
+            28,
+            29
+          ]
+        },
+        {
+          "text": "तन्मर्त्यꣳ ",
+          "word_indices": [
+            30,
+            31
+          ]
+        },
+        {
+          "text": "स ",
+          "word_indices": [
+            32
+          ]
+        },
+        {
+          "text": "भगवः ",
+          "word_indices": [
+            33
+          ]
+        },
+        {
+          "text": "कस्मिन्प्रतिष्ठित ",
+          "word_indices": [
+            34,
+            35
+          ]
+        },
+        {
+          "text": "इति ",
+          "word_indices": [
+            36
+          ]
+        },
+        {
+          "text": "स्वे ",
+          "word_indices": [
+            37
+          ]
+        },
+        {
+          "text": "महिम्नि ",
+          "word_indices": [
+            38
+          ]
+        },
+        {
+          "text": "यदि ",
+          "word_indices": [
+            39
+          ]
+        },
+        {
+          "text": "वा ",
+          "word_indices": [
+            40
+          ]
+        },
+        {
+          "text": "न ",
+          "word_indices": [
+            41
+          ]
+        },
+        {
+          "text": "महिम्नीति ॥ १ ॥",
+          "word_indices": [
+            42,
+            43
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Ch_C07_S26_V01",
+      "words": [
+        {
+          "i": 0,
+          "iast": "tasya",
+          "deva": "तस्य",
+          "gloss": "for him",
+          "morph": "gen. sg. masc.",
+          "karaka": "The person for whom all this is from the Self."
+        },
+        {
+          "i": 1,
+          "iast": "ha",
+          "deva": "ह",
+          "gloss": "indeed",
+          "morph": "indecl. particle",
+          "note": "With vai this reinforces the opening statement."
+        },
+        {
+          "i": 2,
+          "iast": "vai",
+          "deva": "वै",
+          "gloss": "indeed",
+          "morph": "indecl. emphatic particle",
+          "sandhi": "vai + etasya → vā etasya.",
+          "note": "With ha this reinforces the opening statement."
+        },
+        {
+          "i": 3,
+          "iast": "etasya",
+          "deva": "एतस्य",
+          "gloss": "this very one",
+          "morph": "gen. sg. masc.",
+          "sandhi": "etasya + evam → etasyaivam."
+        },
+        {
+          "i": 4,
+          "iast": "evam",
+          "deva": "एवम्",
+          "gloss": "thus",
+          "morph": "indecl. adverb"
+        },
+        {
+          "i": 5,
+          "iast": "paśyataḥ",
+          "deva": "पश्यतः",
+          "gloss": "of one who sees",
+          "morph": "gen. sg. masc. present active participle",
+          "parts": [
+            {
+              "form": "paśyat",
+              "gloss": "seeing"
+            },
+            {
+              "form": "-aḥ",
+              "gloss": "of"
+            }
+          ]
+        },
+        {
+          "i": 6,
+          "iast": "evam",
+          "deva": "एवम्",
+          "gloss": "thus",
+          "morph": "indecl. adverb"
+        },
+        {
+          "i": 7,
+          "iast": "manvānasya",
+          "deva": "मन्वानस्य",
+          "gloss": "of one who reflects",
+          "morph": "gen. sg. masc. present middle participle",
+          "sandhi": "manvānasya + evam → manvānasyaivam.",
+          "parts": [
+            {
+              "form": "√man",
+              "gloss": "think"
+            },
+            {
+              "form": "-āna",
+              "gloss": "present middle participle"
+            },
+            {
+              "form": "-sya",
+              "gloss": "of"
+            }
+          ]
+        },
+        {
+          "i": 8,
+          "iast": "evam",
+          "deva": "एवम्",
+          "gloss": "thus",
+          "morph": "indecl. adverb"
+        },
+        {
+          "i": 9,
+          "iast": "vijānataḥ",
+          "deva": "विजानतः",
+          "gloss": "of one who understands",
+          "morph": "gen. sg. masc. present active participle",
+          "parts": [
+            {
+              "form": "vi-",
+              "gloss": "distinctly"
+            },
+            {
+              "form": "jānat",
+              "gloss": "knowing"
+            },
+            {
+              "form": "-aḥ",
+              "gloss": "of"
+            }
+          ]
+        },
+        {
+          "i": 10,
+          "iast": "ātmataḥ",
+          "deva": "आत्मतः",
+          "gloss": "from the Self",
+          "morph": "indecl. with ablative force",
+          "glossaryKey": "atman",
+          "sandhi": "Before a voiced consonant ātmataḥ becomes ātmato. Before a long ā it becomes ātmata. Before a short a it becomes ātmato and the following a is elided.",
+          "parts": [
+            {
+              "form": "ātman",
+              "gloss": "Self"
+            },
+            {
+              "form": "-tas",
+              "gloss": "from"
+            }
+          ]
+        },
+        {
+          "i": 11,
+          "iast": "prāṇaḥ",
+          "deva": "प्राणः",
+          "gloss": "life-breath",
+          "morph": "nom. sg. masc.",
+          "stem": "prāṇa"
+        },
+        {
+          "i": 12,
+          "iast": "ātmataḥ",
+          "deva": "आत्मतः",
+          "gloss": "from the Self",
+          "morph": "indecl. with ablative force",
+          "glossaryKey": "atman",
+          "sandhi": "Before a voiced consonant ātmataḥ becomes ātmato. Before a long ā it becomes ātmata. Before a short a it becomes ātmato and the following a is elided.",
+          "parts": [
+            {
+              "form": "ātman",
+              "gloss": "Self"
+            },
+            {
+              "form": "-tas",
+              "gloss": "from"
+            }
+          ]
+        },
+        {
+          "i": 13,
+          "iast": "āśā",
+          "deva": "आशा",
+          "gloss": "hope",
+          "morph": "nom. sg. fem.",
+          "sandhi": "āśā + ātmataḥ → āśātmataḥ."
+        },
+        {
+          "i": 14,
+          "iast": "ātmataḥ",
+          "deva": "आत्मतः",
+          "gloss": "from the Self",
+          "morph": "indecl. with ablative force",
+          "glossaryKey": "atman",
+          "sandhi": "Before a voiced consonant ātmataḥ becomes ātmato. Before a long ā it becomes ātmata. Before a short a it becomes ātmato and the following a is elided.",
+          "parts": [
+            {
+              "form": "ātman",
+              "gloss": "Self"
+            },
+            {
+              "form": "-tas",
+              "gloss": "from"
+            }
+          ]
+        },
+        {
+          "i": 15,
+          "iast": "smaraḥ",
+          "deva": "स्मरः",
+          "gloss": "memory",
+          "morph": "nom. sg. masc.",
+          "stem": "smara"
+        },
+        {
+          "i": 16,
+          "iast": "ātmataḥ",
+          "deva": "आत्मतः",
+          "gloss": "from the Self",
+          "morph": "indecl. with ablative force",
+          "glossaryKey": "atman",
+          "sandhi": "Before a voiced consonant ātmataḥ becomes ātmato. Before a long ā it becomes ātmata. Before a short a it becomes ātmato and the following a is elided.",
+          "parts": [
+            {
+              "form": "ātman",
+              "gloss": "Self"
+            },
+            {
+              "form": "-tas",
+              "gloss": "from"
+            }
+          ]
+        },
+        {
+          "i": 17,
+          "iast": "ākāśaḥ",
+          "deva": "आकाशः",
+          "gloss": "space",
+          "morph": "nom. sg. masc.",
+          "stem": "ākāśa"
+        },
+        {
+          "i": 18,
+          "iast": "ātmataḥ",
+          "deva": "आत्मतः",
+          "gloss": "from the Self",
+          "morph": "indecl. with ablative force",
+          "glossaryKey": "atman",
+          "sandhi": "Before a voiced consonant ātmataḥ becomes ātmato. Before a long ā it becomes ātmata. Before a short a it becomes ātmato and the following a is elided.",
+          "parts": [
+            {
+              "form": "ātman",
+              "gloss": "Self"
+            },
+            {
+              "form": "-tas",
+              "gloss": "from"
+            }
+          ]
+        },
+        {
+          "i": 19,
+          "iast": "tejaḥ",
+          "deva": "तेजः",
+          "gloss": "fire",
+          "morph": "nom. sg. neut.",
+          "stem": "tejas"
+        },
+        {
+          "i": 20,
+          "iast": "ātmataḥ",
+          "deva": "आत्मतः",
+          "gloss": "from the Self",
+          "morph": "indecl. with ablative force",
+          "glossaryKey": "atman",
+          "sandhi": "Before a voiced consonant ātmataḥ becomes ātmato. Before a long ā it becomes ātmata. Before a short a it becomes ātmato and the following a is elided.",
+          "parts": [
+            {
+              "form": "ātman",
+              "gloss": "Self"
+            },
+            {
+              "form": "-tas",
+              "gloss": "from"
+            }
+          ]
+        },
+        {
+          "i": 21,
+          "iast": "āpaḥ",
+          "deva": "आपः",
+          "gloss": "waters",
+          "morph": "nom. pl. fem.",
+          "stem": "ap"
+        },
+        {
+          "i": 22,
+          "iast": "ātmataḥ",
+          "deva": "आत्मतः",
+          "gloss": "from the Self",
+          "morph": "indecl. with ablative force",
+          "glossaryKey": "atman",
+          "sandhi": "Before a voiced consonant ātmataḥ becomes ātmato. Before a long ā it becomes ātmata. Before a short a it becomes ātmato and the following a is elided.",
+          "parts": [
+            {
+              "form": "ātman",
+              "gloss": "Self"
+            },
+            {
+              "form": "-tas",
+              "gloss": "from"
+            }
+          ]
+        },
+        {
+          "i": 23,
+          "iast": "āvirbhāvatirobhāvau",
+          "deva": "आविर्भावतिरोभावौ",
+          "gloss": "appearance and disappearance",
+          "morph": "nom. du. masc.",
+          "compound": {
+            "type": "dvandva",
+            "vigraha": "āvirbhāvaś ca tirobhāvaś ca"
+          },
+          "sandhi": "The ending au becomes āv before the following ā.",
+          "parts": [
+            {
+              "form": "āvir",
+              "gloss": "into view"
+            },
+            {
+              "form": "bhāva",
+              "gloss": "coming to be"
+            },
+            {
+              "form": "tiras",
+              "gloss": "out of sight"
+            },
+            {
+              "form": "bhāva",
+              "gloss": "coming to be"
+            },
+            {
+              "form": "-au",
+              "gloss": "the two"
+            }
+          ]
+        },
+        {
+          "i": 24,
+          "iast": "ātmataḥ",
+          "deva": "आत्मतः",
+          "gloss": "from the Self",
+          "morph": "indecl. with ablative force",
+          "glossaryKey": "atman",
+          "sandhi": "Before a voiced consonant ātmataḥ becomes ātmato. Before a long ā it becomes ātmata. Before a short a it becomes ātmato and the following a is elided.",
+          "parts": [
+            {
+              "form": "ātman",
+              "gloss": "Self"
+            },
+            {
+              "form": "-tas",
+              "gloss": "from"
+            }
+          ]
+        },
+        {
+          "i": 25,
+          "iast": "annam",
+          "deva": "अन्नम्",
+          "gloss": "food",
+          "morph": "nom. sg. neut.",
+          "stem": "anna"
+        },
+        {
+          "i": 26,
+          "iast": "ātmataḥ",
+          "deva": "आत्मतः",
+          "gloss": "from the Self",
+          "morph": "indecl. with ablative force",
+          "glossaryKey": "atman",
+          "sandhi": "Before a voiced consonant ātmataḥ becomes ātmato. Before a long ā it becomes ātmata. Before a short a it becomes ātmato and the following a is elided.",
+          "parts": [
+            {
+              "form": "ātman",
+              "gloss": "Self"
+            },
+            {
+              "form": "-tas",
+              "gloss": "from"
+            }
+          ]
+        },
+        {
+          "i": 27,
+          "iast": "balam",
+          "deva": "बलम्",
+          "gloss": "strength",
+          "morph": "nom. sg. neut.",
+          "stem": "bala"
+        },
+        {
+          "i": 28,
+          "iast": "ātmataḥ",
+          "deva": "आत्मतः",
+          "gloss": "from the Self",
+          "morph": "indecl. with ablative force",
+          "glossaryKey": "atman",
+          "sandhi": "Before a voiced consonant ātmataḥ becomes ātmato. Before a long ā it becomes ātmata. Before a short a it becomes ātmato and the following a is elided.",
+          "parts": [
+            {
+              "form": "ātman",
+              "gloss": "Self"
+            },
+            {
+              "form": "-tas",
+              "gloss": "from"
+            }
+          ]
+        },
+        {
+          "i": 29,
+          "iast": "vijñānam",
+          "deva": "विज्ञानम्",
+          "gloss": "understanding",
+          "morph": "nom. sg. neut.",
+          "note": "Śaṅkara explains this at 7.7.1 as knowledge of the meaning of scripture.",
+          "parts": [
+            {
+              "form": "vi-",
+              "gloss": "distinctly"
+            },
+            {
+              "form": "jñāna",
+              "gloss": "knowledge"
+            }
+          ]
+        },
+        {
+          "i": 30,
+          "iast": "ātmataḥ",
+          "deva": "आत्मतः",
+          "gloss": "from the Self",
+          "morph": "indecl. with ablative force",
+          "glossaryKey": "atman",
+          "sandhi": "Before a voiced consonant ātmataḥ becomes ātmato. Before a long ā it becomes ātmata. Before a short a it becomes ātmato and the following a is elided.",
+          "parts": [
+            {
+              "form": "ātman",
+              "gloss": "Self"
+            },
+            {
+              "form": "-tas",
+              "gloss": "from"
+            }
+          ]
+        },
+        {
+          "i": 31,
+          "iast": "dhyānam",
+          "deva": "ध्यानम्",
+          "gloss": "meditation",
+          "morph": "nom. sg. neut.",
+          "stem": "dhyāna",
+          "glossaryKey": "dhyana"
+        },
+        {
+          "i": 32,
+          "iast": "ātmataḥ",
+          "deva": "आत्मतः",
+          "gloss": "from the Self",
+          "morph": "indecl. with ablative force",
+          "glossaryKey": "atman",
+          "sandhi": "Before a voiced consonant ātmataḥ becomes ātmato. Before a long ā it becomes ātmata. Before a short a it becomes ātmato and the following a is elided.",
+          "parts": [
+            {
+              "form": "ātman",
+              "gloss": "Self"
+            },
+            {
+              "form": "-tas",
+              "gloss": "from"
+            }
+          ]
+        },
+        {
+          "i": 33,
+          "iast": "cittam",
+          "deva": "चित्तम्",
+          "gloss": "discernment",
+          "morph": "nom. sg. neut.",
+          "stem": "citta",
+          "glossaryKey": "citta",
+          "note": "At 7.5.1 Śaṅkara speaks of taking heed of what the occasion calls for."
+        },
+        {
+          "i": 34,
+          "iast": "ātmataḥ",
+          "deva": "आत्मतः",
+          "gloss": "from the Self",
+          "morph": "indecl. with ablative force",
+          "glossaryKey": "atman",
+          "sandhi": "Before a voiced consonant ātmataḥ becomes ātmato. Before a long ā it becomes ātmata. Before a short a it becomes ātmato and the following a is elided.",
+          "parts": [
+            {
+              "form": "ātman",
+              "gloss": "Self"
+            },
+            {
+              "form": "-tas",
+              "gloss": "from"
+            }
+          ]
+        },
+        {
+          "i": 35,
+          "iast": "saṅkalpaḥ",
+          "deva": "सङ्कल्पः",
+          "gloss": "resolve",
+          "morph": "nom. sg. masc.",
+          "stem": "saṅkalpa"
+        },
+        {
+          "i": 36,
+          "iast": "ātmataḥ",
+          "deva": "आत्मतः",
+          "gloss": "from the Self",
+          "morph": "indecl. with ablative force",
+          "glossaryKey": "atman",
+          "sandhi": "Before a voiced consonant ātmataḥ becomes ātmato. Before a long ā it becomes ātmata. Before a short a it becomes ātmato and the following a is elided.",
+          "parts": [
+            {
+              "form": "ātman",
+              "gloss": "Self"
+            },
+            {
+              "form": "-tas",
+              "gloss": "from"
+            }
+          ]
+        },
+        {
+          "i": 37,
+          "iast": "manaḥ",
+          "deva": "मनः",
+          "gloss": "mind",
+          "morph": "nom. sg. neut.",
+          "stem": "manas",
+          "glossaryKey": "manas"
+        },
+        {
+          "i": 38,
+          "iast": "ātmataḥ",
+          "deva": "आत्मतः",
+          "gloss": "from the Self",
+          "morph": "indecl. with ablative force",
+          "glossaryKey": "atman",
+          "sandhi": "Before a voiced consonant ātmataḥ becomes ātmato. Before a long ā it becomes ātmata. Before a short a it becomes ātmato and the following a is elided.",
+          "parts": [
+            {
+              "form": "ātman",
+              "gloss": "Self"
+            },
+            {
+              "form": "-tas",
+              "gloss": "from"
+            }
+          ]
+        },
+        {
+          "i": 39,
+          "iast": "vāk",
+          "deva": "वाक्",
+          "gloss": "speech",
+          "morph": "nom. sg. fem.",
+          "stem": "vāc",
+          "sandhi": "vāk + ātmataḥ → vāg ātmataḥ."
+        },
+        {
+          "i": 40,
+          "iast": "ātmataḥ",
+          "deva": "आत्मतः",
+          "gloss": "from the Self",
+          "morph": "indecl. with ablative force",
+          "glossaryKey": "atman",
+          "sandhi": "Before a voiced consonant ātmataḥ becomes ātmato. Before a long ā it becomes ātmata. Before a short a it becomes ātmato and the following a is elided.",
+          "parts": [
+            {
+              "form": "ātman",
+              "gloss": "Self"
+            },
+            {
+              "form": "-tas",
+              "gloss": "from"
+            }
+          ]
+        },
+        {
+          "i": 41,
+          "iast": "nāma",
+          "deva": "नाम",
+          "gloss": "name",
+          "morph": "nom. sg. neut.",
+          "stem": "nāman",
+          "sandhi": "nāma + ātmataḥ → nāmātmataḥ."
+        },
+        {
+          "i": 42,
+          "iast": "ātmataḥ",
+          "deva": "आत्मतः",
+          "gloss": "from the Self",
+          "morph": "indecl. with ablative force",
+          "glossaryKey": "atman",
+          "sandhi": "Before a voiced consonant ātmataḥ becomes ātmato. Before a long ā it becomes ātmata. Before a short a it becomes ātmato and the following a is elided.",
+          "parts": [
+            {
+              "form": "ātman",
+              "gloss": "Self"
+            },
+            {
+              "form": "-tas",
+              "gloss": "from"
+            }
+          ]
+        },
+        {
+          "i": 43,
+          "iast": "mantrāḥ",
+          "deva": "मन्त्राः",
+          "gloss": "mantras",
+          "morph": "nom. pl. masc.",
+          "stem": "mantra"
+        },
+        {
+          "i": 44,
+          "iast": "ātmataḥ",
+          "deva": "आत्मतः",
+          "gloss": "from the Self",
+          "morph": "indecl. with ablative force",
+          "glossaryKey": "atman",
+          "sandhi": "Before a voiced consonant ātmataḥ becomes ātmato. Before a long ā it becomes ātmata. Before a short a it becomes ātmato and the following a is elided.",
+          "parts": [
+            {
+              "form": "ātman",
+              "gloss": "Self"
+            },
+            {
+              "form": "-tas",
+              "gloss": "from"
+            }
+          ]
+        },
+        {
+          "i": 45,
+          "iast": "karmāṇi",
+          "deva": "कर्माणि",
+          "gloss": "rites",
+          "morph": "nom. pl. neut.",
+          "stem": "karman",
+          "glossaryKey": "karma",
+          "sandhi": "Final i becomes y before ā."
+        },
+        {
+          "i": 46,
+          "iast": "ātmataḥ",
+          "deva": "आत्मतः",
+          "gloss": "from the Self",
+          "morph": "indecl. with ablative force",
+          "glossaryKey": "atman",
+          "sandhi": "Before a voiced consonant ātmataḥ becomes ātmato. Before a long ā it becomes ātmata. Before a short a it becomes ātmato and the following a is elided.",
+          "parts": [
+            {
+              "form": "ātman",
+              "gloss": "Self"
+            },
+            {
+              "form": "-tas",
+              "gloss": "from"
+            }
+          ]
+        },
+        {
+          "i": 47,
+          "iast": "eva",
+          "deva": "एव",
+          "gloss": "alone",
+          "morph": "indecl. restrictive particle",
+          "sandhi": "eva + idam → evedam."
+        },
+        {
+          "i": 48,
+          "iast": "idam",
+          "deva": "इदम्",
+          "gloss": "this",
+          "morph": "nom. sg. neut."
+        },
+        {
+          "i": 49,
+          "iast": "sarvam",
+          "deva": "सर्वम्",
+          "gloss": "all",
+          "morph": "nom. sg. neut."
+        },
+        {
+          "i": 50,
+          "iast": "iti",
+          "deva": "इति",
+          "gloss": "thus, marking the close of the statement",
+          "morph": "indecl. quotation particle"
+        }
+      ],
+      "english": "{0:For him} {1,2:indeed}, {3:for this very one} {5:who sees} {4:thus}, {7:reflects} {6:thus} and {9:understands} {8:thus}, {11:life-breath} is {10:from the Self}, {13:hope} {12:from the Self}, {15:memory} {14:from the Self}, {17:space} {16:from the Self}, {19:fire} {18:from the Self}, {21:waters} {20:from the Self}, {23:appearance and disappearance} {22:from the Self}, {25:food} {24:from the Self}, {27:strength} {26:from the Self}, {29:understanding} {28:from the Self}, {31:meditation} {30:from the Self}, {33:discernment} {32:from the Self}, {35:resolve} {34:from the Self}, {37:mind} {36:from the Self}, {39:speech} {38:from the Self}, {41:name} {40:from the Self}, {43:mantras} {42:from the Self}, {45:rites} {44:from the Self}. {49:All} {48:this} is {46:from the Self} {47,50:alone.}",
+      "sourceSegments": [
+        {
+          "text": "तस्य ",
+          "word_indices": [
+            0
+          ]
+        },
+        {
+          "text": "ह ",
+          "word_indices": [
+            1
+          ]
+        },
+        {
+          "text": "वा ",
+          "word_indices": [
+            2
+          ]
+        },
+        {
+          "text": "एतस्यैवं ",
+          "word_indices": [
+            3,
+            4
+          ]
+        },
+        {
+          "text": "पश्यत ",
+          "word_indices": [
+            5
+          ]
+        },
+        {
+          "text": "एवं ",
+          "word_indices": [
+            6
+          ]
+        },
+        {
+          "text": "मन्वानस्यैवं ",
+          "word_indices": [
+            7,
+            8
+          ]
+        },
+        {
+          "text": "विजानत ",
+          "word_indices": [
+            9
+          ]
+        },
+        {
+          "text": "आत्मतः ",
+          "word_indices": [
+            10
+          ]
+        },
+        {
+          "text": "प्राण ",
+          "word_indices": [
+            11
+          ]
+        },
+        {
+          "text": "आत्मत ",
+          "word_indices": [
+            12
+          ]
+        },
+        {
+          "text": "आशात्मतः ",
+          "word_indices": [
+            13,
+            14
+          ]
+        },
+        {
+          "text": "स्मर ",
+          "word_indices": [
+            15
+          ]
+        },
+        {
+          "text": "आत्मत ",
+          "word_indices": [
+            16
+          ]
+        },
+        {
+          "text": "आकाश ",
+          "word_indices": [
+            17
+          ]
+        },
+        {
+          "text": "आत्मतस्तेज ",
+          "word_indices": [
+            18,
+            19
+          ]
+        },
+        {
+          "text": "आत्मत ",
+          "word_indices": [
+            20
+          ]
+        },
+        {
+          "text": "आप ",
+          "word_indices": [
+            21
+          ]
+        },
+        {
+          "text": "आत्मत ",
+          "word_indices": [
+            22
+          ]
+        },
+        {
+          "text": "आविर्भावतिरोभावावात्मतोऽन्नमात्मतो ",
+          "word_indices": [
+            23,
+            24,
+            25,
+            26
+          ]
+        },
+        {
+          "text": "बलमात्मतो ",
+          "word_indices": [
+            27,
+            28
+          ]
+        },
+        {
+          "text": "विज्ञानमात्मतो ",
+          "word_indices": [
+            29,
+            30
+          ]
+        },
+        {
+          "text": "ध्यानमात्मतश्चित्तमात्मतः ",
+          "word_indices": [
+            31,
+            32,
+            33,
+            34
+          ]
+        },
+        {
+          "text": "सङ्कल्प ",
+          "word_indices": [
+            35
+          ]
+        },
+        {
+          "text": "आत्मतो ",
+          "word_indices": [
+            36
+          ]
+        },
+        {
+          "text": "मन ",
+          "word_indices": [
+            37
+          ]
+        },
+        {
+          "text": "आत्मतो ",
+          "word_indices": [
+            38
+          ]
+        },
+        {
+          "text": "वागात्मतो ",
+          "word_indices": [
+            39,
+            40
+          ]
+        },
+        {
+          "text": "नामात्मतो ",
+          "word_indices": [
+            41,
+            42
+          ]
+        },
+        {
+          "text": "मन्त्रा ",
+          "word_indices": [
+            43
+          ]
+        },
+        {
+          "text": "आत्मतः ",
+          "word_indices": [
+            44
+          ]
+        },
+        {
+          "text": "कर्माण्यात्मत ",
+          "word_indices": [
+            45,
+            46
+          ]
+        },
+        {
+          "text": "एवेदं ",
+          "word_indices": [
+            47,
+            48
+          ]
+        },
+        {
+          "text": "सर्वमिति ॥ १ ॥",
+          "word_indices": [
+            49,
+            50
+          ]
+        }
+      ]
+    }
+  ]
+}

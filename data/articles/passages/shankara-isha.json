@@ -1,0 +1,4430 @@
+{
+  "passages": [
+    {
+      "id": "IS_C01_V01",
+      "words": [
+        {
+          "i": 0,
+          "iast": "īśā",
+          "deva": "ईशा",
+          "gloss": "by the Lord",
+          "morph": "instr. sg. masc.",
+          "parts": [
+            {
+              "form": "īś",
+              "gloss": "Lord"
+            },
+            {
+              "form": "-ā",
+              "gloss": "by"
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "iast": "vāsyam",
+          "deva": "वास्यम्",
+          "gloss": "to be covered",
+          "morph": "nom. sg. neut. gerundive",
+          "note": "Śaṅkara glosses this as ācchādanīyam, “to be covered”."
+        },
+        {
+          "i": 2,
+          "iast": "idam",
+          "deva": "इदम्",
+          "gloss": "this",
+          "morph": "nom. sg. neut."
+        },
+        {
+          "i": 3,
+          "iast": "sarvam",
+          "deva": "सर्वम्",
+          "gloss": "all",
+          "morph": "nom. sg. neut."
+        },
+        {
+          "i": 4,
+          "iast": "yat",
+          "deva": "यत्",
+          "gloss": "that which",
+          "morph": "nom. sg. neut."
+        },
+        {
+          "i": 5,
+          "iast": "kim",
+          "deva": "किम्",
+          "gloss": "anything",
+          "morph": "nom. sg. neut.",
+          "sandhi": "kim + ca → kiṃca."
+        },
+        {
+          "i": 6,
+          "iast": "ca",
+          "deva": "च",
+          "gloss": "ever",
+          "morph": "indecl.",
+          "note": "With yat kim the phrase means “whatever”."
+        },
+        {
+          "i": 7,
+          "iast": "jagatyām",
+          "deva": "जगत्याम्",
+          "gloss": "in the world",
+          "morph": "loc. sg. fem.",
+          "note": "Śaṅkara takes jagatī as the earth and extends the example to all name, form and action."
+        },
+        {
+          "i": 8,
+          "iast": "jagat",
+          "deva": "जगत्",
+          "gloss": "what moves",
+          "morph": "nom. sg. neut."
+        },
+        {
+          "i": 9,
+          "iast": "tena",
+          "deva": "तेन",
+          "gloss": "by that",
+          "morph": "instr. sg. neut."
+        },
+        {
+          "i": 10,
+          "iast": "tyaktena",
+          "deva": "त्यक्तेन",
+          "gloss": "by renunciation",
+          "morph": "instr. sg. neut. past participle",
+          "parts": [
+            {
+              "form": "√tyaj",
+              "gloss": "leave behind"
+            },
+            {
+              "form": "-ta",
+              "gloss": "past participle"
+            }
+          ],
+          "note": "Literally “by what is relinquished”. Śaṅkara expressly reads tyāgena, “by renunciation”."
+        },
+        {
+          "i": 11,
+          "iast": "bhuñjīthāḥ",
+          "deva": "भुञ्जीथाः",
+          "gloss": "you should protect yourself",
+          "morph": "second person singular optative middle",
+          "sandhi": "bhuñjīthāḥ + mā → bhuñjīthā mā.",
+          "note": "Śaṅkara glosses this as pālayethāḥ, “you should protect”."
+        },
+        {
+          "i": 12,
+          "iast": "mā",
+          "deva": "मा",
+          "gloss": "do not",
+          "morph": "indecl. prohibitive particle"
+        },
+        {
+          "i": 13,
+          "iast": "gṛdhaḥ",
+          "deva": "गृधः",
+          "gloss": "covet",
+          "morph": "second person singular with prohibitive mā"
+        },
+        {
+          "i": 14,
+          "iast": "kasya",
+          "deva": "कस्य",
+          "gloss": "whose",
+          "morph": "gen. sg. masc. or neut.",
+          "note": "Śaṅkara also allows the question “Whose indeed is wealth?”"
+        },
+        {
+          "i": 15,
+          "iast": "svit",
+          "deva": "स्वित्",
+          "gloss": "at all",
+          "morph": "indecl. particle",
+          "sandhi": "svit + dhanam → svid dhanam."
+        },
+        {
+          "i": 16,
+          "iast": "dhanam",
+          "deva": "धनम्",
+          "gloss": "wealth",
+          "morph": "acc. sg. neut.",
+          "note": "In the alternative question the form is nominative."
+        }
+      ],
+      "english": "{0:By the Lord} {3:all} {2:this} {1:is to be covered}, {4,5,6:whatever} {8:moves} {7:in the world}. {9:By that} {10:renunciation} {11:you should protect yourself}. {12:Do not} {13:covet} {14,15:anyone’s} {16:wealth}.",
+      "sourceSegments": [
+        {
+          "text": "ईशा ",
+          "word_indices": [
+            0
+          ]
+        },
+        {
+          "text": "वास्यमिदं ",
+          "word_indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "text": "सर्वं ",
+          "word_indices": [
+            3
+          ]
+        },
+        {
+          "text": "यत्किंच ",
+          "word_indices": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "text": "जगत्यां ",
+          "word_indices": [
+            7
+          ]
+        },
+        {
+          "text": "जगत् । ",
+          "word_indices": [
+            8
+          ]
+        },
+        {
+          "text": "तेन ",
+          "word_indices": [
+            9
+          ]
+        },
+        {
+          "text": "त्यक्तेन ",
+          "word_indices": [
+            10
+          ]
+        },
+        {
+          "text": "भुञ्जीथा ",
+          "word_indices": [
+            11
+          ]
+        },
+        {
+          "text": "मा ",
+          "word_indices": [
+            12
+          ]
+        },
+        {
+          "text": "गृधः ",
+          "word_indices": [
+            13
+          ]
+        },
+        {
+          "text": "कस्य ",
+          "word_indices": [
+            14
+          ]
+        },
+        {
+          "text": "स्विद्धनम् ॥ १ ॥",
+          "word_indices": [
+            15,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IS_C01_V02",
+      "words": [
+        {
+          "i": 0,
+          "iast": "kurvan",
+          "deva": "कुर्वन्",
+          "gloss": "doing",
+          "morph": "nom. sg. masc. present participle",
+          "parts": [
+            {
+              "form": "√kṛ",
+              "gloss": "do"
+            },
+            {
+              "form": "-at",
+              "gloss": "present participle"
+            }
+          ],
+          "sandhi": "kurvan + eva → kurvann eva."
+        },
+        {
+          "i": 1,
+          "iast": "eva",
+          "deva": "एव",
+          "gloss": "alone",
+          "morph": "indecl.",
+          "sandhi": "eva + iha → eveha (6.1.87).",
+          "note": "Restricts the way of living to one in which works are performed."
+        },
+        {
+          "i": 2,
+          "iast": "iha",
+          "deva": "इह",
+          "gloss": "here",
+          "morph": "indecl."
+        },
+        {
+          "i": 3,
+          "iast": "karmāṇi",
+          "deva": "कर्माणि",
+          "gloss": "works",
+          "morph": "acc. pl. neut.",
+          "parts": [
+            {
+              "form": "karman",
+              "gloss": "action"
+            },
+            {
+              "form": "-i",
+              "gloss": "neuter plural"
+            }
+          ],
+          "note": "Śaṅkara specifies rites such as the fire offering.",
+          "glossaryKey": "karma"
+        },
+        {
+          "i": 4,
+          "iast": "jijīviṣet",
+          "deva": "जिजीविषेत्",
+          "gloss": "one should wish to live",
+          "morph": "third person singular desiderative optative",
+          "parts": [
+            {
+              "form": "ji-",
+              "gloss": "repeated syllable"
+            },
+            {
+              "form": "√jīv",
+              "gloss": "live"
+            },
+            {
+              "form": "-iṣa",
+              "gloss": "desire to"
+            }
+          ],
+          "sandhi": "jijīviṣet + śatam → jijīviṣec chatam."
+        },
+        {
+          "i": 5,
+          "iast": "śatam",
+          "deva": "शतम्",
+          "gloss": "a hundred",
+          "morph": "acc. sg. neut."
+        },
+        {
+          "i": 6,
+          "iast": "samāḥ",
+          "deva": "समाः",
+          "gloss": "years",
+          "morph": "acc. pl. fem. duration of time"
+        },
+        {
+          "i": 7,
+          "iast": "evam",
+          "deva": "एवम्",
+          "gloss": "thus",
+          "morph": "indecl."
+        },
+        {
+          "i": 8,
+          "iast": "tvayi",
+          "deva": "त्वयि",
+          "gloss": "in your case",
+          "morph": "loc. sg. second person"
+        },
+        {
+          "i": 9,
+          "iast": "na",
+          "deva": "न",
+          "gloss": "no",
+          "morph": "indecl.",
+          "sandhi": "na + anyathā → nānyathā (6.1.101)."
+        },
+        {
+          "i": 10,
+          "iast": "anyathā",
+          "deva": "अन्यथा",
+          "gloss": "otherwise",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "anya",
+              "gloss": "other"
+            },
+            {
+              "form": "-thā",
+              "gloss": "in a manner"
+            }
+          ],
+          "sandhi": "anyathā + itaḥ → anyathetaḥ (6.1.87)."
+        },
+        {
+          "i": 11,
+          "iast": "itaḥ",
+          "deva": "इतः",
+          "gloss": "than this",
+          "morph": "indecl.",
+          "sandhi": "itaḥ + asti → ito ’sti."
+        },
+        {
+          "i": 12,
+          "iast": "asti",
+          "deva": "अस्ति",
+          "gloss": "there is",
+          "morph": "third person singular present",
+          "parts": [
+            {
+              "form": "√as",
+              "gloss": "be"
+            },
+            {
+              "form": "-ti",
+              "gloss": "third person singular"
+            }
+          ]
+        },
+        {
+          "i": 13,
+          "iast": "na",
+          "deva": "न",
+          "gloss": "not",
+          "morph": "indecl."
+        },
+        {
+          "i": 14,
+          "iast": "karma",
+          "deva": "कर्म",
+          "gloss": "action",
+          "morph": "nom. sg. neut.",
+          "glossaryKey": "karma"
+        },
+        {
+          "i": 15,
+          "iast": "lipyate",
+          "deva": "लिप्यते",
+          "gloss": "clings",
+          "morph": "third person singular present passive",
+          "parts": [
+            {
+              "form": "√lip",
+              "gloss": "smear"
+            },
+            {
+              "form": "-ya",
+              "gloss": "passive"
+            },
+            {
+              "form": "-te",
+              "gloss": "third person singular"
+            }
+          ]
+        },
+        {
+          "i": 16,
+          "iast": "nare",
+          "deva": "नरे",
+          "gloss": "to a person",
+          "morph": "loc. sg. masc.",
+          "parts": [
+            {
+              "form": "nara",
+              "gloss": "person"
+            },
+            {
+              "form": "-e",
+              "gloss": "in, upon"
+            }
+          ]
+        }
+      ],
+      "english": "{0:Doing} {3:works} {1:alone} {2:here}, {4:one should wish to live} {5:a hundred} {6:years}. {7:Thus} {8:for you}, {12:there is} {9:no} {10:other way} {11:than this}. {14:Action} {13:does not} {15:cling} {16:to a person}.",
+      "sourceSegments": [
+        {
+          "text": "कुर्वन्नेवेह ",
+          "word_indices": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "text": "कर्माणि ",
+          "word_indices": [
+            3
+          ]
+        },
+        {
+          "text": "जिजीविषेच्छतं ",
+          "word_indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "text": "समाः । ",
+          "word_indices": [
+            6
+          ]
+        },
+        {
+          "text": "एवं ",
+          "word_indices": [
+            7
+          ]
+        },
+        {
+          "text": "त्वयि ",
+          "word_indices": [
+            8
+          ]
+        },
+        {
+          "text": "नान्यथेतोऽस्ति ",
+          "word_indices": [
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "text": "न ",
+          "word_indices": [
+            13
+          ]
+        },
+        {
+          "text": "कर्म ",
+          "word_indices": [
+            14
+          ]
+        },
+        {
+          "text": "लिप्यते ",
+          "word_indices": [
+            15
+          ]
+        },
+        {
+          "text": "नरे ॥ २ ॥",
+          "word_indices": [
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IS_C01_V03",
+      "words": [
+        {
+          "i": 0,
+          "iast": "asuryāḥ",
+          "deva": "असुर्याः",
+          "gloss": "belonging to the Asuras",
+          "morph": "nom. pl. masc.",
+          "note": "Śaṅkara includes even the gods when compared with the nondual Self."
+        },
+        {
+          "i": 1,
+          "iast": "nāma",
+          "deva": "नाम",
+          "gloss": "by name",
+          "morph": "indecl."
+        },
+        {
+          "i": 2,
+          "iast": "te",
+          "deva": "ते",
+          "gloss": "those",
+          "morph": "nom. pl. masc."
+        },
+        {
+          "i": 3,
+          "iast": "lokāḥ",
+          "deva": "लोकाः",
+          "gloss": "worlds",
+          "morph": "nom. pl. masc.",
+          "note": "Śaṅkara explains these worlds as births in which the effects of works are experienced."
+        },
+        {
+          "i": 4,
+          "iast": "andhena",
+          "deva": "अन्धेन",
+          "gloss": "with blind",
+          "morph": "instr. sg. neut."
+        },
+        {
+          "i": 5,
+          "iast": "tamasā",
+          "deva": "तमसा",
+          "gloss": "with darkness",
+          "morph": "instr. sg. neut.",
+          "parts": [
+            {
+              "form": "tamas",
+              "gloss": "darkness"
+            },
+            {
+              "form": "-ā",
+              "gloss": "with"
+            }
+          ]
+        },
+        {
+          "i": 6,
+          "iast": "vṛtāḥ",
+          "deva": "वृताः",
+          "gloss": "covered",
+          "morph": "nom. pl. masc. past participle",
+          "parts": [
+            {
+              "form": "√vṛ",
+              "gloss": "cover"
+            },
+            {
+              "form": "-ta",
+              "gloss": "past participle"
+            }
+          ]
+        },
+        {
+          "i": 7,
+          "iast": "tān",
+          "deva": "तान्",
+          "gloss": "to them",
+          "morph": "acc. pl. masc.",
+          "sandhi": "tān + te → tāṃs te."
+        },
+        {
+          "i": 8,
+          "iast": "te",
+          "deva": "ते",
+          "gloss": "those",
+          "morph": "nom. pl. masc."
+        },
+        {
+          "i": 9,
+          "iast": "pretya",
+          "deva": "प्रेत्य",
+          "gloss": "having departed",
+          "morph": "absolutive",
+          "parts": [
+            {
+              "form": "pra-",
+              "gloss": "away"
+            },
+            {
+              "form": "√i",
+              "gloss": "go"
+            },
+            {
+              "form": "-ya",
+              "gloss": "having done"
+            }
+          ],
+          "sandhi": "pretya + abhigacchanti → pretyābhigacchanti (6.1.101)."
+        },
+        {
+          "i": 10,
+          "iast": "abhigacchanti",
+          "deva": "अभिगच्छन्ति",
+          "gloss": "go to",
+          "morph": "third person plural present",
+          "parts": [
+            {
+              "form": "abhi-",
+              "gloss": "toward"
+            },
+            {
+              "form": "gaccha",
+              "gloss": "go"
+            },
+            {
+              "form": "-anti",
+              "gloss": "third person plural"
+            }
+          ]
+        },
+        {
+          "i": 11,
+          "iast": "ye",
+          "deva": "ये",
+          "gloss": "who",
+          "morph": "nom. pl. masc."
+        },
+        {
+          "i": 12,
+          "iast": "ke",
+          "deva": "के",
+          "gloss": "any",
+          "morph": "nom. pl. masc."
+        },
+        {
+          "i": 13,
+          "iast": "ca",
+          "deva": "च",
+          "gloss": "ever",
+          "morph": "indecl.",
+          "sandhi": "ca + ātmahanaḥ → cātmahanaḥ (6.1.101)."
+        },
+        {
+          "i": 14,
+          "iast": "ātmahanaḥ",
+          "deva": "आत्महनः",
+          "gloss": "slayers of the Self",
+          "morph": "nom. pl. masc.",
+          "parts": [
+            {
+              "form": "ātman",
+              "gloss": "Self"
+            },
+            {
+              "form": "han",
+              "gloss": "killing"
+            }
+          ],
+          "note": "Śaṅkara means that ignorance conceals the Self.",
+          "glossaryKey": "atman"
+        },
+        {
+          "i": 15,
+          "iast": "janāḥ",
+          "deva": "जनाः",
+          "gloss": "people",
+          "morph": "nom. pl. masc."
+        }
+      ],
+      "english": "{2:Those} {3:worlds}, {6:covered} {4:with blind} {5:darkness}, {1:are called} {0:the worlds of the Asuras}. {9:On departing}, {11,12,13:all} {8:those} {15:people} [who are] {14:slayers of the Self} {10:go to} {7:them}.",
+      "sourceSegments": [
+        {
+          "text": "असुर्या ",
+          "word_indices": [
+            0
+          ]
+        },
+        {
+          "text": "नाम ",
+          "word_indices": [
+            1
+          ]
+        },
+        {
+          "text": "ते ",
+          "word_indices": [
+            2
+          ]
+        },
+        {
+          "text": "लोका ",
+          "word_indices": [
+            3
+          ]
+        },
+        {
+          "text": "अन्धेन ",
+          "word_indices": [
+            4
+          ]
+        },
+        {
+          "text": "तमसा ",
+          "word_indices": [
+            5
+          ]
+        },
+        {
+          "text": "वृताः । ",
+          "word_indices": [
+            6
+          ]
+        },
+        {
+          "text": "तांस्ते ",
+          "word_indices": [
+            7,
+            8
+          ]
+        },
+        {
+          "text": "प्रेत्याभिगच्छन्ति ",
+          "word_indices": [
+            9,
+            10
+          ]
+        },
+        {
+          "text": "ये ",
+          "word_indices": [
+            11
+          ]
+        },
+        {
+          "text": "के ",
+          "word_indices": [
+            12
+          ]
+        },
+        {
+          "text": "चात्महनो ",
+          "word_indices": [
+            13,
+            14
+          ]
+        },
+        {
+          "text": "जनाः ॥ ३ ॥",
+          "word_indices": [
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IS_C01_V04",
+      "words": [
+        {
+          "i": 0,
+          "iast": "anejat",
+          "deva": "अनेजत्",
+          "gloss": "unmoving",
+          "morph": "nom. sg. neut. present participle",
+          "parts": [
+            {
+              "form": "an-",
+              "gloss": "not"
+            },
+            {
+              "form": "ejat",
+              "gloss": "moving"
+            }
+          ],
+          "sandhi": "anejat + ekam → anejad ekam."
+        },
+        {
+          "i": 1,
+          "iast": "ekam",
+          "deva": "एकम्",
+          "gloss": "the One",
+          "morph": "nom. sg. neut."
+        },
+        {
+          "i": 2,
+          "iast": "manasaḥ",
+          "deva": "मनसः",
+          "gloss": "than mind",
+          "morph": "abl. sg. neut. comparison",
+          "sandhi": "manasaḥ + javīyaḥ → manaso javīyaḥ.",
+          "glossaryKey": "manas"
+        },
+        {
+          "i": 3,
+          "iast": "javīyaḥ",
+          "deva": "जवीयः",
+          "gloss": "swifter",
+          "morph": "nom. sg. neut. comparative"
+        },
+        {
+          "i": 4,
+          "iast": "na",
+          "deva": "न",
+          "gloss": "not",
+          "morph": "indecl.",
+          "sandhi": "na + enat → nainat (6.1.88)."
+        },
+        {
+          "i": 5,
+          "iast": "enat",
+          "deva": "एनत्",
+          "gloss": "it",
+          "morph": "acc. sg. neut."
+        },
+        {
+          "i": 6,
+          "iast": "devāḥ",
+          "deva": "देवाः",
+          "gloss": "the gods",
+          "morph": "nom. pl. masc.",
+          "note": "Śaṅkara understands the sensory powers."
+        },
+        {
+          "i": 7,
+          "iast": "āpnuvan",
+          "deva": "आप्नुवन्",
+          "gloss": "they reached",
+          "morph": "third person plural past"
+        },
+        {
+          "i": 8,
+          "iast": "pūrvam",
+          "deva": "पूर्वम्",
+          "gloss": "before",
+          "morph": "adverb"
+        },
+        {
+          "i": 9,
+          "iast": "arṣat",
+          "deva": "अर्षत्",
+          "gloss": "going ahead",
+          "morph": "nom. sg. neut. present participle",
+          "note": "Śaṅkara paraphrases it as “already gone”."
+        },
+        {
+          "i": 10,
+          "iast": "tat",
+          "deva": "तत्",
+          "gloss": "it",
+          "morph": "nom. sg. neut.",
+          "sandhi": "tat + dhāvataḥ → tad dhāvataḥ."
+        },
+        {
+          "i": 11,
+          "iast": "dhāvataḥ",
+          "deva": "धावतः",
+          "gloss": "running",
+          "morph": "acc. pl. masc. present participle",
+          "sandhi": "dhāvataḥ + anyān → dhāvato ’nyān."
+        },
+        {
+          "i": 12,
+          "iast": "anyān",
+          "deva": "अन्यान्",
+          "gloss": "the others",
+          "morph": "acc. pl. masc."
+        },
+        {
+          "i": 13,
+          "iast": "atyeti",
+          "deva": "अत्येति",
+          "gloss": "overtakes",
+          "morph": "third person singular present",
+          "parts": [
+            {
+              "form": "ati-",
+              "gloss": "beyond"
+            },
+            {
+              "form": "eti",
+              "gloss": "goes"
+            }
+          ],
+          "sandhi": "ati + eti → atyeti (6.1.77)."
+        },
+        {
+          "i": 14,
+          "iast": "tiṣṭhat",
+          "deva": "तिष्ठत्",
+          "gloss": "standing still",
+          "morph": "nom. sg. neut. present participle"
+        },
+        {
+          "i": 15,
+          "iast": "tasmin",
+          "deva": "तस्मिन्",
+          "gloss": "in it",
+          "morph": "loc. sg. neut.",
+          "sandhi": "tasmin + apaḥ → tasminn apaḥ."
+        },
+        {
+          "i": 16,
+          "iast": "apaḥ",
+          "deva": "अपः",
+          "gloss": "works",
+          "morph": "acc. pl.",
+          "note": "Śaṅkara glosses this as karmāṇi, the activities of living beings and powers of nature."
+        },
+        {
+          "i": 17,
+          "iast": "mātariśvā",
+          "deva": "मातरिश्वा",
+          "gloss": "Mātariśvan",
+          "morph": "nom. sg. masc.",
+          "note": "Śaṅkara identifies him with Vāyu."
+        },
+        {
+          "i": 18,
+          "iast": "dadhāti",
+          "deva": "दधाति",
+          "gloss": "distributes",
+          "morph": "third person singular present",
+          "parts": [
+            {
+              "form": "da-",
+              "gloss": "repeated syllable"
+            },
+            {
+              "form": "√dhā",
+              "gloss": "place"
+            },
+            {
+              "form": "-ti",
+              "gloss": "third person singular"
+            }
+          ],
+          "note": "Śaṅkara also allows “sustains”."
+        }
+      ],
+      "english": "{0:Unmoving}, {1:the One} [is] {3:swifter} {2:than mind}. {6:The gods} {4:did not} {7:reach} {5:it}. {9:It had gone} {8:before}. {14:Standing still}, {10:it} {13:overtakes} {12:the others} {11:as they run}. {15:In it} {17:Mātariśvan} {18:distributes} {16:the works}.",
+      "sourceSegments": [
+        {
+          "text": "अनेजदेकं ",
+          "word_indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "मनसो ",
+          "word_indices": [
+            2
+          ]
+        },
+        {
+          "text": "जवीयो ",
+          "word_indices": [
+            3
+          ]
+        },
+        {
+          "text": "नैनद्देवा ",
+          "word_indices": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "text": "आप्नुवन्पूर्वमर्षत् । ",
+          "word_indices": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "text": "तद्धावतोऽन्यानत्येति ",
+          "word_indices": [
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "text": "तिष्ठत्तस्मिन्नपो ",
+          "word_indices": [
+            14,
+            15,
+            16
+          ]
+        },
+        {
+          "text": "मातरिश्वा ",
+          "word_indices": [
+            17
+          ]
+        },
+        {
+          "text": "दधाति ॥ ४ ॥",
+          "word_indices": [
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IS_C01_V05",
+      "words": [
+        {
+          "i": 0,
+          "iast": "tat",
+          "deva": "तत्",
+          "gloss": "it",
+          "morph": "nom. sg. neut.",
+          "sandhi": "tat + ejati → tad ejati."
+        },
+        {
+          "i": 1,
+          "iast": "ejati",
+          "deva": "एजति",
+          "gloss": "moves",
+          "morph": "third person singular present",
+          "parts": [
+            {
+              "form": "√ej",
+              "gloss": "move"
+            },
+            {
+              "form": "-ti",
+              "gloss": "third person singular"
+            }
+          ]
+        },
+        {
+          "i": 2,
+          "iast": "tat",
+          "deva": "तत्",
+          "gloss": "it",
+          "morph": "nom. sg. neut.",
+          "sandhi": "tat + na → tan na."
+        },
+        {
+          "i": 3,
+          "iast": "na",
+          "deva": "न",
+          "gloss": "not",
+          "morph": "indecl.",
+          "sandhi": "na + ejati → naijati (6.1.88)."
+        },
+        {
+          "i": 4,
+          "iast": "ejati",
+          "deva": "एजति",
+          "gloss": "moves",
+          "morph": "third person singular present",
+          "parts": [
+            {
+              "form": "√ej",
+              "gloss": "move"
+            },
+            {
+              "form": "-ti",
+              "gloss": "third person singular"
+            }
+          ]
+        },
+        {
+          "i": 5,
+          "iast": "tat",
+          "deva": "तत्",
+          "gloss": "it",
+          "morph": "nom. sg. neut.",
+          "sandhi": "tat + dūre → tad dūre."
+        },
+        {
+          "i": 6,
+          "iast": "dūre",
+          "deva": "दूरे",
+          "gloss": "far away",
+          "morph": "loc. sg. neut. used adverbially"
+        },
+        {
+          "i": 7,
+          "iast": "tat",
+          "deva": "तत्",
+          "gloss": "it",
+          "morph": "nom. sg. neut.",
+          "sandhi": "tat + u → tad u."
+        },
+        {
+          "i": 8,
+          "iast": "u",
+          "deva": "उ",
+          "gloss": "indeed",
+          "morph": "indecl. particle",
+          "sandhi": "u + antike → v antike (6.1.77)."
+        },
+        {
+          "i": 9,
+          "iast": "antike",
+          "deva": "अन्तिके",
+          "gloss": "near",
+          "morph": "loc. sg. neut. used adverbially"
+        },
+        {
+          "i": 10,
+          "iast": "tat",
+          "deva": "तत्",
+          "gloss": "it",
+          "morph": "nom. sg. neut.",
+          "sandhi": "tat + antaḥ → tad antaḥ."
+        },
+        {
+          "i": 11,
+          "iast": "antaḥ",
+          "deva": "अन्तः",
+          "gloss": "within",
+          "morph": "indecl.",
+          "sandhi": "antaḥ + asya → antar asya."
+        },
+        {
+          "i": 12,
+          "iast": "asya",
+          "deva": "अस्य",
+          "gloss": "of this",
+          "morph": "gen. sg. neut."
+        },
+        {
+          "i": 13,
+          "iast": "sarvasya",
+          "deva": "सर्वस्य",
+          "gloss": "of all",
+          "morph": "gen. sg. neut."
+        },
+        {
+          "i": 14,
+          "iast": "tat",
+          "deva": "तत्",
+          "gloss": "it",
+          "morph": "nom. sg. neut.",
+          "sandhi": "tat + u → tad u."
+        },
+        {
+          "i": 15,
+          "iast": "u",
+          "deva": "उ",
+          "gloss": "indeed",
+          "morph": "indecl. particle"
+        },
+        {
+          "i": 16,
+          "iast": "sarvasya",
+          "deva": "सर्वस्य",
+          "gloss": "of all",
+          "morph": "gen. sg. neut.",
+          "sandhi": "sarvasya + asya → sarvasyāsya (6.1.101)."
+        },
+        {
+          "i": 17,
+          "iast": "asya",
+          "deva": "अस्य",
+          "gloss": "of this",
+          "morph": "gen. sg. neut."
+        },
+        {
+          "i": 18,
+          "iast": "bāhyataḥ",
+          "deva": "बाह्यतः",
+          "gloss": "outside",
+          "morph": "indecl."
+        }
+      ],
+      "english": "{0:It} {1:moves}. {2:It} {3:does not} {4:move}. {5:It} [is] {6:far}, {7:it} {8:indeed} [is] {9:near}. {10:It} [is] {11:within} {13:all} {12:this}. {14:It} {15:indeed} [is] {18:outside} {16:all} {17:this}.",
+      "sourceSegments": [
+        {
+          "text": "तदेजति ",
+          "word_indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "तन्नैजति ",
+          "word_indices": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "text": "तद्दूरे ",
+          "word_indices": [
+            5,
+            6
+          ]
+        },
+        {
+          "text": "तद्वन्तिके । ",
+          "word_indices": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "text": "तदन्तरस्य ",
+          "word_indices": [
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "text": "सर्वस्य ",
+          "word_indices": [
+            13
+          ]
+        },
+        {
+          "text": "तदु ",
+          "word_indices": [
+            14,
+            15
+          ]
+        },
+        {
+          "text": "सर्वस्यास्य ",
+          "word_indices": [
+            16,
+            17
+          ]
+        },
+        {
+          "text": "बाह्यतः ॥ ५ ॥",
+          "word_indices": [
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IS_C01_V06",
+      "words": [
+        {
+          "i": 0,
+          "iast": "yaḥ",
+          "deva": "यः",
+          "gloss": "one who",
+          "morph": "nom. sg. masc.",
+          "sandhi": "yaḥ + tu → yas tu."
+        },
+        {
+          "i": 1,
+          "iast": "tu",
+          "deva": "तु",
+          "gloss": "but",
+          "morph": "indecl."
+        },
+        {
+          "i": 2,
+          "iast": "sarvāṇi",
+          "deva": "सर्वाणि",
+          "gloss": "all",
+          "morph": "acc. pl. neut.",
+          "parts": [
+            {
+              "form": "sarva",
+              "gloss": "all"
+            },
+            {
+              "form": "-āṇi",
+              "gloss": "neuter plural"
+            }
+          ]
+        },
+        {
+          "i": 3,
+          "iast": "bhūtāni",
+          "deva": "भूतानि",
+          "gloss": "beings",
+          "morph": "acc. pl. neut.",
+          "parts": [
+            {
+              "form": "bhūta",
+              "gloss": "what has come to be"
+            },
+            {
+              "form": "-āni",
+              "gloss": "neuter plural"
+            }
+          ]
+        },
+        {
+          "i": 4,
+          "iast": "ātmani",
+          "deva": "आत्मनि",
+          "gloss": "in the Self",
+          "morph": "loc. sg. masc.",
+          "parts": [
+            {
+              "form": "ātman",
+              "gloss": "Self"
+            },
+            {
+              "form": "-i",
+              "gloss": "in"
+            }
+          ],
+          "sandhi": "ātmani + eva → ātmany eva (6.1.77).",
+          "glossaryKey": "atman"
+        },
+        {
+          "i": 5,
+          "iast": "eva",
+          "deva": "एव",
+          "gloss": "alone",
+          "morph": "indecl.",
+          "sandhi": "eva + anupaśyati → evānupaśyati (6.1.101)."
+        },
+        {
+          "i": 6,
+          "iast": "anupaśyati",
+          "deva": "अनुपश्यति",
+          "gloss": "sees",
+          "morph": "third person singular present",
+          "parts": [
+            {
+              "form": "anu-",
+              "gloss": "following"
+            },
+            {
+              "form": "paśya",
+              "gloss": "see"
+            },
+            {
+              "form": "-ti",
+              "gloss": "third person singular"
+            }
+          ]
+        },
+        {
+          "i": 7,
+          "iast": "sarvabhūteṣu",
+          "deva": "सर्वभूतेषु",
+          "gloss": "in all beings",
+          "morph": "loc. pl. neut.",
+          "parts": [
+            {
+              "form": "sarva",
+              "gloss": "all"
+            },
+            {
+              "form": "bhūta",
+              "gloss": "being"
+            },
+            {
+              "form": "-ṣu",
+              "gloss": "in, plural"
+            }
+          ]
+        },
+        {
+          "i": 8,
+          "iast": "ca",
+          "deva": "च",
+          "gloss": "and",
+          "morph": "indecl.",
+          "sandhi": "ca + ātmānam → cātmānam (6.1.101)."
+        },
+        {
+          "i": 9,
+          "iast": "ātmānam",
+          "deva": "आत्मानम्",
+          "gloss": "the Self",
+          "morph": "acc. sg. masc.",
+          "glossaryKey": "atman"
+        },
+        {
+          "i": 10,
+          "iast": "tataḥ",
+          "deva": "ततः",
+          "gloss": "thereby",
+          "morph": "indecl.",
+          "sandhi": "tataḥ + na → tato na.",
+          "note": "Śaṅkara takes this to mean “from that very seeing”."
+        },
+        {
+          "i": 11,
+          "iast": "na",
+          "deva": "न",
+          "gloss": "not",
+          "morph": "indecl."
+        },
+        {
+          "i": 12,
+          "iast": "vijugupsate",
+          "deva": "विजुगुप्सते",
+          "gloss": "shrinks away",
+          "morph": "third person singular present middle",
+          "parts": [
+            {
+              "form": "vi-",
+              "gloss": "away"
+            },
+            {
+              "form": "jugupsate",
+              "gloss": "feels aversion"
+            }
+          ]
+        }
+      ],
+      "english": "{1:But} {0:one who} {6:sees} {2:all} {3:beings} {4:in the Self} {5:alone}, {8:and} {9:the Self} {7:in all beings}, {10:thereby} {11:does not} {12:shrink away}.",
+      "sourceSegments": [
+        {
+          "text": "यस्तु ",
+          "word_indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "सर्वाणि ",
+          "word_indices": [
+            2
+          ]
+        },
+        {
+          "text": "भूतानि ",
+          "word_indices": [
+            3
+          ]
+        },
+        {
+          "text": "आत्मन्येवानुपश्यति । ",
+          "word_indices": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "text": "सर्वभूतेषु ",
+          "word_indices": [
+            7
+          ]
+        },
+        {
+          "text": "चात्मानं ",
+          "word_indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "text": "ततो ",
+          "word_indices": [
+            10
+          ]
+        },
+        {
+          "text": "न ",
+          "word_indices": [
+            11
+          ]
+        },
+        {
+          "text": "विजुगुप्सते ॥ ६ ॥",
+          "word_indices": [
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IS_C01_V07",
+      "words": [
+        {
+          "i": 0,
+          "iast": "yasmin",
+          "deva": "यस्मिन्",
+          "gloss": "when, in which",
+          "morph": "loc. sg. masc. or neut.",
+          "note": "Śaṅkara supplies either “at which time” or “in which Self”."
+        },
+        {
+          "i": 1,
+          "iast": "sarvāṇi",
+          "deva": "सर्वाणि",
+          "gloss": "all",
+          "morph": "nom. pl. neut.",
+          "parts": [
+            {
+              "form": "sarva",
+              "gloss": "all"
+            },
+            {
+              "form": "-āṇi",
+              "gloss": "neuter plural"
+            }
+          ]
+        },
+        {
+          "i": 2,
+          "iast": "bhūtāni",
+          "deva": "भूतानि",
+          "gloss": "beings",
+          "morph": "nom. pl. neut.",
+          "parts": [
+            {
+              "form": "bhūta",
+              "gloss": "what has come to be"
+            },
+            {
+              "form": "-āni",
+              "gloss": "neuter plural"
+            }
+          ]
+        },
+        {
+          "i": 3,
+          "iast": "ātmā",
+          "deva": "आत्मा",
+          "gloss": "the Self",
+          "morph": "nom. sg. masc.",
+          "sandhi": "ātmā + eva → ātmaiva (6.1.88).",
+          "glossaryKey": "atman"
+        },
+        {
+          "i": 4,
+          "iast": "eva",
+          "deva": "एव",
+          "gloss": "alone",
+          "morph": "indecl.",
+          "sandhi": "eva + abhūt → evābhūt (6.1.101)."
+        },
+        {
+          "i": 5,
+          "iast": "abhūt",
+          "deva": "अभूत्",
+          "gloss": "became",
+          "morph": "third person singular aorist",
+          "parts": [
+            {
+              "form": "a-",
+              "gloss": "past augment"
+            },
+            {
+              "form": "√bhū",
+              "gloss": "become"
+            },
+            {
+              "form": "-t",
+              "gloss": "third person singular"
+            }
+          ],
+          "sandhi": "abhūt + vijānataḥ → abhūd vijānataḥ.",
+          "note": "The singular agrees with ātmā."
+        },
+        {
+          "i": 6,
+          "iast": "vijānataḥ",
+          "deva": "विजानतः",
+          "gloss": "for one who knows",
+          "morph": "gen. sg. masc. present participle",
+          "parts": [
+            {
+              "form": "vi-",
+              "gloss": "distinctly"
+            },
+            {
+              "form": "√jñā",
+              "gloss": "know"
+            }
+          ]
+        },
+        {
+          "i": 7,
+          "iast": "tatra",
+          "deva": "तत्र",
+          "gloss": "then, there",
+          "morph": "indecl.",
+          "note": "Answers yasmin, in time or in the Self."
+        },
+        {
+          "i": 8,
+          "iast": "kaḥ",
+          "deva": "कः",
+          "gloss": "what",
+          "morph": "nom. sg. masc.",
+          "sandhi": "kaḥ + mohaḥ → ko mohaḥ."
+        },
+        {
+          "i": 9,
+          "iast": "mohaḥ",
+          "deva": "मोहः",
+          "gloss": "delusion",
+          "morph": "nom. sg. masc."
+        },
+        {
+          "i": 10,
+          "iast": "kaḥ",
+          "deva": "कः",
+          "gloss": "what",
+          "morph": "nom. sg. masc."
+        },
+        {
+          "i": 11,
+          "iast": "śokaḥ",
+          "deva": "शोकः",
+          "gloss": "grief",
+          "morph": "nom. sg. masc.",
+          "sandhi": "śokaḥ + ekatvam → śoka ekatvam."
+        },
+        {
+          "i": 12,
+          "iast": "ekatvam",
+          "deva": "एकत्वम्",
+          "gloss": "oneness",
+          "morph": "acc. sg. neut.",
+          "parts": [
+            {
+              "form": "eka",
+              "gloss": "one"
+            },
+            {
+              "form": "-tva",
+              "gloss": "state of being"
+            }
+          ]
+        },
+        {
+          "i": 13,
+          "iast": "anupaśyataḥ",
+          "deva": "अनुपश्यतः",
+          "gloss": "for one who sees",
+          "morph": "gen. sg. masc. present participle",
+          "parts": [
+            {
+              "form": "anu-",
+              "gloss": "following"
+            },
+            {
+              "form": "paśyat",
+              "gloss": "seeing"
+            }
+          ]
+        }
+      ],
+      "english": "{0:When} {1:all} {2:beings} {5:have become} {3:the Self} {4:alone} {6:for one who knows}, {7:then} {8:what} {9:delusion}, {10:what} {11:grief} {13:for one who sees} {12:oneness}?",
+      "sourceSegments": [
+        {
+          "text": "यस्मिन्सर्वाणि ",
+          "word_indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "भूतानि ",
+          "word_indices": [
+            2
+          ]
+        },
+        {
+          "text": "आत्मैवाभूद्विजानतः । ",
+          "word_indices": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "text": "तत्र ",
+          "word_indices": [
+            7
+          ]
+        },
+        {
+          "text": "को ",
+          "word_indices": [
+            8
+          ]
+        },
+        {
+          "text": "मोहः ",
+          "word_indices": [
+            9
+          ]
+        },
+        {
+          "text": "कः ",
+          "word_indices": [
+            10
+          ]
+        },
+        {
+          "text": "शोक ",
+          "word_indices": [
+            11
+          ]
+        },
+        {
+          "text": "एकत्वमनुपश्यतः ॥ ७ ॥",
+          "word_indices": [
+            12,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IS_C01_V08",
+      "words": [
+        {
+          "i": 0,
+          "iast": "saḥ",
+          "deva": "सः",
+          "gloss": "he",
+          "morph": "nom. sg. masc.",
+          "sandhi": "saḥ + paryagāt → sa paryagāt."
+        },
+        {
+          "i": 1,
+          "iast": "paryagāt",
+          "deva": "पर्यगात्",
+          "gloss": "went everywhere",
+          "morph": "third person singular aorist",
+          "parts": [
+            {
+              "form": "pari-",
+              "gloss": "all around"
+            },
+            {
+              "form": "agāt",
+              "gloss": "went"
+            }
+          ],
+          "sandhi": "pari + agāt → paryagāt (6.1.77)."
+        },
+        {
+          "i": 2,
+          "iast": "śukram",
+          "deva": "शुक्रम्",
+          "gloss": "radiant",
+          "morph": "neut. sg.",
+          "note": "Śaṅkara construes the neuter forms from śukram through apāpaviddham with the masculine “he”."
+        },
+        {
+          "i": 3,
+          "iast": "akāyam",
+          "deva": "अकायम्",
+          "gloss": "bodiless",
+          "morph": "neut. sg.",
+          "parts": [
+            {
+              "form": "a-",
+              "gloss": "without"
+            },
+            {
+              "form": "kāya",
+              "gloss": "body"
+            }
+          ]
+        },
+        {
+          "i": 4,
+          "iast": "avraṇam",
+          "deva": "अव्रणम्",
+          "gloss": "unwounded",
+          "morph": "neut. sg.",
+          "parts": [
+            {
+              "form": "a-",
+              "gloss": "without"
+            },
+            {
+              "form": "vraṇa",
+              "gloss": "wound"
+            }
+          ]
+        },
+        {
+          "i": 5,
+          "iast": "asnāviram",
+          "deva": "अस्नाविरम्",
+          "gloss": "without sinews",
+          "morph": "neut. sg.",
+          "parts": [
+            {
+              "form": "a-",
+              "gloss": "without"
+            },
+            {
+              "form": "snāvira",
+              "gloss": "having sinews"
+            }
+          ]
+        },
+        {
+          "i": 6,
+          "iast": "śuddham",
+          "deva": "शुद्धम्",
+          "gloss": "pure",
+          "morph": "neut. sg. past participle"
+        },
+        {
+          "i": 7,
+          "iast": "apāpaviddham",
+          "deva": "अपापविद्धम्",
+          "gloss": "unpierced by evil",
+          "morph": "neut. sg.",
+          "parts": [
+            {
+              "form": "a-",
+              "gloss": "not"
+            },
+            {
+              "form": "pāpa",
+              "gloss": "evil"
+            },
+            {
+              "form": "viddha",
+              "gloss": "pierced"
+            }
+          ]
+        },
+        {
+          "i": 8,
+          "iast": "kaviḥ",
+          "deva": "कविः",
+          "gloss": "seer",
+          "morph": "nom. sg. masc.",
+          "sandhi": "kaviḥ + manīṣī → kavir manīṣī."
+        },
+        {
+          "i": 9,
+          "iast": "manīṣī",
+          "deva": "मनीषी",
+          "gloss": "thinker",
+          "morph": "nom. sg. masc.",
+          "note": "Śaṅkara explains this as the ruler of the mind."
+        },
+        {
+          "i": 10,
+          "iast": "paribhūḥ",
+          "deva": "परिभूः",
+          "gloss": "one who surpasses all",
+          "morph": "nom. sg. masc.",
+          "parts": [
+            {
+              "form": "pari-",
+              "gloss": "above, here"
+            },
+            {
+              "form": "√bhū",
+              "gloss": "be"
+            }
+          ]
+        },
+        {
+          "i": 11,
+          "iast": "svayambhūḥ",
+          "deva": "स्वयम्भूः",
+          "gloss": "self-existent",
+          "morph": "nom. sg. masc.",
+          "parts": [
+            {
+              "form": "svayam",
+              "gloss": "by oneself"
+            },
+            {
+              "form": "√bhū",
+              "gloss": "be"
+            }
+          ]
+        },
+        {
+          "i": 12,
+          "iast": "yāthātathyataḥ",
+          "deva": "याथातथ्यतः",
+          "gloss": "as they truly are",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "yāthātathya",
+              "gloss": "true condition"
+            },
+            {
+              "form": "-tas",
+              "gloss": "according to"
+            }
+          ],
+          "sandhi": "yāthātathyataḥ + arthān → yāthātathyato ’rthān."
+        },
+        {
+          "i": 13,
+          "iast": "arthān",
+          "deva": "अर्थान्",
+          "gloss": "things",
+          "morph": "acc. pl. masc.",
+          "note": "Śaṅkara explains these as things to be done."
+        },
+        {
+          "i": 14,
+          "iast": "vyadadhāt",
+          "deva": "व्यदधात्",
+          "gloss": "apportioned",
+          "morph": "third person singular imperfect",
+          "parts": [
+            {
+              "form": "vi-",
+              "gloss": "apart"
+            },
+            {
+              "form": "adadhāt",
+              "gloss": "placed"
+            }
+          ],
+          "sandhi": "vi + adadhāt → vyadadhāt (6.1.77)."
+        },
+        {
+          "i": 15,
+          "iast": "śāśvatībhyaḥ",
+          "deva": "शाश्वतीभ्यः",
+          "gloss": "for the everlasting",
+          "morph": "dat. pl. fem."
+        },
+        {
+          "i": 16,
+          "iast": "samābhyaḥ",
+          "deva": "समाभ्यः",
+          "gloss": "for the years",
+          "morph": "dat. pl. fem.",
+          "parts": [
+            {
+              "form": "samā",
+              "gloss": "year"
+            },
+            {
+              "form": "-bhyas",
+              "gloss": "for, plural"
+            }
+          ]
+        }
+      ],
+      "english": "{0:He} {1:went everywhere}, {2:radiant}, {3:bodiless}, {4:unwounded}, {5:without sinews}, {6:pure}, {7:unpierced by evil}. {8:The seer}, {9:the thinker}, {10:the all-surpassing}, {11:the self-existent}, {14:has apportioned} {13:things} {12:as they truly are} {15:for the everlasting} {16:years}.",
+      "sourceSegments": [
+        {
+          "text": "स ",
+          "word_indices": [
+            0
+          ]
+        },
+        {
+          "text": "पर्यगाच्छुक्रमकायमव्रणमस्नाविरं ",
+          "word_indices": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "text": "शुद्धमपापविद्धम् । ",
+          "word_indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "text": "कविर्मनीषी ",
+          "word_indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "text": "परिभूः ",
+          "word_indices": [
+            10
+          ]
+        },
+        {
+          "text": "स्वयम्भूर्याथातथ्यतोऽर्थान्व्यदधाच्छाश्वतीभ्यः ",
+          "word_indices": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "text": "समाभ्यः ॥ ८ ॥",
+          "word_indices": [
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IS_C01_V09",
+      "words": [
+        {
+          "i": 0,
+          "iast": "andham",
+          "deva": "अन्धम्",
+          "gloss": "blind",
+          "morph": "acc. sg. neut."
+        },
+        {
+          "i": 1,
+          "iast": "tamaḥ",
+          "deva": "तमः",
+          "gloss": "darkness",
+          "morph": "acc. sg. neut."
+        },
+        {
+          "i": 2,
+          "iast": "praviśanti",
+          "deva": "प्रविशन्ति",
+          "gloss": "enter",
+          "morph": "third person plural present",
+          "parts": [
+            {
+              "form": "pra-",
+              "gloss": "forth"
+            },
+            {
+              "form": "√viś",
+              "gloss": "enter"
+            },
+            {
+              "form": "-anti",
+              "gloss": "third person plural"
+            }
+          ]
+        },
+        {
+          "i": 3,
+          "iast": "ye",
+          "deva": "ये",
+          "gloss": "those who",
+          "morph": "nom. pl. masc."
+        },
+        {
+          "i": 4,
+          "iast": "avidyām",
+          "deva": "अविद्याम्",
+          "gloss": "non-knowledge",
+          "morph": "acc. sg. fem.",
+          "parts": [
+            {
+              "form": "a-",
+              "gloss": "other than"
+            },
+            {
+              "form": "vidyā",
+              "gloss": "knowledge"
+            }
+          ],
+          "note": "Śaṅkara here means ritual action pursued on its own.",
+          "glossaryKey": "avidya"
+        },
+        {
+          "i": 5,
+          "iast": "upāsate",
+          "deva": "उपासते",
+          "gloss": "worship",
+          "morph": "third person plural present middle",
+          "parts": [
+            {
+              "form": "upa-",
+              "gloss": "near"
+            },
+            {
+              "form": "√ās",
+              "gloss": "sit"
+            }
+          ]
+        },
+        {
+          "i": 6,
+          "iast": "tataḥ",
+          "deva": "ततः",
+          "gloss": "than that",
+          "morph": "indecl. comparative complement",
+          "sandhi": "tataḥ + bhūyaḥ → tato bhūyaḥ."
+        },
+        {
+          "i": 7,
+          "iast": "bhūyaḥ",
+          "deva": "भूयः",
+          "gloss": "greater",
+          "morph": "acc. sg. neut. comparative",
+          "sandhi": "bhūyaḥ + iva → bhūya iva."
+        },
+        {
+          "i": 8,
+          "iast": "iva",
+          "deva": "इव",
+          "gloss": "as if",
+          "morph": "indecl."
+        },
+        {
+          "i": 9,
+          "iast": "te",
+          "deva": "ते",
+          "gloss": "those",
+          "morph": "nom. pl. masc."
+        },
+        {
+          "i": 10,
+          "iast": "tamaḥ",
+          "deva": "तमः",
+          "gloss": "darkness",
+          "morph": "acc. sg. neut.",
+          "sandhi": "tamaḥ + ye → tamo ye."
+        },
+        {
+          "i": 11,
+          "iast": "ye",
+          "deva": "ये",
+          "gloss": "who",
+          "morph": "nom. pl. masc.",
+          "sandhi": "ye + u → ya u."
+        },
+        {
+          "i": 12,
+          "iast": "u",
+          "deva": "उ",
+          "gloss": "indeed",
+          "morph": "indecl. particle"
+        },
+        {
+          "i": 13,
+          "iast": "vidyāyām",
+          "deva": "विद्यायाम्",
+          "gloss": "in knowledge",
+          "morph": "loc. sg. fem.",
+          "note": "Śaṅkara specifies knowledge of a deity pursued to the exclusion of works.",
+          "glossaryKey": "vidya"
+        },
+        {
+          "i": 14,
+          "iast": "ratāḥ",
+          "deva": "रताः",
+          "gloss": "delighting",
+          "morph": "nom. pl. masc. past participle"
+        }
+      ],
+      "english": "{3:Those who} {5:worship} {4:non-knowledge} {2:enter} {0:blind} {1:darkness}. {9:Those} {11:who}, {12:indeed}, {14:delight} {13:in knowledge} [enter] {10:darkness} {8:as if} {7:greater} {6:than that}.",
+      "sourceSegments": [
+        {
+          "text": "अन्धं ",
+          "word_indices": [
+            0
+          ]
+        },
+        {
+          "text": "तमः ",
+          "word_indices": [
+            1
+          ]
+        },
+        {
+          "text": "प्रविशन्ति ",
+          "word_indices": [
+            2
+          ]
+        },
+        {
+          "text": "ये ",
+          "word_indices": [
+            3
+          ]
+        },
+        {
+          "text": "अविद्यामुपासते । ",
+          "word_indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "text": "ततो ",
+          "word_indices": [
+            6
+          ]
+        },
+        {
+          "text": "भूय ",
+          "word_indices": [
+            7
+          ]
+        },
+        {
+          "text": "इव ",
+          "word_indices": [
+            8
+          ]
+        },
+        {
+          "text": "ते ",
+          "word_indices": [
+            9
+          ]
+        },
+        {
+          "text": "तमो ",
+          "word_indices": [
+            10
+          ]
+        },
+        {
+          "text": "य ",
+          "word_indices": [
+            11
+          ]
+        },
+        {
+          "text": "उ ",
+          "word_indices": [
+            12
+          ]
+        },
+        {
+          "text": "विद्यायां ",
+          "word_indices": [
+            13
+          ]
+        },
+        {
+          "text": "रताः ॥ ९ ॥",
+          "word_indices": [
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IS_C01_V10",
+      "words": [
+        {
+          "i": 0,
+          "iast": "anyat",
+          "deva": "अन्यत्",
+          "gloss": "different",
+          "morph": "nom. sg. neut.",
+          "sandhi": "anyat + eva → anyad eva.",
+          "note": "Śaṅkara supplies phalam, “result”."
+        },
+        {
+          "i": 1,
+          "iast": "eva",
+          "deva": "एव",
+          "gloss": "indeed",
+          "morph": "indecl."
+        },
+        {
+          "i": 2,
+          "iast": "āhuḥ",
+          "deva": "आहुः",
+          "gloss": "they say",
+          "morph": "third person plural perfect with present sense",
+          "sandhi": "āhuḥ + vidyayā → āhur vidyayā."
+        },
+        {
+          "i": 3,
+          "iast": "vidyayā",
+          "deva": "विद्यया",
+          "gloss": "through knowledge",
+          "morph": "instr. sg. fem.",
+          "note": "Here understood as knowledge of a deity.",
+          "glossaryKey": "vidya"
+        },
+        {
+          "i": 4,
+          "iast": "anyat",
+          "deva": "अन्यत्",
+          "gloss": "different",
+          "morph": "nom. sg. neut.",
+          "sandhi": "anyat + āhuḥ → anyad āhuḥ."
+        },
+        {
+          "i": 5,
+          "iast": "āhuḥ",
+          "deva": "आहुः",
+          "gloss": "they say",
+          "morph": "third person plural perfect with present sense",
+          "sandhi": "āhuḥ + avidyayā → āhur avidyayā."
+        },
+        {
+          "i": 6,
+          "iast": "avidyayā",
+          "deva": "अविद्यया",
+          "gloss": "through non-knowledge",
+          "morph": "instr. sg. fem.",
+          "parts": [
+            {
+              "form": "a-",
+              "gloss": "other than"
+            },
+            {
+              "form": "vidyā",
+              "gloss": "knowledge"
+            }
+          ],
+          "note": "Here understood as ritual action.",
+          "glossaryKey": "avidya"
+        },
+        {
+          "i": 7,
+          "iast": "iti",
+          "deva": "इति",
+          "gloss": "thus",
+          "morph": "indecl. marks the end of a quotation"
+        },
+        {
+          "i": 8,
+          "iast": "śuśruma",
+          "deva": "शुश्रुम",
+          "gloss": "we have heard",
+          "morph": "first person plural perfect",
+          "parts": [
+            {
+              "form": "śu-",
+              "gloss": "repeated syllable of the perfect"
+            },
+            {
+              "form": "√śru",
+              "gloss": "hear"
+            },
+            {
+              "form": "-ma",
+              "gloss": "we"
+            }
+          ]
+        },
+        {
+          "i": 9,
+          "iast": "dhīrāṇām",
+          "deva": "धीराणाम्",
+          "gloss": "of the wise",
+          "morph": "gen. pl. masc.",
+          "note": "Śaṅkara supplies vacanam, “the words”."
+        },
+        {
+          "i": 10,
+          "iast": "ye",
+          "deva": "ये",
+          "gloss": "who",
+          "morph": "nom. pl. masc."
+        },
+        {
+          "i": 11,
+          "iast": "naḥ",
+          "deva": "नः",
+          "gloss": "to us",
+          "morph": "dat. pl. first person",
+          "sandhi": "naḥ + tat → nas tat."
+        },
+        {
+          "i": 12,
+          "iast": "tat",
+          "deva": "तत्",
+          "gloss": "that",
+          "morph": "acc. sg. neut.",
+          "sandhi": "tat + vicacakṣire → tad vicacakṣire."
+        },
+        {
+          "i": 13,
+          "iast": "vicacakṣire",
+          "deva": "विचचक्षिरे",
+          "gloss": "explained",
+          "morph": "third person plural perfect middle",
+          "parts": [
+            {
+              "form": "vi-",
+              "gloss": "in detail"
+            },
+            {
+              "form": "√cakṣ",
+              "gloss": "speak"
+            }
+          ]
+        }
+      ],
+      "english": "{2:They say} [the result] {3:through knowledge} is {0:different} {1:indeed}. {5:They say} [the result] {6:through non-knowledge} is {4:different}. {7:Thus} {8:we have heard} [the words] {9:of the wise} {10:who} {13:explained} {12:that} {11:to us}.",
+      "sourceSegments": [
+        {
+          "text": "अन्यदेवाहुर्विद्यया ",
+          "word_indices": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "text": "अन्यदाहुरविद्यया । ",
+          "word_indices": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "text": "इति ",
+          "word_indices": [
+            7
+          ]
+        },
+        {
+          "text": "शुश्रुम ",
+          "word_indices": [
+            8
+          ]
+        },
+        {
+          "text": "धीराणां ",
+          "word_indices": [
+            9
+          ]
+        },
+        {
+          "text": "ये ",
+          "word_indices": [
+            10
+          ]
+        },
+        {
+          "text": "नस्तद्विचचक्षिरे ॥ १० ॥",
+          "word_indices": [
+            11,
+            12,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IS_C01_V11",
+      "words": [
+        {
+          "i": 0,
+          "iast": "vidyām",
+          "deva": "विद्याम्",
+          "gloss": "knowledge",
+          "morph": "acc. sg. fem.",
+          "note": "Here understood as knowledge of a deity.",
+          "glossaryKey": "vidya"
+        },
+        {
+          "i": 1,
+          "iast": "ca",
+          "deva": "च",
+          "gloss": "both",
+          "morph": "indecl.",
+          "note": "The first ca anticipates the second."
+        },
+        {
+          "i": 2,
+          "iast": "avidyām",
+          "deva": "अविद्याम्",
+          "gloss": "non-knowledge",
+          "morph": "acc. sg. fem.",
+          "parts": [
+            {
+              "form": "a-",
+              "gloss": "other than"
+            },
+            {
+              "form": "vidyā",
+              "gloss": "knowledge"
+            }
+          ],
+          "note": "Here understood as ritual action.",
+          "glossaryKey": "avidya"
+        },
+        {
+          "i": 3,
+          "iast": "ca",
+          "deva": "च",
+          "gloss": "and",
+          "morph": "indecl."
+        },
+        {
+          "i": 4,
+          "iast": "yaḥ",
+          "deva": "यः",
+          "gloss": "one who",
+          "morph": "nom. sg. masc.",
+          "sandhi": "yaḥ + tat → yas tat."
+        },
+        {
+          "i": 5,
+          "iast": "tat",
+          "deva": "तत्",
+          "gloss": "that",
+          "morph": "acc. sg. neut.",
+          "sandhi": "tat + veda → tad veda.",
+          "note": "Points to the two objects just named."
+        },
+        {
+          "i": 6,
+          "iast": "veda",
+          "deva": "वेद",
+          "gloss": "knows",
+          "morph": "third person singular perfect with present sense",
+          "sandhi": "veda + ubhayam → vedobhayam (6.1.87)."
+        },
+        {
+          "i": 7,
+          "iast": "ubhayam",
+          "deva": "उभयम्",
+          "gloss": "both as a pair",
+          "morph": "acc. sg. neut."
+        },
+        {
+          "i": 8,
+          "iast": "saha",
+          "deva": "सह",
+          "gloss": "together",
+          "morph": "indecl."
+        },
+        {
+          "i": 9,
+          "iast": "avidyayā",
+          "deva": "अविद्यया",
+          "gloss": "through non-knowledge",
+          "morph": "instr. sg. fem.",
+          "parts": [
+            {
+              "form": "a-",
+              "gloss": "other than"
+            },
+            {
+              "form": "vidyā",
+              "gloss": "knowledge"
+            }
+          ],
+          "note": "Here understood as ritual action.",
+          "glossaryKey": "avidya"
+        },
+        {
+          "i": 10,
+          "iast": "mṛtyum",
+          "deva": "मृत्युम्",
+          "gloss": "death",
+          "morph": "acc. sg. masc."
+        },
+        {
+          "i": 11,
+          "iast": "tīrtvā",
+          "deva": "तीर्त्वा",
+          "gloss": "having crossed",
+          "morph": "absolutive",
+          "parts": [
+            {
+              "form": "√tṝ",
+              "gloss": "cross"
+            },
+            {
+              "form": "-tvā",
+              "gloss": "having done"
+            }
+          ]
+        },
+        {
+          "i": 12,
+          "iast": "vidyayā",
+          "deva": "विद्यया",
+          "gloss": "through knowledge",
+          "morph": "instr. sg. fem.",
+          "sandhi": "vidyayā + amṛtam → vidyayāmṛtam (6.1.101).",
+          "glossaryKey": "vidya"
+        },
+        {
+          "i": 13,
+          "iast": "amṛtam",
+          "deva": "अमृतम्",
+          "gloss": "immortality",
+          "morph": "acc. sg. neut.",
+          "parts": [
+            {
+              "form": "a-",
+              "gloss": "not"
+            },
+            {
+              "form": "mṛta",
+              "gloss": "dead"
+            }
+          ],
+          "note": "Śaṅkara specifies attaining the state of the deity here."
+        },
+        {
+          "i": 14,
+          "iast": "aśnute",
+          "deva": "अश्नुते",
+          "gloss": "attains",
+          "morph": "third person singular present middle"
+        }
+      ],
+      "english": "{4:One who} {6:knows} {5:these} {7:two} {8:together}, {1:both} {0:knowledge} {3:and} {2:non-knowledge}, {11:having crossed} {10:death} {9:through non-knowledge}, {14:attains} {13:immortality} {12:through knowledge}.",
+      "sourceSegments": [
+        {
+          "text": "विद्यां ",
+          "word_indices": [
+            0
+          ]
+        },
+        {
+          "text": "चाविद्यां ",
+          "word_indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "text": "च ",
+          "word_indices": [
+            3
+          ]
+        },
+        {
+          "text": "यस्तद्वेदोभयं ",
+          "word_indices": [
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "text": "सह । ",
+          "word_indices": [
+            8
+          ]
+        },
+        {
+          "text": "अविद्यया ",
+          "word_indices": [
+            9
+          ]
+        },
+        {
+          "text": "मृत्युं ",
+          "word_indices": [
+            10
+          ]
+        },
+        {
+          "text": "तीर्त्वा ",
+          "word_indices": [
+            11
+          ]
+        },
+        {
+          "text": "विद्ययामृतमश्नुते ॥ ११ ॥",
+          "word_indices": [
+            12,
+            13,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IS_C01_V12",
+      "words": [
+        {
+          "i": 0,
+          "iast": "andham",
+          "deva": "अन्धम्",
+          "gloss": "blind",
+          "morph": "acc. sg. neut."
+        },
+        {
+          "i": 1,
+          "iast": "tamaḥ",
+          "deva": "तमः",
+          "gloss": "darkness",
+          "morph": "acc. sg. neut."
+        },
+        {
+          "i": 2,
+          "iast": "praviśanti",
+          "deva": "प्रविशन्ति",
+          "gloss": "enter",
+          "morph": "third person plural present",
+          "parts": [
+            {
+              "form": "pra-",
+              "gloss": "forth"
+            },
+            {
+              "form": "√viś",
+              "gloss": "enter"
+            },
+            {
+              "form": "-anti",
+              "gloss": "third person plural"
+            }
+          ]
+        },
+        {
+          "i": 3,
+          "iast": "ye",
+          "deva": "ये",
+          "gloss": "those who",
+          "morph": "nom. pl. masc.",
+          "sandhi": "ye + asambhūtim → ye ’sambhūtim (6.1.109)."
+        },
+        {
+          "i": 4,
+          "iast": "asambhūtim",
+          "deva": "असम्भूतिम्",
+          "gloss": "non-becoming",
+          "morph": "acc. sg. fem.",
+          "parts": [
+            {
+              "form": "a-",
+              "gloss": "non-"
+            },
+            {
+              "form": "sambhūti",
+              "gloss": "coming into being"
+            }
+          ],
+          "note": "Śaṅkara identifies the unmanifest cause, prakṛti."
+        },
+        {
+          "i": 5,
+          "iast": "upāsate",
+          "deva": "उपासते",
+          "gloss": "worship",
+          "morph": "third person plural present middle",
+          "parts": [
+            {
+              "form": "upa-",
+              "gloss": "near"
+            },
+            {
+              "form": "√ās",
+              "gloss": "sit"
+            }
+          ]
+        },
+        {
+          "i": 6,
+          "iast": "tataḥ",
+          "deva": "ततः",
+          "gloss": "than that",
+          "morph": "indecl. comparative complement",
+          "sandhi": "tataḥ + bhūyaḥ → tato bhūyaḥ."
+        },
+        {
+          "i": 7,
+          "iast": "bhūyaḥ",
+          "deva": "भूयः",
+          "gloss": "greater",
+          "morph": "acc. sg. neut. comparative",
+          "sandhi": "bhūyaḥ + iva → bhūya iva."
+        },
+        {
+          "i": 8,
+          "iast": "iva",
+          "deva": "इव",
+          "gloss": "as if",
+          "morph": "indecl."
+        },
+        {
+          "i": 9,
+          "iast": "te",
+          "deva": "ते",
+          "gloss": "those",
+          "morph": "nom. pl. masc."
+        },
+        {
+          "i": 10,
+          "iast": "tamaḥ",
+          "deva": "तमः",
+          "gloss": "darkness",
+          "morph": "acc. sg. neut.",
+          "sandhi": "tamaḥ + ye → tamo ye."
+        },
+        {
+          "i": 11,
+          "iast": "ye",
+          "deva": "ये",
+          "gloss": "who",
+          "morph": "nom. pl. masc.",
+          "sandhi": "ye + u → ya u."
+        },
+        {
+          "i": 12,
+          "iast": "u",
+          "deva": "उ",
+          "gloss": "indeed",
+          "morph": "indecl. particle"
+        },
+        {
+          "i": 13,
+          "iast": "sambhūtyām",
+          "deva": "सम्भूत्याम्",
+          "gloss": "in becoming",
+          "morph": "loc. sg. fem.",
+          "parts": [
+            {
+              "form": "sam-",
+              "gloss": "together"
+            },
+            {
+              "form": "√bhū",
+              "gloss": "come to be"
+            },
+            {
+              "form": "-ti",
+              "gloss": "action or state"
+            }
+          ],
+          "note": "Śaṅkara identifies the effect, Hiraṇyagarbha."
+        },
+        {
+          "i": 14,
+          "iast": "ratāḥ",
+          "deva": "रताः",
+          "gloss": "delighting",
+          "morph": "nom. pl. masc. past participle"
+        }
+      ],
+      "english": "{3:Those who} {5:worship} {4:non-becoming} {2:enter} {0:blind} {1:darkness}. {9:Those} {11:who}, {12:indeed}, {14:delight} {13:in becoming} [enter] {10:darkness} {8:as if} {7:greater} {6:than that}.",
+      "sourceSegments": [
+        {
+          "text": "अन्धं ",
+          "word_indices": [
+            0
+          ]
+        },
+        {
+          "text": "तमः ",
+          "word_indices": [
+            1
+          ]
+        },
+        {
+          "text": "प्रविशन्ति ",
+          "word_indices": [
+            2
+          ]
+        },
+        {
+          "text": "येऽसम्भूतिमुपासते । ",
+          "word_indices": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "text": "ततो ",
+          "word_indices": [
+            6
+          ]
+        },
+        {
+          "text": "भूय ",
+          "word_indices": [
+            7
+          ]
+        },
+        {
+          "text": "इव ",
+          "word_indices": [
+            8
+          ]
+        },
+        {
+          "text": "ते ",
+          "word_indices": [
+            9
+          ]
+        },
+        {
+          "text": "तमो ",
+          "word_indices": [
+            10
+          ]
+        },
+        {
+          "text": "य ",
+          "word_indices": [
+            11
+          ]
+        },
+        {
+          "text": "उ ",
+          "word_indices": [
+            12
+          ]
+        },
+        {
+          "text": "सम्भूत्यां ",
+          "word_indices": [
+            13
+          ]
+        },
+        {
+          "text": "रताः ॥ १२ ॥",
+          "word_indices": [
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IS_C01_V13",
+      "words": [
+        {
+          "i": 0,
+          "iast": "anyat",
+          "deva": "अन्यत्",
+          "gloss": "different",
+          "morph": "nom. sg. neut.",
+          "sandhi": "anyat + eva → anyad eva.",
+          "note": "Śaṅkara supplies phalam, “result”."
+        },
+        {
+          "i": 1,
+          "iast": "eva",
+          "deva": "एव",
+          "gloss": "indeed",
+          "morph": "indecl."
+        },
+        {
+          "i": 2,
+          "iast": "āhuḥ",
+          "deva": "आहुः",
+          "gloss": "they say",
+          "morph": "third person plural perfect with present sense"
+        },
+        {
+          "i": 3,
+          "iast": "sambhavāt",
+          "deva": "सम्भवात्",
+          "gloss": "from becoming",
+          "morph": "abl. sg. masc.",
+          "parts": [
+            {
+              "form": "sam-",
+              "gloss": "together"
+            },
+            {
+              "form": "bhava",
+              "gloss": "coming into being"
+            }
+          ],
+          "sandhi": "sambhavāt + anyat → sambhavād anyat.",
+          "note": "Śaṅkara supplies worship of the manifested effect."
+        },
+        {
+          "i": 4,
+          "iast": "anyat",
+          "deva": "अन्यत्",
+          "gloss": "different",
+          "morph": "nom. sg. neut.",
+          "sandhi": "anyat + āhuḥ → anyad āhuḥ."
+        },
+        {
+          "i": 5,
+          "iast": "āhuḥ",
+          "deva": "आहुः",
+          "gloss": "they say",
+          "morph": "third person plural perfect with present sense",
+          "sandhi": "āhuḥ + asambhavāt → āhur asambhavāt."
+        },
+        {
+          "i": 6,
+          "iast": "asambhavāt",
+          "deva": "असम्भवात्",
+          "gloss": "from non-becoming",
+          "morph": "abl. sg. masc.",
+          "parts": [
+            {
+              "form": "a-",
+              "gloss": "non-"
+            },
+            {
+              "form": "sambhava",
+              "gloss": "coming into being"
+            }
+          ],
+          "note": "Śaṅkara supplies worship of the unmanifest cause."
+        },
+        {
+          "i": 7,
+          "iast": "iti",
+          "deva": "इति",
+          "gloss": "thus",
+          "morph": "indecl. marks the end of a quotation"
+        },
+        {
+          "i": 8,
+          "iast": "śuśruma",
+          "deva": "शुश्रुम",
+          "gloss": "we have heard",
+          "morph": "first person plural perfect",
+          "parts": [
+            {
+              "form": "śu-",
+              "gloss": "repeated syllable of the perfect"
+            },
+            {
+              "form": "√śru",
+              "gloss": "hear"
+            },
+            {
+              "form": "-ma",
+              "gloss": "we"
+            }
+          ]
+        },
+        {
+          "i": 9,
+          "iast": "dhīrāṇām",
+          "deva": "धीराणाम्",
+          "gloss": "of the wise",
+          "morph": "gen. pl. masc.",
+          "note": "Śaṅkara supplies vacanam, “the words”."
+        },
+        {
+          "i": 10,
+          "iast": "ye",
+          "deva": "ये",
+          "gloss": "who",
+          "morph": "nom. pl. masc."
+        },
+        {
+          "i": 11,
+          "iast": "naḥ",
+          "deva": "नः",
+          "gloss": "to us",
+          "morph": "dat. pl. first person",
+          "sandhi": "naḥ + tat → nas tat."
+        },
+        {
+          "i": 12,
+          "iast": "tat",
+          "deva": "तत्",
+          "gloss": "that",
+          "morph": "acc. sg. neut.",
+          "sandhi": "tat + vicacakṣire → tad vicacakṣire."
+        },
+        {
+          "i": 13,
+          "iast": "vicacakṣire",
+          "deva": "विचचक्षिरे",
+          "gloss": "explained",
+          "morph": "third person plural perfect middle",
+          "parts": [
+            {
+              "form": "vi-",
+              "gloss": "in detail"
+            },
+            {
+              "form": "√cakṣ",
+              "gloss": "speak"
+            }
+          ]
+        }
+      ],
+      "english": "{2:They say} [the result] {3:from becoming} is {0:different} {1:indeed}. {5:They say} [the result] {6:from non-becoming} is {4:different}. {7:Thus} {8:we have heard} [the words] {9:of the wise} {10:who} {13:explained} {12:that} {11:to us}.",
+      "sourceSegments": [
+        {
+          "text": "अन्यदेवाहुः ",
+          "word_indices": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "text": "सम्भवादन्यदाहुरसम्भवात् । ",
+          "word_indices": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "text": "इति ",
+          "word_indices": [
+            7
+          ]
+        },
+        {
+          "text": "शुश्रुम ",
+          "word_indices": [
+            8
+          ]
+        },
+        {
+          "text": "धीराणां ",
+          "word_indices": [
+            9
+          ]
+        },
+        {
+          "text": "ये ",
+          "word_indices": [
+            10
+          ]
+        },
+        {
+          "text": "नस्तद्विचचक्षिरे ॥ १३ ॥",
+          "word_indices": [
+            11,
+            12,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IS_C01_V14",
+      "words": [
+        {
+          "i": 0,
+          "iast": "sambhūtim",
+          "deva": "सम्भूतिम्",
+          "gloss": "becoming",
+          "morph": "acc. sg. fem.",
+          "parts": [
+            {
+              "form": "sam-",
+              "gloss": "together"
+            },
+            {
+              "form": "√bhū",
+              "gloss": "come to be"
+            },
+            {
+              "form": "-ti",
+              "gloss": "action or state"
+            }
+          ],
+          "note": "The printed verse has sambhūtim. Śaṅkara restores a negative a- and understands asambhūtim, the unmanifest."
+        },
+        {
+          "i": 1,
+          "iast": "ca",
+          "deva": "च",
+          "gloss": "both",
+          "morph": "indecl.",
+          "note": "The first ca anticipates the second."
+        },
+        {
+          "i": 2,
+          "iast": "vināśam",
+          "deva": "विनाशम्",
+          "gloss": "destruction",
+          "morph": "acc. sg. masc.",
+          "parts": [
+            {
+              "form": "vi-",
+              "gloss": "apart"
+            },
+            {
+              "form": "nāśa",
+              "gloss": "perishing"
+            }
+          ],
+          "note": "Śaṅkara takes the property of perishing to stand for what perishes."
+        },
+        {
+          "i": 3,
+          "iast": "ca",
+          "deva": "च",
+          "gloss": "and",
+          "morph": "indecl."
+        },
+        {
+          "i": 4,
+          "iast": "yaḥ",
+          "deva": "यः",
+          "gloss": "one who",
+          "morph": "nom. sg. masc.",
+          "sandhi": "yaḥ + tat → yas tat."
+        },
+        {
+          "i": 5,
+          "iast": "tat",
+          "deva": "तत्",
+          "gloss": "that",
+          "morph": "acc. sg. neut.",
+          "sandhi": "tat + veda → tad veda.",
+          "note": "Points to the two objects just named."
+        },
+        {
+          "i": 6,
+          "iast": "veda",
+          "deva": "वेद",
+          "gloss": "knows",
+          "morph": "third person singular perfect with present sense",
+          "sandhi": "veda + ubhayam → vedobhayam (6.1.87)."
+        },
+        {
+          "i": 7,
+          "iast": "ubhayam",
+          "deva": "उभयम्",
+          "gloss": "both as a pair",
+          "morph": "acc. sg. neut."
+        },
+        {
+          "i": 8,
+          "iast": "saha",
+          "deva": "सह",
+          "gloss": "together",
+          "morph": "indecl."
+        },
+        {
+          "i": 9,
+          "iast": "vināśena",
+          "deva": "विनाशेन",
+          "gloss": "through destruction",
+          "morph": "instr. sg. masc.",
+          "parts": [
+            {
+              "form": "vi-",
+              "gloss": "apart"
+            },
+            {
+              "form": "nāśa",
+              "gloss": "perishing"
+            }
+          ],
+          "note": "Śaṅkara understands worship of Hiraṇyagarbha, the perishable effect."
+        },
+        {
+          "i": 10,
+          "iast": "mṛtyum",
+          "deva": "मृत्युम्",
+          "gloss": "death",
+          "morph": "acc. sg. masc."
+        },
+        {
+          "i": 11,
+          "iast": "tīrtvā",
+          "deva": "तीर्त्वा",
+          "gloss": "having crossed",
+          "morph": "absolutive",
+          "parts": [
+            {
+              "form": "√tṝ",
+              "gloss": "cross"
+            },
+            {
+              "form": "-tvā",
+              "gloss": "having done"
+            }
+          ]
+        },
+        {
+          "i": 12,
+          "iast": "sambhūtyā",
+          "deva": "सम्भूत्या",
+          "gloss": "through becoming",
+          "morph": "instr. sg. fem.",
+          "sandhi": "sambhūtyā + amṛtam → sambhūtyāmṛtam (6.1.101).",
+          "note": "Śaṅkara reads asambhūtyā, through worship of the unmanifest."
+        },
+        {
+          "i": 13,
+          "iast": "amṛtam",
+          "deva": "अमृतम्",
+          "gloss": "immortality",
+          "morph": "acc. sg. neut.",
+          "parts": [
+            {
+              "form": "a-",
+              "gloss": "not"
+            },
+            {
+              "form": "mṛta",
+              "gloss": "dead"
+            }
+          ],
+          "note": "Here Śaṅkara specifies dissolution in prakṛti."
+        },
+        {
+          "i": 14,
+          "iast": "aśnute",
+          "deva": "अश्नुते",
+          "gloss": "attains",
+          "morph": "third person singular present middle"
+        }
+      ],
+      "english": "{4:One who} {6:knows} {5:these} {7:two} {8:together}, {1:both} {0:becoming} {3:and} {2:destruction}, {11:having crossed} {10:death} {9:through destruction}, {14:attains} {13:immortality} {12:through becoming}.",
+      "sourceSegments": [
+        {
+          "text": "सम्भूतिं ",
+          "word_indices": [
+            0
+          ]
+        },
+        {
+          "text": "च ",
+          "word_indices": [
+            1
+          ]
+        },
+        {
+          "text": "विनाशं ",
+          "word_indices": [
+            2
+          ]
+        },
+        {
+          "text": "च ",
+          "word_indices": [
+            3
+          ]
+        },
+        {
+          "text": "यस्तद्वेदोभयं ",
+          "word_indices": [
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "text": "सह । ",
+          "word_indices": [
+            8
+          ]
+        },
+        {
+          "text": "विनाशेन ",
+          "word_indices": [
+            9
+          ]
+        },
+        {
+          "text": "मृत्युं ",
+          "word_indices": [
+            10
+          ]
+        },
+        {
+          "text": "तीर्त्वा ",
+          "word_indices": [
+            11
+          ]
+        },
+        {
+          "text": "सम्भूत्यामृतमश्नुते ॥ १४ ॥",
+          "word_indices": [
+            12,
+            13,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IS_C01_V15",
+      "words": [
+        {
+          "i": 0,
+          "iast": "hiraṇmayena",
+          "deva": "हिरण्मयेन",
+          "gloss": "with a golden",
+          "morph": "instr. sg. neut.",
+          "parts": [
+            {
+              "form": "hiraṇya",
+              "gloss": "gold"
+            },
+            {
+              "form": "-maya",
+              "gloss": "made of"
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "iast": "pātreṇa",
+          "deva": "पात्रेण",
+          "gloss": "with a vessel",
+          "morph": "instr. sg. neut."
+        },
+        {
+          "i": 2,
+          "iast": "satyasya",
+          "deva": "सत्यस्य",
+          "gloss": "of truth",
+          "morph": "gen. sg. neut.",
+          "parts": [
+            {
+              "form": "satya",
+              "gloss": "truth"
+            },
+            {
+              "form": "-sya",
+              "gloss": "of"
+            }
+          ],
+          "sandhi": "satyasya + apihitam → satyasyāpihitam (6.1.101)."
+        },
+        {
+          "i": 3,
+          "iast": "apihitam",
+          "deva": "अपिहितम्",
+          "gloss": "covered",
+          "morph": "nom. sg. neut. past participle",
+          "parts": [
+            {
+              "form": "api-",
+              "gloss": "over"
+            },
+            {
+              "form": "hita",
+              "gloss": "placed"
+            }
+          ]
+        },
+        {
+          "i": 4,
+          "iast": "mukham",
+          "deva": "मुखम्",
+          "gloss": "face",
+          "morph": "nom. sg. neut.",
+          "note": "Śaṅkara glosses this as the entrance."
+        },
+        {
+          "i": 5,
+          "iast": "tat",
+          "deva": "तत्",
+          "gloss": "that",
+          "morph": "acc. sg. neut."
+        },
+        {
+          "i": 6,
+          "iast": "tvam",
+          "deva": "त्वम्",
+          "gloss": "you",
+          "morph": "nom. sg. second person"
+        },
+        {
+          "i": 7,
+          "iast": "pūṣan",
+          "deva": "पूषन्",
+          "gloss": "O Pūṣan",
+          "morph": "voc. sg. masc.",
+          "sandhi": "pūṣan + apāvṛṇu → pūṣann apāvṛṇu."
+        },
+        {
+          "i": 8,
+          "iast": "apāvṛṇu",
+          "deva": "अपावृणु",
+          "gloss": "uncover",
+          "morph": "second person singular imperative",
+          "parts": [
+            {
+              "form": "apa-",
+              "gloss": "away"
+            },
+            {
+              "form": "ā-",
+              "gloss": "over"
+            },
+            {
+              "form": "√vṛ",
+              "gloss": "cover"
+            }
+          ]
+        },
+        {
+          "i": 9,
+          "iast": "satyadharmāya",
+          "deva": "सत्यधर्माय",
+          "gloss": "for one whose law is truth",
+          "morph": "dat. sg. masc.",
+          "parts": [
+            {
+              "form": "satya",
+              "gloss": "truth"
+            },
+            {
+              "form": "dharma",
+              "gloss": "law"
+            },
+            {
+              "form": "-āya",
+              "gloss": "for"
+            }
+          ]
+        },
+        {
+          "i": 10,
+          "iast": "dṛṣṭaye",
+          "deva": "दृष्टये",
+          "gloss": "for seeing",
+          "morph": "dat. sg. fem. purpose",
+          "parts": [
+            {
+              "form": "dṛṣṭi",
+              "gloss": "sight"
+            }
+          ]
+        }
+      ],
+      "english": "{4:The face} {2:of truth} {3:is covered} {0:with a golden} {1:vessel}. {7:O Pūṣan}, {6:do you} {8:uncover} {5:it} {9:for one whose law is truth}, {10:for the sake of seeing}.",
+      "sourceSegments": [
+        {
+          "text": "हिरण्मयेन ",
+          "word_indices": [
+            0
+          ]
+        },
+        {
+          "text": "पात्रेण ",
+          "word_indices": [
+            1
+          ]
+        },
+        {
+          "text": "सत्यस्यापिहितं ",
+          "word_indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "text": "मुखम् । ",
+          "word_indices": [
+            4
+          ]
+        },
+        {
+          "text": "तत्त्वं ",
+          "word_indices": [
+            5,
+            6
+          ]
+        },
+        {
+          "text": "पूषन्नपावृणु ",
+          "word_indices": [
+            7,
+            8
+          ]
+        },
+        {
+          "text": "सत्यधर्माय ",
+          "word_indices": [
+            9
+          ]
+        },
+        {
+          "text": "दृष्टये ॥ १५ ॥",
+          "word_indices": [
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IS_C01_V16",
+      "words": [
+        {
+          "i": 0,
+          "iast": "pūṣan",
+          "deva": "पूषन्",
+          "gloss": "O Pūṣan",
+          "morph": "voc. sg. masc.",
+          "note": "Śaṅkara explains the name by the sun’s nourishing of the world."
+        },
+        {
+          "i": 1,
+          "iast": "ekarṣe",
+          "deva": "एकर्षे",
+          "gloss": "sole traveller",
+          "morph": "voc. sg. masc.",
+          "parts": [
+            {
+              "form": "eka",
+              "gloss": "one"
+            },
+            {
+              "form": "ṛṣi",
+              "gloss": "seer"
+            }
+          ],
+          "note": "Śaṅkara reads “one who goes alone”, from ṛṣati, “goes”."
+        },
+        {
+          "i": 2,
+          "iast": "yama",
+          "deva": "यम",
+          "gloss": "O Yama",
+          "morph": "voc. sg. masc.",
+          "note": "The one who restrains all."
+        },
+        {
+          "i": 3,
+          "iast": "sūrya",
+          "deva": "सूर्य",
+          "gloss": "O Sūrya",
+          "morph": "voc. sg. masc."
+        },
+        {
+          "i": 4,
+          "iast": "prājāpatya",
+          "deva": "प्राजापत्य",
+          "gloss": "child of Prajāpati",
+          "morph": "voc. sg. masc."
+        },
+        {
+          "i": 5,
+          "iast": "vyūha",
+          "deva": "व्यूह",
+          "gloss": "draw apart",
+          "morph": "second person singular imperative",
+          "parts": [
+            {
+              "form": "vi-",
+              "gloss": "apart"
+            },
+            {
+              "form": "√ūh",
+              "gloss": "move"
+            }
+          ]
+        },
+        {
+          "i": 6,
+          "iast": "raśmīn",
+          "deva": "रश्मीन्",
+          "gloss": "rays",
+          "morph": "acc. pl. masc."
+        },
+        {
+          "i": 7,
+          "iast": "samūha",
+          "deva": "समूह",
+          "gloss": "gather up",
+          "morph": "second person singular imperative",
+          "parts": [
+            {
+              "form": "sam-",
+              "gloss": "together"
+            },
+            {
+              "form": "√ūh",
+              "gloss": "move"
+            }
+          ]
+        },
+        {
+          "i": 8,
+          "iast": "tejaḥ",
+          "deva": "तेजः",
+          "gloss": "radiance",
+          "morph": "acc. sg. neut.",
+          "sandhi": "tejaḥ + yat → tejo yat."
+        },
+        {
+          "i": 9,
+          "iast": "yat",
+          "deva": "यत्",
+          "gloss": "which",
+          "morph": "neut. sg."
+        },
+        {
+          "i": 10,
+          "iast": "te",
+          "deva": "ते",
+          "gloss": "of you",
+          "morph": "gen. sg. second person"
+        },
+        {
+          "i": 11,
+          "iast": "rūpam",
+          "deva": "रूपम्",
+          "gloss": "form",
+          "morph": "neut. sg."
+        },
+        {
+          "i": 12,
+          "iast": "kalyāṇatamam",
+          "deva": "कल्याणतमम्",
+          "gloss": "most auspicious",
+          "morph": "neut. sg. superlative",
+          "parts": [
+            {
+              "form": "kalyāṇa",
+              "gloss": "auspicious"
+            },
+            {
+              "form": "-tama",
+              "gloss": "most"
+            }
+          ]
+        },
+        {
+          "i": 13,
+          "iast": "tat",
+          "deva": "तत्",
+          "gloss": "that",
+          "morph": "acc. sg. neut."
+        },
+        {
+          "i": 14,
+          "iast": "te",
+          "deva": "ते",
+          "gloss": "of you",
+          "morph": "gen. sg. second person",
+          "note": "Śaṅkara construes this as “through your grace”."
+        },
+        {
+          "i": 15,
+          "iast": "paśyāmi",
+          "deva": "पश्यामि",
+          "gloss": "I see",
+          "morph": "first person singular present",
+          "parts": [
+            {
+              "form": "paśya",
+              "gloss": "see"
+            },
+            {
+              "form": "-mi",
+              "gloss": "I"
+            }
+          ]
+        },
+        {
+          "i": 16,
+          "iast": "yaḥ",
+          "deva": "यः",
+          "gloss": "he who",
+          "morph": "nom. sg. masc.",
+          "sandhi": "yaḥ + asau → yo ’sau."
+        },
+        {
+          "i": 17,
+          "iast": "asau",
+          "deva": "असौ",
+          "gloss": "there",
+          "morph": "nom. sg. masc. distal pronoun",
+          "sandhi": "asau + asau → asāv asau."
+        },
+        {
+          "i": 18,
+          "iast": "asau",
+          "deva": "असौ",
+          "gloss": "that one there",
+          "morph": "nom. sg. masc. distal pronoun"
+        },
+        {
+          "i": 19,
+          "iast": "puruṣaḥ",
+          "deva": "पुरुषः",
+          "gloss": "Puruṣa, person",
+          "morph": "nom. sg. masc."
+        },
+        {
+          "i": 20,
+          "iast": "saḥ",
+          "deva": "सः",
+          "gloss": "he",
+          "morph": "nom. sg. masc.",
+          "sandhi": "saḥ + aham → so ’ham."
+        },
+        {
+          "i": 21,
+          "iast": "aham",
+          "deva": "अहम्",
+          "gloss": "I",
+          "morph": "nom. sg. first person"
+        },
+        {
+          "i": 22,
+          "iast": "asmi",
+          "deva": "अस्मि",
+          "gloss": "am",
+          "morph": "first person singular present",
+          "parts": [
+            {
+              "form": "√as",
+              "gloss": "be"
+            },
+            {
+              "form": "-mi",
+              "gloss": "I"
+            }
+          ]
+        }
+      ],
+      "english": "{0:O Pūṣan}, {1:sole traveller}, {2:Yama}, {3:Sūrya}, {4:child of Prajāpati}, {5:draw apart} {6:the rays}, {7:gather up} {8:the radiance}. {9:Whatever} {11:form} {10:of yours} [is] {12:most auspicious}, {13:that} {15:I see} {14:by your [grace]}. {18:That} {19:Puruṣa} {16:who} [is] {17:there}, {21:I} {22:am} {20:he}.",
+      "sourceSegments": [
+        {
+          "text": "पूषन्नेकर्षे ",
+          "word_indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "यम ",
+          "word_indices": [
+            2
+          ]
+        },
+        {
+          "text": "सूर्य ",
+          "word_indices": [
+            3
+          ]
+        },
+        {
+          "text": "प्राजापत्य ",
+          "word_indices": [
+            4
+          ]
+        },
+        {
+          "text": "व्यूह ",
+          "word_indices": [
+            5
+          ]
+        },
+        {
+          "text": "रश्मीन्समूह ",
+          "word_indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "text": "तेजो ",
+          "word_indices": [
+            8
+          ]
+        },
+        {
+          "text": "यत्ते ",
+          "word_indices": [
+            9,
+            10
+          ]
+        },
+        {
+          "text": "रूपं ",
+          "word_indices": [
+            11
+          ]
+        },
+        {
+          "text": "कल्याणतमं ",
+          "word_indices": [
+            12
+          ]
+        },
+        {
+          "text": "तत्ते ",
+          "word_indices": [
+            13,
+            14
+          ]
+        },
+        {
+          "text": "पश्यामि ",
+          "word_indices": [
+            15
+          ]
+        },
+        {
+          "text": "योऽसावसौ ",
+          "word_indices": [
+            16,
+            17,
+            18
+          ]
+        },
+        {
+          "text": "पुरुषः ",
+          "word_indices": [
+            19
+          ]
+        },
+        {
+          "text": "सोऽहमस्मि ॥ १६ ॥",
+          "word_indices": [
+            20,
+            21,
+            22
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IS_C01_V17",
+      "words": [
+        {
+          "i": 0,
+          "iast": "vāyuḥ",
+          "deva": "वायुः",
+          "gloss": "breath",
+          "morph": "nom. sg. masc.",
+          "sandhi": "vāyuḥ + anilam → vāyur anilam.",
+          "note": "Śaṅkara identifies the individual life-breath."
+        },
+        {
+          "i": 1,
+          "iast": "anilam",
+          "deva": "अनिलम्",
+          "gloss": "wind",
+          "morph": "acc. sg. masc.",
+          "note": "Śaṅkara supplies a verb meaning “let it reach”."
+        },
+        {
+          "i": 2,
+          "iast": "amṛtam",
+          "deva": "अमृतम्",
+          "gloss": "immortal",
+          "morph": "acc. sg. masc.",
+          "parts": [
+            {
+              "form": "a-",
+              "gloss": "not"
+            },
+            {
+              "form": "mṛta",
+              "gloss": "dead"
+            }
+          ]
+        },
+        {
+          "i": 3,
+          "iast": "atha",
+          "deva": "अथ",
+          "gloss": "then",
+          "morph": "indecl.",
+          "sandhi": "atha + idam → athedam (6.1.87)."
+        },
+        {
+          "i": 4,
+          "iast": "idam",
+          "deva": "इदम्",
+          "gloss": "this",
+          "morph": "nom. sg. neut."
+        },
+        {
+          "i": 5,
+          "iast": "bhasmāntam",
+          "deva": "भस्मान्तम्",
+          "gloss": "ending in ashes",
+          "morph": "nom. sg. neut.",
+          "parts": [
+            {
+              "form": "bhasman",
+              "gloss": "ashes"
+            },
+            {
+              "form": "anta",
+              "gloss": "end"
+            }
+          ]
+        },
+        {
+          "i": 6,
+          "iast": "śarīram",
+          "deva": "शरीरम्",
+          "gloss": "body",
+          "morph": "nom. sg. neut."
+        },
+        {
+          "i": 7,
+          "iast": "oṃ",
+          "deva": "ओं",
+          "gloss": "Oṃ",
+          "morph": "indecl. sacred syllable"
+        },
+        {
+          "i": 8,
+          "iast": "krato",
+          "deva": "क्रतो",
+          "gloss": "O resolve",
+          "morph": "voc. sg. masc.",
+          "note": "Śaṅkara addresses the power of resolve."
+        },
+        {
+          "i": 9,
+          "iast": "smara",
+          "deva": "स्मर",
+          "gloss": "remember",
+          "morph": "second person singular imperative"
+        },
+        {
+          "i": 10,
+          "iast": "kṛtam",
+          "deva": "कृतम्",
+          "gloss": "what was done",
+          "morph": "acc. sg. neut. past participle",
+          "parts": [
+            {
+              "form": "√kṛ",
+              "gloss": "do"
+            },
+            {
+              "form": "-ta",
+              "gloss": "past participle"
+            }
+          ]
+        },
+        {
+          "i": 11,
+          "iast": "smara",
+          "deva": "स्मर",
+          "gloss": "remember",
+          "morph": "second person singular imperative"
+        },
+        {
+          "i": 12,
+          "iast": "krato",
+          "deva": "क्रतो",
+          "gloss": "O resolve",
+          "morph": "voc. sg. masc.",
+          "note": "Śaṅkara addresses the power of resolve."
+        },
+        {
+          "i": 13,
+          "iast": "smara",
+          "deva": "स्मर",
+          "gloss": "remember",
+          "morph": "second person singular imperative"
+        },
+        {
+          "i": 14,
+          "iast": "kṛtam",
+          "deva": "कृतम्",
+          "gloss": "what was done",
+          "morph": "acc. sg. neut. past participle",
+          "parts": [
+            {
+              "form": "√kṛ",
+              "gloss": "do"
+            },
+            {
+              "form": "-ta",
+              "gloss": "past participle"
+            }
+          ]
+        },
+        {
+          "i": 15,
+          "iast": "smara",
+          "deva": "स्मर",
+          "gloss": "remember",
+          "morph": "second person singular imperative"
+        }
+      ],
+      "english": "[Let] {0:the breath} [go to] {2:the immortal} {1:wind}. {3:Then} [let] {4:this} {6:body} [have] {5:ashes as its end}. {7:Oṃ}. {8:O resolve}, {9:remember}, {11:remember} {10:what was done}. {12:O resolve}, {13:remember}, {15:remember} {14:what was done}.",
+      "sourceSegments": [
+        {
+          "text": "वायुरनिलममृतमथेदं ",
+          "word_indices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "text": "भस्मान्तं ",
+          "word_indices": [
+            5
+          ]
+        },
+        {
+          "text": "शरीरम् । ",
+          "word_indices": [
+            6
+          ]
+        },
+        {
+          "text": "ओं ",
+          "word_indices": [
+            7
+          ]
+        },
+        {
+          "text": "क्रतो ",
+          "word_indices": [
+            8
+          ]
+        },
+        {
+          "text": "स्मर ",
+          "word_indices": [
+            9
+          ]
+        },
+        {
+          "text": "कृतं ",
+          "word_indices": [
+            10
+          ]
+        },
+        {
+          "text": "स्मर ",
+          "word_indices": [
+            11
+          ]
+        },
+        {
+          "text": "क्रतो ",
+          "word_indices": [
+            12
+          ]
+        },
+        {
+          "text": "स्मर ",
+          "word_indices": [
+            13
+          ]
+        },
+        {
+          "text": "कृतं ",
+          "word_indices": [
+            14
+          ]
+        },
+        {
+          "text": "स्मर ॥ १७ ॥",
+          "word_indices": [
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IS_C01_V18",
+      "words": [
+        {
+          "i": 0,
+          "iast": "agne",
+          "deva": "अग्ने",
+          "gloss": "O Agni",
+          "morph": "voc. sg. masc."
+        },
+        {
+          "i": 1,
+          "iast": "naya",
+          "deva": "नय",
+          "gloss": "lead",
+          "morph": "second person singular imperative"
+        },
+        {
+          "i": 2,
+          "iast": "supathā",
+          "deva": "सुपथा",
+          "gloss": "by a good path",
+          "morph": "instr. sg. masc.",
+          "parts": [
+            {
+              "form": "su-",
+              "gloss": "good"
+            },
+            {
+              "form": "path",
+              "gloss": "path"
+            },
+            {
+              "form": "-ā",
+              "gloss": "by"
+            }
+          ]
+        },
+        {
+          "i": 3,
+          "iast": "rāye",
+          "deva": "राये",
+          "gloss": "to wealth",
+          "morph": "dat. sg.",
+          "note": "Śaṅkara understands enjoyment of the fruit of action."
+        },
+        {
+          "i": 4,
+          "iast": "asmān",
+          "deva": "अस्मान्",
+          "gloss": "us",
+          "morph": "acc. pl. first person"
+        },
+        {
+          "i": 5,
+          "iast": "viśvāni",
+          "deva": "विश्वानि",
+          "gloss": "all",
+          "morph": "acc. pl. neut."
+        },
+        {
+          "i": 6,
+          "iast": "deva",
+          "deva": "देव",
+          "gloss": "O god",
+          "morph": "voc. sg. masc."
+        },
+        {
+          "i": 7,
+          "iast": "vayunāni",
+          "deva": "वयुनानि",
+          "gloss": "works",
+          "morph": "acc. pl. neut.",
+          "note": "Śaṅkara offers two readings, actions or cognitions."
+        },
+        {
+          "i": 8,
+          "iast": "vidvān",
+          "deva": "विद्वान्",
+          "gloss": "knowing",
+          "morph": "nom. sg. masc. perfect participle"
+        },
+        {
+          "i": 9,
+          "iast": "yuyodhi",
+          "deva": "युयोधि",
+          "gloss": "ward off",
+          "morph": "second person singular imperative",
+          "sandhi": "yuyodhi + asmat → yuyodhy asmat (6.1.77)."
+        },
+        {
+          "i": 10,
+          "iast": "asmat",
+          "deva": "अस्मत्",
+          "gloss": "from us",
+          "morph": "abl. pl. first person",
+          "sandhi": "asmat + juhurāṇam → asmaj juhurāṇam."
+        },
+        {
+          "i": 11,
+          "iast": "juhurāṇam",
+          "deva": "जुहुराणम्",
+          "gloss": "crooked",
+          "morph": "acc. sg. neut. participle"
+        },
+        {
+          "i": 12,
+          "iast": "enaḥ",
+          "deva": "एनः",
+          "gloss": "evil",
+          "morph": "acc. sg. neut.",
+          "sandhi": "enaḥ + bhūyiṣṭhām → eno bhūyiṣṭhām."
+        },
+        {
+          "i": 13,
+          "iast": "bhūyiṣṭhām",
+          "deva": "भूयिष्ठाम्",
+          "gloss": "fullest",
+          "morph": "acc. sg. fem. superlative"
+        },
+        {
+          "i": 14,
+          "iast": "te",
+          "deva": "ते",
+          "gloss": "to you",
+          "morph": "dat. sg. second person"
+        },
+        {
+          "i": 15,
+          "iast": "namaḥ",
+          "deva": "नमः",
+          "gloss": "homage",
+          "morph": "neut. sg.",
+          "sandhi": "namaḥ + uktim → nama uktim."
+        },
+        {
+          "i": 16,
+          "iast": "uktim",
+          "deva": "उक्तिम्",
+          "gloss": "utterance",
+          "morph": "acc. sg. fem."
+        },
+        {
+          "i": 17,
+          "iast": "vidhema",
+          "deva": "विधेम",
+          "gloss": "may we offer",
+          "morph": "first person plural optative"
+        }
+      ],
+      "english": "{0:O Agni}, {1:lead} {4:us} {2:by a good path} {3:to wealth}, {6:O god}, {8:knowing} {5:all} {7:the works}. {9:Ward off} {10:from us} {11:crooked} {12:evil}. {17:May we offer} {14:you} {13:the fullest} {16:utterance} {15:of homage}.",
+      "sourceSegments": [
+        {
+          "text": "अग्ने ",
+          "word_indices": [
+            0
+          ]
+        },
+        {
+          "text": "नय ",
+          "word_indices": [
+            1
+          ]
+        },
+        {
+          "text": "सुपथा ",
+          "word_indices": [
+            2
+          ]
+        },
+        {
+          "text": "राये ",
+          "word_indices": [
+            3
+          ]
+        },
+        {
+          "text": "अस्मान्विश्वानि ",
+          "word_indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "text": "देव ",
+          "word_indices": [
+            6
+          ]
+        },
+        {
+          "text": "वयुनानि ",
+          "word_indices": [
+            7
+          ]
+        },
+        {
+          "text": "विद्वान् । ",
+          "word_indices": [
+            8
+          ]
+        },
+        {
+          "text": "युयोध्यस्मज्जुहुराणमेनो ",
+          "word_indices": [
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "text": "भूयिष्ठां ",
+          "word_indices": [
+            13
+          ]
+        },
+        {
+          "text": "ते ",
+          "word_indices": [
+            14
+          ]
+        },
+        {
+          "text": "नमउक्तिं ",
+          "word_indices": [
+            15,
+            16
+          ]
+        },
+        {
+          "text": "विधेम ॥ १८ ॥",
+          "word_indices": [
+            17
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1825 @@
+{
+  "passages": [
+    {
+      "id": "Ch_C08_S05_V04",
+      "words": [
+        {
+          "i": 0,
+          "iast": "tat",
+          "deva": "तत्",
+          "gloss": "so",
+          "morph": "indecl. connective",
+          "note": "Connects the conclusion to the preceding description.",
+          "sandhi": "tat + ye → tad ye."
+        },
+        {
+          "i": 1,
+          "iast": "ye",
+          "deva": "ये",
+          "gloss": "those who",
+          "morph": "nom. pl. masc. relative pronoun",
+          "note": "Points ahead to teṣām, “of those.”",
+          "sandhi": "ye + eva → ya eva."
+        },
+        {
+          "i": 2,
+          "iast": "eva",
+          "deva": "एव",
+          "gloss": "indeed",
+          "morph": "indecl. particle",
+          "sandhi": "eva + etau → evaitau."
+        },
+        {
+          "i": 3,
+          "iast": "etau",
+          "deva": "एतौ",
+          "gloss": "these two",
+          "morph": "acc. dual masc.",
+          "note": "Agrees with arṇavau, “two oceans.”",
+          "sandhi": "etau + aram → etāv aram."
+        },
+        {
+          "i": 4,
+          "iast": "aram",
+          "deva": "अरम्",
+          "gloss": "Ara",
+          "morph": "acc. sg. masc.",
+          "note": "The first ocean named in 8.5.3.",
+          "sandhi": "aram + ca → araṃ ca."
+        },
+        {
+          "i": 5,
+          "iast": "ca",
+          "deva": "च",
+          "gloss": "and",
+          "morph": "indecl. conjunction"
+        },
+        {
+          "i": 6,
+          "iast": "ṇyam",
+          "deva": "ण्यम्",
+          "gloss": "Ṇya",
+          "morph": "acc. sg. masc.",
+          "note": "The second ocean. Śaṅkara hears the two names Ara and Ṇya in araṇya, “forest.”",
+          "sandhi": "ṇyam + ca → ṇyaṃ ca."
+        },
+        {
+          "i": 7,
+          "iast": "ca",
+          "deva": "च",
+          "gloss": "and",
+          "morph": "indecl. conjunction",
+          "note": "Paired with the preceding ca to join the two names.",
+          "sandhi": "ca + arṇavau → cārṇavau."
+        },
+        {
+          "i": 8,
+          "iast": "arṇavau",
+          "deva": "अर्णवौ",
+          "gloss": "two oceans",
+          "morph": "acc. dual masc.",
+          "parts": [
+            {
+              "form": "arṇava",
+              "gloss": "ocean"
+            },
+            {
+              "form": "-au",
+              "gloss": "two, object of the verb"
+            }
+          ]
+        },
+        {
+          "i": 9,
+          "iast": "brahmaloke",
+          "deva": "ब्रह्मलोके",
+          "gloss": "in the world of Brahman",
+          "morph": "loc. sg. masc.",
+          "parts": [
+            {
+              "form": "brahman",
+              "gloss": "Brahman"
+            },
+            {
+              "form": "loka",
+              "gloss": "world"
+            },
+            {
+              "form": "-e",
+              "gloss": "in"
+            }
+          ]
+        },
+        {
+          "i": 10,
+          "iast": "brahmacaryeṇa",
+          "deva": "ब्रह्मचर्येण",
+          "gloss": "by celibacy",
+          "morph": "instr. sg. neut.",
+          "parts": [
+            {
+              "form": "brahmacarya",
+              "gloss": "discipline of celibacy"
+            },
+            {
+              "form": "-eṇa",
+              "gloss": "by means of"
+            }
+          ],
+          "note": "The means of finding the two oceans. Śaṅkara explains this discipline at 8.4.3.",
+          "sandhi": "brahmacaryeṇa + anuvindanti → brahmacaryeṇānuvindanti."
+        },
+        {
+          "i": 11,
+          "iast": "anuvindanti",
+          "deva": "अनुविन्दन्ति",
+          "gloss": "they find",
+          "morph": "third person plural present active",
+          "parts": [
+            {
+              "form": "anu-",
+              "gloss": "following"
+            },
+            {
+              "form": "vind-",
+              "gloss": "find"
+            },
+            {
+              "form": "-anti",
+              "gloss": "they"
+            }
+          ]
+        },
+        {
+          "i": 12,
+          "iast": "teṣām",
+          "deva": "तेषाम्",
+          "gloss": "of those",
+          "morph": "gen. pl. masc.",
+          "note": "The world belongs to those just described."
+        },
+        {
+          "i": 13,
+          "iast": "eva",
+          "deva": "एव",
+          "gloss": "alone",
+          "morph": "indecl. particle",
+          "sandhi": "eva + eṣaḥ → evaiṣaḥ."
+        },
+        {
+          "i": 14,
+          "iast": "eṣaḥ",
+          "deva": "एषः",
+          "gloss": "this",
+          "morph": "nom. sg. masc.",
+          "note": "Points to the world of Brahman.",
+          "sandhi": "Before brahmalokaḥ the final visarga falls away."
+        },
+        {
+          "i": 15,
+          "iast": "brahmalokaḥ",
+          "deva": "ब्रह्मलोकः",
+          "gloss": "world of Brahman",
+          "morph": "nom. sg. masc.",
+          "parts": [
+            {
+              "form": "brahman",
+              "gloss": "Brahman"
+            },
+            {
+              "form": "loka",
+              "gloss": "world"
+            }
+          ],
+          "sandhi": "brahmalokaḥ + teṣām → brahmalokas teṣām."
+        },
+        {
+          "i": 16,
+          "iast": "teṣām",
+          "deva": "तेषाम्",
+          "gloss": "for them",
+          "morph": "gen. pl. masc.",
+          "sandhi": "The text marks the final nasal by ꣳ before sarveṣu."
+        },
+        {
+          "i": 17,
+          "iast": "sarveṣu",
+          "deva": "सर्वेषु",
+          "gloss": "in all",
+          "morph": "loc. pl. masc.",
+          "note": "Agrees with lokeṣu."
+        },
+        {
+          "i": 18,
+          "iast": "lokeṣu",
+          "deva": "लोकेषु",
+          "gloss": "in the worlds",
+          "morph": "loc. pl. masc.",
+          "parts": [
+            {
+              "form": "loka",
+              "gloss": "world"
+            },
+            {
+              "form": "-eṣu",
+              "gloss": "in, plural"
+            }
+          ]
+        },
+        {
+          "i": 19,
+          "iast": "kāmacāraḥ",
+          "deva": "कामचारः",
+          "gloss": "freedom to go at will",
+          "morph": "nom. sg. masc.",
+          "parts": [
+            {
+              "form": "kāma",
+              "gloss": "wish"
+            },
+            {
+              "form": "cāra",
+              "gloss": "going"
+            }
+          ],
+          "sandhi": "kāmacāraḥ + bhavati → kāmacāro bhavati."
+        },
+        {
+          "i": 20,
+          "iast": "bhavati",
+          "deva": "भवति",
+          "gloss": "there is",
+          "morph": "third person singular present active",
+          "parts": [
+            {
+              "form": "bhava-",
+              "gloss": "be, become"
+            },
+            {
+              "form": "-ti",
+              "gloss": "third person singular"
+            }
+          ]
+        }
+      ],
+      "english": "{0:So} {12,13:to those alone} {1:who} {2:indeed} {11:find} {10:by celibacy} {3:these} {8:two oceans}, {5:both} {4:Ara} {7:and} {6:Ṇya}, {9:in the world of Brahman}, belongs {14:this} {15:world of Brahman}. {16:For them} {20:there is} {19:freedom to go at will} {17:in all} {18:worlds}.",
+      "sourceSegments": [
+        {
+          "text": "तद्य ",
+          "word_indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "एवैतावरं ",
+          "word_indices": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "text": "च ",
+          "word_indices": [
+            5
+          ]
+        },
+        {
+          "text": "ण्यं ",
+          "word_indices": [
+            6
+          ]
+        },
+        {
+          "text": "चार्णवौ ",
+          "word_indices": [
+            7,
+            8
+          ]
+        },
+        {
+          "text": "ब्रह्मलोके ",
+          "word_indices": [
+            9
+          ]
+        },
+        {
+          "text": "ब्रह्मचर्येणानुविन्दन्ति ",
+          "word_indices": [
+            10,
+            11
+          ]
+        },
+        {
+          "text": "तेषामेवैष ",
+          "word_indices": [
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "text": "ब्रह्मलोकस्तेषाꣳ ",
+          "word_indices": [
+            15,
+            16
+          ]
+        },
+        {
+          "text": "सर्वेषु ",
+          "word_indices": [
+            17
+          ]
+        },
+        {
+          "text": "लोकेषु ",
+          "word_indices": [
+            18
+          ]
+        },
+        {
+          "text": "कामचारो ",
+          "word_indices": [
+            19
+          ]
+        },
+        {
+          "text": "भवति ॥ ४ ॥",
+          "word_indices": [
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Ch_C08_S12_V03",
+      "words": [
+        {
+          "i": 0,
+          "iast": "evam",
+          "deva": "एवम्",
+          "gloss": "in this way",
+          "morph": "indecl. adverb",
+          "note": "Refers to the comparison with wind, cloud, lightning and thunder in the preceding verse."
+        },
+        {
+          "i": 1,
+          "iast": "eva",
+          "deva": "एव",
+          "gloss": "just",
+          "morph": "indecl. particle",
+          "sandhi": "eva + eṣaḥ → evaiṣaḥ."
+        },
+        {
+          "i": 2,
+          "iast": "eṣaḥ",
+          "deva": "एषः",
+          "gloss": "this",
+          "morph": "nom. sg. masc.",
+          "note": "Points to the serene one.",
+          "sandhi": "The visarga drops before samprasādaḥ."
+        },
+        {
+          "i": 3,
+          "iast": "samprasādaḥ",
+          "deva": "सम्प्रसादः",
+          "gloss": "serene one",
+          "morph": "nom. sg. masc.",
+          "parts": [
+            {
+              "form": "sam-",
+              "gloss": "fully"
+            },
+            {
+              "form": "prasāda",
+              "gloss": "serenity"
+            }
+          ],
+          "note": "Śaṅkara identifies the serene one with the living self.",
+          "sandhi": "samprasādaḥ + asmāt → samprasādo ’smāt."
+        },
+        {
+          "i": 4,
+          "iast": "asmāt",
+          "deva": "अस्मात्",
+          "gloss": "from this",
+          "morph": "abl. sg. neut.",
+          "note": "Agrees with śarīrāt.",
+          "sandhi": "asmāt + śarīrāt → asmāc charīrāt."
+        },
+        {
+          "i": 5,
+          "iast": "śarīrāt",
+          "deva": "शरीरात्",
+          "gloss": "from the body",
+          "morph": "abl. sg. neut.",
+          "parts": [
+            {
+              "form": "śarīra",
+              "gloss": "body"
+            },
+            {
+              "form": "-āt",
+              "gloss": "from"
+            }
+          ]
+        },
+        {
+          "i": 6,
+          "iast": "samutthāya",
+          "deva": "समुत्थाय",
+          "gloss": "having risen",
+          "morph": "absolutive",
+          "parts": [
+            {
+              "form": "sam-",
+              "gloss": "fully"
+            },
+            {
+              "form": "ut-",
+              "gloss": "up"
+            },
+            {
+              "form": "√sthā",
+              "gloss": "stand"
+            },
+            {
+              "form": "-ya",
+              "gloss": "having"
+            }
+          ],
+          "note": "The action precedes the coming forth in one’s own form."
+        },
+        {
+          "i": 7,
+          "iast": "param",
+          "deva": "परम्",
+          "gloss": "highest",
+          "morph": "acc. sg. neut.",
+          "note": "Qualifies jyotiḥ.",
+          "sandhi": "param + jyotiḥ → paraṃ jyotiḥ."
+        },
+        {
+          "i": 8,
+          "iast": "jyotiḥ",
+          "deva": "ज्योतिः",
+          "gloss": "light",
+          "morph": "acc. sg. neut.",
+          "note": "What is reached.",
+          "sandhi": "jyotiḥ + upasampadya → jyotir upasampadya."
+        },
+        {
+          "i": 9,
+          "iast": "upasampadya",
+          "deva": "उपसम्पद्य",
+          "gloss": "having reached",
+          "morph": "absolutive",
+          "parts": [
+            {
+              "form": "upa-",
+              "gloss": "towards"
+            },
+            {
+              "form": "sam-",
+              "gloss": "together"
+            },
+            {
+              "form": "√pad",
+              "gloss": "go"
+            },
+            {
+              "form": "-ya",
+              "gloss": "having"
+            }
+          ]
+        },
+        {
+          "i": 10,
+          "iast": "svena",
+          "deva": "स्वेन",
+          "gloss": "his own",
+          "morph": "instr. sg. neut.",
+          "note": "Agrees with rūpeṇa."
+        },
+        {
+          "i": 11,
+          "iast": "rūpeṇa",
+          "deva": "रूपेण",
+          "gloss": "in form",
+          "morph": "instr. sg. neut.",
+          "parts": [
+            {
+              "form": "rūpa",
+              "gloss": "form"
+            },
+            {
+              "form": "-eṇa",
+              "gloss": "in the manner of"
+            }
+          ],
+          "sandhi": "rūpeṇa + abhiniṣpadyate → rūpeṇābhiniṣpadyate."
+        },
+        {
+          "i": 12,
+          "iast": "abhiniṣpadyate",
+          "deva": "अभिनिष्पद्यते",
+          "gloss": "he comes forth",
+          "morph": "third person singular present middle",
+          "parts": [
+            {
+              "form": "abhi-",
+              "gloss": "towards"
+            },
+            {
+              "form": "nis-",
+              "gloss": "out"
+            },
+            {
+              "form": "√pad",
+              "gloss": "go"
+            },
+            {
+              "form": "-yate",
+              "gloss": "present middle, third person singular"
+            }
+          ]
+        },
+        {
+          "i": 13,
+          "iast": "saḥ",
+          "deva": "सः",
+          "gloss": "he",
+          "morph": "nom. sg. masc.",
+          "sandhi": "The text reads sa before uttamapuruṣaḥ."
+        },
+        {
+          "i": 14,
+          "iast": "uttamapuruṣaḥ",
+          "deva": "उत्तमपुरुषः",
+          "gloss": "highest Person",
+          "morph": "nom. sg. masc.",
+          "parts": [
+            {
+              "form": "uttama",
+              "gloss": "highest"
+            },
+            {
+              "form": "puruṣa",
+              "gloss": "person"
+            }
+          ],
+          "note": "Śaṅkara takes the first member as qualifying the second."
+        },
+        {
+          "i": 15,
+          "iast": "saḥ",
+          "deva": "सः",
+          "gloss": "he",
+          "morph": "nom. sg. masc.",
+          "sandhi": "The visarga drops before tatra."
+        },
+        {
+          "i": 16,
+          "iast": "tatra",
+          "deva": "तत्र",
+          "gloss": "there",
+          "morph": "indecl. adverb",
+          "note": "Śaṅkara takes this as “in his own Self.”"
+        },
+        {
+          "i": 17,
+          "iast": "paryeti",
+          "deva": "पर्येति",
+          "gloss": "moves about",
+          "morph": "third person singular present active",
+          "parts": [
+            {
+              "form": "pari-",
+              "gloss": "around"
+            },
+            {
+              "form": "eti",
+              "gloss": "goes"
+            }
+          ],
+          "sandhi": "pari + eti → paryeti."
+        },
+        {
+          "i": 18,
+          "iast": "jakṣat",
+          "deva": "जक्षत्",
+          "gloss": "laughing or eating",
+          "morph": "nom. sg. masc. present active participle",
+          "note": "Śaṅkara gives both hasan, laughing, and bhakṣayan, eating."
+        },
+        {
+          "i": 19,
+          "iast": "krīḍan",
+          "deva": "क्रीडन्",
+          "gloss": "playing",
+          "morph": "nom. sg. masc. present active participle",
+          "parts": [
+            {
+              "form": "krīḍ-",
+              "gloss": "play"
+            },
+            {
+              "form": "-an",
+              "gloss": "doing so"
+            }
+          ]
+        },
+        {
+          "i": 20,
+          "iast": "ramamāṇaḥ",
+          "deva": "रममाणः",
+          "gloss": "taking delight",
+          "morph": "nom. sg. masc. present middle participle",
+          "parts": [
+            {
+              "form": "ram-",
+              "gloss": "delight"
+            },
+            {
+              "form": "-amāṇaḥ",
+              "gloss": "taking part in the action"
+            }
+          ]
+        },
+        {
+          "i": 21,
+          "iast": "strībhiḥ",
+          "deva": "स्त्रीभिः",
+          "gloss": "with women",
+          "morph": "instr. pl. fem.",
+          "parts": [
+            {
+              "form": "strī",
+              "gloss": "woman"
+            },
+            {
+              "form": "-bhiḥ",
+              "gloss": "with, plural"
+            }
+          ],
+          "sandhi": "strībhiḥ + vā → strībhir vā."
+        },
+        {
+          "i": 22,
+          "iast": "vā",
+          "deva": "वा",
+          "gloss": "or",
+          "morph": "indecl. conjunction",
+          "note": "Introduces the first of three alternatives."
+        },
+        {
+          "i": 23,
+          "iast": "yānaiḥ",
+          "deva": "यानैः",
+          "gloss": "with vehicles",
+          "morph": "instr. pl. neut.",
+          "parts": [
+            {
+              "form": "yāna",
+              "gloss": "vehicle"
+            },
+            {
+              "form": "-aiḥ",
+              "gloss": "with, plural"
+            }
+          ],
+          "sandhi": "yānaiḥ + vā → yānair vā."
+        },
+        {
+          "i": 24,
+          "iast": "vā",
+          "deva": "वा",
+          "gloss": "or",
+          "morph": "indecl. conjunction"
+        },
+        {
+          "i": 25,
+          "iast": "jñātibhiḥ",
+          "deva": "ज्ञातिभिः",
+          "gloss": "with kinsfolk",
+          "morph": "instr. pl. masc.",
+          "parts": [
+            {
+              "form": "jñāti",
+              "gloss": "kinsman"
+            },
+            {
+              "form": "-bhiḥ",
+              "gloss": "with, plural"
+            }
+          ],
+          "sandhi": "jñātibhiḥ + vā → jñātibhir vā."
+        },
+        {
+          "i": 26,
+          "iast": "vā",
+          "deva": "वा",
+          "gloss": "or",
+          "morph": "indecl. conjunction"
+        },
+        {
+          "i": 27,
+          "iast": "na",
+          "deva": "न",
+          "gloss": "not",
+          "morph": "indecl. negative particle",
+          "sandhi": "na + upajanam → nopajanam."
+        },
+        {
+          "i": 28,
+          "iast": "upajanam",
+          "deva": "उपजनम्",
+          "gloss": "what comes into being",
+          "morph": "acc. sg. neut.",
+          "parts": [
+            {
+              "form": "upa-",
+              "gloss": "near"
+            },
+            {
+              "form": "jana",
+              "gloss": "birth"
+            }
+          ],
+          "note": "Describes this body. Śaṅkara explains birth through union or in proximity to the Self.",
+          "sandhi": "The final nasal is written ꣳ."
+        },
+        {
+          "i": 29,
+          "iast": "smaran",
+          "deva": "स्मरन्",
+          "gloss": "remembering",
+          "morph": "nom. sg. masc. present active participle",
+          "parts": [
+            {
+              "form": "smara-",
+              "gloss": "remember"
+            },
+            {
+              "form": "-n",
+              "gloss": "masculine singular participial form"
+            }
+          ],
+          "sandhi": "smaran + idam → smarann idam."
+        },
+        {
+          "i": 30,
+          "iast": "idam",
+          "deva": "इदम्",
+          "gloss": "this",
+          "morph": "acc. sg. neut.",
+          "note": "Agrees with śarīram.",
+          "sandhi": "The final nasal is written ꣳ."
+        },
+        {
+          "i": 31,
+          "iast": "śarīram",
+          "deva": "शरीरम्",
+          "gloss": "body",
+          "morph": "acc. sg. neut.",
+          "note": "Object of smaran.",
+          "sandhi": "The final nasal is written ꣳ."
+        },
+        {
+          "i": 32,
+          "iast": "saḥ",
+          "deva": "सः",
+          "gloss": "that",
+          "morph": "nom. sg. masc.",
+          "note": "Śaṅkara takes this to point to the illustration or the draught animal.",
+          "sandhi": "The visarga drops before yathā."
+        },
+        {
+          "i": 33,
+          "iast": "yathā",
+          "deva": "यथा",
+          "gloss": "as",
+          "morph": "indecl. comparative adverb",
+          "note": "Paired with evam, “so.”"
+        },
+        {
+          "i": 34,
+          "iast": "prayogyaḥ",
+          "deva": "प्रयोग्यः",
+          "gloss": "draught animal",
+          "morph": "nom. sg. masc.",
+          "parts": [
+            {
+              "form": "pra-",
+              "gloss": "forth"
+            },
+            {
+              "form": "yogya",
+              "gloss": "fit to be yoked"
+            }
+          ],
+          "note": "Śaṅkara gives a horse or bullock as examples.",
+          "sandhi": "The visarga drops before ācaraṇe."
+        },
+        {
+          "i": 35,
+          "iast": "ācaraṇe",
+          "deva": "आचरणे",
+          "gloss": "to a conveyance",
+          "morph": "loc. sg. neut.",
+          "parts": [
+            {
+              "form": "ācaraṇa",
+              "gloss": "means of moving about"
+            },
+            {
+              "form": "-e",
+              "gloss": "in, on"
+            }
+          ],
+          "note": "Śaṅkara gives a chariot or cart."
+        },
+        {
+          "i": 36,
+          "iast": "yuktaḥ",
+          "deva": "युक्तः",
+          "gloss": "yoked",
+          "morph": "nom. sg. masc. past passive participle",
+          "parts": [
+            {
+              "form": "√yuj",
+              "gloss": "yoke"
+            },
+            {
+              "form": "-ta",
+              "gloss": "having been"
+            }
+          ],
+          "sandhi": "The visarga drops before evam."
+        },
+        {
+          "i": 37,
+          "iast": "evam",
+          "deva": "एवम्",
+          "gloss": "so",
+          "morph": "indecl. adverb",
+          "note": "Completes the comparison introduced by yathā."
+        },
+        {
+          "i": 38,
+          "iast": "eva",
+          "deva": "एव",
+          "gloss": "just",
+          "morph": "indecl. particle",
+          "sandhi": "eva + ayam → evāyam."
+        },
+        {
+          "i": 39,
+          "iast": "ayam",
+          "deva": "अयम्",
+          "gloss": "this",
+          "morph": "nom. sg. masc.",
+          "note": "Agrees with prāṇaḥ."
+        },
+        {
+          "i": 40,
+          "iast": "asmin",
+          "deva": "अस्मिन्",
+          "gloss": "in this",
+          "morph": "loc. sg. neut.",
+          "sandhi": "asmin + śarīre → asmiñ charīre."
+        },
+        {
+          "i": 41,
+          "iast": "śarīre",
+          "deva": "शरीरे",
+          "gloss": "body",
+          "morph": "loc. sg. neut.",
+          "parts": [
+            {
+              "form": "śarīra",
+              "gloss": "body"
+            },
+            {
+              "form": "-e",
+              "gloss": "in"
+            }
+          ]
+        },
+        {
+          "i": 42,
+          "iast": "prāṇaḥ",
+          "deva": "प्राणः",
+          "gloss": "life-breath",
+          "morph": "nom. sg. masc.",
+          "note": "Śaṅkara describes its five functions and its connection with the senses, mind and understanding.",
+          "sandhi": "prāṇaḥ + yuktaḥ → prāṇo yuktaḥ."
+        },
+        {
+          "i": 43,
+          "iast": "yuktaḥ",
+          "deva": "युक्तः",
+          "gloss": "yoked",
+          "morph": "nom. sg. masc. past passive participle",
+          "parts": [
+            {
+              "form": "√yuj",
+              "gloss": "yoke"
+            },
+            {
+              "form": "-ta",
+              "gloss": "having been"
+            }
+          ]
+        }
+      ],
+      "english": "{1:Just} {0:so}, {2:this} {3:serene one}, {6:having risen} {4:from this} {5:body} and {9:having reached} {7:the highest} {8:light}, {12:comes forth} {10:in his own} {11:form}. {13:He} is {14:the highest Person}. {15:He} {17:moves about} {16:there}, {18:laughing or eating}, {19:playing}, {20:taking delight} {22:either} {21:with women} {24:or} {23:with vehicles} {26:or} {25:with kinsfolk}, {27:not} {29:remembering} {30:this} {31:body} {28:that comes into being}. {33:As} {32:that} {34:draught animal} {36:is yoked} {35:to a conveyance}, {38:just} {37:so} {39:this} {42:life-breath} {43:is yoked} {40:in this} {41:body}.",
+      "sourceSegments": [
+        {
+          "text": "एवमेवैष ",
+          "word_indices": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "text": "सम्प्रसादोऽस्माच्छरीरात्समुत्थाय ",
+          "word_indices": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "text": "परं ",
+          "word_indices": [
+            7
+          ]
+        },
+        {
+          "text": "ज्योतिरुपसम्पद्य ",
+          "word_indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "text": "स्वेन ",
+          "word_indices": [
+            10
+          ]
+        },
+        {
+          "text": "रूपेणाभिनिष्पद्यते ",
+          "word_indices": [
+            11,
+            12
+          ]
+        },
+        {
+          "text": "स ",
+          "word_indices": [
+            13
+          ]
+        },
+        {
+          "text": "उत्तमपुरुषः ",
+          "word_indices": [
+            14
+          ]
+        },
+        {
+          "text": "स ",
+          "word_indices": [
+            15
+          ]
+        },
+        {
+          "text": "तत्र ",
+          "word_indices": [
+            16
+          ]
+        },
+        {
+          "text": "पर्येति ",
+          "word_indices": [
+            17
+          ]
+        },
+        {
+          "text": "जक्षत्क्रीडन् ",
+          "word_indices": [
+            18,
+            19
+          ]
+        },
+        {
+          "text": "रममाणः ",
+          "word_indices": [
+            20
+          ]
+        },
+        {
+          "text": "स्त्रीभिर्वा ",
+          "word_indices": [
+            21,
+            22
+          ]
+        },
+        {
+          "text": "यानैर्वा ",
+          "word_indices": [
+            23,
+            24
+          ]
+        },
+        {
+          "text": "ज्ञातिभिर्वा ",
+          "word_indices": [
+            25,
+            26
+          ]
+        },
+        {
+          "text": "नोपजनꣳ ",
+          "word_indices": [
+            27,
+            28
+          ]
+        },
+        {
+          "text": "स्मरन्निदꣳ ",
+          "word_indices": [
+            29,
+            30
+          ]
+        },
+        {
+          "text": "शरीरꣳ ",
+          "word_indices": [
+            31
+          ]
+        },
+        {
+          "text": "स ",
+          "word_indices": [
+            32
+          ]
+        },
+        {
+          "text": "यथा ",
+          "word_indices": [
+            33
+          ]
+        },
+        {
+          "text": "प्रयोग्य ",
+          "word_indices": [
+            34
+          ]
+        },
+        {
+          "text": "आचरणे ",
+          "word_indices": [
+            35
+          ]
+        },
+        {
+          "text": "युक्त ",
+          "word_indices": [
+            36
+          ]
+        },
+        {
+          "text": "एवमेवायमस्मिञ्छरीरे ",
+          "word_indices": [
+            37,
+            38,
+            39,
+            40,
+            41
+          ]
+        },
+        {
+          "text": "प्राणो ",
+          "word_indices": [
+            42
+          ]
+        },
+        {
+          "text": "युक्तः ॥ ३ ॥",
+          "word_indices": [
+            43
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Ch_C08_S14_V01",
+      "words": [
+        {
+          "i": 0,
+          "iast": "ākāśaḥ",
+          "deva": "आकाशः",
+          "gloss": "space",
+          "morph": "nom. sg. masc.",
+          "note": "Śaṅkara understands “space” here to designate the Self.",
+          "sandhi": "ākāśaḥ + vai → ākāśo vai."
+        },
+        {
+          "i": 1,
+          "iast": "vai",
+          "deva": "वै",
+          "gloss": "indeed",
+          "morph": "indecl. emphatic particle"
+        },
+        {
+          "i": 2,
+          "iast": "nāma",
+          "deva": "नाम",
+          "gloss": "by name",
+          "morph": "indecl. particle",
+          "note": "Marks what is called “space.”"
+        },
+        {
+          "i": 3,
+          "iast": "nāmarūpayoḥ",
+          "deva": "नामरूपयोः",
+          "gloss": "of name and form",
+          "morph": "gen. dual neut.",
+          "parts": [
+            {
+              "form": "nāman",
+              "gloss": "name"
+            },
+            {
+              "form": "rūpa",
+              "gloss": "form"
+            },
+            {
+              "form": "-yoḥ",
+              "gloss": "of the two"
+            }
+          ],
+          "note": "The pair brought forth.",
+          "sandhi": "nāmarūpayoḥ + nirvahitā → nāmarūpayor nirvahitā."
+        },
+        {
+          "i": 4,
+          "iast": "nirvahitā",
+          "deva": "निर्वहिता",
+          "gloss": "one who brings forth",
+          "morph": "nom. sg. masc. agent noun",
+          "parts": [
+            {
+              "form": "nir-",
+              "gloss": "out"
+            },
+            {
+              "form": "√vah",
+              "gloss": "carry"
+            },
+            {
+              "form": "-itṛ",
+              "gloss": "one who does"
+            }
+          ],
+          "note": "Śaṅkara glosses this by vyākartā, one who differentiates."
+        },
+        {
+          "i": 5,
+          "iast": "te",
+          "deva": "ते",
+          "gloss": "those two",
+          "morph": "dual neut. pronoun",
+          "note": "The pair is name and form. The commentary allows the pair within Brahman or Brahman within the pair."
+        },
+        {
+          "i": 6,
+          "iast": "yat",
+          "deva": "यत्",
+          "gloss": "that which",
+          "morph": "neut. sg. relative pronoun",
+          "sandhi": "yat + antarā → yad antarā."
+        },
+        {
+          "i": 7,
+          "iast": "antarā",
+          "deva": "अन्तरा",
+          "gloss": "within",
+          "morph": "indecl.",
+          "note": "Śaṅkara also construes “that within which those two abide.”"
+        },
+        {
+          "i": 8,
+          "iast": "tat",
+          "deva": "तत्",
+          "gloss": "that",
+          "morph": "nom. sg. neut.",
+          "sandhi": "tat + brahma → tad brahma."
+        },
+        {
+          "i": 9,
+          "iast": "brahma",
+          "deva": "ब्रह्म",
+          "gloss": "Brahman",
+          "morph": "nom. sg. neut."
+        },
+        {
+          "i": 10,
+          "iast": "tat",
+          "deva": "तत्",
+          "gloss": "that",
+          "morph": "nom. sg. neut.",
+          "sandhi": "tat + amṛtam → tad amṛtam."
+        },
+        {
+          "i": 11,
+          "iast": "amṛtam",
+          "deva": "अमृतम्",
+          "gloss": "immortal",
+          "morph": "nom. sg. neut.",
+          "parts": [
+            {
+              "form": "a-",
+              "gloss": "without"
+            },
+            {
+              "form": "mṛta",
+              "gloss": "dead"
+            }
+          ],
+          "sandhi": "The final nasal is written ꣳ."
+        },
+        {
+          "i": 12,
+          "iast": "saḥ",
+          "deva": "सः",
+          "gloss": "that",
+          "morph": "nom. sg. masc.",
+          "note": "Agrees with ātmā.",
+          "sandhi": "The visarga drops before ātmā."
+        },
+        {
+          "i": 13,
+          "iast": "ātmā",
+          "deva": "आत्मा",
+          "gloss": "Self",
+          "morph": "nom. sg. masc."
+        },
+        {
+          "i": 14,
+          "iast": "prajāpateḥ",
+          "deva": "प्रजापतेः",
+          "gloss": "of Prajāpati",
+          "morph": "gen. sg. masc.",
+          "parts": [
+            {
+              "form": "prajā",
+              "gloss": "offspring"
+            },
+            {
+              "form": "pati",
+              "gloss": "lord"
+            }
+          ],
+          "note": "Śaṅkara identifies the lord of creatures here as the four-faced one."
+        },
+        {
+          "i": 15,
+          "iast": "sabhām",
+          "deva": "सभाम्",
+          "gloss": "assembly hall",
+          "morph": "acc. sg. fem.",
+          "note": "Destination of prapadye.",
+          "sandhi": "sabhām + veśma → sabhāṃ veśma."
+        },
+        {
+          "i": 16,
+          "iast": "veśma",
+          "deva": "वेश्म",
+          "gloss": "dwelling",
+          "morph": "acc. sg. neut.",
+          "note": "In apposition to sabhām."
+        },
+        {
+          "i": 17,
+          "iast": "prapadye",
+          "deva": "प्रपद्ये",
+          "gloss": "I go to",
+          "morph": "first person singular present middle",
+          "parts": [
+            {
+              "form": "pra-",
+              "gloss": "forth"
+            },
+            {
+              "form": "√pad",
+              "gloss": "go"
+            },
+            {
+              "form": "-ye",
+              "gloss": "I, present middle"
+            }
+          ],
+          "note": "Śaṅkara takes the statement as a prayer, “may I go.”"
+        },
+        {
+          "i": 18,
+          "iast": "yaśaḥ",
+          "deva": "यशः",
+          "gloss": "glory",
+          "morph": "nom. sg. neut.",
+          "note": "Predicate of “I become.”",
+          "sandhi": "yaśaḥ + aham → yaśo ’ham."
+        },
+        {
+          "i": 19,
+          "iast": "aham",
+          "deva": "अहम्",
+          "gloss": "I",
+          "morph": "nom. sg. first person pronoun",
+          "sandhi": "aham + bhavāmi → ahaṃ bhavāmi."
+        },
+        {
+          "i": 20,
+          "iast": "bhavāmi",
+          "deva": "भवामि",
+          "gloss": "I become",
+          "morph": "first person singular present active",
+          "parts": [
+            {
+              "form": "bhava-",
+              "gloss": "become"
+            },
+            {
+              "form": "-āmi",
+              "gloss": "first person singular"
+            }
+          ]
+        },
+        {
+          "i": 21,
+          "iast": "brāhmaṇānām",
+          "deva": "ब्राह्मणानाम्",
+          "gloss": "of Brahmins",
+          "morph": "gen. pl. masc.",
+          "parts": [
+            {
+              "form": "brāhmaṇa",
+              "gloss": "Brahmin"
+            },
+            {
+              "form": "-ānām",
+              "gloss": "of, plural"
+            }
+          ],
+          "sandhi": "The final m is written as anusvāra before yaśaḥ."
+        },
+        {
+          "i": 22,
+          "iast": "yaśaḥ",
+          "deva": "यशः",
+          "gloss": "glory",
+          "morph": "nom. sg. neut.",
+          "sandhi": "yaśaḥ + rājñām → yaśo rājñām."
+        },
+        {
+          "i": 23,
+          "iast": "rājñām",
+          "deva": "राज्ञाम्",
+          "gloss": "of kings",
+          "morph": "gen. pl. masc.",
+          "parts": [
+            {
+              "form": "rājan",
+              "gloss": "king"
+            },
+            {
+              "form": "-ām",
+              "gloss": "of, plural"
+            }
+          ],
+          "sandhi": "The final m is written as anusvāra before yaśaḥ."
+        },
+        {
+          "i": 24,
+          "iast": "yaśaḥ",
+          "deva": "यशः",
+          "gloss": "glory",
+          "morph": "nom. sg. neut.",
+          "sandhi": "yaśaḥ + viśām → yaśo viśām."
+        },
+        {
+          "i": 25,
+          "iast": "viśām",
+          "deva": "विशाम्",
+          "gloss": "of the common people",
+          "morph": "gen. pl. fem.",
+          "parts": [
+            {
+              "form": "viś",
+              "gloss": "clan, people"
+            },
+            {
+              "form": "-ām",
+              "gloss": "of, plural"
+            }
+          ],
+          "sandhi": "The final m is written as anusvāra before yaśaḥ."
+        },
+        {
+          "i": 26,
+          "iast": "yaśaḥ",
+          "deva": "यशः",
+          "gloss": "glory",
+          "morph": "acc. sg. neut.",
+          "note": "What the speaker wishes to attain.",
+          "sandhi": "yaśaḥ + aham → yaśo ’ham."
+        },
+        {
+          "i": 27,
+          "iast": "aham",
+          "deva": "अहम्",
+          "gloss": "I",
+          "morph": "nom. sg. first person pronoun"
+        },
+        {
+          "i": 28,
+          "iast": "anuprāpatsi",
+          "deva": "अनुप्रापत्सि",
+          "gloss": "I wish to attain",
+          "morph": "first person singular, Vedic verbal form",
+          "note": "Śaṅkara explains it by anuprāptum icchāmi, “I wish to attain.”"
+        },
+        {
+          "i": 29,
+          "iast": "saḥ",
+          "deva": "सः",
+          "gloss": "that one",
+          "morph": "nom. sg. masc.",
+          "sandhi": "The visarga drops before ha."
+        },
+        {
+          "i": 30,
+          "iast": "ha",
+          "deva": "ह",
+          "gloss": "indeed",
+          "morph": "indecl. particle",
+          "sandhi": "ha + aham → hāham."
+        },
+        {
+          "i": 31,
+          "iast": "aham",
+          "deva": "अहम्",
+          "gloss": "I",
+          "morph": "nom. sg. first person pronoun",
+          "sandhi": "aham + yaśasām → ahaṃ yaśasām."
+        },
+        {
+          "i": 32,
+          "iast": "yaśasām",
+          "deva": "यशसाम्",
+          "gloss": "of glories",
+          "morph": "gen. pl. neut.",
+          "parts": [
+            {
+              "form": "yaśas",
+              "gloss": "glory"
+            },
+            {
+              "form": "-ām",
+              "gloss": "of, plural"
+            }
+          ],
+          "sandhi": "The final m is written as anusvāra before yaśaḥ."
+        },
+        {
+          "i": 33,
+          "iast": "yaśaḥ",
+          "deva": "यशः",
+          "gloss": "glory",
+          "morph": "nom. sg. neut.",
+          "note": "Śaṅkara understands “glory of glories” as the Self of the selves."
+        },
+        {
+          "i": 34,
+          "iast": "śyetam",
+          "deva": "श्येतम्",
+          "gloss": "reddish",
+          "morph": "acc. sg. neut.",
+          "note": "Śaṅkara compares its colour to a ripe jujube."
+        },
+        {
+          "i": 35,
+          "iast": "adatkam",
+          "deva": "अदत्कम्",
+          "gloss": "toothless devourer",
+          "morph": "acc. sg. neut.",
+          "note": "The commentary takes up the paradox that it devours though toothless."
+        },
+        {
+          "i": 36,
+          "iast": "adatkam",
+          "deva": "अदत्कम्",
+          "gloss": "toothless devourer",
+          "morph": "acc. sg. neut.",
+          "note": "Repeated in reverse order with śyetam.",
+          "sandhi": "The final nasal is written ꣳ."
+        },
+        {
+          "i": 37,
+          "iast": "śyetam",
+          "deva": "श्येतम्",
+          "gloss": "reddish",
+          "morph": "acc. sg. neut.",
+          "sandhi": "śyetam + lindu → śyetaṃ lindu."
+        },
+        {
+          "i": 38,
+          "iast": "lindu",
+          "deva": "लिन्दु",
+          "gloss": "slippery",
+          "morph": "acc. sg. neut.",
+          "note": "The commentary glosses it with picchalam, “slippery.”"
+        },
+        {
+          "i": 39,
+          "iast": "mā",
+          "deva": "मा",
+          "gloss": "may I not",
+          "morph": "indecl. prohibitive particle",
+          "sandhi": "mā + abhigām → mābhigām."
+        },
+        {
+          "i": 40,
+          "iast": "abhigām",
+          "deva": "अभिगाम्",
+          "gloss": "may I go to",
+          "morph": "first person singular, aorist injunctive with mā",
+          "parts": [
+            {
+              "form": "abhi-",
+              "gloss": "towards"
+            },
+            {
+              "form": "√gā",
+              "gloss": "go"
+            },
+            {
+              "form": "-m",
+              "gloss": "first person singular"
+            }
+          ],
+          "sandhi": "The final m is written as anusvāra before lindu."
+        },
+        {
+          "i": 41,
+          "iast": "lindu",
+          "deva": "लिन्दु",
+          "gloss": "slippery",
+          "morph": "acc. sg. neut."
+        },
+        {
+          "i": 42,
+          "iast": "mā",
+          "deva": "मा",
+          "gloss": "may I not",
+          "morph": "indecl. prohibitive particle",
+          "sandhi": "mā + abhigām → mābhigām."
+        },
+        {
+          "i": 43,
+          "iast": "abhigām",
+          "deva": "अभिगाम्",
+          "gloss": "may I go to",
+          "morph": "first person singular, aorist injunctive with mā",
+          "parts": [
+            {
+              "form": "abhi-",
+              "gloss": "towards"
+            },
+            {
+              "form": "√gā",
+              "gloss": "go"
+            },
+            {
+              "form": "-m",
+              "gloss": "first person singular"
+            }
+          ]
+        }
+      ],
+      "english": "{2:What is called} {0:space} is {1:indeed} {4:the one who brings forth} {3:name and form}. {6:What is} {7:within} {5:those two}, {8:that} is {9:Brahman}. {10:That} is {11:immortal}. {12:That} is {13:the Self}. {17:I go to} {15:the assembly hall}, {16:the dwelling} {14:of Prajāpati}. {19:I} {20:become} {18:the glory} {21:of Brahmins}, {22:the glory} {23:of kings}, {24:the glory} {25:of the common people}. {27:I} {28:wish to attain} {26:glory}. {29:That} {31:I} am {30:indeed}, {33:the glory} {32:of glories}. {34:The reddish} {35:toothless devourer}, {36:the toothless devourer}, {37:reddish} and {38:slippery}, {39,40:may I not go to it}. {41:The slippery one}, {42,43:may I not go to it}.",
+      "sourceSegments": [
+        {
+          "text": "आकाशो ",
+          "word_indices": [
+            0
+          ]
+        },
+        {
+          "text": "वै ",
+          "word_indices": [
+            1
+          ]
+        },
+        {
+          "text": "नाम ",
+          "word_indices": [
+            2
+          ]
+        },
+        {
+          "text": "नामरूपयोर्निर्वहिता ",
+          "word_indices": [
+            3,
+            4
+          ]
+        },
+        {
+          "text": "ते ",
+          "word_indices": [
+            5
+          ]
+        },
+        {
+          "text": "यदन्तरा ",
+          "word_indices": [
+            6,
+            7
+          ]
+        },
+        {
+          "text": "तद्ब्रह्म ",
+          "word_indices": [
+            8,
+            9
+          ]
+        },
+        {
+          "text": "तदमृतꣳ ",
+          "word_indices": [
+            10,
+            11
+          ]
+        },
+        {
+          "text": "स ",
+          "word_indices": [
+            12
+          ]
+        },
+        {
+          "text": "आत्मा ",
+          "word_indices": [
+            13
+          ]
+        },
+        {
+          "text": "प्रजापतेः ",
+          "word_indices": [
+            14
+          ]
+        },
+        {
+          "text": "सभां ",
+          "word_indices": [
+            15
+          ]
+        },
+        {
+          "text": "वेश्म ",
+          "word_indices": [
+            16
+          ]
+        },
+        {
+          "text": "प्रपद्ये ",
+          "word_indices": [
+            17
+          ]
+        },
+        {
+          "text": "यशोऽहं ",
+          "word_indices": [
+            18,
+            19
+          ]
+        },
+        {
+          "text": "भवामि ",
+          "word_indices": [
+            20
+          ]
+        },
+        {
+          "text": "ब्राह्मणानां ",
+          "word_indices": [
+            21
+          ]
+        },
+        {
+          "text": "यशो ",
+          "word_indices": [
+            22
+          ]
+        },
+        {
+          "text": "राज्ञां ",
+          "word_indices": [
+            23
+          ]
+        },
+        {
+          "text": "यशो ",
+          "word_indices": [
+            24
+          ]
+        },
+        {
+          "text": "विशां ",
+          "word_indices": [
+            25
+          ]
+        },
+        {
+          "text": "यशोऽहमनुप्रापत्सि ",
+          "word_indices": [
+            26,
+            27,
+            28
+          ]
+        },
+        {
+          "text": "स ",
+          "word_indices": [
+            29
+          ]
+        },
+        {
+          "text": "हाहं ",
+          "word_indices": [
+            30,
+            31
+          ]
+        },
+        {
+          "text": "यशसां ",
+          "word_indices": [
+            32
+          ]
+        },
+        {
+          "text": "यशः ",
+          "word_indices": [
+            33
+          ]
+        },
+        {
+          "text": "श्येतमदत्कमदत्कꣳ ",
+          "word_indices": [
+            34,
+            35,
+            36
+          ]
+        },
+        {
+          "text": "श्येतं ",
+          "word_indices": [
+            37
+          ]
+        },
+        {
+          "text": "लिन्दु ",
+          "word_indices": [
+            38
+          ]
+        },
+        {
+          "text": "माभिगां ",
+          "word_indices": [
+            39,
+            40
+          ]
+        },
+        {
+          "text": "लिन्दु ",
+          "word_indices": [
+            41
+          ]
+        },
+        {
+          "text": "माभिगाम् ॥ १ ॥",
+          "word_indices": [
+            42,
+            43
+          ]
+        }
+      ]
+    }
+  ]
+}

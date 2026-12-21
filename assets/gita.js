@@ -532,6 +532,7 @@ function hoverTargets(t) {
   const idxs = t.classList.contains("w") ? [t.dataset.wi] : t.dataset.wi.split(/\s+/);
   return { sc, idxs };
 }
+let wordDismissalBound = false;
 function wireWords() {
   if (!ROOT || ROOT.dataset.gitaWordsBound) return;
   ROOT.dataset.gitaWordsBound = "1";
@@ -573,13 +574,16 @@ function wireWords() {
       const firstI = we.dataset.wi.split(/\s+/)[0];
       const wspan = sc.querySelector(`.w[data-wi="${firstI}"]`);
       const grouped = we.dataset.wi.split(/\s+/).filter(Boolean).length > 1;
-      pinWord(grouped ? we : (wspan || we));
+      pinWord(grouped || !wspan?.getClientRects().length ? we : wspan);
     }
   });
   ROOT.addEventListener("keydown", e => {
     const w = e.target.closest(".w, .we, .wsg"); if (!w) return;
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); w.click(); }
   });
+  // One shared overlay across chapter changes. Each root owns only its local handlers.
+  if (wordDismissalBound) return;
+  wordDismissalBound = true;
   document.addEventListener("click", e => {
     if (cardEl && cardEl.contains(e.target)) return;
     if (grammarCardEl && grammarCardEl.contains(e.target)) return;
@@ -593,6 +597,7 @@ function wireWords() {
     clearSticky();
     hideGrammarCard();
   });
+  window.addEventListener("resize", clearWords);
   window.addEventListener("scroll", dismissCardsOnScroll, { passive: true, capture: true });
 }
 
@@ -851,7 +856,42 @@ function showGrammarCard(anchor, note) {
   place(card, anchor);
   card.style.visibility = "visible";
 }
-function hideGrammarCard() { if (grammarCardEl) grammarCardEl.hidden = true; }
+let comparisonTrigger = null;
+function comparePassage(anchor, lines, event) {
+  const closing = comparisonTrigger === anchor;
+  clearWords();
+  if (closing) return;
+  const card = ensureGrammarCard();
+  card.id = "reader-passage-comparison";
+  card.classList.add("passage-comparison");
+  card.replaceChildren(...lines.map(({lang, text}) => {
+    const p = document.createElement("p");
+    p.lang = lang;
+    p.textContent = text;
+    return p;
+  }));
+  comparisonTrigger = anchor;
+  anchor.setAttribute("aria-expanded", "true");
+  anchor.setAttribute("aria-describedby", card.id);
+  card.hidden = false;
+  card.scrollTop = 0;
+  // A long passage can span several viewports. Protect the selected line,
+  // not the entire block, when finding room for a comparison.
+  const rect = anchor.getBoundingClientRect();
+  const x = event.detail ? event.clientX : rect.left + rect.width / 2;
+  const y = event.detail ? event.clientY : Math.max(40, Math.min(innerHeight / 2, rect.top + 12));
+  const point = new DOMRect(x, y - 10, 1, 20);
+  place(card, anchor, point);
+}
+function hideGrammarCard() {
+  if (grammarCardEl) grammarCardEl.hidden = true;
+  if (comparisonTrigger) {
+    comparisonTrigger.setAttribute("aria-expanded", "false");
+    comparisonTrigger.removeAttribute("aria-describedby");
+    comparisonTrigger = null;
+    grammarCardEl.classList.remove("passage-comparison");
+  }
+}
 
 function protectedWordRects(anchor) {
   const scope = anchor.closest("[data-wscope]") || ROOT || document;
@@ -862,8 +902,8 @@ function protectedWordRects(anchor) {
   );
 }
 
-function place(el, anchor) {
-  const anchorRect = anchor.getBoundingClientRect();
+function place(el, anchor, point) {
+  const anchorRect = point || anchor.getBoundingClientRect();
   const viewportWidth = document.documentElement.clientWidth;
   const viewportHeight = window.innerHeight;
   const margin = 10;
@@ -876,7 +916,7 @@ function place(el, anchor) {
   el.style.left = "0px";
   el.style.top = "0px";
   let cardRect = el.getBoundingClientRect();
-  const protectedRects = protectedWordRects(anchor);
+  const protectedRects = point ? [point] : protectedWordRects(anchor);
   const bounds = protectedRects.reduce((box, rect) => ({
     left: Math.min(box.left, rect.left),
     right: Math.max(box.right, rect.right),
@@ -1238,7 +1278,7 @@ function clearWords() {
   hideGrammarCard();
 }
 
-window.GitaReader = { stopAudio, render, renderPassages, interactiveBlock, interactiveInline, bindWords, clearWords, repositionCard: place };
+window.GitaReader = { comparePassage, stopAudio, render, renderPassages, interactiveBlock, interactiveInline, bindWords, clearWords, repositionCard: place };
 
 // Standalone page bootstrap (no-op inside the app, where #gitaRoot is absent).
 document.addEventListener("DOMContentLoaded", () => {

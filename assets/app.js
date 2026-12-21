@@ -545,7 +545,10 @@ async function loadAll() {
   // The visible timeline is now interactive. Reader-only support data starts
   // only when the main thread is idle, so parsing the glossary cannot compete
   // with the first pan, tap, or panel open. Citation data remains fully lazy.
-  const loadSupport = () => loadSupportData(manifest).catch(() => {});
+  const loadSupport = () => state.supportPromise ||= loadSupportData(manifest).catch(() => {
+    state.supportPromise = null;
+  });
+  state.ensureSupport = loadSupport;
   if (typeof requestIdleCallback === "function") {
     requestIdleCallback(loadSupport, { timeout: 2500 });
   } else {
@@ -6045,6 +6048,7 @@ async function openSahasranamaReading(token, mount, modeMount) {
 function invalidateArticleLoad() {
   panelState.articleLoadGeneration = (panelState.articleLoadGeneration || 0) + 1;
   panelNavigationVersion += 1;
+  window.GitaReader?.clearWords?.();
   window.GitaReader?.stopAudio?.();
   window.SahasranamaReader?.stopAudio?.();
   // Completed tabs retain their content for a return visit. Pending engine
@@ -6114,9 +6118,17 @@ async function openArticle(a) {
         import(`./shankara-study.js?v=${DATA_VERSION}`), loadJSON(a.source_doc)
       ]);
       if (!isCurrentArticleLoad(token)) return;
-      const view = await study.prepare(contents, a.section, loadJSON);
+      const [view] = await Promise.all([
+        study.prepare(contents, a.section, loadJSON),
+        a.section && loadScriptOnce(`assets/gita.js?v=${DATA_VERSION}`),
+        state.ensureSupport?.()
+      ]);
       if (!isCurrentArticleLoad(token)) return;
-      study.mount(dpArticleBody, view, renderMarkdownFull, escape);
+      study.mount(dpArticleBody, view, renderMarkdownFull, escape, {
+        linkifyGlossary: linkifyGlossaryText, glossaryResolve: gitaGlossaryResolve,
+        onGlossary: openGlossary, onThinker: openThinker, onSource: openCitationPanel,
+        closePreview: () => popoverManager.closeAll(),
+      });
       panelState.loaded.article = true;
       return;
     }
@@ -6367,6 +6379,12 @@ function renderMarkdownFull(src) {
 // ---------- keyboard nav -----------
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
+    if (document.querySelector(".wcard:not([hidden])") && window.GitaReader?.clearWords) {
+      window.GitaReader.clearWords();
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      return;
+    }
     if (popoverManager.closeTop()) {
       e.preventDefault();
       e.stopImmediatePropagation();

@@ -1,0 +1,2785 @@
+{
+  "passages": [
+    {
+      "id": "Ch_C06_S01_I01",
+      "english": "The connection of the chapter that begins “There was once Śvetaketu Āruṇeya” is as follows. It has been said, “All this indeed is Brahman, born from That, dissolving in That, breathing through That.” It remains to say how this world is born from That, how it dissolves into That alone and how it breathes through That alone.\n\nImmediately before this it was said that when one knower has eaten, the whole world is satisfied. This is intelligible if the Self abiding in all beings is one. It would be unintelligible if selves were different. How then is the Self one? The sixth chapter begins in order to explain this."
+    },
+    {
+      "id": "Ch_C06_S01_V01_B01",
+      "english": "The story of father and son displays the surpassing worth of this knowledge. Śvetaketu is his name. The particle ha marks a traditional account. Āruṇeya means the grandson of Aruṇa. “There was” means that such a person lived.\n\nHis father Āruṇi considered his son a fit recipient of knowledge and saw that the time for his initiation was passing. He said to him, “Śvetaketu, go to a teacher worthy of our family and live the life of a Vedic student. It is unfitting, dear boy, that a member of our family should grow up without reciting and studying the Veda, like someone who is a Brahmin only by kinship.” Such a man can point to Brahmins as his relations, yet does not himself follow the conduct of a Brahmin.\n\nFrom this we infer that the father was to be away from home. That would explain why, though qualified himself, he would not initiate his son."
+    },
+    {
+      "id": "Ch_C06_S01_V02_B01",
+      "english": "At his father’s bidding Śvetaketu went to a teacher at the age of twelve. By the time he was twenty-four he had studied all the Vedas, all four of them, and understood their meaning. He came home high-minded, thinking himself learned, stiff with pride.\n\n“High-minded” here means someone whose mind is great and deep, a mind that counts no one else his equal. One who habitually thinks himself a learned reciter is said to think himself learned. “Stiff” means disinclined to bow. His father saw how stiff and proud his son had become, how unlike himself in disposition. Wishing to bring him to the true way, he spoke."
+    },
+    {
+      "id": "Ch_C06_S01_V03_B01",
+      "english": "“Śvetaketu, since you are so high-minded, so convinced of your learning, so stiff, what extraordinary thing have you received from your teacher? Did you also ask him about that instruction?” Instruction is what is pointed out, that is, something accessible solely through scripture and a teacher’s instruction. Or it is that by which supreme Brahman is pointed out. “Did you ask?” means “Have you asked your teacher?”\n\nHe specifies the instruction. Hearing it, one has heard even the other things one has never heard. What one had never thought through is thought through, that is, what one had never reasoned about is reasoned out. What was unknown becomes known, what was uncertain becomes certain.\n\nThe story teaches us that even after studying every Veda and mastering everything else there is to know, a man has yet to achieve his end so long as he does not know the truth of the Self. The boy hears this marvel and thinks, “How can this unfamiliar thing happen, that through knowing one thing another becomes known?” With this in mind he asks, “How, sir, in what way does that instruction work?”"
+    },
+    {
+      "id": "Ch_C06_S01_V04",
+      "english": "{0:Just as}, {1:dear boy}, {2:through one} {3:lump of clay} {4:everything} {5:made of clay} {7:would be} {6:known}. {10:A modification} has {8:speech} for {9:its support} and is {11:a mere name}. {12:“Clay”}, {13:as it is called}, {14:alone} is {15:real}.",
+      "words": [
+        {
+          "i": 0,
+          "iast": "yathā",
+          "deva": "यथा",
+          "gloss": "just as",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "yathā",
+              "gloss": "just as"
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "iast": "somya",
+          "deva": "सोम्य",
+          "gloss": "dear boy",
+          "morph": "voc. sg. masc.",
+          "parts": [
+            {
+              "form": "somya",
+              "gloss": "dear boy"
+            }
+          ],
+          "sandhi": "Final a and initial e give ai (6.1.88)."
+        },
+        {
+          "i": 2,
+          "iast": "ekena",
+          "deva": "एकेन",
+          "gloss": "through one",
+          "morph": "instr. sg. masc.",
+          "parts": [
+            {
+              "form": "eka",
+              "gloss": "one"
+            },
+            {
+              "form": "‑ena",
+              "gloss": "through"
+            }
+          ],
+          "karaka": "qualifies the example through which the rest is known"
+        },
+        {
+          "i": 3,
+          "iast": "mṛtpiṇḍena",
+          "deva": "मृत्पिण्डेन",
+          "gloss": "lump of clay",
+          "morph": "instr. sg. masc.",
+          "parts": [
+            {
+              "form": "mṛd",
+              "gloss": "clay"
+            },
+            {
+              "form": "piṇḍa",
+              "gloss": "lump"
+            },
+            {
+              "form": "‑ena",
+              "gloss": "through"
+            }
+          ],
+          "compound": {
+            "type": "tatpuruṣa",
+            "vigraha": "mṛdaḥ piṇḍaḥ",
+            "members": [
+              "mṛd",
+              "piṇḍa"
+            ]
+          },
+          "sandhi": "Before p the final d of mṛd is heard as t (8.4.55)."
+        },
+        {
+          "i": 4,
+          "iast": "sarvam",
+          "deva": "सर्वम्",
+          "gloss": "everything",
+          "morph": "nom. sg. neut.",
+          "parts": [
+            {
+              "form": "sarvam",
+              "gloss": "everything"
+            }
+          ],
+          "sandhi": "Final m is written ṃ before a consonant (8.3.23)."
+        },
+        {
+          "i": 5,
+          "iast": "mṛnmayam",
+          "deva": "मृन्मयम्",
+          "gloss": "made of clay",
+          "morph": "nom. sg. neut.",
+          "parts": [
+            {
+              "form": "mṛd",
+              "gloss": "clay"
+            },
+            {
+              "form": "‑maya",
+              "gloss": "made of"
+            },
+            {
+              "form": "‑m",
+              "gloss": "neuter singular"
+            }
+          ],
+          "affix": "mayaṭ",
+          "sandhi": "Before m the final d of mṛd becomes nasal (8.4.45)."
+        },
+        {
+          "i": 6,
+          "iast": "vijñātam",
+          "deva": "विज्ञातम्",
+          "gloss": "known",
+          "morph": "nom. sg. neut. past passive participle",
+          "parts": [
+            {
+              "form": "vi‑",
+              "gloss": "distinctly"
+            },
+            {
+              "form": "jñā",
+              "gloss": "know"
+            },
+            {
+              "form": "‑ta",
+              "gloss": "having been"
+            },
+            {
+              "form": "‑m",
+              "gloss": "neuter singular"
+            }
+          ],
+          "root": "√jñā (kryādi, 9P)",
+          "rootGloss": "to understand",
+          "affix": "kta",
+          "sandhi": "The final nasal is written with the Vedic sign ꣳ here."
+        },
+        {
+          "i": 7,
+          "iast": "syāt",
+          "deva": "स्यात्",
+          "gloss": "would be",
+          "morph": "3rd person singular, optative active",
+          "parts": [
+            {
+              "form": "syāt",
+              "gloss": "would be"
+            }
+          ],
+          "root": "√as (adādi, 2P)",
+          "rootGloss": "to be",
+          "sandhi": "Final t is voiced to d before v (8.2.39)."
+        },
+        {
+          "i": 8,
+          "iast": "vācā",
+          "deva": "वाचा",
+          "gloss": "by speech",
+          "morph": "instr. sg. fem.",
+          "parts": [
+            {
+              "form": "vāc",
+              "gloss": "speech"
+            },
+            {
+              "form": "‑ā",
+              "gloss": "by"
+            }
+          ],
+          "sandhi": "ā and the opening ā of ārambhaṇam coalesce (6.1.101).",
+          "note": "Ānandagiri takes the instrumental here in the sense of a genitive. Śaṅkara explains the whole expression as having speech for its support."
+        },
+        {
+          "i": 9,
+          "iast": "ārambhaṇam",
+          "deva": "आरम्भणम्",
+          "gloss": "a support",
+          "morph": "nom. sg. neut.",
+          "parts": [
+            {
+              "form": "ā‑",
+              "gloss": "towards"
+            },
+            {
+              "form": "rabh",
+              "gloss": "take hold"
+            },
+            {
+              "form": "‑ana",
+              "gloss": "act or means"
+            },
+            {
+              "form": "‑m",
+              "gloss": "neuter singular"
+            }
+          ],
+          "note": "Śaṅkara glosses the whole phrase by vāgālambanam, dependent on speech."
+        },
+        {
+          "i": 10,
+          "iast": "vikāraḥ",
+          "deva": "विकारः",
+          "gloss": "a modification",
+          "morph": "nom. sg. masc.",
+          "parts": [
+            {
+              "form": "vi‑",
+              "gloss": "differently"
+            },
+            {
+              "form": "kāra",
+              "gloss": "making"
+            },
+            {
+              "form": "‑ḥ",
+              "gloss": "singular"
+            }
+          ],
+          "karaka": "what is being called a name",
+          "sandhi": "Final aḥ gives o before n (8.2.66, 6.1.114)."
+        },
+        {
+          "i": 11,
+          "iast": "nāmadheyam",
+          "deva": "नामधेयम्",
+          "gloss": "a mere name",
+          "morph": "nom. sg. neut.",
+          "parts": [
+            {
+              "form": "nāman",
+              "gloss": "name"
+            },
+            {
+              "form": "‑dheya",
+              "gloss": "retains the sense of name"
+            },
+            {
+              "form": "‑m",
+              "gloss": "neuter singular"
+            }
+          ],
+          "note": "Śaṅkara explains that the suffix adds no new sense here."
+        },
+        {
+          "i": 12,
+          "iast": "mṛttikā",
+          "deva": "मृत्तिका",
+          "gloss": "clay",
+          "morph": "nom. sg. fem.",
+          "parts": [
+            {
+              "form": "mṛttikā",
+              "gloss": "clay"
+            }
+          ],
+          "sandhi": "Final ā before i gives e (6.1.87)."
+        },
+        {
+          "i": 13,
+          "iast": "iti",
+          "deva": "इति",
+          "gloss": "so called",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "iti",
+              "gloss": "so called"
+            }
+          ],
+          "sandhi": "Final i becomes y before e (6.1.77)."
+        },
+        {
+          "i": 14,
+          "iast": "eva",
+          "deva": "एव",
+          "gloss": "alone, only",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "eva",
+              "gloss": "alone, only"
+            }
+          ]
+        },
+        {
+          "i": 15,
+          "iast": "satyam",
+          "deva": "सत्यम्",
+          "gloss": "real, true",
+          "morph": "nom. sg. neut.",
+          "parts": [
+            {
+              "form": "satya",
+              "gloss": "real"
+            },
+            {
+              "form": "‑m",
+              "gloss": "neuter singular"
+            }
+          ]
+        }
+      ],
+      "devanagari": "यथा सोम्यैकेन मृत्पिण्डेन सर्वं मृन्मयं विज्ञातꣳ स्याद्वाचारम्भणं विकारो नामधेयं मृत्तिकेत्येव सत्यम् ॥ ४ ॥",
+      "sourceSegments": [
+        {
+          "text": "यथा ",
+          "word_indices": [
+            0
+          ]
+        },
+        {
+          "text": "सोम्यैकेन ",
+          "word_indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "text": "मृत्पिण्डेन ",
+          "word_indices": [
+            3
+          ]
+        },
+        {
+          "text": "सर्वं ",
+          "word_indices": [
+            4
+          ]
+        },
+        {
+          "text": "मृन्मयं ",
+          "word_indices": [
+            5
+          ]
+        },
+        {
+          "text": "विज्ञातꣳ ",
+          "word_indices": [
+            6
+          ]
+        },
+        {
+          "text": "स्याद्वाचारम्भणं ",
+          "word_indices": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "text": "विकारो ",
+          "word_indices": [
+            10
+          ]
+        },
+        {
+          "text": "नामधेयं ",
+          "word_indices": [
+            11
+          ]
+        },
+        {
+          "text": "मृत्तिकेत्येव ",
+          "word_indices": [
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "text": "सत्यम् ॥ ४ ॥",
+          "word_indices": [
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Ch_C06_S01_V04_B01",
+      "english": "Listen, dear boy, to how that instruction works. In ordinary life, once a single lump of clay, the cause of pots, dishes and the like, is known, everything else made of it, the entire range of modifications of clay, would be known.\n\nHow could knowing the cause, the lump of clay, make something else, its effect, known?\n\nThere is no difficulty here, for the effect is no other than the cause. You think that when one thing is known another does not thereby become known. That would indeed be true if the effect were something other than the cause. But the effect is no such other thing.\n\nHow then do people say, “This is the cause, and this is a modification of it”?\n\nListen. Vācārambhaṇam means having speech as its basis, that is, having speech for its support. What has this support? A modification, a name. Nāmadheya means just a name. The suffix dheya leaves the sense of the word unchanged. It is solely a name supported by speech alone. No thing called a modification exists. In ultimate truth, “clay alone” means that clay alone exists as a real thing."
+    },
+    {
+      "id": "Ch_C06_S01_V05",
+      "english": "{0:Just as}, {1:dear boy}, {2:through one} {3:nugget of gold} {4:everything} {5:made of gold} {7:would be} {6:known}. {10:A modification} has {8:speech} for {9:its support} and is {11:a mere name}. {12:“Gold”}, {13:as it is called}, {14:alone} is {15:real}.",
+      "words": [
+        {
+          "i": 0,
+          "iast": "yathā",
+          "deva": "यथा",
+          "gloss": "just as",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "yathā",
+              "gloss": "just as"
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "iast": "somya",
+          "deva": "सोम्य",
+          "gloss": "dear boy",
+          "morph": "voc. sg. masc.",
+          "parts": [
+            {
+              "form": "somya",
+              "gloss": "dear boy"
+            }
+          ],
+          "sandhi": "Final a and initial e give ai (6.1.88)."
+        },
+        {
+          "i": 2,
+          "iast": "ekena",
+          "deva": "एकेन",
+          "gloss": "through one",
+          "morph": "instr. sg. masc.",
+          "parts": [
+            {
+              "form": "eka",
+              "gloss": "one"
+            },
+            {
+              "form": "‑ena",
+              "gloss": "through"
+            }
+          ],
+          "karaka": "qualifies the example through which the rest is known"
+        },
+        {
+          "i": 3,
+          "iast": "lohamaṇinā",
+          "deva": "लोहमणिना",
+          "gloss": "nugget of gold",
+          "morph": "instr. sg. masc.",
+          "parts": [
+            {
+              "form": "loha",
+              "gloss": "metal"
+            },
+            {
+              "form": "maṇi",
+              "gloss": "bead, lump"
+            },
+            {
+              "form": "‑nā",
+              "gloss": "through"
+            }
+          ],
+          "note": "Śaṅkara expressly identifies this as a lump of gold, suvarṇapiṇḍa."
+        },
+        {
+          "i": 4,
+          "iast": "sarvam",
+          "deva": "सर्वम्",
+          "gloss": "everything",
+          "morph": "nom. sg. neut.",
+          "parts": [
+            {
+              "form": "sarvam",
+              "gloss": "everything"
+            }
+          ],
+          "sandhi": "Final m is written ṃ before a consonant (8.3.23)."
+        },
+        {
+          "i": 5,
+          "iast": "lohamayam",
+          "deva": "लोहमयम्",
+          "gloss": "made of gold",
+          "morph": "nom. sg. neut.",
+          "parts": [
+            {
+              "form": "loha",
+              "gloss": "metal, here gold"
+            },
+            {
+              "form": "‑maya",
+              "gloss": "made of"
+            },
+            {
+              "form": "‑m",
+              "gloss": "neuter singular"
+            }
+          ],
+          "affix": "mayaṭ"
+        },
+        {
+          "i": 6,
+          "iast": "vijñātam",
+          "deva": "विज्ञातम्",
+          "gloss": "known",
+          "morph": "nom. sg. neut. past passive participle",
+          "parts": [
+            {
+              "form": "vi‑",
+              "gloss": "distinctly"
+            },
+            {
+              "form": "jñā",
+              "gloss": "know"
+            },
+            {
+              "form": "‑ta",
+              "gloss": "having been"
+            },
+            {
+              "form": "‑m",
+              "gloss": "neuter singular"
+            }
+          ],
+          "root": "√jñā (kryādi, 9P)",
+          "rootGloss": "to understand",
+          "affix": "kta",
+          "sandhi": "The final nasal is written with the Vedic sign ꣳ here."
+        },
+        {
+          "i": 7,
+          "iast": "syāt",
+          "deva": "स्यात्",
+          "gloss": "would be",
+          "morph": "3rd person singular, optative active",
+          "parts": [
+            {
+              "form": "syāt",
+              "gloss": "would be"
+            }
+          ],
+          "root": "√as (adādi, 2P)",
+          "rootGloss": "to be",
+          "sandhi": "Final t is voiced to d before v (8.2.39)."
+        },
+        {
+          "i": 8,
+          "iast": "vācā",
+          "deva": "वाचा",
+          "gloss": "by speech",
+          "morph": "instr. sg. fem.",
+          "parts": [
+            {
+              "form": "vāc",
+              "gloss": "speech"
+            },
+            {
+              "form": "‑ā",
+              "gloss": "by"
+            }
+          ],
+          "sandhi": "ā and the opening ā of ārambhaṇam coalesce (6.1.101).",
+          "note": "Ānandagiri takes the instrumental here in the sense of a genitive. Śaṅkara explains the whole expression as having speech for its support."
+        },
+        {
+          "i": 9,
+          "iast": "ārambhaṇam",
+          "deva": "आरम्भणम्",
+          "gloss": "a support",
+          "morph": "nom. sg. neut.",
+          "parts": [
+            {
+              "form": "ā‑",
+              "gloss": "towards"
+            },
+            {
+              "form": "rabh",
+              "gloss": "take hold"
+            },
+            {
+              "form": "‑ana",
+              "gloss": "act or means"
+            },
+            {
+              "form": "‑m",
+              "gloss": "neuter singular"
+            }
+          ],
+          "note": "Śaṅkara glosses the whole phrase by vāgālambanam, dependent on speech."
+        },
+        {
+          "i": 10,
+          "iast": "vikāraḥ",
+          "deva": "विकारः",
+          "gloss": "a modification",
+          "morph": "nom. sg. masc.",
+          "parts": [
+            {
+              "form": "vi‑",
+              "gloss": "differently"
+            },
+            {
+              "form": "kāra",
+              "gloss": "making"
+            },
+            {
+              "form": "‑ḥ",
+              "gloss": "singular"
+            }
+          ],
+          "karaka": "what is being called a name",
+          "sandhi": "Final aḥ gives o before n (8.2.66, 6.1.114)."
+        },
+        {
+          "i": 11,
+          "iast": "nāmadheyam",
+          "deva": "नामधेयम्",
+          "gloss": "a mere name",
+          "morph": "nom. sg. neut.",
+          "parts": [
+            {
+              "form": "nāman",
+              "gloss": "name"
+            },
+            {
+              "form": "‑dheya",
+              "gloss": "retains the sense of name"
+            },
+            {
+              "form": "‑m",
+              "gloss": "neuter singular"
+            }
+          ],
+          "note": "Śaṅkara explains that the suffix adds no new sense here."
+        },
+        {
+          "i": 12,
+          "iast": "lohitam",
+          "deva": "लोहितम्",
+          "gloss": "the reddish metal, here gold",
+          "morph": "nom. sg. neut.",
+          "parts": [
+            {
+              "form": "lohitam",
+              "gloss": "the reddish metal, here gold"
+            }
+          ],
+          "note": "The translation follows the metal identified in Śaṅkara’s commentary."
+        },
+        {
+          "i": 13,
+          "iast": "iti",
+          "deva": "इति",
+          "gloss": "so called",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "iti",
+              "gloss": "so called"
+            }
+          ],
+          "sandhi": "Final i becomes y before e (6.1.77)."
+        },
+        {
+          "i": 14,
+          "iast": "eva",
+          "deva": "एव",
+          "gloss": "alone, only",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "eva",
+              "gloss": "alone, only"
+            }
+          ]
+        },
+        {
+          "i": 15,
+          "iast": "satyam",
+          "deva": "सत्यम्",
+          "gloss": "real, true",
+          "morph": "nom. sg. neut.",
+          "parts": [
+            {
+              "form": "satya",
+              "gloss": "real"
+            },
+            {
+              "form": "‑m",
+              "gloss": "neuter singular"
+            }
+          ]
+        }
+      ],
+      "devanagari": "यथा सोम्यैकेन लोहमणिना सर्वं लोहमयं विज्ञातꣳस्याद्वाचारम्भणं विकारो नामधेयं लोहितमित्येव सत्यम् ॥ ५ ॥",
+      "sourceSegments": [
+        {
+          "text": "यथा ",
+          "word_indices": [
+            0
+          ]
+        },
+        {
+          "text": "सोम्यैकेन ",
+          "word_indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "text": "लोहमणिना ",
+          "word_indices": [
+            3
+          ]
+        },
+        {
+          "text": "सर्वं ",
+          "word_indices": [
+            4
+          ]
+        },
+        {
+          "text": "लोहमयं ",
+          "word_indices": [
+            5
+          ]
+        },
+        {
+          "text": "विज्ञातꣳस्याद्वाचारम्भणं ",
+          "word_indices": [
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "text": "विकारो ",
+          "word_indices": [
+            10
+          ]
+        },
+        {
+          "text": "नामधेयं ",
+          "word_indices": [
+            11
+          ]
+        },
+        {
+          "text": "लोहितमित्येव ",
+          "word_indices": [
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "text": "सत्यम् ॥ ५ ॥",
+          "word_indices": [
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Ch_C06_S01_V05_B01",
+      "english": "Just as, dear boy, through one nugget of metal, a lump of gold, all its other modifications, bracelets, crowns, armlets and the like, would be known. The rest, beginning with “having speech for its support,” is the same."
+    },
+    {
+      "id": "Ch_C06_S01_V06",
+      "english": "{0:Just as}, {1:dear boy}, {2:through one} {3:nail cutter} {4:everything} {5:made of black iron} {7:would be} {6:known}. {10:A modification} has {8:speech} for {9:its support} and is {11:a mere name}. {12:“Black iron”}, {13:as it is called}, {14:alone} is {15:real}. {16:Thus}, {17:dear boy}, {18:that} {19:instruction} {20:works}, {21:he said}.",
+      "words": [
+        {
+          "i": 0,
+          "iast": "yathā",
+          "deva": "यथा",
+          "gloss": "just as",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "yathā",
+              "gloss": "just as"
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "iast": "somya",
+          "deva": "सोम्य",
+          "gloss": "dear boy",
+          "morph": "voc. sg. masc.",
+          "parts": [
+            {
+              "form": "somya",
+              "gloss": "dear boy"
+            }
+          ],
+          "sandhi": "Final a and initial e give ai (6.1.88)."
+        },
+        {
+          "i": 2,
+          "iast": "ekena",
+          "deva": "एकेन",
+          "gloss": "through one",
+          "morph": "instr. sg. masc.",
+          "parts": [
+            {
+              "form": "eka",
+              "gloss": "one"
+            },
+            {
+              "form": "‑ena",
+              "gloss": "through"
+            }
+          ],
+          "karaka": "qualifies the example through which the rest is known"
+        },
+        {
+          "i": 3,
+          "iast": "nakhanikṛntanena",
+          "deva": "नखनिकृन्तनेन",
+          "gloss": "nail cutter",
+          "morph": "instr. sg. neut.",
+          "parts": [
+            {
+              "form": "nakha",
+              "gloss": "nail"
+            },
+            {
+              "form": "ni‑",
+              "gloss": "down"
+            },
+            {
+              "form": "kṛntana",
+              "gloss": "cutting instrument"
+            },
+            {
+              "form": "‑ena",
+              "gloss": "through"
+            }
+          ],
+          "note": "In his explanation, Śaṅkara takes this tool to indicate a piece of black iron."
+        },
+        {
+          "i": 4,
+          "iast": "sarvam",
+          "deva": "सर्वम्",
+          "gloss": "everything",
+          "morph": "nom. sg. neut.",
+          "parts": [
+            {
+              "form": "sarvam",
+              "gloss": "everything"
+            }
+          ],
+          "sandhi": "Final m is written ṃ before a consonant (8.3.23)."
+        },
+        {
+          "i": 5,
+          "iast": "kārṣṇāyasam",
+          "deva": "कार्ष्णायसम्",
+          "gloss": "made of black iron",
+          "morph": "nom. sg. neut.",
+          "parts": [
+            {
+              "form": "kṛṣṇāyasa",
+              "gloss": "black iron"
+            },
+            {
+              "form": "‑a",
+              "gloss": "made of"
+            },
+            {
+              "form": "‑m",
+              "gloss": "neuter singular"
+            }
+          ]
+        },
+        {
+          "i": 6,
+          "iast": "vijñātam",
+          "deva": "विज्ञातम्",
+          "gloss": "known",
+          "morph": "nom. sg. neut. past passive participle",
+          "parts": [
+            {
+              "form": "vi‑",
+              "gloss": "distinctly"
+            },
+            {
+              "form": "jñā",
+              "gloss": "know"
+            },
+            {
+              "form": "‑ta",
+              "gloss": "having been"
+            },
+            {
+              "form": "‑m",
+              "gloss": "neuter singular"
+            }
+          ],
+          "root": "√jñā (kryādi, 9P)",
+          "rootGloss": "to understand",
+          "affix": "kta",
+          "sandhi": "The final nasal is written with the Vedic sign ꣳ here."
+        },
+        {
+          "i": 7,
+          "iast": "syāt",
+          "deva": "स्यात्",
+          "gloss": "would be",
+          "morph": "3rd person singular, optative active",
+          "parts": [
+            {
+              "form": "syāt",
+              "gloss": "would be"
+            }
+          ],
+          "root": "√as (adādi, 2P)",
+          "rootGloss": "to be",
+          "sandhi": "Final t is voiced to d before v (8.2.39)."
+        },
+        {
+          "i": 8,
+          "iast": "vācā",
+          "deva": "वाचा",
+          "gloss": "by speech",
+          "morph": "instr. sg. fem.",
+          "parts": [
+            {
+              "form": "vāc",
+              "gloss": "speech"
+            },
+            {
+              "form": "‑ā",
+              "gloss": "by"
+            }
+          ],
+          "sandhi": "ā and the opening ā of ārambhaṇam coalesce (6.1.101).",
+          "note": "Ānandagiri takes the instrumental here in the sense of a genitive. Śaṅkara explains the whole expression as having speech for its support."
+        },
+        {
+          "i": 9,
+          "iast": "ārambhaṇam",
+          "deva": "आरम्भणम्",
+          "gloss": "a support",
+          "morph": "nom. sg. neut.",
+          "parts": [
+            {
+              "form": "ā‑",
+              "gloss": "towards"
+            },
+            {
+              "form": "rabh",
+              "gloss": "take hold"
+            },
+            {
+              "form": "‑ana",
+              "gloss": "act or means"
+            },
+            {
+              "form": "‑m",
+              "gloss": "neuter singular"
+            }
+          ],
+          "note": "Śaṅkara glosses the whole phrase by vāgālambanam, dependent on speech."
+        },
+        {
+          "i": 10,
+          "iast": "vikāraḥ",
+          "deva": "विकारः",
+          "gloss": "a modification",
+          "morph": "nom. sg. masc.",
+          "parts": [
+            {
+              "form": "vi‑",
+              "gloss": "differently"
+            },
+            {
+              "form": "kāra",
+              "gloss": "making"
+            },
+            {
+              "form": "‑ḥ",
+              "gloss": "singular"
+            }
+          ],
+          "karaka": "what is being called a name",
+          "sandhi": "Final aḥ gives o before n (8.2.66, 6.1.114)."
+        },
+        {
+          "i": 11,
+          "iast": "nāmadheyam",
+          "deva": "नामधेयम्",
+          "gloss": "a mere name",
+          "morph": "nom. sg. neut.",
+          "parts": [
+            {
+              "form": "nāman",
+              "gloss": "name"
+            },
+            {
+              "form": "‑dheya",
+              "gloss": "retains the sense of name"
+            },
+            {
+              "form": "‑m",
+              "gloss": "neuter singular"
+            }
+          ],
+          "note": "Śaṅkara explains that the suffix adds no new sense here."
+        },
+        {
+          "i": 12,
+          "iast": "kṛṣṇāyasam",
+          "deva": "कृष्णायसम्",
+          "gloss": "black iron",
+          "morph": "nom. sg. neut.",
+          "parts": [
+            {
+              "form": "kṛṣṇa",
+              "gloss": "black"
+            },
+            {
+              "form": "ayas",
+              "gloss": "metal"
+            },
+            {
+              "form": "‑m",
+              "gloss": "neuter singular"
+            }
+          ]
+        },
+        {
+          "i": 13,
+          "iast": "iti",
+          "deva": "इति",
+          "gloss": "so called",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "iti",
+              "gloss": "so called"
+            }
+          ],
+          "sandhi": "Final i becomes y before e (6.1.77)."
+        },
+        {
+          "i": 14,
+          "iast": "eva",
+          "deva": "एव",
+          "gloss": "alone, only",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "eva",
+              "gloss": "alone, only"
+            }
+          ]
+        },
+        {
+          "i": 15,
+          "iast": "satyam",
+          "deva": "सत्यम्",
+          "gloss": "real, true",
+          "morph": "nom. sg. neut.",
+          "parts": [
+            {
+              "form": "satya",
+              "gloss": "real"
+            },
+            {
+              "form": "‑m",
+              "gloss": "neuter singular"
+            }
+          ]
+        },
+        {
+          "i": 16,
+          "iast": "evam",
+          "deva": "एवम्",
+          "gloss": "thus, in this way",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "evam",
+              "gloss": "thus, in this way"
+            }
+          ]
+        },
+        {
+          "i": 17,
+          "iast": "somya",
+          "deva": "सोम्य",
+          "gloss": "dear boy",
+          "morph": "voc. sg. masc.",
+          "parts": [
+            {
+              "form": "somya",
+              "gloss": "dear boy"
+            }
+          ]
+        },
+        {
+          "i": 18,
+          "iast": "saḥ",
+          "deva": "सः",
+          "gloss": "that",
+          "morph": "nom. sg. masc.",
+          "parts": [
+            {
+              "form": "saḥ",
+              "gloss": "that"
+            }
+          ],
+          "karaka": "qualifies ādeśaḥ"
+        },
+        {
+          "i": 19,
+          "iast": "ādeśaḥ",
+          "deva": "आदेशः",
+          "gloss": "instruction",
+          "morph": "nom. sg. masc.",
+          "parts": [
+            {
+              "form": "ā‑",
+              "gloss": "towards"
+            },
+            {
+              "form": "deśa",
+              "gloss": "pointing out"
+            },
+            {
+              "form": "‑ḥ",
+              "gloss": "singular"
+            }
+          ],
+          "karaka": "subject of bhavati"
+        },
+        {
+          "i": 20,
+          "iast": "bhavati",
+          "deva": "भवति",
+          "gloss": "is, takes place",
+          "morph": "3rd person singular, present active",
+          "parts": [
+            {
+              "form": "bhava‑",
+              "gloss": "be"
+            },
+            {
+              "form": "‑ti",
+              "gloss": "it"
+            }
+          ],
+          "root": "√bhū (bhvādi, 1P)",
+          "rootGloss": "to be"
+        },
+        {
+          "i": 21,
+          "iast": "iti",
+          "deva": "इति",
+          "gloss": "thus, marking the close of the thought",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "iti",
+              "gloss": "thus, marking the close of the thought"
+            }
+          ]
+        }
+      ],
+      "devanagari": "यथा सोम्यैकेन नखनिकृन्तनेन सर्वं कार्ष्णायसं विज्ञातꣳ स्याद्वाचारम्भणं विकारो नामधेयं कृष्णायसमित्येव सत्यमेवꣳ सोम्य स आदेशो भवतीति ॥ ६ ॥",
+      "sourceSegments": [
+        {
+          "text": "यथा ",
+          "word_indices": [
+            0
+          ]
+        },
+        {
+          "text": "सोम्यैकेन ",
+          "word_indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "text": "नखनिकृन्तनेन ",
+          "word_indices": [
+            3
+          ]
+        },
+        {
+          "text": "सर्वं ",
+          "word_indices": [
+            4
+          ]
+        },
+        {
+          "text": "कार्ष्णायसं ",
+          "word_indices": [
+            5
+          ]
+        },
+        {
+          "text": "विज्ञातꣳ ",
+          "word_indices": [
+            6
+          ]
+        },
+        {
+          "text": "स्याद्वाचारम्भणं ",
+          "word_indices": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "text": "विकारो ",
+          "word_indices": [
+            10
+          ]
+        },
+        {
+          "text": "नामधेयं ",
+          "word_indices": [
+            11
+          ]
+        },
+        {
+          "text": "कृष्णायसमित्येव ",
+          "word_indices": [
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "text": "सत्यमेवꣳ ",
+          "word_indices": [
+            15,
+            16
+          ]
+        },
+        {
+          "text": "सोम्य ",
+          "word_indices": [
+            17
+          ]
+        },
+        {
+          "text": "स ",
+          "word_indices": [
+            18
+          ]
+        },
+        {
+          "text": "आदेशो ",
+          "word_indices": [
+            19
+          ]
+        },
+        {
+          "text": "भवतीति ॥ ६ ॥",
+          "word_indices": [
+            20,
+            21
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Ch_C06_S01_V07_I01",
+      "english": "“Just as, dear boy, through one nail cutter” means through a lump of black iron indicated by the nail cutter. All that is made of black iron, the whole range of its modifications, would be known. The rest is the same. Several illustrations are given to correspond to the many varieties of what is illustrated and to make the conviction firm. “Thus, dear boy, does that instruction of which I spoke work.” When the father had spoken thus, the other replied."
+    },
+    {
+      "id": "Ch_C06_S01_V07",
+      "english": "“{1:Indeed}, {4:those} {3:revered teachers} {2:surely} did {0:not} {6:know} {5:this}. {8:For} {7:if} {10:they had known} {9:this}, {11:how} {13,14:would they not have told} {12:me}?” {15:Thus he spoke}. “{17:Then} {16:you, sir}, {18:yourself} {21:tell} {19:me} {20:that},” {22:he asked}. “{23:So be it}, {24:dear boy},” {25:thus} {26:indeed} {27:he replied}.",
+      "words": [
+        {
+          "i": 0,
+          "iast": "na",
+          "deva": "न",
+          "gloss": "not",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "na",
+              "gloss": "not"
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "iast": "vai",
+          "deva": "वै",
+          "gloss": "indeed",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "vai",
+              "gloss": "indeed"
+            }
+          ]
+        },
+        {
+          "i": 2,
+          "iast": "nūnam",
+          "deva": "नूनम्",
+          "gloss": "surely",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "nūnam",
+              "gloss": "surely"
+            }
+          ]
+        },
+        {
+          "i": 3,
+          "iast": "bhagavantaḥ",
+          "deva": "भगवन्तः",
+          "gloss": "the revered ones",
+          "morph": "nom. pl. masc.",
+          "parts": [
+            {
+              "form": "bhaga",
+              "gloss": "excellence"
+            },
+            {
+              "form": "‑vant",
+              "gloss": "possessing"
+            },
+            {
+              "form": "‑aḥ",
+              "gloss": "plural"
+            }
+          ],
+          "note": "Śaṅkara supplies “my teachers.”"
+        },
+        {
+          "i": 4,
+          "iast": "te",
+          "deva": "ते",
+          "gloss": "those",
+          "morph": "nom. pl. masc.",
+          "parts": [
+            {
+              "form": "te",
+              "gloss": "those"
+            }
+          ]
+        },
+        {
+          "i": 5,
+          "iast": "etat",
+          "deva": "एतत्",
+          "gloss": "this",
+          "morph": "acc. sg. neut.",
+          "parts": [
+            {
+              "form": "etat",
+              "gloss": "this"
+            }
+          ],
+          "karaka": "object of knowing"
+        },
+        {
+          "i": 6,
+          "iast": "avediṣuḥ",
+          "deva": "अवेदिषुः",
+          "gloss": "they knew",
+          "morph": "3rd person plural, aorist active",
+          "parts": [
+            {
+              "form": "a‑",
+              "gloss": "past time"
+            },
+            {
+              "form": "ved",
+              "gloss": "know"
+            },
+            {
+              "form": "‑iṣuḥ",
+              "gloss": "they"
+            }
+          ],
+          "root": "√vid (adādi, 2P)",
+          "rootGloss": "to know"
+        },
+        {
+          "i": 7,
+          "iast": "yat",
+          "deva": "यत्",
+          "gloss": "if",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "yat",
+              "gloss": "if"
+            }
+          ],
+          "note": "Śaṅkara explicitly glosses yat as yadi."
+        },
+        {
+          "i": 8,
+          "iast": "hi",
+          "deva": "हि",
+          "gloss": "for",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "hi",
+              "gloss": "for"
+            }
+          ]
+        },
+        {
+          "i": 9,
+          "iast": "etat",
+          "deva": "एतत्",
+          "gloss": "this",
+          "morph": "acc. sg. neut.",
+          "parts": [
+            {
+              "form": "etat",
+              "gloss": "this"
+            }
+          ]
+        },
+        {
+          "i": 10,
+          "iast": "avediṣyan",
+          "deva": "अवेदिष्यन्",
+          "gloss": "if they had known",
+          "morph": "3rd person plural, conditional active",
+          "parts": [
+            {
+              "form": "a‑",
+              "gloss": "past"
+            },
+            {
+              "form": "ved",
+              "gloss": "know"
+            },
+            {
+              "form": "‑iṣya‑",
+              "gloss": "conditional stem with the past augment"
+            },
+            {
+              "form": "‑n",
+              "gloss": "they"
+            }
+          ],
+          "root": "√vid (adādi, 2P)",
+          "rootGloss": "to know"
+        },
+        {
+          "i": 11,
+          "iast": "katham",
+          "deva": "कथम्",
+          "gloss": "how",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "katham",
+              "gloss": "how"
+            }
+          ]
+        },
+        {
+          "i": 12,
+          "iast": "me",
+          "deva": "मे",
+          "gloss": "to me",
+          "morph": "dat. sg.",
+          "parts": [
+            {
+              "form": "me",
+              "gloss": "to me"
+            }
+          ],
+          "karaka": "recipient of the teaching"
+        },
+        {
+          "i": 13,
+          "iast": "na",
+          "deva": "न",
+          "gloss": "not",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "na",
+              "gloss": "not"
+            }
+          ]
+        },
+        {
+          "i": 14,
+          "iast": "avakṣyan",
+          "deva": "अवक्ष्यन्",
+          "gloss": "would they have told",
+          "morph": "3rd person plural, conditional active",
+          "parts": [
+            {
+              "form": "a‑",
+              "gloss": "past"
+            },
+            {
+              "form": "vac",
+              "gloss": "speak"
+            },
+            {
+              "form": "‑sya‑",
+              "gloss": "conditional stem with the past augment"
+            },
+            {
+              "form": "‑n",
+              "gloss": "they"
+            }
+          ],
+          "root": "√vac (adādi, 2P)",
+          "rootGloss": "to speak"
+        },
+        {
+          "i": 15,
+          "iast": "iti",
+          "deva": "इति",
+          "gloss": "thus, marking the close of the thought",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "iti",
+              "gloss": "thus, marking the close of the thought"
+            }
+          ]
+        },
+        {
+          "i": 16,
+          "iast": "bhagavān",
+          "deva": "भगवान्",
+          "gloss": "you, revered sir",
+          "morph": "nom. sg. masc.",
+          "parts": [
+            {
+              "form": "bhaga",
+              "gloss": "excellence"
+            },
+            {
+              "form": "‑vant",
+              "gloss": "possessing"
+            }
+          ],
+          "karaka": "honorific subject of bravītu"
+        },
+        {
+          "i": 17,
+          "iast": "tu",
+          "deva": "तु",
+          "gloss": "then, but",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "tu",
+              "gloss": "then, but"
+            }
+          ]
+        },
+        {
+          "i": 18,
+          "iast": "eva",
+          "deva": "एव",
+          "gloss": "yourself, you alone",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "eva",
+              "gloss": "yourself, you alone"
+            }
+          ]
+        },
+        {
+          "i": 19,
+          "iast": "me",
+          "deva": "मे",
+          "gloss": "to me",
+          "morph": "dat. sg.",
+          "parts": [
+            {
+              "form": "me",
+              "gloss": "to me"
+            }
+          ],
+          "karaka": "recipient of the teaching"
+        },
+        {
+          "i": 20,
+          "iast": "tat",
+          "deva": "तत्",
+          "gloss": "that",
+          "morph": "acc. sg. neut.",
+          "parts": [
+            {
+              "form": "tat",
+              "gloss": "that"
+            }
+          ],
+          "karaka": "object of telling"
+        },
+        {
+          "i": 21,
+          "iast": "bravītu",
+          "deva": "ब्रवीतु",
+          "gloss": "let him tell",
+          "morph": "3rd person singular, imperative active",
+          "parts": [
+            {
+              "form": "brū",
+              "gloss": "speak"
+            },
+            {
+              "form": "‑tu",
+              "gloss": "let him"
+            }
+          ],
+          "root": "√brū (adādi, 2U)",
+          "rootGloss": "to speak clearly"
+        },
+        {
+          "i": 22,
+          "iast": "iti",
+          "deva": "इति",
+          "gloss": "thus, marking the close of the thought",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "iti",
+              "gloss": "thus, marking the close of the thought"
+            }
+          ]
+        },
+        {
+          "i": 23,
+          "iast": "tathā",
+          "deva": "तथा",
+          "gloss": "so, so be it",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "tathā",
+              "gloss": "so, so be it"
+            }
+          ]
+        },
+        {
+          "i": 24,
+          "iast": "somya",
+          "deva": "सोम्य",
+          "gloss": "dear boy",
+          "morph": "voc. sg. masc.",
+          "parts": [
+            {
+              "form": "somya",
+              "gloss": "dear boy"
+            }
+          ]
+        },
+        {
+          "i": 25,
+          "iast": "iti",
+          "deva": "इति",
+          "gloss": "thus, marking the close of the thought",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "iti",
+              "gloss": "thus, marking the close of the thought"
+            }
+          ]
+        },
+        {
+          "i": 26,
+          "iast": "ha",
+          "deva": "ह",
+          "gloss": "indeed, marking the report",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "ha",
+              "gloss": "indeed, marking the report"
+            }
+          ]
+        },
+        {
+          "i": 27,
+          "iast": "uvāca",
+          "deva": "उवाच",
+          "gloss": "he replied",
+          "morph": "3rd person singular, perfect active",
+          "parts": [
+            {
+              "form": "uvāca",
+              "gloss": "he replied"
+            }
+          ],
+          "root": "√vac (adādi, 2P)",
+          "rootGloss": "to speak"
+        }
+      ],
+      "devanagari": "न वै नूनं भगवन्तस्त एतदवेदिषुर्यद्ध्येतदवेदिष्यन्कथं मे नावक्ष्यन्निति भगवाꣳस्त्वेव मे तद्ब्रवीत्विति तथा सोम्येति होवाच ॥ ७ ॥",
+      "sourceSegments": [
+        {
+          "text": "न ",
+          "word_indices": [
+            0
+          ]
+        },
+        {
+          "text": "वै ",
+          "word_indices": [
+            1
+          ]
+        },
+        {
+          "text": "नूनं ",
+          "word_indices": [
+            2
+          ]
+        },
+        {
+          "text": "भगवन्तस्त ",
+          "word_indices": [
+            3,
+            4
+          ]
+        },
+        {
+          "text": "एतदवेदिषुर्यद्ध्येतदवेदिष्यन्कथं ",
+          "word_indices": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "text": "मे ",
+          "word_indices": [
+            12
+          ]
+        },
+        {
+          "text": "नावक्ष्यन्निति ",
+          "word_indices": [
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "text": "भगवाꣳस्त्वेव ",
+          "word_indices": [
+            16,
+            17,
+            18
+          ]
+        },
+        {
+          "text": "मे ",
+          "word_indices": [
+            19
+          ]
+        },
+        {
+          "text": "तद्ब्रवीत्विति ",
+          "word_indices": [
+            20,
+            21,
+            22
+          ]
+        },
+        {
+          "text": "तथा ",
+          "word_indices": [
+            23
+          ]
+        },
+        {
+          "text": "सोम्येति ",
+          "word_indices": [
+            24,
+            25
+          ]
+        },
+        {
+          "text": "होवाच ॥ ७ ॥",
+          "word_indices": [
+            26,
+            27
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Ch_C06_S01_V07_B01",
+      "english": "“Surely those revered ones,” my honoured teachers, “did not know this,” the reality of which you speak. They certainly had no knowledge of it. For if they had known this reality, how could they have failed to tell me, a worthy pupil, devoted and obedient? For that reason I think they did not know it. For fear of being sent back to the teacher’s household, he spoke of a shortcoming in his teachers that he should never have mentioned.\n\n“So may you yourself, sir, tell me of that reality, knowing which I should know everything.” Thus addressed, his father replied, “So be it, dear boy.”"
+    },
+    {
+      "id": "Ch_C06_S02_V01_B01",
+      "english": "“Being alone.” Being is the reality that is sheer existence, subtle, without distinguishing attributes, all-pervading, one, stainless, without parts, consciousness. It is known from all the Upaniṣads. The word “alone” serves to restrict the assertion. What is so restricted? Supply the verb “was.” This world, which we perceive transformed, endowed with name, form and action, was Being alone.\n\nWhen was this Being alone? “In the beginning,” before the origin of the world. Does specifying that it was so in the beginning mean that this is no longer Being? No. Why then the qualification? Even now this is Being alone. But with name and form as qualifications it also becomes “this,” the object of the word and the thought “this.” In the beginning, before its origin, it could be reached solely by the word and thought “Being.” Hence the restriction, “In the beginning this was Being alone.” Before its origin one could no more apprehend the reality as “this,” endowed with name or form, than one can in deep sleep. On rising from deep sleep one recognises mere existence, that in deep sleep there was only the reality that is Being alone. The same is meant of what precedes origination.\n\nTake an everyday example. In the morning someone sees a potter who wants to make pots and the like spread out a lump of clay. He goes to another village and returns in the afternoon. In the very same place he sees the product differentiated into many kinds, pots, dishes and the like. He says, “In the morning all these pots and dishes were just clay alone.” So here too we are told, “In the beginning this was Being alone.”\n\n“One alone.” There is nothing else that belongs among its effects. Hence “one alone.” “Without a second.” In the case of clay we see apart from it another, an efficient cause such as the potter who transforms the clay into pots and the like. One might accordingly suppose there must be a second thing apart from Being to assist it as a cause. “Without a second” excludes this. It has no second thing distinct from it.\n\nAn objection. Even on the Vaiśeṣika view everything can be referred to the same subject as “being,” since the word and thought “being” recur in the case of substance, quality and so forth. We speak of an existent substance, an existent quality, an existent action.\n\nThat could indeed be so now. But the Vaiśeṣikas do not admit that before its production this effect was Being alone. They hold that an effect does not exist before it is produced. Nor do they accept that before production Being is one alone without a second. The illustrations of clay and the rest therefore show that the Being spoken of here as cause differs from the being conceived by the Vaiśeṣikas.\n\nOn this question of determining the reality before origination, some who hold the doctrine of destruction offer this account. Before it arose, this world was non-being, the mere absence of Being, one alone without a second. For these Buddhists conceive the truth prior to origination to be the mere absence of Being. They do not admit some other thing opposed to Being. The Naiyāyikas, by contrast, take reality to be twofold, what is apprehended as being and its opposite apprehended as non-being.\n\nAn objection. If the proponents of destruction intend only absence of Being before origination, how can they relate it to time and number and speak of its having no second, saying “Before its origin this was non-being, one alone without a second”?\n\nQuite so. That is inconsistent for those who admit mere absence of existence. Even the admission of sheer non-existence is inconsistent, since one cannot fail to admit the one who admits it.\n\nSuppose we admit someone who makes this admission now, but none before origination?\n\nNo. There is no means of knowing that Being was absent before origination. The supposition that there was only non-being before origination is untenable.\n\nAn objection. If a word signifies the form of a real thing, how can the words “non-being, one alone without a second” and the sentence they compose make sense? If they cannot, the sentence would lack authority.\n\nThere is no difficulty. The sentence aims to turn the mind away from an apprehension of Being. The word “being” certainly expresses the form of being. “One alone” and “without a second” refer to the same subject as “being,” and so do “this” and “was.” When the negative is applied to the affirmative sentence, it depends on that very sentence to turn the thought “This was Being, one alone without a second” away from the meaning of the affirmation. A rider, supported by the horse itself, turns the horse away from the object towards which it is facing. So here. The negative does not itself denote an absence of Being.\n\nThus the sentence beginning “Non-being alone” is employed with the ultimate purpose of releasing a person from a mistaken apprehension. One can turn him away from such an apprehension by first showing it to him. The sentence about non-being has this use. Its place in scripture and its authority are thereby established, and there is no difficulty.\n\n“From that,” from non-being in the form of the absence of everything, “Being,” what exists, “arose,” came into existence. The omission of the augment a in jāyata is Vedic usage."
+    },
+    {
+      "id": "Ch_C06_S02_V02_B01",
+      "english": "Having set out this mistaken apprehension, the position of those who affirm utter destruction, he rejects it. “But on what grounds, dear boy, could it be so?” By what means of knowledge could it be established that Being should arise from non-being? He means that no means of knowledge makes this possible.\n\nThey say that a sprout is seen to arise when a seed is destroyed, and so from absence alone. Even this contradicts what they themselves admit. How? The parts of the seed that were marked by the arrangement of a seed continue in the sprout. They are not destroyed when the sprout is born. As for the arrangement that gives the seed its shape, those who hold the doctrine of destruction admit no real thing apart from the parts of the seed that could be destroyed when the sprout arises. If that arrangement were a real thing apart from the parts, they would contradict their own admission.\n\nSuppose it is the shape of the seed admitted by convention that is destroyed. What is this convention? Is it an absence or something existent? If an absence, the illustration is missing. If something existent, the sprout still does not come from absence, for it arises from the parts of the seed.\n\nSuppose the parts too are destroyed. No, for the same question arises about their parts. Just as these thinkers admit no whole in the shape of a seed, so the same applies to its parts. Hence their destruction too is unintelligible. The parts of the seed have finer parts, their parts have still finer parts, and so the problem continues without end. Nowhere is destruction established. Since the cognition of being persists, existence does not cease. Those who affirm Being can therefore establish the origin of what is from what is. Those who affirm non-being have no example of what is arising from what is not.\n\nFor the advocates of Being a pot is seen to arise from a lump of clay. It comes to be when the clay is there and fails to come to be when the clay is absent. If the pot arose from mere absence, a person wanting a pot would have no reason to take a lump of clay. Moreover, the word and idea “absence” would have to persist in the pot and the rest. This does not happen. Hence Being does not originate from non-being.\n\nThey also say that the cognition of clay occasions the cognition of a pot. They call the cognition of clay the cause of the cognition of the pot, allowing no clay or pot in ultimate truth. Even then it is an existing cognition of clay that causes an existing cognition of a pot. There is no origination of Being from non-being.\n\nSuppose the two cognitions are merely consecutive, one the occasion and the other what it occasions, with no relation of cause and effect. No, for on the view of those who affirm destruction there is no external example by which to apprehend the uninterrupted succession of cognitions.\n\nHence he said, “But how indeed, dear boy, could it be so? How, in what manner, could Being arise from non-being?” He means that there is no conceivable example of such an origin. Having thus demolished the position of those who affirm non-being, he concludes by establishing his own, “But this, dear boy, was Being alone in the beginning.”\n\nAn objection. Even the advocate of Being has no illustration of Being arising from Being. We do not see another pot born from a pot.\n\nTrue. No other being arises from Being. What then? Being itself remains in another configuration, as a snake coils itself, or as clay takes the various forms of dust, lump, pot, potsherd and so on.\n\nIf Being itself thus subsists in every condition, why say that this was Being before its origin?\n\nDid you not hear the force of “Being alone”? It restricts what may be asserted of the effect denoted by the word “this.”\n\nThen it follows that before origination what the word “this” denotes was altogether non-existent, and that this has now come into being.\n\nNo. Being itself stands as the object of the word and thought “this,” just as clay itself stands as the object of the words and thoughts “lump,” “pot” and so on.\n\nAn objection. A lump and a pot are real things just as clay is. In the same way, since an effect is the object of a cognition other than the cognition of Being, the whole range of effects would constitute something other than Being, as a cow is something other than a horse.\n\nNo. Although lump and pot can each occur without the other, neither departs from being clay. The pot can be present without the lump and the lump without the pot, yet neither lump nor pot ever departs from clay. Thus the two are clay alone. A cow, however, can be present without a horse and a horse without a cow. Pots and the like are therefore mere configurations of clay and the rest. In the same way all this is a mere configuration of Being. It is reasonable to say that before origination it was Being alone, since the configuration constituting a modification rests on speech alone.\n\nAn objection. Being has no parts. Scripture says, “Without parts, without action, tranquil, faultless, stainless,” and “For the Person is radiant, formless, both without and within, unborn.” How can the configuration of a modification be possible for partless Being?\n\nThere is no difficulty. The configuration of a modification can arise from parts of Being imagined by the intellect, as the configuration of a snake and the like arises from the parts of a rope and the like. Scripture says, “A modification has speech for its support and is a mere name. Clay alone is real.” So too Being alone is real. In ultimate truth it is one alone without a second even at the moment of the cognition “this.”"
+    },
+    {
+      "id": "Ch_C06_S02_V03_B01",
+      "english": "That Being “considered,” that is, it performed an act of seeing. Hence the primordial principle conceived by the Sāṅkhyas cannot be the cause of the world, since they admit it to be unconscious. This Being is conscious, for it sees.\n\nHow did it consider? “May I be many, abundant. May I be born, may I arise in profusion,” as clay in the shape of pots and the like, or as a rope in the shape of a snake and the like imagined by the intellect.\n\nThen everything apprehended in this way, like a rope in the form of a snake, is altogether non-existent?\n\nNo. Being itself is apprehended otherwise, as the distinctions of duality. We say that nothing anywhere is non-existent. The logicians suppose a thing other than Being, then speak of that very thing as non-existent before it arises and after it is destroyed. At no time and nowhere do we suppose any name or any thing named to be other than Being. Every name is Being itself, and so is whatever is named under the impression that it is something else. When one has the idea of a snake, it is the rope itself that is called “snake.” Likewise, in everyday use, what one conceives as different from clay is called “lump,” “pot” and the like.\n\nFor those who distinctly see the rope, the name and thought “snake” cease. For those who distinctly see clay, the words and thoughts “pot” and the like cease. In the same way, for those who distinctly see Being, the words and thoughts of other modifications cease. Hence the scriptural statements, “From which words turn back together with the mind, without reaching it,” “in the inexpressible, the unsupported,” and others.\n\nHaving considered thus, it “sent forth fire,” that is, it created fire.\n\nAn objection. Another scripture says, “From this very Self space arose.” It teaches that air came from space and that fire came third. How can fire be created here first from that very Self, and space also from it? Is this not a contradiction?\n\nThere is no difficulty. We may understand that Being sent forth fire immediately after creating space and air. Or the order of creation may lie outside the intention here. The illustrations beginning with clay show what the text intends to teach. All this is an effect of Being, and therefore Being is one alone without a second. Or, because the text intends to explain the making threefold, it relates only the creation of fire, water and food.\n\nFire is familiar as that which burns, cooks, illumines and is red. That fire, created by Being, “considered.” This means that Being in the form of fire considered. “May I be many, may I be born” has the same sense as before. “It sent forth the waters.” Water is familiar as liquid, smooth, flowing and white. Since water is an effect of fire, wherever or whenever a person is distressed, becomes hot, sweats or perspires freely, it is from fire itself that water then arises."
+    },
+    {
+      "id": "Ch_C06_S02_V04_B01",
+      "english": "“Those waters considered.” As before, this means that Being in the form of water considered. “May we be many,” abundant. “May we be born,” come into existence. They sent forth food, by which earth is meant, for food belongs to earth. Since food is an effect of water, wherever it rains there is a great abundance of food right there. Thus food to be eaten arises from water itself.\n\nEarlier, in “they sent forth food,” earth was meant. Here in the illustration the qualification “food to be eaten” indicates rice, barley and the like. Food is familiar as heavy, stable, sustaining and dark in colour."
+    },
+    {
+      "id": "Ch_C06_S02_V04_B02",
+      "english": "An objection. We have no indication that fire and the other elements consider. There is no prohibition against injuring them and the like, nor do we observe effects such as fear in them. How then can the text say “That fire considered” and so on?\n\nThere is no difficulty. Fire and the rest are transformations of a cause that considers. It is Being itself, the one that considers, that produces specific effects in a fixed order. Thus an element such as fire is said to consider in the sense that it seems to consider.\n\nThen Being too may be said to consider only figuratively?\n\nNo. The contemplation of Being is known solely through the scriptural word. We cannot assume it to be figurative. In the case of fire and the rest we infer the absence of consideration in the primary sense, so there it is reasonable to suppose figurative usage.\n\nAn objection. We could infer that Being too is unconscious because, like clay, it is a cause. Being would then be the unconscious primordial principle itself. Since it serves a conscious being and produces specific effects at fixed times and in a fixed order, we can infer that “it considered” means “it seemed to consider.” The consideration would be wholly figurative. In common speech we see an unconscious thing spoken of as though conscious. People say, “The riverbank wants to fall.” It could be the same with Being.\n\nNo, for in the words “That is the true, that is the Self” the text teaches that Being is the Self.\n\nSuppose the teaching of the Self too is figurative. Someone may say, “Bhadrasena is my very self,” figuratively calling someone other than himself his self because the man looks after all his affairs. Could it be like that?\n\nNo. Scripture teaches liberation for the man who sets his heart on the truth of Being in the conviction “I am Being.” “For him there is delay only so long.”\n\nSuppose this too is figurative. A person who takes the primordial principle as his Self is close to liberation. Liberation might be taught figuratively for that reason, as someone on his way to a village might say “I have reached the village” in his haste.\n\nNo, because the teaching began with “by knowing which what was unknown becomes known.” When Being alone is known, everything is known, for everything is no other than it and the text says “without a second.” Scripture mentions nothing else that remains to be known, nor is there any indication from which we could infer such a remainder and take the teaching of liberation figuratively. To imagine that the meaning of the entire chapter is figurative would be wasted labour. On that supposition one has already obtained by reasoning alone the knowledge of the means to the human end. Since the Veda is authoritative, it is unreasonable to abandon the meaning of what we hear. Thus it is established that the cause of the world is conscious.",
+      "textualNote": "In the example of the traveller, “in his haste” follows tvarāpekṣayā in the GRETIL text. The displayed edition reads tvagapekṣayā."
+    },
+    {
+      "id": "Ch_C06_S03_V01",
+      "english": "{1:Indeed}, {0:of those} {3:beings} {2:here}, {7:there are} {5:just} {4:three} {6:seeds}, {11:namely} {8:what is born from an egg}, {9:what is born from a living being} and {10:what is born from a sprout}.",
+      "words": [
+        {
+          "i": 0,
+          "iast": "teṣām",
+          "deva": "तेषाम्",
+          "gloss": "of those",
+          "morph": "gen. pl. neut.",
+          "parts": [
+            {
+              "form": "tad",
+              "gloss": "that"
+            },
+            {
+              "form": "‑eṣām",
+              "gloss": "of them"
+            }
+          ],
+          "sandhi": "Final m is written ṃ before kh (8.3.23)."
+        },
+        {
+          "i": 1,
+          "iast": "khalu",
+          "deva": "खलु",
+          "gloss": "indeed",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "khalu",
+              "gloss": "indeed"
+            }
+          ],
+          "sandhi": "u becomes v before e (6.1.77)."
+        },
+        {
+          "i": 2,
+          "iast": "eṣām",
+          "deva": "एषाम्",
+          "gloss": "of these here",
+          "morph": "gen. pl. neut.",
+          "parts": [
+            {
+              "form": "etad",
+              "gloss": "this"
+            },
+            {
+              "form": "‑eṣām",
+              "gloss": "of them"
+            }
+          ],
+          "note": "Śaṅkara takes this to point to the beings before our eyes."
+        },
+        {
+          "i": 3,
+          "iast": "bhūtānām",
+          "deva": "भूतानाम्",
+          "gloss": "of beings",
+          "morph": "gen. pl. neut.",
+          "parts": [
+            {
+              "form": "bhū",
+              "gloss": "become"
+            },
+            {
+              "form": "‑ta",
+              "gloss": "having become"
+            },
+            {
+              "form": "‑ānām",
+              "gloss": "of them"
+            }
+          ],
+          "root": "√bhū (bhvādi, 1P)",
+          "rootGloss": "to be"
+        },
+        {
+          "i": 4,
+          "iast": "trīṇi",
+          "deva": "त्रीणि",
+          "gloss": "three",
+          "morph": "nom. pl. neut.",
+          "parts": [
+            {
+              "form": "trīṇi",
+              "gloss": "three"
+            }
+          ],
+          "sandhi": "Final i becomes y before e (6.1.77)."
+        },
+        {
+          "i": 5,
+          "iast": "eva",
+          "deva": "एव",
+          "gloss": "alone, only",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "eva",
+              "gloss": "alone, only"
+            }
+          ]
+        },
+        {
+          "i": 6,
+          "iast": "bījāni",
+          "deva": "बीजानि",
+          "gloss": "seeds, sources",
+          "morph": "nom. pl. neut.",
+          "parts": [
+            {
+              "form": "bīja",
+              "gloss": "seed"
+            },
+            {
+              "form": "‑āni",
+              "gloss": "more than two"
+            }
+          ],
+          "karaka": "subject of bhavanti"
+        },
+        {
+          "i": 7,
+          "iast": "bhavanti",
+          "deva": "भवन्ति",
+          "gloss": "there are",
+          "morph": "3rd person plural, present active",
+          "parts": [
+            {
+              "form": "bhava‑",
+              "gloss": "be"
+            },
+            {
+              "form": "‑nti",
+              "gloss": "they"
+            }
+          ],
+          "sandhi": "i becomes y before ā (6.1.77).",
+          "root": "√bhū (bhvādi, 1P)",
+          "rootGloss": "to be"
+        },
+        {
+          "i": 8,
+          "iast": "āṇḍajam",
+          "deva": "आण्डजम्",
+          "gloss": "what is born from an egg",
+          "morph": "nom. sg. neut.",
+          "parts": [
+            {
+              "form": "aṇḍa",
+              "gloss": "egg"
+            },
+            {
+              "form": "‑ja",
+              "gloss": "born from"
+            },
+            {
+              "form": "‑m",
+              "gloss": "one such kind"
+            }
+          ],
+          "note": "Śaṅkara equates āṇḍaja with aṇḍaja and gives the bird as his example."
+        },
+        {
+          "i": 9,
+          "iast": "jīvajam",
+          "deva": "जीवजम्",
+          "gloss": "what is born from a living being",
+          "morph": "nom. sg. neut.",
+          "parts": [
+            {
+              "form": "jīva",
+              "gloss": "living being"
+            },
+            {
+              "form": "‑ja",
+              "gloss": "born from"
+            },
+            {
+              "form": "‑m",
+              "gloss": "one such kind"
+            }
+          ],
+          "note": "Here Śaṅkara specifies birth from a womb."
+        },
+        {
+          "i": 10,
+          "iast": "udbhijjam",
+          "deva": "उद्भिज्जम्",
+          "gloss": "what is born from that which breaks through",
+          "morph": "nom. sg. neut.",
+          "parts": [
+            {
+              "form": "ud‑",
+              "gloss": "up, out"
+            },
+            {
+              "form": "bhid",
+              "gloss": "break through"
+            },
+            {
+              "form": "‑ja",
+              "gloss": "born from"
+            },
+            {
+              "form": "‑m",
+              "gloss": "one such kind"
+            }
+          ],
+          "sandhi": "The dental before j becomes a palatal, giving jj (8.4.40).",
+          "note": "The sprout or the seed that breaks through is a source of further plants."
+        },
+        {
+          "i": 11,
+          "iast": "iti",
+          "deva": "इति",
+          "gloss": "thus, closing the list",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "iti",
+              "gloss": "thus, closing the list"
+            }
+          ]
+        }
+      ],
+      "devanagari": "तेषां खल्वेषां भूतानां त्रीण्येव बीजानि भवन्त्याण्डजं जीवजमुद्भिज्जमिति ॥ १ ॥",
+      "sourceSegments": [
+        {
+          "text": "तेषां ",
+          "word_indices": [
+            0
+          ]
+        },
+        {
+          "text": "खल्वेषां ",
+          "word_indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "text": "भूतानां ",
+          "word_indices": [
+            3
+          ]
+        },
+        {
+          "text": "त्रीण्येव ",
+          "word_indices": [
+            4,
+            5
+          ]
+        },
+        {
+          "text": "बीजानि ",
+          "word_indices": [
+            6
+          ]
+        },
+        {
+          "text": "भवन्त्याण्डजं ",
+          "word_indices": [
+            7,
+            8
+          ]
+        },
+        {
+          "text": "जीवजमुद्भिज्जमिति ॥ १ ॥",
+          "word_indices": [
+            9,
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Ch_C06_S03_V01_B01",
+      "english": "“Of those” refers to beings entered by the living self. “Indeed, of these beings” means birds and the like, since “these” points to what is directly perceived. It does not mean fire and the rest. Their being made threefold is yet to be described. Before they are made threefold one cannot point to them as directly perceived. Moreover, the text uses the word “deities” for fire and the rest when it says “these three deities.”\n\nThus there are just three seeds, or causes, of these beings, birds, beasts, stationary beings and the rest, and no more. Which are they? The text tells us. Āṇḍaja means aṇḍaja, what is born from an egg, a bird for instance. We see birds and snakes born from birds and snakes. So the bird is the seed of birds, the snake the seed of snakes, and any other egg-born creature the seed of its own kind.\n\nAn objection. What is born from an egg is called egg-born. Surely the egg itself should be the seed. How can what is born from the egg be called the seed?\n\nThat would indeed be so if scripture were subject to your wishes. But scripture is independent. It calls the egg-born creature and the rest the seeds, rather than the egg and the rest. We also see that when the egg-born creatures and the like are absent, the succession of their kind ceases. This does not follow from the absence of the egg and the like. Thus the seeds of egg-born and other beings are the egg-born and other beings themselves.\n\nLikewise, what is born from a living being is called live-born, that is, born from a womb, as human beings and beasts are. As for udbhijja, a stationary being is called udbhid because it breaks through. What comes from it is udbhijja. Or the grain is what breaks through, and what grows from it is called udbhijja. The seed of a stationary being is thus the seed of stationary beings. What arises from sweat and what arises from heat are included, as each case allows, among the egg-born and the sprout-born. In this way the restriction to just three seeds holds good."
+    },
+    {
+      "id": "Ch_C06_S03_V02",
+      "english": "{0,1:This same} {2:deity} {3:considered} {15:thus}, “{4:Come}, {12:having entered} {6:these} {7:three} {8:deities} {9:as this} {10:living} {11:Self}, {5:let me} {14:distinguish} {13:name and form}.”",
+      "words": [
+        {
+          "i": 0,
+          "iast": "sā",
+          "deva": "सा",
+          "gloss": "that",
+          "morph": "nom. sg. fem.",
+          "parts": [
+            {
+              "form": "sā",
+              "gloss": "that"
+            }
+          ],
+          "sandhi": "ā and the initial i of iyam give e (6.1.87)."
+        },
+        {
+          "i": 1,
+          "iast": "iyam",
+          "deva": "इयम्",
+          "gloss": "this very one",
+          "morph": "nom. sg. fem.",
+          "parts": [
+            {
+              "form": "iyam",
+              "gloss": "this very one"
+            }
+          ],
+          "note": "Together sā and iyam point back to the deity already mentioned."
+        },
+        {
+          "i": 2,
+          "iast": "devatā",
+          "deva": "देवता",
+          "gloss": "deity",
+          "morph": "nom. sg. fem.",
+          "parts": [
+            {
+              "form": "deva",
+              "gloss": "divine"
+            },
+            {
+              "form": "‑tā",
+              "gloss": "the divine being"
+            }
+          ],
+          "karaka": "subject of aikṣata",
+          "sandhi": "ā before ai gives ai (6.1.88)."
+        },
+        {
+          "i": 3,
+          "iast": "aikṣata",
+          "deva": "ऐक्षत",
+          "gloss": "considered",
+          "morph": "3rd person singular, imperfect middle",
+          "parts": [
+            {
+              "form": "a‑",
+              "gloss": "past time"
+            },
+            {
+              "form": "īkṣ",
+              "gloss": "see, consider"
+            },
+            {
+              "form": "‑ta",
+              "gloss": "the deity did so"
+            }
+          ],
+          "root": "√īkṣ (bhvādi, 1Ā)",
+          "rootGloss": "to see",
+          "note": "Śaṅkara relates this act of looking to the earlier thought “May I be many.”"
+        },
+        {
+          "i": 4,
+          "iast": "hanta",
+          "deva": "हन्त",
+          "gloss": "come, now",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "hanta",
+              "gloss": "come, now"
+            }
+          ],
+          "sandhi": "a before the initial a of aham gives ā (6.1.101)."
+        },
+        {
+          "i": 5,
+          "iast": "aham",
+          "deva": "अहम्",
+          "gloss": "I",
+          "morph": "nom. sg.",
+          "parts": [
+            {
+              "form": "aham",
+              "gloss": "I"
+            }
+          ],
+          "karaka": "the speaker who both enters and distinguishes"
+        },
+        {
+          "i": 6,
+          "iast": "imāḥ",
+          "deva": "इमाः",
+          "gloss": "these",
+          "morph": "acc. pl. fem.",
+          "parts": [
+            {
+              "form": "imāḥ",
+              "gloss": "these"
+            }
+          ],
+          "karaka": "qualifies devatāḥ"
+        },
+        {
+          "i": 7,
+          "iast": "tisraḥ",
+          "deva": "तिस्रः",
+          "gloss": "three",
+          "morph": "acc. pl. fem.",
+          "parts": [
+            {
+              "form": "tisraḥ",
+              "gloss": "three"
+            }
+          ],
+          "karaka": "qualifies devatāḥ",
+          "sandhi": "The ending aḥ gives o before d (8.2.66, 6.1.114)."
+        },
+        {
+          "i": 8,
+          "iast": "devatāḥ",
+          "deva": "देवताः",
+          "gloss": "deities",
+          "morph": "acc. pl. fem.",
+          "parts": [
+            {
+              "form": "devatā",
+              "gloss": "deity"
+            },
+            {
+              "form": "‑ḥ",
+              "gloss": "plural here"
+            }
+          ],
+          "karaka": "object of the entering",
+          "note": "Śaṅkara identifies the three as fire, water and food."
+        },
+        {
+          "i": 9,
+          "iast": "anena",
+          "deva": "अनेन",
+          "gloss": "as this",
+          "morph": "instr. sg. masc.",
+          "parts": [
+            {
+              "form": "anena",
+              "gloss": "as this"
+            }
+          ],
+          "karaka": "qualifies ātmanā"
+        },
+        {
+          "i": 10,
+          "iast": "jīvena",
+          "deva": "जीवेन",
+          "gloss": "living, sustaining life",
+          "morph": "instr. sg. masc.",
+          "parts": [
+            {
+              "form": "jīva",
+              "gloss": "living"
+            },
+            {
+              "form": "‑ena",
+              "gloss": "as, by"
+            }
+          ],
+          "glossaryKey": "jiva",
+          "sandhi": "a and the initial ā of ātmanā give ā (6.1.101)."
+        },
+        {
+          "i": 11,
+          "iast": "ātmanā",
+          "deva": "आत्मना",
+          "gloss": "as the Self",
+          "morph": "instr. sg. masc.",
+          "parts": [
+            {
+              "form": "ātman",
+              "gloss": "Self"
+            },
+            {
+              "form": "‑ā",
+              "gloss": "as, by"
+            }
+          ],
+          "glossaryKey": "atman",
+          "sandhi": "ā and the initial a of anupraviśya give ā (6.1.101).",
+          "note": "Śaṅkara understands the living self to be inseparable from the deity’s own Self."
+        },
+        {
+          "i": 12,
+          "iast": "anupraviśya",
+          "deva": "अनुप्रविश्य",
+          "gloss": "having entered",
+          "morph": "indeclinable, prior action",
+          "parts": [
+            {
+              "form": "anu‑",
+              "gloss": "along, into"
+            },
+            {
+              "form": "pra‑",
+              "gloss": "forth"
+            },
+            {
+              "form": "viś",
+              "gloss": "enter"
+            },
+            {
+              "form": "‑ya",
+              "gloss": "having done so"
+            }
+          ],
+          "root": "√viś (tudādi, 6P)",
+          "rootGloss": "to enter",
+          "affix": "lyap"
+        },
+        {
+          "i": 13,
+          "iast": "nāmarūpe",
+          "deva": "नामरूपे",
+          "gloss": "name and form",
+          "morph": "acc. dual neut.",
+          "parts": [
+            {
+              "form": "nāman",
+              "gloss": "name"
+            },
+            {
+              "form": "rūpa",
+              "gloss": "form"
+            },
+            {
+              "form": "‑e",
+              "gloss": "the two"
+            }
+          ],
+          "compound": {
+            "type": "dvandva",
+            "vigraha": "nāma ca rūpaṃ ca",
+            "members": [
+              "nāman",
+              "rūpa"
+            ]
+          },
+          "karaka": "both are objects of vyākaravāṇi"
+        },
+        {
+          "i": 14,
+          "iast": "vyākaravāṇi",
+          "deva": "व्याकरवाणि",
+          "gloss": "let me distinguish",
+          "morph": "1st person singular, imperative active",
+          "parts": [
+            {
+              "form": "vi‑",
+              "gloss": "apart"
+            },
+            {
+              "form": "ā‑",
+              "gloss": "forth"
+            },
+            {
+              "form": "kṛ",
+              "gloss": "make"
+            },
+            {
+              "form": "‑avāṇi",
+              "gloss": "let me"
+            }
+          ],
+          "root": "√kṛ (tanādi, 8U)",
+          "rootGloss": "to do or make",
+          "sandhi": "i becomes y before ā (6.1.77). Final i joins i of iti as ī (6.1.101).",
+          "note": "Śaṅkara explains this as making each name and form distinct and clear."
+        },
+        {
+          "i": 15,
+          "iast": "iti",
+          "deva": "इति",
+          "gloss": "thus, marking the close of the thought",
+          "morph": "indecl.",
+          "parts": [
+            {
+              "form": "iti",
+              "gloss": "thus, marking the close of the thought"
+            }
+          ]
+        }
+      ],
+      "devanagari": "सेयं देवतैक्षत हन्ताहमिमास्तिस्रो देवता अनेन जीवेनात्मनानुप्रविश्य नामरूपे व्याकरवाणीति ॥ २ ॥",
+      "sourceSegments": [
+        {
+          "text": "सेयं ",
+          "word_indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "देवतैक्षत ",
+          "word_indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "text": "हन्ताहमिमास्तिस्रो ",
+          "word_indices": [
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "text": "देवता ",
+          "word_indices": [
+            8
+          ]
+        },
+        {
+          "text": "अनेन ",
+          "word_indices": [
+            9
+          ]
+        },
+        {
+          "text": "जीवेनात्मनानुप्रविश्य ",
+          "word_indices": [
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "text": "नामरूपे ",
+          "word_indices": [
+            13
+          ]
+        },
+        {
+          "text": "व्याकरवाणीति ॥ २ ॥",
+          "word_indices": [
+            14,
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Ch_C06_S03_V02_B01",
+      "english": "That very deity under discussion, called Being, the source of fire, water and food, “considered.” She contemplated, just as she had earlier contemplated, “May I be many.” That very purpose, becoming many, had still to be fulfilled. So, taking becoming many itself as her purpose, she contemplated again.\n\nHow? “Come, now let me enter these three deities,” fire and the rest already described. In saying “as this living Self” she recalls her very own Self, present to her intelligence, which she had experienced in a previous creation as sustaining life. Thus she says, “as this living Self.” In calling the sustainer of life the Self, she shows that it is inseparable from her own Self, indistinguishable from it in its nature as consciousness.\n\n“Having entered,” and thus having gained particularised knowledge through contact with the elemental constituents of fire, water and food, “let me distinguish name and form,” that is, let me make them quite clear. The meaning is, “Let me distinguish each in this way. This one has such a name, this one such a form.”"
+    },
+    {
+      "id": "Ch_C06_S03_V02_B02",
+      "english": "An objection. Surely this is unreasonable. How could the all-knowing deity, free from the round of birth and death, deliberately resolve, “I shall enter a body that harbours hundreds of thousands of troubles and experience pain”? And how, being free, could she enter it?\n\nTrue, it would be unreasonable if she had resolved, “Let me enter in my own unchanged nature and experience pain.” But that is not what she resolved. How then? The text says, “having entered as this living Self.”\n\nWhat is called the living individual is only a reflection of the deity, arising through contact with the intellect and the rest and with the elemental constituents. It is like a person’s image that seems to have entered a mirror, or the image of the sun and the like in water. The deity, whose power is inconceivable and infinite, has a connection with the intellect and the rest. There is a reflection of consciousness. Failure to discern the deity’s own distinct nature occasions this connection. It gives rise to the many different notions “I am happy,” “I am unhappy,” “I am deluded,” and so on.\n\nSince the deity has entered in the form of the living individual as a mere reflection, she herself has no connection with bodily pleasure, pain and the like. A person or the sun, for instance, enters a mirror or water only as a reflection and remains untouched by the defects of the mirror or water. So too with the deity.\n\nFor we read in the Kaṭha, “As the sun, the eye of the whole world, is untouched by external defects of sight, so the one inner Self of all beings is untouched by the world’s sorrow, being beyond it.” We also read, “Like space, all-pervading and eternal.” And in the Vājasaneyaka we read, “It seems to meditate, it seems to move.”\n\nAn objection. If the living individual is only a reflection, it follows that it is altogether false, and so too its other world, this world and the rest.\n\nThere is no such difficulty, for we admit its reality with Being as its Self. And the whole range of modifications, name and form and the rest, is true solely with Being as its Self. On its own, however, it is quite untrue, for it has been said, “A modification has speech for its support and is a mere name.” The same holds for the living individual. There is the familiar maxim, “The offering befits the spirit to whom it is made.”\n\nThus all dealings and all modifications are true with Being as their Self and untrue if taken as other than Being. The logicians can point to no fault here of the kind one can allege against mutually contradictory dualistic doctrines, that they are mere constructions of their proponents’ own intelligence and have no foundation in reality.",
+      "textualNote": "The edition refers the second quotation to Śatapatha Brāhmaṇa 10.6.3.2. The GRETIL parallel places it in the Vājasaneyaka.",
+      "wordStudy": {
+        "id": "chando-6-3-2-sadatmana",
+        "iast": "sarvaṃ ca nāmarūpādi sadātmanaiva satyaṃ vikārajātam , svatastvanṛtameva",
+        "english": "{1:And} {0:the whole} {6:range of modifications}, {2:name and form and the rest}, {5:is true} {4:solely} {3:with Being as its Self}. {7:On its own}, {8:however}, it is {10:quite} {9:untrue}",
+        "sourceSegments": [
+          {
+            "text": "सर्वं ",
+            "word_indices": [
+              0
+            ]
+          },
+          {
+            "text": "च ",
+            "word_indices": [
+              1
+            ]
+          },
+          {
+            "text": "नामरूपादि ",
+            "word_indices": [
+              2
+            ]
+          },
+          {
+            "text": "सदात्मनैव ",
+            "word_indices": [
+              3,
+              4
+            ]
+          },
+          {
+            "text": "सत्यं ",
+            "word_indices": [
+              5
+            ]
+          },
+          {
+            "text": "विकारजातम् , ",
+            "word_indices": [
+              6
+            ]
+          },
+          {
+            "text": "स्वतस्त्वनृतमेव",
+            "word_indices": [
+              7,
+              8,
+              9,
+              10
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "Ch_C06_S03_V03_B01",
+      "english": "The deity considered, “Having thus entered the three deities, let me distinguish name and form, which rest in my own Self in an undifferentiated state, as seeds. And let me make each of these three deities threefold.”\n\nIn making each threefold, one predominates in each case and the other two are subordinate. Otherwise there would be only one threefold combination, as with a rope, and no separate tripling of each of the three. This is how fire, water and food can each have its distinct name and conception, “This is fire, these are the waters, this is food.” The purpose of thus giving each deity its own name and conception would be to establish the proper conduct of everyday affairs.\n\nHaving considered thus, this deity entered these three deities as the very living self already described, like the reflected image of the sun. Entering first the body of Virāj and then the bodies of the gods and the rest, she distinguished name and form just as she had resolved. “This one has such a name, this one such a form.”"
+    },
+    {
+      "id": "Ch_C06_S03_V04_B01",
+      "english": "The deity made each of those deities threefold, with some constituents subordinate and one predominant. For the moment leave aside the threefold constitution of the bodies of the gods and the rest, differentiated by name and form and composed of fire, water and food. Learn from me as I speak how each of these three deities outside the bodies comes to be threefold. Grasp this clearly through an illustration."
+    },
+    {
+      "id": "Ch_C06_S04_V01_B01",
+      "english": "What is now given is an illustration of the making threefold of the deities already described. An illustration is a case brought forward so that, through familiarity with one part, the whole may become clear.\n\nUnderstand that the familiar red colour of a fire that has been made threefold belongs to fire as an element before it has been made threefold. Likewise, the white colour of that same fire belongs to water before it has been made threefold. Understand that the black colour of that very fire belongs to food, that is, earth, before it has been made threefold.\n\nThis being so, what you take to be fire apart from these three colours has now lost its character as fire. The idea of fire that you had before you came to distinguish the three colours has gone, and so has the word “fire.” A crystal in contact with a visible red backing gives rise to the word and thought “This is a ruby” before the crystal and the backing are distinguished. When the difference is known, the word and thought “ruby” cease for the one who knows it. So here.\n\nAn objection. What is gained by bringing in the idea and the word? Before the three colours were distinguished there was simply fire. Surely it is reasonable to say that the fire lost its character as fire when the red and other colours were separated, just as there is no cloth left when the threads are pulled out.\n\nNo. Fire here is merely an idea and a word. For the text says that the modification called fire rests on speech and is a name, that is, a mere name. Hence the idea of fire too is false. What then is real there? “Only the three colours are real.” This restriction means that apart from the three colours not even an atom of reality remains."
+    },
+    {
+      "id": "Ch_C06_S04_V04_B01",
+      "english": "The same explanation applies to “what belongs to the sun,” “what belongs to the moon,” “what belongs to lightning” and so on.\n\nAn objection. After saying “But learn from me, dear boy, how each of these three deities becomes threefold,” the text uses all four illustrations, beginning with fire, to show only the tripling of the element fire. It gives no illustration of the tripling of water and food.\n\nThere is no difficulty. Scripture intends us to understand examples involving water and food in the very same way. The example of fire indicates the rest. Its visible colour makes the matter easy to show. Smell and taste are not used as illustrations because they cannot occur in all three. Fire has neither smell nor taste. Touch and sound are left out because one cannot exhibit their separate contributions in this way.\n\nIf the whole world has been made threefold, then, as with fire, only the three colours are real. The world has lost its character as world just as fire lost its character as fire. Likewise, since food is a shoot of water, water alone is real and food rests on speech alone. Water in turn is a shoot of fire. It too rests on speech, and fire alone is real. Since fire too is a shoot of Being, it rests on speech, and Being alone is real. This is the intended meaning.\n\nAn objection. Air and space remain untripled, for they are not included among fire and the rest. Smell, taste, sound and touch likewise remain. How then could knowing Being make everything else that was unknown known? Or some other means of knowing them must be stated.\n\nThere is no difficulty, since everything is found in substance possessing visible form. How? In fire, which has visible form, sound and touch too are perceived. Hence the presence there of air, whose quality is touch, and space, whose quality is sound, is inferred. Likewise, taste and smell are included in water and food, which have visible form. Scripture considers that by showing how the three visible things, fire, water and food, are made threefold, everything included in them, being a modification of Being, has been known as just the three forms. For once we set aside embodied substance possessing visible form there is no apprehension of air and space, their two qualities, or smell and taste.\n\nAlternatively, scripture may intend the tripling even of things possessing visible form as an illustration alone. Just as only the three forms are real in what is made threefold, the same reasoning applies to a fivefold combination too. Since everything is a modification of Being, knowing Being would make all this known. Thus it is established that Being, one alone without a second, is real. It is well said then that when that one Being is known all this becomes known."
+    },
+    {
+      "id": "Ch_C06_S04_V05_B01",
+      "english": "The great householders of former times, men deeply versed in the Veda who had understood this, are said to have spoken thus. What did they say? “Now that our family possesses the knowledge described, no one can mention in our family anything unheard, unthought of or unknown.” They mean that the members of their family know everything because they possess knowledge of Being.\n\nHow did they know everything? From knowing these three forms, red and the rest, in their threefold combinations, they knew that all that remained was just like this. Hence, through the knowledge of Being, they knew all. Or “from these they knew” means that from the examples of fire and the rest, once understood, they knew everything else."
+    },
+    {
+      "id": "Ch_C06_S04_V07_B01",
+      "english": "How? In another colour whose character was doubtful, such as the colour of a pigeon, whatever appeared reddish to those earlier knowers of Brahman they knew as the colour of fire. Likewise they knew whatever appeared whitish as the colour of water, and whatever appeared blackish as the colour of food. Even what was extremely hard to discern, what seemed unknown because it could not be perceived distinctly, they knew to be a combination, an aggregate, of these very three deities.\n\nSo far the external thing has been understood on the model of fire and the rest. Now learn from my words how this applies within the person. “But how, dear boy, do these three deities already described, on reaching a person,” the aggregate of body and instruments marked by head, hands and so on, “each become threefold” when consumed by that person? Having said this, he proceeds."
+    },
+    {
+      "id": "Ch_C06_S05_V01_B01",
+      "english": "Food that has been eaten is apportioned three ways. As it is cooked by the fire in the belly, it separates into three parts. How? The coarsest constituent of the food so divided, its grossest portion, becomes excrement. The middle constituent passes through a succession of changes beginning with nutritive fluid and becomes flesh. The finest constituent rises to the heart and enters the subtle channels called hitā. Sustaining the group of instruments that includes speech, it becomes mind. In changing into the form of mind it adds to the mind.\n\nSince food builds up the mind, we understand the mind to be composed of the elements. The Vaiśeṣika system describes it as eternal and partless. Even the later statement “Mind is his divine eye” does not refer to eternity. What does it refer to? To its activity extending to all objects of the senses, even those that are subtle, hidden or far away. We shall explain that even the permanence attributed to it in comparison with the objects of the other senses is only relative, since scripture says, “Being … one alone without a second.”"
+    },
+    {
+      "id": "Ch_C06_S05_V02_B01",
+      "english": "Likewise the water drunk is apportioned three ways. Its coarsest constituent becomes urine, the middle one blood and the finest one the life-breath. For he will say, “The life-breath consists of water. It will not be cut off in one who drinks.”"
+    },
+    {
+      "id": "Ch_C06_S05_V03_B01",
+      "english": "Likewise the fire eaten in the form of oil, clarified butter and the like is apportioned three ways. Its coarsest constituent becomes bone, the middle one marrow, the fatty substance within the bone, and the finest one speech. For it is common knowledge that by consuming oil, clarified butter and the like, the voice becomes clear and capable of speaking."
+    },
+    {
+      "id": "Ch_C06_S05_V04_B01",
+      "english": "Since this is so, “Mind, dear boy, consists of food, the life-breath of water, speech of fire.”\n\nAn objection. Mice and the like, which eat only food, have voice and breath. Sea creatures such as fish and sea monsters that take only water have mind and voice. Likewise one would infer breath and mind even in creatures that drink fats alone, if there are such creatures. How then can it be said, “Mind, dear boy, consists of food,” and so forth?\n\nThere is no difficulty. Everything has been made threefold, so everything can be present everywhere. No one eats food, drinks water or consumes fire that has not been made threefold. Thus there is no contradiction in food-eaters such as mice having voice and breath, and likewise in the other cases.\n\nŚvetaketu, instructed in this way, says, “May you please make me understand once more,” that is, explain by an illustration the statement beginning “Mind, dear boy, consists of food.” I am still far from certain about it. The difficulty he has in mind is this. Food, water and fats are consumed in a single body composed throughout of fire, water and food. How can their finest constituents build up mind, life-breath and speech respectively, each keeping to its own kind? Hence his request “once more.” His father replied, “So be it, dear boy. Listen to an illustration of how the matter you ask about is possible.”"
+    },
+    {
+      "id": "Ch_C06_S06_V01_B01",
+      "english": "Dear boy, the subtle essence of curds, their finest part, gathers and rises in the form of fresh butter as they are churned. That becomes clarified butter."
+    },
+    {
+      "id": "Ch_C06_S06_V02_B01",
+      "english": "Just as in this illustration, dear boy, the finest part of food such as cooked rice rises as the food is eaten and churned by the fire in the belly together with air, as if by a churning stick. It becomes mind. That is, it joins the parts of the mind and builds it up."
+    },
+    {
+      "id": "Ch_C06_S06_V03_B01",
+      "english": "Likewise, dear boy, the finest part of the water being drunk rises. It becomes the life-breath."
+    },
+    {
+      "id": "Ch_C06_S06_V04_B01",
+      "english": "In just the same way, dear boy, the finest part of the fire being eaten rises. It becomes speech."
+    },
+    {
+      "id": "Ch_C06_S06_V05_B01",
+      "english": "He means, “I was therefore right to say that mind, dear boy, consists of food, the life-breath of water and speech of fire.”\n\n“Very well, let all this stand in the case of water and fire. But I am still not absolutely certain that mind consists of food. So please, sir, make me understand once more, by an illustration, how mind consists of food.” His father answered, “So be it, dear boy.”"
+    },
+    {
+      "id": "Ch_C06_S07_V01_B01",
+      "english": "The finest constituent of the food one eats imparts power to the mind. It is this power of the mind, built up by food, that the teacher intends to divide into sixteen and designate as the parts of the person. The person, the aggregate of body and instruments qualified by the living self, is called sixteen-parted because he possesses this power built up in the mind by food and divided into sixteen parts.\n\nWith this power the person sees, hears, thinks, understands, acts, knows and is capable of every activity. As it dwindles his capacities diminish. The text will say, “Then, when food comes to him, he sees,” and so on. The mind gives the whole body and its instruments their capacity. In the world we see that the strong possess strength of mind. Some even have meditation for their food, since food takes every form. Thus the person whose sixteen parts are the mental vigour produced by food is said to have sixteen parts.\n\n“If you wish to see this for yourself, take no food for fifteen days. Drink water as freely as you wish. While you drink water your life-breath will not be cut off.” For we said that the life-breath consists of water, a modification of water. An effect cannot continue without falling away unless sustained by its own cause."
+    },
+    {
+      "id": "Ch_C06_S07_V02_B01",
+      "english": "On hearing this he wished to see for himself that mind consists of food. For fifteen days he ate nothing. Then, on the sixteenth day, he went to his father and said, “What shall I recite, sir?” His father said, “Recite the Ṛg verses, dear boy, the Yajus formulas and the Sāman chants.” At his father’s words he replied, “They do not come to me, sir.” He means that the verses and the rest do not appear in his mind."
+    },
+    {
+      "id": "Ch_C06_S07_V03_B01",
+      "english": "His father said to him, “Listen to the reason why the verses and the rest do not come to you.” He told him, “Suppose, dear boy, that a great fire built up with fuel had died down and a single ember the size of a firefly remained. With that ember one could hardly burn anything more than its own small measure. Just so, dear boy, of your sixteen parts built up by food, one part alone may remain. With that part, like the ember the size of a firefly, you cannot now apprehend the Vedas. Listen to what I say and you will understand it all. First eat.”"
+    },
+    {
+      "id": "Ch_C06_S07_V04_B01",
+      "english": "He ate as directed. Then, eager to hear, he went to his father. Whatever his father asked him about the verses and the rest, whether the wording or the meaning, Śvetaketu understood it all, both text and meaning."
+    },
+    {
+      "id": "Ch_C06_S07_V05_B01",
+      "english": "His father spoke to him again. “As, dear boy, from a great fire built up with fuel,” and so on, as before. One might gather grass and finely broken material around the single firefly-sized ember remaining from the dying fire and make it blaze up and grow. With that kindled ember one could burn far more than its former measure."
+    },
+    {
+      "id": "Ch_C06_S07_V06_B01",
+      "english": "“So, dear boy, of your sixteen parts derived from food, consisting in your capacities, one part remained.” In the fifteen days during which he did not eat, one part dwindled each day, like a part of the moon during the dark fortnight. The one remaining part was fed by the food he ate, strengthened and built up, and blazed forth. The lengthening in prājvālī is Vedic. The sense is that it was kindled, increased. Another reading is prājvālit. On that reading the part, fed by the food, blazed up of itself. “With that part restored, you now apprehend the Vedas.”\n\nThe disappearance and return of the capacity have thus established that mind consists of food. He concludes, “For mind, dear boy, consists of food,” and so on. He means that just as this has been proved to the boy about mind, it is equally established that life-breath consists of water and speech of fire. Śvetaketu understood what his father had said about mind and the rest consisting of food and the rest. The repetition marks the end of the discussion of the making threefold."
+    },
+    {
+      "id": "Ch_C06_S08_V01_B01",
+      "english": "The supreme deity entered the mind as the living Self, as a person enters a mirror by his reflection, or the sun and the like enter water by their reflections. We have learnt that this mind consists of food and is associated with speech and life-breath, which consist of fire and water respectively. Taking on the character of the mind and dwelling in it, the living individual becomes capable of thinking, seeing, hearing and the rest. When the mind rests, the individual attains its own nature as that very deity.\n\nOther scriptures say, “It seems to meditate, it seems to move,” “Becoming a dream, he passes beyond this world,” “This Self is indeed Brahman, consisting of knowledge, consisting of mind,” “In sleep, the body …,” and “When it breathes it is called life-breath.”\n\nThe individual dwells in the mind and has come to be called “mind.” As the mind grows quiet, the individual withdraws from the objects of the senses and abides in the supreme deity that is its own Self. Wishing to explain this abiding to his son, Uddālaka Āruṇi spoke to Śvetaketu.\n\nSvapnānta means the midst of sleep. The name svapna is used for sleep in which visions occur. Its interior, svapnānta, is deep sleep. Or svapnānta means the true nature of sleep. Here too deep sleep is implied by the statement “He has gone to his own.” For knowers of Brahman admit no such return of the living individual to its own in sleep except in deep sleep.\n\nWhen a mirror is removed, the reflection of a person in the mirror returns to the person himself. Likewise, to distinguish name and form the supreme deity entered the mind as the living Self, in the form of a reflection of consciousness. When the mind and the rest come to rest, she lays aside the condition of the individual called “mind” and attains her own Self. Thus we understand that svapnānta denotes deep sleep.\n\nWhen a sleeping man sees dreams, his dream vision involves pleasure and pain. It is therefore an effect of merit and demerit, which are well known to produce pleasure and pain. Merit and demerit can initiate the experience of pleasure and pain only with the support of ignorance and desire. In dreams the individual is therefore still connected with ignorance, desire and action, the causes of transmigration. He has yet to go to his own. Hence the scriptural statements, “Untouched by merit, untouched by evil, for then he has crossed all the sorrows of the heart,” “This indeed is his condition beyond desire,” “This is supreme bliss,” and others.\n\n“I will show you in deep sleep itself your own nature as the deity, free from individuality.” Thus he says, “Learn from me as I speak, dear boy, the innermost nature of sleep.” That is, ascertain it distinctly.\n\nWhen does this occur? When a man going to sleep acquires the familiar designation “he sleeps,” svapiti. The teacher explains that this name comes from a quality of the state. When a man is said to sleep, he has come together with Being, the deity under discussion denoted by “Being.” He has become one with it. He leaves behind the form of the individual who entered the mind, a form due to association with mind and the rest, and goes to his own nature as Being, the ultimate truth. Hence people call him svapiti, for he has gone to his own Self, svam apītaḥ. The teacher means that even the currency of this descriptive name indicates attainment of one’s own Self.\n\nBut how can ordinary people be familiar with attainment of one’s own Self? They say it is because sleep arises from the fatigue of waking life. In waking one grows tired through many exertions in experiencing pleasure, pain and the like due to merit and demerit. The wearied instruments, exhausted by their many activities, cease their respective work. Scripture too says, “Speech tires, the eye tires,” and so on. And again, “Speech is taken in, the eye is taken in, the ear is taken in, the mind is taken in.” These instruments have been gathered up by the life-breath. The life-breath alone keeps watch untiring in the nest of the body.\n\nThen, to dispel fatigue, the individual attains its own Self in the form of the deity. Only by abiding in its own nature could it throw off fatigue. So there is reason for the familiar saying, “He has gone to his own.” We see people afflicted with fever and other illnesses find rest when freed from illness and restored to themselves. It makes sense that the same should hold here. Scripture too says, “As a hawk or an eagle, tired after flying about,” and so on.",
+      "textualNote": "“Of fire and water respectively” follows the GRETIL reading tejo ’ṃmayābhyām, in keeping with 6.5–7. The displayed edition reads tejomayābhyām, “both consisting of fire.”"
+    },
+    {
+      "id": "Ch_C06_S08_V02_B01",
+      "english": "Here is an illustration of what has been said. A bird is tied by a cord held in a bird-catcher’s hand. Seeking to escape the bond, it flies in every direction. Finding nowhere else to rest, it resorts to the very place where it is tied.\n\n“Just so, dear boy, that mind.” The mind discussed earlier has been shown to have sixteen parts, nourished by food. The living individual who has entered it, dwells in it and is indicated by it is here called “that mind,” just as one says “the platforms shout” of the people on them.\n\nThe living individual with mind as its limiting adjunct flies in waking and dream in every direction indicated by ignorance, desire and action. That is, it goes through experiences characterised by pleasure, pain and so on. Finding nowhere to rest other than its own Self called Being, it resorts to life-breath alone.\n\nThe supreme deity called Being is here named “life-breath” because it is indicated by the life-breath, the support of the whole body and its instruments. Scripture speaks of “the life-breath of the life-breath” and of one “whose body is life-breath, whose form is light.” Thus the individual resorts to that very deity named life-breath. “For mind, dear boy, has life-breath for its tether.” Mind depends on the deity indicated by life-breath, and “mind” means the living individual indicated by the mind."
+    },
+    {
+      "id": "Ch_C06_S08_V03_B01",
+      "english": "Using the familiar expression “he sleeps,” the father has shown his son the true nature of the living individual, the root of the world. He now wishes to show him Being as the world’s root also through the chain of effects and causes beginning with food.\n\n“Learn about hunger and thirst.” Aśanā means the wish to eat. The desiderative suffix is used with elision of y. Pipāsā means the wish to drink. He means, “Understand the true nature of hunger and thirst.”\n\nWhen does a person acquire this description? Which description? “He wishes to eat.” What gives him this name then? The water he has drunk carries away the solid food he has eaten, liquefying it and transforming it into nutritive fluid and the rest. When the food is digested, the person acquires the descriptive name “one who wishes to eat.” Every creature wants to eat when its food has been digested. Because water leads away what is eaten, the name aśanāyāḥ, “leaders of food,” is current in this sense.\n\nA cowherd is called gonāya because he leads cows, a horse keeper aśvanāya because he leads horses, a king or a general puruṣanāya because he leads men. Similarly people call the waters aśanāyā, dropping the final visarga.\n\nThis body, produced from the food eaten and carried by water into the state of nutritive fluid and the rest, has sprung up like a shoot from a tiny banyan seed. “Understand, dear boy, this shoot,” the effect called the body that has sprung up like the shoot of a banyan. What is to be understood about it? Listen. Being an effect like a shoot, this body cannot be without a root. When told this, Śvetaketu speaks."
+    },
+    {
+      "id": "Ch_C06_S08_V04_B01",
+      "english": "“If this body has a root like the shoot of a banyan and the like, where can its root be?” Thus questioned, his father says, “Where could its root be other than in food?” He means that food is the root.\n\nHow? The food eaten, liquefied by water and cooked by the fire in the belly, turns into nutritive fluid. From this fluid comes blood, from blood flesh, from flesh fat, from fat bones, from bones marrow, from marrow semen. Similarly the food eaten by a woman, transformed in succession beginning with nutritive fluid, becomes blood. From the union of semen and blood, both effects of food and replenished by food eaten each day, the shoot of the body rooted in food comes fully into being, built up day by day like a wall with lumps of clay.\n\nThe food indicated as the root of this bodily shoot is itself subject to birth and destruction like the body. Thus it too is a shoot sprung from some root. So the father says, “Just as the bodily shoot is rooted in food, so, dear boy, through the shoot that is food, an effect, seek water as its root.” That is, recognise water as the root of the shoot that is food."
+    },
+    {
+      "id": "Ch_C06_S08_V04_B02",
+      "english": "Water too, being subject to destruction and origin, is itself a shoot. “Through water as a shoot, dear boy,” through the effect, “seek fire as the root,” the cause. Fire too is a shoot because it comes to be and passes away. “Through fire as a shoot, dear boy, seek Being as the root,” one alone without a second, the ultimate truth.\n\nAll this, a modification resting on speech, a name, untrue, is superimposed by ignorance on that Being, like the whole range of imaginings of a snake and the like on a rope. That is the root of this world. Hence “all these creatures, dear boy,” stationary and moving, “are rooted in Being,” have Being as their cause.\n\nThey have Being as their root and even now, while they continue, have Being as their abode, their very support. A pot and the like can neither exist nor persist without resting on clay. Like things rooted in clay, creatures rooted in Being have Being as their abode. And at the end they have Being as their resting place. Being alone is their repose, dissolution, completion, end, what remains of them."
+    },
+    {
+      "id": "Ch_C06_S08_V05_B01",
+      "english": "Now the root, Being, is to be traced through the shoot that is water. When a man is described as thirsty, he wishes to drink. Like “he wishes to eat,” this too is a descriptive name.\n\nThe waters that carry away the liquefied food would, by their abundance, moisten and loosen the body, the shoot of food, if fire did not dry them up. When fire thoroughly dries the waters as they change into the body, the man feels the wish to drink. Then he is said to thirst. This is what the text says. Fire itself, drying up the water and other liquids drunk, leads them on, changing them into the blood and life-breath in the body.\n\n“As a leader of cows” and so on has the same sense as before. Thus people call that fire udanya, for it leads water. The form udanyā is Vedic, as before. This same body and nothing else is the shoot of water too. The rest is as before."
+    },
+    {
+      "id": "Ch_C06_S08_V06_B01",
+      "english": "By implication, this same shoot called the body is the shoot of fire too. Hence through the body, the shoot of water, one knows water as the root. Through water as a shoot one knows fire as the root. Through fire as a shoot one knows Being as the root, as before.\n\nThrough the familiar expressions “he wishes to eat” and “he wishes to drink,” the father thus brings his son to understand the instruction. “Follow the series beginning with food and seek Being as the root of this bodily shoot, composed of fire, water and food, resting on speech alone. Seek Being as the root, the ultimate truth, free from fear, alarm and toil.”\n\nOne further point calls for explanation here. How do fire, water and food, consumed by a person, build up the bodily shoot, the aggregate of body and instruments, each without confusion of its own kind with the others? To indicate that this should be regarded as already explained, he refers back. “But how each of these three deities,” called fire, water and food, “becomes threefold on reaching a person has already been stated.” It was explained in the passage beginning “Food when eaten is apportioned three ways.”\n\nThere it was said that the middle constituents of food and the rest build up the body with its seven constituents. “It becomes flesh,” “it becomes blood,” “it becomes marrow,” “it becomes bone.” It was also said that the finest constituents build up mind, life-breath and speech, the body’s group of inner instruments. “It becomes mind,” “it becomes life-breath,” “it becomes speech.”"
+    },
+    {
+      "id": "Ch_C06_S08_V06_B02",
+      "english": "The text now describes the order in which this group of life-breath and instruments, presided over by the living individual, departs from the old body when it breaks down and goes to another body.\n\n“When this person, dear boy, is departing,” dying, “speech merges into mind,” is withdrawn into mind. His relatives then say, “He does not speak.” The activity of speech is preceded by mind, for scripture says, “What one thinks with the mind, one utters with speech.” When speech has withdrawn into mind, the person continues with the activity of thinking alone. When mind too withdraws, it merges into life-breath, as in deep sleep. Then the relatives at his side say, “He does not recognise us.”\n\nThe life-breath now breathes upwards. It has gathered the external instruments into itself, as shown in the teaching about the absorber. Tossing the hands and feet about, seeming to cut through the vital points as it leaves them, it gradually withdraws and merges into fire. The relatives then say, “He does not move.” Uncertain whether he is dead, they feel the body and, finding it warm, say, “His body is warm. He lives.” When even the fire indicated by that warmth withdraws, it comes to rest in the supreme deity.\n\nWhen the mind has thus withdrawn by degrees and reached its own root, the individual dwelling in it too is withdrawn, as in deep sleep, because the condition of its individuality has withdrawn. If this withdrawal is preceded by steadfastness in truth, the individual attains Being alone. He does not rise again as from deep sleep to take another body. It is as when someone in a place of danger somehow reaches a place of safety.\n\nThe other, who does not know the Self, rises from that very root as from deep sleep and after death enters once more into the net of bodies. It is from this root that the living individual rises and enters a body."
+    },
+    {
+      "id": "Ch_C06_S08_V07_B01",
+      "english": "That subtle essence already spoken of, called Being, is the root of the world. “Having this for its Self” expresses the condition of everything whose Self is this Being. This entire world has a Self in virtue of this Self called Being. It has no other Self free from transmigration, for another scripture says, “There is no seer other than this, no hearer other than this,” and so on.\n\nThe very cause called Being, the Self in virtue of which this whole world has a Self, is the true, what exists in ultimate truth. Hence this alone is the Self of the world, its inward nature, its truth, what it really is. The word “Self” without a qualifying word is established in usage as denoting the inward Self, just as “cow” and similar words have their established meanings. Hence “That Being you are, Śvetaketu.”\n\nThus instructed, the son says, “Please, sir, make me understand once more.” He means, “I have a doubt about your statement that day after day all creatures attain Being in deep sleep. How is it that on attaining Being they do not know ‘We have attained Being’? Please convince me by an illustration.” Thus addressed, his father replied, “So be it, dear boy.”"
+    },
+    {
+      "id": "Ch_C06_S09_V01_B01",
+      "english": "You ask why, on attaining Being day after day, they do not know “We have attained Being.” Listen to an illustration. In this world, dear boy, honey-makers, so called because they make honey, the honeybees, devote themselves to producing honey. How? They collect the juices of trees growing in many different places and directions and bring those juices to unity in the form of honey. They turn them into honey."
+    },
+    {
+      "id": "Ch_C06_S09_V02_B01",
+      "english": "Once those juices have become one as honey they can no longer distinguish themselves in the honey. How? They cannot say, “I am the juice of that mango tree, or that jackfruit tree.” In ordinary life, when many conscious creatures gather, they can distinguish themselves by saying, “I am the son of so-and-so, I am the grandson of so-and-so.” Since they can make these distinctions, they are not confused with one another. Here, however, the juices of many kinds of trees, sweet, sour, bitter, pungent and the rest, have become one as honey. Their distinction as sweet and the like can no longer be apprehended. That is the point.\n\nExactly as in this illustration, dear boy, all these creatures, on attaining Being day after day in deep sleep, and also at death and at the dissolution of the world, do not know “We are attaining Being” or “We have attained it.”"
+    },
+    {
+      "id": "Ch_C06_S09_V03_B01",
+      "english": "Since they attain Being in this way without knowing their own nature as Being, they come to be again in whatever condition they previously attained in this world through their actions, such as that of a tiger. Their impressions are marked by those actions and cognitions, “I am a tiger, I am a lion.” Even though they have entered Being, they return from Being and emerge in that very condition. Whatever they were before in this world, tiger, lion, wolf, boar, worm, flying insect, gnat or mosquito, that they become again on returning.\n\nThe meaning is that an impression once cultivated by a transmigrating creature does not perish even after thousands of millions of ages have intervened. Another scripture says, “For their births accord with their awareness.”"
+    },
+    {
+      "id": "Ch_C06_S09_V04_B01",
+      "english": "These creatures enter it and appear again. Others, however, intent on Being as the true Self, enter that subtle essence, that Self, and do not return. “That which is this subtle essence” and the rest have already been explained.\n\n“In everyday life someone who has slept in his own house, risen and gone to another village knows ‘I have come from my own house.’ Why then do creatures have no corresponding knowledge ‘I have come from Being’? Please, sir, make me understand once more.” Thus addressed, his father said, “So be it, dear boy.”"
+    },
+    {
+      "id": "Ch_C06_S10_V01_B01",
+      "english": "Listen to an illustration. These rivers, dear boy, the Gaṅgā and the rest in the east, flow eastward, that is, they make their way to the east. Those in the west, the Sindhu and the rest, go towards the west and are called westward-flowing. Drawn up by clouds from the ocean, the storehouse of waters, they fall again as rain. Taking the form of rivers such as the Gaṅgā, they return to the ocean, the very storehouse of waters. What was a river becomes the ocean itself. Once the rivers there have become one as the ocean, they do not know “I am this Gaṅgā” or “I am this Yamunā.”"
+    },
+    {
+      "id": "Ch_C06_S10_V03_B01",
+      "english": "“Just so, dear boy,” since all these creatures do not know when they attain Being, on coming from Being they do not know “We are coming from Being” or “We have come from Being.” The rest, beginning “Whatever they are here, a tiger,” is the same as before.\n\n“In the world we see ripples, waves, foam, bubbles and the like rise in water, return to the condition of water and perish. Yet living individuals do not perish, though they pass into the condition of their cause every day in deep sleep, and also at death and at the dissolution of the world. Please, sir, make me understand this once more by an illustration.” His father said, “So be it, dear boy.”"
+    },
+    {
+      "id": "Ch_C06_S11_V01_B01",
+      "english": "Listen to an illustration. “Of this great tree, dear boy,” a tree with many branches and the like. By “this” he points to a tree standing before him. If someone struck its root with an axe or the like, a single blow would not dry it up. It would remain alive and its sap would flow. Likewise if someone struck it in the middle it would bleed sap while still alive. If someone struck it at the top it would do the same.\n\nThis tree, pervaded through and through by the living Self, stands drinking deeply, drawing in water and the juices of the earth through its roots, rejoicing, experiencing delight."
+    },
+    {
+      "id": "Ch_C06_S11_V02_B01",
+      "english": "When the living individual gives up a branch of this tree that is diseased or injured, withdrawing the portion of itself that had spread into the branch, the branch dries up. For the individual has entered the group of instruments comprising speech, mind and life-breath. It withdraws when they withdraw.\n\nWhat the living individual endowed with breath eats and drinks turns into nutritive fluid. As it nourishes a living body or a tree, this fluid is a sign of the presence of the living individual. Food and drink sustain it in the body, and both food and drink follow the course of its actions. When the action that causes the failure of a particular limb comes to fruition, the individual abandons one branch, drawing itself back from that branch. Then the branch dries up. The sap that sustains the living individual, brought about by its actions, does not remain when the individual withdraws. When the sap departs, the branch withers. Likewise, when the individual leaves the entire tree, the entire tree dries up.\n\nThe flow of sap, the drying up and similar signs show that a tree possesses a living individual. The scriptural illustration too shows that stationary beings are conscious. Thus the view of the Buddhists and followers of Kaṇāda that stationary beings are unconscious is shown to lack substance."
+    },
+    {
+      "id": "Ch_C06_S11_V03_B01",
+      "english": "As shown in this illustration, a tree joined to a living individual, still green and drinking sap, is said to live. When that individual leaves, the tree is said to die. “Understand it in just this way, dear boy,” he said. “It is this body forsaken by the living individual, separated from it, that dies. The living individual does not die.”\n\nWe see that on rising from sleep a person remembers, “I still have this work left unfinished,” and completes it. From the desire for milk, fear and the like observed in creatures just born we infer memory of drinking milk and experiencing pain in a previous birth. And Vedic rites such as the Agnihotra have a purpose. For these reasons the living individual does not die. “That which is this subtle essence” and the rest are as before.\n\n“But how does this exceedingly gross world of earth and the rest, endowed with name and form, arise from Being, which is exceedingly subtle, sheer being, devoid of name and form? Please, sir, make me understand this once more by an illustration.” His father said, “So be it, dear boy.”"
+    },
+    {
+      "id": "Ch_C06_S12_V01_B01",
+      "english": "“If you want to see this for yourself, bring a fruit from this great banyan tree.” He did so and showed it to his father, saying, “Here is the fruit I have brought, sir.” His father said, “Break the fruit open.” The other replied, “It is broken.” His father asked him, “What do you see in it?” He answered, “I see these tiny grains, exceedingly small seeds, sir.” Told, “Come, my child, break one of these seeds,” he said, “It is broken, sir.” Asked, “If the seed is broken, what do you see in it now that it is broken?” he answered, “I see nothing at all, sir.”"
+    },
+    {
+      "id": "Ch_C06_S12_V02_B01",
+      "english": "He said to his son, “Dear boy, you do not discern, do not see, this subtle essence of the banyan seed when the seed is split. Even so, dear boy, this great banyan tree with its massive branches, trunk, fruit and leaves has sprung up and stands as an effect of that unseen subtle essence of the seed.” Or the verb means “rises up,” the prefix ud being supplied.\n\n“Therefore have faith, dear boy, that this gross world, the effect endowed with name, form and the rest, has arisen from subtle Being alone.”\n\nAlthough a matter ascertained by reasoning and scripture is understood to be just so, matters of extreme subtlety would be hard to grasp without very great faith for one whose mind clings to external objects and follows its natural inclinations. That is why he says, “Have faith.” With faith, the mind can settle on the matter one wishes to understand. From this comes understanding of it. Hence the scriptural passage beginning “My mind was elsewhere.”"
+    },
+    {
+      "id": "Ch_C06_S12_V03_B01",
+      "english": "“That which” and the rest have already been explained. “If that Being is the root of the world, why is it not perceived? Please, sir, make me understand this once more by an illustration.” His father replied, “So be it, dear boy.”"
+    },
+    {
+      "id": "Ch_C06_S13_V01_B01",
+      "english": "A thing may exist and yet escape perception, though one can perceive it in another way. Listen to an illustration. “If you wish to see this for yourself, put this lump of salt into water in a pot or the like. Then come to me tomorrow morning.” Wishing to see for himself what his father meant, he did so.\n\nNext morning his father said to him, “Come, my child, bring me the salt you put in the water last night.” Wanting to fetch the salt, he felt about in the water but could not find it. This was because the salt, though still present, had dissolved and become thoroughly mingled with the water."
+    },
+    {
+      "id": "Ch_C06_S13_V02_B01",
+      "english": "Though you cannot discern the dissolved salt, the salt that was a lump, now beyond the reach of sight and touch, is still in the water and can be perceived by another means. Wishing to convince his son of this, the father said, “Come, take some of this water from the edge, at the top, and sip it.” When his son had done so, he asked, “How is it?” The other replied, “Salty to the taste.” Likewise, “Take some from the middle of the water and sip it. How is it?” “Salty.” Again, “Take some from the other end, at the bottom, and sip it. How is it?” “Salty.”\n\n“If that is so, throw away this water after sipping it and then come to me.” He did so. He discarded the salt and came to his father, saying, “The salt I put into that very water last night remains there continually, all the time. It is fully present.”\n\nHis father said to him, “At first you perceived this salt by sight and touch. When it dissolved in water, those two senses could no longer perceive it. Yet it still exists, since it can be perceived by another means, the tongue. In just the same way, here, in this very body, the shoot that is an effect of fire, water, food and the rest, Being is indeed present.” The particles vāva and kila indicate recollection of a teacher’s instruction. “Being, the cause of the shoots beginning with fire, water and food, is actually present like the subtle essence of the banyan seed, though you do not perceive or discern it with the senses.”\n\nThe thought to be supplied is this. “Right here in the water you perceived with your tongue the salt that was present though beyond sight and touch. In just the same way you will perceive by another means Being, the root of the world, present right here like the subtle essence of salt.”"
+    },
+    {
+      "id": "Ch_C06_S13_V03_B01",
+      "english": "“That which” and the rest are as before. “If, as with the subtle essence of salt, Being, the root of the world, can be apprehended by another means though imperceptible to the senses, what is the means of apprehending it? By apprehending it I would attain my end, and without apprehending it I would fall short of my end. Please, sir, make me understand this once more by an illustration.” He said, “So be it, dear boy.”"
+    },
+    {
+      "id": "Ch_C06_S14_V01_B01",
+      "english": "Suppose, dear boy, that a thief intent on taking a man’s goods blindfolded him and brought him from the territories of Gandhāra. Still blindfolded, with his hands bound, the man is abandoned in a forest, in a place far from people, entirely deserted. Bewildered about the directions, he might turn east, that is, face east, or turn north, south or west and call out, crying, “A thief has brought me blindfolded from Gandhāra and left me here still blindfolded!”"
+    },
+    {
+      "id": "Ch_C06_S14_V02_B01",
+      "english": "Someone compassionate might hear him crying out, undo the bonds just as he had been bound and tell him, “In this direction, to the north, is Gandhāra. Go this way.” Freed from his bonds by this compassionate person, he would go on asking from village to village. Instructed and intelligent, able to hold firmly in mind the route to the next village that others showed him, he would reach Gandhāra itself. Someone dull-witted or eager to see other countries would not.\n\nIn the illustration, thieves blindfolded a man and took him from his home in Gandhāra. Unable to distinguish things, confused about directions, hungry and thirsty, he was brought into a forest full of dangers and calamities, tigers, thieves and the rest. Distressed and crying out, he longed to be freed from his bonds. By good fortune someone compassionate set him free. He reached his own country, Gandhāra, and was content and happy.\n\nJust so, from Being, the very Self of the world, the thieves, merit and demerit and the rest, have brought a man into the forest of this body composed of fire, water, food and the other elements. It contains wind, bile, phlegm, blood, fat, flesh, bones, marrow, semen, worms, urine and excrement. It is beset by the suffering of many pairs of opposites, cold and heat and the like. His eyes are bound by the cloth of delusion. His bonds are his thirst for countless objects seen and unseen, wife, children, friends, livestock, relations and the rest.\n\n“I am the son of so-and-so. These are my relatives. I am happy. I am unhappy. I am deluded. I am learned. I am righteous. I have kin. I was born. I am dead. I have grown old. I am a sinner. My son is dead. My wealth is lost. Alas, I am ruined! How shall I live? Where can I go? What can save me?”\n\nCrying out in this net of hundreds of thousands of troubles, through some extraordinary merit he comes upon someone of the greatest compassion, a knower of Being, Brahman, the Self, free of bonds and firmly established in Brahman. Out of compassion this knower of Brahman shows him how to see the defects of the objects of worldly existence, and he loses his attachment to them. “You are no transmigrating being with such attributes as being the son of so-and-so. What then? That which is Being, that you are.” Freed from the blindfold of ignorance and delusion, like the man from Gandhāra he attains his own Self, Being, and becomes happy and content. This is precisely what is said in “A person who has a teacher knows.”\n\n“For him,” who thus has a teacher and is freed from the blindfold of ignorance, “the delay is only so long.” Supply “the delay in attaining the true nature of his Self as Being.” How long? “Until I am released.” The context requires a change of grammatical person, “until he is released.” That is, until the body falls when the action that brought the body into being has been exhausted through experience. “Then,” at that very moment, “I shall attain Being,” that is, as before, “he will attain Being.” There is no interval between release from the body and attainment of Being that would give “then” the sense of immediate succession."
+    },
+    {
+      "id": "Ch_C06_S14_V02_B02",
+      "english": "An objection. Owing to the remainder of action, the body does not fall and Being is not attained immediately upon the knowledge of Being. But there are also actions accumulated in other births before knowledge arose whose fruits have not yet begun to appear. When this body falls, another body must begin in order to experience their fruits. And even after knowledge arises, as long as one lives one certainly performs actions, prescribed or prohibited. Another body must necessarily begin to experience their fruits too. From that body come actions, from those actions yet another body. Knowledge then serves no purpose, since actions bear fruit.\n\nIf instead the actions of the knower perish, liberation should occur at the very moment of acquiring knowledge, since knowledge causes attainment of Being. The body should fall at once. There would then be no teacher, and “A person who has a teacher knows” would be untenable. Or it would follow that liberation does not come from knowledge, or that knowledge is uncertain in its result, like knowledge of the way to another country.\n\nNo. We can distinguish actions whose fruits have begun from actions whose fruits have yet to begin. You argued that since actions whose fruits have yet to begin are certain to bear fruit, when a knower of Brahman’s body falls another body must begin for the experience of those fruits. This is incorrect, for scripture says with authority of the knower, “For him the delay is only so long.”\n\nBut surely the scriptural statement “One becomes good through good action” and others like it are authoritative too?\n\nIndeed. Even so, there is a distinction between actions whose fruits have begun and those whose fruits have yet to begin. How? The actions whose fruits have begun, those that brought the knower’s body into existence, are exhausted by experience alone. An arrow shot at a target has acquired momentum. It comes to rest only when its momentum is spent. It does not stop at the very instant it pierces the target simply because it has no further purpose. So here.\n\nOther actions, those whose fruits have yet to begin, are burnt up by knowledge as by expiation, whether performed or being performed in this life before or after knowledge arises, or performed in former births. Tradition too says, “So the fire of knowledge reduces all actions to ashes.” And the Atharva Veda says, “And his actions are exhausted.”\n\nThus although the knower of Brahman has no purpose to fulfil by continuing to live and so forth, the fruits of actions already bearing fruit must be experienced. As with the arrow already released, the words “For him the delay is only so long” are entirely reasonable. The alleged difficulty therefore does not arise. And in commenting on “One established in Brahman attains immortality” we have spoken of the absence of action for the knower of Brahman after knowledge arises. You should recall that discussion."
+    },
+    {
+      "id": "Ch_C06_S14_V03_B01",
+      "english": "“That which” and the rest have already been explained. “Please, sir, make me understand once more, by an illustration, the sequence by which the knower who has a teacher attains Being.” He replied, “So be it, dear boy.”"
+    },
+    {
+      "id": "Ch_C06_S15_V01_B01",
+      "english": "“Dear boy, the relatives of a man who is ill,” suffering from fever or the like and near death, “gather round and attend him.” His kinsmen ask, “Do you recognise me, your father, your son or your brother?” The meaning of “As long as the dying man’s speech has not merged into mind, mind into life-breath, life-breath into fire and fire into the supreme deity” has already been explained."
+    },
+    {
+      "id": "Ch_C06_S15_V02_B01",
+      "english": "The text says that the sequence of dying for one who transmigrates is also the sequence of attainment of Being for the knower. When fire has merged into the supreme deity, he no longer recognises anyone. But the one who lacks knowledge rises from Being and enters the condition of a tiger or the like, or a god, a human being or the like, according to what he has cultivated before. The knower enters Being, Brahman, the Self, illumined by the lamp of knowledge kindled by the instruction of scripture and teacher, and does not return. Such is the sequence of attainment of Being.\n\nOthers say that such people depart through the channel in the crown of the head and go to Being by way of the sun and the rest. This is incorrect. Going somewhere is seen to involve intent upon place, time, means and result. For one who sees the unity of Being and Self and is intent on truth, an intent upon what is untrue, place, time, means, result and the rest, would be contradictory. The fire of the knowledge of Being has consumed ignorance, desire and action, the causes of going. Thus no journey is possible. Hence the Atharva Veda says, “But for one whose desires are fulfilled, whose Self is accomplished, all desires dissolve right here,” and gives the illustration of the rivers and the sea."
+    },
+    {
+      "id": "Ch_C06_S15_V03_B01",
+      "english": "“That which” and the rest are as before. “If attainment of Being is alike for the dying man and for the seeker of release, why does the knower, on attaining Being, never return, while the one without knowledge returns? Please, sir, make me understand the reason once more by an illustration.” His father replied, “So be it, dear boy.”"
+    },
+    {
+      "id": "Ch_C06_S16_V01_B01",
+      "english": "Listen, dear boy. The king’s officers bring in a man suspected of theft, seized by the hands, his hands bound, to restrain and test him. Asked, “What has this man done?” they say, “He has taken away this other man’s property.”\n\n“Does simply taking something away warrant binding him? In that case even a man to whom the property was given might be bound.” When challenged thus, they reply, “He committed theft. He took the property by stealing it.”\n\nAs they speak, the other denies it. “I did not do it.” They tell the suspect, “You stole this man’s property.” When he persists in his denial, they say, “Heat the axe for him. Let him clear himself.”\n\nIf he committed the theft and outwardly denies it, that very fact makes him false. Being one thing, he represents himself as another. Thus intent on falsehood, covering himself with falsehood, putting it between himself and the axe, he takes hold of the heated axe out of delusion. He is burnt and then put to death by the king’s officers through his own fault in adhering to falsehood."
+    },
+    {
+      "id": "Ch_C06_S16_V02_B01",
+      "english": "If, however, he did not commit the deed, that very fact makes him true. Covering himself with the truth that he committed no theft, he takes hold of the heated axe. Intent on truth, he is not burnt because truth intervenes, and he is released from those who falsely accused him. Though the contact between hot axe and palm is the same for the thief and the innocent man, the one intent on falsehood is burnt and the one intent on truth escapes burning."
+    },
+    {
+      "id": "Ch_C06_S16_V03_B01",
+      "english": "Just as the man intent on truth would escape being burnt in taking hold of the hot axe because truth protects his palm, so it is with one intent on the truth of Being, Brahman, and the other man. Although both alike attain Being when the body falls, the knower, having attained Being, does not come back to take the body of a tiger, a god or the like. The one without knowledge, intent on the untruth of modifications, again enters the condition of a tiger or a god and so on, according to his actions and what he has learnt.\n\nRelease and bondage depend on whether one is or is not intent on that as the Self. It is the root of the world, the abode and resting place of all creatures, the Self of everything, unborn, immortal, fearless, auspicious and without a second. “That is the true. That is your Self. Therefore that you are, Śvetaketu.” The meaning of the sentence has been explained many times.\n\nBut who is this Śvetaketu to whom the word “you” refers? He is the one who knows himself as “I am Śvetaketu, son of Uddālaka,” who asked his father, “How, sir, does that instruction work?” His aim was, by hearing, reflecting on and understanding the instruction, to know what was unheard, unthought of and unknown.\n\nThis very person qualified to hear, reflect and know is the supreme deity herself, who has entered the aggregate of body and instruments made of fire, water and food to distinguish name and form, as a person enters a mirror or the sun and the like enter water in the form of a reflection.\n\nBefore hearing his father, he did not know himself as distinct from the body and instruments, as Being, the Self of all. Now his father has awakened him through “That you are,” with illustrations and reasons. He understood what his father had said, “I am Being itself.” The repetition marks the end of the chapter."
+    },
+    {
+      "id": "Ch_C06_S16_V03_B02",
+      "english": "What result concerning the Self does the authority of the sentence produce here in the sixth chapter? Its result is the cessation of the idea that one is qualified to act and to experience the fruits of action. This applies to the one we identified as the referent of “you,” qualified to hear and reflect in order to know what was unknown.\n\nBefore this knowledge he thought, “I shall perform the Agnihotra and other rites in this way. I am the one qualified to perform them. I shall enjoy the fruit of these actions here and hereafter. Or, when the actions are done, I shall have done what I ought to do.” In this way he understood himself as the person entitled to act and enjoy. When he is awakened by the sentence “That Being which is the root of the world, one alone without a second, you are,” this idea ceases because the two are incompatible.\n\nWhen the one Self without a second is known as “This am I,” how could one have such a cognition of difference as “This is mine, this other thing is to be done by this means, and when I have done it I shall enjoy its fruit”? Thus it is reasonable that when Being, the true Self without a second, is known, the idea that one’s Self is the living individual, an untrue modification, ceases.\n\nAn objection. In “That you are,” one is instructed to place the idea of Being upon the referent of the word “you,” as one places the idea of Brahman on the sun, the mind and the like, or in ordinary life the idea of Viṣṇu on an image. The meaning would fall short of “You are Being itself.” If Śvetaketu were Being itself, how could he fail to know himself and need to be taught “That you are”?\n\nNo, for this differs from sentences about the sun and the like. In passages like “The sun is Brahman,” the intervening word iti keeps us from taking the sun to be Brahman directly. Besides, the sun and the like have visible form and other attributes. In the cases of space and mind, the intervention of iti alone shows that direct identity with Brahman is not meant. Here, however, having shown that Being itself has entered here, the text teaches without qualification that Being is the Self, “That you are.”\n\nCould “That you are” be like saying “You are a lion” to someone endowed with courage and the like?\n\nNo, because the text teaches through clay and the rest that Being, one alone without a second, is real. Nor would it teach attainment of Being in the words “For him the delay is only so long” as the result of a figurative conception. Such a conception is false, as in “You are Indra, you are Yama.”\n\nNor is the statement praise. Śvetaketu is no object of worship. Nor could Being be praised by being told it was Śvetaketu. A king would hardly be praised by “You are a servant.” Nor would it be reasonable for “That you are” to confine Being, the Self of all, to one part, as if to tell the ruler of a country “You are the head of a village.” Here no other construction is possible beyond the teaching that Being is the Self.\n\nAn objection. What is enjoined here is simply the act of forming the thought “I am Being.” No previously unknown fact, “You are Being,” is communicated.\n\nBut on this view too, how could the statement “What was unheard becomes heard” and the rest hold good?\n\nIt serves to praise the injunction to form the thought “I am Being.”\n\nNo, for the text teaches “A person who has a teacher knows. For him the delay is only so long.” If what was prescribed were the mere act of thinking “I am Being,” without establishing that the very nature of the referent of “you” is Being, there would be no need to teach the means of knowledge by saying “A person who has a teacher knows.” Having a teacher would follow by implication, as in such injunctions as “One should offer the Agnihotra.”\n\nNor would it make sense to introduce a delay by saying “For him the delay is only so long.” Merely forming the idea once would entail liberation, even if the truth that Being is the Self remained unknown.\n\nOnce “That you are” has been spoken, the cognition produced by that authoritative sentence cannot be set aside by “I am not Being.” Nor can one say that the cognition never arose. All the sentences of the Upaniṣads have precisely this as their purport. Likewise one cannot say that the cognitions of the obligation to perform the Agnihotra and other rites, produced by the injunctions enjoining them, are false or have never arisen.\n\nYou asked how someone whose Self is Being could fail to know himself. There is no difficulty. We do not observe living beings spontaneously knowing even “I, the living individual, the agent and experiencer, am distinct from the aggregate of body and instruments.” How much less would one know that Being is one’s Self? If they had such distinct knowledge, how could their ideas of agency and the like arise? Yet we observe these ideas. In the same way Śvetaketu too could fail to know Being as his Self because he takes the body and the rest to be himself.\n\nIt is thus established that the sentence “That you are” serves precisely to remove the conception of oneself as the living individual qualified for action, an untrue modification.",
+      "textualNote": "In the final reply, the translation follows the GRETIL readings pramāṇavākyajanitā and vyatiriktavijñāne sati, supported by Ānandagiri’s explanation of both clauses. The displayed edition reads pramāṇavākyamajanitā and vyatiriktavijñāne asati."
+    }
+  ]
+}
