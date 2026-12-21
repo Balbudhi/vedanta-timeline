@@ -51,6 +51,11 @@ assert.ok(!instrument.aliases.includes("kāraṇa"), "cause opens the instrument
 (async () => {
   const source = require("node:fs").readFileSync(require.resolve("../assets/shankara-study.js"),"utf8");
   const study = await import("data:text/javascript;base64," + Buffer.from(source).toString("base64"));
+  assert.equal(study.studySource("IS_C01_I01"),"Śaṅkara on Īśā, prologue");
+  assert.equal(study.studySource("IS_C01_I02"),"Śaṅkara on Īśā, epilogue");
+  assert.equal(study.studySource("Ch_C01_S01_I03"),"Śaṅkara on Chāndogya 1.1, introduction 3");
+  assert.equal(study.studySource("Ch_C01_S01_V03"),"Chāndogya 1.1.3");
+  assert.equal(study.studySource("Ch_C01_S01_V03_B01"),"Śaṅkara on Chāndogya 1.1.3");
   const counts = {root:0, commentary:0, frames:0, analyzed:0, words:0};
   const load = path => JSON.parse(JSON.stringify(require("../" + path)));
   const {readings,particles} = await study.prepare({parts}, "", load);
@@ -86,8 +91,13 @@ assert.ok(!instrument.aliases.includes("kāraṇa"), "cause opens the instrument
       assert.ok(p?.english.trim() && !/\uFFFD|\/Users\/|file:\/\//.test(p.english), id);
       seen.add(id);
       counts[frame ? "frames" : kind === "verse" ? "root" : "commentary"]++;
-      if (id.startsWith("Ch_C01_S01_")) {
+      if (/^Ch_C01_S0[12]_/.test(id)) {
         assert.ok(p.words?.length, id + " needs a contextual study");
+        if (id === "Ch_C01_S02_V13_B01") {
+          const variant = p.words.find(w=>w.iast==="viditvā");
+          assert.match(variant.note,/vidātvā/);
+          assert.ok(p.sourceSegments.some(s=>s.text.includes("विदात्वा") && s.word_indices.includes(variant.i)));
+        }
         if (id === "Ch_C01_S01_I03") {
           const distinction = p.words.find(w=>w.iast==="advaitavijñānam");
           assert.equal(distinction.dhatupatha.locus,"09.0043");
@@ -200,6 +210,9 @@ assert.ok(!instrument.aliases.includes("kāraṇa"), "cause opens the instrument
     }
     for (const w of study.words) {
       assert.equal(w.evidence.text_witness, study.id);
+      if (w.glossaryKey) assert.ok(require("node:fs").existsSync(
+        require("node:path").resolve(__dirname,"../data/glossary",w.glossaryKey+".json")
+      ),study.id+" missing glossary entry "+w.glossaryKey);
       if (w.root) {
         const d = w.dhatupatha;
         assert.deepEqual(d,proof.evidence[w.i].root.dhatupatha,study.id+" "+w.i);

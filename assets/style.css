@@ -4433,7 +4433,9 @@ body.is-article-context .detail-pane { transition: none; }
 .sa-study.sa-english :is(.ix-deva, .ix-pada, .sa-rubric [lang], .sa-gloss) { display: none; }
 .sa-study :is(summary, a, button, [role=button], .sa-pair):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .sa-study :is([data-part],section)[tabindex="-1"]:focus { outline: none; }
-.wcard.passage-comparison { overflow-wrap: anywhere; padding: 1rem; border-radius: 8px; }
+/* The word overlay lives outside .sa-study, including for long compounds. */
+.wcard#reader-word, .wcard.passage-comparison { overflow-wrap: anywhere; }
+.wcard.passage-comparison { padding: 1rem; border-radius: 8px; }
 .passage-comparison p { font: 1.0625rem/1.65 var(--serif); white-space: pre-line; margin: 0; }
 .passage-comparison p[lang=sa-Deva] { font-size: 1.3125rem; }
 .passage-comparison p[lang=sa-Latn] { color: var(--ink-soft); margin: .5rem 0; }

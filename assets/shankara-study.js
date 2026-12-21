@@ -116,18 +116,32 @@ function printedLines(sa, iast, esc, offset=0) {
   return [line(sa,false), iast && line(iast,true), forms.length];
 }
 
+// The third number in a section preface identifies a paragraph, not a verse.
+export function studySource(id) {
+  const verse = id.match(/_V(\d+)/);
+  let label;
+  if (id.startsWith("IS_")) {
+    label = verse ? "Īśā "+Number(verse[1]) : "Īśā, "+(id==="IS_C01_I02" ? "epilogue" : "prologue");
+  } else {
+    const [,chapter,section] = id.match(/^Ch_C(\d+)_S(\d+)/);
+    const paragraph = id.match(/_I(\d+)/);
+    label = "Chāndogya "+Number(chapter)+"."+Number(section);
+    if (verse) label += "."+Number(verse[1]);
+    else if (paragraph) label += ", introduction "+Number(paragraph[1]);
+  }
+  return id.includes("_B") || id.includes("_I") ? "Śaṅkara on "+label : label;
+}
+
 // A match in a different passage is an example, never this occurrence's parse.
 function lookupFor(readings, concordance, particles) {
   const lexical = new Map(particles.map(w => [w.deva,w]));
   const cited = new Map(), spellings = new Map(), groups = new Map();
-  for (const {part,text,translations} of readings) {
+  for (const {text,translations} of readings) {
     for (const [id,kind,sa,iast] of text.rows) {
       for (const form of printedForms(sa,iast)) spellings.set(form.deva,form.iast);
       if (kind === "colophon" || kind.endsWith("heading")) continue;
       const p = translations.get(id);
-      const label = part.id === "isha" ? (id.includes("_V") ? "Īśā "+Number(id.match(/_V(\d+)/)[1]) : "Īśā, prologue") :
-        "Chāndogya "+id.match(/\d+/g).slice(0,3).map(Number).join(".");
-      const source = id.includes("_B") || id.includes("_I") ? "Śaṅkara on "+label : label;
+      const source = studySource(id);
       const words = p?.words || p?.clause?.words || [];
       for (const segment of p?.sourceSegments || p?.wordStudy?.sourceSegments || []) {
         const parts = segment.word_indices.map(i=>words[i]);

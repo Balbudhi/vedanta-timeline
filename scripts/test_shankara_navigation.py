@@ -20,6 +20,17 @@ with sync_playwright() as driver:
           a.querySelectorAll('.sa-rubric').length !== 317 ||
           a.querySelectorAll('.sa-gloss p').length !== 3407) return false;
       for (const row of rows) if (!row.querySelector('.ix-deva') || !row.querySelector('.ix-pada')) return false;
+      // Require each reviewed IAST word to be reachable in both other lines.
+      for (const block of a.querySelectorAll(".ix[data-wscope]:not(.sa-pair)")) {
+        const keys = selector => new Set([...block.querySelectorAll(selector)]
+          .flatMap(el => el.dataset.wi.trim().split(/\s+/)));
+        const words = keys(".ix-pada [data-wi]");
+        if (!words.size) return false;
+        for (const selector of [".ix-en [data-wi]", ".ix-deva [data-wi]"]) {
+          const other = keys(selector);
+          if (other.size !== words.size || [...words].some(k => !other.has(k))) return false;
+        }
+      }
       for (const line of a.querySelectorAll('.ix-deva, .ix-pada, .sa-gloss p')) {
         const scan = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
         while (scan.nextNode()) {
