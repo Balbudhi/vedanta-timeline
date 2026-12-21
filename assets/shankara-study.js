@@ -125,7 +125,7 @@ function lookupFor(readings, concordance, particles) {
       for (const form of printedForms(sa,iast)) spellings.set(form.deva,form.iast);
       if (kind === "colophon" || kind.endsWith("heading")) continue;
       const p = translations.get(id);
-      const label = part.id === "isha" ? "Īśā "+Number(id.match(/_V(\d+)/)?.[1]) :
+      const label = part.id === "isha" ? (id.includes("_V") ? "Īśā "+Number(id.match(/_V(\d+)/)[1]) : "Īśā, prologue") :
         "Chāndogya "+id.match(/\d+/g).slice(0,3).map(Number).join(".");
       const source = id.includes("_B") || id.includes("_I") ? "Śaṅkara on "+label : label;
       const words = p?.words || p?.clause?.words || [];
@@ -149,7 +149,13 @@ function lookupFor(readings, concordance, particles) {
     const iast = tokens[1]?.textContent || spellings.get(deva) || entry?.iast || concordance?.deva[deva];
     if (entry && entry.iast === iast) return {...entry, lexical:true, glossaryKey:iast};
     const examples = [cited.get(iast), ...concordance?.examples[iast] || []].filter(Boolean).slice(0,2);
-    return {deva, iast, examples, parallel:groups.get(deva), glossaryKey:iast, printed:true};
+    const parallel = groups.get(deva);
+    // Read only the translation of the owning row. This also handles a
+    // printed word within a partially analysed row or nested Sanskrit gloss.
+    const context = !examples.length && !parallel
+      ? scope.closest("[data-source]")?.querySelector(".ix-en")?.textContent : null;
+    return {deva, iast, examples, parallel, glossaryKey:iast, printed:true,
+      context, inGloss:!!scope.closest(".sa-gloss")};
   };
 }
 

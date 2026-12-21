@@ -8,7 +8,7 @@ const SHELL = [
   "/assets/vendor/katex-0.19.1/katex.min.js",
   "/assets/style.css?v=20261221-reading-type-v3",
   "/assets/gita.css?v=20260827-vsn-borderless-table-v3",
-  "/assets/app.js?v=20261221-reading-links-v3",
+  "/assets/app.js?v=20261221-reading-links-v4",
   "/assets/pwa.js?v=20261028-pwa-v2",
   "/assets/media-session.js?v=20261028-audio-v1",
   "/assets/favicon.svg",

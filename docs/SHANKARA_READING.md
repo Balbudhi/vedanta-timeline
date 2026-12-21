@@ -16,8 +16,9 @@ The [translation files](../data/articles/passages/) use the same source IDs. The
 
 - [F. Max Müller’s 1879 text and alignment record](SHANKARA_MULLER.md) supplies 613 Chāndogya translations in the reading view. Five places where the edition abbreviates or omits a reading and eleven word studies have their own site translations. Müller’s attributed English sometimes differs from the construal adopted by Śaṅkara. See especially 4.10.3 and the division of 8.12.5–6.
 - The initial 613 aligned word records cover Īśā 1–18, Chāndogya 6.1.4–7, 6.3.1–2, 7.24.1, 7.26.1, 8.5.4, 8.12.3 and 8.14.1, and the sentence beginning *sarvaṃ ca nāmarūpādi* in 6.3.2. The last reuses the [existing eleven-word analysis](../data/articles/passages/medhananda.json) with the punctuation and English of this edition. Joined source forms can point to several words. The transliteration in these lines shows the resolved words.
-- [Four additional studies](../data/articles/passages/shankara-studies.json) cover 353 words in Śaṅkara on Īśā 1, the introduction and commentary to Īśā 7, and the clay example at Chāndogya 6.1.4. The 317 headings and colophons have [700 aligned words](../data/articles/passages/shankara-frames.json). The 1,666 records include these headings and colophons. Full contextual alignment covers 29 of the 647 root passages and four of the 660 introductions and commentaries. See the [grammar review records](../internal/sanskrit_reviews/shankara/).
-- In the remaining text, select either script to see the paired form. Where available, the card gives a lexical sense or a cited parallel. The [concordance builder](../scripts/build_shankara_concordance.js) indexes exact spellings. The English remains aligned at passage scale in these cases. Word division, full derivation and literal alignment remain incomplete. Ānandagiri’s 3,407 glosses are supplied in Sanskrit only.
+- [Additional studies](../data/articles/passages/shankara-studies.json) supply 705 aligned records. They cover the Īśā prologue, Śaṅkara on Īśā 1, 2 and 7, Chāndogya 1.1.1–3 and Śaṅkara on the clay example at 6.1.4. The 317 headings and colophons have [700 aligned words](../data/articles/passages/shankara-frames.json). The 2,018 records include these headings and the two citation markers in the commentary on Īśā 2. Contextual alignment covers 32 of the 647 root passages and eight of the 660 introductions and commentaries. See the [grammar review records](../internal/sanskrit_reviews/shankara/).
+- The opening Chāndogya studies preserve Müller’s rendering, including his supplied wording. For example, *udgāyati* in 1.1.1 is active. The card gives the Sanskrit construction even where the English line uses a passive. Click either the Sanskrit or the corresponding English phrase to compare them.
+- In the remaining text, select either script to see the paired form. Where available, the card gives a lexical sense or a cited parallel. The [concordance builder](../scripts/build_shankara_concordance.js) indexes exact spellings in the Gītā readings and reviewed Gītā quotations in the Viṣṇu Sahasranāma reader. The English remains aligned at passage scale in these cases. Word division, full derivation and literal alignment remain incomplete. Ānandagiri’s 3,407 glosses are supplied in Sanskrit only.
 - At 5.1.5 the translation follows *svānām* in the root for *mvānām* in the commentary. At 6.3.2 compare the attribution of the second quotation in [GRETIL](../data/sources/sanskrit/vedic/chandogya_upanisad_gretil.txt#L6911). At 8.12.5 the translation keeps the reference to the Lord of all distinct from Ānandagiri’s explanation in gloss 3321.
 
 ### Reader contract
@@ -35,6 +36,10 @@ record. A printed form can be looked up in the other script and compared
 with occurrences in analysed passages. A matching spelling elsewhere
 cannot supply the missing derivation here. Where the text lacks a reviewed
 word division or English alignment, state that limit inside the card.
+If neither a lexical sense nor a parallel is available, show the English
+of the passage in the card, explicitly labelled as passage context. For a
+gloss the context is the passage annotated by Ānandagiri. Never ascribe
+the English of the bhāṣya to the gloss. A repeated card opens at its top.
 Preserve every character of the paired witness, including the five places
 where a single Devanagari sequence spans two romanized strings. Keep
 Ānandagiri’s glosses separate and in their own transmitted script.

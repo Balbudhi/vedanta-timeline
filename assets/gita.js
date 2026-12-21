@@ -823,7 +823,9 @@ function showGroupCard(span, words) {
     </div>`);
   }
   card.innerHTML = rows.join("");
-  card.style.visibility = "hidden"; card.hidden = false; place(card, span); card.style.visibility = "visible";
+  card.style.visibility = "hidden"; card.hidden = false;
+  card.scrollTop = 0;
+  place(card, span); card.style.visibility = "visible";
   bindMeaningButtons(card, span, words);
 }
 function showCard(span, w) {
@@ -832,6 +834,7 @@ function showCard(span, w) {
   if (w.printed) {
     rows.push(`<div class="wc-top"><span class="wc-word" lang="sa-Deva">${esc(w.deva)}</span>
       ${w.iast ? `<span class="wc-word" lang="sa-Latn">${esc(w.iast)}</span>` : ""}</div>`);
+    if (w.parallel || w.examples.length) rows.push('<div class="wc-gram">Same spelling elsewhere</div>');
     if (w.parallel) {
       rows.push(`<div class="wc-mean"><strong>${esc(w.parallel.source)}</strong></div>
         <div class="wc-parts">${w.parallel.parts.map(part =>
@@ -842,7 +845,10 @@ function showCard(span, w) {
       rows.push(`<div class="wc-mean"><strong>${esc(example.source)}</strong> · ${esc(example.gloss)}</div>
         <div class="wc-gram">${esc(plainMorph(example.morph))}${example.root ? "<br>"+esc(example.root) : ""}</div>`);
     }
-    rows.push(`<div class="wc-note">Word analysis for this occurrence is unavailable.</div>`);
+    if (w.context) {
+      const label = w.inGloss ? "Translation of the passage Ānandagiri glosses" : "Passage translation";
+      rows.push(`<div class="wc-context wc-mean"><strong>${label}</strong><br>${esc(w.context)}</div>`);
+    }
   } else {
     rows.push(`<div class="wc-top"><span class="wc-word" lang="sa-Latn">${esc(w.iast)}</span></div>`);
     rows.push(`<div class="wc-mean">${w.lexical ? "Lexical sense · " : ""}${esc(w.gloss)}</div>`);
@@ -891,7 +897,9 @@ function showCard(span, w) {
     rows.push(`<button class="wc-gl" data-term="${esc(w.glossaryKey)}" type="button">Explain ‘<span lang="sa-Latn">${esc(w.iast)}</span>’ →</button>`);
   }
   card.innerHTML = rows.join("");
-  card.style.visibility = "hidden"; card.hidden = false; place(card, span); card.style.visibility = "visible";
+  card.style.visibility = "hidden"; card.hidden = false;
+  card.scrollTop = 0;
+  place(card, span); card.style.visibility = "visible";
   card.querySelectorAll(".wc-gl").forEach(gl => gl.addEventListener("click", ev => {
     ev.stopPropagation();
     // openTermGlossary dismisses the word-card before the glossary opens, so the

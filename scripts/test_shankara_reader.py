@@ -75,7 +75,18 @@ with sync_playwright() as driver:
                 expect(row.locator(line+" .hi").first).to_be_visible()
             page.keyboard.press("Escape")
             expect(row.locator(".hi")).to_have_count(0)
-    check_printed(study.locator('[data-source="IS_C01_V06_B01"]'))
+    unparsed = study.locator('[data-source="IS_C01_V06_B01"]')
+    check_printed(unparsed)
+    # The long form has no local analysis. Only the containing translation
+    # is available and it must be identified at the correct level.
+    long_form = unparsed.locator(".ix-pada .w").filter(has_text='sarvapratyayasākṣibhūtaścetayitā').first
+    long_form.scroll_into_view_if_needed()
+    page.wait_for_timeout(160)
+    long_form.click()
+    fallback = page.locator(".wcard:visible .wc-context")
+    expect(fallback).to_contain_text("Passage translation")
+    expect(fallback).to_contain_text(unparsed.locator(".ix-en").inner_text())
+    page.keyboard.press("Escape")
     assert root.locator(".ix-en").count() == 1, "Missing translation of the Upaniṣad"
     assert commentary.locator(".ix-en").count() == 1, "Missing translation of the commentary"
     assert section.evaluate("""s => [...s.querySelectorAll('.sa-root,.sa-bhasya,.sa-reading')]
@@ -129,6 +140,8 @@ with sync_playwright() as driver:
     gloss = section.locator(".sa-gloss[open] p .w").first
     gloss.click()
     expect(card).to_contain_text(gloss.inner_text())
+    expect(card.locator(".wc-context")).to_contain_text("Translation of the passage Ānandagiri glosses")
+    expect(card.locator(".wc-context")).to_contain_text(commentary.locator(".ix-en").inner_text())
     page.keyboard.press("Escape")
     section.locator(".sa-cite").click()
     expect(page.locator(".cite-popover:visible, .citation-popover:visible").first).to_be_visible()
@@ -139,6 +152,13 @@ with sync_playwright() as driver:
     clay.locator(".ix-en .we").filter(has_text="is no other than").click()
     expect(clay.locator(".ix-pada .w.hi")).to_contain_text("ananyatvāt")
     expect(clay.locator(".ix-deva .hi")).to_have_count(1)
+    page.keyboard.press("Escape")
+    cause = clay.locator(".ix-pada .w").filter(has_text="kāraṇāt").first
+    cause.scroll_into_view_if_needed()
+    page.wait_for_timeout(160)
+    cause.click()
+    expect(card).to_contain_text("from the cause")
+    expect(card.locator('.wc-gl[data-term="karana"]')).to_have_count(0)
     page.keyboard.press("Escape")
     page.goto(home + "/chandogya-6/6.3.2")
     ch = page.locator('section[data-locus="6.3.2"]')

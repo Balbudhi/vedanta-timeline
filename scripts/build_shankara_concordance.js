@@ -17,6 +17,9 @@ for (const part of parts) {
     }
   }
 }
+function witnessRoot(root) {
+  return root && typeof root.form === "string" && typeof root.gloss === "string" && root.dhatupatha?.locus;
+}
 function cite(words, source) {
   for (const {iast,deva,gloss,morph,root,rootGloss} of words || []) {
     if (written.has(deva) && iast) {
@@ -30,6 +33,7 @@ function cite(words, source) {
     if (uses.length >= 2 || uses.some(u=>u.morph===morph || u.source===source)) continue;
     const example = {source, gloss, morph};
     if (root && rootGloss && typeof root==="string") example.root = root+" · "+rootGloss;
+    if (witnessRoot(root)) example.root = root.form+" · "+root.gloss;
     uses.push(example);
   }
 }
@@ -45,6 +49,14 @@ for (const [name, texts] of Object.entries(window)) {
       for (const c of entries) cite(c.words,c.author+" on Gītā "+c.locus);
     }
   }
+}
+// The Sahasranāma reader contains a second set of reviewed Gītā
+// verses quoted by the commentator, including chapters outside the pilot.
+const quoted = require("../gita/vishnu-sahasranama/commentary-quote-analysis.json");
+if (quoted.review_status !== "primary-grammar-reviewed-complete") throw Error("Unreviewed quotation data");
+for (const q of Object.values(quoted.quotes)) {
+  if (q.status === "source-joined" && q.review_status === "primary-text-reviewed" &&
+      /^Gītā [0-9]+\.[0-9]+$/.test(q.canonical_locus)) cite(q.words,q.canonical_locus);
 }
 const deva = {};
 for (const [key,forms] of written) {

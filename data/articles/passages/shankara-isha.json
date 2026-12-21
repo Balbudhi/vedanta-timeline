@@ -367,14 +367,14 @@
             },
             {
               "form": "kta",
-              "gloss": "what has been relinquished"
+              "gloss": "the act of relinquishing, in Śaṅkara’s reading"
             },
             {
               "form": "ṭā",
               "gloss": "instrumental singular"
             }
           ],
-          "note": "Literally “by what is relinquished”. Śaṅkara expressly reads tyāgena, “by renunciation”.",
+          "note": "Śaṅkara takes tyaktena as tyāgena, “by renunciation”. He considers and rejects the reading “by what has been relinquished” here.",
           "stem": "tyakta",
           "karaka": "Karaṇa, the means of protection in Śaṅkara’s reading.",
           "evidence": {
@@ -384,7 +384,7 @@
               "Aṣṭādhyāyī 2.3.18",
               "Dhātupāṭha 01.1141",
               "Aṣṭādhyāyī 1.1.26",
-              "Aṣṭādhyāyī 3.2.102",
+              "Aṣṭādhyāyī 3.3.114",
               "Aṣṭādhyāyī 3.4.70",
               "Aṣṭādhyāyī 8.2.30",
               "Aṣṭādhyāyī 8.4.55",
@@ -394,7 +394,7 @@
             "commentary_witness": "IS_C01_V01_B01"
           },
           "root": "√tyaj (bhvādi, 1P)",
-          "affix": "kta (past participle) + ṭā (tṛtīyā ekavacana)",
+          "affix": "kta (neuter action noun) + ṭā (tṛtīyā ekavacana)",
           "rootGloss": "leave, relinquish",
           "dhatupatha": {
             "locus": "01.1141",
@@ -840,7 +840,7 @@
               "gloss": "work"
             },
             {
-              "form": "śas",
+              "form": "śas → śi",
               "gloss": "accusative plural"
             }
           ],
@@ -855,14 +855,16 @@
               "Aṣṭādhyāyī 2.3.2",
               "Aṣṭādhyāyī 1.4.49",
               "Aṣṭādhyāyī 7.1.20",
-              "Aṣṭādhyāyī 7.1.72",
+              "Aṣṭādhyāyī 1.1.42",
               "Aṣṭādhyāyī 6.4.8",
-              "Aṣṭādhyāyī 8.4.1"
+              "Aṣṭādhyāyī 8.4.1",
+              "Aṣṭādhyāyī 8.4.2"
             ],
             "commentary_witness": "IS_C01_V02_B01"
           },
           "root": null,
-          "affix": "śas (dvitīyā bahuvacana)"
+          "affix": "śas → śi (dvitīyā bahuvacana)",
+          "sandhi": "karman + śi → karmāṇi. The vowel before the stem’s n lengthens. An earlier r changes n to ṇ across m and ā."
         },
         {
           "i": 4,
@@ -9398,7 +9400,7 @@
             "commentary_witness": "IS_C01_V15_B01"
           },
           "root": "√vṛ (svādi, 5U)",
-          "affix": "loṭ, parasmaipada, sip replaced by hi",
+          "affix": "loṭ, parasmaipada, sip replaced by hi and elided (6.4.106)",
           "rootGloss": "choose or cover",
           "dhatupatha": {
             "locus": "05.0008",
@@ -11683,8 +11685,10 @@
               "Aṣṭādhyāyī 2.3.13",
               "Aṣṭādhyāyī 8.1.20",
               "Aṣṭādhyāyī 8.1.22",
-              "Aṣṭādhyāyī 1.4.32"
-            ]
+              "Aṣṭādhyāyī 1.4.32",
+              "Sāyaṇa on Ṛgveda 1.189.1"
+            ],
+            "commentary_witness": "IS_C01_V18_B01"
           },
           "root": null,
           "affix": "ṅe (caturthī ekavacana)",
@@ -11697,7 +11701,8 @@
               "form": "ṅe",
               "gloss": "dative singular"
             }
-          ]
+          ],
+          "note": "Śaṅkara glosses te as tubhyam, “to you”. Sāyaṇa on Ṛgveda 1.189.1 reads tava, “your”."
         },
         {
           "i": 15,

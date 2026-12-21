@@ -42,6 +42,11 @@ assert.equal(ids.size,1624);
 assert.equal(glosses.size,3407);
 console.log("Śaṅkara essay, passages, paired texts and glosses OK");
 
+// In the clay study, kāraṇa names the cause. Karaṇa names an instrument.
+const instrument = require("../data/glossary/karana.json");
+assert.ok(instrument.aliases.includes("karaṇa"));
+assert.ok(!instrument.aliases.includes("kāraṇa"), "cause opens the instrument glossary entry");
+
 // Exercise the same data join as a direct link, not a parallel manifest.
 (async () => {
   const source = require("node:fs").readFileSync(require.resolve("../assets/shankara-study.js"),"utf8");
@@ -119,13 +124,29 @@ console.log("Śaṅkara essay, passages, paired texts and glosses OK");
   assert.equal(counts.commentary,660);
   const studies = require("../data/articles/passages/shankara-studies.json").passages;
   assert.equal(counts.analyzed,29+studies.length);
-  for (const id of ["IS_C01_V01_B01","IS_C01_V07_I01","IS_C01_V07_B01","Ch_C06_S01_V04_B01"]) {
+  for (const id of [
+    "IS_C01_I01", "IS_C01_V01_B01", "IS_C01_V02_I01", "IS_C01_V02_B01", "IS_C01_V02_B02",
+    "IS_C01_V07_I01", "IS_C01_V07_B01", "Ch_C06_S01_V04_B01",
+    "Ch_C01_S01_V01", "Ch_C01_S01_V02", "Ch_C01_S01_V03"
+  ]) {
     assert.ok(studies.some(s=>s.id===id),id);
   }
+  const proofs = new Map();
+  for (const name of ["ch1root","clay","isa1","isa1-verse7","isa2","isa2b","prologue"]) {
+    const file = require("../internal/sanskrit_reviews/shankara/" + name + "-evidence.json");
+    for (const proof of [file].flat()) proofs.set(proof.source,proof);
+  }
+  const rows = new Map(readings.flatMap(({text})=>text.rows.map(row=>[row[0],row])));
   for (const study of studies) {
+    const proof = proofs.get(study.id);
+    assert.ok(proof, study.id);
+    assert.equal(proof.segments.map(s=>s.iast).join(""), rows.get(study.id)[3],study.id);
+    assert.equal(proof.evidence.length,study.words.length,study.id);
     for (const w of study.words) {
+      assert.equal(w.evidence.text_witness, study.id);
       if (w.root) {
         const d = w.dhatupatha;
+        assert.deepEqual(d,proof.evidence[w.i].root.dhatupatha,study.id+" "+w.i);
         assert.ok(w.rootGloss && d?.locus && d.aupadeshika_devanagari && d.artha_sanskrit,study.id+" "+w.iast);
       }
     }

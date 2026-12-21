@@ -1,0 +1,73 @@
+[
+  {
+    "id": "IS_C01_V01",
+    "i": 10,
+    "witnesses": [
+      {
+        "locus": "3.3.114",
+        "rule": "नपुंसके भावे क्तः",
+        "sutrapatha_raw": "raw/panini/sutrapatha/ashtadhyayi.json data.i=33114",
+        "sutrapatha_primary": "primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt line 1071",
+        "kashika_raw": "raw/panini/commentary/kashika/kashika.json 33114",
+        "kashika_primary": "primary/panini/kashika/kashika_upstream.txt line 1271"
+      }
+    ],
+    "basis": "IS_C01_V01_B01 तेन त्यक्तेन त्यागेनेत्यर्थः । … अतस्त्यागेनेत्ययमेवार्थः । The action sense here has the neuter bhāva-kta construction as a grammatical basis.",
+    "qualification": "Kāśikā on 3.4.70 restricts this use to intransitives. On this construal the act is intended without an object. Compare Vākyapadīya 3.7.88, कर्मणोऽकर्मिका क्रिया, and Siddhāntakaumudī, lines 5793–95. Ānandagiri AIS_C01_Q0017 reads त्यागेनाऽऽत्मा रक्षितः."
+  },
+  {
+    "id": "IS_C01_V02",
+    "i": 3,
+    "witnesses": [
+      {
+        "locus": "7.1.20",
+        "rule": "जश्शसोः शिः",
+        "sutrapatha_raw": "raw/panini/sutrapatha/ashtadhyayi.json data.i=71020",
+        "sutrapatha_primary": "primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt line 3196",
+        "kashika_raw": "raw/panini/commentary/kashika/kashika.json 71020",
+        "kashika_primary": "primary/panini/kashika/kashika_upstream.txt line 3716"
+      },
+      {
+        "locus": "1.1.42",
+        "rule": "शि सर्वनामस्थानम्",
+        "sutrapatha_raw": "raw/panini/sutrapatha/ashtadhyayi.json data.i=11042",
+        "sutrapatha_primary": "primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt line 42",
+        "kashika_raw": "raw/panini/commentary/kashika/kashika.json 11042",
+        "kashika_primary": "primary/panini/kashika/kashika_upstream.txt line 68"
+      },
+      {
+        "locus": "6.4.8",
+        "rule": "सर्वनामस्थाने चासम्बुद्धौ",
+        "sutrapatha_raw": "raw/panini/sutrapatha/ashtadhyayi.json data.i=64008",
+        "sutrapatha_primary": "primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt line 3009",
+        "kashika_raw": "raw/panini/commentary/kashika/kashika.json 64008",
+        "kashika_primary": "primary/panini/kashika/kashika_upstream.txt line 3469"
+      },
+      {
+        "locus": "8.4.1",
+        "rule": "रषाभ्यां नो णः समानपदे",
+        "sutrapatha_raw": "raw/panini/sutrapatha/ashtadhyayi.json data.i=84001",
+        "sutrapatha_primary": "primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt line 3916",
+        "kashika_raw": "raw/panini/commentary/kashika/kashika.json 84001",
+        "kashika_primary": "primary/panini/kashika/kashika_upstream.txt line 4662"
+      },
+      {
+        "locus": "8.4.2",
+        "rule": "अट्कुप्वाङ्नुम्व्यवायेऽपि",
+        "sutrapatha_raw": "raw/panini/sutrapatha/ashtadhyayi.json data.i=84002",
+        "sutrapatha_primary": "primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt line 3917",
+        "kashika_raw": "raw/panini/commentary/kashika/kashika.json 84002",
+        "kashika_primary": "primary/panini/kashika/kashika_upstream.txt line 4663"
+      },
+      {
+        "locus": "7.1.72",
+        "rule": "नपुंसकस्य झलचः",
+        "sutrapatha_raw": "raw/panini/sutrapatha/ashtadhyayi.json data.i=71072",
+        "sutrapatha_primary": "primary/panini/ashtadhyayi/ashtadhyayi_upstream.txt line 3248",
+        "kashika_raw": "raw/panini/commentary/kashika/kashika.json 71072",
+        "kashika_primary": "primary/panini/kashika/kashika_upstream.txt line 3780"
+      }
+    ],
+    "basis": "IS_C01_V02_B01 इह कर्माणि अग्निहोत्रादीनि … The n of karman is part of the stem. 7.1.72 is included here only as an exclusion check. Its num applies to a neuter base ending in jhal or a vowel. See Kāśikā 6.4.8 सामानि पश्य and 8.4.2 चर्मणा। वर्मणा।"
+  }
+]

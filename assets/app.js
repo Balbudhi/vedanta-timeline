@@ -420,7 +420,7 @@ function setViewMode(mode) {
 }
 
 // ---------- loaders -----------
-const DATA_VERSION = "__BUILD_ID__-reading-links-v3";
+const DATA_VERSION = "__BUILD_ID__-reading-links-v4";
 
 async function loadJSON(path) {
   try {
