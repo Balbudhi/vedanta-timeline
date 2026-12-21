@@ -86,6 +86,19 @@ assert.ok(!instrument.aliases.includes("kāraṇa"), "cause opens the instrument
       assert.ok(p?.english.trim() && !/\uFFFD|\/Users\/|file:\/\//.test(p.english), id);
       seen.add(id);
       counts[frame ? "frames" : kind === "verse" ? "root" : "commentary"]++;
+      if (id.startsWith("IS_C01_")) {
+        assert.ok(p.words?.length, id + " needs a contextual study");
+        if (id === "IS_C01_I02") {
+          const basis = p.words.find(w=>w.iast==="tadupādānasya");
+          assert.equal(basis.dhatupatha.locus,"03.0010");
+          assert.ok(p.english.includes("{" + basis.i + ":that has it for its basis}"));
+        }
+      }
+      if (id === "IS_C01_V02_B02" || id === "IS_C01_V13_I01") {
+        const both = p.words.find(w=>w.iast==="ubhayoḥ");
+        assert.equal(both.stem,"ubha");
+        assert.equal(both.parts[0].form,"ubha");
+      }
       if (!p.words && !p.wordStudy) {
         assert.ok(!/[{}]/.test(p.english), id);
         continue;

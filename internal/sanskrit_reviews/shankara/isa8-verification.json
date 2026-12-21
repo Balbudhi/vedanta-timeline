@@ -1,0 +1,1530 @@
+{
+  "wordsSHA256": "5d9667639b6300cfd0eb8be5bb98fa52cabaa62c07e09b26272102ea71992a53",
+  "manifest": "clean-witness-manifest:a4d099cc15ef6d446da03cf0fab6ae1ad12bd6a700912e4b525127b9b2c246d0",
+  "witnesses": {
+    "primary/panini/dhatupatha/dhatupatha_upstream.txt": "9a18f2b18be5a17d58f1d747551b3d3cdf708b138d219d9f67fbd57bae46a897",
+    "raw/panini/lexica/dhatupatha.json": "76b068beae714b43aeea23e428517e7af2de02e3490953636643cae601a1d545",
+    "primary/panini/ashtadhyayi/ashtadhyayi_collated_clean.txt": "f447f40e7c77cd3a95ee3032fcca09f0df12574d2b749db1e51766d95e91444d",
+    "raw/panini/sutrapatha/ashtadhyayi.json": "4d46f436d77574f3e48d16299882e7064ab1b31c17d0fa537427e6f03adcc378",
+    "primary/panini/kashika/kashika_collated_clean.txt": "263f927fa08a1ab176a4fb71c5f89f9122d159bba658497ccb57d42e18474642",
+    "raw/panini/commentary/kashika/kashika.json": "ccd6d554d10acbe89fd566730a59731ace38b2aad982becbbd653b77cca93254",
+    "isha-bhashya/1": "6c1a85c636ee045bc07b5971bce54f28452f4d303b6bfea6ca1e6ddbbabefa00",
+    "anandagiri-isha/1": "fd87276a585870d3a95180f66121c1cf38afc131a2a87bbf0fb9fc64da19679b"
+  },
+  "rows": {
+    "IS_C01_V08_I01": {
+      "sourceSHA256": "fa095b8cfb8057165ea44be658512ebfd0d3983c10163b15a423906bb95c1ebd",
+      "englishSHA256": "e0dbc41cd1de88fc8292254f03d2f35bc12805e131fa14f89b13dd1cdd7724f3",
+      "segments": 9,
+      "ids": 14,
+      "anandagiri": [
+        "AIS_C01_Q0043"
+      ]
+    },
+    "IS_C01_V08_B01": {
+      "sourceSHA256": "c05b5134a92303ea2403ca25974b97243d78ca49d485acc879ab3bf09ffb1e5a",
+      "englishSHA256": "946061bed2d22caf5b6f53d639ffe75a6f9c547ca77de747d1ba5942c231c678",
+      "segments": 95,
+      "ids": 131,
+      "anandagiri": []
+    }
+  },
+  "roots": {
+    "i": {
+      "rawIndex": "02.0040",
+      "primaryLine": 3596
+    },
+    "vac": {
+      "rawIndex": "02.0058",
+      "primaryLine": 3650
+    },
+    "brū": {
+      "rawIndex": "02.0039",
+      "primaryLine": 3593
+    },
+    "kṣaṇ": {
+      "rawIndex": "08.0003",
+      "primaryLine": 4988
+    },
+    "as": {
+      "rawIndex": "02.0060",
+      "primaryLine": 3656
+    },
+    "gam": {
+      "rawIndex": "01.1137",
+      "primaryLine": 3389
+    },
+    "āp": {
+      "rawIndex": "05.0016",
+      "primaryLine": 4316
+    },
+    "dīp": {
+      "rawIndex": "04.0045",
+      "primaryLine": 3918
+    },
+    "vṛj": {
+      "rawIndex": "10.0344",
+      "primaryLine": 6254
+    },
+    "vid": {
+      "rawIndex": "04.0067",
+      "primaryLine": 3984
+    },
+    "śudh": {
+      "rawIndex": "04.0088",
+      "primaryLine": 4047
+    },
+    "vyadh": {
+      "rawIndex": "04.0078",
+      "primaryLine": 4017
+    },
+    "nī": {
+      "rawIndex": "01.1049",
+      "primaryLine": 3125
+    },
+    "kram": {
+      "rawIndex": "01.0545",
+      "primaryLine": 1633
+    },
+    "hṛ": {
+      "rawIndex": "01.1046",
+      "primaryLine": 3116
+    },
+    "dṛś": {
+      "rawIndex": "01.1143",
+      "primaryLine": 3407
+    },
+    "jñā": {
+      "rawIndex": "09.0043",
+      "primaryLine": 5138
+    },
+    "īś": {
+      "rawIndex": "02.0010",
+      "primaryLine": 3506
+    },
+    "bhū": {
+      "rawIndex": "01.0001",
+      "primaryLine": 1
+    },
+    "muc": {
+      "rawIndex": "06.0166",
+      "primaryLine": 4880
+    },
+    "kṛ": {
+      "rawIndex": "08.0010",
+      "primaryLine": 5009
+    },
+    "dhā": {
+      "rawIndex": "03.0011",
+      "primaryLine": 3738
+    },
+    "bhaj": {
+      "rawIndex": "01.1153",
+      "primaryLine": 3437
+    },
+    "śru": {
+      "rawIndex": "01.1092",
+      "primaryLine": 3254
+    },
+    "rah": {
+      "rawIndex": "01.0832",
+      "primaryLine": 2494
+    },
+    "sidh": {
+      "rawIndex": "01.0050",
+      "primaryLine": 148
+    }
+  },
+  "rules": {
+    "11026": {
+      "primary": [
+        26
+      ],
+      "kasika": [
+        42
+      ],
+      "rawKey": "11026"
+    },
+    "11037": {
+      "primary": [
+        37
+      ],
+      "kasika": [
+        59
+      ],
+      "rawKey": "11037"
+    },
+    "14057": {
+      "primary": [
+        298
+      ],
+      "kasika": [
+        361
+      ],
+      "rawKey": "14057"
+    },
+    "22024": {
+      "primary": [
+        447
+      ],
+      "kasika": [
+        518
+      ],
+      "rawKey": "22024"
+    },
+    "23018": {
+      "primary": [
+        479
+      ],
+      "kasika": [
+        576
+      ],
+      "rawKey": "23018"
+    },
+    "23021": {
+      "primary": [
+        482
+      ],
+      "kasika": [
+        579
+      ],
+      "rawKey": "23021"
+    },
+    "23046": {
+      "primary": [
+        507
+      ],
+      "kasika": [
+        611
+      ],
+      "rawKey": "23046"
+    },
+    "24082": {
+      "primary": [
+        616
+      ],
+      "kasika": [
+        740
+      ],
+      "rawKey": "24082"
+    },
+    "32102": {
+      "primary": [
+        871
+      ],
+      "kasika": [
+        1049
+      ],
+      "rawKey": "32102"
+    },
+    "32123": {
+      "primary": [
+        892
+      ],
+      "kasika": [
+        1070
+      ],
+      "rawKey": "32123"
+    },
+    "34070": {
+      "primary": [
+        1203
+      ],
+      "kasika": [
+        1409
+      ],
+      "rawKey": "34070"
+    },
+    "34072": {
+      "primary": [
+        1205
+      ],
+      "kasika": [
+        1411
+      ],
+      "rawKey": "34072"
+    },
+    "34084": {
+      "primary": [
+        1217
+      ],
+      "kasika": [
+        1423
+      ],
+      "rawKey": "34084"
+    },
+    "41002": {
+      "primary": [
+        1252
+      ],
+      "kasika": [
+        1460
+      ],
+      "rawKey": "41002"
+    },
+    "61015": {
+      "primary": [
+        2455
+      ],
+      "kasika": [
+        2859
+      ],
+      "rawKey": "61015"
+    },
+    "61068": {
+      "primary": [
+        2508
+      ],
+      "kasika": [
+        2920
+      ],
+      "rawKey": "61068"
+    },
+    "61077": {
+      "primary": [
+        2517
+      ],
+      "kasika": [
+        2933
+      ],
+      "rawKey": "61077"
+    },
+    "61087": {
+      "primary": [
+        2527
+      ],
+      "kasika": [
+        2943
+      ],
+      "rawKey": "61087"
+    },
+    "61088": {
+      "primary": [
+        2528
+      ],
+      "kasika": [
+        2944
+      ],
+      "rawKey": "61088"
+    },
+    "61101": {
+      "primary": [
+        2541
+      ],
+      "kasika": [
+        2957
+      ],
+      "rawKey": "61101"
+    },
+    "61108": {
+      "primary": [
+        2548
+      ],
+      "kasika": [
+        2964
+      ],
+      "rawKey": "61108"
+    },
+    "61109": {
+      "primary": [
+        2549
+      ],
+      "kasika": [
+        2965
+      ],
+      "rawKey": "61109"
+    },
+    "61113": {
+      "primary": [
+        2553
+      ],
+      "kasika": [
+        2969
+      ],
+      "rawKey": "61113"
+    },
+    "61132": {
+      "primary": [
+        2572
+      ],
+      "kasika": [
+        2988
+      ],
+      "rawKey": "61132"
+    },
+    "64008": {
+      "primary": [
+        3009
+      ],
+      "kasika": [
+        3469
+      ],
+      "rawKey": "64008"
+    },
+    "71009": {
+      "primary": [
+        3185
+      ],
+      "kasika": [
+        3691
+      ],
+      "rawKey": "71009"
+    },
+    "71012": {
+      "primary": [
+        3188
+      ],
+      "kasika": [
+        3700
+      ],
+      "rawKey": "71012"
+    },
+    "72102": {
+      "primary": [
+        3381
+      ],
+      "kasika": [
+        4007
+      ],
+      "rawKey": "72102"
+    },
+    "72106": {
+      "primary": [
+        3385
+      ],
+      "kasika": [
+        4011
+      ],
+      "rawKey": "72106"
+    },
+    "72108": {
+      "primary": [
+        3387
+      ],
+      "kasika": [
+        4021
+      ],
+      "rawKey": "72108"
+    },
+    "72111": {
+      "primary": [
+        3390
+      ],
+      "kasika": [
+        4024
+      ],
+      "rawKey": "72111"
+    },
+    "82007": {
+      "primary": [
+        3695
+      ],
+      "kasika": [
+        4375
+      ],
+      "rawKey": "82007"
+    },
+    "82030": {
+      "primary": [
+        3718
+      ],
+      "kasika": [
+        4412
+      ],
+      "rawKey": "82030"
+    },
+    "82066": {
+      "primary": [
+        3754
+      ],
+      "kasika": [
+        4452
+      ],
+      "rawKey": "82066"
+    },
+    "83015": {
+      "primary": [
+        3811
+      ],
+      "kasika": [
+        4525
+      ],
+      "rawKey": "83015"
+    },
+    "83017": {
+      "primary": [
+        3813
+      ],
+      "kasika": [
+        4527
+      ],
+      "rawKey": "83017"
+    },
+    "83019": {
+      "primary": [
+        3815
+      ],
+      "kasika": [
+        4529
+      ],
+      "rawKey": "83019"
+    },
+    "83023": {
+      "primary": [
+        3819
+      ],
+      "kasika": [
+        4533
+      ],
+      "rawKey": "83023"
+    },
+    "84001": {
+      "primary": [
+        3916
+      ],
+      "kasika": [
+        4662
+      ],
+      "rawKey": "84001"
+    },
+    "84002": {
+      "primary": [
+        3917
+      ],
+      "kasika": [
+        4663
+      ],
+      "rawKey": "84002"
+    },
+    "84055": {
+      "primary": [
+        3970
+      ],
+      "kasika": [
+        4722
+      ],
+      "rawKey": "84055"
+    },
+    "11038": {
+      "primary": [
+        38
+      ],
+      "kasika": [
+        64
+      ],
+      "rawKey": "11038"
+    },
+    "11041": {
+      "primary": [
+        41
+      ],
+      "kasika": [
+        67
+      ],
+      "rawKey": "11041"
+    },
+    "13012": {
+      "primary": [
+        160
+      ],
+      "kasika": [
+        214
+      ],
+      "rawKey": "13012"
+    },
+    "14058": {
+      "primary": [
+        299
+      ],
+      "kasika": [
+        362
+      ],
+      "rawKey": "14058"
+    },
+    "14059": {
+      "primary": [
+        300
+      ],
+      "kasika": [
+        363
+      ],
+      "rawKey": "14059"
+    },
+    "21007": {
+      "primary": [
+        358
+      ],
+      "kasika": [
+        423
+      ],
+      "rawKey": "21007"
+    },
+    "23002": {
+      "primary": [
+        463
+      ],
+      "kasika": [
+        542
+      ],
+      "rawKey": "23002"
+    },
+    "23013": {
+      "primary": [
+        474
+      ],
+      "kasika": [
+        559
+      ],
+      "rawKey": "23013"
+    },
+    "23025": {
+      "primary": [
+        486
+      ],
+      "kasika": [
+        583
+      ],
+      "rawKey": "23025"
+    },
+    "23036": {
+      "primary": [
+        497
+      ],
+      "kasika": [
+        597
+      ],
+      "rawKey": "23036"
+    },
+    "23050": {
+      "primary": [
+        511
+      ],
+      "kasika": [
+        615
+      ],
+      "rawKey": "23050"
+    },
+    "24018": {
+      "primary": [
+        552
+      ],
+      "kasika": [
+        670
+      ],
+      "rawKey": "24018"
+    },
+    "24045": {
+      "primary": [
+        579
+      ],
+      "kasika": [
+        703
+      ],
+      "rawKey": "24045"
+    },
+    "24072": {
+      "primary": [
+        606
+      ],
+      "kasika": [
+        730
+      ],
+      "rawKey": "24072"
+    },
+    "24075": {
+      "primary": [
+        609
+      ],
+      "kasika": [
+        733
+      ],
+      "rawKey": "24075"
+    },
+    "24077": {
+      "primary": [
+        611
+      ],
+      "kasika": [
+        735
+      ],
+      "rawKey": "24077"
+    },
+    "24083": {
+      "primary": [
+        617
+      ],
+      "kasika": [
+        741
+      ],
+      "rawKey": "24083"
+    },
+    "31025": {
+      "primary": [
+        644
+      ],
+      "kasika": [
+        776
+      ],
+      "rawKey": "31025"
+    },
+    "31043": {
+      "primary": [
+        662
+      ],
+      "kasika": [
+        808
+      ],
+      "rawKey": "31043"
+    },
+    "31044": {
+      "primary": [
+        663
+      ],
+      "kasika": [
+        809
+      ],
+      "rawKey": "31044"
+    },
+    "31068": {
+      "primary": [
+        687
+      ],
+      "kasika": [
+        837
+      ],
+      "rawKey": "31068"
+    },
+    "31069": {
+      "primary": [
+        688
+      ],
+      "kasika": [
+        838
+      ],
+      "rawKey": "31069"
+    },
+    "31095": {
+      "primary": [
+        714
+      ],
+      "kasika": [
+        872
+      ],
+      "rawKey": "31095"
+    },
+    "31096": {
+      "primary": [
+        715
+      ],
+      "kasika": [
+        873
+      ],
+      "rawKey": "31096"
+    },
+    "31097": {
+      "primary": [
+        716
+      ],
+      "kasika": [
+        874
+      ],
+      "rawKey": "31097"
+    },
+    "31133": {
+      "primary": [
+        752
+      ],
+      "kasika": [
+        920
+      ],
+      "rawKey": "31133"
+    },
+    "32003": {
+      "primary": [
+        772
+      ],
+      "kasika": [
+        946
+      ],
+      "rawKey": "32003"
+    },
+    "32076": {
+      "primary": [
+        845
+      ],
+      "kasika": [
+        1023
+      ],
+      "rawKey": "32076"
+    },
+    "32078": {
+      "primary": [
+        847
+      ],
+      "kasika": [
+        1025
+      ],
+      "rawKey": "32078"
+    },
+    "32110": {
+      "primary": [
+        879
+      ],
+      "kasika": [
+        1057
+      ],
+      "rawKey": "32110"
+    },
+    "32111": {
+      "primary": [
+        880
+      ],
+      "kasika": [
+        1058
+      ],
+      "rawKey": "32111"
+    },
+    "32175": {
+      "primary": [
+        944
+      ],
+      "kasika": [
+        1128
+      ],
+      "rawKey": "32175"
+    },
+    "33018": {
+      "primary": [
+        975
+      ],
+      "kasika": [
+        1174
+      ],
+      "rawKey": "33018"
+    },
+    "33094": {
+      "primary": [
+        1051
+      ],
+      "kasika": [
+        1251
+      ],
+      "rawKey": "33094"
+    },
+    "34021": {
+      "primary": [
+        1154
+      ],
+      "kasika": [
+        1360
+      ],
+      "rawKey": "34021"
+    },
+    "34067": {
+      "primary": [
+        1200
+      ],
+      "kasika": [
+        1406
+      ],
+      "rawKey": "34067"
+    },
+    "34078": {
+      "primary": [
+        1211
+      ],
+      "kasika": [
+        1417
+      ],
+      "rawKey": "34078"
+    },
+    "34079": {
+      "primary": [
+        1212
+      ],
+      "kasika": [
+        1418
+      ],
+      "rawKey": "34079"
+    },
+    "34100": {
+      "primary": [
+        1233
+      ],
+      "kasika": [
+        1439
+      ],
+      "rawKey": "34100"
+    },
+    "51115": {
+      "primary": [
+        2000
+      ],
+      "kasika": [
+        2344
+      ],
+      "rawKey": "51115"
+    },
+    "51119": {
+      "primary": [
+        2004
+      ],
+      "kasika": [
+        2348
+      ],
+      "rawKey": "51119"
+    },
+    "52094": {
+      "primary": [
+        2115
+      ],
+      "kasika": [
+        2475
+      ],
+      "rawKey": "52094"
+    },
+    "52115": {
+      "primary": [
+        2136
+      ],
+      "kasika": [
+        2502
+      ],
+      "rawKey": "52115"
+    },
+    "53005": {
+      "primary": [
+        2166
+      ],
+      "kasika": [
+        2538
+      ],
+      "rawKey": "53005"
+    },
+    "53007": {
+      "primary": [
+        2168
+      ],
+      "kasika": [
+        2540
+      ],
+      "rawKey": "53007"
+    },
+    "54044": {
+      "primary": [
+        2324
+      ],
+      "kasika": [
+        2716
+      ],
+      "rawKey": "54044"
+    },
+    "61010": {
+      "primary": [
+        2450
+      ],
+      "kasika": [
+        2854
+      ],
+      "rawKey": "61010"
+    },
+    "61016": {
+      "primary": [
+        2456
+      ],
+      "kasika": [
+        2860
+      ],
+      "rawKey": "61016"
+    },
+    "61037": {
+      "primary": [
+        2477
+      ],
+      "kasika": [
+        2881
+      ],
+      "rawKey": "61037"
+    },
+    "61058": {
+      "primary": [
+        2498
+      ],
+      "kasika": [
+        2902
+      ],
+      "rawKey": "61058"
+    },
+    "61067": {
+      "primary": [
+        2507
+      ],
+      "kasika": [
+        2919
+      ],
+      "rawKey": "61067"
+    },
+    "61078": {
+      "primary": [
+        2518
+      ],
+      "kasika": [
+        2934
+      ],
+      "rawKey": "61078"
+    },
+    "61097": {
+      "primary": [
+        2537
+      ],
+      "kasika": [
+        2953
+      ],
+      "rawKey": "61097"
+    },
+    "61102": {
+      "primary": [
+        2542
+      ],
+      "kasika": [
+        2958
+      ],
+      "rawKey": "61102"
+    },
+    "61103": {
+      "primary": [
+        2543
+      ],
+      "kasika": [
+        2959
+      ],
+      "rawKey": "61103"
+    },
+    "61105": {
+      "primary": [
+        2545
+      ],
+      "kasika": [
+        2961
+      ],
+      "rawKey": "61105"
+    },
+    "61107": {
+      "primary": [
+        2547
+      ],
+      "kasika": [
+        2963
+      ],
+      "rawKey": "61107"
+    },
+    "61110": {
+      "primary": [
+        2550
+      ],
+      "kasika": [
+        2966
+      ],
+      "rawKey": "61110"
+    },
+    "61114": {
+      "primary": [
+        2554
+      ],
+      "kasika": [
+        2970
+      ],
+      "rawKey": "61114"
+    },
+    "63073": {
+      "primary": [
+        2935
+      ],
+      "kasika": [
+        3379
+      ],
+      "rawKey": "63073"
+    },
+    "64010": {
+      "primary": [
+        3011
+      ],
+      "kasika": [
+        3471
+      ],
+      "rawKey": "64010"
+    },
+    "64011": {
+      "primary": [
+        3012
+      ],
+      "kasika": [
+        3472
+      ],
+      "rawKey": "64011"
+    },
+    "64013": {
+      "primary": [
+        3014
+      ],
+      "kasika": [
+        3488
+      ],
+      "rawKey": "64013"
+    },
+    "64014": {
+      "primary": [
+        3015
+      ],
+      "kasika": [
+        3489
+      ],
+      "rawKey": "64014"
+    },
+    "64015": {
+      "primary": [
+        3016
+      ],
+      "kasika": [
+        3490
+      ],
+      "rawKey": "64015"
+    },
+    "64018": {
+      "primary": [
+        3019
+      ],
+      "kasika": [
+        3493
+      ],
+      "rawKey": "64018"
+    },
+    "64037": {
+      "primary": [
+        3038
+      ],
+      "kasika": [
+        3512
+      ],
+      "rawKey": "64037"
+    },
+    "64052": {
+      "primary": [
+        3053
+      ],
+      "kasika": [
+        3531
+      ],
+      "rawKey": "64052"
+    },
+    "64064": {
+      "primary": [
+        3065
+      ],
+      "kasika": [
+        3549
+      ],
+      "rawKey": "64064"
+    },
+    "64071": {
+      "primary": [
+        3072
+      ],
+      "kasika": [
+        3556
+      ],
+      "rawKey": "64071"
+    },
+    "64148": {
+      "primary": [
+        3149
+      ],
+      "kasika": [
+        3639
+      ],
+      "rawKey": "64148"
+    },
+    "71003": {
+      "primary": [
+        3179
+      ],
+      "kasika": [
+        3685
+      ],
+      "rawKey": "71003"
+    },
+    "71015": {
+      "primary": [
+        3191
+      ],
+      "kasika": [
+        3703
+      ],
+      "rawKey": "71015"
+    },
+    "71020": {
+      "primary": [
+        3196
+      ],
+      "kasika": [
+        3716
+      ],
+      "rawKey": "71020"
+    },
+    "71023": {
+      "primary": [
+        3199
+      ],
+      "kasika": [
+        3719
+      ],
+      "rawKey": "71023"
+    },
+    "71024": {
+      "primary": [
+        3200
+      ],
+      "kasika": [
+        3720
+      ],
+      "rawKey": "71024"
+    },
+    "71037": {
+      "primary": [
+        3213
+      ],
+      "kasika": [
+        3745
+      ],
+      "rawKey": "71037"
+    },
+    "71052": {
+      "primary": [
+        3228
+      ],
+      "kasika": [
+        3760
+      ],
+      "rawKey": "71052"
+    },
+    "71070": {
+      "primary": [
+        3246
+      ],
+      "kasika": [
+        3778
+      ],
+      "rawKey": "71070"
+    },
+    "71072": {
+      "primary": [
+        3248
+      ],
+      "kasika": [
+        3780
+      ],
+      "rawKey": "71072"
+    },
+    "71073": {
+      "primary": [
+        3249
+      ],
+      "kasika": [
+        3781
+      ],
+      "rawKey": "71073"
+    },
+    "71094": {
+      "primary": [
+        3270
+      ],
+      "kasika": [
+        3810
+      ],
+      "rawKey": "71094"
+    },
+    "72010": {
+      "primary": [
+        3289
+      ],
+      "kasika": [
+        3837
+      ],
+      "rawKey": "72010"
+    },
+    "72011": {
+      "primary": [
+        3290
+      ],
+      "kasika": [
+        3904
+      ],
+      "rawKey": "72011"
+    },
+    "72035": {
+      "primary": [
+        3314
+      ],
+      "kasika": [
+        3934
+      ],
+      "rawKey": "72035"
+    },
+    "72115": {
+      "primary": [
+        3394
+      ],
+      "kasika": [
+        4028
+      ],
+      "rawKey": "72115"
+    },
+    "73084": {
+      "primary": [
+        3481
+      ],
+      "kasika": [
+        4123
+      ],
+      "rawKey": "73084"
+    },
+    "73086": {
+      "primary": [
+        3483
+      ],
+      "kasika": [
+        4125
+      ],
+      "rawKey": "73086"
+    },
+    "73102": {
+      "primary": [
+        3499
+      ],
+      "kasika": [
+        4155
+      ],
+      "rawKey": "73102"
+    },
+    "73103": {
+      "primary": [
+        3500
+      ],
+      "kasika": [
+        4156
+      ],
+      "rawKey": "73103"
+    },
+    "73111": {
+      "primary": [
+        3508
+      ],
+      "kasika": [
+        4164
+      ],
+      "rawKey": "73111"
+    },
+    "73120": {
+      "primary": [
+        3517
+      ],
+      "kasika": [
+        4173
+      ],
+      "rawKey": "73120"
+    },
+    "74042": {
+      "primary": [
+        3559
+      ],
+      "kasika": [
+        4217
+      ],
+      "rawKey": "74042"
+    },
+    "74059": {
+      "primary": [
+        3576
+      ],
+      "kasika": [
+        4234
+      ],
+      "rawKey": "74059"
+    },
+    "82023": {
+      "primary": [
+        3711
+      ],
+      "kasika": [
+        4391
+      ],
+      "rawKey": "82023"
+    },
+    "82036": {
+      "primary": [
+        3724
+      ],
+      "kasika": [
+        4418
+      ],
+      "rawKey": "82036"
+    },
+    "82039": {
+      "primary": [
+        3727
+      ],
+      "kasika": [
+        4421
+      ],
+      "rawKey": "82039"
+    },
+    "82040": {
+      "primary": [
+        3728
+      ],
+      "kasika": [
+        4422
+      ],
+      "rawKey": "82040"
+    },
+    "82062": {
+      "primary": [
+        3750
+      ],
+      "kasika": [
+        4448
+      ],
+      "rawKey": "82062"
+    },
+    "83022": {
+      "primary": [
+        3818
+      ],
+      "kasika": [
+        4532
+      ],
+      "rawKey": "83022"
+    },
+    "83024": {
+      "primary": [
+        3820
+      ],
+      "kasika": [
+        4534
+      ],
+      "rawKey": "83024"
+    },
+    "83034": {
+      "primary": [
+        3830
+      ],
+      "kasika": [
+        4544
+      ],
+      "rawKey": "83034"
+    },
+    "83059": {
+      "primary": [
+        3855
+      ],
+      "kasika": [
+        4591
+      ],
+      "rawKey": "83059"
+    },
+    "83065": {
+      "primary": [
+        3861
+      ],
+      "kasika": [
+        4597
+      ],
+      "rawKey": "83065"
+    },
+    "84014": {
+      "primary": [
+        3929
+      ],
+      "kasika": [
+        4681
+      ],
+      "rawKey": "84014"
+    },
+    "84040": {
+      "primary": [
+        3955
+      ],
+      "kasika": [
+        4707
+      ],
+      "rawKey": "84040"
+    },
+    "84041": {
+      "primary": [
+        3956
+      ],
+      "kasika": [
+        4708
+      ],
+      "rawKey": "84041"
+    },
+    "84053": {
+      "primary": [
+        3968
+      ],
+      "kasika": [
+        4720
+      ],
+      "rawKey": "84053"
+    },
+    "84054": {
+      "primary": [
+        3969
+      ],
+      "kasika": [
+        4721
+      ],
+      "rawKey": "84054"
+    },
+    "84056": {
+      "primary": [
+        3971
+      ],
+      "kasika": [
+        4723
+      ],
+      "rawKey": "84056"
+    },
+    "84059": {
+      "primary": [
+        3974
+      ],
+      "kasika": [
+        4726
+      ],
+      "rawKey": "84059"
+    }
+  },
+  "variants": {
+    "32110": "Kāśikā collated arthe, raw artha. The exemplified aorists agree.",
+    "32111": "Collated Kāśikā line 1058 has laṅ, as in the sūtra, against the inconsistent raw luṅ. Both have the imperfect examples akarot and aharat.",
+    "61010": "Kāśikā collated dhātor, raw dhāter. Reduplication in ślu agreed.",
+    "64011": "Collated Kāśikā has tṛjantasya, raw tṛnantasya. The sūtra expressly lists tṛn and tṛc.",
+    "53005": "Kāśikā explicitly supports the collated aś substitution, with ataḥ and atra, against raw an.",
+    "31095": "The collated text adds prāṅ ṇvulaḥ, a scope boundary confirmed by Kāśikā.",
+    "84001": "Collated Kāśikā reads uttarasya where raw has uttasya. The operation on n agrees."
+  },
+  "grammarControls": {
+    "54044": "Adverbial -tas follows the open ādyādi supplement quoted in Kāśikā, not the narrower condition in the sūtra itself.",
+    "64018": "Kāśikā explicitly has upakramya with short a.",
+    "23018": "The instrumental in svena rūpeṇa is comparable to the supplement on prakṛtyā.",
+    "24045": "Kāśikā explicitly illustrates agāt, from i with gā in the aorist.",
+    "24077": "Kāśikā again gives agāt in the treatment of sic.",
+    "34084": "Āha is Pāṇini’s present alternative from brū.",
+    "61016": "Kāśikā illustrates viddha from vyadh.",
+    "61058": "Kāśikā explicitly illustrates draṣṭā.",
+    "32175": "Kāśikā gives īśvara with varac.",
+    "74042": "Kāśikā gives hitaḥ with the hi substitute for dhā."
+  },
+  "evidenceSHA256": "bcd19facd69ef76a1708d145e70a2c1883fb6a434d34106b09c30696b431a7a5"
+}

@@ -1,0 +1,30 @@
+{
+  "verification": {
+    "IS_C01_V09_B01": {
+      "words": 51,
+      "slots": 47,
+      "segments": 39,
+      "roots": 9,
+      "rules": 67,
+      "deva": "6a383bac60ff45e71828e382783752d0f59a1e0bf6f910424c6aa104c6251487",
+      "iast": "180bd2ef659e662acbf74432742e6f98568fd2a06daf7b49e89e919708f6d2f4"
+    },
+    "IS_C01_V09_I01": {
+      "words": 242,
+      "slots": 220,
+      "segments": 177,
+      "roots": 27,
+      "rules": 182,
+      "deva": "0dbb6663cefb9671f8447f58dac454ca86c7c54e49fe6b9078e15e606e7e20d9",
+      "iast": "1d1dee2f8d31cd77af0c940638c4ac0a3666ba7e6c13f2c820d6b7043fd98d70"
+    }
+  },
+  "grammar": {
+    "sources/primary/panini/ashtadhyayi/ashtadhyayi_collated_clean.txt": "f447f40e7c77cd3a95ee3032fcca09f0df12574d2b749db1e51766d95e91444d",
+    "sources/raw/panini/sutrapatha/ashtadhyayi.json": "6a22591f418cd924ba4bd621944de2359cc06721b5ada79ef08d70f17a07bcc6",
+    "sources/primary/panini/kashika/kashika_collated_clean.txt": "263f927fa08a1ab176a4fb71c5f89f9122d159bba658497ccb57d42e18474642",
+    "sources/raw/panini/commentary/kashika/kashika.json": "ccd6d554d10acbe89fd566730a59731ace38b2aad982becbbd653b77cca93254",
+    "sources/primary/panini/dhatupatha/dhatupatha_collated_vs_wikisource_clean.txt": "86b52feb1df6f36e0bbc30f45e548926d3631ed89e0fc1aedb8fd8667fc2f261",
+    "sources/raw/panini/lexica/dhatupatha.json": "e8c0e929294c4ab68455b461ee81234e7a0febac1b72e6873ea832354a28b641"
+  }
+}

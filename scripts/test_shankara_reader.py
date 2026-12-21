@@ -20,7 +20,11 @@ with sync_playwright() as driver:
     chip = ".voicebar .vchip"
     page.locator(chip).first.click()
     page.mouse.move(0,0)
-    page.wait_for_timeout(200)
+    # Compare the selected colour after the Kāma chip's CSS transition.
+    page.locator(chip).first.evaluate("""async e => {
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      await Promise.all(e.getAnimations().map(a => a.finished));
+    }""")
     reference = {s: appearance(s) for s in (chip, ".voice-who-link", ".verse-locus",
           ".verse .ix-deva.verse-deva", ".verse .ix-pada", ".verse .ix-en")}
     page.goto(home)
@@ -57,12 +61,22 @@ with sync_playwright() as driver:
         parseFloat(getComputedStyle(p).lineHeight)>=32"""), "Small desktop article type"
     page.locator('.sa-toc nav a[href$="/prologue"]').click()
     expect(page.locator('section[data-locus="prologue"]')).to_be_in_viewport()
-    # For the opening run the reconstructed words and English need
-    # reciprocal links in every row of commentary, including introductions.
-    for number in range(1, 8):
-        group = study.locator(f'[data-part="isha"] [data-locus="{number}"]')
-        assert group.locator(".sa-bhasya").count()
-        assert not group.locator(".sa-bhasya .sa-pair").count(), number
+    # Every Īśā row uses the word reader, including the prologue and conclusion.
+    isha = study.locator('[data-part="isha"]')
+    expect(isha.locator("section[data-locus]")).to_have_count(20)
+    expect(isha.locator(".sa-pair")).to_have_count(0)
+    expect(isha.locator(".sa-bhasya")).to_have_count(35)
+    expect(isha.locator("section[data-locus]:has(.sa-bhasya)")).to_have_count(20)
+    page.goto(home + "/isha/epilogue", wait_until="domcontentloaded")
+    closing = isha.locator('[data-source="IS_C01_I02"]')
+    expect(closing).to_be_in_viewport()
+    basis = closing.locator(".ix-pada .w").filter(has_text="tadupādānasya")
+    basis.scroll_into_view_if_needed()
+    page.wait_for_timeout(160)
+    basis.click()
+    expect(page.locator(".wcard:visible")).to_contain_text("03.0010")
+    expect(closing.locator(".ix-en .we.hi").first).to_have_text("that has it for its basis")
+    page.keyboard.press("Escape")
     page.goto(home + "/isha/4", wait_until="domcontentloaded")
     wind = study.locator('[data-source="IS_C01_V04"] .ix-pada .w').filter(has_text="mātariśvā")
     wind.scroll_into_view_if_needed()
