@@ -86,6 +86,22 @@ assert.ok(!instrument.aliases.includes("kāraṇa"), "cause opens the instrument
       assert.ok(p?.english.trim() && !/\uFFFD|\/Users\/|file:\/\//.test(p.english), id);
       seen.add(id);
       counts[frame ? "frames" : kind === "verse" ? "root" : "commentary"]++;
+      if (id.startsWith("Ch_C01_S01_")) {
+        assert.ok(p.words?.length, id + " needs a contextual study");
+        if (id === "Ch_C01_S01_I03") {
+          const distinction = p.words.find(w=>w.iast==="advaitavijñānam");
+          assert.equal(distinction.dhatupatha.locus,"09.0043");
+          assert.match(p.words.find(w=>w.iast==="kartum").affix,/tumun/);
+          assert.ok(!p.words.find(w=>w.iast==="kartum").affix.includes("ability"));
+        }
+        if (id === "Ch_C01_S01_V07_B01") {
+          const becomes = p.words.filter(w=>w.iast==="bhavati");
+          assert.equal(becomes.length,2);
+          assert.match(becomes[1].morph, /singular/);
+          assert.match(becomes[1].note, /singular/);
+          assert.ok(p.words.some(w=>w.note?.includes("10.5.2.25")));
+        }
+      }
       if (id.startsWith("IS_C01_")) {
         assert.ok(p.words?.length, id + " needs a contextual study");
         if (id === "IS_C01_I02") {
@@ -156,12 +172,32 @@ assert.ok(!instrument.aliases.includes("kāraṇa"), "cause opens the instrument
     }
   }
   assert.equal(proofs.size,studies.length);
+  const partsReview = require(reviews + "/isa-parts.json");
+  const supplements = new Map();
+  for (const patch of [...partsReview.patches, ...partsReview.corrections]) {
+    const key = patch.id+"#"+patch.i;
+    const rules = supplements.get(key) || [];
+    assert.equal(studies.find(p=>p.id===patch.id).words[patch.i].iast,patch.iast);
+    supplements.set(key,rules.concat(patch.evidence));
+  }
   const rows = new Map(readings.flatMap(({text})=>text.rows.map(row=>[row[0],row])));
   for (const study of studies) {
     const proof = proofs.get(study.id);
     assert.ok(proof, study.id);
     assert.equal(proof.segments.map(s=>s.iast).join(""), rows.get(study.id)[3],study.id);
     assert.equal(proof.evidence.length,study.words.length,study.id);
+    const witness = rows.get(study.id).slice(2,4).join("\n");
+    assert.equal(proof.sourceSHA256,require("node:crypto").createHash("sha256").update(witness).digest("hex"),study.id);
+    assert.deepEqual(proof.segments.map(s=>[s.text,s.word_indices]),
+                     study.sourceSegments.map(s=>[s.text,s.word_indices]),study.id);
+    for (const [i, item] of proof.evidence.entries()) {
+      assert.equal(item.i, i, study.id);
+      for (const rule of item.rules) assert.ok(proof.grammar[rule], study.id+" "+rule);
+      const extra = supplements.get(study.id+"#"+i) || [];
+      const keys = new Set([...item.rules, ...extra]);
+      const rules = [...keys].map(k=>"Aṣṭādhyāyī "+k[0]+"."+k[1]+"."+Number(k.slice(2)));
+      assert.deepEqual(new Set(study.words[i].evidence.grammar_witnesses),new Set(rules),study.id+" "+i);
+    }
     for (const w of study.words) {
       assert.equal(w.evidence.text_witness, study.id);
       if (w.root) {
