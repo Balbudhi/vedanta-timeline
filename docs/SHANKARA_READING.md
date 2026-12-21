@@ -24,6 +24,18 @@ On 21 December 2026 the nine public chapter pages were compared with both script
 | [chandogya-7](https://advaitasharada.sringeri.net/read/chandogya-bhashya/7/) | 154 | 27 | `a4dd334c8123a7624363ed3bcbef3b22a17aa094ff08d841ead484ea7d29bdce` |
 | [chandogya-8](https://advaitasharada.sringeri.net/read/chandogya-bhashya/8/) | 159 | 30 | `15c965f3fca8efd83d97dbd202a0c494eb0e79231d322695db532fcea0b91872` |
 
+## How to read the English
+
+The short reading gives the argument at the passage. The expanded note follows the reasoning, including objections and later glosses. Where Sri Aurobindo reads an Upaniṣadic verse differently, the interpretation being explained here remains Śaṅkara’s. For example, at Chāndogya 1.2.9 Śaṅkara specifies the group of sense powers. The English follows his explanation. At Īśā 17 his [parallel commentary on Bṛhadāraṇyaka 5.15.1](https://advaitasharada.sringeri.net/read/brihadaranyaka-bhashya/5/#BR_C05_S15_V01_B01) clarifies why the prayer to the Fire addresses the power of resolve.
+
+Three distinctions guide the reading.
+
+- **Life and its instruments.** Compare CWSA 18, *Kena and Other Upanishads*, pp. 18–21 and 63–66, and CWSA 28, *Letters on Yoga I*, pp. 168–70 and 177. The breath, the supporting life-energy, the powers of the senses and the movements of desire have different functions. The local argument determines which sense of *prāṇa* is in play. The word “mind” can indicate an instrument or, in the illustration of the tethered bird at 6.8.2, the living individual who uses it.
+- **Knowledge by identity.** Compare [*The Life Divine*, Book II, chapter X](https://library.sriaurobindoashram.org/sriaurobindo/cwsa21_22/chapter/39/). At 6.16.3 the hearer finds the truth of his own being in the teaching. At 7.24–26 seeing no other and seeing all as Self belong to one sequence. At 8.12.5 the divine eye is explained through Śaṅkara’s account of mind and its range. Use of this vocabulary assigns no particular plane of consciousness to the knower.
+- **Becoming and power.** At 6.3.2 the renewed contemplation has an aim within the account of manifestation. The [commentary on Brahmasūtra II.1.33](https://advaitasharada.sringeri.net/read/brahmasutra-bhashya/2/#BS_C02_S01_V33_B1) asks whether the fulfilled Lord has anything to gain and explains why scripture teaches creation. Read II.1.14, 18, 22, 24 and 31 together with II.2.7. Compare Sri Aurobindo on [manifestation, p. 348](https://library.sriaurobindoashram.org/sriaurobindo/cwsa21_22/chapter/31/) and [differentiation in full knowledge, pp. 155–60](https://library.sriaurobindoashram.org/sriaurobindo/cwsa21_22/chapter/16/). The comparison raises a question about the meaning of expression without separation. Aurobindo’s account of Supermind is his own.
+
+The English review covered all 230 sections. It preserved the source rows, both scripts, the linked glosses, citation keys and passage boundaries. Source references in this essay are selective.
+
 ## Corrections
 
 | Source ID | Received | Reading used | Basis |
