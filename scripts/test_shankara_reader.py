@@ -78,7 +78,7 @@ with sync_playwright() as driver:
     expect(closing.locator(".ix-en .we.hi").first).to_have_text("that has it for its basis")
     page.keyboard.press("Escape")
     page.goto(home + "/chandogya-1/1.1.5", wait_until="domcontentloaded")
-    opening = study.locator(",".join(f'[data-source^="Ch_C01_S{n:02d}_"]' for n in range(1,6)))
+    opening = study.locator(",".join(f'[data-source^="Ch_C01_S{n:02d}_"]' for n in range(1,7)))
     expect(opening.locator(".sa-pair")).to_have_count(0)
     quote = study.locator('[data-source="Ch_C01_S01_V07_B01"]')
     becomes = quote.locator(".ix-pada .w").filter(has_text="bhavati").last
@@ -144,6 +144,17 @@ with sync_playwright() as driver:
     expect(assent.locator(".ix-en .we.hi")).to_have_text("goes along")
     expect(assent.locator(".ix-deva .wsg.hi")).to_contain_text("स्वरन्नेपि")
     page.keyboard.press("Escape")
+    # Two uses of the same noun play different roles in the comparison.
+    lotus = study.locator('[data-source="Ch_C01_S06_V07_B01"]')
+    seats = lotus.locator(".ix-pada").get_by_text("kapyāsaḥ", exact=True)
+    expect(seats).to_have_count(2)
+    for token, phrase in [(seats.first, "Kapyāsa"), (seats.last, "that seat")]:
+        token.scroll_into_view_if_needed()
+        page.wait_for_timeout(160)
+        token.click()
+        expect(page.locator(".wcard:visible")).to_contain_text("02.0011")
+        expect(lotus.locator(".ix-en .we.hi")).to_have_text(phrase)
+        page.keyboard.press("Escape")
     page.goto(home + "/isha/4", wait_until="domcontentloaded")
     wind = study.locator('[data-source="IS_C01_V04"] .ix-pada .w').filter(has_text="mātariśvā")
     wind.scroll_into_view_if_needed()

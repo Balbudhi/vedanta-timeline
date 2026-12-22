@@ -91,8 +91,30 @@ assert.ok(!instrument.aliases.includes("kāraṇa"), "cause opens the instrument
       assert.ok(p?.english.trim() && !/\uFFFD|\/Users\/|file:\/\//.test(p.english), id);
       seen.add(id);
       counts[frame ? "frames" : kind === "verse" ? "root" : "commentary"]++;
-      if (/^Ch_C01_S0[1-5]_/.test(id)) {
+      if (/^Ch_C01_S0[1-6]_/.test(id)) {
         assert.ok(p.words?.length, id + " needs a contextual study");
+        if (id === "Ch_C01_S06_V08_B01") {
+          for (const reading of ["ugdātā","udgīteti"]) {
+            assert.ok(p.words.some(w=>w.iast==="udgātā" && w.note?.includes(reading)), reading);
+          }
+        }
+        if (id === "Ch_C01_S06_V06_B01") {
+          const ocular = p.words.find(w=>w.iast==="cākṣuṣe");
+          assert.match(ocular.gloss,/person in the eye/i);
+          assert.match(ocular.note,/AC_C01_P0368/);
+        }
+        if (id === "Ch_C01_S06_V07_B01") {
+          const seat = p.words.find(w=>w.iast==="āsaḥ");
+          assert.equal(seat.dhatupatha.locus,"02.0011");
+          assert.ok(seat.evidence.grammar_witnesses.includes("Aṣṭādhyāyī 3.3.121"));
+          assert.equal(p.words.filter(w=>w.iast==="kapyāsaḥ").length,2);
+        }
+        if (id === "Ch_C01_S06_V05_B01") {
+          const darkness = p.words.find(w=>w.iast==="kārṣṇyam");
+          assert.ok(darkness.evidence.grammar_witnesses.includes("Aṣṭādhyāyī 5.1.123"));
+          assert.equal(darkness.stem,"kārṣṇya");
+          assert.match(darkness.gloss,/blackness/);
+        }
         if (id === "Ch_C01_S05_V03_B01") {
           const go = p.words.filter(w=>w.iast==="eti");
           assert.equal(go.length,2);
@@ -260,6 +282,12 @@ assert.ok(!instrument.aliases.includes("kāraṇa"), "cause opens the instrument
     }
     for (const w of study.words) {
       assert.equal(w.evidence.text_witness, study.id);
+      // Repeated stems such as eka + eka are legitimate. A doubled ending
+      // such as -ti + -ti in a third singular requires a different check.
+      for (let i=1;i<(w.parts?.length || 0);i++) {
+        const suffix = w.parts[i].form;
+        if (suffix.startsWith("-")) assert.notEqual(w.parts[i-1].form,suffix,study.id+" "+w.iast);
+      }
       if (w.stem?.endsWith("tṛ") && w.iast.endsWith("tā")) {
         assert.ok(!w.parts.some(piece=>piece.form==="-ḥ"), study.id+" "+w.iast+" has no final visarga");
       }
