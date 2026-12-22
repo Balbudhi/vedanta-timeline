@@ -1,0 +1,2622 @@
+[
+  {
+    "source": "Ch_C01_S04_V01_B01",
+    "sourceSHA256": "d9dc4521676d4d70f62fb90c08db5fb55d494c255385cc36d49f02334a3f4f30",
+    "segments": [
+      {
+        "sourceIndex": 0,
+        "text": "ओमित्येतत् ",
+        "iast": "omityetat ",
+        "word_indices": [
+          0,
+          1,
+          2
+        ],
+        "analysis": [
+          "om",
+          "iti",
+          "etat"
+        ]
+      },
+      {
+        "sourceIndex": 1,
+        "text": "इत्यादिप्रकृतस्याक्षरस्य ",
+        "iast": "ityādiprakṛtasyākṣarasya ",
+        "word_indices": [
+          3,
+          4,
+          5
+        ],
+        "analysis": [
+          "ityādi",
+          "prakṛtasya",
+          "akṣarasya"
+        ]
+      },
+      {
+        "sourceIndex": 2,
+        "text": "पुनरुपादानम् ",
+        "iast": "punarupādānam ",
+        "word_indices": [
+          6,
+          7
+        ],
+        "analysis": [
+          "punaḥ",
+          "upādānam"
+        ]
+      },
+      {
+        "sourceIndex": 3,
+        "text": "उद्गीथाक्षराद्युपासनान्तरितत्वादन्यत्र ",
+        "iast": "udgīthākṣarādyupāsanāntaritatvādanyatra ",
+        "word_indices": [
+          8,
+          9
+        ],
+        "analysis": [
+          "udgīthākṣarādyupāsanāntaritatvāt",
+          "anyatra"
+        ]
+      },
+      {
+        "sourceIndex": 4,
+        "text": "प्रसङ्गो ",
+        "iast": "prasaṅgo ",
+        "word_indices": [
+          10
+        ],
+        "analysis": [
+          "prasaṅgaḥ"
+        ]
+      },
+      {
+        "sourceIndex": 5,
+        "text": "मा ",
+        "iast": "mā ",
+        "word_indices": [
+          11
+        ],
+        "analysis": [
+          "mā"
+        ]
+      },
+      {
+        "sourceIndex": 6,
+        "text": "भूदित्येवमर्थम् ; ",
+        "iast": "bhūdityevamartham ; ",
+        "word_indices": [
+          12,
+          13,
+          14
+        ],
+        "analysis": [
+          "bhūt",
+          "iti",
+          "evamartham"
+        ]
+      },
+      {
+        "sourceIndex": 8,
+        "text": "प्रकृतस्यैवाक्षरस्यामृताभयगुणविशिष्टस्योपासनं ",
+        "iast": "prakṛtasyaivākṣarasyāmṛtābhayaguṇaviśiṣṭasyopāsanaṃ ",
+        "word_indices": [
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "analysis": [
+          "prakṛtasya",
+          "eva",
+          "akṣarasya",
+          "amṛtābhayaguṇaviśiṣṭasya",
+          "upāsanam"
+        ]
+      },
+      {
+        "sourceIndex": 9,
+        "text": "विधातव्यमित्यारम्भः । ",
+        "iast": "vidhātavyamityārambhaḥ . ",
+        "word_indices": [
+          20,
+          21,
+          22
+        ],
+        "analysis": [
+          "vidhātavyam",
+          "iti",
+          "ārambhaḥ"
+        ]
+      },
+      {
+        "sourceIndex": 11,
+        "text": "ओमित्यादि ",
+        "iast": "omityādi ",
+        "word_indices": [
+          23,
+          24
+        ],
+        "analysis": [
+          "om",
+          "ityādi"
+        ]
+      },
+      {
+        "sourceIndex": 12,
+        "text": "व्याख्यातम् ॥",
+        "iast": "vyākhyātam ..",
+        "word_indices": [
+          25
+        ],
+        "analysis": [
+          "vyākhyātam"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "root": null,
+        "rules": [
+          "11037",
+          "14057",
+          "24082"
+        ],
+        "i": 0,
+        "witnesses": [
+          "Gaṇapāṭha, cādi, under 1.4.57"
+        ]
+      },
+      {
+        "root": null,
+        "rules": [
+          "11037",
+          "14057",
+          "24082",
+          "61077"
+        ],
+        "i": 1,
+        "witnesses": [
+          "Gaṇapāṭha, cādi, under 1.4.57"
+        ]
+      },
+      {
+        "root": null,
+        "rules": [
+          "41002",
+          "23002",
+          "71023",
+          "84056"
+        ],
+        "i": 2
+      },
+      {
+        "root": null,
+        "rules": [
+          "22024",
+          "71023",
+          "61077",
+          "41002",
+          "23046"
+        ],
+        "i": 3
+      },
+      {
+        "root": {
+          "form": "√kṛ",
+          "gana": "tanādi (8)",
+          "pada": "ubhayapada",
+          "gloss": "do, make",
+          "dhatupatha": {
+            "locus": "08.0010",
+            "aupadeshika_devanagari": "डुकृञ्",
+            "artha_sanskrit": "करणे"
+          }
+        },
+        "rules": [
+          "71012",
+          "11026",
+          "32102",
+          "34070",
+          "72011",
+          "41002",
+          "23050",
+          "61101"
+        ],
+        "i": 4
+      },
+      {
+        "root": {
+          "form": "√aś",
+          "gana": "svādi (5)",
+          "pada": "ātmanepada",
+          "gloss": "pervade, reach",
+          "dhatupatha": {
+            "locus": "05.0020",
+            "aupadeshika_devanagari": "अशूँ",
+            "artha_sanskrit": "व्याप्तौ सङ्घाते च"
+          }
+        },
+        "rules": [
+          "41002",
+          "23050",
+          "71012",
+          "82036",
+          "82041",
+          "83059"
+        ],
+        "i": 5,
+        "witnesses": [
+          "Uṇādipāṭha 3.70, akṣaram.",
+          "AC_C01_P0306"
+        ]
+      },
+      {
+        "root": null,
+        "rules": [
+          "24082",
+          "83015",
+          "14057",
+          "11037"
+        ],
+        "i": 6
+      },
+      {
+        "root": {
+          "form": "√dā",
+          "gana": "juhotyādi (3)",
+          "pada": "ubhayapada",
+          "gloss": "give",
+          "dhatupatha": {
+            "locus": "03.0010",
+            "aupadeshika_devanagari": "डुदाञ्",
+            "artha_sanskrit": "दाने"
+          }
+        },
+        "rules": [
+          "14059",
+          "33115",
+          "71001",
+          "61101",
+          "71024",
+          "61107",
+          "41002",
+          "23046"
+        ],
+        "i": 7
+      },
+      {
+        "root": {
+          "form": "√ās",
+          "gana": "adādi (2)",
+          "pada": "ātmanepada",
+          "gloss": "sit, stay",
+          "dhatupatha": {
+            "locus": "02.0011",
+            "aupadeshika_devanagari": "आसँ",
+            "artha_sanskrit": "उपवेशने"
+          }
+        },
+        "rules": [
+          "22008",
+          "33115",
+          "71001",
+          "51119",
+          "61101",
+          "61077",
+          "71012",
+          "23025",
+          "82039",
+          "41002"
+        ],
+        "i": 8,
+        "witnesses": [
+          "AC_C01_P0307"
+        ]
+      },
+      {
+        "root": null,
+        "rules": [
+          "53010",
+          "11038",
+          "24082"
+        ],
+        "i": 9
+      },
+      {
+        "root": {
+          "form": "√sañj",
+          "gana": "bhvādi (1)",
+          "pada": "parasmaipada",
+          "gloss": "attach, come into contact",
+          "dhatupatha": {
+            "locus": "01.1142",
+            "aupadeshika_devanagari": "षन्जँ",
+            "artha_sanskrit": "सङ्गे"
+          }
+        },
+        "rules": [
+          "61064",
+          "33018",
+          "73052",
+          "83024",
+          "84058",
+          "82066",
+          "61114",
+          "61087",
+          "41002",
+          "23046"
+        ],
+        "i": 10
+      },
+      {
+        "root": null,
+        "rules": [
+          "24082",
+          "33175",
+          "14057",
+          "11037"
+        ],
+        "i": 11
+      },
+      {
+        "root": {
+          "form": "√bhū",
+          "gana": "bhvādi (1)",
+          "pada": "parasmaipada",
+          "gloss": "be, become",
+          "dhatupatha": {
+            "locus": "01.0001",
+            "aupadeshika_devanagari": "भू",
+            "artha_sanskrit": "सत्तायाम्"
+          }
+        },
+        "rules": [
+          "33175",
+          "64074",
+          "31043",
+          "31044",
+          "24077",
+          "73088",
+          "34100",
+          "82039",
+          "34078",
+          "14101",
+          "14102"
+        ],
+        "i": 12,
+        "witnesses": [
+          "Kāśikā 2.4.77 and 7.3.88, abhūt. Compare 6.4.74 after mā."
+        ]
+      },
+      {
+        "root": null,
+        "rules": [
+          "24082",
+          "61077",
+          "14057",
+          "11037"
+        ],
+        "i": 13
+      },
+      {
+        "root": null,
+        "rules": [
+          "22024",
+          "71024",
+          "61107",
+          "41002",
+          "23046"
+        ],
+        "i": 14
+      },
+      {
+        "root": {
+          "form": "√kṛ",
+          "gana": "tanādi (8)",
+          "pada": "ubhayapada",
+          "gloss": "do, make",
+          "dhatupatha": {
+            "locus": "08.0010",
+            "aupadeshika_devanagari": "डुकृञ्",
+            "artha_sanskrit": "करणे"
+          }
+        },
+        "rules": [
+          "71012",
+          "11026",
+          "32102",
+          "34070",
+          "72011",
+          "41002",
+          "23050",
+          "61088"
+        ],
+        "i": 15
+      },
+      {
+        "root": null,
+        "rules": [
+          "24082",
+          "61101",
+          "14057",
+          "11037"
+        ],
+        "i": 16
+      },
+      {
+        "root": {
+          "form": "√aś",
+          "gana": "svādi (5)",
+          "pada": "ātmanepada",
+          "gloss": "pervade, reach",
+          "dhatupatha": {
+            "locus": "05.0020",
+            "aupadeshika_devanagari": "अशूँ",
+            "artha_sanskrit": "व्याप्तौ सङ्घाते च"
+          }
+        },
+        "rules": [
+          "41002",
+          "23050",
+          "71012",
+          "82036",
+          "82041",
+          "83059",
+          "61101"
+        ],
+        "i": 17,
+        "witnesses": [
+          "Uṇādipāṭha 3.70, aśeḥ saraḥ."
+        ]
+      },
+      {
+        "root": {
+          "form": "√śiṣ",
+          "gana": "rudhādi (7)",
+          "pada": "parasmaipada",
+          "gloss": "distinguish",
+          "dhatupatha": {
+            "locus": "07.0014",
+            "aupadeshika_devanagari": "शिषॢँ",
+            "artha_sanskrit": "विशेषणे"
+          }
+        },
+        "rules": [
+          "22029",
+          "22008",
+          "21032",
+          "32102",
+          "34070",
+          "84041",
+          "71012",
+          "61101",
+          "61087",
+          "41002",
+          "23050"
+        ],
+        "i": 18
+      },
+      {
+        "root": {
+          "form": "√ās",
+          "gana": "adādi (2)",
+          "pada": "ātmanepada",
+          "gloss": "sit, stay",
+          "dhatupatha": {
+            "locus": "02.0011",
+            "aupadeshika_devanagari": "आसँ",
+            "artha_sanskrit": "उपवेशने"
+          }
+        },
+        "rules": [
+          "33115",
+          "71001",
+          "61101",
+          "71024",
+          "61107",
+          "83023",
+          "41002",
+          "23046"
+        ],
+        "i": 19
+      },
+      {
+        "root": {
+          "form": "√dhā",
+          "gana": "juhotyādi (3)",
+          "pada": "ubhayapada",
+          "gloss": "place, establish",
+          "dhatupatha": {
+            "locus": "03.0011",
+            "aupadeshika_devanagari": "डुधाञ्",
+            "artha_sanskrit": "धारणपोषणयोः"
+          }
+        },
+        "rules": [
+          "14059",
+          "31096",
+          "34070",
+          "72010",
+          "71024",
+          "61107",
+          "41002",
+          "23046"
+        ],
+        "i": 20
+      },
+      {
+        "root": null,
+        "rules": [
+          "24082",
+          "61077",
+          "14057",
+          "11037"
+        ],
+        "i": 21
+      },
+      {
+        "root": {
+          "form": "√rabh",
+          "gana": "bhvādi (1)",
+          "pada": "ātmanepada",
+          "gloss": "take hold, begin",
+          "dhatupatha": {
+            "locus": "01.1129",
+            "aupadeshika_devanagari": "रभँ",
+            "artha_sanskrit": "राभस्ये"
+          }
+        },
+        "rules": [
+          "14059",
+          "33018",
+          "71063",
+          "83024",
+          "84058",
+          "82066",
+          "83015",
+          "41002",
+          "23046"
+        ],
+        "i": 22,
+        "witnesses": [
+          "AC_C01_P0308",
+          "Kāśikā 7.1.63, ārambho vartate."
+        ]
+      },
+      {
+        "root": null,
+        "rules": [
+          "11037",
+          "14057",
+          "24082"
+        ],
+        "i": 23,
+        "witnesses": [
+          "Gaṇapāṭha, cādi, under 1.4.57"
+        ]
+      },
+      {
+        "root": null,
+        "rules": [
+          "22024",
+          "71023",
+          "61077",
+          "41002",
+          "23046"
+        ],
+        "i": 24
+      },
+      {
+        "root": {
+          "form": "√khyā",
+          "gana": "adādi (2)",
+          "pada": "parasmaipada",
+          "gloss": "state, tell",
+          "dhatupatha": {
+            "locus": "02.0055",
+            "aupadeshika_devanagari": "ख्या",
+            "artha_sanskrit": "प्रकथने"
+          }
+        },
+        "rules": [
+          "14059",
+          "61077",
+          "32102",
+          "34070",
+          "71024",
+          "61107",
+          "24054",
+          "41002",
+          "23046"
+        ],
+        "i": 25,
+        "witnesses": [
+          "AC_C01_P0309",
+          "Dhātupāṭha 02.0055. Compare 02.0007 with Aṣṭādhyāyī 2.4.54."
+        ]
+      }
+    ],
+    "grammar": {
+      "11026": "क्तक्तवतू निष्ठा",
+      "11037": "स्वरादिनिपातमव्ययम्",
+      "11038": "तद्धितश्चासर्वविभक्तिः",
+      "14057": "चादयोऽसत्त्वे",
+      "14059": "उपसर्गाः क्रियायोगे",
+      "14101": "तिङस्त्रीणि त्रीणि प्रथममध्यमोत्तमाः",
+      "14102": "तान्येकवचनद्विवचनबहुवचनान्येकशः",
+      "21032": "कर्तृकरणे कृता बहुलम्",
+      "22008": "षष्ठी",
+      "22024": "अनेकमन्यपदार्थे",
+      "22029": "चार्थे द्वन्द्वः",
+      "23002": "कर्मणि द्वितीया",
+      "23025": "विभाषा गुणेऽस्त्रियाम्",
+      "23046": "प्रातिपदिकार्थलिङ्गपरिमाणवचनमात्रे प्रथमा",
+      "23050": "षष्ठी शेषे",
+      "24054": "चक्षिङः ख्याञ्",
+      "24077": "गातिस्थाघुपाभूभ्यः सिचः परस्मैपदेषु",
+      "24082": "अव्ययादाप्सुपः",
+      "31043": "च्लि लुङि",
+      "31044": "च्लेः सिच्",
+      "31096": "तव्यत्तव्यानीयरः",
+      "32102": "निष्ठा",
+      "33018": "भावे",
+      "33115": "ल्युट् च",
+      "33175": "माङि लुङ्",
+      "34070": "तयोरेव कृत्यक्तखलर्थाः",
+      "34078": "तिप्तस्झिसिप्थस्थमिब्वस्मस् तातांझथासाथांध्वमिड्वहिमहिङ्",
+      "34100": "इतश्च",
+      "41002": "स्वौजसमौट्छष्टाभ्याम्भिस्ङेभ्याम्भ्यस्ङसिभ्याम्भ्यस्ङसोसाङ्ङ्योस्सुप्",
+      "51119": "तस्य भावस्त्वतलौ",
+      "53010": "सप्तम्यास्त्रल्",
+      "61064": "धात्वादेः षः सः",
+      "61077": "इको यणचि",
+      "61087": "आद्गुणः",
+      "61088": "वृद्धिरेचि",
+      "61101": "अकः सवर्णे दीर्घः",
+      "61107": "अमि पूर्वः",
+      "61114": "हशि च",
+      "64074": "न माङ्योगे",
+      "71001": "युवोरनाकौ",
+      "71012": "टाङसिङसामिनात्स्याः",
+      "71023": "स्वमोर्नपुंसकात्",
+      "71024": "अतोऽम्",
+      "71063": "रभेरशब्लिटोः",
+      "72010": "एकाच उपदेशेऽनुदात्तात्",
+      "72011": "श्र्युकः किति",
+      "73052": "चजोः कु घिण्ण्यतोः",
+      "73088": "भूसुवोस्तिङि",
+      "82036": "व्रश्चभ्रस्जसृजमृजयजराजभ्राजच्छशां षः",
+      "82039": "झलां जशोऽन्ते",
+      "82041": "षढोः कः सि",
+      "82066": "ससजुषो रुः",
+      "83015": "खरवसानयोर्विसर्जनीयः",
+      "83023": "मोऽनुस्वारः",
+      "83024": "नश्चापदान्तस्य झलि",
+      "83059": "आदेशप्रत्यययोः",
+      "84041": "ष्टुना ष्टुः",
+      "84056": "वाऽवसाने",
+      "84058": "अनुस्वारस्य ययि परसवर्णः"
+    },
+    "roots": {
+      "kṛ": {
+        "form": "√kṛ",
+        "gana": "tanādi (8)",
+        "pada": "ubhayapada",
+        "gloss": "do, make",
+        "dhatupatha": {
+          "locus": "08.0010",
+          "aupadeshika_devanagari": "डुकृञ्",
+          "artha_sanskrit": "करणे"
+        }
+      },
+      "aś": {
+        "form": "√aś",
+        "gana": "svādi (5)",
+        "pada": "ātmanepada",
+        "gloss": "pervade, reach",
+        "dhatupatha": {
+          "locus": "05.0020",
+          "aupadeshika_devanagari": "अशूँ",
+          "artha_sanskrit": "व्याप्तौ सङ्घाते च"
+        }
+      },
+      "dā": {
+        "form": "√dā",
+        "gana": "juhotyādi (3)",
+        "pada": "ubhayapada",
+        "gloss": "give",
+        "dhatupatha": {
+          "locus": "03.0010",
+          "aupadeshika_devanagari": "डुदाञ्",
+          "artha_sanskrit": "दाने"
+        }
+      },
+      "ās": {
+        "form": "√ās",
+        "gana": "adādi (2)",
+        "pada": "ātmanepada",
+        "gloss": "sit, stay",
+        "dhatupatha": {
+          "locus": "02.0011",
+          "aupadeshika_devanagari": "आसँ",
+          "artha_sanskrit": "उपवेशने"
+        }
+      },
+      "sañj": {
+        "form": "√sañj",
+        "gana": "bhvādi (1)",
+        "pada": "parasmaipada",
+        "gloss": "attach, come into contact",
+        "dhatupatha": {
+          "locus": "01.1142",
+          "aupadeshika_devanagari": "षन्जँ",
+          "artha_sanskrit": "सङ्गे"
+        }
+      },
+      "bhū": {
+        "form": "√bhū",
+        "gana": "bhvādi (1)",
+        "pada": "parasmaipada",
+        "gloss": "be, become",
+        "dhatupatha": {
+          "locus": "01.0001",
+          "aupadeshika_devanagari": "भू",
+          "artha_sanskrit": "सत्तायाम्"
+        }
+      },
+      "śiṣ": {
+        "form": "√śiṣ",
+        "gana": "rudhādi (7)",
+        "pada": "parasmaipada",
+        "gloss": "distinguish",
+        "dhatupatha": {
+          "locus": "07.0014",
+          "aupadeshika_devanagari": "शिषॢँ",
+          "artha_sanskrit": "विशेषणे"
+        }
+      },
+      "dhā": {
+        "form": "√dhā",
+        "gana": "juhotyādi (3)",
+        "pada": "ubhayapada",
+        "gloss": "place, establish",
+        "dhatupatha": {
+          "locus": "03.0011",
+          "aupadeshika_devanagari": "डुधाञ्",
+          "artha_sanskrit": "धारणपोषणयोः"
+        }
+      },
+      "rabh": {
+        "form": "√rabh",
+        "gana": "bhvādi (1)",
+        "pada": "ātmanepada",
+        "gloss": "take hold, begin",
+        "dhatupatha": {
+          "locus": "01.1129",
+          "aupadeshika_devanagari": "रभँ",
+          "artha_sanskrit": "राभस्ये"
+        }
+      },
+      "khyā": {
+        "form": "√khyā",
+        "gana": "adādi (2)",
+        "pada": "parasmaipada",
+        "gloss": "state, tell",
+        "dhatupatha": {
+          "locus": "02.0055",
+          "aupadeshika_devanagari": "ख्या",
+          "artha_sanskrit": "प्रकथने"
+        }
+      }
+    }
+  },
+  {
+    "source": "Ch_C01_S04_V02_B01",
+    "sourceSHA256": "55b63e3a811cdae980c84fefa09a761d1409df627f8813361ee7cd9edbe934a2",
+    "segments": [
+      {
+        "sourceIndex": 0,
+        "text": "देवा ",
+        "iast": "devā ",
+        "word_indices": [
+          0
+        ],
+        "analysis": [
+          "devāḥ"
+        ]
+      },
+      {
+        "sourceIndex": 1,
+        "text": "वै ",
+        "iast": "vai ",
+        "word_indices": [
+          1
+        ],
+        "analysis": [
+          "vai"
+        ]
+      },
+      {
+        "sourceIndex": 2,
+        "text": "मृत्योः ",
+        "iast": "mṛtyoḥ ",
+        "word_indices": [
+          2
+        ],
+        "analysis": [
+          "mṛtyoḥ"
+        ]
+      },
+      {
+        "sourceIndex": 3,
+        "text": "मारकात् ",
+        "iast": "mārakāt ",
+        "word_indices": [
+          3
+        ],
+        "analysis": [
+          "mārakāt"
+        ]
+      },
+      {
+        "sourceIndex": 4,
+        "text": "बिभ्यतः ",
+        "iast": "bibhyataḥ ",
+        "word_indices": [
+          4
+        ],
+        "analysis": [
+          "bibhyataḥ"
+        ]
+      },
+      {
+        "sourceIndex": 5,
+        "text": "किं ",
+        "iast": "kiṃ ",
+        "word_indices": [
+          5
+        ],
+        "analysis": [
+          "kim"
+        ]
+      },
+      {
+        "sourceIndex": 6,
+        "text": "कृतवन्त ",
+        "iast": "kṛtavanta ",
+        "word_indices": [
+          6
+        ],
+        "analysis": [
+          "kṛtavantaḥ"
+        ]
+      },
+      {
+        "sourceIndex": 7,
+        "text": "इति, ",
+        "iast": "iti, ",
+        "word_indices": [
+          7
+        ],
+        "analysis": [
+          "iti"
+        ]
+      },
+      {
+        "sourceIndex": 8,
+        "text": "उच्यते — ",
+        "iast": "ucyate — ",
+        "word_indices": [
+          8
+        ],
+        "analysis": [
+          "ucyate"
+        ]
+      },
+      {
+        "sourceIndex": 10,
+        "text": "त्रयीं ",
+        "iast": "trayīṃ ",
+        "word_indices": [
+          9
+        ],
+        "analysis": [
+          "trayīm"
+        ]
+      },
+      {
+        "sourceIndex": 11,
+        "text": "विद्यां ",
+        "iast": "vidyāṃ ",
+        "word_indices": [
+          10
+        ],
+        "analysis": [
+          "vidyām"
+        ]
+      },
+      {
+        "sourceIndex": 12,
+        "text": "त्रयीविहितं ",
+        "iast": "trayīvihitaṃ ",
+        "word_indices": [
+          11
+        ],
+        "analysis": [
+          "trayīvihitam"
+        ]
+      },
+      {
+        "sourceIndex": 13,
+        "text": "कर्म ",
+        "iast": "karma ",
+        "word_indices": [
+          12
+        ],
+        "analysis": [
+          "karma"
+        ]
+      },
+      {
+        "sourceIndex": 14,
+        "text": "प्राविशन् ",
+        "iast": "prāviśan ",
+        "word_indices": [
+          13
+        ],
+        "analysis": [
+          "prāviśan"
+        ]
+      },
+      {
+        "sourceIndex": 15,
+        "text": "प्रविष्टवन्तः, ",
+        "iast": "praviṣṭavantaḥ, ",
+        "word_indices": [
+          14
+        ],
+        "analysis": [
+          "praviṣṭavantaḥ"
+        ]
+      },
+      {
+        "sourceIndex": 16,
+        "text": "वैदिकं ",
+        "iast": "vaidikaṃ ",
+        "word_indices": [
+          15
+        ],
+        "analysis": [
+          "vaidikam"
+        ]
+      },
+      {
+        "sourceIndex": 17,
+        "text": "कर्म ",
+        "iast": "karma ",
+        "word_indices": [
+          16
+        ],
+        "analysis": [
+          "karma"
+        ]
+      },
+      {
+        "sourceIndex": 18,
+        "text": "प्रारब्धवन्त ",
+        "iast": "prārabdhavanta ",
+        "word_indices": [
+          17
+        ],
+        "analysis": [
+          "prārabdhavantaḥ"
+        ]
+      },
+      {
+        "sourceIndex": 19,
+        "text": "इत्यर्थः, ",
+        "iast": "ityarthaḥ, ",
+        "word_indices": [
+          18,
+          19
+        ],
+        "analysis": [
+          "iti",
+          "arthaḥ"
+        ]
+      },
+      {
+        "sourceIndex": 20,
+        "text": "तत् ",
+        "iast": "tat ",
+        "word_indices": [
+          20
+        ],
+        "analysis": [
+          "tat"
+        ]
+      },
+      {
+        "sourceIndex": 21,
+        "text": "मृत्योस्त्राणं ",
+        "iast": "mṛtyostrāṇaṃ ",
+        "word_indices": [
+          21,
+          22
+        ],
+        "analysis": [
+          "mṛtyoḥ",
+          "trāṇam"
+        ]
+      },
+      {
+        "sourceIndex": 22,
+        "text": "मन्यमानाः । ",
+        "iast": "manyamānāḥ . ",
+        "word_indices": [
+          23
+        ],
+        "analysis": [
+          "manyamānāḥ"
+        ]
+      },
+      {
+        "sourceIndex": 24,
+        "text": "किञ्च, ",
+        "iast": "kiñca, ",
+        "word_indices": [
+          24,
+          25
+        ],
+        "analysis": [
+          "kim",
+          "ca"
+        ]
+      },
+      {
+        "sourceIndex": 25,
+        "text": "ते ",
+        "iast": "te ",
+        "word_indices": [
+          26
+        ],
+        "analysis": [
+          "te"
+        ]
+      },
+      {
+        "sourceIndex": 26,
+        "text": "कर्मण्यविनियुक्तैः ",
+        "iast": "karmaṇyaviniyuktaiḥ ",
+        "word_indices": [
+          27,
+          28
+        ],
+        "analysis": [
+          "karmaṇi",
+          "aviniyuktaiḥ"
+        ]
+      },
+      {
+        "sourceIndex": 27,
+        "text": "छन्दोभिः ",
+        "iast": "chandobhiḥ ",
+        "word_indices": [
+          29
+        ],
+        "analysis": [
+          "chandobhiḥ"
+        ]
+      },
+      {
+        "sourceIndex": 28,
+        "text": "मन्त्रैः ",
+        "iast": "mantraiḥ ",
+        "word_indices": [
+          30
+        ],
+        "analysis": [
+          "mantraiḥ"
+        ]
+      },
+      {
+        "sourceIndex": 29,
+        "text": "जपहोमादि ",
+        "iast": "japahomādi ",
+        "word_indices": [
+          31
+        ],
+        "analysis": [
+          "japahomādi"
+        ]
+      },
+      {
+        "sourceIndex": 30,
+        "text": "कुर्वन्तः ",
+        "iast": "kurvantaḥ ",
+        "word_indices": [
+          32
+        ],
+        "analysis": [
+          "kurvantaḥ"
+        ]
+      },
+      {
+        "sourceIndex": 31,
+        "text": "आत्मानं ",
+        "iast": "ātmānaṃ ",
+        "word_indices": [
+          33
+        ],
+        "analysis": [
+          "ātmānam"
+        ]
+      },
+      {
+        "sourceIndex": 32,
+        "text": "कर्मान्तरेष्वच्छादयन् ",
+        "iast": "karmāntareṣvacchādayan ",
+        "word_indices": [
+          34,
+          35
+        ],
+        "analysis": [
+          "karmāntareṣu",
+          "acchādayan"
+        ]
+      },
+      {
+        "sourceIndex": 33,
+        "text": "छादितवन्तः । ",
+        "iast": "chāditavantaḥ . ",
+        "word_indices": [
+          36
+        ],
+        "analysis": [
+          "chāditavantaḥ"
+        ]
+      },
+      {
+        "sourceIndex": 35,
+        "text": "यत् ",
+        "iast": "yat ",
+        "word_indices": [
+          37
+        ],
+        "analysis": [
+          "yat"
+        ]
+      },
+      {
+        "sourceIndex": 36,
+        "text": "यस्मात् ",
+        "iast": "yasmāt ",
+        "word_indices": [
+          38
+        ],
+        "analysis": [
+          "yasmāt"
+        ]
+      },
+      {
+        "sourceIndex": 37,
+        "text": "एभिः ",
+        "iast": "ebhiḥ ",
+        "word_indices": [
+          39
+        ],
+        "analysis": [
+          "ebhiḥ"
+        ]
+      },
+      {
+        "sourceIndex": 38,
+        "text": "मन्त्रैः ",
+        "iast": "mantraiḥ ",
+        "word_indices": [
+          40
+        ],
+        "analysis": [
+          "mantraiḥ"
+        ]
+      },
+      {
+        "sourceIndex": 39,
+        "text": "अच्छादयन् , ",
+        "iast": "acchādayan , ",
+        "word_indices": [
+          41
+        ],
+        "analysis": [
+          "acchādayan"
+        ]
+      },
+      {
+        "sourceIndex": 41,
+        "text": "तत् ",
+        "iast": "tat ",
+        "word_indices": [
+          42
+        ],
+        "analysis": [
+          "tat"
+        ]
+      },
+      {
+        "sourceIndex": 42,
+        "text": "तस्मात् ",
+        "iast": "tasmāt ",
+        "word_indices": [
+          43
+        ],
+        "analysis": [
+          "tasmāt"
+        ]
+      },
+      {
+        "sourceIndex": 43,
+        "text": "छन्दसां ",
+        "iast": "chandasāṃ ",
+        "word_indices": [
+          44
+        ],
+        "analysis": [
+          "chandasām"
+        ]
+      },
+      {
+        "sourceIndex": 44,
+        "text": "मन्त्राणां ",
+        "iast": "mantrāṇāṃ ",
+        "word_indices": [
+          45
+        ],
+        "analysis": [
+          "mantrāṇām"
+        ]
+      },
+      {
+        "sourceIndex": 45,
+        "text": "छादनात् ",
+        "iast": "chādanāt ",
+        "word_indices": [
+          46
+        ],
+        "analysis": [
+          "chādanāt"
+        ]
+      },
+      {
+        "sourceIndex": 46,
+        "text": "छन्दस्त्वं ",
+        "iast": "chandastvaṃ ",
+        "word_indices": [
+          47
+        ],
+        "analysis": [
+          "chandastvam"
+        ]
+      },
+      {
+        "sourceIndex": 47,
+        "text": "प्रसिद्धमेव ॥",
+        "iast": "prasiddhameva ..",
+        "word_indices": [
+          48,
+          49
+        ],
+        "analysis": [
+          "prasiddham",
+          "eva"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "root": {
+          "form": "√div",
+          "gana": "divādi (4)",
+          "pada": "parasmaipada",
+          "gloss": "shine, play",
+          "dhatupatha": {
+            "locus": "04.0001",
+            "aupadeshika_devanagari": "दिवुँ",
+            "artha_sanskrit": "क्रीडाविजिगीषाव्यवहारद्युतिस्तुतिमोदमदस्वप्नकान्तिगतिषु"
+          }
+        },
+        "rules": [
+          "41002",
+          "23046",
+          "61102",
+          "31134",
+          "73086",
+          "82066",
+          "83017",
+          "83022"
+        ],
+        "i": 0,
+        "witnesses": [
+          "Ānandagiri AC_C01_P0156–57, Dhātupradīpa 979 and XML 981."
+        ]
+      },
+      {
+        "root": null,
+        "rules": [
+          "24082",
+          "14057",
+          "11037"
+        ],
+        "i": 1
+      },
+      {
+        "root": {
+          "form": "√mṛ",
+          "gana": "tudādi (6)",
+          "pada": "ātmanepada",
+          "gloss": "die",
+          "dhatupatha": {
+            "locus": "06.0139",
+            "aupadeshika_devanagari": "मृङ्",
+            "artha_sanskrit": "प्राणत्यागे"
+          }
+        },
+        "rules": [
+          "14025",
+          "14007",
+          "73111",
+          "61110",
+          "82066",
+          "83015",
+          "41002",
+          "23028"
+        ],
+        "i": 2,
+        "witnesses": [
+          "Uṇādipāṭha 3.21, mṛtyuḥ.",
+          "Dhātupradīpa, mṛ, line 1313."
+        ]
+      },
+      {
+        "root": {
+          "form": "√mṛ",
+          "gana": "tudādi (6)",
+          "pada": "ātmanepada",
+          "gloss": "die",
+          "dhatupatha": {
+            "locus": "06.0139",
+            "aupadeshika_devanagari": "मृङ्",
+            "artha_sanskrit": "प्राणत्यागे"
+          }
+        },
+        "rules": [
+          "31026",
+          "72115",
+          "11051",
+          "64051",
+          "31133",
+          "71001",
+          "71012",
+          "61101",
+          "14025",
+          "41002",
+          "23028"
+        ],
+        "i": 3
+      },
+      {
+        "root": {
+          "form": "√bhī",
+          "gana": "juhotyādi (3)",
+          "pada": "parasmaipada",
+          "gloss": "fear",
+          "dhatupatha": {
+            "locus": "03.0002",
+            "aupadeshika_devanagari": "ञिभी",
+            "artha_sanskrit": "भये"
+          }
+        },
+        "rules": [
+          "32124",
+          "32126",
+          "24075",
+          "61010",
+          "74059",
+          "84054",
+          "64082",
+          "71078",
+          "82066",
+          "83015",
+          "41002",
+          "23046"
+        ],
+        "i": 4,
+        "witnesses": [
+          "Dhātupradīpa, bhī, line 939, bibhyati.",
+          "Kāśikā 7.1.78, dadataḥ and dadhataḥ."
+        ]
+      },
+      {
+        "root": null,
+        "rules": [
+          "71023",
+          "83023",
+          "41002",
+          "23002"
+        ],
+        "i": 5
+      },
+      {
+        "root": {
+          "form": "√kṛ",
+          "gana": "tanādi (8)",
+          "pada": "ubhayapada",
+          "gloss": "do, make",
+          "dhatupatha": {
+            "locus": "08.0010",
+            "aupadeshika_devanagari": "डुकृञ्",
+            "artha_sanskrit": "करणे"
+          }
+        },
+        "rules": [
+          "11026",
+          "32102",
+          "34067",
+          "71070",
+          "82066",
+          "41002",
+          "23046",
+          "83017",
+          "83019"
+        ],
+        "i": 6
+      },
+      {
+        "root": null,
+        "rules": [
+          "24082",
+          "14057",
+          "11037"
+        ],
+        "i": 7
+      },
+      {
+        "root": {
+          "form": "√vac",
+          "gana": "adādi (2)",
+          "pada": "parasmaipada",
+          "gloss": "speak, say",
+          "dhatupatha": {
+            "locus": "02.0058",
+            "aupadeshika_devanagari": "वचँ",
+            "artha_sanskrit": "परिभाषणे"
+          }
+        },
+        "rules": [
+          "13013",
+          "32123",
+          "31067",
+          "34078",
+          "34079",
+          "61015",
+          "61108"
+        ],
+        "i": 8
+      },
+      {
+        "root": null,
+        "rules": [
+          "52042",
+          "52043",
+          "41015",
+          "64148",
+          "61107",
+          "83023",
+          "41002",
+          "23002"
+        ],
+        "i": 9
+      },
+      {
+        "root": {
+          "form": "√vid",
+          "gana": "adādi (2)",
+          "pada": "parasmaipada",
+          "gloss": "know",
+          "dhatupatha": {
+            "locus": "02.0059",
+            "aupadeshika_devanagari": "विदँ",
+            "artha_sanskrit": "ज्ञाने"
+          }
+        },
+        "rules": [
+          "33099",
+          "41004",
+          "61101",
+          "61107",
+          "83023",
+          "41002",
+          "23002"
+        ],
+        "i": 10,
+        "witnesses": [
+          "Kāśikā 3.3.99, vidyā."
+        ]
+      },
+      {
+        "root": {
+          "form": "√dhā",
+          "gana": "juhotyādi (3)",
+          "pada": "ubhayapada",
+          "gloss": "place, establish",
+          "dhatupatha": {
+            "locus": "03.0011",
+            "aupadeshika_devanagari": "डुधाञ्",
+            "artha_sanskrit": "धारणपोषणयोः"
+          }
+        },
+        "rules": [
+          "32102",
+          "34070",
+          "74042",
+          "21032",
+          "61107",
+          "83023",
+          "41002",
+          "23002"
+        ],
+        "i": 11,
+        "witnesses": [
+          "Dhātupradīpa, dhā, line 953, vihitam.",
+          "AC_C01_P0310"
+        ]
+      },
+      {
+        "root": {
+          "form": "√kṛ",
+          "gana": "tanādi (8)",
+          "pada": "ubhayapada",
+          "gloss": "do, make",
+          "dhatupatha": {
+            "locus": "08.0010",
+            "aupadeshika_devanagari": "डुकृञ्",
+            "artha_sanskrit": "करणे"
+          }
+        },
+        "rules": [
+          "73084",
+          "11051",
+          "71023",
+          "82007",
+          "41002",
+          "23002"
+        ],
+        "i": 12,
+        "witnesses": [
+          "Uṇādipāṭha 4.144, karma.",
+          "AC_C01_P0310"
+        ]
+      },
+      {
+        "root": {
+          "form": "√viś",
+          "gana": "tudādi (6)",
+          "pada": "parasmaipada",
+          "gloss": "enter",
+          "dhatupatha": {
+            "locus": "06.0160",
+            "aupadeshika_devanagari": "विशँ",
+            "artha_sanskrit": "प्रवेशने"
+          }
+        },
+        "rules": [
+          "14059",
+          "32111",
+          "64071",
+          "31077",
+          "71003",
+          "34100",
+          "61097",
+          "82023",
+          "61101",
+          "34078",
+          "14101",
+          "14102"
+        ],
+        "i": 13
+      },
+      {
+        "root": {
+          "form": "√viś",
+          "gana": "tudādi (6)",
+          "pada": "parasmaipada",
+          "gloss": "enter",
+          "dhatupatha": {
+            "locus": "06.0160",
+            "aupadeshika_devanagari": "विशँ",
+            "artha_sanskrit": "प्रवेशने"
+          }
+        },
+        "rules": [
+          "11026",
+          "32102",
+          "34067",
+          "82036",
+          "84041",
+          "71070",
+          "82066",
+          "83015",
+          "41002",
+          "23046"
+        ],
+        "i": 14
+      },
+      {
+        "root": null,
+        "rules": [
+          "72117",
+          "64148",
+          "61107",
+          "83023",
+          "41002",
+          "23002"
+        ],
+        "i": 15
+      },
+      {
+        "root": {
+          "form": "√kṛ",
+          "gana": "tanādi (8)",
+          "pada": "ubhayapada",
+          "gloss": "do, make",
+          "dhatupatha": {
+            "locus": "08.0010",
+            "aupadeshika_devanagari": "डुकृञ्",
+            "artha_sanskrit": "करणे"
+          }
+        },
+        "rules": [
+          "73084",
+          "11051",
+          "71023",
+          "82007",
+          "41002",
+          "23002"
+        ],
+        "i": 16,
+        "witnesses": [
+          "Uṇādipāṭha 4.144, karma.",
+          "AC_C01_P0310"
+        ]
+      },
+      {
+        "root": {
+          "form": "√rabh",
+          "gana": "bhvādi (1)",
+          "pada": "ātmanepada",
+          "gloss": "take hold, begin",
+          "dhatupatha": {
+            "locus": "01.1129",
+            "aupadeshika_devanagari": "रभँ",
+            "artha_sanskrit": "राभस्ये"
+          }
+        },
+        "rules": [
+          "11026",
+          "32102",
+          "34067",
+          "82040",
+          "84053",
+          "61101",
+          "71070",
+          "82066",
+          "83017",
+          "83019",
+          "41002",
+          "23046"
+        ],
+        "i": 17,
+        "witnesses": [
+          "Dhātupradīpa, rabh, line 773, ārabhate and rabdhaḥ.",
+          "AC_C01_P0310"
+        ]
+      },
+      {
+        "root": null,
+        "rules": [
+          "11037",
+          "14057",
+          "24082",
+          "61077"
+        ],
+        "i": 18
+      },
+      {
+        "root": null,
+        "rules": [
+          "41002",
+          "23046",
+          "82066",
+          "83015"
+        ],
+        "i": 19
+      },
+      {
+        "root": null,
+        "rules": [
+          "71023",
+          "84056",
+          "41002",
+          "23002"
+        ],
+        "i": 20,
+        "witnesses": [
+          "AC_C01_P0310"
+        ]
+      },
+      {
+        "root": {
+          "form": "√mṛ",
+          "gana": "tudādi (6)",
+          "pada": "ātmanepada",
+          "gloss": "die",
+          "dhatupatha": {
+            "locus": "06.0139",
+            "aupadeshika_devanagari": "मृङ्",
+            "artha_sanskrit": "प्राणत्यागे"
+          }
+        },
+        "rules": [
+          "14025",
+          "14007",
+          "73111",
+          "61110",
+          "82066",
+          "83015",
+          "83034",
+          "41002",
+          "23028"
+        ],
+        "i": 21,
+        "witnesses": [
+          "Uṇādipāṭha 3.21, mṛtyuḥ.",
+          "Dhātupradīpa, mṛ, line 1313."
+        ]
+      },
+      {
+        "root": {
+          "form": "√trai",
+          "gana": "bhvādi (1)",
+          "pada": "ātmanepada",
+          "gloss": "protect",
+          "dhatupatha": {
+            "locus": "01.1120",
+            "aupadeshika_devanagari": "त्रैङ्",
+            "artha_sanskrit": "पालने"
+          }
+        },
+        "rules": [
+          "33115",
+          "71001",
+          "61045",
+          "61101",
+          "84001",
+          "84002",
+          "61107",
+          "83023",
+          "41002",
+          "23002"
+        ],
+        "i": 22
+      },
+      {
+        "root": {
+          "form": "√man",
+          "gana": "divādi (4)",
+          "pada": "ātmanepada",
+          "gloss": "think, know",
+          "dhatupatha": {
+            "locus": "04.0073",
+            "aupadeshika_devanagari": "मनँ",
+            "artha_sanskrit": "ज्ञाने"
+          }
+        },
+        "rules": [
+          "31069",
+          "32124",
+          "32126",
+          "72082",
+          "61102",
+          "82066",
+          "83015",
+          "41002",
+          "23046"
+        ],
+        "i": 23
+      },
+      {
+        "root": null,
+        "rules": [
+          "24082",
+          "83023",
+          "84058",
+          "84059",
+          "14057",
+          "11037"
+        ],
+        "i": 24
+      },
+      {
+        "root": null,
+        "rules": [
+          "24082",
+          "14057",
+          "11037"
+        ],
+        "i": 25
+      },
+      {
+        "root": null,
+        "rules": [
+          "72102",
+          "71017",
+          "61087",
+          "41002",
+          "23046"
+        ],
+        "i": 26
+      },
+      {
+        "root": null,
+        "rules": [
+          "64137",
+          "84001",
+          "84002",
+          "61077",
+          "41002",
+          "23036",
+          "64134",
+          "64136"
+        ],
+        "i": 27
+      },
+      {
+        "root": {
+          "form": "√yuj",
+          "gana": "rudhādi (7)",
+          "pada": "ubhayapada",
+          "gloss": "join",
+          "dhatupatha": {
+            "locus": "07.0007",
+            "aupadeshika_devanagari": "युजिँर्",
+            "artha_sanskrit": "योगे"
+          }
+        },
+        "rules": [
+          "22006",
+          "63073",
+          "32102",
+          "34070",
+          "82030",
+          "84055",
+          "71009",
+          "61088",
+          "82066",
+          "83015",
+          "41002",
+          "23018"
+        ],
+        "i": 28,
+        "witnesses": [
+          "AC_C01_P0311"
+        ]
+      },
+      {
+        "root": null,
+        "rules": [
+          "82066",
+          "61114",
+          "61087",
+          "83015",
+          "41002",
+          "23018"
+        ],
+        "i": 29,
+        "witnesses": [
+          "Uṇādipāṭha 4.218, cander ādeś ca chaḥ.",
+          "AC_C01_P0311"
+        ]
+      },
+      {
+        "root": null,
+        "rules": [
+          "71009",
+          "61088",
+          "82066",
+          "83015",
+          "41002",
+          "23018"
+        ],
+        "i": 30
+      },
+      {
+        "root": {
+          "form": "√jap",
+          "gana": "bhvādi (1)",
+          "pada": "parasmaipada",
+          "gloss": "utter, recite",
+          "dhatupatha": {
+            "locus": "01.0463",
+            "aupadeshika_devanagari": "जपँ",
+            "artha_sanskrit": "व्यक्तायां वाचि मानसे च"
+          }
+        },
+        "rules": [
+          "33061",
+          "73084",
+          "22029",
+          "22024",
+          "71023",
+          "61101",
+          "41002",
+          "23002"
+        ],
+        "i": 31,
+        "memberRoots": [
+          {
+            "form": "√hu",
+            "gana": "juhotyādi (3)",
+            "pada": "parasmaipada",
+            "gloss": "offer",
+            "dhatupatha": {
+              "locus": "03.0001",
+              "aupadeshika_devanagari": "हु",
+              "artha_sanskrit": "दानादानयोः आदाने प्रीणने च"
+            }
+          }
+        ],
+        "witnesses": [
+          "Kāśikā 3.3.61, japaḥ.",
+          "Dhātupradīpa line 320, japaḥ.",
+          "Uṇādipāṭha 1.137, homaḥ."
+        ]
+      },
+      {
+        "root": {
+          "form": "√kṛ",
+          "gana": "tanādi (8)",
+          "pada": "ubhayapada",
+          "gloss": "do, make",
+          "dhatupatha": {
+            "locus": "08.0010",
+            "aupadeshika_devanagari": "डुकृञ्",
+            "artha_sanskrit": "करणे"
+          }
+        },
+        "rules": [
+          "32123",
+          "32124",
+          "32126",
+          "31079",
+          "73084",
+          "11051",
+          "12004",
+          "64110",
+          "61077",
+          "71070",
+          "82066",
+          "83015",
+          "41002",
+          "23046"
+        ],
+        "i": 32
+      },
+      {
+        "root": null,
+        "rules": [
+          "64008",
+          "83023",
+          "41002",
+          "23002"
+        ],
+        "i": 33
+      },
+      {
+        "root": null,
+        "rules": [
+          "82007",
+          "61101",
+          "73103",
+          "83059",
+          "61077",
+          "41002",
+          "23036"
+        ],
+        "i": 34,
+        "witnesses": [
+          "AC_C01_P0311"
+        ]
+      },
+      {
+        "root": {
+          "form": "√chad",
+          "gana": "curādi (10)",
+          "pada": "ubhayapada",
+          "gloss": "cover, conceal",
+          "dhatupatha": {
+            "locus": "10.0370",
+            "aupadeshika_devanagari": "छदँ",
+            "artha_sanskrit": "अपवारणे"
+          }
+        },
+        "rules": [
+          "32111",
+          "64071",
+          "61073",
+          "84040",
+          "31025",
+          "72116",
+          "31068",
+          "73084",
+          "61078",
+          "71003",
+          "61097",
+          "34100",
+          "82023",
+          "34078",
+          "14101",
+          "14102"
+        ],
+        "i": 35,
+        "witnesses": [
+          "Dhātupradīpa, chad, lines 606 and 1748, chādayati in the sense of covering."
+        ]
+      },
+      {
+        "root": {
+          "form": "√chad",
+          "gana": "curādi (10)",
+          "pada": "ubhayapada",
+          "gloss": "cover, conceal",
+          "dhatupatha": {
+            "locus": "10.0370",
+            "aupadeshika_devanagari": "छदँ",
+            "artha_sanskrit": "अपवारणे"
+          }
+        },
+        "rules": [
+          "31025",
+          "72116",
+          "72027",
+          "72035",
+          "64052",
+          "11026",
+          "32102",
+          "34067",
+          "71070",
+          "82066",
+          "83015",
+          "41002",
+          "23046"
+        ],
+        "i": 36,
+        "witnesses": [
+          "Kāśikā 7.2.27 names both channaḥ and chāditaḥ.",
+          "AC_C01_P0311"
+        ]
+      },
+      {
+        "root": null,
+        "rules": [
+          "24082",
+          "14057",
+          "11037"
+        ],
+        "i": 37
+      },
+      {
+        "root": null,
+        "rules": [
+          "41002",
+          "23025",
+          "72102",
+          "71015"
+        ],
+        "i": 38
+      },
+      {
+        "root": null,
+        "rules": [
+          "71011",
+          "72113",
+          "73103",
+          "82066",
+          "83015",
+          "41002",
+          "23018"
+        ],
+        "i": 39
+      },
+      {
+        "root": null,
+        "rules": [
+          "71009",
+          "61088",
+          "82066",
+          "83015",
+          "41002",
+          "23018"
+        ],
+        "i": 40
+      },
+      {
+        "root": {
+          "form": "√chad",
+          "gana": "curādi (10)",
+          "pada": "ubhayapada",
+          "gloss": "cover, conceal",
+          "dhatupatha": {
+            "locus": "10.0370",
+            "aupadeshika_devanagari": "छदँ",
+            "artha_sanskrit": "अपवारणे"
+          }
+        },
+        "rules": [
+          "32111",
+          "64071",
+          "61073",
+          "84040",
+          "31025",
+          "72116",
+          "31068",
+          "73084",
+          "61078",
+          "71003",
+          "61097",
+          "34100",
+          "82023",
+          "34078",
+          "14101",
+          "14102"
+        ],
+        "i": 41,
+        "witnesses": [
+          "Dhātupradīpa, chad, lines 606 and 1748, chādayati in the sense of covering."
+        ]
+      },
+      {
+        "root": null,
+        "rules": [
+          "24082",
+          "14057",
+          "11037"
+        ],
+        "i": 42
+      },
+      {
+        "root": null,
+        "rules": [
+          "71015",
+          "72102",
+          "41002"
+        ],
+        "i": 43
+      },
+      {
+        "root": null,
+        "rules": [
+          "83023",
+          "41002",
+          "23050"
+        ],
+        "i": 44,
+        "witnesses": [
+          "Uṇādipāṭha 4.218, cander ādeś ca chaḥ.",
+          "AC_C01_P0312"
+        ]
+      },
+      {
+        "root": null,
+        "rules": [
+          "71054",
+          "64003",
+          "84001",
+          "84002",
+          "83023",
+          "41002",
+          "23050"
+        ],
+        "i": 45
+      },
+      {
+        "root": {
+          "form": "√chad",
+          "gana": "curādi (10)",
+          "pada": "ubhayapada",
+          "gloss": "cover, conceal",
+          "dhatupatha": {
+            "locus": "10.0370",
+            "aupadeshika_devanagari": "छदँ",
+            "artha_sanskrit": "अपवारणे"
+          }
+        },
+        "rules": [
+          "31025",
+          "72116",
+          "33115",
+          "64051",
+          "71001",
+          "71012",
+          "61101",
+          "23025",
+          "41002"
+        ],
+        "i": 46
+      },
+      {
+        "root": null,
+        "rules": [
+          "82066",
+          "83015",
+          "83034",
+          "51119",
+          "71024",
+          "61107",
+          "83023",
+          "41002",
+          "23046"
+        ],
+        "i": 47,
+        "witnesses": [
+          "AC_C01_P0312",
+          "Compare Uṇādipāṭha 4.218, cander ādeś ca chaḥ."
+        ]
+      },
+      {
+        "root": {
+          "form": "√sidh",
+          "gana": "divādi (4)",
+          "pada": "parasmaipada",
+          "gloss": "succeed, be accomplished",
+          "dhatupatha": {
+            "locus": "04.0089",
+            "aupadeshika_devanagari": "षिधुँ",
+            "artha_sanskrit": "संराद्धौ"
+          }
+        },
+        "rules": [
+          "41002",
+          "23046",
+          "71024",
+          "61107",
+          "11026",
+          "32102",
+          "61064",
+          "82040",
+          "84053",
+          "14059"
+        ],
+        "i": 48
+      },
+      {
+        "root": null,
+        "rules": [
+          "24082",
+          "14057",
+          "11037"
+        ],
+        "i": 49
+      }
+    ],
+    "grammar": {
+      "11026": "क्तक्तवतू निष्ठा",
+      "11037": "स्वरादिनिपातमव्ययम्",
+      "11051": "उरण् रपरः",
+      "12004": "सार्वधातुकमपित्",
+      "13013": "भावकर्मणोः",
+      "14007": "शेषो घ्यसखि",
+      "14025": "भीत्रार्थानां भयहेतुः",
+      "14057": "चादयोऽसत्त्वे",
+      "14059": "उपसर्गाः क्रियायोगे",
+      "14101": "तिङस्त्रीणि त्रीणि प्रथममध्यमोत्तमाः",
+      "14102": "तान्येकवचनद्विवचनबहुवचनान्येकशः",
+      "21032": "कर्तृकरणे कृता बहुलम्",
+      "22006": "नञ्",
+      "22024": "अनेकमन्यपदार्थे",
+      "22029": "चार्थे द्वन्द्वः",
+      "23002": "कर्मणि द्वितीया",
+      "23018": "कर्तृकरणयोस्तृतीया",
+      "23025": "विभाषा गुणेऽस्त्रियाम्",
+      "23028": "अपादाने पञ्चमी",
+      "23036": "सप्तम्यधिकरणे च",
+      "23046": "प्रातिपदिकार्थलिङ्गपरिमाणवचनमात्रे प्रथमा",
+      "23050": "षष्ठी शेषे",
+      "24075": "जुहोत्यादिभ्यः श्लुः",
+      "24082": "अव्ययादाप्सुपः",
+      "31025": "सत्यापपाशरूपवीणातूलश्लोकसेनालोमत्वचवर्मवर्णचूर्णचुरादिभ्यो णिच्",
+      "31026": "हेतुमति च",
+      "31067": "सार्वधातुके यक्",
+      "31068": "कर्तरि शप्",
+      "31069": "दिवादिभ्यः श्यन्",
+      "31077": "तुदादिभ्यः शः",
+      "31079": "तनादिकृञ्भ्य उः",
+      "31133": "ण्वुल्तृचौ",
+      "31134": "नन्दिग्रहिपचादिभ्यो ल्युणिन्यचः",
+      "32102": "निष्ठा",
+      "32111": "अनद्यतने लङ्",
+      "32123": "वर्तमाने लट्",
+      "32124": "लटः शतृशानचावप्रथमासमानाधिकरणे",
+      "32126": "लक्षणहेत्वोः क्रियायाः",
+      "33061": "व्यधजपोरनुपसर्गे",
+      "33099": "संज्ञायां समजनिषदनिपतमनविदषुञ्शीङ्भृञिणः",
+      "33115": "ल्युट् च",
+      "34067": "कर्तरि कृत्",
+      "34070": "तयोरेव कृत्यक्तखलर्थाः",
+      "34078": "तिप्तस्झिसिप्थस्थमिब्वस्मस् तातांझथासाथांध्वमिड्वहिमहिङ्",
+      "34079": "टित आत्मनेपदानां टेरे",
+      "34100": "इतश्च",
+      "41002": "स्वौजसमौट्छष्टाभ्याम्भिस्ङेभ्याम्भ्यस्ङसिभ्याम्भ्यस्ङसोसाङ्ङ्योस्सुप्",
+      "41004": "अजाद्यतष्टाप्",
+      "41015": "टिड्ढाणञ्द्वयसज्दघ्नञ्मात्रच्तयप्ठक्ठञ्कञ्क्वरपः",
+      "51119": "तस्य भावस्त्वतलौ",
+      "52042": "संख्याया अवयवे तयप्",
+      "52043": "द्वित्रिभ्यां तयस्यायज्वा",
+      "61010": "श्लौ",
+      "61015": "वचिस्वपियजादीनां किति",
+      "61045": "आदेच उपदेशेऽशिति",
+      "61064": "धात्वादेः षः सः",
+      "61073": "छे च",
+      "61077": "इको यणचि",
+      "61078": "एचोऽयवायावः",
+      "61087": "आद्गुणः",
+      "61088": "वृद्धिरेचि",
+      "61097": "अतो गुणे",
+      "61101": "अकः सवर्णे दीर्घः",
+      "61102": "प्रथमयोः पूर्वसवर्णः",
+      "61107": "अमि पूर्वः",
+      "61108": "सम्प्रसारणाच्च",
+      "61110": "ङसिङसोश्च",
+      "61114": "हशि च",
+      "63073": "नलोपो नञः",
+      "64003": "नामि",
+      "64008": "सर्वनामस्थाने चासम्बुद्धौ",
+      "64051": "णेरनिटि",
+      "64052": "निष्ठायां सेटि",
+      "64071": "लुङ्लङ्लृङ्क्ष्वडुदात्तः",
+      "64082": "एरनेकाचोऽसंयोगपूर्वस्य",
+      "64110": "अत उत् सार्वधातुके",
+      "64134": "अल्लोपोऽनः",
+      "64136": "विभाषा ङिश्योः",
+      "64137": "न संयोगाद्वमन्तात्",
+      "64148": "यस्येति च",
+      "71001": "युवोरनाकौ",
+      "71003": "झोऽन्तः",
+      "71009": "अतो भिस ऐस्",
+      "71011": "नेदमदसोरकोः",
+      "71012": "टाङसिङसामिनात्स्याः",
+      "71015": "ङसिङ्योः स्मात्स्मिनौ",
+      "71017": "जसः शी",
+      "71023": "स्वमोर्नपुंसकात्",
+      "71024": "अतोऽम्",
+      "71054": "ह्रस्वनद्यापो नुट्",
+      "71070": "उगिदचां सर्वनामस्थानेऽधातोः",
+      "71078": "नाभ्यस्ताच्छतुः",
+      "72027": "वा दान्तशान्तपूर्णदस्तस्पष्टच्छन्नज्ञप्ताः",
+      "72035": "आर्धधातुकस्येड् वलादेः",
+      "72082": "आने मुक्",
+      "72102": "त्यदादीनामः",
+      "72113": "हलि लोपः",
+      "72115": "अचो ञ्णिति",
+      "72116": "अत उपधायाः",
+      "72117": "तद्धितेष्वचामादेः",
+      "73084": "सार्वधातुकार्धधातुकयोः",
+      "73086": "पुगन्तलघूपधस्य च",
+      "73103": "बहुवचने झल्येत्",
+      "73111": "घेर्ङिति",
+      "74042": "दधातेर्हिः",
+      "74059": "ह्रस्वः",
+      "82007": "नलोपः प्रातिपदिकान्तस्य",
+      "82023": "संयोगान्तस्य लोपः",
+      "82030": "चोः कुः",
+      "82036": "व्रश्चभ्रस्जसृजमृजयजराजभ्राजच्छशां षः",
+      "82040": "झषस्तथोर्धोऽधः",
+      "82066": "ससजुषो रुः",
+      "83015": "खरवसानयोर्विसर्जनीयः",
+      "83017": "भोभगोअघोअपूर्वस्य योऽशि",
+      "83019": "लोपः शाकल्यस्य",
+      "83022": "हलि सर्वेषाम्",
+      "83023": "मोऽनुस्वारः",
+      "83034": "विसर्जनीयस्य सः",
+      "83059": "आदेशप्रत्यययोः",
+      "84001": "रषाभ्यां नो णः समानपदे",
+      "84002": "अट्कुप्वाङ्नुम्व्यवायेऽपि",
+      "84040": "स्तोः श्चुना श्चुः",
+      "84041": "ष्टुना ष्टुः",
+      "84053": "झलां जश् झशि",
+      "84054": "अभ्यासे चर्च",
+      "84055": "खरि च",
+      "84056": "वाऽवसाने",
+      "84058": "अनुस्वारस्य ययि परसवर्णः",
+      "84059": "वा पदान्तस्य"
+    },
+    "roots": {
+      "div": {
+        "form": "√div",
+        "gana": "divādi (4)",
+        "pada": "parasmaipada",
+        "gloss": "shine, play",
+        "dhatupatha": {
+          "locus": "04.0001",
+          "aupadeshika_devanagari": "दिवुँ",
+          "artha_sanskrit": "क्रीडाविजिगीषाव्यवहारद्युतिस्तुतिमोदमदस्वप्नकान्तिगतिषु"
+        }
+      },
+      "mṛ": {
+        "form": "√mṛ",
+        "gana": "tudādi (6)",
+        "pada": "ātmanepada",
+        "gloss": "die",
+        "dhatupatha": {
+          "locus": "06.0139",
+          "aupadeshika_devanagari": "मृङ्",
+          "artha_sanskrit": "प्राणत्यागे"
+        }
+      },
+      "bhī": {
+        "form": "√bhī",
+        "gana": "juhotyādi (3)",
+        "pada": "parasmaipada",
+        "gloss": "fear",
+        "dhatupatha": {
+          "locus": "03.0002",
+          "aupadeshika_devanagari": "ञिभी",
+          "artha_sanskrit": "भये"
+        }
+      },
+      "kṛ": {
+        "form": "√kṛ",
+        "gana": "tanādi (8)",
+        "pada": "ubhayapada",
+        "gloss": "do, make",
+        "dhatupatha": {
+          "locus": "08.0010",
+          "aupadeshika_devanagari": "डुकृञ्",
+          "artha_sanskrit": "करणे"
+        }
+      },
+      "vac": {
+        "form": "√vac",
+        "gana": "adādi (2)",
+        "pada": "parasmaipada",
+        "gloss": "speak, say",
+        "dhatupatha": {
+          "locus": "02.0058",
+          "aupadeshika_devanagari": "वचँ",
+          "artha_sanskrit": "परिभाषणे"
+        }
+      },
+      "vid": {
+        "form": "√vid",
+        "gana": "adādi (2)",
+        "pada": "parasmaipada",
+        "gloss": "know",
+        "dhatupatha": {
+          "locus": "02.0059",
+          "aupadeshika_devanagari": "विदँ",
+          "artha_sanskrit": "ज्ञाने"
+        }
+      },
+      "dhā": {
+        "form": "√dhā",
+        "gana": "juhotyādi (3)",
+        "pada": "ubhayapada",
+        "gloss": "place, establish",
+        "dhatupatha": {
+          "locus": "03.0011",
+          "aupadeshika_devanagari": "डुधाञ्",
+          "artha_sanskrit": "धारणपोषणयोः"
+        }
+      },
+      "viś": {
+        "form": "√viś",
+        "gana": "tudādi (6)",
+        "pada": "parasmaipada",
+        "gloss": "enter",
+        "dhatupatha": {
+          "locus": "06.0160",
+          "aupadeshika_devanagari": "विशँ",
+          "artha_sanskrit": "प्रवेशने"
+        }
+      },
+      "rabh": {
+        "form": "√rabh",
+        "gana": "bhvādi (1)",
+        "pada": "ātmanepada",
+        "gloss": "take hold, begin",
+        "dhatupatha": {
+          "locus": "01.1129",
+          "aupadeshika_devanagari": "रभँ",
+          "artha_sanskrit": "राभस्ये"
+        }
+      },
+      "trai": {
+        "form": "√trai",
+        "gana": "bhvādi (1)",
+        "pada": "ātmanepada",
+        "gloss": "protect",
+        "dhatupatha": {
+          "locus": "01.1120",
+          "aupadeshika_devanagari": "त्रैङ्",
+          "artha_sanskrit": "पालने"
+        }
+      },
+      "man": {
+        "form": "√man",
+        "gana": "divādi (4)",
+        "pada": "ātmanepada",
+        "gloss": "think, know",
+        "dhatupatha": {
+          "locus": "04.0073",
+          "aupadeshika_devanagari": "मनँ",
+          "artha_sanskrit": "ज्ञाने"
+        }
+      },
+      "yuj": {
+        "form": "√yuj",
+        "gana": "rudhādi (7)",
+        "pada": "ubhayapada",
+        "gloss": "join",
+        "dhatupatha": {
+          "locus": "07.0007",
+          "aupadeshika_devanagari": "युजिँर्",
+          "artha_sanskrit": "योगे"
+        }
+      },
+      "jap": {
+        "form": "√jap",
+        "gana": "bhvādi (1)",
+        "pada": "parasmaipada",
+        "gloss": "utter, recite",
+        "dhatupatha": {
+          "locus": "01.0463",
+          "aupadeshika_devanagari": "जपँ",
+          "artha_sanskrit": "व्यक्तायां वाचि मानसे च"
+        }
+      },
+      "hu": {
+        "form": "√hu",
+        "gana": "juhotyādi (3)",
+        "pada": "parasmaipada",
+        "gloss": "offer",
+        "dhatupatha": {
+          "locus": "03.0001",
+          "aupadeshika_devanagari": "हु",
+          "artha_sanskrit": "दानादानयोः आदाने प्रीणने च"
+        }
+      },
+      "chad": {
+        "form": "√chad",
+        "gana": "curādi (10)",
+        "pada": "ubhayapada",
+        "gloss": "cover, conceal",
+        "dhatupatha": {
+          "locus": "10.0370",
+          "aupadeshika_devanagari": "छदँ",
+          "artha_sanskrit": "अपवारणे"
+        }
+      },
+      "sidh": {
+        "form": "√sidh",
+        "gana": "divādi (4)",
+        "pada": "parasmaipada",
+        "gloss": "succeed, be accomplished",
+        "dhatupatha": {
+          "locus": "04.0089",
+          "aupadeshika_devanagari": "षिधुँ",
+          "artha_sanskrit": "संराद्धौ"
+        }
+      }
+    }
+  }
+]

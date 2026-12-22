@@ -91,8 +91,33 @@ assert.ok(!instrument.aliases.includes("kāraṇa"), "cause opens the instrument
       assert.ok(p?.english.trim() && !/\uFFFD|\/Users\/|file:\/\//.test(p.english), id);
       seen.add(id);
       counts[frame ? "frames" : kind === "verse" ? "root" : "commentary"]++;
-      if (/^Ch_C01_S0[12]_/.test(id)) {
+      if (/^Ch_C01_S0[1-5]_/.test(id)) {
         assert.ok(p.words?.length, id + " needs a contextual study");
+        if (id === "Ch_C01_S05_V03_B01") {
+          const go = p.words.filter(w=>w.iast==="eti");
+          assert.equal(go.length,2);
+          assert.match(go[0].note,/svarannepi/);
+          assert.match(go[0].note,/1\.5\.3/);
+          assert.ok(p.sourceSegments.some(s=>s.text.includes("स्वरन्नेपि") && s.word_indices.includes(go[0].i)));
+        }
+        if (id === "Ch_C01_S04_V02") {
+          const cover = p.words.filter(w=>w.iast==="acchādayan");
+          assert.equal(cover.length,2);
+          assert.notEqual(cover[0].i,cover[1].i);
+          assert.ok(cover.every(w=>w.dhatupatha.locus==="10.0370"));
+          assert.match(cover[1].sandhi,/ꣳ/);
+          assert.equal((p.sourceSegments.map(x=>x.text).join("").match(/ꣳ/g)||[]).length,2);
+        }
+        if (id === "Ch_C01_S03_V10_B01") {
+          const forms = p.words.filter(w=>w.iast.startsWith("stoṣy"));
+          assert.deepEqual(forms.map(w=>w.iast),["stoṣyan","stoṣyamāṇaḥ","stoṣyamāṇaḥ"]);
+          for (const [i,w] of forms.entries()) {
+            assert.equal(w.dhatupatha.locus, "02.0038");
+            assert.match(w.morph, i ? /middle/ : /active/);
+            assert.ok(w.evidence.grammar_witnesses.includes("Aṣṭādhyāyī 1.3."+(i ? 72 : 78)));
+          }
+          assert.match(forms[2].note, /quot/i);
+        }
         if (id === "Ch_C01_S02_V13_B01") {
           const variant = p.words.find(w=>w.iast==="viditvā");
           assert.match(variant.note,/vidātvā/);
@@ -191,7 +216,32 @@ assert.ok(!instrument.aliases.includes("kāraṇa"), "cause opens the instrument
     supplements.set(key,rules.concat(patch.evidence));
   }
   const rows = new Map(readings.flatMap(({text})=>text.rows.map(row=>[row[0],row])));
+  // Aṣṭādhyāyī 1.4.59 concerns a preverb in construction with an action.
+  // Check the occurrences in context, since a detached prefix can matter.
+  const unprefixed = new Map([
+    ["Ch_C01_S01_I02", ["bhavanti","eti"]],
+    ["Ch_C01_S01_V05_B01", ["ucyate"]],
+    ["Ch_C01_S02_V01_B01", ["kathyate"]],
+    ["Ch_C01_S02_V10", ["manyante"]],
+    ["Ch_C01_S02_V11", ["manyante"]],
+    ["Ch_C01_S02_V12", ["manyante","ayate"]],
+    ["Ch_C01_S03_V01_B01", ["tapati"]],
+    ["Ch_C01_S03_V02_I01", ["lakṣyete"]],
+    ["Ch_C01_S05_V04_B01", ["codyate"]]
+  ]);
   for (const study of studies) {
+    if (study.id==="Ch_C01_S01_V10_B01") {
+      // Nyāsa on 1.4.59 limits the śrat supplement to the aṅ derivation.
+      for (const form of ["śraddhayā","śraddadhānaḥ"]) {
+        const word = study.words.find(w=>w.iast===form);
+        assert.equal(word.evidence.grammar_witnesses.includes("Aṣṭādhyāyī 1.4.59"),form==="śraddhayā");
+      }
+    }
+    for (const form of unprefixed.get(study.id) || []) {
+      const word = study.words.find(w=>w.iast===form);
+      assert.ok(word && !word.evidence.grammar_witnesses.includes("Aṣṭādhyāyī 1.4.59"),
+                study.id+" "+form);
+    }
     const proof = proofs.get(study.id);
     assert.ok(proof, study.id);
     assert.equal(proof.segments.map(s=>s.iast).join(""), rows.get(study.id)[3],study.id);
@@ -210,6 +260,9 @@ assert.ok(!instrument.aliases.includes("kāraṇa"), "cause opens the instrument
     }
     for (const w of study.words) {
       assert.equal(w.evidence.text_witness, study.id);
+      if (w.stem?.endsWith("tṛ") && w.iast.endsWith("tā")) {
+        assert.ok(!w.parts.some(piece=>piece.form==="-ḥ"), study.id+" "+w.iast+" has no final visarga");
+      }
       if (w.glossaryKey) assert.ok(require("node:fs").existsSync(
         require("node:path").resolve(__dirname,"../data/glossary",w.glossaryKey+".json")
       ),study.id+" missing glossary entry "+w.glossaryKey);
