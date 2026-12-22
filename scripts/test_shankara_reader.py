@@ -1,4 +1,5 @@
 """Exercise the actual article in Chrome. Pass the root of a served checkout or production."""
+import re
 import sys
 from playwright.sync_api import sync_playwright, expect
 
@@ -78,7 +79,7 @@ with sync_playwright() as driver:
     expect(closing.locator(".ix-en .we.hi").first).to_have_text("that has it for its basis")
     page.keyboard.press("Escape")
     page.goto(home + "/chandogya-1/1.1.5", wait_until="domcontentloaded")
-    opening = study.locator(",".join(f'[data-source^="Ch_C01_S{n:02d}_"]' for n in range(1,7)))
+    opening = study.locator(",".join(f'[data-source^="Ch_C01_S{n:02d}_"]' for n in range(1,9)))
     expect(opening.locator(".sa-pair")).to_have_count(0)
     quote = study.locator('[data-source="Ch_C01_S01_V07_B01"]')
     becomes = quote.locator(".ix-pada .w").filter(has_text="bhavati").last
@@ -144,6 +145,27 @@ with sync_playwright() as driver:
     expect(assent.locator(".ix-en .we.hi")).to_have_text("goes along")
     expect(assent.locator(".ix-deva .wsg.hi")).to_contain_text("स्वरन्नेपि")
     page.keyboard.press("Escape")
+    # Keep meanings local, including a change of speaker within a sentence.
+    for section, row, word, phrase, meaning in [
+        (7, "V02_B01", "chāyātmā", "reflected image", "chāyā"),
+        (7, "V05_B01", "niravayavatvāt", "no parts", "avayava"),
+        (8, "V03_B01", "pṛcchāni", "may I question", "first person"),
+        (8, "V03_B01", "pṛccha", "Ask", "second person"),
+        (8, "V04_B01", "mṛdāśrayaḥ", "rest upon clay", "√śri"),
+    ]:
+        gloss = study.locator(f'[data-source="Ch_C01_S{section:02d}_{row}"]')
+        token = gloss.locator(".ix-pada").get_by_text(word, exact=True)
+        token.scroll_into_view_if_needed()
+        page.wait_for_timeout(160)
+        token.click()
+        expect(page.locator(".wcard:visible")).to_contain_text(meaning)
+        target = gloss.locator(".ix-en .we.hi").filter(has_text=phrase)
+        expect(target).to_have_count(1)
+        page.keyboard.press("Escape")
+        target = gloss.locator(".ix-en .we").filter(has_text=phrase)
+        target.click()
+        expect(token).to_have_class(re.compile(r"\bhi\b"))
+        page.keyboard.press("Escape")
     # Two uses of the same noun play different roles in the comparison.
     lotus = study.locator('[data-source="Ch_C01_S06_V07_B01"]')
     seats = lotus.locator(".ix-pada").get_by_text("kapyāsaḥ", exact=True)

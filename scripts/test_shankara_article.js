@@ -91,8 +91,67 @@ assert.ok(!instrument.aliases.includes("kāraṇa"), "cause opens the instrument
       assert.ok(p?.english.trim() && !/\uFFFD|\/Users\/|file:\/\//.test(p.english), id);
       seen.add(id);
       counts[frame ? "frames" : kind === "verse" ? "root" : "commentary"]++;
-      if (/^Ch_C01_S0[1-6]_/.test(id)) {
+      if (/^Ch_C01_S0[1-8]_/.test(id)) {
         assert.ok(p.words?.length, id + " needs a contextual study");
+        if (id === "Ch_C01_S08_V02" || id === "Ch_C01_S08_V02_B01") {
+          const invite = p.words.find(w => w.iast === "vadatām");
+          const speakers = p.words.find(w => w.iast === "vadatoḥ");
+          assert.match(invite.morph,/dual imperative/);
+          assert.match(speakers.morph,/gen.*du.*participle/);
+          assert.equal(invite.dhatupatha.locus, "01.1164");
+          assert.equal(speakers.dhatupatha.locus, invite.dhatupatha.locus);
+        }
+        if (id === "Ch_C01_S08_V03" || id === "Ch_C01_S08_V03_B01") {
+          for (const [form, person] of [["pṛcchāni", "first"], ["pṛccha", "second"]]) {
+            const word = p.words.find(w => w.iast === form);
+            assert.equal(word.dhatupatha.locus, "06.0149");
+            assert.ok(word.morph.includes(person) && word.morph.includes("imperative"));
+          }
+        }
+        if (id === "Ch_C01_S08_V04") {
+          assert.equal(p.words.filter(w => w.iast === "gatiḥ").length, 4);
+          assert.ok(p.words.some(w => w.iast === "prāṇasya"));
+        }
+        if (id === "Ch_C01_S08_V04_B01") {
+          const support = p.words.find(w => w.iast === "mṛdāśrayaḥ");
+          assert.match(support.gloss,/clay/i);
+          const chant = p.words.find(w => w.iast === "udgītham");
+          assert.ok(p.sourceSegments.some(s => s.text.includes("मुद गीथम्") &&
+            s.word_indices.includes(chant.i)));
+        }
+        if (id === "Ch_C01_S07_V02_B01") {
+          const image = p.words.find(w => w.iast === "chāyātmā");
+          assert.match(image.gloss,/reflect|image|shadow/i);
+        }
+        if (id === "Ch_C01_S07_V04") {
+          // The two spellings in the witness refer to the same colour.
+          const occurrences = p.words.filter(w => w.iast === "nīlam");
+          assert.equal(occurrences.length, 2);
+          for (const [i, spelling] of ["यम्नीलं", "यन्नीलं"].entries()) {
+            assert.ok(p.sourceSegments.some(s => s.text.includes(spelling) &&
+              s.word_indices.includes(occurrences[i].i)));
+          }
+        }
+        if (id === "Ch_C01_S07_V05_B01") {
+          const brahma = p.words.find(w => w.iast === "brahma");
+          assert.match([brahma.gloss, brahma.note].join(" "), /Veda/i);
+          const division = p.words.find(w => w.iast === "niravayavatvāt");
+          assert.match(division.gloss,/part|indivis/i);
+          assert.match(division.morph,/abl/);
+          assert.ok(p.words.some(w => w.iast === "amunā"));
+          assert.ok(p.words.some(w => w.iast === "anena"));
+        }
+        if (id === "Ch_C01_S07_V09" || id === "Ch_C01_S07_V09_B01") {
+          // The closing phrase occurs twice in the verse. Our base
+          // commentary quotes it once and explains the repetition.
+          const inCommentary = id.endsWith("_B01");
+          assert.equal(p.words.filter(w => w.iast === "gāyati").length, inCommentary ? 1 : 2);
+          if (inCommentary) {
+            const singers = p.words.filter(w => w.iast === "udgātā");
+            assert.equal(singers.length, 2);
+            assert.ok(singers.every(w => w.dhatupatha));
+          }
+        }
         if (id === "Ch_C01_S06_V08_B01") {
           for (const reading of ["ugdātā","udgīteti"]) {
             assert.ok(p.words.some(w=>w.iast==="udgātā" && w.note?.includes(reading)), reading);
